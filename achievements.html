@@ -116,12 +116,21 @@ document.addEventListener('click',e=>{
  if(button.id==='sound'){sound=!sound;label();try{localStorage.setItem('uc-audio',sound?'on':'off')}catch{}}
  if(button.id==='return'){
   playEffect(backAudio)
-  if(window.travelTo)travelTo('index.html')
-  else location.assign('index.html')
+  returnToMenu()
   return
  }
  playEffect(button.id==='close'?backAudio:pressAudio)
 },true)
 
+function refreshProgress(){
+ try{done=new Set(JSON.parse(localStorage.getItem(key)||'[]'));sound=localStorage.getItem('uc-audio')!=='off';label();render()}catch{}
+}
+function returnToMenu(){
+ if(window.parent!==window){
+  try{if(typeof parent.returnToMenu==='function'){parent.returnToMenu();return}}catch{}
+ }
+ location.assign('index.html')
+}
+window.addEventListener('storage',e=>{if(e.key===key||e.key==='uc-audio')refreshProgress()})
 render()
-</script><script src="portal.js"></script></html>
+</script></html>

@@ -43,17 +43,33 @@ button:before{left:8px;width:11px;height:13px}button,a{font-size:17px}button:nth
  footer{grid-column:span 2}
 }
 
-</style></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script>
-const canvas=document.querySelector('canvas'), gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:false});
-if(!gl){document.querySelector('#error').style.display='grid'}else{try{
-const vertex=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
-const fragment=`precision mediump float;uniform vec2 res;uniform float time;
-float hash(vec2 p){return fract(sin(dot(mod(p,251.),vec2(127.1,311.7)))*4375.8545);}
-mat2 rot(float a){return mat2(cos(a),-sin(a),sin(a),cos(a));}
-void main(){vec2 uv=(gl_FragCoord.xy-.5*res)/res.y;float t=time;vec3 col=vec3(.008);for(int i=0;i<12;i++){float k=float(i);float depth=1.+k*.22;vec2 q=rot(k*.71+t*.012*(mod(k,2.)*2.-1.))*uv;q*= (43.+k*8.)/depth;q+=vec2(t*(.13+k*.026),-t*(.09+k*.018))+vec2(k*37.1,k*19.7);vec2 cell=floor(q);vec2 f=fract(q);float h=hash(cell+k*13.);float star=step(.973-k*.001,h);vec2 center=vec2(.25+.5*hash(cell+4.),.25+.5*hash(cell+9.));vec2 d=abs(f-center);float size=.065+.12*hash(cell+17.);float shape=1.-smoothstep(size,size+.035,max(d.x,d.y));float tw=.76+.24*sin(t*.7+h*31.);float shade=.12+.58*hash(cell+31.);col+=vec3(star*shape*shade*tw/(1.+k*.14));}float vign=1.-.24*smoothstep(.15,.95,length(uv));gl_FragColor=vec4(col*vign,1.);}`;
-function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const p=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);const r=gl.getUniformLocation(prog,'res'),t=gl.getUniformLocation(prog,'time');function resize(){const scale=Math.min(devicePixelRatio||1,1.5,Math.sqrt(2200000/(innerWidth*innerHeight)));canvas.width=Math.max(1,Math.round(innerWidth*scale));canvas.height=Math.max(1,Math.round(innerHeight*scale));gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(r,canvas.width,canvas.height)}addEventListener('resize',resize);resize();let last=0,elapsed=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)');function frame(now){let dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!reduced.matches){elapsed+=dt;}gl.uniform1f(t,elapsed);gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(frame)}requestAnimationFrame(frame);
-}catch(e){console.error(e);document.querySelector('#error').style.display='grid'}}
-</script><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
+</style>
+<style>
+html,body{background:#020202;overflow:hidden}
+body{display:block;color:white}
+body:before{display:none}
+#portal[hidden]{display:none}
+.gateway-fallback{background-color:#020202;background-image:radial-gradient(circle,#404040 1px,transparent 2px),radial-gradient(circle,#303030 1px,transparent 1.5px);background-size:61px 83px,97px 71px;background-position:11px 33px,53px 8px}
+#menuScene{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(28px,5.5svh,58px);box-sizing:border-box;padding:24px 0 52px;overflow:auto;opacity:1}
+#logo{margin:0;width:min(83vw,72svh,810px)}
+#splash{margin-top:clamp(8px,1.4svh,14px);text-shadow:2px 2px #383838}
+nav{margin:0;flex:none;gap:clamp(7px,1.1svh,10px)}
+nav a,nav button{background-color:#747474;background-image:linear-gradient(#fff0,#00000008),var(--rock,none);text-shadow:2px 2px 0 #292929;box-shadow:inset 2px 2px #ffffff63,inset -2px -2px #0007,0 1px #000}
+nav button:disabled{background-color:#3e3e3e;background-image:linear-gradient(#fff0,#00000008),var(--rock,none);color:#b4b4b4;-webkit-text-fill-color:#b4b4b4;text-shadow:2px 2px 0 #1b1b1b}
+nav a:is(:hover,:focus-visible){outline:2px solid #fff;outline-offset:-2px;filter:brightness(1.13)}
+nav a:active{translate:0 2px;box-shadow:inset 2px 2px #0008}
+footer{position:absolute;bottom:0;left:0;padding:14px max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));pointer-events:none}
+#chart{position:fixed;inset:0;width:100%;height:100%;border:0;visibility:hidden;opacity:0}
+@media(max-height:700px){#menuScene{gap:26px;padding:12px 0 40px}#logo{width:min(84vw,63svh)}nav{gap:7px}}
+@media(max-height:540px) and (orientation:landscape){
+ #menuScene{display:grid;grid-template-columns:45% 55%;align-items:center;gap:0;padding:8px 0 32px}
+ #logo{width:90%;margin:auto}nav{width:min(88%,80svh);margin:auto;min-width:0;gap:5px}
+ footer{position:absolute}
+}
+@media(max-height:450px) and (orientation:portrait){#menuScene{justify-content:flex-start;padding-bottom:0}footer{position:static}}
+@media(prefers-reduced-motion:reduce){nav a:active{translate:none}}
+</style>
+</head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
 function splashFor(day){
  const specials={
   '1-1':'A new chapter begins!',
@@ -73,7 +89,7 @@ function refreshSplash(){
 }
 refreshSplash()
 addEventListener('pageshow',e=>{if(e.persisted)refreshSplash()})
-</script><nav aria-label="Main menu"><a href="achievements.html">Achievements</a><button disabled>Daily Quests</button><button disabled>Player Profile</button><button disabled>Statistics</button><button disabled>Handbook</button><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.2.4</span><span>2027</span></footer>
+</script><nav aria-label="Main menu"><a href="achievements.html">Achievements</a><button disabled>Daily Quests</button><button disabled>Player Profile</button><button disabled>Statistics</button><button disabled>Handbook</button><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.2.5</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" src="achievements.html" inert aria-hidden="true"></iframe>
 <script>
 const texture=document.createElement('canvas')
 texture.width=96;texture.height=24
@@ -82,7 +98,7 @@ let seed=4
 function randomPixel(){seed=seed*16807%2147483647;return seed/2147483647}
 for(let y=0;y<24;y++)for(let x=0;x<96;){
  const w=1+Math.floor(randomPixel()*3)
- brush.fillStyle=randomPixel()<.5?'#ffffff0a':'#00000012'
+ brush.fillStyle=randomPixel()<.5?'#ffffff07':'#00000008'
  brush.fillRect(x,y,w,1);x+=w
 }
 document.body.style.setProperty('--rock','url('+texture.toDataURL()+') repeat 0 0 / 192px 48px')
@@ -93,7 +109,7 @@ document.querySelector('nav a').addEventListener('click',e=>{
  let enabled=true
  try{enabled=localStorage.getItem('uc-audio')!=='off'}catch{}
  if(enabled)press.play().catch(()=>{})
- if(window.travelTo)travelTo(e.currentTarget.href)
+ if(window.openChart)openChart()
  else location.assign(e.currentTarget.href)
 })
 </script><script src="portal.js"></script></body></html>
