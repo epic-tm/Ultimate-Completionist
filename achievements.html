@@ -115,15 +115,13 @@ document.addEventListener('click',e=>{
  if(!button)return
  if(button.id==='sound'){sound=!sound;label();try{localStorage.setItem('uc-audio',sound?'on':'off')}catch{}}
  if(button.id==='return'){
-  if(!sound){location.assign('index.html');return}
-  let timer=setTimeout(go,420)
-  function go(){if(timer){clearTimeout(timer);timer=null;location.assign('index.html')}}
-  backAudio.onended=go
   playEffect(backAudio)
+  if(window.travelTo)travelTo('index.html')
+  else location.assign('index.html')
   return
  }
  playEffect(button.id==='close'?backAudio:pressAudio)
 },true)
 
 render()
-</script></html>
+</script><script src="portal.js"></script></html>
