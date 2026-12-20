@@ -18,7 +18,7 @@ nav>:nth-last-child(-n+2){aspect-ratio:auto}
 nav{grid-auto-rows:1fr}
 nav a:after{content:"";position:absolute;inset:-8px -2px}
 nav a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-nav>:nth-child(-n+5){grid-column:span 2}
+nav>:nth-child(-n+4){grid-column:span 2}
 a:is(:hover,:focus-visible){outline:2px solid white;outline-offset:-2px;filter:brightness(1.25)}
 a:active{translate:0 2px;box-shadow:inset 3px 3px #0008}
 button:disabled{background-color:#242424;color:#aaa;-webkit-text-fill-color:#aaa;opacity:1;background-image:linear-gradient(#1112,#0003),var(--rock,none);box-shadow:inset 2px 2px #ffffff17,inset -2px -2px #0006;text-shadow:1px 1px #181818}
@@ -136,7 +136,7 @@ function refreshSplash(){
 }
 refreshSplash()
 addEventListener('pageshow',e=>{if(e.persisted)refreshSplash()})
-</script><nav aria-label="Main menu"><a href="achievements.html">Achievements</a><button disabled>Daily Quests</button><button disabled>Player Profile</button><button disabled>Statistics</button><button disabled>Handbook</button><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.2.6</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" src="achievements.html" inert aria-hidden="true"></iframe>
+</script><nav aria-label="Main menu"><a href="achievements.html">Achievements</a><button disabled>Daily Quests</button><button disabled>Player Profile</button><button disabled>Handbook</button><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.3.1</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" src="achievements.html" inert aria-hidden="true"></iframe>
 <script>
 const texture=document.createElement('canvas')
 texture.width=96;texture.height=24
