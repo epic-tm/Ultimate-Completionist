@@ -69,6 +69,53 @@ footer{position:absolute;bottom:0;left:0;padding:14px max(14px,env(safe-area-ins
 @media(max-height:450px) and (orientation:portrait){#menuScene{justify-content:flex-start;padding-bottom:0}footer{position:static}}
 @media(prefers-reduced-motion:reduce){nav a:active{translate:none}}
 </style>
+
+<style>
+/* An original stone palette with one coherent two-pixel grid. */
+nav{--unit:2px;gap:8px}
+nav a,nav button,nav button:disabled{
+  background-color:#747474;
+  background-image:var(--stone-normal,none);
+  background-repeat:repeat;
+  background-size:192px 48px;
+  border:2px solid #080808;
+  box-shadow:inset 2px 2px #c5c5c580,inset -2px -4px #00000065;
+  font:20px Epic,monospace;color:#e3e3e3;text-shadow:2px 2px #252525;
+  height:auto;min-height:32px;
+  overflow:visible
+}
+nav button:disabled{
+  background-color:#484848;background-image:var(--stone-locked,none);
+  color:#b5b5b5;-webkit-text-fill-color:#b5b5b5;
+  box-shadow:inset 2px 2px #88888865,inset -2px -4px #00000055
+}
+nav button:before{left:10px;filter:drop-shadow(2px 2px #2c2c2c)}
+nav a:hover,nav a:focus-visible{outline:none;filter:none}
+@media (hover:hover) and (pointer:fine){
+  nav a:hover{outline:2px solid #e8e8e8;outline-offset:-2px;filter:brightness(1.13)}
+}
+nav a:focus-visible{outline:2px solid #e8e8e8;outline-offset:-2px}
+html:not(.keyboard) nav a:focus-visible{outline:none}
+nav a:active{
+  translate:none;filter:brightness(.91);
+  box-shadow:inset 2px 3px #0007,inset -2px -2px #ffffff42
+}
+nav a:active .pixel-title{translate:0 2px}
+.pixel-title{
+  width:calc(var(--cw) * var(--unit));
+  height:calc(var(--ch) * var(--unit));
+  image-rendering:pixelated;display:block;
+  pointer-events:none;position:relative;
+  /* Account for the darker step at the bottom of the stone. */
+  margin-top:-2px
+}
+.visually-hidden{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0
+}
+@media(max-width:360px){nav{gap:7px;--unit:2px}nav button:before{left:7px}nav button:nth-last-child(-n+2){padding-left:15px}}
+@media(max-height:540px) and (orientation:landscape){nav{gap:5px}}
+</style>
 </head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
 function splashFor(day){
  const specials={
@@ -89,7 +136,7 @@ function refreshSplash(){
 }
 refreshSplash()
 addEventListener('pageshow',e=>{if(e.persisted)refreshSplash()})
-</script><nav aria-label="Main menu"><a href="achievements.html">Achievements</a><button disabled>Daily Quests</button><button disabled>Player Profile</button><button disabled>Statistics</button><button disabled>Handbook</button><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.2.5</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" src="achievements.html" inert aria-hidden="true"></iframe>
+</script><nav aria-label="Main menu"><a href="achievements.html">Achievements</a><button disabled>Daily Quests</button><button disabled>Player Profile</button><button disabled>Statistics</button><button disabled>Handbook</button><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.2.6</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" src="achievements.html" inert aria-hidden="true"></iframe>
 <script>
 const texture=document.createElement('canvas')
 texture.width=96;texture.height=24
@@ -112,4 +159,60 @@ document.querySelector('nav a').addEventListener('click',e=>{
  if(window.openChart)openChart()
  else location.assign(e.currentTarget.href)
 })
-</script><script src="portal.js"></script></body></html>
+</script><script src="portal.js"></script>
+<script>
+(() => {
+  // All lettering is built from Epic's existing custom bitmap alphabet.
+  const glyphs={" ":[0,0],"A":[126,17,17,17,126],"C":[62,65,65,65,34],"D":[127,65,65,34,28],"H":[127,8,8,8,127],"P":[127,9,9,9,6],"Q":[62,65,81,33,94],"S":[38,73,73,73,50],"a":[32,84,84,84,120],"b":[127,68,68,56],"c":[56,68,68,68],"d":[56,68,68,127],"e":[56,84,84,84,24],"f":[8,126,9,1],"g":[24,164,164,164,124],"h":[127,4,4,120],"i":[125],"k":[127,16,40,68],"l":[63,64],"m":[124,4,120,4,120],"n":[124,4,4,120],"o":[56,68,68,68,56],"r":[124,8,4,4],"s":[72,84,84,36],"t":[4,63,68,64],"u":[60,64,64,124],"v":[28,32,64,32,28],"y":[28,160,160,124]};
+  for(const button of document.querySelectorAll('nav a,nav button')){
+    const name=button.textContent;
+    const columns=Array.from(name).flatMap(ch=>[...glyphs[ch],0]);
+    const panel=document.createElement('canvas');
+    panel.width=columns.length;panel.height=9;
+    panel.className='pixel-title';panel.setAttribute('aria-hidden','true');
+    panel.style.setProperty('--cw',panel.width);panel.style.setProperty('--ch',panel.height);
+    const context=panel.getContext('2d');
+    const off=button.disabled;
+    function draw(dx,dy,shade){
+      context.fillStyle=shade;
+      for(let x=0;x<columns.length;x++)for(let y=0;y<8;y++){
+        if(columns[x]&(1<<y))context.fillRect(x+dx,y+dy,1,1);
+      }
+    }
+    draw(1,1,off?'#222222':'#303030');
+    draw(0,0,off?'#b4b4b4':'#e3e3e3');
+    const label=document.createElement('span');
+    label.className='visually-hidden';label.textContent=name;
+    button.replaceChildren(panel,label);
+  }
+  // Procedural textured stone, locally generated; no external art dependency.
+  let seed=9107;
+  const rand=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const width=96,height=24;
+  const broad=Array.from({length:12*3},()=>rand()*2-1);
+  const mid=Array.from({length:32*8},()=>rand()*2-1);
+  function sample(data,w,h,x,y,spacing){
+    x=x/spacing;y=y/spacing;
+    const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy;
+    const at=(a,b)=>data[(b%h)*w+(a%w)];
+    return (at(ix,iy)*(1-fx)+at(ix+1,iy)*fx)*(1-fy)+(at(ix,iy+1)*(1-fx)+at(ix+1,iy+1)*fx)*fy
+  }
+  const noise=Array.from({length:width*height},(_,i)=>{
+    const x=i%width,y=Math.floor(i/width);
+    return sample(broad,12,3,x,y,8)*7+sample(mid,32,8,x,y,3)*5+(rand()*2-1)*3;
+  });
+  for(const [name,base,amplitude] of [['normal',115,1],['locked',66,.6]]){
+    const c=document.createElement('canvas');c.width=width;c.height=height;
+    const cx=c.getContext('2d'),im=cx.createImageData(width,height);
+    for(let i=0;i<noise.length;i++){
+      const v=Math.round(base+noise[i]*amplitude),j=i*4;
+      im.data.set([v,v,v,255],j)
+    }
+    cx.putImageData(im,0,0);
+    document.documentElement.style.setProperty('--stone-'+name,'url('+c.toDataURL()+')');
+  }
+  document.addEventListener('keydown',e=>{if(['Tab','Enter',' ','ArrowUp','ArrowDown'].includes(e.key))document.documentElement.classList.add('keyboard')},true);
+  document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard'),true);
+})();
+</script>
+</body></html>
