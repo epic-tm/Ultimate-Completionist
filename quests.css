@@ -97,7 +97,7 @@ html,body,#menuScene,#quests{overflow:hidden;overscroll-behavior:none}
 }
 @media(max-width:360px){.qLine{font-size:14px}#quests .daily{gap:5px}.task .decks span{font-size:13px}}
 nav a,nav button,#quests button{image-rendering:pixelated}
-nav a,nav button:not(:disabled),#quests button:not(.task):not(#qSync):not(#qMap button):not(:active){box-shadow:inset 2px 2px #ffffff87,inset -2px -4px #0008}
+
 nav a[data-remaining]:not([data-remaining=""]):before{content:attr(data-remaining);position:absolute;right:9px;color:white;background:#202020;padding:1px 5px}
 .dailyWrap{display:grid;grid-template-columns:minmax(0,1fr) 50px;align-items:center;background:#303030;border-bottom:2px solid #111;padding-right:4px}
 #quests .dailyWrap .daily{border:0;gap:7px;min-width:0;padding:9px 6px}

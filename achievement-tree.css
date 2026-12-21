@@ -70,5 +70,6 @@ dialog button[hidden]{display:none}
  footer{padding:4px 10px;min-height:43px}footer button{min-height:32px;padding:4px 10px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-footer button,#controls button,#domains button,dialog button{background:#353535;border:2px solid #656565;box-shadow:none}
-#domains button[aria-selected=true]{background:#454545;box-shadow:none;outline-color:#ddd}
+footer button,#controls button,#domains button,dialog button{background:#777;border:2px solid #060606;box-shadow:inset 2px 2px #bcbcbc,inset -2px -4px #404040;text-shadow:2px 2px #282828;color:white}
+#domains button[aria-selected=true]{background:#505050;box-shadow:inset 2px 3px #303030,inset -2px -2px #888;outline-color:white}
+@media(min-width:850px){body,.node span,#count{font-size:20px}}

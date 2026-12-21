@@ -32,43 +32,87 @@
 @media(max-width:450px){#profile{font-size:16px}#profile header{grid-template-columns:60px 1fr 60px}#profile small{font-size:14px}#profile .qPanel{padding:14px 10px}#identity img{width:56px;height:56px}}
 @media(max-height:500px){#profile header{margin-bottom:4px}#profile svg{max-height:240px}}
 
-/* Flat menu actions, tabs and dialog controls. */
+/* Solid faces with a one-pixel highlight and deeper bottom edge. */
 nav a,nav button:disabled,#profile button:not(.domain):not(:where(#pHeat button)),#quests button:not(.task):not(:where(#qSync,#qMap button)){
- background:#3a3a3a;border:2px solid #656565;box-shadow:none;padding-block:5px;color:#fafafa;
+ --face:#777;--light:#bcbcbc;--shade:#404040;
+ background:var(--face);border:2px solid #050505;box-shadow:inset 2px 2px var(--light),inset -2px -4px var(--shade);
+ color:#fff;text-shadow:2px 2px #292929;padding-block:4px 6px
 }
-nav button:disabled,#profile #pTabs button[aria-pressed=false],#quests #qTabs button[aria-pressed=false]{
- background:#202020;border-color:#393939;color:#aaa;box-shadow:none
+nav button:disabled{--face:#414141;--light:#5b5b5b;--shade:#242424;color:#aaa}
+#profile #pTabs button[aria-pressed=true],#quests #qTabs button[aria-pressed=true],#profile .pLine button[aria-pressed=true]{
+ background:#494949;box-shadow:inset 2px 3px #303030,inset -2px -2px #888;outline:2px solid white;outline-offset:-2px
 }
-#profile #pTabs button[aria-pressed=true],#quests #qTabs button[aria-pressed=true]{background:#454545;border-color:#ddd}
 nav a:active,#profile button:active,#quests button:active{filter:brightness(.85)}
-nav a .pixel-title,nav a:active .pixel-title{margin:0;translate:none}
 nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
-.uiGlyph{width:16px;height:16px;flex:none;pointer-events:none;filter:drop-shadow(2px 2px #151515)}
+.uiGlyph{width:16px;height:16px;flex:none;pointer-events:none;filter:drop-shadow(2px 2px #292929)}
 #profile #pTabs .uiGlyph{width:16px;height:16px;margin:0}
 #profile #pTabs button,#quests #qTabs button{display:flex;align-items:center;justify-content:center;gap:10px}
-#profile .domain{background:#2c2c2c;border-bottom:2px solid #1c1c1c}
-#profile .radar h3{text-align:center}
-.pStreaks{margin-block:12px}
+#profile{font-size:20px;background:#07070999;font-synthesis:none}
+#profile section{padding-block:2dvh;gap:10px}
+#profile header{margin:0}
+#profile .qPanel{background:transparent;border:0;box-shadow:none;padding:0}
+#pScroll{padding:3px}
+#pScroll:not(.overview){background:#141416;padding:15px;border:2px solid #363638}
+#pScroll.overview{display:grid;grid-template-columns:100%;gap:12px;align-content:start}
+.overview #pContent{display:contents}
+.overview :is(#identity,.pGrid,.domainList,.radar,.pStreaks){
+ background:#141416;border:2px solid #030303;box-shadow:inset 2px 2px #2e2e31,inset -2px -2px #0e0e10;margin:0
+}
+#identity{padding:14px;gap:20px;font-size:40px}
+#identity img{width:80px;height:80px;background:black;border:6px solid #ccc;box-shadow:-2px -2px white,2px 2px #686868}
+#profile small{color:#bababc;text-shadow:2px 2px #111}
+.overview .pGrid,.overview .pStreaks{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:14px 0}
+.overview .pGrid>div,.overview .pLine{background:none;border:0;text-align:center;padding:0 3px}
+.overview .pGrid>div+div,.overview .pLine+.pLine{border-left:2px solid #353538}
+.overview .pGrid>div:nth-child(2){color:#ffb21a;text-shadow:2px 2px #543600}
+#profile .overview h3{margin:0;padding:10px 14px;border-bottom:2px solid #39393b;font-size:20px;box-shadow:0 2px black}
+#profile .domainList,#profile .radar{display:flex;flex-direction:column}
+#profile .domain{width:auto;flex:1;background:#0c0c0e;margin:4px 10px 0;border:none;padding:9px 12px}
+#profile .domain:first-of-type{margin-top:12px}
+#profile .domain:last-child{margin-bottom:10px}
+#profile .domain i{background:#303033;height:8px;box-shadow:0 2px #020202}
+#profile .radar svg{width:95%;margin:auto;padding:12px 0;max-height:340px}
+.overview .pLine{flex-direction:column-reverse;color:#bbb;font-size:16px;gap:3px}
+.overview .pLine span{color:white;font-size:20px}
+.overview #pContent>small{text-align:center;padding:0 6px 6px}
 @media(max-width:500px){
+ #profile{font-size:16px}
  #profile #pTabs button{font-size:16px;gap:5px;padding-inline:1px}
  #profile #pTabs .uiGlyph{width:13px;height:13px}
+ #identity{font-size:30px}
+ #profile small,.overview .pLine{font-size:14px}
+ .overview .pLine span{font-size:16px}
+ #pScroll.overview{gap:7px}
 }
-@media(max-width:365px){#profile #pTabs .uiGlyph{display:none}}
+@media(max-width:365px){#profile #pTabs .uiGlyph{display:none}nav button:disabled{font-size:16px}}
 @media(min-width:850px){
- #profile section{width:min(90vw,1140px);max-height:1000px;margin:auto}
- #profile{display:grid;grid-template-rows:minmax(0,1fr);place-items:center}
- #profile .qPanel{padding:clamp(20px,2.4vw,36px)}
- #pScroll.overview{display:grid;grid-template-columns:1fr 1.05fr;column-gap:3%;align-items:center;align-content:center;align-content:safe center;flex:1}
- .overview #pContent{display:contents}
- .overview #identity,.overview .pGrid,.overview .domainList{grid-column:1}
- .overview #identity{grid-row:1}
- .overview .pGrid{grid-row:2;margin-bottom:16px}
- .overview .domainList{grid-row:3}
- .overview .radar{grid-column:2;grid-row:1/4;align-self:stretch;background:#191919;display:flex;flex-direction:column;justify-content:center}
- #profile .radar svg{width:100%;max-height:42dvh}
- .overview .pStreaks{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
- .overview .pLine{background:#292929}
- .overview #pContent>small{grid-column:1/-1;text-align:center}
- #pScroll:not(.overview) #identity{margin-bottom:20px}
+ #profile section{width:min(94vw,1280px);gap:14px}
+ #profile h1{font-size:30px}
+ #pScroll.overview{grid-template-columns:1fr 1fr;gap:16px}
+ #identity{font-size:clamp(40px,4vw,60px);padding:20px 24px;gap:30px}
+ #identity img{width:104px;height:104px;border-width:8px}
+ #profile small,.overview .pLine{font-size:20px}
+ .overview .pGrid{align-items:center}
+ .overview .pGrid>div,.overview .pLine span{font-size:30px}
+ .overview .pGrid small{margin-top:6px;text-shadow:2px 2px #111}
+ .overview .domainList{grid-column:1;grid-row:2}
+ .overview .radar{grid-column:2;grid-row:2}
+ #profile .radar svg{max-height:clamp(250px,36dvh,410px)}
+ #profile .domain{margin-inline:14px;padding:10px 16px;gap:14px}
+ .overview .pStreaks,.overview #pContent>small{grid-column:1/-1}
+ #profile .overview #pContent>small{font-size:16px}
  .pRecord{display:inline-flex;width:49%;margin-right:1%;vertical-align:top}
+ #pScroll:not(.overview) #identity{margin-bottom:16px}
 }
+@media(min-width:850px) and (max-height:800px){
+ #profile section,#pScroll.overview{gap:8px}
+ #identity{font-size:40px;padding:12px 18px}
+ #identity img{width:76px;height:76px}
+ .overview .pStreaks{padding-block:8px}
+ #profile .domain{padding-block:6px}
+}
+@media(min-width:850px) and (max-width:1070px){
+ #profile .pGrid small,#profile .pStreaks .pLine{font-size:16px}
+ .overview .pGrid>div{font-size:20px}
+}
+@media(max-width:365px){#profile .pGrid small{font-size:12px}}

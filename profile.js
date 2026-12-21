@@ -34,6 +34,7 @@
    if(Date.parse(now)-last>86400000)run=0;
    return {days,run,best,perfect,rate:total?Math.round(100*hits/total)+'%':'-'};
  }
+ const duration=n=>n+(n===1?' day':' days');
  function overview(data){
    const domains=categories.map(({id,name})=>{
      let saved=[];
@@ -55,6 +56,7 @@
    add('h3','Domain mastery','',radar);
    radar.append(svg);
    const domainList=add('div','','domainList');
+   add('h3','Achievements by domain','',domainList);
    for(const x of domains){
      const b=add('button',x.name,'domain',domainList);
      add('b','','',add('i','','',b)).style.width=x.ratio*100+'%';
@@ -63,10 +65,10 @@
    }
    const a=activity(data,'Dailies');
    const streaks=add('div','','pStreaks');
-   for(const [label,value] of [['Perfect days',a.perfect],['Current streak',a.run+' days'],['Best streak',a.best+' days']]){
+   for(const [label,value] of [['Perfect days',a.perfect],['Current streak',duration(a.run)],['Best streak',duration(a.best)]]){
      add('span',value,'',add('div',label,'pLine',streaks));
    }
-   add('small','Achievement totals include the current sample trees on this device. Global ranking is pending rarity data.');
+   add('small','Totals include sample achievements. Global ranking needs more player data.');
  }
  function records(data){
    const entries=Object.values(data.records||{});
@@ -87,7 +89,7 @@
  }
  function historyView(data){
    const a=activity(data,filter);
-   grid([['Perfect days',a.perfect],['Best streak',a.best+' days'],['Completion',a.rate]]);
+   grid([['Perfect days',a.perfect],['Best streak',duration(a.best)],['Completion',a.rate]]);
    const controls=add('div','','pLine');
    for(const name of ['Dailies','Schedule']){
      const b=add('button',name,'',controls);b.setAttribute('aria-pressed',filter===name);b.onclick=()=>{filter=name;render()};
@@ -110,7 +112,7 @@
    add('h3','Daily streaks');
    const latest=[...a.days.keys()].pop();
    for(const n of data.plans?.[latest]?.Dailies||[]){
-     const s=questStats(data,n,today());line(n,s.streak+' days / Best '+s.best);
+     const s=questStats(data,n,today());line(n,duration(s.streak)+' / Best '+s.best);
    }
    if(!latest)add('small','Open Quests to start tracking.');
  }
