@@ -42,7 +42,7 @@
         if(!out.plans[date]||base.plans?.[date])out.plans[date]=plan;
       }
     }
-    for(const field of ['imports','results']){
+    for(const field of ['imports','results','records']){
       for(const [k,v] of Object.entries(local[field]||{})){
         if(!equal(base[field]?.[k],v)){
           out[field]??={};out[field][k]=v;

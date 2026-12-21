@@ -45,7 +45,13 @@
   read();
   window.questStore={
     deviceKey,
-    select(next){record.close();dialog.close();key=next;data={history:{},custom:{}};read();refresh()},
+    snapshot:()=>structuredClone(data),
+    addRecord(entry){
+      data.records??={};
+      data.records[crypto.randomUUID()]=entry;
+      save();
+    },
+    select(next){document.getElementById("pEdit")?.close();record.close();dialog.close();key=next;data={history:{},custom:{}};read();refresh()},
     reload(){read();refresh();edit()}
   };
   let view=day;
@@ -227,6 +233,7 @@
   function refresh(){
     if(day!==today()){day=today();view=day;record.close();dialog.close();get('Scroll').scrollTop=0}
     render();
+    window.updateProfile?.();
   }
   window.refreshQuests=()=>{view=day;get('Scroll').scrollTop=0;refresh()};
   root.addEventListener('click',e=>{if(e.target.closest('button'))playClick()});

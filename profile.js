@@ -1,0 +1,130 @@
+(()=>{
+ const root=document.querySelector('#profile'),body=root.querySelector('#pContent'),scroll=root.querySelector('#pScroll');
+ const tabs=[...root.querySelector('#pTabs').children],dialog=root.querySelector('dialog'),form=dialog.querySelector('form');
+ const [value,date]=form.querySelectorAll('input');
+ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Dublin'}).format(new Date());
+ let tab=0,metric,filter='Dailies';
+ const metrics=[['Chess rapid','Elo'],['VO2 max','ml/kg/min'],['5 km','seconds',true],['Pi recall','digits'],['3x3 cube','seconds',true],['Typing speed','WPM']];
+ function add(tag,txt='',cls='',parent=body){
+   const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el;
+ }
+ function grid(items){
+   const panel=add('div','','pGrid');
+   for(const [label,result] of items)add('small',label,'',add('div',result,'',panel));
+ }
+ function line(label,result){
+   const row=add('div',label,'pLine');add('span',result,'',row);
+ }
+ function activity(data,type){
+   const days=new Map();
+   let run=0,best=0,last,perfect=0,hits=0,total=0;
+   const now=today();
+   for(const d of Object.keys(data.plans||{}).sort()){
+     if(d>now)continue;
+     const plan=data.plans[d],done=n=>data.history[d]?.includes(n.toLowerCase());
+     const items=plan[type];
+     if(!items?.length)continue;
+     const n=items.filter(x=>type==='Schedule'&&x==='Dailies'?plan.Dailies.every(done):done(x)).length;
+     days.set(d,[n,items.length]);hits+=n;total+=items.length;
+     if(d===now&&n<items.length)continue;
+     run=n===items.length?(Date.parse(d)-last===86400000?run+1:1):0;
+     if(run)perfect++;
+     best=Math.max(best,run);last=Date.parse(d);
+   }
+   if(Date.parse(now)-last>86400000)run=0;
+   return {days,run,best,perfect,rate:total?Math.round(100*hits/total)+'%':'-'};
+ }
+ function overview(data){
+   const domains=categories.map(({id,name})=>{
+     let saved=[];
+     try{saved=JSON.parse(localStorage.getItem(id==='intellectual'?'uc-intellectual-v1':'uc-sample-tree-v1:'+id))||[]}catch{}
+     const n=trees[id].filter(item=>Array.isArray(saved)&&saved.includes(item.id)).length;
+     return {id,name,n,total:trees[id].length,ratio:n/trees[id].length};
+   });
+   const total=domains.reduce((s,x)=>s+x.total,0),earned=domains.reduce((s,x)=>s+x.n,0);
+   grid([['Achievements',earned+' / '+total],['Completion',Math.round(100*earned/total)+'%'],['Global standing','Unrated']]);
+   const point=(i,r)=>{const a=i*2*Math.PI/domains.length;return [180+Math.sin(a)*86*r,124-Math.cos(a)*86*r]};
+   const points=r=>domains.map((x,i)=>point(i,r??x.ratio).join(',')).join(' ');
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.setAttribute('viewBox','0 0 360 238');svg.setAttribute('role','img');svg.setAttribute('aria-label','Achievement completion by domain');
+   svg.innerHTML=[.2,.4,.6,.8,1].map(r=>'<polygon fill="none" stroke="#595959" points="'+points(r)+'"/>').join('')+
+    domains.map((x,i)=>{const [a,b]=point(i,1.42);return '<path d="M180 124 L'+point(i,1).join(' ')+'" stroke="#555"/><text fill="#eee" font-size="15" text-anchor="middle" x="'+a+'" y="'+(b+13)+'">'+x.name+'</text>'}).join('')+
+    '<polygon points="'+points()+'" stroke="white" stroke-width="2" fill="white" fill-opacity=".16"/>'+
+    domains.map((x,i)=>{const [a,b]=point(i,x.ratio);return '<rect x="'+(a-3)+'" y="'+(b-3)+'" width="6" height="6" fill="white"/>'}).join('');
+   body.append(svg);
+   for(const x of domains){
+     const b=add('button',x.name,'domain');
+     add('b','','',add('i','','',b)).style.width=x.ratio*100+'%';
+     add('span',x.n+' / '+x.total,'',b);
+     b.onclick=()=>{document.querySelector('#chart').contentWindow.select(x.id);openChart()};
+   }
+   const a=activity(data,'Dailies');
+   line('Perfect days',a.perfect);line('Current streak',a.run+' days');line('Best streak',a.best+' days');
+   add('small','Achievement totals include the current sample trees on this device. Global ranking is pending rarity data.');
+ }
+ function records(data){
+   const entries=Object.values(data.records||{});
+   metrics.forEach(([title,unit,low],i)=>{
+     const rows=entries.filter(r=>r.metric===i).sort((a,b)=>low?a.value-b.value:b.value-a.value);
+     const row=add('div','','pRecord'),name=add('div',title,'',row);
+     add('small',rows.length?rows[0].value+' '+unit+' / '+rows[0].date:'No result yet','',name);
+     add('button','Add','',row).onclick=()=>{
+       metric=i;dialog.querySelector('h2').textContent=title+' ('+unit+')';
+       value.value='';value.step=[0,3].includes(i)?'1':'any';value.min=[0,3].includes(i)?'1':'0.001';
+       date.max=date.value=today();dialog.showModal();
+     };
+   });
+   if(entries.length)add('h3','History');
+   for(const r of entries.sort((a,b)=>b.date.localeCompare(a.date))){
+     if(metrics[r.metric])line(r.date+' / '+metrics[r.metric][0],r.value+' '+metrics[r.metric][1]);
+   }
+ }
+ function historyView(data){
+   const a=activity(data,filter);
+   grid([['Perfect days',a.perfect],['Best streak',a.best+' days'],['Completion',a.rate]]);
+   const controls=add('div','','pLine');
+   for(const name of ['Dailies','Schedule']){
+     const b=add('button',name,'',controls);b.setAttribute('aria-pressed',filter===name);b.onclick=()=>{filter=name;render()};
+   }
+   add('h3','Past year');
+   const heat=add('div'); 
+   heat.id='pHeat';
+   const detail=add('small'),end=Date.parse(today()),pad=(7-new Date(end).getUTCDay())%7;
+   for(let i=370;i>=0;i--){
+     const key=new Date(end+(pad-i)*86400000).toISOString().slice(0,10),r=a.days.get(key);
+     const b=add('button','','',heat);
+     b.disabled=i<pad||i>=pad+365;
+     const shade=!r?25:Math.round(58+197*r[0]/r[1]);
+     b.style.background=b.disabled?'transparent':'rgb('+[shade,shade,shade]+')';
+     b.title=key+' / '+(r?r.join(' of ')+' completed':'No recorded plan');
+     b.setAttribute('aria-label',b.title);
+     b.onclick=()=>detail.textContent=b.title;
+     if(i===pad)b.onclick();
+   }
+   add('h3','Daily streaks');
+   const latest=[...a.days.keys()].pop();
+   for(const n of data.plans?.[latest]?.Dailies||[]){
+     const s=questStats(data,n,today());line(n,s.streak+' days / Best '+s.best);
+   }
+   if(!latest)add('small','Open Quests to start tracking.');
+ }
+ function render(){
+   const data=questStore.snapshot();
+   tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));
+   body.replaceChildren();[overview,records,historyView][tab](data);
+ }
+ form.onsubmit=e=>{
+   e.preventDefault();
+   if(value.valueAsNumber<=0)return;
+   questStore.addRecord({metric,value:value.valueAsNumber,date:date.value});
+   dialog.close();render();
+ };
+ form.querySelector('[type=button]').onclick=()=>dialog.close();
+ tabs.forEach((b,i)=>b.onclick=()=>{tab=i;render();scroll.scrollTop=0});
+ root.querySelector('#pBack').onclick=()=>returnToMenu();
+ root.onclick=e=>{if(e.target.closest('button'))playClick()};
+ root.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open)returnToMenu()};
+ window.addEventListener('popstate',()=>dialog.close());
+ window.refreshProfile=()=>tabs[0].onclick();
+ window.updateProfile=()=>{if(!root.inert)render()};
+})();
