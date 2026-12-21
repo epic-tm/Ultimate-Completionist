@@ -3,15 +3,16 @@
 (() => {
   const menu=document.getElementById('menuScene'), chart=document.getElementById('chart');
   const link=menu.querySelector('nav a'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const quests=document.getElementById("quests"), questLink=menu.querySelector('a[href="#quests"]');
   let ready=false, shown='menu', desired='menu', running=false, leaving=false;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-  const route=()=>location.hash==='#achievements'?'chart':'menu';
+  const route=()=>location.hash==='#achievements'?'chart':location.hash==='#quests'?'quests':'menu';
   function checkReady(){
     try{ready=typeof chart.contentWindow.returnToMenu==='function'}catch{ready=false}
-    if(route()==='chart')change('chart')
+    change(route())
   }
   chart.addEventListener('load',checkReady);
-  const scene=name=>name==='chart'?chart:menu;
+  const scene=name=>name==='chart'?chart:name==="quests"?quests:menu;
   function visible(element,yes){
     element.style.visibility=yes?'visible':'hidden';
     element.inert=!yes;element.setAttribute('aria-hidden',String(!yes));
@@ -37,6 +38,7 @@
       visible(outgoing,false);
       if(ms)await wait(55);
       if(next==='menu')refreshSplash();
+      else if(next==="quests")refreshQuests();
       else try{chart.contentWindow.refreshProgress()}catch{}
       visible(incoming,true);incoming.inert=true;
       gateway.travel(false);
@@ -44,7 +46,8 @@
       incoming.inert=false;
       shown=next;
       if(next==='chart'){gateway.active(false);chart.focus()}
-      else link.focus({preventScroll:true});
+      else if(next==="quests")document.getElementById("qBack").focus({preventScroll:true});
+      else (outgoing===quests?questLink:link).focus({preventScroll:true});
     }finally{
       running=false;
       if(!leaving&&desired!==shown)change(desired);
@@ -52,10 +55,11 @@
   }
   function navigate(next){
     if(next===desired)return;
-    history.pushState({scene:next},'',next==='chart'?'#achievements':location.pathname+location.search);
+    history.pushState({scene:next},'',next==='chart'?'#achievements':next==='quests'?'#quests':location.pathname+location.search);
     change(next);
   }
   // Keep the normal link available for modifier-clicks and standalone navigation.
+  window.openQuests=()=>navigate("quests");
   window.openChart=()=>navigate('chart');
   window.returnToMenu=()=>navigate('menu');
   addEventListener('popstate',()=>change(route()));

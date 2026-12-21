@@ -1,0 +1,50 @@
+nav a:after{inset:-3px -2px}
+#quests{position:fixed;inset:0;visibility:hidden;opacity:0;overflow:auto;background:#0007;text-shadow:2px 2px #111;font:20px/1.2 Epic,monospace}
+#quests *{box-sizing:border-box}
+#quests section{width:min(94%,580px);margin:auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:clamp(14px,4vh,44px) 0}
+#quests button{cursor:pointer;touch-action:manipulation;aspect-ratio:auto;font:inherit;min-height:44px;background:#737373 var(--stone-normal) repeat 0 0/192px 48px;box-shadow:inset 2px 2px #ffffff65,inset -2px -4px #0006;text-shadow:2px 2px #252525;padding:4px 6px 6px;color:#eee;white-space:normal}
+#quests button:before{display:none}
+#quests header,#qPresets,#qTabs{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:6px}
+#quests header{grid-template-columns:76px 1fr 76px;margin-bottom:20px}
+#qEdit{width:46px;justify-self:end}
+#quests h1,#quests h2{font-weight:normal;text-align:center;margin:0;font-size:36px;text-shadow:3px 3px #444}
+#qTabs{grid-template-columns:1fr 1fr;gap:4px}
+#quests button[aria-pressed=false]{background-image:var(--stone-locked);color:#bbb}
+#quests button[aria-pressed=true]{color:white;box-shadow:inset 2px 2px #ddd,inset -2px -4px #0006}
+.qPanel,#quests dialog{background:#202020;border:2px solid black;box-shadow:inset 3px 3px #777,inset -3px -3px #404040,0 4px #000;padding:20px;color:white}
+.qLine{display:flex;justify-content:space-between;font-size:18px}
+#qBar{display:flex;gap:2px;background:black;border:2px solid black;margin:10px 0 14px}
+#qBar i{flex:1;background:#474747;height:9px;box-shadow:inset 0 2px #0005}
+#qBar .filled{background:#eee;box-shadow:inset 0 -3px #aaa}
+#qPresets{margin-bottom:10px;font-size:18px}
+#qPresets[hidden]{display:none}
+#quests .task{display:flex;text-align:left;justify-content:start;gap:14px;background:#303030;border:0;border-bottom:2px solid #151515;box-shadow:inset 0 2px #ffffff0b;min-height:48px;padding:8px 14px}
+.task b{font-size:16px;font-weight:400;color:#aaa;min-width:22px}
+.task span{overflow-wrap:anywhere;flex:1}
+.task i{width:24px;height:24px;flex:none;border:2px solid #111;background:#191919;box-shadow:0 2px #555,inset 2px 2px #0006}
+.task[aria-checked=true] i:after{content:'';display:block;width:20px;height:20px;background:white;clip-path:polygon(0 40%,20% 40%,20% 60%,40% 60%,40% 40%,60% 40%,60% 20%,80% 20%,80% 0,100% 0,100% 40%,80% 40%,80% 60%,60% 60%,60% 80%,40% 80%,40% 100%,20% 100%,20% 80%,0 80%)}
+.task[aria-checked=true] span{color:#aaa;text-decoration:line-through}
+.task small{display:flex;gap:3px;margin-top:7px}
+.task em{width:11px;height:7px;background:#555}
+.task em:last-child{outline:1px solid #aaa}
+.task .hit{background:white}
+.task strong{display:flex;align-items:center;gap:5px;font-weight:400}
+.task svg{fill:currentColor;filter:drop-shadow(2px 2px #111);flex:none}
+#quests .daily{min-height:72px}
+#qNote,#qWarning{font-size:16px;color:#bbb;text-align:center;margin-top:16px}
+#qWarning:empty{display:none}
+#quests dialog{width:min(92vw,420px)}
+#quests dialog::backdrop{background:#000b}
+#quests form,#qCustom{display:grid;gap:10px}
+#quests h2{font-size:24px}
+#quests input{font:inherit;color:white;background:#111;border:2px solid #888;padding:10px;width:100%;min-width:0}
+#qCustom>div{display:grid;grid-template-columns:1fr 90px;align-items:center;overflow-wrap:anywhere}
+@media(hover:hover){#quests button:hover{outline:2px solid white;outline-offset:-2px;filter:brightness(1.15)}}
+#quests button:active{filter:brightness(.85)}
+#quests button:focus-visible{outline:2px solid white;outline-offset:-2px}
+@media(max-width:480px){
+ #quests{font-size:18px}.qPanel{padding:14px 10px}
+ #quests .task{gap:8px;padding:8px}
+ #qPresets,.qLine,#qNote{font-size:16px}
+ #quests header{margin-bottom:12px}
+}
