@@ -116,7 +116,7 @@ nav a:active .pixel-title{translate:0 2px}
 @media(max-width:360px){nav{gap:7px;--unit:2px}nav button:before{left:7px}nav button:nth-last-child(-n+2){padding-left:15px}}
 @media(max-height:540px) and (orientation:landscape){nav{gap:5px}}
 </style>
-<link rel="stylesheet" href="quests.css?v=042"><script src="click.js"></script></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
+<link rel="stylesheet" href="quests.css?v=043"><script src="click.js"></script></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
 function splashFor(day){
  const specials={
   '1-1':'A new chapter begins!',
@@ -136,7 +136,7 @@ function refreshSplash(){
 }
 refreshSplash()
 addEventListener('pageshow',e=>{if(e.persisted)refreshSplash()})
-</script><nav aria-label="Main menu"><a href="achievements.html">Achievements</a><a href="#quests">Quests</a><button disabled>Player Profile</button><button disabled>Handbook</button><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.4.2</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" src="achievements.html?v=042" inert aria-hidden="true"></iframe>
+</script><nav aria-label="Main menu"><a href="achievements.html">Achievements</a><a href="#quests">Quests</a><button disabled>Player Profile</button><button disabled>Handbook</button><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.4.3</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" src="achievements.html?v=042" inert aria-hidden="true"></iframe>
 <script>
 const texture=document.createElement('canvas')
 texture.width=96;texture.height=24
@@ -164,10 +164,10 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
   <button id="qSync">Device only - Sign in</button>
   <div id="qTabs"><button>Schedule</button><button>Dailies</button></div>
   <div class="qPanel">
-   <div class="qLine"><span id="qDate"></span><span id="qCount" aria-live="polite"></span></div>
+   <div class="qLine"><label class="picker"><span id="qDate"></span><input type="date" id="qCalendar" aria-label="Choose date" min="2020-01-01" max="2099-12-31"></label><button id="qToday">Today</button><span id="qCount" aria-live="polite"></span></div>
    <div id="qBar"></div>
-   <div id="qPresets"><button>School</button><button>Weekend</button><button>Minimal</button></div>
-   <div id="qList"></div>
+   
+   <div id="qScroll"><div id="qActivity" hidden><div id="qMap"></div><div class="legend">26 weeks <span>Less</span><i></i><i></i><i></i><i></i><i></i> More</div><div id="qStats"></div></div><div id="qList"></div></div>
    <div id="qNote"></div>
    <div id="qWarning" role="status"></div>
   </div>
@@ -197,7 +197,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
  <button id="dismiss">Close</button>
 </dialog>
 </main>
-<script src="quests.js?v=042"></script><script src="sync.js"></script><script src="portal.js?v=041"></script>
+<script src="quests.js?v=043"></script><script src="sync.js?v=043"></script><script src="portal.js?v=041"></script>
 <script>
 (() => {
   // All lettering is built from Epic's existing custom bitmap alphabet.

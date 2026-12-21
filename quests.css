@@ -58,3 +58,41 @@ nav a:after{inset:-3px -2px}
 #dismiss{margin-top:12px}
 #quests button:disabled{opacity:.55}
 #quests .task:not(.daily){padding-block:12px}
+html,body,#menuScene,#quests{overflow:hidden;overscroll-behavior:none}
+#quests section{height:100%;padding:clamp(6px,2dvh,22px) 0}
+.qPanel{display:flex;flex-direction:column;min-height:0;flex:1}
+#qScroll,#quests dialog{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#888 #191919}
+#qScroll{flex:1;min-height:0;overflow-x:hidden}
+#qScroll::-webkit-scrollbar{width:7px}
+#qScroll::-webkit-scrollbar-thumb{background:#777}
+.qLine{align-items:center;gap:4px}
+.picker{position:relative;padding:7px 0}
+#quests #qCalendar{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+#qCalendar::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#qDate{text-decoration:underline;text-underline-offset:4px}
+.picker:focus-within{outline:2px solid white}
+#quests #qToday{width:auto;min-height:30px;font-size:15px}
+#qBar{margin:6px 0 10px}
+#qNote{margin-top:8px}
+.decks{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.task .decks span{font-size:14px;flex:none;background:#191919;padding:3px 4px;color:#ccc;border:1px solid #555}
+#qMap{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}
+#quests #qMap button{min-height:0;aspect-ratio:1;padding:0;box-shadow:none;background:#171717;border:1px solid #383838}
+#quests #qMap button:disabled{visibility:hidden}
+#quests #qMap button[aria-current=date]{outline:1px solid white}
+.legend,#qStats{display:flex;gap:4px;align-items:center;font-size:15px;margin:8px 0;color:#ccc}
+.legend span{margin-left:auto}
+.legend i{width:10px;height:10px;background:#333}
+.legend i:nth-of-type(2){background:#555}.legend i:nth-of-type(3){background:#888}.legend i:nth-of-type(4){background:#bbb}.legend i:last-of-type{background:white}
+#qStats{justify-content:center;margin:12px 0}
+@media(max-height:560px){
+ #quests section{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;gap:3px}
+ #quests header,#quests #qSync{margin:0}
+ #quests h1{font-size:22px}
+ #quests header{grid-template-columns:56px 1fr 46px}
+ #quests #qTabs,.qPanel{grid-column:span 2}
+ #quests button{min-height:32px}
+ .qPanel{padding:7px 10px}
+ #qNote{display:none}
+}
+@media(max-width:360px){.qLine{font-size:14px}#quests .daily{gap:5px}.task .decks span{font-size:13px}}

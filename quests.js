@@ -2,13 +2,11 @@
   const root=document.getElementById('quests');
   const get=id=>document.getElementById('q'+id);
   const dialog=root.querySelector('dialog'), input=dialog.querySelector('input');
-  const tabs=[...get('Tabs').children], presets=[...get('Presets').children];
-  const routines={
-    School:['Wake up and hygiene','Stretching','School','Study','Chess practice','Running','Reading','Anki','Prepare for tomorrow'],
-    Weekend:['Wake up and hygiene','Physical training','Study','Chess practice','Reading','Anki','Creative practice'],
-    Minimal:['Wake up and hygiene','Study','Anki','Prepare for tomorrow'],
-    Dailies:['Chess puzzles','Anki','Wordle','Language lesson','Geography quiz','Drawing']
-  };
+  const tabs=[...get('Tabs').children];
+  const routine=['Wake up and hygiene','Stretching','Study','Running','Chess practice','Dailies','Reading','Creative practice','Dexterity','Prepare for tomorrow'];
+  const defaults=['Anki','Chess puzzles','Wordle','RNGdle','Language lesson','Microsoft Rewards','AniList','Discord channel change','General knowledge','Geography'];
+  const training=['Rest day','Easy run or walk','Recovery walk','Aerobic practice','Recovery walk','Easy run or walk','Longer easy walk or run'];
+  const decks=['Leaving Cert','Human Encyclopedia','Mental Skills','Languages','Practical Knowledge'];
   const art=[
     'M3 15v-3h1V9h2V7H3v1H1V5h2V3h2V1h5v2h2v2h1v7h1v3H3M6 4v1h1V4z',
     'M1 4h2v9h9v2H1zM4 1h11v11H4zM6 4v1h7V4zM6 7v1h5V7z',
@@ -24,7 +22,7 @@
   const hints={
     'Wake up and hygiene':'Brush your teeth, wash up and get ready.',
     Stretching:'Follow your mobility and posture routine.',
-    School:'Note homework and any topics to revisit.',
+    Dexterity:'Practise cubing, pen spinning, cardistry or knots.',
     Study:'Practise Leaving Cert questions and correct mistakes.',
     'Chess practice':'Solve tactics, play a game and review mistakes.',
     Running:'VO2MAXXING - Follow today’s training or recovery plan.',
@@ -50,33 +48,102 @@
     select(next){dialog.close();key=next;data={history:{},custom:{}};read();refresh()},
     reload(){read();refresh();edit()}
   };
-  const dateAt=n=>new Date(Date.parse(day)-n*86400000);
+  let view=day;
+  const dateAt=n=>new Date(Date.parse(view)-n*86400000);
   const dateKey=n=>dateAt(n).toISOString().slice(0,10);
-  const preset=()=>data.presetDay===day?data.preset:([0,6].includes(dateAt(0).getUTCDay())?'Weekend':'School');
-  const group=()=>daily?'Dailies':preset();
-  const names=()=>routines[group()].concat(data.custom[group()]||[]);
+  const group=()=>daily?'Dailies':'Schedule';
   const id=name=>name.toLowerCase();
+  const unique=items=>items.filter((n,i)=>items.findIndex(v=>id(v)===id(n))===i);
+  function plan(){
+    // Preserve user-created tasks from the previous presets.
+    const legacy=[0,6].includes(dateAt(0).getUTCDay())?'Weekend':'School';
+    const extra=['Schedule',legacy,'Minimal'].flatMap(k=>data.custom[k]||[]);
+    return {Schedule:unique([...routine,...extra]),Dailies:unique([...defaults,...(data.custom.Dailies||[])])};
+  }
+  const active=()=>view<day&&data.plans?.[view]||plan();
+  const names=()=>active()[group()];
   const done=(name,n=0)=>data.history[dateKey(n)]?.includes(id(name))||false;
+  function choose(date){
+    if(!date)return;
+    view=date;get('Scroll').scrollTop=0;render();
+  }
+  get('Calendar').onchange=e=>{if(e.target.validity.valid)choose(e.target.value)};
+  get('Today').onclick=()=>choose(day);
+  function activity(){
+    const map=get('Map');
+    map.replaceChildren();
+    const end=Date.parse(day),pad=(7-new Date(end).getUTCDay())%7;
+    const dates=Object.keys(data.plans||{}).filter(d=>d<=day).sort();
+    let run=0,best=0,total=0,required=0,last;
+    const results=new Map();
+    for(const d of dates){
+      const tasks=data.plans[d].Dailies;
+      const count=tasks.filter(n=>data.history[d]?.includes(id(n))).length;
+      results.set(d,[count,tasks.length]);
+      required+=tasks.length;total+=count;
+      if(d===day&&count<tasks.length)continue;
+      run=count===tasks.length?(Date.parse(d)-last===86400000?run+1:1):0;
+      best=Math.max(best,run);last=Date.parse(d);
+    }
+    if(end-last>86400000)run=0;
+    for(let i=181;i>=0;i--){
+      const d=new Date(end+(pad-i)*86400000).toISOString().slice(0,10);
+      const cell=document.createElement('button');
+      const result=results.get(d);
+      cell.disabled=d>day;
+      cell.title=d+' - '+(result?result.join('/'):'No recorded target');
+      cell.setAttribute('aria-label',cell.title);
+      cell.setAttribute('aria-current',d===view?'date':'false');
+      if(result)cell.style.backgroundColor=['#323232','#565656','#868686','#bbb','#fff'][result[0]===result[1]?4:Math.ceil(3*result[0]/result[1])];
+      cell.onclick=()=>choose(d);
+      map.append(cell);
+    }
+    get('Stats').textContent='Streak '+run+'   /   Best '+best+'   /   '+(required?Math.round(total/required*100)+'% complete':'No history');
+  }
   function render(){
-    const items=names(), count=items.filter(name=>done(name)).length;
+    const live=view===day;
+    const current=active();
+    if(live&&JSON.stringify(data.plans?.[day])!==JSON.stringify(current)){
+      data.plans??={};data.plans[day]=current;save();
+    }
+    const items=names(), completed=current.Dailies.filter(n=>done(n)).length;
+    const complete=n=>n==='Dailies'&&!daily?completed===current.Dailies.length:done(n);
+    const count=items.filter(complete).length;
+    get('Activity').hidden=!daily;
+    if(daily)activity();
+    get('Edit').disabled=!live;
+    get('Calendar').value=view;
+    get('Today').hidden=live;
     tabs.forEach((b,i)=>b.setAttribute('aria-pressed',Boolean(i)===daily));
-    get('Presets').hidden=daily;
-    presets.forEach(b=>b.setAttribute('aria-pressed',b.textContent===preset()));
-    get('Date').textContent=dateAt(0).toLocaleDateString('en-IE',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'});
+    get('Date').textContent=dateAt(0).toLocaleDateString('en-IE',{timeZone:'UTC',day:'numeric',month:'short',year:'2-digit'});
     get('Count').textContent=count+' / '+items.length+' complete';
     get('Bar').innerHTML='<i class="filled"></i>'.repeat(count)+'<i></i>'.repeat(items.length-count);
-    get('Note').textContent=daily?'Last 7 days, ending today - Streak in days':'Resets at midnight in Dublin';
+    get('Note').textContent=!live?(view>day?'Preview only':data.plans?.[view]?'History':'Earlier check-ins shown on current list'):daily?'Last 7 days, ending today - Streak in days':'Resets at midnight in Dublin';
     const list=get('List');
     list.replaceChildren();
     items.forEach((name,index)=>{
       const row=document.createElement('button');
       row.className=daily?'task daily':'task';
       row.setAttribute('role','checkbox');
-      row.setAttribute('aria-checked',done(name));
-      row.innerHTML=(daily?icon(art[index]||art[1],28):'<b aria-hidden="true">'+String(index+1).padStart(2,'0')+'</b>')+'<span></span>';
+      row.setAttribute('aria-checked',complete(name));
+      row.disabled=!live;
+      row.innerHTML=(daily?icon(art[[1,0,2,5,3,2,1,3,1,4][index]]||art[1],28):'<b aria-hidden="true">'+String(index+1).padStart(2,'0')+'</b>')+'<span></span>';
       const label=row.querySelector('span');
       label.textContent=name;
-      const hint=data.instructions?.[group()]?.[name]??hints[name];
+      const bundle=!daily&&name==='Dailies';
+      const hint=bundle?completed+' / '+current.Dailies.length+' complete - Open list':
+        name==='Running'?training[dateAt(0).getUTCDay()]:
+        data.instructions?.[group()]?.[name]??data.instructions?.School?.[name]??data.instructions?.Weekend?.[name]??data.instructions?.Minimal?.[name]??hints[name];
+      if(name==='Running')label.textContent='VO2MAXXING';
+      if(name==='Study')label.textContent='Leaving Cert';
+      if(name==='Anki'){
+        const deck=document.createElement('span');
+        deck.className='decks';
+        for(const title of decks){
+          const item=document.createElement('span');item.textContent=title;deck.append(item);
+        }
+        label.append(deck);
+      }
       if(!daily&&typeof hint==='string'&&hint){
         const detail=document.createElement('span');
         detail.className='detail';detail.textContent=hint;label.append(detail);
@@ -96,8 +163,12 @@
         row.setAttribute('aria-label',name+', '+streak+' day streak');
       }
       row.insertAdjacentHTML('beforeend','<i></i>');
-      row.onclick=()=>{
-        if(today()!==day){refresh();return}
+      if(bundle){
+        row.disabled=false;row.removeAttribute('role');row.removeAttribute('aria-checked');
+        row.lastChild.remove();row.insertAdjacentHTML('beforeend','<strong>›</strong>');
+        row.onclick=()=>tabs[1].onclick();
+      }else row.onclick=()=>{
+        if(today()!==day||view!==day){refresh();return}
         const checked=new Set(data.history[day]);
         if(checked.has(id(name)))checked.delete(id(name));else checked.add(id(name));
         data.history[day]=[...checked];
@@ -107,22 +178,24 @@
     });
   }
   function refresh(){
-    if(day!==today()){day=today();dialog.close()}
+    if(day!==today()){day=today();view=day;dialog.close();get('Scroll').scrollTop=0}
     render();
   }
-  window.refreshQuests=refresh;
+  window.refreshQuests=()=>{view=day;get('Scroll').scrollTop=0;refresh()};
   root.addEventListener('click',e=>{if(e.target.closest('button'))playClick()});
-  tabs.forEach((b,i)=>b.onclick=()=>{daily=Boolean(i);refresh()});
-  presets.forEach(b=>b.onclick=()=>{data.preset=b.textContent;data.presetDay=today();save();refresh()});
+  tabs.forEach((b,i)=>b.onclick=()=>{daily=Boolean(i);get('Scroll').scrollTop=0;refresh()});
   function edit(){
     get('Heading').textContent=group()+' quests';
     get('Custom').replaceChildren();
-    for(const name of data.custom[group()]||[]){
+    const groups=daily?['Dailies']:['Schedule','School','Weekend','Minimal'];
+    for(const name of unique(groups.flatMap(g=>data.custom[g]||[]))){
       const line=document.createElement('div'), remove=document.createElement('button');
       line.textContent=name;remove.type='button';remove.textContent='Remove';
       remove.onclick=()=>{
-        data.custom[group()]=data.custom[group()].filter(item=>item!==name);
-        if(data.instructions?.[group()])delete data.instructions[group()][name];
+        for(const g of groups){
+          if(data.custom[g])data.custom[g]=data.custom[g].filter(item=>id(item)!==id(name));
+          if(data.instructions?.[g])delete data.instructions[g][name];
+        }
         save();edit();render();
       };
       line.append(remove);get('Custom').append(line);

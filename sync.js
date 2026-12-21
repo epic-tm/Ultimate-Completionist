@@ -11,7 +11,8 @@
     status.textContent=label;
     $('syncInfo').textContent=(user?user.email+' - ':'')+info;
     form.hidden=!!user;$('account').hidden=!user;
-    $('importSave').hidden=!localStorage.getItem(device);
+    const guestData=read(device);
+    $('importSave').hidden=![...Object.values(guestData.history),...Object.values(guestData.custom)].some(items=>items.length);
   }
   function guest(){show('Device only - Sign in','Sign in to sync quests across devices. Your device save stays separate until you merge it.')}
   // Apply changes since this device's last successful save to the latest remote copy.
@@ -34,9 +35,12 @@
         else delete out.instructions[g][n];
       }
     }
-    if(local.presetDay&&local.presetDay>=(remote.presetDay||'')&&
-       (base.preset!==local.preset||base.presetDay!==local.presetDay)){
-      out.presetDay=local.presetDay;out.preset=local.preset;
+    // Keep each date's original requirements when custom quests change.
+    for(const [date,plan] of Object.entries(local.plans||{})){
+      if(!equal(base.plans?.[date],plan)){
+        out.plans??={};
+        if(!out.plans[date]||base.plans?.[date])out.plans[date]=plan;
+      }
     }
     return out;
   }
