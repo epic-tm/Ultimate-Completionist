@@ -181,3 +181,22 @@ footer{border:0;min-height:48px;justify-content:space-between}
  #domainHeader .domainProgress{order:0;flex:1}
  #detail{max-height:95dvh}
 }
+#domains{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#domains button{font-size:clamp(14px,1.35vw,20px);gap:5px}
+#domains button svg{width:21px;height:21px}
+.mapHeading{position:absolute;left:8px;right:8px;display:flex;align-items:center;gap:15px;color:#ddd;font-size:22px}
+.mapHeading::after{content:'';flex:1;height:2px;background:#414146}
+.node span{font-size:17px;width:175px;white-space:normal;line-height:1.2}
+.node.path{outline:2px solid #959598;outline-offset:1px}
+.node.path.done{outline-color:var(--gold)}
+.node.path em{position:absolute;right:-11px;bottom:-6px;background:#111;border:2px solid #aaa;color:white;font:14px J;padding:3px}
+.node.path.done em{color:var(--gold);border-color:var(--gold)}
+.node.path.done::after{display:none}
+.node.path:hover,.node.path:focus-visible{outline-color:white}
+#ladder{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin-bottom:12px}
+#ladder div{padding:5px 8px;background:#101012;color:#aaa;font-size:15px}
+#ladder .reached{color:#ffd363}
+#ladder .next{color:white;outline:1px solid #aaa;outline-offset:-1px}
+@media(max-width:1100px){#domains button{flex-direction:column;height:55px;gap:3px}}
+@media(max-width:850px){#domains{display:flex;overflow-x:auto;scrollbar-width:thin}#domains button{flex:none;padding-inline:10px;min-width:84px;font-size:14px}#domainHeader>div:first-child{min-width:110px}}
+@media(max-width:380px){h1{font-size:17px}#count{font-size:12px}.listValue{font-size:11px}}

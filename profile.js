@@ -38,18 +38,16 @@
  function overview(data){
    achievementProgress.reconcile(data.records);
    const domains=categories.map(({id,name})=>{
-     const saved=achievementProgress.saved(id);
-     const n=trees[id].filter(item=>saved.has(item.id)).length;
-     return {id,name,n,total:trees[id].length,ratio:n/trees[id].length};
+     return {id,name,...achievementProgress.summary(id)};
    });
    const total=domains.reduce((s,x)=>s+x.total,0),earned=domains.reduce((s,x)=>s+x.n,0);
-   grid([['Achievements',earned+' / '+total],['Completion',Math.round(100*earned/total)+'%'],['Global standing','Unrated']]);
+   grid([['Milestones',earned+' / '+total],['Completion',Number((100*earned/total).toFixed(1))+'%'],['Player tier',achievementProgress.rank(earned/total)]]);
    const point=(i,r)=>{const a=i*2*Math.PI/domains.length;return [180+Math.sin(a)*86*r,124-Math.cos(a)*86*r]};
    const points=r=>domains.map((x,i)=>point(i,r??x.ratio).join(',')).join(' ');
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-   svg.setAttribute('viewBox','0 0 360 238');svg.setAttribute('role','img');svg.setAttribute('aria-label','Achievement completion by domain');
+   svg.setAttribute('viewBox','0 0 360 258');svg.setAttribute('role','img');svg.setAttribute('aria-label','Achievement completion by domain');
    svg.innerHTML=[.2,.4,.6,.8,1].map(r=>'<polygon fill="none" stroke="#595959" points="'+points(r)+'"/>').join('')+
-    domains.map((x,i)=>{const [a,b]=point(i,1.42);return '<path d="M180 124 L'+point(i,1).join(' ')+'" stroke="#555"/><text fill="#eee" font-size="15" text-anchor="middle" x="'+a+'" y="'+(b+13)+'">'+x.name+'</text>'}).join('')+
+    domains.map((x,i)=>{const [a,b]=point(i,1.34);return '<path d="M180 124 L'+point(i,1).join(' ')+'" stroke="#555"/><text fill="#eee" font-size="15" text-anchor="middle" x="'+a+'" y="'+(b+13)+'">'+x.name+'</text>'}).join('')+
     '<polygon points="'+points()+'" stroke="white" stroke-width="2" fill="white" fill-opacity=".16"/>'+
     domains.map((x,i)=>{const [a,b]=point(i,x.ratio);return '<rect x="'+(a-3)+'" y="'+(b-3)+'" width="6" height="6" fill="white"/>'}).join('');
    const radar=add('div','','radar');
@@ -58,7 +56,7 @@
    const domainList=add('div','','domainList');
    add('h3','Achievements by domain','',domainList);
    for(const x of domains){
-     const b=add('button',x.name,'domain',domainList);
+     const b=add('button',x.name+' '+achievementProgress.rank(x.ratio),'domain',domainList);
      add('b','','',add('i','','',b)).style.width=x.ratio*100+'%';
      add('span',x.n+' / '+x.total,'',b);
      b.onclick=()=>{document.querySelector('#chart').contentWindow.select(x.id);openChart()};
@@ -68,7 +66,7 @@
    for(const [label,value] of [['Perfect days',a.perfect],['Current streak',duration(a.run)],['Best streak',duration(a.best)]]){
      add('span',value,'',add('div',label,'pLine',streaks));
    }
-   add('small','Totals include sample achievements. Global ranking needs more player data.');
+   add('small',''+domains.reduce((sum,d)=>sum+d.finished,0)+' / 98 achievements complete · Each domain is worth 56 milestones.');
  }
  function records(data){
    const entries=Object.values(data.records||{});

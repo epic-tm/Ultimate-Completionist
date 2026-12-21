@@ -116,3 +116,6 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
  .overview .pGrid>div{font-size:20px}
 }
 @media(max-width:365px){#profile .pGrid small{font-size:12px}}
+#profile .domain{min-width:0;font-size:clamp(15px,1.45vw,20px)}
+#profile .domain i{min-width:20px}
+@media(max-width:380px){#profile .domain{padding-inline:5px;font-size:13px;gap:4px}}

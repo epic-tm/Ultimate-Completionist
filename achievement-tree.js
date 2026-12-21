@@ -9,41 +9,21 @@ try{
  if(Object.hasOwn(trees,remembered))selected=remembered;
  sound=localStorage.getItem(soundKey)!=='off';
 }catch{}
-const completion=new Map();
-const storageKey=achievementProgress.key;
-function loadProgress(){
- achievementProgress.reconcile();
- for(const {id} of categories)completion.set(id,achievementProgress.saved(id));
-}
+const {key:storageKey,roman,rank,summary,progress}=achievementProgress;
+const loadProgress=()=>achievementProgress.reconcile();
 loadProgress();
 const data=()=>trees[selected];
-const done=()=>completion.get(selected);
 const byId=id=>data().find(node=>node.id===id);
-const secret=node=>node.hidden&&!done().has(node.id)&&(node.parent===null||!done().has(node.parent));
-const status=node=>done().has(node.id)?'done':secret(node)?'secret':node.parent===null||done().has(node.parent)?'ready':'locked';
-const iconFor=node=>secret(node)?'<b class="secretIcon">?</b>':node.legacy?legacyIcon(node.id):pixelIcon(node.symbol,node.color);
-const nameFor=node=>secret(node)?'Hidden milestone':node.name;
-let current=null, listMode=false;
-// Lay out trees automatically, using leaves as rows and the depth as the column.
-// Integer positions keep the orthogonal edges and node frames aligned.
+const status=node=>progress(selected,node).complete?'done':'ready';
+const iconFor=node=>pixelIcon(artwork[node.id]||node.symbol,node.color);
+const nameFor=node=>node.name;
+let current=null,listMode=false;
 function layout(items){
- const children=new Map(items.map(n=>[n.id,[]]));
- for(const node of items)if(node.parent!==null)children.get(node.parent)?.push(node);
- const positions=new Map(),dx=184,dy=132,marginX=88,marginY=70;
- let row=0,maxDepth=0;
- function visit(node,depth){
-  maxDepth=Math.max(maxDepth,depth);
-  const kids=children.get(node.id);
-  let y;
-  if(kids.length){
-   const rows=kids.map(child=>visit(child,depth+1));
-   y=(rows[0]+rows[rows.length-1])/2;
-  }else y=row++*dy;
-  positions.set(node.id,{x:marginX+depth*dx,y:marginY+y});
-  return y;
+ const positions=new Map();
+ for(const tiered of [true,false]){
+  items.filter(n=>!!n.tracking.levels===tiered).forEach((n,i)=>positions.set(n.id,{x:91+i*182,y:tiered?95:295}));
  }
- for(const root of items.filter(n=>n.parent===null))visit(root,0);
- return{positions,width:marginX*2+maxDepth*dx,height:marginY*2+Math.max(0,row-1)*dy+28};
+ return {positions,width:1274,height:390};
 }
 let graph=layout(data()),view={x:0,y:0,scale:1},scheduled=0,needsFit=true;
 const MIN=.28,MAX=2.6;
@@ -80,20 +60,11 @@ function render(){
  world.style.width=graph.width+'px';world.style.height=graph.height+'px';
  wires.setAttribute('viewBox','0 0 '+graph.width+' '+graph.height);
  wires.replaceChildren();nodesEl.replaceChildren();
- let completed=0;
+ for(const [label,y] of [['Tiered paths',0],['Standalone challenges',200]]){
+  const title=document.createElement('div');title.className='mapHeading';title.style.top=y+'px';title.textContent=label;nodesEl.append(title);
+ }
  for(const node of data()){
-  const st=status(node),p=graph.positions.get(node.id);
-  if(st==='done')completed++;
-  if(node.parent!==null){
-   const q=graph.positions.get(node.parent),start=q.x+36,end=p.x-36,mid=(start+end)/2;
-   for(const width of [9,3]){
-    const path=document.createElementNS(ns,'path');
-    path.setAttribute('d','M'+start+' '+q.y+' H'+mid+' V'+p.y+' H'+end);
-    path.setAttribute('fill','none');path.setAttribute('stroke-width',width);
-    path.setAttribute('stroke',width===9?'#08080b':st==='done'?'#ffcf56':st==='ready'?'#d7d7dc':'#57575e');
-    wires.append(path);
-   }
-  }
+  const st=status(node),p=graph.positions.get(node.id),result=progress(selected,node);
   const button=document.createElement('button');button.type='button';
   button.className='node '+st;button.dataset.id=String(node.id);
   button.style.left=p.x+'px';button.style.top=p.y+'px';
@@ -101,15 +72,19 @@ function render(){
   button.innerHTML=iconFor(node)+'<span></span>';
   button.querySelector('span').textContent=nameFor(node);
   button.addEventListener('click',()=>{playClick();show(node.id)});
+  if(result.max===7){
+   button.classList.add('path');
+   const badge=document.createElement('em');badge.textContent=result.n?roman[result.n]:'0/7';button.append(badge);
+  }
   nodesEl.append(button);
  }
- const total=categories.reduce((sum,c)=>sum+trees[c.id].length,0);
- const earned=categories.reduce((sum,c)=>sum+trees[c.id].filter(n=>completion.get(c.id).has(n.id)).length,0);
- $('#count').textContent=earned+' / '+total+' earned';
- $('#sample').textContent=achievementCatalog.loaded?'Catalog online · sample milestones':'Sample milestones';
+ const totals=categories.map(c=>summary(c.id)),{n,total,ratio}=summary(selected);
+ const earned=totals.reduce((sum,c)=>sum+c.n,0);
+ $('#count').textContent=earned+' / 392 milestones';
+ $('#sample').textContent=totals.reduce((sum,c)=>sum+c.finished,0)+' / 98 achievements';
  $('#domainTitle').textContent=categories.find(c=>c.id===selected).name;
- $('#domainCount').textContent=completed+' / '+data().length+' complete';
- const percent=Math.round(completed/data().length*100);
+ $('#domainCount').textContent='Tier '+rank(ratio)+' · '+n+' / '+total;
+ const percent=Math.floor(100*ratio);
  $('.domainProgress').setAttribute('aria-valuenow',percent);
  $('.domainProgress i').style.width=percent+'%';
  renderList();
@@ -137,7 +112,7 @@ function updateTabs(){
 }
 function select(id){
  if(!Object.hasOwn(trees,id)||id===selected)return;
- if(dlg.open)dlg.close();current=null;
+ if(dlg.open)dlg.close();current=null;$('#milestoneList').scrollTop=0;
  selected=id;needsFit=true;try{localStorage.setItem(domainKey,id)}catch{}
  updateTabs();render();
 }
@@ -158,8 +133,8 @@ function renderList(){
   const el=document.createElement('button');el.className='listItem '+st;el.type='button';
   el.innerHTML='<span class="listIcon">'+iconFor(node)+'</span><span class="listText"><strong></strong><small></small></span><span class="listValue"></span>';
   el.querySelector('strong').textContent=nameFor(node);
-  el.querySelector('small').textContent=secret(node)?'Discover a previous milestone':node.desc;
-  el.querySelector('.listValue').textContent=st==='done'?'Earned':st==='secret'?'Hidden':st==='locked'?'Locked':Math.round(result.ratio*100)+'%';
+  el.querySelector('small').textContent=node.desc;
+  el.querySelector('.listValue').textContent=result.complete?'Earned':result.max===1?'One-off':result.n+' / 7';
   el.onclick=()=>show(node.id);list.append(el);
  }
 }
@@ -169,37 +144,47 @@ function switchView(list){
  if(!list)fit();
 }
 $('#treeView').onclick=()=>switchView(false);$('#listView').onclick=()=>switchView(true);
-function saveState(node,complete,value){
- const ok=achievementProgress.set(selected,node,complete,value);
- $('#save').textContent=ok?'Progress saved on this device':'Browser storage unavailable';
- loadProgress();render();
+function saveState(node,value){
+ if(!achievementProgress.set(selected,node,value)){$('#trackingInfo').textContent='Storage unavailable. No changes saved.';return}
+ render();show(node.id);
  try{parent.updateProfile?.()}catch{}
 }
 function show(id){
  const node=byId(id);if(!node)return;
  current=id;
- const st=status(node),hidden=secret(node),result=achievementProgress.progress(selected,node), dependent=data().some(n=>n.parent===id&&done().has(n.id));
+ const result=progress(selected,node),t=node.tracking,path=!!t.levels,st=status(node);
  $('#milestoneBody').hidden=false;$('#guideBody').hidden=true;
  $('#detailIcon').className=st;$('#detailIcon').innerHTML=iconFor(node);
- $('#status').textContent={done:'Milestone earned',locked:'Locked',secret:'Undiscovered',ready:'Milestone'}[st];
+ $('#status').textContent=result.complete?'Achievement earned':path?'Tiered path':'Standalone challenge';
  $('#status').className=st;
- $('#milestoneTitle').textContent=nameFor(node);
- $('#difficulty').textContent=hidden?'':('Difficulty '+(node.difficulty||'—'));
- $('#requirement').textContent=hidden?'Complete the preceding milestone to reveal this challenge.':node.desc;
- $('#prerequisite').textContent=st==='locked'?'Requires '+byId(node.parent).name:dependent?'Undo later completed milestones first.':'';
- $('#progressLabel').textContent=hidden?'—':Math.round(result.ratio*100)+'%';
- const ratio=hidden?0:Math.round(result.ratio*100);
+ $('#milestoneTitle').textContent=node.name;
+ $('#difficulty').textContent=path?(result.n?'Tier '+roman[result.n]+' of VII':'Seven tiers'):'One milestone';
+ $('#requirement').textContent=node.desc;
+ const labels=t.labels||t.levels?.map(x=>t.metric===2?Math.floor(x/60)+'m '+String(x%60).padStart(2,'0')+'s':String(x));
+ $('#prerequisite').textContent=path&&!result.complete?'Next · '+roman[result.n+1]+' · '+labels[result.n]+(t.lower?' or faster':''):'';
+ $('#progressLabel').textContent=result.n+' / '+result.max;
+ const ratio=Math.round(100*result.ratio);
  $('#milestoneProgress').setAttribute('aria-valuenow',ratio);$('#milestoneProgress i').style.width=ratio+'%';
  $('#milestoneProgress').classList.toggle('earned',result.complete);
- $('#trackingInfo').textContent=hidden?'':result.kind==='record'?'Best saved result: '+result.value+' / '+result.target+' '+result.unit+' · Updates from Profile records':result.kind==='counter'?result.value+' / '+result.target+' '+result.unit:'Mark complete after meeting the requirement.';
- $('#completionDate').textContent=result.complete?(result.date?'Earned '+result.date:'Earned before this update'):'';
- const form=$('#counterForm');form.hidden=hidden||st==='locked'||result.kind!=='counter'||result.complete;
- $('#counterValue').value=result.value;
- form.onsubmit=e=>{e.preventDefault();const n=$('#counterValue').valueAsNumber;if(!Number.isFinite(n)||n<0)return;saveState(node,n>=result.target,n);show(id)};
- const action=$('#action');action.hidden=hidden||st==='locked'||dependent||(result.kind==='record'&&result.met&&result.complete);
- action.textContent=st==='done'?'Undo completion':'Mark complete';
- action.onclick=()=>{if(status(node)==='locked'||secret(node)||dependent)return;saveState(node,!result.complete,result.kind==='counter'?(result.complete?0:result.target):undefined);show(id)};
- $('#guideBtn').hidden=hidden;
+ $('#trackingInfo').textContent=path?(t.kind==='record'?'Best result · ':'Recorded · ')+(result.value||'None')+(t.labels?' tiers':''):'';
+ $('#completionDate').textContent=result.date?'Earned '+result.date:'';
+ const ladder=$('#ladder');ladder.replaceChildren();ladder.hidden=!path;
+ if(path)labels.forEach((v,i)=>{
+  const row=document.createElement('div');row.className=i<result.n?'reached':i===result.n?'next':'';
+  row.textContent=roman[i+1]+' · '+v;ladder.append(row);
+ });
+ const form=$('#counterForm');form.hidden=!path;
+ const input=$('#counterValue');input.value=result.value||'';input.min=t.kind==='record'?([2,4].includes(t.metric)?0.01:1):0;input.step=[2,4].includes(t.metric)?'any':'1';input.max=t.labels?7:99999999;
+ form.querySelector('label').textContent=t.labels?'Highest tier reached (0–7)':t.kind==='record'?'Personal best · '+['Elo','VO2 max','seconds','digits','seconds','WPM'][t.metric]:'Recorded total';
+ form.onsubmit=e=>{
+  e.preventDefault();const n=input.valueAsNumber;if(!input.checkValidity()||!Number.isFinite(n))return;
+  if(t.kind==='record'&&parent.questStore){
+   parent.questStore.addRecord({metric:t.metric,value:n,date:new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Dublin'}).format(new Date())});
+   loadProgress();render();show(id);
+  }else saveState(node,n);
+ };
+ const action=$('#action');action.hidden=path;action.textContent=result.complete?'Undo completion':'Mark complete';
+ action.onclick=()=>saveState(node,Number(!result.complete));
  $('#guideBtn').onclick=()=>{
   const steps=$('#guideSteps');steps.replaceChildren();
   for(const step of node.guide||[]){const li=document.createElement('li');li.textContent=step;steps.append(li)}
@@ -303,7 +288,7 @@ function refreshProgress(){
  loadProgress();try{sound=localStorage.getItem(soundKey)!=='off'}catch{}
  label();render();if(dlg.open&&current!==null)show(current);achievementCatalog.refresh();
 }
-window.addEventListener('storage',e=>{if(e.key===achievementProgress.metaKey||e.key===soundKey||categories.some(c=>storageKey(c.id)===e.key))refreshProgress()});
+window.addEventListener('storage',e=>{if(e.key===soundKey||categories.some(c=>storageKey(c.id)===e.key))refreshProgress()});
 dlg.addEventListener('cancel',()=>playClick());
 document.addEventListener('click',e=>{
  const button=e.target.closest('button');
@@ -312,6 +297,6 @@ document.addEventListener('click',e=>{
  if(button.id==='return'){playClick();returnToMenu();return}
  playClick();
 },true);
-tabs();label();render();
+tabs();label();render();switchView(matchMedia("(max-width:999px)").matches);
 window.addEventListener('achievementcatalog',()=>{loadProgress();render();if(dlg.open&&current!==null){if(byId(current))show(current);else dlg.close()}});
 achievementCatalog.refresh();

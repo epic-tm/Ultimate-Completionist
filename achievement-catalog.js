@@ -1,17 +1,20 @@
 // Published definitions only. The client cannot change catalog rows.
 const achievementCatalog=(()=>{
- const endpoint='https://dxelvzanfkecqmwywlis.supabase.co'+'/rest/v1/achievement_catalog?select=domain,entries';
+ const endpoint='https://dxelvzanfkecqmwywlis.supabase.co'+'/rest/v1/achievement_core?select=domain,entries';
  const key='sb_publishable_sYQwqszgirLj8nBoy8lsuA_Pnzd68Kc';
  let loaded=false;
- const cacheKey="uc-achievement-catalog-v060";
+ const cacheKey="uc-achievement-catalog-v070";
  const valid=(domain,items)=>{
-  if(!Array.isArray(items)||!items.length||items.length>250)return false;
+  if(!Array.isArray(items)||items.length!==14||items.filter(n=>n.tracking?.kind==="manual").length!==7)return false;
   const ids=new Map();
   for(const n of items){
    if(!n||!['string','number'].includes(typeof n.id)||ids.has(n.id)||typeof n.name!=='string'||typeof n.desc!=='string'||!['manual','counter','record'].includes(n.tracking?.kind)||!Array.isArray(n.guide)||!n.guide.every(g=>typeof g==='string'))return false;
    if(n.tracking.kind!=='manual'&&(!Number.isFinite(n.tracking.goal)||n.tracking.goal<=0))return false;
    if(n.tracking.kind==='record'&&(!Number.isInteger(n.tracking.metric)||n.tracking.metric<0||n.tracking.metric>5))return false;
-   if(n.legacy&&(!Number.isInteger(n.id)||!legacyNodes[n.id]))return false;
+   if(n.legacy||n.parent!==null||typeof n.id!=='string'||!/^[a-z0-9-]+$/.test(n.id))return false;
+   const t=n.tracking;
+   if(t.kind==='manual'&&t.levels)return false;
+   if(t.kind!=='manual'&&(!Array.isArray(t.levels)||t.levels.length!==7||t.goal!==t.levels[6]||!t.levels.every((v,i)=>Number.isFinite(v)&&v>0&&(!i||(t.lower?v<t.levels[i-1]:v>t.levels[i-1])))))return false;
    if(!n.legacy&&(!Object.hasOwn(shapes,n.symbol)||!/^#[0-9a-f]{6}$/i.test(n.color)))return false;
    ids.set(n.id,n);
   }
