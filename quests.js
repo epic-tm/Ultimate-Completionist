@@ -3,8 +3,8 @@
   const get=id=>document.getElementById('q'+id);
   const dialog=root.querySelector('dialog'), input=dialog.querySelector('input');
   const tabs=[...get('Tabs').children];
-  const routine=['Wake up and hygiene','Stretching','Study','Running','Chess practice','Dailies','Reading','Creative practice','Dexterity','Prepare for tomorrow'];
-  const defaults=['Anki','Chess puzzles','Wordle','RNGdle','Language lesson','Microsoft Rewards','AniList','Discord channel change','General knowledge','Geography'];
+  const routine=['Wake up and hygiene','Stretching','Study','Running','Chess practice','Dailies','Reading','Creative practice','Prepare for tomorrow'];
+  const defaults=['Chess puzzles','Wordle','RNGdle','Microsoft Rewards','AniList','Discord channel change'];
   const training=['Rest day','Easy run or walk','Recovery walk','Aerobic practice','Recovery walk','Easy run or walk','Longer easy walk or run'];
   const decks=['Leaving Cert','Human Encyclopedia','Mental Skills','Languages','Practical Knowledge'];
   const art=[
@@ -45,7 +45,7 @@
   read();
   window.questStore={
     deviceKey,
-    select(next){dialog.close();key=next;data={history:{},custom:{}};read();refresh()},
+    select(next){record.close();dialog.close();key=next;data={history:{},custom:{}};read();refresh()},
     reload(){read();refresh();edit()}
   };
   let view=day;
@@ -119,6 +119,7 @@
     get('Count').textContent=count+' / '+items.length+' complete';
     get('Bar').innerHTML='<i class="filled"></i>'.repeat(count)+'<i></i>'.repeat(items.length-count);
     get('Note').textContent=!live?(view>day?'Preview only':data.plans?.[view]?'History':'Earlier check-ins shown on current list'):daily?'Last 7 days, ending today - Streak in days':'Resets at midnight in Dublin';
+    remind();
     const list=get('List');
     list.replaceChildren();
     items.forEach((name,index)=>{
@@ -127,7 +128,7 @@
       row.setAttribute('role','checkbox');
       row.setAttribute('aria-checked',complete(name));
       row.disabled=!live;
-      row.innerHTML=(daily?icon(art[[1,0,2,5,3,2,1,3,1,4][index]]||art[1],28):'<b aria-hidden="true">'+String(index+1).padStart(2,'0')+'</b>')+'<span></span>';
+      row.innerHTML=(daily?icon(art[[0,2,5,2,1,3][index]]||art[1],28):'<b aria-hidden="true">'+String(index+1).padStart(2,'0')+'</b>')+'<span></span>';
       const label=row.querySelector('span');
       label.textContent=name;
       const bundle=!daily&&name==='Dailies';
@@ -157,8 +158,16 @@
           week.append(box);
         }
         label.append(week);
-        let streak=0;
-        while(done(name,streak+(done(name)?0:1)))streak++;
+        const {streak,best,count}=questStats(data,name,view);
+        const metrics=document.createElement('span');
+        metrics.className='detail';
+        metrics.textContent='Best '+best+' / '+count+' logged';
+        label.append(metrics);
+        const result=data.results?.[view+':'+id(name)];
+        if(result){
+          const line=document.createElement('span');line.className='detail';
+          line.textContent=result;label.append(line);
+        }
         row.insertAdjacentHTML('beforeend','<strong>'+icon(flame,16)+streak+'</strong>');
         row.setAttribute('aria-label',name+', '+streak+' day streak');
       }
@@ -172,13 +181,51 @@
         const checked=new Set(data.history[day]);
         if(checked.has(id(name)))checked.delete(id(name));else checked.add(id(name));
         data.history[day]=[...checked];
-        save();render();list.children[index].focus({preventScroll:true});
+        save();render();(list.children[index].querySelector("button")||list.children[index]).focus({preventScroll:true});
       };
-      list.append(row);
+      if(daily&&live){
+        const wrap=document.createElement('div'),edit=document.createElement('button');
+        wrap.className='dailyWrap';edit.className='recordButton';
+        edit.textContent='Edit';edit.setAttribute('aria-label','Edit streak and result for '+name);
+        edit.onclick=()=>openRecord(name);
+        wrap.append(row,edit);list.append(wrap);
+      }else list.append(row);
     });
   }
+  const record=document.getElementById('record');
+  const [amount,score]=record.querySelectorAll('input');
+  let selected;
+  function openRecord(name){
+    selected=name;
+    const stats=questStats(data,name,day);
+    document.getElementById('recordName').textContent=name;
+    document.getElementById('recordStats').textContent='Current '+stats.streak+' / Best '+stats.best+' / '+stats.count+' logged';
+    amount.value='';score.value=data.results?.[day+':'+id(name)]||'';
+    score.placeholder=({'Wordle':'Attempts, e.g. 3/6','RNGdle':'Roll, rarity and EP','Chess puzzles':'Puzzle rating','Microsoft Rewards':'Points'})[name]||'Optional result';
+    record.showModal();
+  }
+  document.getElementById('cancelRecord').onclick=()=>record.close();
+  record.querySelector('form').onsubmit=e=>{
+    e.preventDefault();
+    if(view!==today()){record.close();refresh();return}
+    if(amount.value!==''){
+      data.imports??={};data.imports['q:'+id(selected)]={date:dateKey(1),days:Number(amount.value)};
+    }
+    data.results??={};data.results[day+':'+id(selected)]=score.value.trim();
+    record.close();save();render();
+  };
+  function remind(){
+    const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Dublin',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+    const missing=plan().Dailies.filter(n=>!data.history[day]?.includes(id(n)));
+    const notice=hour>=21&&missing.length?missing.length+' dailies left before midnight':'';
+    if(view===day&&notice)get('Note').textContent=notice;
+    const entry=document.querySelector('a[href="#quests"]');
+    entry.dataset.remaining=notice?String(missing.length):'';
+  }
+  setInterval(remind,30000);remind();
+  window.addEventListener('popstate',()=>record.close());
   function refresh(){
-    if(day!==today()){day=today();view=day;dialog.close();get('Scroll').scrollTop=0}
+    if(day!==today()){day=today();view=day;record.close();dialog.close();get('Scroll').scrollTop=0}
     render();
   }
   window.refreshQuests=()=>{view=day;get('Scroll').scrollTop=0;refresh()};

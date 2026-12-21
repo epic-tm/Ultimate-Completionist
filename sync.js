@@ -42,7 +42,24 @@
         if(!out.plans[date]||base.plans?.[date])out.plans[date]=plan;
       }
     }
+    for(const field of ['imports','results']){
+      for(const [k,v] of Object.entries(local[field]||{})){
+        if(!equal(base[field]?.[k],v)){
+          out[field]??={};out[field][k]=v;
+        }
+      }
+    }
     return out;
+  }
+  let reported='';
+  async function report(progress,uid){
+    const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Dublin'}).format(new Date());
+    const tasks=progress.plans?.[date]?.Dailies;
+    if(reported===uid+date||!tasks?.length||!tasks.every(n=>progress.history[date]?.includes(n.toLowerCase())))return;
+    try{
+      const response=await client.functions.invoke('daily-report',{body:{date}});
+      if(response.data?.ok)reported=uid+date;
+    }catch{}
   }
   async function sync(){
     if(!user)return;
@@ -70,6 +87,7 @@
         write(k+':base',progress);
         if(!equal(current,latest)){write(k,latest);store.reload()}
         if(!equal(latest,progress)){pending=true;return}
+        report(progress,uid);
         show('Quests synced','Quest history, custom tasks and instructions are synced. Merging adds device check-ins and custom tasks.');
         return;
       }
