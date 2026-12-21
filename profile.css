@@ -119,3 +119,32 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
 #profile .domain{min-width:0;font-size:clamp(15px,1.45vw,20px)}
 #profile .domain i{min-width:20px}
 @media(max-width:380px){#profile .domain{padding-inline:5px;font-size:13px;gap:4px}}
+#country,#bookTools select,#bookTools input{font:16px Epic,monospace;color:#eee;background:#19191c;border:2px solid #49494b;padding:7px;min-width:0}
+#country{display:block;width:min(180px,42vw);margin-top:5px;font-size:15px}
+#identity>div{min-width:0}
+#profile .overview .pGrid>div{font-size:clamp(16px,1.52vw,22px);overflow-wrap:anywhere}
+#profile .overview .pGrid>div:nth-child(2){font-size:28px}
+#profile .overview .pGrid{grid-template-columns:1.28fr 1fr 1.15fr;align-items:center}
+#handbook{position:fixed;inset:0;visibility:hidden;opacity:0;background:#050508aa;color:white;font:20px/1.45 Epic,monospace;text-shadow:2px 2px #111}
+#handbook *{box-sizing:border-box}
+#handbook section{width:min(94vw,920px);height:94dvh;margin:3dvh auto;display:flex;flex-direction:column;gap:12px}
+#handbook header{display:grid;grid-template-columns:80px 1fr 80px;align-items:center}
+#handbook h1{font-size:28px;text-align:center;margin:0;font-weight:400}
+#handbook button{aspect-ratio:auto;background:#777;box-shadow:inset 2px 2px #bbb,inset -2px -4px #404040;min-height:44px;font:18px Epic,monospace;cursor:pointer}
+#handbook button:before{display:none}
+#bookTools:not([hidden]){display:grid;grid-template-columns:1fr minmax(110px,30%);gap:8px}
+#bookPages{overflow:auto;overscroll-behavior:contain;background:#151517;border:2px solid #414144;padding:clamp(10px,2vw,24px);scrollbar-color:#777 #222}
+#bookPages h2,#bookPages h3{margin:12px 0;font-weight:400}
+#bookPages a{display:block;aspect-ratio:auto;background:#222225;box-shadow:inset 2px 2px #353538;font-size:20px;padding:12px;margin:4px 0}
+#bookPages a:hover,#bookPages a:focus-visible{outline:2px solid #eee}
+#bookPages small{display:block;color:#bbb;font-size:16px}
+#bookPages article{max-width:660px;margin:auto;padding:8px}
+#bookPages article h3{color:#ffd26b;font-size:20px;margin-top:24px}
+#bookPages p{margin:6px 0 24px}
+@media(max-width:500px){
+ #profile .overview .pGrid>div{font-size:14px}
+ #profile .overview .pGrid small{font-size:12px}
+ #handbook header{grid-template-columns:62px 1fr 62px}
+ #handbook h1{font-size:22px}
+ #handbook{font-size:17px}
+}

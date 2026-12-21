@@ -107,7 +107,7 @@ nav a:active{
 @media(max-width:360px){nav{gap:7px;--unit:2px}nav button:before{left:7px}nav button:nth-last-child(-n+2){padding-left:15px}}
 @media(max-height:540px) and (orientation:landscape){nav{gap:5px}}
 </style>
-<link rel="stylesheet" href="quests.css?v=051b"><script src="click.js"></script><link rel="stylesheet" href="profile.css?v=070"></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
+<link rel="stylesheet" href="quests.css?v=051b"><script src="click.js"></script><link rel="stylesheet" href="profile.css?v=071"></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
 function splashFor(day){
  const specials={
   '1-1':'A new chapter begins!',
@@ -127,7 +127,7 @@ function refreshSplash(){
 }
 refreshSplash()
 addEventListener('pageshow',e=>{if(e.persisted)refreshSplash()})
-</script><nav aria-label="Main menu"><a href="achievements.html?v=070">Achievements</a><a href="#quests">Quests</a><a href="#profile">Player Profile</a><button disabled>Handbook</button><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.7.0</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" src="achievements.html?v=070" inert aria-hidden="true"></iframe>
+</script><nav aria-label="Main menu"><a href="achievements.html?v=071">Achievements</a><a href="#quests">Quests</a><a href="#profile">Player Profile</a><a href="#handbook">Handbook</a><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.7.1</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" src="achievements.html?v=071" inert aria-hidden="true"></iframe>
 <script>
 for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
@@ -135,6 +135,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
  playClick()
  if(entry.hash==='#quests')openQuests()
  else if(entry.hash==='#profile')openProfile()
+ else if(entry.hash==='#handbook')openHandbook()
  else if(window.openChart)openChart()
  else location.assign(e.currentTarget.href)
 })
@@ -198,8 +199,12 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
 <label>Date<input type="date" min="1900-01-01" required></label>
 <button>Save result</button><button type="button">Cancel</button></form></dialog>
 </main>
-<script src="achievement-data.js?v=070"></script><script src="achievement-progress.js?v=070"></script><script src="achievement-catalog.js?v=070"></script><script src="profile.js?v=070"></script>
-<script src="portal.js?v=051"></script>
+<script src="achievement-data.js?v=071"></script><script src="achievement-progress.js?v=071"></script><script src="achievement-catalog.js?v=071"></script><script src="profile.js?v=071"></script>
+<main id="handbook" inert aria-hidden="true"><section>
+<header><button id="bookBack">Back</button><h1>Handbook</h1></header>
+<div id="bookTools"><input type="search" placeholder="Find a skill or achievement" aria-label="Search handbook"><select aria-label="Domain"><option value="">All domains</option></select></div>
+<div id="bookPages"></div></section></main>
+<script src="handbook.js?v=071"></script><script src="portal.js?v=071"></script>
 <script>
 (() => {
   document.addEventListener('keydown',e=>{if(['Tab','Enter',' ','ArrowUp','ArrowDown'].includes(e.key))document.documentElement.classList.add('keyboard')},true);

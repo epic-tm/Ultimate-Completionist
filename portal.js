@@ -7,13 +7,13 @@
   const profile=document.getElementById("profile"),profileLink=menu.querySelector('a[href="#profile"]');
   let ready=false, shown='menu', desired='menu', running=false, leaving=false;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-  const route=()=>location.hash==='#profile'?'profile':location.hash==='#achievements'?'chart':location.hash==='#quests'?'quests':'menu';
+  const route=()=>/^#handbook(\/|$)/.test(location.hash)?'book':location.hash==='#profile'?'profile':location.hash==='#achievements'?'chart':location.hash==='#quests'?'quests':'menu';
   function checkReady(){
     try{ready=typeof chart.contentWindow.returnToMenu==='function'}catch{ready=false}
     change(route())
   }
   chart.addEventListener('load',checkReady);
-  const scene=name=>name==='profile'?profile:name==='chart'?chart:name==="quests"?quests:menu;
+  const scene=name=>name==='book'?document.querySelector('#handbook'):name==='profile'?profile:name==='chart'?chart:name==="quests"?quests:menu;
   function visible(element,yes){
     element.style.visibility=yes?'visible':'hidden';
     element.inert=!yes;element.setAttribute('aria-hidden',String(!yes));
@@ -24,6 +24,7 @@
     return element.animate([{opacity:from},{opacity:to}],{duration,easing:'ease-in-out'}).finished.catch(()=>{});
   }
   async function change(next){
+    if(next==='book')renderBook();
     desired=next;if(running||shown===next)return;
     running=true;
     try{
@@ -39,6 +40,7 @@
       visible(outgoing,false);
       if(ms)await wait(55);
       if(next==='profile')refreshProfile();
+      else if(next==='book')renderBook();
       else if(next==='menu')refreshSplash();
       else if(next==="quests")refreshQuests();
       else try{chart.contentWindow.refreshProgress()}catch{}
@@ -48,6 +50,7 @@
       incoming.inert=false;
       shown=next;
       if(next==='chart'){gateway.active(false);chart.focus()}
+      else if(next==="book")document.getElementById("bookBack").focus({preventScroll:true});
       else if(next==="quests")document.getElementById("qBack").focus({preventScroll:true});
       else if(next==="profile")document.getElementById("pBack").focus({preventScroll:true});
       else (outgoing===profile?profileLink:outgoing===quests?questLink:link).focus({preventScroll:true});

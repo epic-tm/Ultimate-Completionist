@@ -80,10 +80,11 @@ function render(){
  }
  const totals=categories.map(c=>summary(c.id)),{n,total,ratio}=summary(selected);
  const earned=totals.reduce((sum,c)=>sum+c.n,0);
- $('#count').textContent=earned+' / 392 milestones';
- $('#sample').textContent=totals.reduce((sum,c)=>sum+c.finished,0)+' / 98 achievements';
+ $('#count').textContent=totals.reduce((sum,c)=>sum+c.finished,0)+' / 98 achievements';
+ $('#sample').textContent='Player tier '+rank(earned/392);
+ paintBlocks(selected);
  $('#domainTitle').textContent=categories.find(c=>c.id===selected).name;
- $('#domainCount').textContent='Tier '+rank(ratio)+' · '+n+' / '+total;
+ $('#domainCount').textContent=summary(selected).finished+' / 14 earned';
  const percent=Math.floor(100*ratio);
  $('.domainProgress').setAttribute('aria-valuenow',percent);
  $('.domainProgress i').style.width=percent+'%';
@@ -185,12 +186,12 @@ function show(id){
  };
  const action=$('#action');action.hidden=path;action.textContent=result.complete?'Undo completion':'Mark complete';
  action.onclick=()=>saveState(node,Number(!result.complete));
- $('#guideBtn').onclick=()=>{
-  const steps=$('#guideSteps');steps.replaceChildren();
-  for(const step of node.guide||[]){const li=document.createElement('li');li.textContent=step;steps.append(li)}
-  $('#milestoneBody').hidden=true;$('#guideBody').hidden=false;$('#guideBack').focus();
+ const link=$('#guideBtn');
+ link.href='index.html#handbook/'+selected+'/'+node.id;
+ link.onclick=e=>{
+  if(parent.openHandbook&&!e.ctrlKey&&!e.metaKey){e.preventDefault();playClick();parent.openHandbook(selected,node.id)}
  };
- $('#guideBack').onclick=()=>show(id);
+ $('#allTiers').hidden=!path;$('#allTiers').open=false;
  if(!dlg.open){if(matchMedia('(min-width:1000px)').matches)dlg.show();else dlg.showModal()}
 }
 $('#close').onclick=()=>dlg.close();
@@ -300,3 +301,32 @@ document.addEventListener('click',e=>{
 tabs();label();render();switchView(matchMedia("(max-width:999px)").matches);
 window.addEventListener('achievementcatalog',()=>{loadProgress();render();if(dlg.open&&current!==null){if(byId(current))show(current);else dlg.close()}});
 achievementCatalog.refresh();
+
+// Original 16-pixel block patterns for each domain.
+function paintBlocks(domain){
+ const stage=$('#stage');if(stage.dataset.block===domain)return;
+ stage.dataset.block=domain;
+ const tile=document.createElement('canvas');tile.width=tile.height=64;
+ const ctx=tile.getContext('2d');
+ let seed=2983;
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ const tint={physical:[108,64,47],mental:[90,64,132],intellectual:[39,81,120],dexterity:[117,77,39],creative:[129,52,84],strategic:[49,100,81],practical:[89,99,110]}[domain];
+ function rect(x,y,w,h,light){
+  ctx.fillStyle='rgb('+tint.map(c=>Math.round(c*light)).join(',')+')';ctx.fillRect(x,y,w,h);
+ }
+ rect(0,0,64,64,.1);
+ for(let y=0;y<64;y+=16)for(let x=0;x<64;x+=16){
+  rect(x,y,15,15,.24+rand()*.1);
+  for(let i=0;i<42;i++)rect(x+Math.floor(rand()*13),y+Math.floor(rand()*15),1+Math.floor(rand()*3),1,.2+rand()*.2);
+  if(domain==='physical'||domain==='practical'){
+   for(let j=0;j<15;j+=5){rect(x,y+j,15,1,.14);rect(x+(j===5?4:10),y+j,1,5,.14)}
+  }else if(domain==='dexterity'){
+   for(let j=0;j<15;j+=5){rect(x,y+j,15,1,.14);rect(x+1,y+j+1,13,1,.42)}
+  }else if(domain==='strategic'){
+   rect(x,y,7,7,.42);rect(x+8,y+8,7,7,.42)
+  }else{
+   for(let i=0;i<4;i++){const u=x+1+Math.floor(rand()*11),v=y+2+Math.floor(rand()*10);rect(u,v,2,2,.52);rect(u+1,v-1,2,2,.77)}
+  }
+ }
+ stage.style.setProperty('--blocks','url('+tile.toDataURL()+')');
+}

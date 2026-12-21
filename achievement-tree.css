@@ -200,3 +200,12 @@ footer{border:0;min-height:48px;justify-content:space-between}
 @media(max-width:1100px){#domains button{flex-direction:column;height:55px;gap:3px}}
 @media(max-width:850px){#domains{display:flex;overflow-x:auto;scrollbar-width:thin}#domains button{flex:none;padding-inline:10px;min-width:84px;font-size:14px}#domainHeader>div:first-child{min-width:110px}}
 @media(max-width:380px){h1{font-size:17px}#count{font-size:12px}.listValue{font-size:11px}}
+#stage{background:#121216}
+#stage:before{content:'';position:absolute;inset:0;background-image:var(--blocks);background-size:384px;image-rendering:pixelated;opacity:.76;pointer-events:none}
+#viewport{background:radial-gradient(ellipse,#08080988,#08080940)}
+#guideBtn{display:grid;place-items:center;min-height:42px;text-decoration:none;background:#777;border:2px solid #050505;box-shadow:inset 2px 2px #bbb,inset -2px -4px #404040;color:white;text-shadow:2px 2px #222}
+#guideBtn:hover{outline:2px solid white;outline-offset:-2px}
+#allTiers summary{cursor:pointer;padding:6px 0 12px;color:#ddd;font-size:16px}
+#prerequisite:not(:empty){font-size:17px;color:#ffdb91}
+#milestoneList{background:#09090b55}
+.listItem{background:#151519df}

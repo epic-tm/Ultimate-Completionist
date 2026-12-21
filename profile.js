@@ -41,7 +41,9 @@
      return {id,name,...achievementProgress.summary(id)};
    });
    const total=domains.reduce((s,x)=>s+x.total,0),earned=domains.reduce((s,x)=>s+x.n,0);
-   grid([['Milestones',earned+' / '+total],['Completion',Number((100*earned/total).toFixed(1))+'%'],['Player tier',achievementProgress.rank(earned/total)]]);
+   const tier=achievementProgress.rank(earned/total),level=achievementProgress.roman.indexOf(tier);
+   const name=['','Novice','Apprentice','Adept','Expert','Master','Grandmaster','Completionist'][level];
+   grid([['Rank',name],['Power tier',['','F','E','D','C','B','A','S'][level]],['Global rank','Unranked']]);
    const point=(i,r)=>{const a=i*2*Math.PI/domains.length;return [180+Math.sin(a)*86*r,124-Math.cos(a)*86*r]};
    const points=r=>domains.map((x,i)=>point(i,r??x.ratio).join(',')).join(' ');
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -66,7 +68,7 @@
    for(const [label,value] of [['Perfect days',a.perfect],['Current streak',duration(a.run)],['Best streak',duration(a.best)]]){
      add('span',value,'',add('div',label,'pLine',streaks));
    }
-   add('small',''+domains.reduce((sum,d)=>sum+d.finished,0)+' / 98 achievements complete · Each domain is worth 56 milestones.');
+   add('small','Tier '+tier+' · '+Number((100*earned/total).toFixed(1))+'% · '+domains.reduce((sum,d)=>sum+d.finished,0)+' / 98 achievements complete · Global ranking awaits verified players.');
  }
  function records(data){
    const entries=Object.values(data.records||{});
@@ -141,6 +143,7 @@
 // Small monochrome glyphs use an integer pixel grid.
 (()=>{
  const glyphs={
+   book:'M1 1h6v1h2V1h6v13H9v1H7v-1H1zM3 3v9h4V3zM9 3v9h4V3z',
    trophy:'M3 1h10v2h3v5h-2v2h-3v1H9v2h4v2H3v-2h4v-2H5v-1H2V8H0V3h3zM2 5v2h2V5zM12 5v2h2V5z',
    quests:'M2 2h3V0h6v2h3v14H2zM5 4h6V2H5zM4 8v2h2v2h2v-2h2V8h2V6H9v2H7v1H6V8z',
    player:'M5 1h6v6H5zM4 9h8v2h2v4H2v-4h2z',
@@ -154,7 +157,17 @@
      el.insertAdjacentHTML('afterbegin','<svg class="uiGlyph" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="'+glyphs[keys[i]]+'"/></svg>');
    });
  }
- attach('nav a',['trophy','quests','player']);
+ attach('nav a',['trophy','quests','player','book']);
  attach('#pTabs button',['overview','trophy','activity']);
  attach('#qTabs button',['calendar','flame']);
+})();
+
+(()=>{
+ const choice=document.createElement('select'),region=new Intl.DisplayNames(['en'],{type:'region'});
+ choice.setAttribute('aria-label','Country or region');choice.id='country';
+ choice.add(new Option('International',''));
+ for(const code of 'AW AF AO AI AX AL AD AE AR AM AS AQ TF AG AU AT AZ BI BE BJ BQ BF BD BG BH BS BA BL BY BZ BM BO BR BB BN BT BV BW CF CA CC CH CL CN CI CM CD CG CK CO KM CV CR CU CW CX KY CY CZ DE DJ DM DK DO DZ EC EG ER EH ES EE ET FI FJ FK FR FO FM GA GB GE GG GH GI GN GP GM GW GQ GR GD GL GT GF GU GY HK HM HN HR HT HU ID IM IN IO IE IR IQ IS IL IT JM JE JO JP KZ KE KG KH KI KN KR KW LA LB LR LY LC LI LK LS LT LU LV MO MF MA MC MD MG MV MX MH MK ML MT MM ME MN MP MZ MR MS MQ MU MW MY YT NA NC NE NF NG NI NU NL NO NP NR NZ OM PK PA PN PE PH PW PG PL PR KP PT PY PS PF QA RE RO RU RW SA SD SN SG GS SH SJ SB SL SV SM SO PM RS SS ST SR SK SI SE SZ SX SC SY TC TD TG TH TJ TK TM TL TO TT TN TR TV TW TZ UG UA UM UY US UZ VA VC VE VG VI VN VU WF WS YE ZA ZM ZW'.split(' ').sort((a,b)=>region.of(a).localeCompare(region.of(b))))choice.add(new Option(region.of(code),code));
+ try{choice.value=localStorage.getItem('uc-region')||''}catch{}
+ choice.onchange=()=>{try{localStorage.setItem('uc-region',choice.value)}catch{choice.title='Selection lasts for this session'}};
+ document.querySelector('#identity div').append(choice);
 })();
