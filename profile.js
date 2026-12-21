@@ -36,10 +36,10 @@
  }
  const duration=n=>n+(n===1?' day':' days');
  function overview(data){
+   achievementProgress.reconcile(data.records);
    const domains=categories.map(({id,name})=>{
-     let saved=[];
-     try{saved=JSON.parse(localStorage.getItem(id==='intellectual'?'uc-intellectual-v1':'uc-sample-tree-v1:'+id))||[]}catch{}
-     const n=trees[id].filter(item=>Array.isArray(saved)&&saved.includes(item.id)).length;
+     const saved=achievementProgress.saved(id);
+     const n=trees[id].filter(item=>saved.has(item.id)).length;
      return {id,name,n,total:trees[id].length,ratio:n/trees[id].length};
    });
    const total=domains.reduce((s,x)=>s+x.total,0),earned=domains.reduce((s,x)=>s+x.n,0);
@@ -134,8 +134,10 @@
  root.onclick=e=>{if(e.target.closest('button'))playClick()};
  root.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open)returnToMenu()};
  window.addEventListener('popstate',()=>dialog.close());
- window.refreshProfile=()=>tabs[0].onclick();
+ window.refreshProfile=()=>{tabs[0].onclick();achievementCatalog.refresh()};
  window.updateProfile=()=>{if(!root.inert)render()};
+ window.addEventListener('achievementcatalog',()=>{if(!root.inert)render()});
+ achievementCatalog.refresh();
 })();
 
 // Small monochrome glyphs use an integer pixel grid.

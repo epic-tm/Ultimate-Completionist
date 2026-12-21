@@ -63,3 +63,25 @@ const trees={
   sample('sound','create','Sound practice','Practice a short musical or voice exercise.','music','#9db5d2'),
   sample('revise','sketch','Refine it','Improve an earlier drawing.','check','#a3ba98')]
 };
+
+// Sample metadata. These IDs remain stable when titles and guides change.
+const details={
+ intellectual:[
+ ['C',['Choose a topic and a specific learning goal.','Finish a focused study session and recall what you learned.']],
+ ['C',['Practise flag recognition without looking at names.','Take a written or spoken quiz of 10 flags and check your answers.'],{kind:'counter',goal:10,unit:'flags'}],
+ ['C',['Solve a puzzle without a hint.','Check the full continuation before recording success.']],
+ ['C',['Learn the decimal digits in small chunks.','Recite 10 digits from memory and check them.','Save the result in Profile → Records → Pi recall.'],{kind:'record',metric:3,goal:10,unit:'digits'}],
+ ['B',['Practise mixed flag sets.','Identify 50 flags in one quiz without hints.'],{kind:'counter',goal:50,unit:'flags'}],
+ ['B',['Solve puzzles without hints.','Review each mistake and log the number solved.'],{kind:'counter',goal:25,unit:'puzzles'}],
+ ['B',['Build up your recall in manageable chunks.','Recite 100 decimal digits and compare against a reliable reference.','Save the result in Profile → Records → Pi recall.'],{kind:'record',metric:3,goal:100,unit:'digits'}]
+ ],
+ physical:[['C',['Choose a comfortable route.','Complete your walk.']],['C',['Choose a movement session appropriate for your current level.','Finish the session and record it.']],['C',['Choose a comfortable mobility routine.','Finish the routine without forcing painful positions.']],['C',['Plan three manageable sessions.','Record each completed session.'],{kind:'counter',goal:3,unit:'sessions'}]],
+ mental:[['C',['Find a quiet moment.','Pause and return your attention to the present.']],['C',['Choose one task.','Silence distractions and finish that task.']],['C',['Write down what went well and what you learned.']],['C',['Repeat a focused session on another day.','Reflect on what helped you focus.']]],
+ social:[['C',['Start a friendly conversation when appropriate.']],['C',['Listen carefully and let the other person finish.']],['C',['Check in with a friend and listen to their response.']],['C',['Ask a relevant follow-up question in a conversation.']]],
+ creative:[['C',['Choose an idea and make a small original piece.']],['C',['Pick a simple subject and sketch its main shapes.']],['C',['Choose a short musical or voice exercise and practise comfortably.']],['C',['Revisit an earlier drawing and improve one detail.']]]
+};
+for(const [domain,items] of Object.entries(trees))items.forEach((node,i)=>{
+ const [difficulty,guide,tracking]=details[domain][i];
+ Object.assign(node,{difficulty,guide,tracking:tracking||{kind:'manual'},sample:true});
+});
+trees.creative[3].hidden=true;

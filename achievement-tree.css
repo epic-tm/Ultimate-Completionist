@@ -73,3 +73,111 @@ dialog button[hidden]{display:none}
 footer button,#controls button,#domains button,dialog button{background:#777;border:2px solid #060606;box-shadow:inset 2px 2px #bcbcbc,inset -2px -4px #404040;text-shadow:2px 2px #282828;color:white}
 #domains button[aria-selected=true]{background:#505050;box-shadow:inset 2px 3px #303030,inset -2px -2px #888;outline-color:white}
 @media(min-width:850px){body,.node span,#count{font-size:20px}}
+
+/* Achievement workspace: an original dark pixel interface with solid bevels. */
+:root{--gold:#ffbe38;--chrome:#111113;--line:#313136}
+[hidden]{display:none!important}
+html,body{background:#0d0d10}
+body{grid-template-rows:auto auto minmax(0,1fr) auto;font-size:20px}
+header,footer{background:#151517;box-shadow:none;padding:10px clamp(10px,2vw,28px)}
+.pageTitle{display:flex;align-items:center;gap:18px}
+#return{padding:9px 16px;min-height:44px;background:#777;border:2px solid #050505;box-shadow:inset 2px 2px #bcbcbc,inset -2px -4px #404040}
+h1{font-size:30px}
+#sample{font-size:14px;color:#a8a8ad}
+#domains{background:#101012;padding:8px clamp(10px,2vw,28px);gap:8px;border:0}
+#domains button{height:48px;color:white;font-size:18px}
+#domains button[aria-selected=true]{color:white}
+main{display:flex;flex-direction:column;margin:0 clamp(10px,2vw,28px);background:#121215;border:2px solid #39393b;box-shadow:0 2px #030303}
+#domainHeader{display:flex;align-items:center;gap:20px;padding:12px 16px;background:#18181c;border-bottom:2px solid #39393b}
+#domainHeader>div:first-child{min-width:160px}
+#domainTitle{font-size:24px;font-weight:400;margin:0 0 3px}
+#domainCount{font-size:14px;color:#b9b9be}
+.domainProgress,.xpTrack{height:12px;border:2px solid #050505;background:#323236;box-shadow:inset 0 2px #202024}
+.domainProgress{max-width:480px;flex:1}
+.domainProgress i,.xpTrack i{display:block;height:100%;background:#dfdfdf;box-shadow:inset 0 2px #ffffff90}
+.domainProgress i{background:var(--gold);box-shadow:inset 0 2px #ffe2a5}
+.viewSwitch{display:flex;gap:4px;margin-left:auto}
+.viewSwitch button{min-width:72px;min-height:40px;padding:5px 10px;background:#777;box-shadow:inset 2px 2px #bcbcbc,inset -2px -4px #404040}
+.viewSwitch button[aria-pressed=true]{background:#454545;outline:2px solid white;outline-offset:-2px;box-shadow:inset 2px 3px #222,inset -2px -2px #888}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;background-color:#101013;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:28px 28px}
+.node{border:3px solid #0a0a0b;background:#66666b;box-shadow:inset 3px 3px #b5b5b9,inset -3px -5px #303033,0 3px #08080b}
+.node::before{content:'';position:absolute;inset:5px;border:2px solid #0006;pointer-events:none}
+.node span{font-size:20px;top:calc(100% + 10px)}
+.node.locked,.node.secret{background:#39393d;box-shadow:inset 3px 3px #646469,inset -3px -5px #212124}
+.node.secret span{color:#aaa}
+.secretIcon{font-weight:400;font-size:44px;color:#aaa}
+.node.done{background:#ac751a;box-shadow:inset 3px 3px #ffe4a3,inset -3px -5px #624005,0 3px #08080b}
+#milestoneList{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;padding:14px;display:grid;align-content:start;gap:6px;scrollbar-color:#777 #171717}
+.listItem{width:100%;display:flex;align-items:center;text-align:left;gap:14px;padding:12px;background:#1a1a1e;border:2px solid #08080b;box-shadow:inset 2px 2px #323236;min-height:72px}
+.listIcon{width:46px;height:46px;flex:none;display:grid;place-items:center;background:#444;border:2px solid #111;box-shadow:inset 2px 2px #888,inset -2px -2px #222}
+.listIcon svg{width:36px;height:36px}
+.listItem.done .listIcon{background:#a76f13;box-shadow:inset 2px 2px #ffd26b,inset -2px -2px #654208}
+.listText{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+.listText strong{font-weight:400}
+.listText small{font-size:14px;color:#b8b8bd;overflow-wrap:anywhere}
+.listValue{font-size:14px;color:#c5c5c5}
+.listItem.done .listValue{color:var(--gold)}
+dialog#detail{background:#17171b;border:2px solid #08080a;color:#eee;box-shadow:inset 2px 2px #68686b,inset -2px -2px #303034,0 8px 40px #0008;width:min(94vw,460px);max-height:90dvh;padding:18px;overflow:auto;scrollbar-color:#777 #222;font-size:18px}
+#detail .detailHeading{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:2px solid #38383c}
+#detailIcon{display:grid;place-items:center;width:68px;height:68px;flex:none;background:#555;border:2px solid #08080a;box-shadow:inset 3px 3px #999,inset -3px -4px #292929}
+#detailIcon.done{background:#a46b11;box-shadow:inset 3px 3px #ffe39b,inset -3px -4px #674000}
+#detailIcon svg{width:50px;height:50px}
+#detail h2{font-size:26px;margin:3px 0;overflow-wrap:anywhere}
+#status.done{color:var(--gold)}
+#detail small{display:block;color:#b8b8be;font-size:14px;line-height:1.55}
+.detailSection{padding:14px 0;border-bottom:2px solid #333337}
+.detailSection h3{margin:0 0 10px;font-size:18px;font-weight:400;color:#bbb}
+#detail p{margin:0 0 8px;line-height:1.5}
+.progressHead{display:flex;align-items:center;justify-content:space-between}
+#progressLabel{color:#eee}
+.xpTrack{height:16px;margin-bottom:10px;background:repeating-linear-gradient(90deg,#37373b 0 18px,#222226 18px 20px)}
+.xpTrack i{background:repeating-linear-gradient(90deg,#aaa 0 18px,#777 18px 20px)}
+.xpTrack.earned i{background:repeating-linear-gradient(90deg,#ffc14a 0 18px,#a4630c 18px 20px)}
+#completionDate:not(:empty){margin-top:8px;color:var(--gold)}
+#counterForm{margin-top:14px}
+#counterForm label{font-size:14px;color:#bbb}
+#counterForm>div{display:flex;gap:6px}
+#counterValue{min-width:0;width:100%;padding:7px;background:#0d0d10;border:2px solid #666;color:white;font:inherit}
+#detail .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px;margin-block:16px}
+#detail button{min-height:42px}
+#close{width:100%;font-size:14px;background:#474747}
+#guideSteps{padding-left:24px;line-height:1.5}
+#guideSteps li{padding-bottom:10px}
+#guideBack{width:100%;margin-bottom:14px}
+footer{border:0;min-height:48px;justify-content:space-between}
+#save{display:block}
+@media(min-width:1000px){
+ #stage:has(#detail[open]) #viewport,#stage:has(#detail[open]) #milestoneList{right:390px}
+ #stage:has(#detail[open]) #controls{right:402px}
+ dialog#detail[open]{position:absolute;inset:0 0 0 auto;margin:0;width:390px;max-width:42%;max-height:none;height:auto;z-index:5;box-shadow:inset 2px 2px #444;overflow:auto}
+}
+@media(max-width:700px){
+ body{font-size:16px}
+ header{gap:7px;padding:9px 10px}
+ h1{font-size:22px}
+ #return{min-height:36px;padding:4px 8px;font-size:14px}
+ .pageTitle{gap:8px}
+ #count{font-size:14px}#sample{font-size:10px}
+ #domains{gap:3px;padding:5px}
+ #domains button{font-size:clamp(10px,2.4vw,14px);height:57px}
+ #domains button svg{width:22px;height:22px}
+ main{margin:0 5px}
+ #domainHeader{padding:8px;gap:8px;flex-wrap:wrap}
+ #domainHeader>div:first-child{min-width:0;flex:1}
+ #domainTitle{font-size:20px}#domainCount{font-size:12px}
+ .domainProgress{order:3;flex:0 0 100%;max-width:none;height:8px}
+ .viewSwitch button{min-width:50px;font-size:14px;min-height:35px;padding:4px 5px}
+ #milestoneList{padding:8px}
+ .listItem{gap:8px;padding:8px}
+ .listIcon{width:40px;height:40px}.listIcon svg{width:30px;height:30px}
+ .listText small{font-size:12px}.listValue{font-size:12px}
+ #save{font-size:10px}
+ footer{min-height:42px}
+}
+@media(max-height:440px) and (orientation:landscape){
+ #domains button{height:35px;flex-direction:row;font-size:13px}
+ #domainHeader{padding:5px 10px}
+ #domainTitle{font-size:18px}
+ #domainHeader .domainProgress{order:0;flex:1}
+ #detail{max-height:95dvh}
+}

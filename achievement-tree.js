@@ -10,27 +10,20 @@ try{
  sound=localStorage.getItem(soundKey)!=='off';
 }catch{}
 const completion=new Map();
-const storageKey=id=>id==='intellectual'?legacyKey:'uc-sample-tree-v1:'+id;
+const storageKey=achievementProgress.key;
 function loadProgress(){
- for(const {id} of categories){
-  try{
-   const raw=JSON.parse(localStorage.getItem(storageKey(id))||'[]');
-   completion.set(id,new Set(Array.isArray(raw)?raw.filter(v=>trees[id].some(n=>n.id===v)):[]));
-  }catch{if(!completion.has(id))completion.set(id,new Set())}
- }
-}
-function persist(){
- try{
-  localStorage.setItem(storageKey(selected),JSON.stringify([...completion.get(selected)]));
-  $('#save').textContent='Saved on this device';
- }catch{$('#save').textContent='Session only'}
+ achievementProgress.reconcile();
+ for(const {id} of categories)completion.set(id,achievementProgress.saved(id));
 }
 loadProgress();
 const data=()=>trees[selected];
 const done=()=>completion.get(selected);
 const byId=id=>data().find(node=>node.id===id);
-const status=node=>done().has(node.id)?'done':node.parent===null||done().has(node.parent)?'ready':'locked';
-
+const secret=node=>node.hidden&&!done().has(node.id)&&(node.parent===null||!done().has(node.parent));
+const status=node=>done().has(node.id)?'done':secret(node)?'secret':node.parent===null||done().has(node.parent)?'ready':'locked';
+const iconFor=node=>secret(node)?'<b class="secretIcon">?</b>':node.legacy?legacyIcon(node.id):pixelIcon(node.symbol,node.color);
+const nameFor=node=>secret(node)?'Hidden milestone':node.name;
+let current=null, listMode=false;
 // Lay out trees automatically, using leaves as rows and the depth as the column.
 // Integer positions keep the orthogonal edges and node frames aligned.
 function layout(items){
@@ -104,13 +97,22 @@ function render(){
   const button=document.createElement('button');button.type='button';
   button.className='node '+st;button.dataset.id=String(node.id);
   button.style.left=p.x+'px';button.style.top=p.y+'px';
-  button.setAttribute('aria-label',node.name+', '+({done:'completed',ready:'available',locked:'locked'}[st]));
-  button.innerHTML=(node.legacy?legacyIcon(node.id):pixelIcon(node.symbol,node.color))+'<span></span>';
-  button.querySelector('span').textContent=node.name;
+  button.setAttribute('aria-label',nameFor(node)+', '+({done:'completed',ready:'available',locked:'locked',secret:'hidden'}[st]));
+  button.innerHTML=iconFor(node)+'<span></span>';
+  button.querySelector('span').textContent=nameFor(node);
   button.addEventListener('click',()=>{playClick();show(node.id)});
   nodesEl.append(button);
  }
- $('#count').textContent=completed+' / '+data().length+' complete';
+ const total=categories.reduce((sum,c)=>sum+trees[c.id].length,0);
+ const earned=categories.reduce((sum,c)=>sum+trees[c.id].filter(n=>completion.get(c.id).has(n.id)).length,0);
+ $('#count').textContent=earned+' / '+total+' earned';
+ $('#sample').textContent=achievementCatalog.loaded?'Catalog online · sample milestones':'Sample milestones';
+ $('#domainTitle').textContent=categories.find(c=>c.id===selected).name;
+ $('#domainCount').textContent=completed+' / '+data().length+' complete';
+ const percent=Math.round(completed/data().length*100);
+ $('.domainProgress').setAttribute('aria-valuenow',percent);
+ $('.domainProgress i').style.width=percent+'%';
+ renderList();
  if(needsFit)fit();else update();
 }
 function tabs(){
@@ -135,7 +137,7 @@ function updateTabs(){
 }
 function select(id){
  if(!Object.hasOwn(trees,id)||id===selected)return;
- if(dlg.open)dlg.close();
+ if(dlg.open)dlg.close();current=null;
  selected=id;needsFit=true;try{localStorage.setItem(domainKey,id)}catch{}
  updateTabs();render();
 }
@@ -149,20 +151,66 @@ tablist.addEventListener('keydown',e=>{
  else return;
  e.preventDefault();select(categories[next].id);$('#tab-'+selected).focus();playClick();
 });
+function renderList(){
+ const list=$('#milestoneList');list.replaceChildren();
+ for(const node of data()){
+  const st=status(node),result=achievementProgress.progress(selected,node);
+  const el=document.createElement('button');el.className='listItem '+st;el.type='button';
+  el.innerHTML='<span class="listIcon">'+iconFor(node)+'</span><span class="listText"><strong></strong><small></small></span><span class="listValue"></span>';
+  el.querySelector('strong').textContent=nameFor(node);
+  el.querySelector('small').textContent=secret(node)?'Discover a previous milestone':node.desc;
+  el.querySelector('.listValue').textContent=st==='done'?'Earned':st==='secret'?'Hidden':st==='locked'?'Locked':Math.round(result.ratio*100)+'%';
+  el.onclick=()=>show(node.id);list.append(el);
+ }
+}
+function switchView(list){
+ listMode=list;$('#milestoneList').hidden=!list;viewport.hidden=list;$('#controls').hidden=list;
+ $('#treeView').setAttribute('aria-pressed',String(!list));$('#listView').setAttribute('aria-pressed',String(list));
+ if(!list)fit();
+}
+$('#treeView').onclick=()=>switchView(false);$('#listView').onclick=()=>switchView(true);
+function saveState(node,complete,value){
+ const ok=achievementProgress.set(selected,node,complete,value);
+ $('#save').textContent=ok?'Progress saved on this device':'Browser storage unavailable';
+ loadProgress();render();
+ try{parent.updateProfile?.()}catch{}
+}
 function show(id){
- const node=byId(id),st=status(node),dependent=data().some(n=>n.parent===id&&done().has(n.id));
- $('#status').textContent=st==='done'?'Completed':st==='locked'?'Locked':'Available';
- dlg.querySelector('h2').textContent=node.name;
- dlg.querySelector('p').textContent=node.desc+(st==='locked'?' Complete “'+byId(node.parent).name+'” first.':dependent?' Undo completed branches first to change this.':'');
- const action=$('#action');action.hidden=st==='locked'||dependent;action.textContent=st==='done'?'Undo':'Mark complete';
- action.onclick=()=>{
-  if(status(node)==='locked'||data().some(n=>n.parent===id&&done().has(n.id)))return;
-  done().has(id)?done().delete(id):done().add(id);persist();dlg.close();render();
-  [...nodesEl.children].find(el=>el.dataset.id===String(id))?.focus({preventScroll:true});
+ const node=byId(id);if(!node)return;
+ current=id;
+ const st=status(node),hidden=secret(node),result=achievementProgress.progress(selected,node), dependent=data().some(n=>n.parent===id&&done().has(n.id));
+ $('#milestoneBody').hidden=false;$('#guideBody').hidden=true;
+ $('#detailIcon').className=st;$('#detailIcon').innerHTML=iconFor(node);
+ $('#status').textContent={done:'Milestone earned',locked:'Locked',secret:'Undiscovered',ready:'Milestone'}[st];
+ $('#status').className=st;
+ $('#milestoneTitle').textContent=nameFor(node);
+ $('#difficulty').textContent=hidden?'':('Difficulty '+(node.difficulty||'—'));
+ $('#requirement').textContent=hidden?'Complete the preceding milestone to reveal this challenge.':node.desc;
+ $('#prerequisite').textContent=st==='locked'?'Requires '+byId(node.parent).name:dependent?'Undo later completed milestones first.':'';
+ $('#progressLabel').textContent=hidden?'—':Math.round(result.ratio*100)+'%';
+ const ratio=hidden?0:Math.round(result.ratio*100);
+ $('#milestoneProgress').setAttribute('aria-valuenow',ratio);$('#milestoneProgress i').style.width=ratio+'%';
+ $('#milestoneProgress').classList.toggle('earned',result.complete);
+ $('#trackingInfo').textContent=hidden?'':result.kind==='record'?'Best saved result: '+result.value+' / '+result.target+' '+result.unit+' · Updates from Profile records':result.kind==='counter'?result.value+' / '+result.target+' '+result.unit:'Mark complete after meeting the requirement.';
+ $('#completionDate').textContent=result.complete?(result.date?'Earned '+result.date:'Earned before this update'):'';
+ const form=$('#counterForm');form.hidden=hidden||st==='locked'||result.kind!=='counter'||result.complete;
+ $('#counterValue').value=result.value;
+ form.onsubmit=e=>{e.preventDefault();const n=$('#counterValue').valueAsNumber;if(!Number.isFinite(n)||n<0)return;saveState(node,n>=result.target,n);show(id)};
+ const action=$('#action');action.hidden=hidden||st==='locked'||dependent||(result.kind==='record'&&result.met&&result.complete);
+ action.textContent=st==='done'?'Undo completion':'Mark complete';
+ action.onclick=()=>{if(status(node)==='locked'||secret(node)||dependent)return;saveState(node,!result.complete,result.kind==='counter'?(result.complete?0:result.target):undefined);show(id)};
+ $('#guideBtn').hidden=hidden;
+ $('#guideBtn').onclick=()=>{
+  const steps=$('#guideSteps');steps.replaceChildren();
+  for(const step of node.guide||[]){const li=document.createElement('li');li.textContent=step;steps.append(li)}
+  $('#milestoneBody').hidden=true;$('#guideBody').hidden=false;$('#guideBack').focus();
  };
- dlg.showModal();
+ $('#guideBack').onclick=()=>show(id);
+ if(!dlg.open){if(matchMedia('(min-width:1000px)').matches)dlg.show();else dlg.showModal()}
 }
 $('#close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{current=null});
+matchMedia('(min-width:1000px)').addEventListener('change',()=>{if(dlg.open)dlg.close()});
 
 // Pointer events support mouse dragging, touch dragging and two-finger pinch.
 const pointers=new Map();
@@ -253,9 +301,9 @@ function returnToMenu(){
 }
 function refreshProgress(){
  loadProgress();try{sound=localStorage.getItem(soundKey)!=='off'}catch{}
- label();if(!dlg.open)render();
+ label();render();if(dlg.open&&current!==null)show(current);achievementCatalog.refresh();
 }
-window.addEventListener('storage',e=>{if(e.key===soundKey||categories.some(c=>storageKey(c.id)===e.key))refreshProgress()});
+window.addEventListener('storage',e=>{if(e.key===achievementProgress.metaKey||e.key===soundKey||categories.some(c=>storageKey(c.id)===e.key))refreshProgress()});
 dlg.addEventListener('cancel',()=>playClick());
 document.addEventListener('click',e=>{
  const button=e.target.closest('button');
@@ -265,3 +313,5 @@ document.addEventListener('click',e=>{
  playClick();
 },true);
 tabs();label();render();
+window.addEventListener('achievementcatalog',()=>{loadProgress();render();if(dlg.open&&current!==null){if(byId(current))show(current);else dlg.close()}});
+achievementCatalog.refresh();
