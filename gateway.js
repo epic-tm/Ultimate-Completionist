@@ -96,7 +96,7 @@
     }
     gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(locations[1],elapsed);gl.uniform1f(locations[2],surge);
     gl.drawArrays(gl.POINTS,0,count);
-    if(surge>.01&&!reduced.matches)gl.drawArrays(gl.POINTS,count,180);
+
     if(!reduced.matches)frameId=requestAnimationFrame(draw);
   }
   function start(){
