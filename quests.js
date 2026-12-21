@@ -19,7 +19,21 @@
   ];
   const flame='M7 0h2v2h2v3h1v2h1V5h1v4h1v3h-2v2h-2v1H5v-1H3v-2H2V7h2V5h1v3h1V4h1zM7 9v2H6v3h4v-3H9V9z';
   const icon=(path,size)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 16 16"><path fill-rule="evenodd" d="'+path+'"/></svg>';
-  const key='uc-quests-v1';
+  const deviceKey='uc-quests-v1';
+  let key=deviceKey;
+  const hints={
+    'Wake up and hygiene':'Brush your teeth, wash up and get ready.',
+    Stretching:'Follow your mobility and posture routine.',
+    School:'Note homework and any topics to revisit.',
+    Study:'Practise Leaving Cert questions and correct mistakes.',
+    'Chess practice':'Solve tactics, play a game and review mistakes.',
+    Running:'VO2MAXXING - Follow today’s training or recovery plan.',
+    'Physical training':'Follow today’s strength or recovery routine.',
+    Reading:'Read 10 pages and recall the main idea.',
+    Anki:'Review due cards first - Leaving Cert, general knowledge, geography, Morse code and languages.',
+    'Prepare for tomorrow':'Pack your bag and check unfinished dailies.',
+    'Creative practice':'Practise drawing, voice or handwriting.'
+  };
   const clock=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Dublin',year:'numeric',month:'2-digit',day:'2-digit'});
   const today=()=>clock.format(new Date());
   let day=today(), daily=false, data={history:{},custom:{}};
@@ -28,9 +42,14 @@
     try{data=JSON.parse(localStorage.getItem(key))||{history:{},custom:{}}}catch{warn()}
   }
   function save(){
-    try{localStorage.setItem(key,JSON.stringify(data))}catch{warn()}
+    try{localStorage.setItem(key,JSON.stringify(data));window.questSaved?.(key)}catch{warn()}
   }
   read();
+  window.questStore={
+    deviceKey,
+    select(next){dialog.close();key=next;data={history:{},custom:{}};read();refresh()},
+    reload(){read();refresh();edit()}
+  };
   const dateAt=n=>new Date(Date.parse(day)-n*86400000);
   const dateKey=n=>dateAt(n).toISOString().slice(0,10);
   const preset=()=>data.presetDay===day?data.preset:([0,6].includes(dateAt(0).getUTCDay())?'Weekend':'School');
@@ -38,10 +57,6 @@
   const names=()=>routines[group()].concat(data.custom[group()]||[]);
   const id=name=>name.toLowerCase();
   const done=(name,n=0)=>data.history[dateKey(n)]?.includes(id(name))||false;
-  function sound(){
-    try{if(localStorage.getItem('uc-audio')==='off')return}catch{}
-    press.currentTime=0;press.play().catch(()=>{});
-  }
   function render(){
     const items=names(), count=items.filter(name=>done(name)).length;
     tabs.forEach((b,i)=>b.setAttribute('aria-pressed',Boolean(i)===daily));
@@ -61,6 +76,11 @@
       row.innerHTML=(daily?icon(art[index]||art[1],28):'<b aria-hidden="true">'+String(index+1).padStart(2,'0')+'</b>')+'<span></span>';
       const label=row.querySelector('span');
       label.textContent=name;
+      const hint=data.instructions?.[group()]?.[name]??hints[name];
+      if(!daily&&typeof hint==='string'&&hint){
+        const detail=document.createElement('span');
+        detail.className='detail';detail.textContent=hint;label.append(detail);
+      }
       if(daily){
         const week=document.createElement('small');
         for(let n=6;n>=0;n--){
@@ -91,7 +111,7 @@
     render();
   }
   window.refreshQuests=refresh;
-  root.addEventListener('click',e=>{if(e.target.closest('button'))sound()});
+  root.addEventListener('click',e=>{if(e.target.closest('button'))playClick()});
   tabs.forEach((b,i)=>b.onclick=()=>{daily=Boolean(i);refresh()});
   presets.forEach(b=>b.onclick=()=>{data.preset=b.textContent;data.presetDay=today();save();refresh()});
   function edit(){
@@ -102,12 +122,13 @@
       line.textContent=name;remove.type='button';remove.textContent='Remove';
       remove.onclick=()=>{
         data.custom[group()]=data.custom[group()].filter(item=>item!==name);
+        if(data.instructions?.[group()])delete data.instructions[group()][name];
         save();edit();render();
       };
       line.append(remove);get('Custom').append(line);
     }
   }
-  get('Edit').onclick=()=>{input.value='';input.setCustomValidity('');edit();dialog.showModal()};
+  get('Edit').onclick=()=>{get('Details').hidden=daily;get('Details').value='';input.value='';input.setCustomValidity('');edit();dialog.showModal()};
   get('Close').onclick=()=>dialog.close();
   input.oninput=()=>input.setCustomValidity('');
   dialog.querySelector('form').onsubmit=e=>{
@@ -118,10 +139,15 @@
       input.setCustomValidity(name?'Already on this list':'Enter a name');input.reportValidity();return;
     }
     (data.custom[group()]??=[]).push(name);
-    input.value='';save();edit();render();
+    const hint=get('Details').value.trim();
+    if(!daily&&hint){
+      data.instructions??={};
+      data.instructions[group()]={...data.instructions[group()],[name]:hint};
+    }
+    get('Details').value='';input.value='';save();edit();render();
   };
   get('Back').onclick=()=>returnToMenu();
-  root.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open)returnToMenu()};
+  root.onkeydown=e=>{if(e.key==='Escape'&&!root.querySelector("dialog[open]"))returnToMenu()};
   window.addEventListener('popstate',()=>dialog.close());
   window.addEventListener('storage',e=>{if(e.key===key){read();refresh();edit()}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});

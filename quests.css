@@ -48,3 +48,13 @@ nav a:after{inset:-3px -2px}
  #qPresets,.qLine,#qNote{font-size:16px}
  #quests header{margin-bottom:12px}
 }
+#quests .detail{display:block;color:#bdbdbd;font:16px/1.35 Epic,monospace;margin-top:5px;text-shadow:1px 1px #111}
+#quests .task[aria-checked=true] .detail{color:#999}
+#quests header{margin-bottom:4px}
+#quests #qSync{font-size:16px;min-height:38px;background:none;border:0;box-shadow:none;margin:0 auto 8px;color:#ccc;width:fit-content}
+#quests [hidden]{display:none}
+#cloud p{font-size:17px;line-height:1.45;overflow-wrap:anywhere}
+#account{display:grid;gap:8px}
+#dismiss{margin-top:12px}
+#quests button:disabled{opacity:.55}
+#quests .task:not(.daily){padding-block:12px}

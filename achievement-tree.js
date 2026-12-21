@@ -107,7 +107,7 @@ function render(){
   button.setAttribute('aria-label',node.name+', '+({done:'completed',ready:'available',locked:'locked'}[st]));
   button.innerHTML=(node.legacy?legacyIcon(node.id):pixelIcon(node.symbol,node.color))+'<span></span>';
   button.querySelector('span').textContent=node.name;
-  button.addEventListener('click',()=>{playEffect(pressAudio);show(node.id)});
+  button.addEventListener('click',()=>{playClick();show(node.id)});
   nodesEl.append(button);
  }
  $('#count').textContent=completed+' / '+data().length+' complete';
@@ -147,7 +147,7 @@ tablist.addEventListener('keydown',e=>{
  else if(e.key==='Home')next=0;
  else if(e.key==='End')next=categories.length-1;
  else return;
- e.preventDefault();select(categories[next].id);$('#tab-'+selected).focus();playEffect(pressAudio);
+ e.preventDefault();select(categories[next].id);$('#tab-'+selected).focus();playClick();
 });
 function show(id){
  const node=byId(id),st=status(node),dependent=data().some(n=>n.parent===id&&done().has(n.id));
@@ -244,9 +244,7 @@ observer.observe(viewport);
 function label(){
  $('#sound').textContent=sound?'Sound on':'Sound off';$('#sound').setAttribute('aria-pressed',String(sound));
 }
-function playEffect(clip){
- pressAudio.pause();backAudio.pause();if(!sound)return;clip.currentTime=0;clip.play().catch(()=>{});
-}
+
 function returnToMenu(){
  if(window.parent!==window){
   try{if(typeof parent.returnToMenu==='function'){parent.returnToMenu();return}}catch{}
@@ -258,12 +256,12 @@ function refreshProgress(){
  label();if(!dlg.open)render();
 }
 window.addEventListener('storage',e=>{if(e.key===soundKey||categories.some(c=>storageKey(c.id)===e.key))refreshProgress()});
-dlg.addEventListener('cancel',()=>playEffect(backAudio));
+dlg.addEventListener('cancel',()=>playClick());
 document.addEventListener('click',e=>{
  const button=e.target.closest('button');
  if(!button||button.classList.contains('node'))return;
  if(button.id==='sound'){sound=!sound;label();try{localStorage.setItem(soundKey,sound?'on':'off')}catch{}}
- if(button.id==='return'){playEffect(backAudio);returnToMenu();return}
- playEffect(button.id==='close'?backAudio:pressAudio);
+ if(button.id==='return'){playClick();returnToMenu();return}
+ playClick();
 },true);
 tabs();label();render();
