@@ -51,15 +51,21 @@
     domains.map((x,i)=>{const [a,b]=point(i,1.42);return '<path d="M180 124 L'+point(i,1).join(' ')+'" stroke="#555"/><text fill="#eee" font-size="15" text-anchor="middle" x="'+a+'" y="'+(b+13)+'">'+x.name+'</text>'}).join('')+
     '<polygon points="'+points()+'" stroke="white" stroke-width="2" fill="white" fill-opacity=".16"/>'+
     domains.map((x,i)=>{const [a,b]=point(i,x.ratio);return '<rect x="'+(a-3)+'" y="'+(b-3)+'" width="6" height="6" fill="white"/>'}).join('');
-   body.append(svg);
+   const radar=add('div','','radar');
+   add('h3','Domain mastery','',radar);
+   radar.append(svg);
+   const domainList=add('div','','domainList');
    for(const x of domains){
-     const b=add('button',x.name,'domain');
+     const b=add('button',x.name,'domain',domainList);
      add('b','','',add('i','','',b)).style.width=x.ratio*100+'%';
      add('span',x.n+' / '+x.total,'',b);
      b.onclick=()=>{document.querySelector('#chart').contentWindow.select(x.id);openChart()};
    }
    const a=activity(data,'Dailies');
-   line('Perfect days',a.perfect);line('Current streak',a.run+' days');line('Best streak',a.best+' days');
+   const streaks=add('div','','pStreaks');
+   for(const [label,value] of [['Perfect days',a.perfect],['Current streak',a.run+' days'],['Best streak',a.best+' days']]){
+     add('span',value,'',add('div',label,'pLine',streaks));
+   }
    add('small','Achievement totals include the current sample trees on this device. Global ranking is pending rarity data.');
  }
  function records(data){
@@ -111,6 +117,7 @@
  function render(){
    const data=questStore.snapshot();
    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));
+   scroll.classList.toggle('overview',tab===0);
    body.replaceChildren();[overview,records,historyView][tab](data);
  }
  form.onsubmit=e=>{
@@ -127,4 +134,25 @@
  window.addEventListener('popstate',()=>dialog.close());
  window.refreshProfile=()=>tabs[0].onclick();
  window.updateProfile=()=>{if(!root.inert)render()};
+})();
+
+// Small monochrome glyphs use an integer pixel grid.
+(()=>{
+ const glyphs={
+   trophy:'M3 1h10v2h3v5h-2v2h-3v1H9v2h4v2H3v-2h4v-2H5v-1H2V8H0V3h3zM2 5v2h2V5zM12 5v2h2V5z',
+   quests:'M2 2h3V0h6v2h3v14H2zM5 4h6V2H5zM4 8v2h2v2h2v-2h2V8h2V6H9v2H7v1H6V8z',
+   player:'M5 1h6v6H5zM4 9h8v2h2v4H2v-4h2z',
+   overview:'M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z',
+   activity:'M0 8h3V5h2V2h2v5h2v4h1V8h2V6h2v2h2v2h-3v2h-1v3H9v-2H7V9H5v1H0z',
+   calendar:'M1 3h3V1h2v2h4V1h2v2h3v12H1zM3 7v6h10V7zM5 9h2v2H5zM9 9h2v2H9z',
+   flame:'M7 0h2v2h2v3h1v2h1V5h1v4h1v3h-2v2h-2v1H5v-1H3v-2H2V7h2V5h1v3h1V4h1zM7 9v2H6v3h4v-3H9V9z'
+ };
+ function attach(target,keys){
+   document.querySelectorAll(target).forEach((el,i)=>{
+     el.insertAdjacentHTML('afterbegin','<svg class="uiGlyph" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="'+glyphs[keys[i]]+'"/></svg>');
+   });
+ }
+ attach('nav a',['trophy','quests','player']);
+ attach('#pTabs button',['overview','trophy','activity']);
+ attach('#qTabs button',['calendar','flame']);
 })();

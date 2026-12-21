@@ -70,5 +70,5 @@ dialog button[hidden]{display:none}
  footer{padding:4px 10px;min-height:43px}footer button{min-height:32px;padding:4px 10px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-footer button,#controls button,#domains button,dialog button{background-image:var(--stone-locked);background-size:192px 48px;image-rendering:pixelated}
-#domains button[aria-selected=true],footer button:hover,dialog button:hover,#controls button:hover{background-image:var(--stone-normal)}
+footer button,#controls button,#domains button,dialog button{background:#353535;border:2px solid #656565;box-shadow:none}
+#domains button[aria-selected=true]{background:#454545;box-shadow:none;outline-color:#ddd}

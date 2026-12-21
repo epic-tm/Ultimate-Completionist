@@ -3,9 +3,9 @@
 #profile section{height:100%;width:min(94%,600px);margin:auto;padding:3dvh 0;display:flex;flex-direction:column}
 #profile header{display:grid;grid-template-columns:74px 1fr 74px;align-items:center;margin-bottom:16px}
 #profile h1,#profile h2{margin:0;text-align:center;font-weight:400;font-size:clamp(20px,5.9vw,32px)}
-#profile button{aspect-ratio:auto;font:inherit;padding:5px 4px 8px;min-height:44px;background:#737373 var(--stone-normal) repeat 0 0/192px 48px;box-shadow:inset 2px 2px #bbb,inset -2px -4px #363636;cursor:pointer;text-shadow:2px 2px #222;touch-action:manipulation}
+#profile button{aspect-ratio:auto;font:inherit;padding:5px 4px 8px;min-height:44px;background:#444;box-shadow:inset 2px 2px #bbb,inset -2px -4px #363636;cursor:pointer;text-shadow:2px 2px #222;touch-action:manipulation}
 #profile button:before{display:none}
-#profile button[aria-pressed=false]{background-image:var(--stone-locked);color:#bbb;box-shadow:inset 2px 2px #666,inset -2px -4px #252525}
+#profile button[aria-pressed=false]{background:#242424;color:#bbb;box-shadow:inset 2px 2px #666,inset -2px -4px #252525}
 #profile button:active{filter:brightness(.8)}
 #profile button:focus-visible{outline:2px solid white;outline-offset:-2px}
 @media(hover:hover){#profile button:hover{outline:2px solid white;outline-offset:-2px}}
@@ -31,3 +31,44 @@
 #pContent h3{font-size:19px;font-weight:400;margin:16px 0 6px}
 @media(max-width:450px){#profile{font-size:16px}#profile header{grid-template-columns:60px 1fr 60px}#profile small{font-size:14px}#profile .qPanel{padding:14px 10px}#identity img{width:56px;height:56px}}
 @media(max-height:500px){#profile header{margin-bottom:4px}#profile svg{max-height:240px}}
+
+/* Flat menu actions, tabs and dialog controls. */
+nav a,nav button:disabled,#profile button:not(.domain):not(:where(#pHeat button)),#quests button:not(.task):not(:where(#qSync,#qMap button)){
+ background:#3a3a3a;border:2px solid #656565;box-shadow:none;padding-block:5px;color:#fafafa;
+}
+nav button:disabled,#profile #pTabs button[aria-pressed=false],#quests #qTabs button[aria-pressed=false]{
+ background:#202020;border-color:#393939;color:#aaa;box-shadow:none
+}
+#profile #pTabs button[aria-pressed=true],#quests #qTabs button[aria-pressed=true]{background:#454545;border-color:#ddd}
+nav a:active,#profile button:active,#quests button:active{filter:brightness(.85)}
+nav a .pixel-title,nav a:active .pixel-title{margin:0;translate:none}
+nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
+.uiGlyph{width:16px;height:16px;flex:none;pointer-events:none;filter:drop-shadow(2px 2px #151515)}
+#profile #pTabs .uiGlyph{width:16px;height:16px;margin:0}
+#profile #pTabs button,#quests #qTabs button{display:flex;align-items:center;justify-content:center;gap:10px}
+#profile .domain{background:#2c2c2c;border-bottom:2px solid #1c1c1c}
+#profile .radar h3{text-align:center}
+.pStreaks{margin-block:12px}
+@media(max-width:500px){
+ #profile #pTabs button{font-size:16px;gap:5px;padding-inline:1px}
+ #profile #pTabs .uiGlyph{width:13px;height:13px}
+}
+@media(max-width:365px){#profile #pTabs .uiGlyph{display:none}}
+@media(min-width:850px){
+ #profile section{width:min(90vw,1140px);max-height:1000px;margin:auto}
+ #profile{display:grid;grid-template-rows:minmax(0,1fr);place-items:center}
+ #profile .qPanel{padding:clamp(20px,2.4vw,36px)}
+ #pScroll.overview{display:grid;grid-template-columns:1fr 1.05fr;column-gap:3%;align-items:center;align-content:center;align-content:safe center;flex:1}
+ .overview #pContent{display:contents}
+ .overview #identity,.overview .pGrid,.overview .domainList{grid-column:1}
+ .overview #identity{grid-row:1}
+ .overview .pGrid{grid-row:2;margin-bottom:16px}
+ .overview .domainList{grid-row:3}
+ .overview .radar{grid-column:2;grid-row:1/4;align-self:stretch;background:#191919;display:flex;flex-direction:column;justify-content:center}
+ #profile .radar svg{width:100%;max-height:42dvh}
+ .overview .pStreaks{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+ .overview .pLine{background:#292929}
+ .overview #pContent>small{grid-column:1/-1;text-align:center}
+ #pScroll:not(.overview) #identity{margin-bottom:20px}
+ .pRecord{display:inline-flex;width:49%;margin-right:1%;vertical-align:top}
+}

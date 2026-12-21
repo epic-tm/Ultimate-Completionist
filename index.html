@@ -71,11 +71,11 @@ footer{position:absolute;bottom:0;left:0;padding:14px max(14px,env(safe-area-ins
 </style>
 
 <style>
-/* An original stone palette with one coherent two-pixel grid. */
+
 nav{--unit:2px;gap:8px}
 nav a,nav button,nav button:disabled{
   background-color:#747474;
-  background-image:var(--stone-normal,none);
+  background-image:none;
   background-repeat:repeat;
   background-size:192px 48px;
   border:2px solid #080808;
@@ -85,7 +85,7 @@ nav a,nav button,nav button:disabled{
   overflow:visible
 }
 nav button:disabled{
-  background-color:#484848;background-image:var(--stone-locked,none);
+  background-color:#484848;background-image:none;
   color:#b5b5b5;-webkit-text-fill-color:#b5b5b5;
   box-shadow:inset 2px 2px #88888865,inset -2px -4px #00000055
 }
@@ -106,7 +106,7 @@ nav a:active .pixel-title{translate:0 2px}
   height:calc(var(--ch) * var(--unit));
   image-rendering:pixelated;display:block;
   pointer-events:none;position:relative;
-  /* Account for the darker step at the bottom of the stone. */
+
   margin-top:-2px
 }
 .visually-hidden{
@@ -116,7 +116,7 @@ nav a:active .pixel-title{translate:0 2px}
 @media(max-width:360px){nav{gap:7px;--unit:2px}nav button:before{left:7px}nav button:nth-last-child(-n+2){padding-left:15px}}
 @media(max-height:540px) and (orientation:landscape){nav{gap:5px}}
 </style>
-<link rel="stylesheet" href="quests.css?v=044"><script src="click.js"></script><script src="stone.js"></script><link rel="stylesheet" href="profile.css"></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
+<link rel="stylesheet" href="quests.css?v=051a"><script src="click.js"></script><link rel="stylesheet" href="profile.css?v=051a"></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
 function splashFor(day){
  const specials={
   '1-1':'A new chapter begins!',
@@ -136,19 +136,8 @@ function refreshSplash(){
 }
 refreshSplash()
 addEventListener('pageshow',e=>{if(e.persisted)refreshSplash()})
-</script><nav aria-label="Main menu"><a href="achievements.html">Achievements</a><a href="#quests">Quests</a><a href="#profile">Player Profile</a><button disabled>Handbook</button><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.5.1</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" src="achievements.html?v=044" inert aria-hidden="true"></iframe>
+</script><nav aria-label="Main menu"><a href="achievements.html?v=051a">Achievements</a><a href="#quests">Quests</a><a href="#profile">Player Profile</a><button disabled>Handbook</button><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.5.1a</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" src="achievements.html?v=051a" inert aria-hidden="true"></iframe>
 <script>
-const texture=document.createElement('canvas')
-texture.width=96;texture.height=24
-const brush=texture.getContext('2d')
-let seed=4
-function randomPixel(){seed=seed*16807%2147483647;return seed/2147483647}
-for(let y=0;y<24;y++)for(let x=0;x<96;){
- const w=1+Math.floor(randomPixel()*3)
- brush.fillStyle=randomPixel()<.5?'#ffffff07':'#00000008'
- brush.fillRect(x,y,w,1);x+=w
-}
-document.body.style.setProperty('--rock','url('+texture.toDataURL()+') repeat 0 0 / 192px 48px')
 for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
  e.preventDefault()
@@ -218,7 +207,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
 <label>Date<input type="date" min="1900-01-01" required></label>
 <button>Save result</button><button type="button">Cancel</button></form></dialog>
 </main>
-<script src="achievement-data.js"></script><script src="profile.js"></script>
+<script src="achievement-data.js"></script><script src="profile.js?v=051a"></script>
 <script src="portal.js?v=051"></script>
 <script>
 (() => {
@@ -243,7 +232,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
     draw(0,0,off?'#b4b4b4':'#e3e3e3');
     const label=document.createElement('span');
     label.className='visually-hidden';label.textContent=name;
-    button.replaceChildren(panel,label);
+    button.replaceChildren(...button.querySelectorAll(".uiGlyph"),panel,label);
   }
   document.addEventListener('keydown',e=>{if(['Tab','Enter',' ','ArrowUp','ArrowDown'].includes(e.key))document.documentElement.classList.add('keyboard')},true);
   document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard'),true);
