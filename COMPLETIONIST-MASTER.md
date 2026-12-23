@@ -63,6 +63,39 @@ Provisional reference targets: VO2 max 55–60+; resting heart rate 50–65 if h
 ### Pending Physical decisions
 Exact difficulty assignments, evidence standards, splits naming, dance proficiency criteria, martial arts qualification criteria, swim stroke criteria, hidden achievements and Legendary completion rules. Earlier milestones such as first pull-up, sub-25 5K, half marathon and shorter triathlons belong in the Handbook. Removed from Legendary shortlist: 100 km ultra, one-arm handstand, 5,000 m summit. Do not silently restore removed items.
 
+## Physical — historical candidate archive
+
+Recovery status: reconstructed from retained design discussions, not a verbatim copy. The earlier expanded catalogue contained 40 core, 10 Legendary and 4 hidden entries. Some original names, thresholds and individual entries remain unrecovered. Do not treat this archive as a new approved catalogue.
+
+### Recovered expanded core requirements
+| Branch | Historical candidates (includes current core and Handbook milestones) |
+|---|---|
+| Running | Continuous 5 km (Touch Grass candidate); sub-25 5 km; sub-20 5 km; half marathon; marathon |
+| Calisthenics | First pull-up; 50 push-ups; 20 pull-ups; 2-minute dead hang (Iron Grip); 30s L-sit; 5 pistol squats per leg; 30s freestanding handstand; 5 muscle-ups; 5s front lever; 5s human flag |
+| Flexibility | Palms on floor with straight knees; front splits both sides; middle splits; controlled bridge. Great Divide and Limitless Motion were earlier names for splits candidates, subsequently merged. |
+| Cycling | 50 km; 100 km; 200 km (The Long Way Home) |
+| Swimming | 100 m; 1 km continuous; all four competitive strokes; organised 3 km open-water swim |
+| Triathlon | Sprint; standard; half-distance |
+| Dancing | Moonwalk; choreography; proficiency in three styles |
+| Martial arts | First grading (The First Lesson); amateur competition; recognised black belt |
+| Mountaineering | Summit above 1,000 m; summit above 3,000 m |
+| Skydiving | Tandem skydive; solo training; independent licence |
+
+These grouped requirements account for 40 historical core candidates when counted individually. Exact original titles and some verification details are not recovered. Audit decisions: Touch Grass, Iron Grip and The First Lesson moved to milestones; A Leap of Faith marked for review (exact original requirement not verified). Current 18-core selection takes precedence.
+
+### Recovered expanded Legendary (10)
+The Speed Demon — sub-17 5K; The Three-Hour Barrier — sub-3 marathon; Beyond Gravity — 10s full planche; Hercules — strict one-arm pull-up; Everesting — recognised cycling challenge; Oceanborn — organised 10km open-water swim; Iron Will — full-distance IRONMAN; 100km ultramarathon; one-arm handstand; 5,000m summit. Last three removed from the condensed Legendary selection; original names and exact conditions not recovered.
+
+### Recovered hidden concepts (4)
+- Land, Sea and Everything Between: marathon + 100km cycle + 3km open-water swim.
+- Newton's Worst Nightmare: planche + front lever + human flag.
+- The Elements: Oceanborn + 5,000m summit + solo skydive.
+- How Did We Get Here: all core achievements.
+Historical combinations only; require revision to match the condensed catalogue.
+
+### Older brainstorm archive (not approved)
+Sub-12-second 100m sprint; double-bodyweight squat; 10-minute plank; longer L-sit (exact target unclear); handstand and one-arm handstand; contortion; 300-mile cycle; black belt/grappling; agility, power and reflexes; national-level competition; aerobic adaptation, VO2, recovery and mobility; rowing, dance and biomechanics. Earlier skill candidates Sevenfold (kendama), Mirror Image (ambidexterity), Hand of God (exact requirement not recovered) may belong outside Physical. User-selected interests: distance running, calisthenics, flexibility, marathons, triathlons, cycling, swimming, dancing, martial arts, mountaineering, skydiving. Weightlifting, sprinting, rowing, archery, skating and standalone climbing were not selected for this redesign.
+
 ## Mental — next
 Candidate branches only: memory (pi, shuffled cards, memory palace), mental arithmetic, calendar calculation, strategy (chess, blindfold chess), spatial reasoning, logical reasoning and cognitive control. Recover and review older candidates before finalising.
 
