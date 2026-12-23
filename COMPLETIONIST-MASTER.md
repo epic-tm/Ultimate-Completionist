@@ -67,31 +67,76 @@ Exact difficulty assignments, evidence standards, splits naming, dance proficien
 
 Recovery status: reconstructed from retained design discussions, not a verbatim copy. The earlier expanded catalogue contained 40 core, 10 Legendary and 4 hidden entries. Some original names, thresholds and individual entries remain unrecovered. Do not treat this archive as a new approved catalogue.
 
-### Recovered expanded core requirements
-| Branch | Historical candidates (includes current core and Handbook milestones) |
-|---|---|
-| Running | Continuous 5 km (Touch Grass candidate); sub-25 5 km; sub-20 5 km; half marathon; marathon |
-| Calisthenics | First pull-up; 50 push-ups; 20 pull-ups; 2-minute dead hang (Iron Grip); 30s L-sit; 5 pistol squats per leg; 30s freestanding handstand; 5 muscle-ups; 5s front lever; 5s human flag |
-| Flexibility | Palms on floor with straight knees; front splits both sides; middle splits; controlled bridge. Great Divide and Limitless Motion were earlier names for splits candidates, subsequently merged. |
-| Cycling | 50 km; 100 km; 200 km (The Long Way Home) |
-| Swimming | 100 m; 1 km continuous; all four competitive strokes; organised 3 km open-water swim |
-| Triathlon | Sprint; standard; half-distance |
-| Dancing | Moonwalk; choreography; proficiency in three styles |
-| Martial arts | First grading (The First Lesson); amateur competition; recognised black belt |
-| Mountaineering | Summit above 1,000 m; summit above 3,000 m |
-| Skydiving | Tandem skydive; solo training; independent licence |
+### Recovered expanded core requirements (40)
 
-These grouped requirements account for 40 historical core candidates when counted individually. Exact original titles and some verification details are not recovered. Audit decisions: Touch Grass, Iron Grip and The First Lesson moved to milestones; A Leap of Faith marked for review (exact original requirement not verified). Current 18-core selection takes precedence.
+| # | Requirement | Branch |
+|---:|---|---|
+| 1 | Run 5km continuously | Running |
+| 2 | Sub-25 5km | Running |
+| 3 | Sub-20 5km | Running |
+| 4 | Half marathon | Running |
+| 5 | Marathon | Running |
+| 6 | First pull-up | Calisthenics |
+| 7 | 50 push-ups | Calisthenics |
+| 8 | 20 pull-ups | Calisthenics |
+| 9 | 2-minute dead hang | Calisthenics |
+| 10 | 30s L-sit | Calisthenics |
+| 11 | 5 pistol squats per leg | Calisthenics |
+| 12 | 30s freestanding handstand | Calisthenics |
+| 13 | 5 muscle-ups | Calisthenics |
+| 14 | 5s front lever | Calisthenics |
+| 15 | 5s human flag | Calisthenics |
+| 16 | Palms on floor with straight legs | Flexibility |
+| 17 | Front splits both sides | Flexibility |
+| 18 | Middle splits | Flexibility |
+| 19 | Controlled bridge | Flexibility |
+| 20 | 50km cycle | Cycling |
+| 21 | 100km cycle | Cycling |
+| 22 | 200km cycle | Cycling |
+| 23 | 100m continuous swim | Swimming |
+| 24 | 1km continuous swim | Swimming |
+| 25 | All four competitive strokes | Swimming |
+| 26 | Organised 3km open-water swim | Swimming |
+| 27 | Sprint triathlon | Triathlon |
+| 28 | Standard triathlon | Triathlon |
+| 29 | Half-distance triathlon | Triathlon |
+| 30 | Moonwalk | Dance |
+| 31 | Dance choreography | Dance |
+| 32 | Proficiency in three styles | Dance |
+| 33 | First grading | Martial arts |
+| 34 | Amateur competition | Martial arts |
+| 35 | Recognised black belt | Martial arts |
+| 36 | Summit above 1000m | Mountaineering |
+| 37 | Summit above 3000m | Mountaineering |
+| 38 | Tandem skydive | Skydiving |
+| 39 | Solo training | Skydiving |
+| 40 | Independent licence | Skydiving |
+
+Historical names: Touch Grass, Iron Grip and The First Lesson moved to milestones; A Leap of Faith marked for review (exact requirement unverified). Great Divide and Limitless Motion were earlier splits names; The Long Way Home was the 200km cycle. Current 18-core selection takes precedence.
 
 ### Recovered expanded Legendary (10)
-The Speed Demon — sub-17 5K; The Three-Hour Barrier — sub-3 marathon; Beyond Gravity — 10s full planche; Hercules — strict one-arm pull-up; Everesting — recognised cycling challenge; Oceanborn — organised 10km open-water swim; Iron Will — full-distance IRONMAN; 100km ultramarathon; one-arm handstand; 5,000m summit. Last three removed from the condensed Legendary selection; original names and exact conditions not recovered.
+
+41. The Speed Demon — sub-17 5K
+42. The Three-Hour Barrier — sub-3 marathon
+43. Beyond Gravity — 10s full planche
+44. Hercules — strict one-arm pull-up
+45. Everesting — recognised cycling challenge
+46. Oceanborn — organised 10km open-water swim
+47. Iron Will — full-distance IRONMAN
+48. 100km ultramarathon
+49. One-arm handstand
+50. 5000m summit
+
+Last three removed from condensed Legendary selection; exact original names and conditions not recovered.
 
 ### Recovered hidden concepts (4)
-- Land, Sea and Everything Between: marathon + 100km cycle + 3km open-water swim.
-- Newton's Worst Nightmare: planche + front lever + human flag.
-- The Elements: Oceanborn + 5,000m summit + solo skydive.
-- How Did We Get Here: all core achievements.
-Historical combinations only; require revision to match the condensed catalogue.
+
+51. Land, Sea and Everything Between: marathon + 100km cycle + 3km open-water swim.
+52. Newton's Worst Nightmare: planche + front lever + human flag.
+53. The Elements: Oceanborn + 5000m summit + solo skydive.
+54. How Did We Get Here: all core achievements.
+
+Historical combinations only; require revision to match condensed catalogue.
 
 ### Older brainstorm archive (not approved)
 Sub-12-second 100m sprint; double-bodyweight squat; 10-minute plank; longer L-sit (exact target unclear); handstand and one-arm handstand; contortion; 300-mile cycle; black belt/grappling; agility, power and reflexes; national-level competition; aerobic adaptation, VO2, recovery and mobility; rowing, dance and biomechanics. Earlier skill candidates Sevenfold (kendama), Mirror Image (ambidexterity), Hand of God (exact requirement not recovered) may belong outside Physical. User-selected interests: distance running, calisthenics, flexibility, marathons, triathlons, cycling, swimming, dancing, martial arts, mountaineering, skydiving. Weightlifting, sprinting, rowing, archery, skating and standalone climbing were not selected for this redesign.
