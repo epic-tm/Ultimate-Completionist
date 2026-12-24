@@ -35,7 +35,162 @@
    return {days,run,best,perfect,rate:total?Math.round(100*hits/total)+'%':'-'};
  }
  const duration=n=>n+(n===1?' day':' days');
+ const identity=root.querySelector('#identity'),face=identity.querySelector('img'),original=face.src;
+ const panel=add('dialog','','wardrobe',root);
+ panel.setAttribute('aria-labelledby','wardrobeTitle');
+ const key='uc-profile-v1';
+ let prefs={};
+ try{prefs=JSON.parse(localStorage.getItem(key))||{}}catch{}
+ const frames=['None','End orbit','Solar crown','Frost','Amethyst','Ember','Emerald','Cherry bloom'];
+ function save(change){
+   prefs={...prefs,...change};
+   try{localStorage.setItem(key,JSON.stringify(prefs))}catch{alert('Profile changes will last for this session only.')}
+   panel.close();render();
+ }
+ function picture(parent,cls,src,fallback=''){
+   const img=add('img','',cls,parent);
+   img.alt='';img.referrerPolicy='no-referrer';
+   img.onerror=()=>{img.onerror=null;if(fallback)img.src=fallback;else img.remove()};
+   if(src)img.src=src;else if(fallback)img.src=fallback;else img.remove();
+   return img;
+ }
+ function avatar(parent,settings){
+   const el=add('span','','portrait',parent);
+   picture(el,'',settings.avatar,original);
+   el.dataset.frame=frames.indexOf(settings.frame)>0?frames.indexOf(settings.frame):0;
+   return el;
+ }
+ const country=()=>root.querySelector('#country');
+ const titles=()=>[
+   ['Ultimate Completionist',true,'Default'],
+   ...categories.map(({id,name})=>{
+     const x=achievementProgress.summary(id);
+     return [name+' Master',x.finished===trees[id].length,x.finished+' / '+trees[id].length+' '+name];
+   }),
+   ['The One Who Remained Human',categories.every(({id})=>achievementProgress.summary(id).ratio===1),'Complete every domain']
+ ];
+ function openPanel(title){
+   panel.replaceChildren();
+   add('h2',title,'',panel).id='wardrobeTitle';
+   panel.showModal();panel.scrollTop=0;
+ }
+ function closeButton(parent=panel){
+   add('button','Cancel','',parent).onclick=()=>panel.close();
+ }
+ function showTitles(){
+   openPanel('Equip title');
+   for(const [label,available,hint] of titles()){
+     const b=add('button',label,'',panel);
+     b.disabled=!available;b.setAttribute('aria-pressed',badge.textContent===label);
+     add('small',hint,'',b);b.onclick=()=>save({title:label});
+   }
+   closeButton();
+ }
+ const banner=add('div','','sky',identity);
+ const edit=add('button','Edit Profile','',banner);
+ const info=identity.querySelector('div');
+ info.replaceChildren('Epic');
+ const locationLabel=add('small','','',info),badge=add('button','','',info);
+ badge.id='titleBadge';badge.title='Equip title';badge.onclick=showTitles;
+ face.remove();identity.prepend(banner);
+ function refreshHeader(){
+   banner.querySelector('img')?.remove();
+   picture(banner,'',prefs.banner);
+   identity.querySelector('.portrait')?.remove();
+   info.before(avatar(identity,prefs));
+   locationLabel.textContent=country().selectedOptions[0]?.text||'International';
+   badge.textContent=titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist';
+ }
+ edit.onclick=()=>{
+   openPanel('Edit Profile');
+   const draft={...prefs},preview=add('div','','sky preview',panel);
+   let portrait=avatar(preview,draft);
+   const fields=[];
+   for(const [prop,label] of [['banner','Header banner (1500 x 500)'],['avatar','Avatar']]){
+     const wrap=add('label',label,'',panel),row=add('div','','urlRow',wrap);
+     const input=add('input','','',row);input.type='url';input.placeholder='https://…';input.value=draft[prop]||'';
+     const msg=add('small','','',wrap);
+     fields.push(input);
+     let timer;
+     function refresh(){
+       const src=input.value.trim();
+       if(src&&!/^https:\/\//i.test(src)){msg.textContent='Use a direct HTTPS image link.';return}
+       draft[prop]=src;
+       if(prop==='banner')preview.querySelector(':scope > img')?.remove();
+       else portrait.querySelector('img')?.remove();
+       const img=picture(prop==='banner'?preview:portrait,'',src,prop==='avatar'?original:'');
+       msg.textContent='';
+       if(src){
+         msg.textContent='Loading preview…';
+         const fail=img.onerror;
+         img.onerror=()=>{if(img.isConnected){msg.textContent='Image unavailable. Check the link or reset.';fail()}};
+         img.onload=()=>{if(img.isConnected&&img.src!==original)msg.textContent=''};
+       }
+     }
+     input.oninput=()=>{clearTimeout(timer);msg.textContent='Checking…';timer=setTimeout(refresh,320)};
+     add('button','Reset','',row).onclick=()=>{input.value='';clearTimeout(timer);refresh()};
+     refresh();
+   }
+   const region=country().cloneNode(true);region.hidden=false;region.removeAttribute('id');region.value=country().value;
+   add('label','Country or region','',panel).append(region);
+   const search=add('input','','',add('label','Avatar decoration','',panel));
+   search.placeholder='Search decorations';search.type='search';
+   const list=add('div','','frames',panel);
+   function options(){
+     list.replaceChildren();
+     for(const frame of frames.filter(x=>x.toLowerCase().includes(search.value.trim().toLowerCase()))){
+       const b=add('button','','',list);
+       avatar(b,{frame});add('span',frame,'',b);
+       b.setAttribute('aria-pressed',frame===(draft.frame||'None'));
+       b.onclick=()=>{
+         draft.frame=frame;portrait.dataset.frame=frames.indexOf(frame);
+         for(const item of list.children)item.setAttribute('aria-pressed',item===b);
+       };
+     }
+     if(!list.children.length)add('small','No matches','',list);
+   }
+   options();search.oninput=options;
+   add('small','Direct HTTPS image links load from their hosts. Saved in this browser.','',panel);
+   const actions=add('div','','actions',panel);
+   closeButton(actions);
+   add('button','Save','',actions).onclick=()=>{
+     for(const input of fields)if(input.parentNode.nextSibling.textContent||!input.checkValidity()){input.focus();return}
+     country().value=region.value;country().onchange();save(draft);
+   };
+ };
+ function showcases(data){
+   const earned=categories.flatMap(d=>trees[d.id].filter(n=>achievementProgress.progress(d.id,n,data.records).complete)
+     .map(node=>({node,d,id:d.id+'/'+node.id})));
+   const slots=Array.from({length:6},(_,i)=>earned.find(x=>x.id===prefs.slots?.[i]));
+   add('h3','Trophy room  /  '+earned.length+' earned');
+   add('small','Choose up to six completed achievements to display.');
+   const shelf=add('div','','shelf');
+   function tile(parent,item){
+     const b=add('button','','',parent);
+     if(item){
+       const {node,d}=item,icon=add('span','','pixelIcon',b);
+       for(const bit of (shapes[artwork[node.id]||node.symbol]||shapes.star).join(''))add('i','','',icon).style.background=bit==='1'?'#ffcd54':'transparent';
+       add('span',node.name,'',b);add('small',d.name,'',b);
+     }else add('span','+  Add trophy','',b);
+     return b;
+   }
+   slots.forEach((item,i)=>{
+     tile(shelf,item).onclick=()=>{
+       openPanel('Showcase slot '+(i+1));
+       const pick=x=>save({slots:slots.map((s,j)=>(i===j?x:s)?.id||null)});
+       if(item)add('button','Remove '+item.node.name,'',panel).onclick=()=>pick(null);
+       if(!earned.length){
+         add('small','Complete an achievement to unlock your first trophy.','',panel);
+         add('button','View achievements','',panel).onclick=()=>{panel.close();openChart()};
+       }
+       const list=add('div','','shelf',panel);
+       for(const x of earned)if(!slots.includes(x))tile(list,x).onclick=()=>pick(x);
+       closeButton();
+     };
+   });
+ }
  function overview(data){
+   refreshHeader();
    achievementProgress.reconcile(data.records);
    const domains=categories.map(({id,name})=>{
      return {id,name,...achievementProgress.summary(id)};
@@ -43,13 +198,16 @@
    const total=domains.reduce((s,x)=>s+x.total,0),earned=domains.reduce((s,x)=>s+x.n,0);
    const tier=achievementProgress.rank(earned/total),level=achievementProgress.roman.indexOf(tier);
    const name=['','Novice','Apprentice','Adept','Expert','Master','Grandmaster','Completionist'][level];
-   grid([['Rank',name],['Power tier',['','F','E','D','C','B','A','S'][level]],['Global rank','Unranked']]);
+   const power=10-Math.floor(10*earned/total);
+   const scale=['Boundless','Transcendent','Multiversal','Cosmic','Stellar','Planetary','Tectonic','Nuclear','Urban','Superhuman','Human'];
+   grid([['Rank',name],['Tier',power+' - '+scale[power]],['Global rank','Unranked']]);
+   body.firstChild.title=earned+' / '+total+' achievement stages. Every 10% advances one tier.';
    const point=(i,r)=>{const a=i*2*Math.PI/domains.length;return [180+Math.sin(a)*86*r,124-Math.cos(a)*86*r]};
    const points=r=>domains.map((x,i)=>point(i,r??x.ratio).join(',')).join(' ');
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
    svg.setAttribute('viewBox','0 0 360 258');svg.setAttribute('role','img');svg.setAttribute('aria-label','Achievement completion by domain');
    svg.innerHTML=[.2,.4,.6,.8,1].map(r=>'<polygon fill="none" stroke="#595959" points="'+points(r)+'"/>').join('')+
-    domains.map((x,i)=>{const [a,b]=point(i,1.34);return '<path d="M180 124 L'+point(i,1).join(' ')+'" stroke="#555"/><text fill="#eee" font-size="15" text-anchor="middle" x="'+a+'" y="'+(b+13)+'">'+x.name+'</text>'}).join('')+
+    domains.map((x,i)=>{const [a,b]=point(i,1.34);return '<path d="M180 124 L'+point(i,1).join(' ')+'" stroke="#555"/><text fill="#eee" font-size="18" text-anchor="middle" x="'+a+'" y="'+(b+13)+'">'+x.name+'</text>'}).join('')+
     '<polygon points="'+points()+'" stroke="white" stroke-width="2" fill="white" fill-opacity=".16"/>'+
     domains.map((x,i)=>{const [a,b]=point(i,x.ratio);return '<rect x="'+(a-3)+'" y="'+(b-3)+'" width="6" height="6" fill="white"/>'}).join('');
    const radar=add('div','','radar');
@@ -68,7 +226,25 @@
    for(const [label,value] of [['Perfect days',a.perfect],['Current streak',duration(a.run)],['Best streak',duration(a.best)]]){
      add('span',value,'',add('div',label,'pLine',streaks));
    }
-   add('small','Tier '+tier+' · '+Number((100*earned/total).toFixed(1))+'% · '+domains.reduce((sum,d)=>sum+d.finished,0)+' / 98 achievements complete · Global ranking awaits verified players.');
+   const year=add('div','','year');
+   add('h3','Dailies / Past year','',year);
+   heatmap(a,year);
+ }
+ function heatmap(a,parent=body){
+   const heat=add('div','','',parent); 
+   heat.id='pHeat';
+   const detail=add('small','','',parent),end=Date.parse(today()),pad=(7-new Date(end).getUTCDay())%7;
+   for(let i=370;i>=0;i--){
+     const key=new Date(end+(pad-i)*86400000).toISOString().slice(0,10),r=a.days.get(key);
+     const b=add('button','','',heat);
+     b.disabled=i<pad||i>=pad+365;
+     const shade=!r?41:Math.round(58+197*r[0]/r[1]);
+     b.style.background=b.disabled?'transparent':'rgb('+[shade,shade,shade]+')';
+     b.title=key+' / '+(r?r.join(' of ')+' completed':'No recorded plan');
+     b.setAttribute('aria-label',b.title);
+     b.onclick=()=>detail.textContent=b.title;
+     if(i===pad)b.onclick();
+   }
  }
  function records(data){
    const entries=Object.values(data.records||{});
@@ -95,20 +271,7 @@
      const b=add('button',name,'',controls);b.setAttribute('aria-pressed',filter===name);b.onclick=()=>{filter=name;render()};
    }
    add('h3','Past year');
-   const heat=add('div'); 
-   heat.id='pHeat';
-   const detail=add('small'),end=Date.parse(today()),pad=(7-new Date(end).getUTCDay())%7;
-   for(let i=370;i>=0;i--){
-     const key=new Date(end+(pad-i)*86400000).toISOString().slice(0,10),r=a.days.get(key);
-     const b=add('button','','',heat);
-     b.disabled=i<pad||i>=pad+365;
-     const shade=!r?25:Math.round(58+197*r[0]/r[1]);
-     b.style.background=b.disabled?'transparent':'rgb('+[shade,shade,shade]+')';
-     b.title=key+' / '+(r?r.join(' of ')+' completed':'No recorded plan');
-     b.setAttribute('aria-label',b.title);
-     b.onclick=()=>detail.textContent=b.title;
-     if(i===pad)b.onclick();
-   }
+   heatmap(a);
    add('h3','Daily streaks');
    const latest=[...a.days.keys()].pop();
    for(const n of data.plans?.[latest]?.Dailies||[]){
@@ -120,7 +283,7 @@
    const data=questStore.snapshot();
    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));
    scroll.classList.toggle('overview',tab===0);
-   body.replaceChildren();[overview,records,historyView][tab](data);
+   body.replaceChildren();[overview,showcases,records,historyView][tab](data);
  }
  form.onsubmit=e=>{
    e.preventDefault();
@@ -132,8 +295,8 @@
  tabs.forEach((b,i)=>b.onclick=()=>{tab=i;render();scroll.scrollTop=0});
  root.querySelector('#pBack').onclick=()=>returnToMenu();
  root.onclick=e=>{if(e.target.closest('button'))playClick()};
- root.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open)returnToMenu()};
- window.addEventListener('popstate',()=>dialog.close());
+ root.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open&&!panel.open)returnToMenu()};
+ window.addEventListener('popstate',()=>{dialog.close();panel.close()});
  window.refreshProfile=()=>{tabs[0].onclick();achievementCatalog.refresh()};
  window.updateProfile=()=>{if(!root.inert)render()};
  window.addEventListener('achievementcatalog',()=>{if(!root.inert)render()});
@@ -158,7 +321,7 @@
    });
  }
  attach('nav a',['trophy','quests','player','book']);
- attach('#pTabs button',['overview','trophy','activity']);
+ attach('#pTabs button',['overview','trophy','book','activity']);
  attach('#qTabs button',['calendar','flame']);
 })();
 
@@ -169,5 +332,5 @@
  for(const code of 'AW AF AO AI AX AL AD AE AR AM AS AQ TF AG AU AT AZ BI BE BJ BQ BF BD BG BH BS BA BL BY BZ BM BO BR BB BN BT BV BW CF CA CC CH CL CN CI CM CD CG CK CO KM CV CR CU CW CX KY CY CZ DE DJ DM DK DO DZ EC EG ER EH ES EE ET FI FJ FK FR FO FM GA GB GE GG GH GI GN GP GM GW GQ GR GD GL GT GF GU GY HK HM HN HR HT HU ID IM IN IO IE IR IQ IS IL IT JM JE JO JP KZ KE KG KH KI KN KR KW LA LB LR LY LC LI LK LS LT LU LV MO MF MA MC MD MG MV MX MH MK ML MT MM ME MN MP MZ MR MS MQ MU MW MY YT NA NC NE NF NG NI NU NL NO NP NR NZ OM PK PA PN PE PH PW PG PL PR KP PT PY PS PF QA RE RO RU RW SA SD SN SG GS SH SJ SB SL SV SM SO PM RS SS ST SR SK SI SE SZ SX SC SY TC TD TG TH TJ TK TM TL TO TT TN TR TV TW TZ UG UA UM UY US UZ VA VC VE VG VI VN VU WF WS YE ZA ZM ZW'.split(' ').sort((a,b)=>region.of(a).localeCompare(region.of(b))))choice.add(new Option(region.of(code),code));
  try{choice.value=localStorage.getItem('uc-region')||''}catch{}
  choice.onchange=()=>{try{localStorage.setItem('uc-region',choice.value)}catch{choice.title='Selection lasts for this session'}};
- document.querySelector('#identity div').append(choice);
+ choice.hidden=true;document.querySelector('#profile').append(choice);
 })();
