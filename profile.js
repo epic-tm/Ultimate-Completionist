@@ -41,7 +41,16 @@
  const key='uc-profile-v1';
  let prefs={};
  try{prefs=JSON.parse(localStorage.getItem(key))||{}}catch{}
- const frames=['None','End orbit','Solar crown','Frost','Amethyst','Ember','Emerald','Cherry bloom'];
+ const decorations={'Lunar Flowers':'lunar_flowers','Starlight Tiara':'starlight_tiara','Astral Aura':'astral_aura','Luna Moths':'luna_moths','Moonlit Charms':'moonlit_charms','Liquid Moon':'liquid_moon','Neon Cat Hoodie (Blue)':'neon_cat_hoodie_blue','Neon Cat Hoodie (Black)':'neon_cat_hoodie_black','Angel':'angel','Sakura':'sakura'};
+ const frames=['None',...Object.keys(decorations)];
+ function decorate(el,frame){
+   el.dataset.frame='0';
+   el.querySelector('.decoration')?.remove();
+   if(!Object.hasOwn(decorations,frame))return;
+   const overlay=picture(el,'decoration','https://discord-decoration.art/decorations/'+decorations[frame]+'.png');
+   overlay.loading='lazy';
+   Object.assign(overlay.style,{inset:'-10%',width:'120%',height:'120%',borderRadius:'0',objectFit:'contain',imageRendering:'auto',background:'transparent',zIndex:'2',pointerEvents:'none'});
+ }
  function save(change){
    prefs={...prefs,...change};
    try{localStorage.setItem(key,JSON.stringify(prefs))}catch{alert('Profile changes will last for this session only.')}
@@ -57,7 +66,7 @@
  function avatar(parent,settings){
    const el=add('span','','portrait',parent);
    picture(el,'',settings.avatar,original);
-   el.dataset.frame=frames.indexOf(settings.frame)>0?frames.indexOf(settings.frame):0;
+   decorate(el,settings.frame);
    return el;
  }
  const country=()=>root.querySelector('#country');
@@ -141,16 +150,16 @@
      for(const frame of frames.filter(x=>x.toLowerCase().includes(search.value.trim().toLowerCase()))){
        const b=add('button','','',list);
        avatar(b,{frame});add('span',frame,'',b);
-       b.setAttribute('aria-pressed',frame===(draft.frame||'None'));
+       b.setAttribute('aria-pressed',frame===(frames.includes(draft.frame)?draft.frame:'None'));
        b.onclick=()=>{
-         draft.frame=frame;portrait.dataset.frame=frames.indexOf(frame);
+         draft.frame=frame;decorate(portrait,frame);
          for(const item of list.children)item.setAttribute('aria-pressed',item===b);
        };
      }
      if(!list.children.length)add('small','No matches','',list);
    }
    options();search.oninput=options;
-   add('small','Direct HTTPS image links load from their hosts. Saved in this browser.','',panel);
+   add('small','Decorations sourced from discord-decoration.art. Images load from their hosts. Saved in this browser.','',panel);
    const actions=add('div','','actions',panel);
    closeButton(actions);
    add('button','Save','',actions).onclick=()=>{
