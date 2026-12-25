@@ -368,9 +368,11 @@
    const domainList=add('div','','domainList');
    add('h3','Achievements by domain','',domainList);
    for(const x of domains){
-     const b=add('button',x.name+' '+achievementProgress.rank(x.ratio),'domain',domainList);
+     const b=add('button','','domain',domainList);
+     b.insertAdjacentHTML('beforeend',pixelIcon(categories.find(d=>d.id===x.id)?.symbol||'star','#bbbbbb'));
+     add('span',x.name,'',b);
+     add('span',x.n+'/'+x.total,'domainCount',b);
      add('b','','',add('i','','',b)).style.width=x.ratio*100+'%';
-     add('span',x.n+' / '+x.total,'',b);
      b.onclick=()=>{document.querySelector('#chart').contentWindow.select(x.id);openChart()};
    }
    const year=add('div','','year');
