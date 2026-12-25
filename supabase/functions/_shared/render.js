@@ -33,7 +33,7 @@ export function stats(data,date){
  }
  if(dt-previous>day)run=0;
  const quote=quotes[(+date.slice(8)-1+month*7)%quotes.length];
- return {date,year,month,days,ordinal,first,run,best,perfect,rates,quote};
+ return {start:rates.keys().next().value||date,date,year,month,days,ordinal,first,run,best,perfect,rates,quote};
 }
 const u32=n=>[n>>>24,n>>>16&255,n>>>8&255,n&255];
 const table=Uint32Array.from({length:256},(_,c)=>{for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);return c});
@@ -86,7 +86,7 @@ export function discord(s){
  for(let i=0;i<days;i++){
   const d=iso(first+i*day),x=52+Math.floor((i+offset)/7)*step,y=286+((i+offset)%7)*20;
   const v=rates.get(d);r(x,y,16,16,tint(v,d>date));
-  if(d<date&&!v){r(x,y,16,16,76);r(x+2,y+2,12,12,23)}
+  if(d<date&&!v&&d>=s.start){r(x,y,16,16,76);r(x+2,y+2,12,12,23)}
   if(d===date){r(x-1,y-1,18,18,255);r(x+2,y+2,12,12,28);r(x+4,y+4,8,8,255)}
  }
  const cells=[['STREAK',run+(run===1?' day':' days')],['PERFECT DAYS',String(perfect)],['YEAR ELAPSED',(100*ordinal/days).toFixed(1)+'%']];
@@ -111,7 +111,7 @@ export function wallpaper(s,template){
  const d=iso(Date.UTC(year,month,i+1)),x=87+Math.round(i*1116/n),width=Math.floor(1116/n)-6;
  const value=rates.get(d);r(x,2177,width,60,tint(value,d>date));
  if(d===date){r(x,2162,width,6,255);r(x,2246,width,6,255)}
- if(!value&&d<date){r(x,2177,width,60,78);r(x+3,2180,width-6,54,15)}
+ if(!value&&d<date&&d>=s.start){r(x,2177,width,60,78);r(x+3,2180,width-6,54,15)}
  }
  label(quote,86,2295);label(run+'D',1204,2295,180,'right');
  return finish()
