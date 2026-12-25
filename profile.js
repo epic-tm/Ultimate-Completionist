@@ -390,7 +390,45 @@
  }
  add('small',a.perfect+' perfect days  /  Best streak: '+duration(a.best),'heatSummary',parent);
  }
+ const extraMetrics=[['10 km','seconds',true],['Half marathon','seconds',true],['Push-ups','reps'],['Dead hang','seconds'],['Resting heart rate','bpm',true],['Chess blitz','Elo'],['Chess bullet','Elo'],['Chess puzzles','rating'],['3x3 average of 12','seconds',true],['Typing accuracy','%'],['Flags identified','count'],['Capitals recalled','count'],['Juggling catches','count'],['Longest cycle','km'],['Longest swim','m'],['Reaction time','ms',true],['Memory test','level'],['Number memory','digits'],['Aim trainer','seconds',true],['Flag quiz','score'],['Pages read','pages'],['Hours studied','hours'],['Chess puzzles solved','count'],['Cubes solved','count'],['Language lessons','count'],['Drawings completed','count'],['Training sessions','count']];
+ metrics.push(...extraMetrics);
+ let statGroup=0,selectedMetric=0;
  function records(data){
+   const groups=['General','Performance','Minigames','Lifetime'];
+   const ids=[[ ],Array.from({length:25},(_,i)=>i),[25,26,27,28,29],[30,31,32,33,34,35,36]];
+   const nav=add('div','','statNav');
+   groups.forEach((g,i)=>{const b=add('button',g,'',nav);b.setAttribute('aria-pressed',i===statGroup);b.onclick=()=>{statGroup=i;selectedMetric=ids[i][0]??0;render()}});
+   const a=activity(data,'Dailies');
+   if(statGroup===0){
+     const domains=categories.map(d=>achievementProgress.summary(d.id));
+     grid([['Achievements unlocked',String(domains.reduce((n,d)=>n+d.finished,0))],['Daily quests completed',String([...a.days.values()].reduce((n,r)=>n+r[0],0))],['Perfect days',String(a.perfect)],['Longest streak',duration(a.best)],['Domains mastered',domains.filter(d=>d.ratio===1).length+'/'+domains.length]]);
+     return;
+   }
+   const layout=add('div','','statLayout'),side=add('div','','statSide',layout),detail=add('div','','statDetail',layout);
+   const bestFor=i=>results(data,i).reduce((b,r)=>!b||better(i,r.value,b.value)?r:b,null);
+   if(!ids[statGroup].includes(selectedMetric))selectedMetric=ids[statGroup][0];
+   for(const i of ids[statGroup]){
+     const b=add('button',metrics[i][0],'',side),best=bestFor(i);
+     add('small',best?format(i,best.value):'—','',b);
+     b.setAttribute('aria-pressed',i===selectedMetric);b.onclick=()=>{selectedMetric=i;render()};
+   }
+   const i=selectedMetric,[title,unit]=metrics[i],rows=results(data,i),best=bestFor(i),latest=rows.at(-1);
+   add('h3',title,'',detail);
+   grid([['Personal best',best?format(i,best.value):'—'],['Latest result',latest?format(i,latest.value):'—'],['Recorded results',String(rows.length)],['Last updated',latest?.date||'—']],detail);
+   const chart=add('div','','statChart',detail);add('h3','Progress history','',chart);
+   if(!rows.length)add('p','No recorded results','',chart);
+   else{
+     const vals=rows.map(r=>Number(r.value)),min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;
+     const pts=vals.map((v,j)=>[rows.length===1?290:20+j*270/(rows.length-1),105-(v-min)/span*85]);
+     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 310 130');svg.setAttribute('role','img');svg.setAttribute('aria-label','Recorded progress for '+title);
+     svg.innerHTML=[20,48,76,105].map(y=>'<path d="M20 '+y+'H290" stroke="#444" stroke-dasharray="3 3"/>').join('')+'<polyline fill="none" stroke="#ffbf45" stroke-width="2" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(([x,y])=>'<rect x="'+(x-2)+'" y="'+(y-2)+'" width="4" height="4" fill="#ffbf45"/>').join('');
+     chart.append(svg);add('small',rows[0].date+' — '+latest.date,'',chart);
+   }
+   if(statGroup===2)add('small','Manual records until minigames are connected.','',detail);
+   if(statGroup===3)add('small','Record your cumulative total, not individual increments.','',detail);
+   add('button','Record result','',detail).onclick=()=>{metric=i;dialog.querySelector('h2').textContent=title+' ('+unit+')';value.value='';value.step='any';value.min='0.001';date.max=date.value=today();dialog.showModal()};
+ }
+ function legacyRecords(data){
    for(const [group,ids] of [['Physical',[2,6,1,7,8]],['Chess and skills',[0,4,9,5,3]]]){
     add('h3',group);
     for(const i of ids){
