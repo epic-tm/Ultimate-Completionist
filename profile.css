@@ -344,3 +344,26 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
 #profile .year #pHeat{grid-template-rows:repeat(7,clamp(10px,2.4vw,18px));gap:2px;margin:10px 8px;grid-auto-columns:minmax(0,1fr)}
 #profile .year .heatCell{display:block;min-width:0;pointer-events:none}
 #profile .year .heatSummary{position:static;display:block;text-align:left;padding:0 10px 8px;font-size:12px}
+
+/* Shared profile header, with tab-specific content below. */
+#profile #pScroll{display:flex;flex-direction:column;gap:6px;padding:3px;background:transparent;border:0}
+#profile .profileSummary{display:grid;grid-template-columns:1fr;gap:6px;flex:none}
+#profile .profileSummary #identity{display:grid;grid-row:1;grid-column:1/-1;background:#141416;border:2px solid #030303;margin:0}
+#profile .profileSummary .pGrid{grid-column:1/-1;grid-row:2;position:relative;display:grid;grid-template-columns:1.2fr 1fr 1fr;align-items:center;margin:0;padding:6px 0;background:#141416;border:0;box-shadow:none}
+#profile .profileSummary .pGrid>div{background:none;border:0;padding:0 3px;font-size:clamp(12px,2vw,18px)}
+#profile .profileSummary .pGrid>div+div{border-left:2px solid #353538}
+#profile .profileSummary .pGrid>div:first-child{color:#ffd26b}
+#profile .profileSummary .pGrid>div:nth-child(2){color:white}
+#profile .profileSummary .pGrid small{font-size:clamp(12px,1.5vw,15px);margin:0}
+#profile #pTabs{flex:none}
+#profile #pContent{display:block;min-width:0;background:#141416;padding:10px}
+#profile .overview #pContent{display:grid;grid-template-columns:1fr;gap:6px;background:none;padding:0}
+#profile .overview #pContent .domainList,#profile .overview #pContent .radar{grid-row:auto;grid-column:auto}
+@media(min-width:760px){
+ #profile .profileSummary{grid-template-columns:1fr 1fr}
+ #profile .profileSummary .pGrid{grid-column:2;grid-row:1;align-self:end;margin:0 6px 17px 0;background:none}
+ #profile .overview #pContent{grid-template-columns:1fr 1fr}
+ #profile .overview #pContent .domainList{grid-column:1;grid-row:1}
+ #profile .overview #pContent .radar{grid-column:2;grid-row:1}
+}
+@media(max-width:759px){#profile .overview #pContent .domainList{display:none}}
