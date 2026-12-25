@@ -4,16 +4,17 @@
   const menu=document.getElementById('menuScene'), chart=document.getElementById('chart');
   const link=menu.querySelector('nav a'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const quests=document.getElementById("quests"), questLink=menu.querySelector('a[href="#quests"]');
+  const study=document.getElementById('study'),studyLink=menu.querySelector('a[href="#study"]');
   const profile=document.getElementById("profile"),profileLink=menu.querySelector('a[href="#profile"]');
   let ready=false, shown='menu', desired='menu', running=false, leaving=false;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-  const route=()=>/^#handbook(\/|$)/.test(location.hash)?'book':location.hash==='#profile'?'profile':location.hash==='#achievements'?'chart':location.hash==='#quests'?'quests':'menu';
+  const route=()=>/^#handbook(\/|$)/.test(location.hash)?'book':location.hash==='#study'?'study':location.hash==='#profile'?'profile':location.hash==='#achievements'?'chart':location.hash==='#quests'?'quests':'menu';
   function checkReady(){
     try{ready=typeof chart.contentWindow.returnToMenu==='function'}catch{ready=false}
     change(route())
   }
   chart.addEventListener('load',checkReady);
-  const scene=name=>name==='book'?document.querySelector('#handbook'):name==='profile'?profile:name==='chart'?chart:name==="quests"?quests:menu;
+  const scene=name=>name==='study'?study:name==='book'?document.querySelector('#handbook'):name==='profile'?profile:name==='chart'?chart:name==="quests"?quests:menu;
   function visible(element,yes){
     element.style.visibility=yes?'visible':'hidden';
     element.inert=!yes;element.setAttribute('aria-hidden',String(!yes));
@@ -41,6 +42,7 @@
       if(ms)await wait(55);
       if(next==='profile')refreshProfile();
       else if(next==='book')renderBook();
+      else if(next==='study')refreshStudy();
       else if(next==='menu')refreshSplash();
       else if(next==="quests")refreshQuests();
       else try{chart.contentWindow.refreshProgress()}catch{}
@@ -50,10 +52,11 @@
       incoming.inert=false;
       shown=next;
       if(next==='chart'){gateway.active(false);chart.focus()}
+      else if(next==="study")document.getElementById("sBack").focus({preventScroll:true});
       else if(next==="book")document.getElementById("bookBack").focus({preventScroll:true});
       else if(next==="quests")document.getElementById("qBack").focus({preventScroll:true});
       else if(next==="profile")document.getElementById("pBack").focus({preventScroll:true});
-      else (outgoing===profile?profileLink:outgoing===quests?questLink:link).focus({preventScroll:true});
+      else (outgoing===study?studyLink:outgoing===profile?profileLink:outgoing===quests?questLink:link).focus({preventScroll:true});
     }finally{
       running=false;
       if(!leaving&&desired!==shown)change(desired);
@@ -61,10 +64,11 @@
   }
   function navigate(next){
     if(next===desired)return;
-    history.pushState({scene:next},'',next==='profile'?'#profile':next==='chart'?'#achievements':next==='quests'?'#quests':location.pathname+location.search);
+    history.pushState({scene:next},'',next==='study'?'#study':next==='profile'?'#profile':next==='chart'?'#achievements':next==='quests'?'#quests':location.pathname+location.search);
     change(next);
   }
   // Keep the normal link available for modifier-clicks and standalone navigation.
+  window.openStudy=()=>navigate("study");
   window.openProfile=()=>navigate("profile");
   window.openQuests=()=>navigate("quests");
   window.openChart=()=>navigate('chart');

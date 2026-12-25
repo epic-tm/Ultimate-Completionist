@@ -523,7 +523,7 @@
      el.insertAdjacentHTML('afterbegin','<svg class="uiGlyph" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="'+glyphs[keys[i]]+'"/></svg>');
    });
  }
- attach('nav a',['trophy','quests','player','book']);
+ attach('nav a',['trophy','quests','player','book','book']);
  attach('#pTabs button',['overview','trophy','book','activity']);
  attach('#qTabs button',['calendar','flame']);
 })();
