@@ -337,20 +337,15 @@
    heatmap(a,year);
  }
  function heatmap(a,parent=body){
-   const heat=add('div','','',parent); 
-   heat.id='pHeat';
-   const detail=add('small','','',parent),end=Date.parse(today()),pad=(7-new Date(end).getUTCDay())%7;
-   for(let i=370;i>=0;i--){
-     const key=new Date(end+(pad-i)*86400000).toISOString().slice(0,10),r=a.days.get(key);
-     const b=add('button','','',heat);
-     b.disabled=i<pad||i>=pad+365;
-     const shade=!r?41:Math.round(58+197*r[0]/r[1]);
-     b.style.background=b.disabled?'transparent':'rgb('+[shade,shade,shade]+')';
-     b.title=key+' / '+(r?r.join(' of ')+' completed':'No recorded plan');
-     b.setAttribute('aria-label',b.title);
-     b.onclick=()=>detail.textContent=b.title;
-     if(i===pad)b.onclick();
-   }
+ const heat=add('div','','',parent);heat.id='pHeat';heat.setAttribute('role','img');heat.setAttribute('aria-label','Daily completion over the past year');
+ const end=Date.parse(today()),pad=(7-new Date(end).getUTCDay())%7;
+ for(let i=370;i>=0;i--){
+ const key=new Date(end+(pad-i)*86400000).toISOString().slice(0,10),r=a.days.get(key);
+ const cell=add('span','','heatCell',heat);
+ const shade=r?Math.round(58+197*r[0]/r[1]):41;
+ cell.style.background=i<pad||i>=pad+365?'transparent':'rgb('+[shade,shade,shade]+')';
+ }
+ add('small',a.perfect+' perfect days  /  Best streak: '+duration(a.best),'heatSummary',parent);
  }
  function records(data){
    for(const [group,ids] of [['Physical',[2,6,1,7,8]],['Chess and skills',[0,4,9,5,3]]]){
