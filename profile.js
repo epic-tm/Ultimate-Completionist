@@ -93,6 +93,8 @@
     "Blue Box": "box_blue_yellow.png"
   }
 };
+ Object.assign(collections.Arcade,{"Green Headset":"green_headset.png","Pink Futuristic UI":"pink_futuristic_ui.png","Green Smoke":"green_smoke.png","Pink Gyroscope":"pink_gyroscope.png","Blue Shine Helmet":"blue_shine_helmet.png"});
+ collections["Seasonal & Holidays"]={"Trick Pumpkin":"trick_pumpkin.png","Heart-to-Heart":"heart_to_heart.png"};
  const decorations=Object.assign({},...Object.values(collections));
  function decorate(el,frame){
    el.querySelector('.decoration')?.remove();
@@ -217,11 +219,15 @@
    group.value=Object.keys(collections).find(k=>Object.hasOwn(collections[k],draft.frame))||group.value;
    if(!Object.hasOwn(decorations,draft.frame))draft.frame='None';
    const list=add('div','','frames',panel);
+   let page=0;
+   const pager=add('div','','actions',panel);
    function options(){
-     list.replaceChildren();
+     list.replaceChildren();pager.replaceChildren();
      const q=search.value.trim().toLowerCase();
      const matches=Object.keys(q?decorations:collections[group.value]).filter(x=>x.toLowerCase().includes(q));
-     for(const frame of ['None',...matches]){
+     const pages=Math.max(1,Math.ceil(matches.length/24));page=Math.min(page,pages-1);
+     if(pages>1){const prev=add('button','Previous','',pager);prev.disabled=page===0;prev.onclick=()=>{page--;options()};add('span',(page+1)+' / '+pages,'',pager);const next=add('button','Next','',pager);next.disabled=page===pages-1;next.onclick=()=>{page++;options()}}
+     for(const frame of ['None',...matches.slice(page*24,page*24+24)]){
        const b=add('button','','',list);
        avatar(b,{frame,avatar:draft.avatar});add('span',frame,'',b);
        b.setAttribute('aria-pressed',frame===draft.frame);
@@ -233,7 +239,7 @@
      }
      if(!matches.length)add('small','No matches','',list);
    }
-   options();search.oninput=options;group.onchange=()=>{search.value='';options()};
+   options();search.oninput=()=>{page=0;options()};group.onchange=()=>{page=0;search.value='';options()};
    panel.addEventListener('close',()=>list.replaceChildren(),{once:true});
    add('small','Decorations sourced from discord-decoration.art. Images load from their hosts. Saved in this browser.','',panel);
    const actions=add('div','','actions',panel);
