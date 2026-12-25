@@ -393,3 +393,18 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
 #profile #pContent .shelf .seal{background:transparent;box-shadow:none;width:64px;height:64px}
 #profile #pContent .shelf .earned .seal{filter:drop-shadow(0 0 8px #ffd26b44)}
 #profile #pContent .shelf button>span:not(.stand){background:#202024;border-top:1px solid #65656a;padding:4px}
+
+#profile .statNav{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+#profile .statNav button{flex:1;min-width:90px;padding:6px;font-weight:400}
+#profile .statNav button[aria-pressed=true],#profile .statSide button[aria-pressed=true]{background:#303032;color:#ffda78;outline:1px solid #888}
+#profile .statLayout{display:grid;grid-template-columns:minmax(150px,27%) minmax(0,1fr);gap:10px;align-items:start}
+#profile .statSide{display:grid;gap:3px;max-height:420px;overflow:auto}
+#profile .statSide button{text-align:left;background:#19191b;border:1px solid #303032;box-shadow:none;padding:6px;min-height:36px;font-weight:400}
+#profile .statSide small{display:block;color:#aaa}
+#profile .statDetail{display:grid;gap:8px;min-width:0}
+#profile .statDetail .pGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:static;margin:0}
+#profile .statChart{background:#101012;border:1px solid #353538;padding:10px}
+#profile .statChart svg{display:block;width:100%;max-height:220px}
+#profile .statChart p{color:#aaa;text-align:center;padding:30px 0}
+#profile #pScroll .profileSummary #identity .sky{flex-shrink:0;min-height:150px}
+@media(max-width:600px){#profile .statLayout{grid-template-columns:1fr}#profile .statSide{grid-auto-flow:column;grid-auto-columns:125px;overflow-x:auto;max-height:none}#profile #pScroll .profileSummary #identity .sky{min-height:100px}}
