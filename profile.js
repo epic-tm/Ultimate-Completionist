@@ -8,8 +8,8 @@
  function add(tag,txt='',cls='',parent=body){
    const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el;
  }
- function grid(items){
-   const panel=add('div','','pGrid');
+ function grid(items,parent=body){
+   const panel=add('div','','pGrid',parent);
    for(const [label,result] of items)add('small',label,'',add('div',result,'',panel));
  }
  function line(label,result){
@@ -188,6 +188,8 @@
    }
    closeButton();
  }
+ const summary=add('div','','profileSummary',scroll);
+ scroll.insertBefore(summary,body);summary.append(identity);summary.after(root.querySelector('#pTabs'));
  const banner=add('div','','sky',identity);
  const edit=add('button','Edit Profile','',banner);
  const info=identity.querySelector('div');
@@ -317,7 +319,7 @@
      };
    });
  }
- function overview(data){
+ function renderSummary(data){
    refreshHeader();
    const domains=categories.map(({id,name})=>{
      return {id,name,...achievementProgress.summary(id)};
@@ -326,15 +328,20 @@
    const power=10-Math.floor(10*earned/total);
    const a=activity(data,'Dailies');
    const scale=['Boundless','Transcendent','Multiversal','Cosmic','Stellar','Planetary','Tectonic','Nuclear','Urban','Superhuman','Human'];
-   grid([['Tier',power+' - '+scale[power]],['Streak',duration(a.run)],['Global rank','Unranked']]);
-   body.firstChild.title=earned+' / '+total+' achievement stages. Every 10% advances one tier.';
-   const xp=add('div','','xp');
+   summary.replaceChildren();
+   grid([['Tier',power+' - '+scale[power]],['Streak',duration(a.run)],['Global rank','Unranked']],summary);
+   summary.firstChild.title=earned+' / '+total+' achievement stages. Every 10% advances one tier.';
+   const xp=add('div','','xp',summary);
    const pct=100*earned/total;
    add('span','Ultimate Completion','',xp);
    add('strong',pct.toFixed(2)+'%','',xp);
    const track=add('div','','track',xp);
-   track.title=body.firstChild.title;
+   track.title=summary.firstChild.title;
    add('div','','',track).style.width=pct+'%';
+ }
+ function overview(data){
+   const domains=categories.map(({id,name})=>({id,name,...achievementProgress.summary(id)}));
+   const a=activity(data,'Dailies');
    const point=(i,r)=>{const a=i*2*Math.PI/domains.length;return [180+Math.sin(a)*r,113-Math.cos(a)*r]};
    const points=r=>domains.map((x,i)=>point(i,78*(r??x.ratio)).join(',')).join(' ');
    const radar=add('div','','radar');
@@ -437,6 +444,7 @@
    achievementProgress.reconcile(data.records);
    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));
    scroll.classList.toggle('overview',tab===0);
+   renderSummary(data);
    body.replaceChildren();[overview,showcases,records,historyView][tab](data);
  }
  form.onsubmit=e=>{
