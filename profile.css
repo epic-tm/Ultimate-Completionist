@@ -367,3 +367,18 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
  #profile .overview #pContent .radar{grid-column:2;grid-row:1}
 }
 @media(max-width:759px){#profile .overview #pContent .domainList{display:none}}
+
+/* Bedrock-inspired profile tabs and compact domain rows. */
+#profile #pTabs button{background:#48484a;border:2px solid #252527;box-shadow:inset 1px 1px #68686a,inset -1px -2px #333335;font-weight:400;text-shadow:none;position:relative;translate:none;padding-block:5px 8px}
+#profile #pTabs button[aria-pressed=true]{background:#303032;outline:none;box-shadow:inset 1px 1px #555557,inset -1px -1px #222224}
+#profile #pTabs button[aria-pressed=true]::after{content:'';position:absolute;bottom:2px;left:calc(50% - 14px);width:28px;height:2px;background:#fff;pointer-events:none}
+#profile #pTabs button:active{background:#29292b;box-shadow:inset 2px 2px #202022;filter:none;translate:none}
+#profile #pTabs button:focus-visible{outline:1px solid #ddd;outline-offset:-2px}
+#profile #pTabs .uiGlyph{filter:none}
+#profile .domainList .domain{display:grid;grid-template-columns:16px minmax(85px,1fr) 48px minmax(30px,1.5fr);gap:7px;min-height:25px;margin:0 10px;padding:3px 2px;background:transparent;border-bottom:1px solid #29292b;box-shadow:none;text-shadow:none;text-align:left;aspect-ratio:auto}
+#profile .domainList .domain:first-of-type{margin-top:5px}
+#profile .domainList .domain:last-child{margin-bottom:5px;border-bottom:0}
+#profile .domainList .domain i{height:5px;width:100%;box-shadow:none}
+#profile .domainList .domain svg{width:14px;height:14px;opacity:.8}
+#profile .domainList .domain .domainCount{font-size:13px;text-align:right;color:#bbb}
+#profile .profileSummary .pGrid>div:nth-child(2)::before{width:12px;height:14px;background:linear-gradient(to top,#ffdb65 0 35%,#ff962d 35% 70%,#df5124 70%);clip-path:polygon(42% 0,58% 0,58% 22%,75% 22%,75% 45%,92% 45%,92% 83%,75% 83%,75% 100%,25% 100%,25% 83%,8% 83%,8% 45%,25% 45%,25% 65%,42% 65%);margin-right:5px}
