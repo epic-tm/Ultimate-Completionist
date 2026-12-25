@@ -3,12 +3,12 @@
 (() => {
   const menu=document.getElementById('menuScene'), chart=document.getElementById('chart');
   const link=menu.querySelector('nav a'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const quests=document.getElementById("quests"), questLink=menu.querySelector('a[href="#quests"]');
+  const quests=document.getElementById("quests"), questLink=menu.querySelector('a[href="#dashboard"]');
   const study=document.getElementById('study'),studyLink=menu.querySelector('a[href="#study"]');
   const profile=document.getElementById("profile"),profileLink=menu.querySelector('a[href="#profile"]');
   let ready=false, shown='menu', desired='menu', running=false, leaving=false;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-  const route=()=>/^#handbook(\/|$)/.test(location.hash)?'book':location.hash==='#study'?'study':location.hash==='#profile'?'profile':location.hash==='#achievements'?'chart':location.hash==='#quests'?'quests':'menu';
+  const route=()=>/^#handbook(\/|$)/.test(location.hash)?'book':location.hash==='#study'?'study':location.hash==='#profile'?'profile':location.hash==='#achievements'?'chart':['#quests','#dashboard'].includes(location.hash)?'quests':'menu';
   function checkReady(){
     try{ready=typeof chart.contentWindow.returnToMenu==='function'}catch{ready=false}
     change(route())
@@ -64,7 +64,7 @@
   }
   function navigate(next){
     if(next===desired)return;
-    history.pushState({scene:next},'',next==='study'?'#study':next==='profile'?'#profile':next==='chart'?'#achievements':next==='quests'?'#quests':location.pathname+location.search);
+    history.pushState({scene:next,fromDashboard:shown==='quests'&&next!=='menu'&&next!=='quests'},'',next==='study'?'#study':next==='profile'?'#profile':next==='chart'?'#achievements':next==='quests'?'#dashboard':location.pathname+location.search);
     change(next);
   }
   // Keep the normal link available for modifier-clicks and standalone navigation.
@@ -72,7 +72,7 @@
   window.openProfile=()=>navigate("profile");
   window.openQuests=()=>navigate("quests");
   window.openChart=()=>navigate('chart');
-  window.returnToMenu=()=>navigate('menu');
+  window.returnToMenu=()=>navigate(history.state?.fromDashboard&&shown!=='quests'?'quests':'menu');
   addEventListener('popstate',()=>change(route()));
   addEventListener('hashchange',()=>change(route()));
   checkReady();

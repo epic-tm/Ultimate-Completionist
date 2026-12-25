@@ -197,6 +197,7 @@
  const locationLabel=add('small','','',info),badge=add('button','','',info);
  badge.id='titleBadge';badge.title='Equip title';badge.onclick=showTitles;
  face.remove();identity.prepend(banner);
+ window.dashboardIdentity=()=>({avatar:prefs.avatar||original,fallback:original,title:titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist'});
  function refreshHeader(){
    banner.querySelector('img')?.remove();
    picture(banner,'',prefs.banner);

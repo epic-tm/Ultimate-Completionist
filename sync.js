@@ -171,6 +171,6 @@
   addEventListener('online',sync);
   addEventListener('storage',e=>{if(e.key==='uc-auth'&&!client)connect()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
-  setInterval(()=>{if(!document.hidden&&location.hash==='#quests')sync()},60000);
+  setInterval(()=>{if(!document.hidden&&['#quests','#dashboard'].includes(location.hash))sync()},60000);
   try{guest();if(localStorage.getItem('uc-auth'))connect()}catch{}
 })();

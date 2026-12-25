@@ -2,7 +2,6 @@
   const root=document.getElementById('quests');
   const get=id=>document.getElementById('q'+id);
   const dialog=root.querySelector('dialog'), input=dialog.querySelector('input');
-  const tabs=[...get('Tabs').children];
   const routine=['Wake up and hygiene','Stretching','Study','Running','Chess practice','Dailies','Reading','Creative practice','Prepare for tomorrow'];
   const defaults=['Chess puzzles','Wordle','RNGdle','Microsoft Rewards','AniList','Discord channel change'];
   const training=['Rest day','Easy run or walk','Recovery walk','Aerobic practice','Recovery walk','Easy run or walk','Longer easy walk or run'];
@@ -71,130 +70,89 @@
   const done=(name,n=0)=>data.history[dateKey(n)]?.includes(id(name))||false;
   function choose(date){
     if(!date)return;
-    view=date;get('Scroll').scrollTop=0;render();
+    view=date;render();
   }
+  window.dashboardChooseDate=date=>{if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>='2020-01-01'&&date<='2099-12-31')choose(date)};
   get('Calendar').onchange=e=>{if(e.target.validity.valid)choose(e.target.value)};
   get('Today').onclick=()=>choose(day);
-  function activity(){
-    const map=get('Map');
-    map.replaceChildren();
-    const end=Date.parse(day),pad=(7-new Date(end).getUTCDay())%7;
-    const dates=Object.keys(data.plans||{}).filter(d=>d<=day).sort();
-    let run=0,best=0,total=0,required=0,last;
-    const results=new Map();
-    for(const d of dates){
-      const tasks=data.plans[d].Dailies;
-      const count=tasks.filter(n=>data.history[d]?.includes(id(n))).length;
-      results.set(d,[count,tasks.length]);
-      required+=tasks.length;total+=count;
-      if(d===day&&count<tasks.length)continue;
-      run=count===tasks.length?(Date.parse(d)-last===86400000?run+1:1):0;
-      best=Math.max(best,run);last=Date.parse(d);
-    }
-    if(end-last>86400000)run=0;
-    for(let i=181;i>=0;i--){
-      const d=new Date(end+(pad-i)*86400000).toISOString().slice(0,10);
-      const cell=document.createElement('button');
-      const result=results.get(d);
-      cell.disabled=d>day;
-      cell.title=d+' - '+(result?result.join('/'):'No recorded target');
-      cell.setAttribute('aria-label',cell.title);
-      cell.setAttribute('aria-current',d===view?'date':'false');
-      if(result)cell.style.backgroundColor=['#323232','#565656','#868686','#bbb','#fff'][result[0]===result[1]?4:Math.ceil(3*result[0]/result[1])];
-      cell.onclick=()=>choose(d);
-      map.append(cell);
-    }
-    get('Stats').textContent='Streak '+run+'   /   Best '+best+'   /   '+(required?Math.round(total/required*100)+'% complete':'No history');
-  }
   function render(){
     const live=view===day;
     const current=active();
     if(live&&JSON.stringify(data.plans?.[day])!==JSON.stringify(current)){
       data.plans??={};data.plans[day]=current;save();
     }
-    const items=names(), completed=current.Dailies.filter(n=>done(n)).length;
-    const complete=n=>n==='Dailies'&&!daily?completed===current.Dailies.length:done(n);
-    const count=items.filter(complete).length;
-    get('Activity').hidden=!daily;
-    if(daily)activity();
+    const completed=current.Dailies.filter(n=>done(n)).length;
+    const complete=n=>n==='Dailies'?completed===current.Dailies.length:done(n);
+    const count=current.Schedule.filter(complete).length;
     get('Edit').disabled=!live;
+    get('EditDailies').disabled=!live;
     get('Calendar').value=view;
     get('Today').hidden=live;
-    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',Boolean(i)===daily));
-    get('Date').textContent=dateAt(0).toLocaleDateString('en-IE',{timeZone:'UTC',day:'numeric',month:'short',year:'2-digit'});
-    get('Count').textContent=count+' / '+items.length+' complete';
-    get('Bar').innerHTML='<i class="filled"></i>'.repeat(count)+'<i></i>'.repeat(items.length-count);
-    get('Note').textContent=!live?(view>day?'Preview only':data.plans?.[view]?'History':'Earlier check-ins shown on current list'):daily?'Last 7 days, ending today - Streak in days':'Resets at midnight in Dublin';
+    get('Date').textContent=dateAt(0).toLocaleDateString('en-IE',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'});
+    get('Count').textContent=count+' / '+current.Schedule.length+' complete';
+    get('Bar').innerHTML='<i class="filled"></i>'.repeat(count)+'<i></i>'.repeat(current.Schedule.length-count);
+    document.getElementById('dDailyCount').textContent=completed+' / '+current.Dailies.length;
+    get('Note').textContent=!live?(view>day?'Preview only':data.plans?.[view]?'History · read only':'Earlier check-ins shown on current list'):'Resets at midnight in Dublin';
     remind();
-    const list=get('List');
+    renderList(current.Schedule,false,live,current,completed);
+    renderList(current.Dailies,true,live,current,completed);
+    window.dashboardRender?.(structuredClone(data),{day,view,current:structuredClone(current),key});
+  }
+  function renderList(items,isDaily,live,current,completed){
+    const list=isDaily?get('DailyList'):get('List'), taskGroup=isDaily?'Dailies':'Schedule';
     list.replaceChildren();
     items.forEach((name,index)=>{
       const row=document.createElement('button');
-      row.className=daily?'task daily':'task';
+      row.type='button';row.className=isDaily?'task daily':'task';
+      const bundle=!isDaily&&name==='Dailies';
       row.setAttribute('role','checkbox');
-      row.setAttribute('aria-checked',complete(name));
+      row.setAttribute('aria-checked',bundle?completed===current.Dailies.length:done(name));
       row.disabled=!live;
-      row.innerHTML=(daily?icon(art[[0,2,5,2,1,3][index]]||art[1],28):'<b aria-hidden="true">'+String(index+1).padStart(2,'0')+'</b>')+'<span></span>';
-      const label=row.querySelector('span');
-      label.textContent=name;
-      const bundle=!daily&&name==='Dailies';
-      const hint=bundle?completed+' / '+current.Dailies.length+' complete - Open list':
-        name==='Running'?training[dateAt(0).getUTCDay()]:
-        data.instructions?.[group()]?.[name]??data.instructions?.School?.[name]??data.instructions?.Weekend?.[name]??data.instructions?.Minimal?.[name]??hints[name];
-      if(name==='Running')label.textContent='VO2MAXXING';
-      if(name==='Study')label.textContent='Leaving Cert';
+      row.innerHTML='<i aria-hidden="true"></i><span></span>';
+      const label=row.querySelector('span');label.className='dash-task-label';
+      label.textContent=name==='Running'?'VO2MAXXING':name==='Study'?'Leaving Cert':name;
+      const hint=bundle?completed+' / '+current.Dailies.length+' complete':name==='Running'?training[dateAt(0).getUTCDay()]:
+        data.instructions?.[taskGroup]?.[name]??data.instructions?.School?.[name]??data.instructions?.Weekend?.[name]??data.instructions?.Minimal?.[name]??hints[name];
       if(name==='Anki'){
-        const deck=document.createElement('span');
-        deck.className='decks';
-        for(const title of decks){
-          const item=document.createElement('span');item.textContent=title;deck.append(item);
-        }
+        const deck=document.createElement('span');deck.className='decks';
+        for(const title of decks){const item=document.createElement('span');item.textContent=title;deck.append(item)}
         label.append(deck);
       }
-      if(!daily&&typeof hint==='string'&&hint){
-        const detail=document.createElement('span');
-        detail.className='detail';detail.textContent=hint;label.append(detail);
+      if(!isDaily&&typeof hint==='string'&&hint){
+        const detail=document.createElement('span');detail.className='detail';detail.textContent=hint;label.append(detail);
       }
-      if(daily){
-        const week=document.createElement('small');
+      if(isDaily){
+        const week=document.createElement('small');week.className='dash-week-pips';
         for(let n=6;n>=0;n--){
-          const box=document.createElement('em');
-          if(done(name,n))box.className='hit';
-          box.title=dateKey(n)+(done(name,n)?' completed':' incomplete');
-          week.append(box);
+          const box=document.createElement('em');if(done(name,n))box.className='hit';
+          box.title=dateKey(n)+(done(name,n)?' completed':' incomplete');week.append(box);
         }
         label.append(week);
         const {streak,best,count}=questStats(data,name,view);
-        const metrics=document.createElement('span');
-        metrics.className='detail';
-        metrics.textContent='Best '+best+' / '+count+' logged';
-        label.append(metrics);
+        const metrics=document.createElement('span');metrics.className='detail';
+        metrics.textContent='Best '+best+' · '+count+' logged';label.append(metrics);
         const result=data.results?.[view+':'+id(name)];
-        if(result){
-          const line=document.createElement('span');line.className='detail';
-          line.textContent=result;label.append(line);
-        }
-        row.insertAdjacentHTML('beforeend','<strong>'+icon(flame,16)+streak+'</strong>');
+        if(result){const line=document.createElement('span');line.className='detail';line.textContent=result;label.append(line)}
+        row.insertAdjacentHTML('beforeend','<strong class="dash-streak-number">'+icon(flame,15)+streak+'</strong>');
         row.setAttribute('aria-label',name+', '+streak+' day streak');
       }
-      row.insertAdjacentHTML('beforeend','<i></i>');
       if(bundle){
-        row.disabled=false;row.removeAttribute('role');row.removeAttribute('aria-checked');
-        row.lastChild.remove();row.insertAdjacentHTML('beforeend','<strong>›</strong>');
-        row.onclick=()=>tabs[1].onclick();
+        row.disabled=false;row.classList.add('dash-bundle');row.removeAttribute('role');row.removeAttribute('aria-checked');
+        row.querySelector('i').remove();row.insertAdjacentHTML('afterbegin','<span class="dash-bundle-icon" aria-hidden="true">'+icon(flame,18)+'</span>');
+        row.insertAdjacentHTML('beforeend','<strong>›</strong>');
+        row.onclick=()=>document.getElementById('dStreakPanel').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
       }else row.onclick=()=>{
         if(today()!==day||view!==day){refresh();return}
         const checked=new Set(data.history[day]);
         if(checked.has(id(name)))checked.delete(id(name));else checked.add(id(name));
         data.history[day]=[...checked];
-        save();render();(list.children[index].querySelector("button")||list.children[index]).focus({preventScroll:true});
+        save();render();const item=list.children[index];(item?.querySelector('button')||item)?.focus({preventScroll:true});
       };
-      if(daily&&live){
+      if(isDaily&&live){
         const wrap=document.createElement('div'),edit=document.createElement('button');
-        wrap.className='dailyWrap';edit.className='recordButton';
+        wrap.className='dailyWrap';edit.className='recordButton';edit.type='button';
         edit.textContent='Edit';edit.setAttribute('aria-label','Edit streak and result for '+name);
-        edit.onclick=()=>openRecord(name);
-        wrap.append(row,edit);list.append(wrap);
+        edit.onclick=()=>openRecord(name);wrap.append(row,edit);list.append(wrap);
       }else list.append(row);
     });
   }
@@ -225,19 +183,18 @@
     const missing=plan().Dailies.filter(n=>!data.history[day]?.includes(id(n)));
     const notice=hour>=21&&missing.length?missing.length+' dailies left before midnight':'';
     if(view===day&&notice)get('Note').textContent=notice;
-    const entry=document.querySelector('a[href="#quests"]');
+    const entry=document.querySelector('a[href="#dashboard"]');
     entry.dataset.remaining=notice?String(missing.length):'';
   }
   setInterval(remind,30000);remind();
   window.addEventListener('popstate',()=>record.close());
   function refresh(){
-    if(day!==today()){day=today();view=day;record.close();dialog.close();get('Scroll').scrollTop=0}
+    if(day!==today()){day=today();view=day;record.close();dialog.close();document.getElementById('dWorkspace').scrollTop=0}
     render();
     window.updateProfile?.();
   }
-  window.refreshQuests=()=>{view=day;get('Scroll').scrollTop=0;refresh()};
+  window.refreshQuests=()=>{view=day;document.getElementById('dWorkspace').scrollTop=0;refresh()};
   root.addEventListener('click',e=>{if(e.target.closest('button'))playClick()});
-  tabs.forEach((b,i)=>b.onclick=()=>{daily=Boolean(i);get('Scroll').scrollTop=0;refresh()});
   function edit(){
     get('Heading').textContent=group()+' quests';
     get('Custom').replaceChildren();
@@ -255,7 +212,8 @@
       line.append(remove);get('Custom').append(line);
     }
   }
-  get('Edit').onclick=()=>{get('Details').hidden=daily;get('Details').value='';input.value='';input.setCustomValidity('');edit();dialog.showModal()};
+  function openEditor(isDaily){daily=isDaily;get('Details').hidden=daily;get('Details').value='';input.value='';input.setCustomValidity('');edit();dialog.showModal()}
+  get('Edit').onclick=()=>openEditor(false);get('EditDailies').onclick=()=>openEditor(true);
   get('Close').onclick=()=>dialog.close();
   input.oninput=()=>input.setCustomValidity('');
   dialog.querySelector('form').onsubmit=e=>{

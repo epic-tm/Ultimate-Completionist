@@ -1,0 +1,180 @@
+/* Dashboard — the original pixel UI, expanded into a desktop workspace. */
+#quests{--d-bg:#181818;--d-panel:#292929;--d-border:#101010;--d-line:#404040;--d-text:#ededed;--d-muted:#aaa;--d-green:#8dbb69;--d-gold:#e5b969;font:17px/1.35 Epic,monospace;text-shadow:1px 2px #151515;background:#030303a8}
+#quests .dash-shell{width:min(97%,1660px);height:100%;min-height:0;margin:auto;padding:clamp(7px,1.4dvh,15px) 0;display:grid;grid-template-columns:208px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px;justify-content:initial}
+#quests .dash-sidebar{display:flex;flex-direction:column;min-height:0;gap:12px;padding:15px 11px;background:#232323;border:2px solid #090909;box-shadow:inset 2px 2px #545454,inset -2px -2px #151515,0 3px #000;overflow:auto;scrollbar-width:thin}
+#quests .dash-brand{font-size:21px;line-height:1.15;letter-spacing:-.3px;text-shadow:2px 3px #111;border-bottom:1px solid #444;padding:3px 4px 13px}
+#quests .dash-profile{display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:left;background:#303030;padding:9px 7px;min-height:60px;border:1px solid #111;box-shadow:inset 1px 1px #505050}
+#quests .dash-profile img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:2px solid #777;image-rendering:pixelated;background:#161616}
+#quests .dash-profile>span{display:flex;flex-direction:column;min-width:0;flex:1}
+#quests .dash-profile strong{font-size:20px;font-weight:400}
+#quests .dash-profile small{font-size:13px;color:#b9b9b9}
+#quests .dash-profile>i{font-style:normal;color:#bbb}
+#quests .dash-xp{display:grid;grid-template-columns:1fr auto;gap:5px;font:13px/1.25 Epic,monospace;color:#c5c5c5;margin:-5px 2px 2px}
+#quests .dash-xp strong{font-weight:400;color:#fff}
+#quests .dash-xp>div,#quests .dash-mini-bar,#quests .dash-year-progress>div{grid-column:span 2;height:8px;background:#101010;border:1px solid #0b0b0b;box-shadow:inset 0 1px #383838;overflow:hidden}
+#quests .dash-xp i,#quests .dash-mini-bar i,#quests .dash-year-progress i{height:100%;width:0;display:block;background:var(--d-green);box-shadow:inset 0 2px #b1d495,inset 0 -2px #4d7335}
+#quests .dash-directory{display:grid;gap:5px}
+#quests .dash-directory button,#quests #qBack{display:flex;align-items:center;justify-content:flex-start;gap:9px;text-align:left;font:16px/1.15 Epic,monospace;padding:7px 10px;min-height:37px;background:#5d5d5d;color:#e8e8e8;border:2px solid #0d0d0d;box-shadow:inset 2px 2px #929292,inset -2px -3px #353535}
+#quests .dash-directory button.dash-nav-selected{background:#383838;border-bottom:2px solid #e8e8e8;box-shadow:inset 2px 2px #191919,inset -2px -2px #555;color:#fff}
+#quests .dash-directory button:disabled{background:#303030;color:#a0a0a0;-webkit-text-fill-color:#a0a0a0;box-shadow:inset 1px 1px #454545;opacity:.8}
+#quests .d-icon{display:inline-flex;width:16px;height:16px;flex:none;vertical-align:middle}
+#quests .d-icon svg{width:100%;height:100%;fill:currentColor;filter:drop-shadow(1px 2px #1a1a1a)}
+#quests .dash-flame{color:var(--d-gold);width:18px;height:18px}
+#quests .dash-sidebar-bottom{margin-top:auto;display:grid;gap:8px}
+#quests #qSync{font:13px/1.25 Epic,monospace;min-height:32px;margin:0;width:100%;padding:5px;color:#c6c6c6;box-shadow:none;background:#191919;border:1px solid #444;text-align:center}
+#quests #qBack{margin:0}
+#quests .dash-workspace{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#555 #191919;padding:0 3px 3px 0}
+#quests .dash-banner{position:relative;display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:145px;margin:0 0 9px;border:2px solid #101010;box-shadow:inset 2px 2px #ffffff30,0 3px #000;background:linear-gradient(90deg,#0b1718c9 0%,#101e1c57 50%,#16262222 100%),url(dashboard-landscape.webp) center 49%/cover no-repeat,#283b35;padding:19px 23px;text-shadow:2px 2px #102018}
+#quests .dash-greeting{min-width:0;flex:1}
+#quests .dash-greeting p{color:#cde0cf;font-size:13px;letter-spacing:1px;margin:0 0 8px}
+#quests .dash-banner h1{font:clamp(22px,2.4vw,36px)/1.2 Epic,monospace;text-align:left;text-shadow:3px 3px #14261d;margin:0 0 13px}
+#quests .dash-year-progress{display:grid;max-width:290px;gap:5px}
+#quests .dash-year-progress>div{grid-column:auto}
+#quests .dash-year-progress small{font-size:12px;color:#d0dfd1}
+#quests .dash-clock{min-width:135px;padding:11px 12px;background:#111b18c7;box-shadow:inset 1px 1px #b5c8b23b;border:1px solid #606d5d88;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+#quests .dash-clock strong{font-size:30px;font-weight:400;line-height:1.1;font-variant-numeric:tabular-nums}
+#quests .dash-clock span{font-size:13px;color:#f1f1f1}
+#quests .dash-clock small{font-size:12px;color:#b7c8b9}
+#quests .dash-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:9px}
+#quests .dash-metric{background:#262626;border:2px solid #101010;box-shadow:inset 1px 1px #555;min-width:0;min-height:71px;padding:9px 11px;display:grid;align-content:center;gap:3px}
+#quests .dash-metric>span{font-size:13px;color:#b7b7b7}
+#quests .dash-metric strong{display:flex;gap:6px;align-items:center;font-size:23px;font-weight:400;line-height:1.1;color:#f3f3f3}
+#quests .dash-mini-bar{grid-column:auto;height:5px;margin-top:3px}
+#quests .dash-columns{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);gap:9px;align-items:start}
+#quests .dash-routine,#quests .dash-planning{display:flex;flex-direction:column;min-width:0;gap:9px}
+#quests .dash-panel{background:var(--d-panel);border:2px solid var(--d-border);box-shadow:inset 1px 1px #505050,inset -1px -1px #1a1a1a,0 2px #000;min-width:0;padding:11px 12px}
+#quests .dash-panel-head{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+#quests .dash-panel-head h2{flex:1;min-width:0;font:20px/1.15 Epic,monospace;text-align:left;text-shadow:2px 2px #141414;margin:0}
+#quests .dash-panel-head>span,#quests .dash-panel-head>small{font-size:13px;color:#b9b9b9;white-space:nowrap}
+#quests .dash-panel-head button,#quests #qToday,#quests #dGoToday{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:auto;min-width:29px;min-height:29px;padding:3px 7px 4px;background:#555;color:#e8e8e8;box-shadow:inset 1px 1px #858585,inset -1px -2px #303030;border:2px solid #131313;font:14px/1.1 Epic,monospace;margin:0}
+#quests .dash-panel-head button .d-icon{width:12px;height:12px}
+#quests .dash-day-line{display:flex;align-items:center;gap:6px;font-size:14px;color:#ccc;margin-bottom:5px}
+#quests .dash-day-line #qCount{margin-left:auto;color:#bfc7ba;white-space:nowrap}
+#quests .dash-day-line .picker{padding:1px 0;min-width:0}
+#quests .dash-day-line #qDate{text-decoration:none;border-bottom:1px solid #727272}
+#quests #qBar{margin:4px 0 9px;height:8px;gap:2px;border:1px solid #111}
+#quests #qBar i{height:100%;background:#464646}
+#quests #qBar i.filled{background:var(--d-green);box-shadow:inset 0 -2px #50763a}
+#quests #qList{display:grid;gap:3px}
+#quests #qList .task{display:flex;align-items:center;gap:9px;min-height:38px;padding:5px 8px;background:#353535;border:1px solid #1b1b1b;box-shadow:inset 1px 1px #484848}
+#quests .task .dash-task-label{min-width:0;line-height:1.25;overflow-wrap:anywhere;flex:1}
+#quests .task .detail{color:#b4b4b4;font:13px/1.25 Epic,monospace;margin-top:2px;text-shadow:1px 1px #151515}
+#quests #qList .task .detail{font-size:13px}
+#quests .task i{width:18px;height:18px;border:2px solid #111;background:#191919;box-shadow:inset 1px 1px #080808,0 1px #575757;order:0}
+#quests .task[aria-checked=true] i:after{width:14px;height:14px;background:#aeda91}
+#quests .task[aria-checked=true]{background:#293329!important}
+#quests .task[aria-checked=true] .dash-task-label{color:#bbb;text-decoration:line-through}
+#quests .task[aria-checked=true] .detail,#quests .task[aria-checked=true] small{text-decoration:none}
+#quests .dash-bundle .dash-bundle-icon{flex:0 0 18px;color:var(--d-gold)}
+#quests .dash-bundle strong{font-size:20px}
+#quests #qNote{font-size:12px;color:#aaa;margin:9px 0 0;text-align:left;display:block}
+#quests #qWarning{font-size:13px;color:#f0b77f;margin:6px 0 0;text-align:left}
+#quests #qDailyList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#quests #qDailyList .dailyWrap{display:flex;flex-direction:column;align-items:stretch;min-width:0;background:#353535;border:1px solid #161616;box-shadow:inset 1px 1px #555;padding:0}
+#quests #qDailyList .daily{display:flex;gap:6px;align-items:flex-start;min-height:60px;padding:7px 6px 6px;border:0;background:transparent;box-shadow:none;text-align:left;font-size:16px}
+#quests #qDailyList>.daily{border:1px solid #151515;background:#353535}
+#quests #qDailyList .daily>i{margin-top:2px}
+#quests #qDailyList .dash-streak-number{font:19px/1.1 Epic,monospace;color:var(--d-gold);flex:none;align-items:center;gap:3px}
+#quests #qDailyList .dash-week-pips{display:flex;gap:2px;margin:4px 0}
+#quests #qDailyList .dash-week-pips em{height:5px;width:9px;background:#626262}
+#quests #qDailyList .dash-week-pips .hit{background:var(--d-green)}
+#quests #qDailyList .detail{font-size:12px;line-height:1.2;color:#bbb}
+#quests #qDailyList .recordButton{min-height:24px;width:100%;font:12px/1 Epic,monospace;padding:3px 5px;background:#303030;border:0;border-top:1px solid #424242;box-shadow:none;color:#bdbdbd;text-align:center}
+#quests .dash-calendar #dWeekdays,#quests #dCalendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+#quests #dWeekdays{font-size:12px;color:#aaa;margin-bottom:4px}
+#quests #dCalendar button,#quests .dash-date-empty{aspect-ratio:auto;min-height:27px;height:29px}
+#quests #dCalendar button{position:relative;display:grid;place-items:center;min-width:0;padding:0;background:#353535;box-shadow:inset 1px 1px #4a4a4a;border:1px solid #1a1a1a;font:15px Epic,monospace;color:#ddd}
+#quests #dCalendar .dash-date-complete{background:#49613a;color:#fff}
+#quests #dCalendar .dash-date-partial{background:#404c36}
+#quests #dCalendar [aria-current=date]{outline:1px solid #b5b5b5;outline-offset:-1px}
+#quests #dCalendar [aria-pressed=true]{background:#626262;border:1px solid #eee;box-shadow:inset 1px 1px #222;color:#fff}
+#quests #dCalendar .dash-date-due:after{content:'';position:absolute;bottom:2px;right:3px;width:4px;height:4px;background:var(--d-gold)}
+#quests .dash-calendar-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:#aaa}
+#quests .dash-calendar-foot span{display:flex;gap:4px;align-items:center}
+#quests .dash-calendar-foot span i{display:block;width:8px;height:8px;background:#749656;border:1px solid #9eb98a}
+#quests .dash-todo-row{display:flex;align-items:center;gap:6px;padding:5px 2px;border-bottom:1px solid #3c3c3c;min-height:34px}
+#quests .dash-todo-row .dash-todo-text{flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
+#quests .dash-todo-row .dash-todo-text small{display:block;color:#a7a7a7;font-size:12px;margin-top:2px}
+#quests .dash-todo-row .dash-todo-text .overdue{color:#ec9a82}
+#quests .dash-todo-row.is-done .dash-todo-text{text-decoration:line-through;color:#999}
+#quests .dash-todo-row button{min-height:26px;width:26px;min-width:26px;background:none;border:0;box-shadow:none;padding:0;font:18px/1 Epic,monospace;color:#b7b7b7}
+#quests .dash-todo-row .dash-todo-check{width:21px;min-width:21px;color:#eee}
+#quests .dash-todo-check i{display:block;width:17px;height:17px;border:2px solid #101010;background:#1a1a1a;box-shadow:inset 1px 1px #080808,0 1px #656565}
+#quests .dash-todo-check[aria-checked=true] i:after{content:'';display:block;width:13px;height:13px;clip-path:polygon(0 40%,20% 40%,20% 60%,40% 60%,40% 40%,60% 40%,60% 20%,80% 20%,80% 0,100% 0,100% 40%,80% 40%,80% 60%,60% 60%,60% 80%,40% 80%,40% 100%,20% 100%,20% 80%,0 80%);background:var(--d-green)}
+#quests .dash-todo-row .dash-pin{font-family:system-ui,sans-serif}
+#quests .dash-todo-row .dash-pin.is-pinned{color:var(--d-gold)}
+#quests #dPriorityHint,#quests .dash-empty{font:13px/1.35 Epic,monospace;color:#a8a8a8;margin:3px 0 0}
+#quests #dPriorityHint:empty{display:none}
+#quests #dTodoForm{display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:5px;margin-top:10px}
+#quests #dTodoForm input,#quests #dDue,#quests #dNotice{font:15px/1.3 Epic,monospace;color:#eee;background:#181818;border:2px solid #111;box-shadow:inset 1px 1px #404040;padding:7px;width:100%;min-width:0;color-scheme:dark;border-radius:0}
+#quests #dTodoForm input{height:34px}
+#quests #dTodoForm button{height:34px;min-height:34px;font-size:21px;padding:0}
+#quests .dash-todo-footer{display:flex;align-items:center;gap:6px;color:#a7a7a7;font-size:12px;margin-top:5px}
+#quests #dDue{max-width:165px;width:auto;height:29px;padding:3px 5px;font-size:12px}
+#quests #dNotice{display:block;min-height:67px;max-height:180px;resize:vertical;line-height:1.4}
+#quests .dash-local{color:#aaa;font-size:12px;padding:0 2px;line-height:1.3}
+#quests .dash-activity{grid-column:1/-1}
+#quests #dWeekActivity{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;max-width:none}
+#quests .dash-week-day{display:grid;gap:4px;text-align:center;font-size:13px;color:#aaa}
+#quests .dash-week-day small{font-size:12px;color:#c6c6c6}
+#quests .dash-week-track{height:38px;display:flex;align-items:flex-end;background:#1c1c1c;border:1px solid #111;box-shadow:inset 1px 1px #383838}
+#quests .dash-week-track i{display:block;width:100%;background:var(--d-green);box-shadow:inset 0 2px #b5d899,inset 0 -2px #537640}
+#quests .dash-week-day.is-today span{color:white}
+#quests .dash-heat{grid-column:1/-1}
+#quests #dHeat,#quests #dHeatMonths{display:grid;grid-template-columns:repeat(var(--heat-cols,53),minmax(0,1fr));gap:3px}
+#quests #dHeat{grid-template-rows:repeat(7,minmax(0,1fr));grid-auto-flow:column}
+#quests #dHeatMonths{height:17px;margin-bottom:4px;overflow:hidden;color:#aaa;font-size:12px}
+#quests #dHeatMonths span{white-space:nowrap}
+#quests .dash-heat-cell{display:block;aspect-ratio:1;min-width:0;background:#333}
+#quests .dash-heat-cell.dash-heat-empty{visibility:hidden}
+#quests .dash-heat-cell[data-level="1"],#quests .dash-heat-legend i:nth-of-type(2){background:#43553a}
+#quests .dash-heat-cell[data-level="2"],#quests .dash-heat-legend i:nth-of-type(3){background:#5d7846}
+#quests .dash-heat-cell[data-level="3"],#quests .dash-heat-legend i:nth-of-type(4){background:#789e55}
+#quests .dash-heat-cell[data-level="4"],#quests .dash-heat-legend i:nth-of-type(5){background:#a2d178}
+#quests .dash-heat-legend{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:12px;color:#aaa;margin-top:7px}
+#quests .dash-heat-legend i{width:10px;height:10px;background:#333}
+#quests .dash-shell button:focus-visible,#quests .dash-shell input:focus-visible,#quests .dash-shell textarea:focus-visible{outline:2px solid #eee;outline-offset:1px}
+#quests .dash-shell button:active:not(:disabled){filter:brightness(.85);translate:none}
+#quests .dash-shell button:disabled{cursor:default}
+#quests .dash-shell [hidden]{display:none!important}
+#quests dialog{max-height:90dvh}
+@media(min-width:1450px){#quests .dash-shell{grid-template-columns:225px minmax(0,1fr)}#quests .dash-columns{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}#quests #qDailyList{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){#quests .dash-shell{grid-template-columns:175px minmax(0,1fr);gap:7px}#quests .dash-sidebar{padding:12px 8px}#quests .dash-brand{font-size:19px}#quests .dash-directory button{font-size:15px;padding-inline:5px}#quests .dash-panel{padding:10px 8px}#quests .dash-panel-head h2{font-size:18px}#quests #qDailyList{grid-template-columns:1fr}}
+@media(max-width:850px){#quests .dash-columns{grid-template-columns:minmax(0,1fr)}#quests #qDailyList{grid-template-columns:repeat(2,minmax(0,1fr))}#quests .dash-banner{padding:12px;min-height:119px}#quests .dash-activity,#quests .dash-heat{grid-column:1}}
+@media(max-width:650px){
+ #quests .dash-shell{width:98%;padding:4px 0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:5px}
+ #quests .dash-sidebar{padding:5px 6px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;overflow:visible}
+ #quests .dash-brand,#quests .dash-xp{display:none}
+ #quests .dash-profile{min-height:38px;max-width:100%;padding:3px 4px;gap:6px;background:none;box-shadow:none;border:0}
+ #quests .dash-profile img{width:30px;height:30px}#quests .dash-profile strong{font-size:17px}#quests .dash-profile small{font-size:12px}
+ #quests .dash-profile>i{display:none}
+ #quests .dash-sidebar-bottom{grid-column:2;grid-row:1;display:flex;align-items:center;gap:5px;margin:0}
+ #quests #qSync{font-size:12px;min-height:30px;width:auto;max-width:116px;padding:3px}
+ #quests #qBack{min-height:30px;width:auto;padding:4px 5px;font-size:12px;gap:3px}
+ #quests #qBack .d-icon{width:11px;height:11px}
+ #quests .dash-directory{grid-column:span 2;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+ #quests .dash-directory button{flex:0 0 auto;width:auto;font-size:13px;min-height:30px;padding:4px 7px;gap:4px}
+ #quests .dash-directory button .d-icon{width:12px;height:12px}
+ #quests .dash-workspace{padding-right:1px}
+ #quests .dash-banner{min-height:106px;gap:7px;margin-bottom:6px;padding:11px 9px;background-position:60% 50%}
+ #quests .dash-greeting p{font-size:11px;letter-spacing:0;margin-bottom:4px}
+ #quests .dash-banner h1{font-size:21px;margin-bottom:8px}
+ #quests .dash-year-progress small{font-size:11px}
+ #quests .dash-clock{min-width:87px;padding:6px;max-width:102px}
+ #quests .dash-clock strong{font-size:25px}#quests .dash-clock span{font-size:11px}#quests .dash-clock small{font-size:10px}
+ #quests .dash-metrics{gap:4px;margin-bottom:6px}
+ #quests .dash-metric{min-height:65px;padding:6px 5px;gap:4px}
+ #quests .dash-metric>span{font-size:11px;line-height:1.2}
+ #quests .dash-metric strong{font-size:19px;gap:3px}
+ #quests .dash-metric .dash-flame{width:14px;height:14px}
+ #quests .dash-columns,#quests .dash-routine,#quests .dash-planning{gap:6px}
+ #quests .dash-panel{padding:9px 8px}
+ #quests #qList .task{font-size:15px;min-height:37px;padding:5px 6px}
+ #quests #qDailyList .daily{font-size:14px}
+ #quests #qDailyList .dash-streak-number{font-size:17px}
+ #quests #dHeat,#quests #dHeatMonths{gap:1px}
+ #quests #dHeatMonths{font-size:9px;height:12px}
+ #quests #dWeekActivity{gap:5px}
+}
+@media(max-width:370px){#quests #qDailyList{grid-template-columns:1fr}#quests #qSync{max-width:91px}#quests .dash-profile small{font-size:11px}#quests .dash-banner h1{font-size:19px}#quests .dash-metric strong{font-size:17px}}
+@media(max-height:500px) and (orientation:landscape) and (min-width:651px){#quests .dash-shell{padding:3px 0}#quests .dash-sidebar{gap:6px;padding:7px}#quests .dash-brand{font-size:16px;padding-bottom:5px}#quests .dash-profile{min-height:35px;padding:3px}#quests .dash-profile img{width:31px;height:31px}#quests .dash-directory{gap:3px}#quests .dash-directory button{min-height:27px;padding:3px 5px;font-size:13px}#quests .dash-sidebar-bottom{gap:3px}}
