@@ -328,7 +328,8 @@
    const power=10-Math.floor(10*earned/total);
    const a=activity(data,'Dailies');
    const scale=['Boundless','Transcendent','Multiversal','Cosmic','Stellar','Planetary','Tectonic','Nuclear','Urban','Superhuman','Human'];
-   summary.replaceChildren();
+   summary.querySelector('.pGrid')?.remove();
+   summary.querySelector('.xp')?.remove();
    grid([['Tier',power+' - '+scale[power]],['Streak',duration(a.run)],['Global rank','Unranked']],summary);
    summary.firstChild.title=earned+' / '+total+' achievement stages. Every 10% advances one tier.';
    const xp=add('div','','xp',summary);
