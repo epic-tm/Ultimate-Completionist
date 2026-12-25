@@ -1,5 +1,5 @@
 /* Dashboard — the original pixel UI, expanded into a desktop workspace. */
-#quests{--d-bg:#181818;--d-panel:#292929;--d-border:#101010;--d-line:#404040;--d-text:#ededed;--d-muted:#aaa;--d-green:#8dbb69;--d-gold:#e5b969;font:17px/1.35 Epic,monospace;text-shadow:1px 2px #151515;background:#030303a8}
+#quests{--d-bg:#181818;--d-panel:#292929;--d-border:#101010;--d-line:#404040;--d-text:#ededed;--d-muted:#aaa;--d-green:#8dbb69;--d-gold:#e5b969;font:17px/1.35 Epic,monospace;text-shadow:1px 2px #151515;background:var(--d-bg)}
 #quests .dash-shell{width:min(97%,1660px);height:100%;min-height:0;margin:auto;padding:clamp(7px,1.4dvh,15px) 0;display:grid;grid-template-columns:208px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px;justify-content:initial}
 #quests .dash-sidebar{display:flex;flex-direction:column;min-height:0;gap:12px;padding:15px 11px;background:#232323;border:2px solid #090909;box-shadow:inset 2px 2px #545454,inset -2px -2px #151515,0 3px #000;overflow:auto;scrollbar-width:thin}
 #quests .dash-brand{font-size:21px;line-height:1.15;letter-spacing:-.3px;text-shadow:2px 3px #111;border-bottom:1px solid #444;padding:3px 4px 13px}
@@ -24,17 +24,17 @@
 #quests #qSync{font:13px/1.25 Epic,monospace;min-height:32px;margin:0;width:100%;padding:5px;color:#c6c6c6;box-shadow:none;background:#191919;border:1px solid #444;text-align:center}
 #quests #qBack{margin:0}
 #quests .dash-workspace{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#555 #191919;padding:0 3px 3px 0}
-#quests .dash-banner{position:relative;display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:145px;margin:0 0 9px;border:2px solid #101010;box-shadow:inset 2px 2px #ffffff30,0 3px #000;background:linear-gradient(90deg,#0b1718c9 0%,#101e1c57 50%,#16262222 100%),url(dashboard-landscape.webp) center 49%/cover no-repeat,#283b35;padding:19px 23px;text-shadow:2px 2px #102018}
+#quests .dash-banner{position:relative;display:flex;justify-content:space-between;align-items:center;gap:15px;min-height:180px;margin:0 0 9px;border:2px solid #101010;box-shadow:inset 2px 2px #ffffff30,0 3px #000;background:linear-gradient(90deg,#101820d6 0%,#10182080 25%,#10182000 52%,#10182010 75%,#10182050 100%),url(dashboard-winter.webp) center 76%/cover no-repeat,#364858;padding:19px 23px;text-shadow:2px 2px #18202c}
 #quests .dash-greeting{min-width:0;flex:1}
-#quests .dash-greeting p{color:#cde0cf;font-size:13px;letter-spacing:1px;margin:0 0 8px}
-#quests .dash-banner h1{font:clamp(22px,2.4vw,36px)/1.2 Epic,monospace;text-align:left;text-shadow:3px 3px #14261d;margin:0 0 13px}
+#quests .dash-greeting p{color:#e4edf7;font-size:13px;letter-spacing:1px;margin:0 0 8px}
+#quests .dash-banner h1{font:clamp(22px,2.4vw,36px)/1.2 Epic,monospace;text-align:left;text-shadow:3px 3px #18202c;margin:0 0 13px}
 #quests .dash-year-progress{display:grid;max-width:290px;gap:5px}
 #quests .dash-year-progress>div{grid-column:auto}
-#quests .dash-year-progress small{font-size:12px;color:#d0dfd1}
-#quests .dash-clock{min-width:135px;padding:11px 12px;background:#111b18c7;box-shadow:inset 1px 1px #b5c8b23b;border:1px solid #606d5d88;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
+#quests .dash-year-progress small{font-size:12px;color:#e4edf7}
+#quests .dash-clock{min-width:135px;padding:11px 12px;background:#15202dd9;box-shadow:inset 1px 1px #ced8e23b;border:1px solid #8797aa88;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
 #quests .dash-clock strong{font-size:30px;font-weight:400;line-height:1.1;font-variant-numeric:tabular-nums}
 #quests .dash-clock span{font-size:13px;color:#f1f1f1}
-#quests .dash-clock small{font-size:12px;color:#b7c8b9}
+#quests .dash-clock small{font-size:12px;color:#d5deeb}
 #quests .dash-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:9px}
 #quests .dash-metric{background:#262626;border:2px solid #101010;box-shadow:inset 1px 1px #555;min-width:0;min-height:71px;padding:9px 11px;display:grid;align-content:center;gap:3px}
 #quests .dash-metric>span{font-size:13px;color:#b7b7b7}
@@ -140,7 +140,7 @@
 #quests dialog{max-height:90dvh}
 @media(min-width:1450px){#quests .dash-shell{grid-template-columns:225px minmax(0,1fr)}#quests .dash-columns{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}#quests #qDailyList{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1100px){#quests .dash-shell{grid-template-columns:175px minmax(0,1fr);gap:7px}#quests .dash-sidebar{padding:12px 8px}#quests .dash-brand{font-size:19px}#quests .dash-directory button{font-size:15px;padding-inline:5px}#quests .dash-panel{padding:10px 8px}#quests .dash-panel-head h2{font-size:18px}#quests #qDailyList{grid-template-columns:1fr}}
-@media(max-width:850px){#quests .dash-columns{grid-template-columns:minmax(0,1fr)}#quests #qDailyList{grid-template-columns:repeat(2,minmax(0,1fr))}#quests .dash-banner{padding:12px;min-height:119px}#quests .dash-activity,#quests .dash-heat{grid-column:1}}
+@media(max-width:850px){#quests .dash-columns{grid-template-columns:minmax(0,1fr)}#quests #qDailyList{grid-template-columns:repeat(2,minmax(0,1fr))}#quests .dash-banner{padding:12px;min-height:142px}#quests .dash-activity,#quests .dash-heat{grid-column:1}}
 @media(max-width:650px){
  #quests .dash-shell{width:98%;padding:4px 0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:5px}
  #quests .dash-sidebar{padding:5px 6px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;overflow:visible}
@@ -156,7 +156,7 @@
  #quests .dash-directory button{flex:0 0 auto;width:auto;font-size:13px;min-height:30px;padding:4px 7px;gap:4px}
  #quests .dash-directory button .d-icon{width:12px;height:12px}
  #quests .dash-workspace{padding-right:1px}
- #quests .dash-banner{min-height:106px;gap:7px;margin-bottom:6px;padding:11px 9px;background-position:60% 50%}
+ #quests .dash-banner{min-height:134px;gap:7px;margin-bottom:6px;padding:11px 9px;background-position:center 76%}
  #quests .dash-greeting p{font-size:11px;letter-spacing:0;margin-bottom:4px}
  #quests .dash-banner h1{font-size:21px;margin-bottom:8px}
  #quests .dash-year-progress small{font-size:11px}

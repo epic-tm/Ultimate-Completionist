@@ -2,7 +2,7 @@
    The preloaded chart shares the site's origin and storage. */
 (() => {
   const menu=document.getElementById('menuScene'), chart=document.getElementById('chart');
-  const link=menu.querySelector('nav a'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const link=menu.querySelector('nav a[href^="achievements.html"]'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const quests=document.getElementById("quests"), questLink=menu.querySelector('a[href="#dashboard"]');
   const study=document.getElementById('study'),studyLink=menu.querySelector('a[href="#study"]');
   const profile=document.getElementById("profile"),profileLink=menu.querySelector('a[href="#profile"]');
@@ -54,7 +54,7 @@
       if(next==='chart'){gateway.active(false);chart.focus()}
       else if(next==="study")document.getElementById("sBack").focus({preventScroll:true});
       else if(next==="book")document.getElementById("bookBack").focus({preventScroll:true});
-      else if(next==="quests")document.getElementById("qBack").focus({preventScroll:true});
+      else if(next==="quests"){gateway.active(false);document.getElementById("qBack").focus({preventScroll:true})}
       else if(next==="profile")document.getElementById("pBack").focus({preventScroll:true});
       else (outgoing===study?studyLink:outgoing===profile?profileLink:outgoing===quests?questLink:link).focus({preventScroll:true});
     }finally{
