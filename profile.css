@@ -338,3 +338,9 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
  #pScroll.overview{gap:4px}
 }
 @media(max-width:360px){#profile .year small{position:static}}
+
+/* Banner images must not inherit avatar styling. */
+#profile #identity .sky>img,#profile .wardrobe .sky>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;border:0;border-radius:0;box-shadow:none;margin:0;background:transparent;image-rendering:auto;pointer-events:none}
+#profile .year #pHeat{grid-template-rows:repeat(7,clamp(10px,2.4vw,18px));gap:2px;margin:10px 8px;grid-auto-columns:minmax(0,1fr)}
+#profile .year .heatCell{display:block;min-width:0;pointer-events:none}
+#profile .year .heatSummary{position:static;display:block;text-align:left;padding:0 10px 8px;font-size:12px}
