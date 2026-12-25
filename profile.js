@@ -95,6 +95,33 @@
 };
  Object.assign(collections.Arcade,{"Green Headset":"green_headset.png","Pink Futuristic UI":"pink_futuristic_ui.png","Green Smoke":"green_smoke.png","Pink Gyroscope":"pink_gyroscope.png","Blue Shine Helmet":"blue_shine_helmet.png"});
  collections["Seasonal & Holidays"]={"Trick Pumpkin":"trick_pumpkin.png","Heart-to-Heart":"heart_to_heart.png"};
+ // Quest decorations: original gallery URLs, independently rendered before inclusion.
+ collections.Quests={
+  "Daredevil": "daredevil.png",
+  "Lover Girl Autumn": "lover_girl_autumn.png",
+  "Autumn Foliage": "autumn_foliage.png",
+  "Moomoo Hood": "moomoo_hood.png",
+  "VALORANT Summer Kickoff": "valorant_summer_kickoff.png",
+  "I Love R.E.P.O.": "i_love_repo.png",
+  "Freezer Bunny Lovebug": "freezer_bunny_lovebug.png",
+  "LEGO® Fortnite": "lego_fortnite.png",
+  "Fortnite Galactic Battle": "fortnite_galactic_battle.png",
+  "Fortnite Boogie Bomb": "fortnite_boogie_bomb.png",
+  "Street Fighter 6 Battle Field": "street_fighter_6_battle_field.png",
+  "Fortnite Victory Crown": "victory_crown.png",
+  "Marvel Snap Venom": "marvel_snap_venom.png",
+  "Angela Avatar": "angela_avatar.png",
+  "Phoenix": "jean_grey_phoenix.png",
+  "How to Train Your Dragon": "how_to_train_your_dragon.png",
+  "Dream Dive Stars": "dream_dive_stars.png",
+  "Mecha BREAK": "mecha_break.png",
+  "Starlight Revolver": "starlight_revolver.png",
+  "Wallach IX Spaceport": "wallach_spaceport.png",
+  "Champions Tactibear": "champions_tactibear.png",
+  "Tactibear Flex": "tactibear_flex.png",
+  "inZOI Psycat": "inzoi_psycat.png",
+  "Cow Glider": "cow_glider.png"
+};
  const decorations=Object.assign({},...Object.values(collections));
  function decorate(el,frame){
    el.querySelector('.decoration')?.remove();
