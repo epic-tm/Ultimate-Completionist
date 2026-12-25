@@ -369,16 +369,27 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
 @media(max-width:759px){#profile .overview #pContent .domainList{display:none}}
 
 /* Bedrock-inspired profile tabs and compact domain rows. */
-#profile #pTabs button{background:#48484a;border:2px solid #252527;box-shadow:inset 1px 1px #68686a,inset -1px -2px #333335;font-weight:400;text-shadow:none;position:relative;translate:none;padding-block:5px 8px}
+#profile #pTabs button{position:relative}
 #profile #pTabs button[aria-pressed=true]{background:#303032;outline:none;box-shadow:inset 1px 1px #555557,inset -1px -1px #222224}
 #profile #pTabs button[aria-pressed=true]::after{content:'';position:absolute;bottom:2px;left:calc(50% - 14px);width:28px;height:2px;background:#fff;pointer-events:none}
 #profile #pTabs button:active{background:#29292b;box-shadow:inset 2px 2px #202022;filter:none;translate:none}
 #profile #pTabs button:focus-visible{outline:1px solid #ddd;outline-offset:-2px}
-#profile #pTabs .uiGlyph{filter:none}
+
 #profile .domainList .domain{display:grid;grid-template-columns:16px minmax(85px,1fr) 48px minmax(30px,1.5fr);gap:7px;min-height:25px;margin:0 10px;padding:3px 2px;background:transparent;border-bottom:1px solid #29292b;box-shadow:none;text-shadow:none;text-align:left;aspect-ratio:auto}
 #profile .domainList .domain:first-of-type{margin-top:5px}
 #profile .domainList .domain:last-child{margin-bottom:5px;border-bottom:0}
 #profile .domainList .domain i{height:5px;width:100%;box-shadow:none}
 #profile .domainList .domain svg{width:14px;height:14px;opacity:.8}
 #profile .domainList .domain .domainCount{font-size:13px;text-align:right;color:#bbb}
-#profile .profileSummary .pGrid>div:nth-child(2)::before{width:12px;height:14px;background:linear-gradient(to top,#ffdb65 0 35%,#ff962d 35% 70%,#df5124 70%);clip-path:polygon(42% 0,58% 0,58% 22%,75% 22%,75% 45%,92% 45%,92% 83%,75% 83%,75% 100%,25% 100%,25% 83%,8% 83%,8% 45%,25% 45%,25% 65%,42% 65%);margin-right:5px}
+#profile .profileSummary .pGrid>div:nth-child(2)::before{content:'';display:inline-block;vertical-align:-1px;width:12px;height:14px;background:linear-gradient(to top,#ffdb65 0 35%,#ff962d 35% 70%,#df5124 70%);clip-path:polygon(42% 0,58% 0,58% 22%,75% 22%,75% 45%,92% 45%,92% 83%,75% 83%,75% 100%,25% 100%,25% 83%,8% 83%,8% 45%,25% 45%,25% 65%,42% 65%);margin-right:5px}
+
+/* Glass-front display cabinet; retain existing trophy selection. */
+#profile #pContent .shelf{gap:4px;padding:8px;background:#101012;border:3px solid #454549;box-shadow:inset 0 0 0 2px #080809}
+#profile #pContent .shelf button{position:relative;isolation:isolate;min-height:180px;background:linear-gradient(180deg,#30343a,#141619 72%,#29292d);border:2px solid #50565b;box-shadow:inset 0 0 0 2px #17191c;padding:12px 6px}
+#profile #pContent .shelf button::after{content:'';position:absolute;inset:3px 3px 42px;pointer-events:none;border:1px solid #b9d8e52b;background:linear-gradient(135deg,#d9f3ff12 0 12%,transparent 12% 19%,#d9f3ff09 19% 23%,transparent 23% 75%,#d9f3ff0b 75%);z-index:2}
+#profile #pContent .shelf .stand{gap:3px}
+#profile #pContent .shelf .pillar{height:20px;width:78px;border:0;background:linear-gradient(#727278 0 4px,#343438 4px 16px,#171719 16px);box-shadow:0 3px #09090a}
+#profile #pContent .shelf .pillar::before,#profile #pContent .shelf .pillar::after,#profile #pContent .shelf .seal::after{display:none}
+#profile #pContent .shelf .seal{background:transparent;box-shadow:none;width:64px;height:64px}
+#profile #pContent .shelf .earned .seal{filter:drop-shadow(0 0 8px #ffd26b44)}
+#profile #pContent .shelf button>span:not(.stand){background:#202024;border-top:1px solid #65656a;padding:4px}
