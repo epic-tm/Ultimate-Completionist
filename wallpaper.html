@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Wallpaper · Ultimate Completionist</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#eee;font:16px/1.5 system-ui,sans-serif}main{width:min(980px,92%);display:grid;grid-template-columns: minmax(0,320px) minmax(0,1fr);margin:7vh auto;gap:6%}img{width:100%;display:block;border:1px solid #444}h1{font-size:clamp(34px,5vw,55px);letter-spacing:-.05em;line-height:1;margin:24px 0 16px}a{color:inherit}p,li{color:#ccc}button,input,.button{font:inherit;border:1px solid #555;padding:10px 15px;color:white;background:#2c2c2c;margin:5px 0;max-width:100%;border-radius:4px}button,.button{cursor:pointer;display:inline-block;text-decoration:none}button:hover,.button:hover{background:#444}button:disabled{opacity:.5}#pair,.button{background:white;color:#111;font-weight:600}small{color:#aaa}ol{padding-left:22px}li{margin:10px 0}code{color:white;overflow-wrap:anywhere}input{width:100%;font:14px monospace}hr{border:none;border-top:1px solid #444;margin:24px 0}figure{margin:0}figcaption{text-align:center;font-size:13px;color:#ccc;margin:8px}#status{color:#eee} [hidden]{display:none!important}@media(max-width:680px){main{margin:24px auto;display:flex;flex-direction:column;gap:16px}figure{width:min(68%,240px);margin:auto}h1{margin-top:16px}}
+</style></head>
+<body><main><figure><img id="image" alt="Foundation lock screen" src="assets/genesis-example.jpg"><figcaption id="caption">January preview · Sample data</figcaption></figure>
+<section><a href="./#dashboard">← Dashboard</a><h1>Daily wallpaper</h1>
+<p id="status" role="status">Checking your sign-in…</p>
+<a id="download" class="button" download="Foundation.png" hidden>Save today’s image</a>
+<div id="controls" hidden><hr><h2>Connect iPhone Shortcuts</h2>
+<p>A key lets anyone with it fetch your daily wallpaper. Keep it private. A new key replaces the old one and lasts 366 days.</p>
+<button id="pair">Create wallpaper key</button> <button id="revoke">Revoke key</button>
+<div id="keyarea" hidden><label>Private key<input readonly type="password" id="key" autocomplete="off"></label><button id="copy">Copy key</button> <button id="hide">Clear from screen</button></div>
+<ol><li>In Shortcuts, make a personal automation for <strong>Time of Day</strong>. Choose a daily time after your dailies and select <strong>Run Immediately</strong>.</li>
+<li>Add <strong>Get Contents of URL</strong> with the GET method. Use this URL.<br><code id="endpoint"></code> <button id="copyurl">Copy URL</button></li>
+<li>Expand Headers. Add <code>X-Wallpaper-Key</code> as the name and paste your private key as its value.</li>
+<li>Add <strong>Get Images from Input</strong>, then <strong>Set Wallpaper Photo</strong>. Choose your lock screen, turn off the preview and run once to approve access.</li></ol></div>
+<p><small>Updated from synced dailies in Dublin time. The bars show each day of the month. White means complete, grey means partial, and outlined days were missed. The number beside the quote is your streak in days.</small></p>
+<small><a href="https://science.nasa.gov/resource/apollo-11-bootprint/">Apollo 11 photograph by NASA / Edwin Aldrin</a></small></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const endpoint='https://dxelvzanfkecqmwywlis.supabase.co/functions/v1/uc-wallpaper';
+$('endpoint').textContent=endpoint;
+let client,url;
+function clearKey(){$('key').value='';$('keyarea').hidden=true}
+function reset(){clearKey();$('controls').hidden=true;$('download').hidden=true;$('download').removeAttribute('href');$('image').src='assets/genesis-example.jpg';$('caption').textContent='January preview · Sample data';if(url)URL.revokeObjectURL(url)}
+const statusText=message=>$('status').textContent=message;
+async function request(action){
+ const {data:{session}}=await client.auth.getSession();
+ if(!session)throw Error('Sign in from Dashboard, then reopen this page.');
+ const res=await fetch(endpoint,{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({action}),cache:'no-store'});
+ if(!res.ok)throw Error(res.status===403?'Wallpaper access is limited to the report owner.':res.status===404?'Sync your dailies first, then reload.':'Could not reach the wallpaper service. Try again.');
+ return action==='preview'?res.blob():res.json()
+}
+async function preview(){
+ try{
+ client=window.supabase.createClient('https://dxelvzanfkecqmwywlis.supabase.co','sb_publishable_sYQwqszgirLj8nBoy8lsuA_Pnzd68Kc',{auth:{storageKey:'uc-auth',detectSessionInUrl:false}});
+ client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){reset();statusText('Signed out.')}});
+ const blob=await request('preview');url=URL.createObjectURL(blob);$('image').src=url;$('download').href=url;$('download').hidden=false;$('controls').hidden=false;$('caption').textContent='Your synced progress';statusText('Today’s wallpaper is ready.');
+ }catch(e){statusText(window.supabase?e.message:'Could not load sign-in. Please refresh.')}
+}
+async function manage(action){
+ if(!confirm(action==='pair'?'Replace any previous wallpaper key?':'Stop all wallpaper shortcuts using this key?'))return;
+ $('pair').disabled=$('revoke').disabled=true;clearKey();
+ try{const data=await request(action);if(action==='pair'){$('key').value=data.key;$('keyarea').hidden=false;statusText('Copy your key now. It cannot be shown again after you leave.')}else statusText('Key revoked.')}catch(e){statusText(e.message)}finally{$('pair').disabled=$('revoke').disabled=false}
+}
+async function copy(value,button){try{await navigator.clipboard.writeText(value);button.textContent='Copied';setTimeout(()=>button.textContent=button.id==='copy'?'Copy key':'Copy URL',1800)}catch{statusText('Clipboard access is unavailable. Try opening this page in Safari.')}}
+$('copy').onclick=()=>copy($('key').value,$('copy'));$('copyurl').onclick=()=>copy(endpoint,$('copyurl'));$('hide').onclick=clearKey;$('pair').onclick=()=>manage('pair');$('revoke').onclick=()=>manage('revoke');
+window.addEventListener('pagehide',reset);window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});preview()
+</script></body></html>
