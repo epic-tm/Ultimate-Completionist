@@ -1,0 +1,211 @@
+(()=>{
+ const $=id=>document.getElementById(id), modal=$('social'),content=$('socialContent');
+ let db,user,self,epoch=0,view=0;
+ const me=()=>self?.profile,admin=()=>['Founder','Admin'].includes(self?.role),founder=()=>self?.role==='Founder';
+ const make=(parent,tag,text='',cls='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=text;parent.append(n);return n};
+ const row=p=>make(p,'div','','socialRow');
+ function button(p,label,fn){
+  const b=make(p,'button',label);b.type='button';
+  b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await fn()}catch(e){alert(e.message)}finally{b.disabled=false}};
+  return b
+ }
+ function field(p,name,value='',limit=80,kind='text'){
+  const label=make(p,'label',name),i=make(label,'input');i.type=kind;i.maxLength=limit;i.value=value;i.autocomplete='off';return i
+ }
+ const select=(p,name,list)=>{const s=make(make(p,'label',name),'select');for(const [v,t] of list)s.add(new Option(t,v));return s};
+ const url=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
+ const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),n=>n.toString(16).padStart(2,'0')).join('');
+ const generate=()=>Array.from(crypto.getRandomValues(new Uint8Array(20)),n=>n.toString(16).padStart(2,'0')).join('');
+ async function api(op,p={}){
+  if(!db)await window.connectUC();
+  const current=epoch;
+  if(!db)throw Error('Connection unavailable. Try again.');
+  const {data,error}=await db.rpc('uc_social_api',{op,p});
+  if(current!==epoch)throw Error('Account changed. Please reopen.');
+  if(error)throw Error(error.code==='23505'?'Already submitted or in use.':error.message);
+  return data
+ }
+ function formatted(parent,src){
+  const out=make(parent,'div','','ucText');
+  for(const line of src.split('\n')){
+   if(line==='---'){make(out,'hr');continue}
+   const node=make(out,line.startsWith('# ')?'h3':line.startsWith('> ')?'blockquote':'div');
+   if(line.startsWith(':: '))node.style.textAlign='center';
+   const str=line.replace(/^(#|>|::) /,'');
+   const re=/(!?)\[([^\]]{0,120})\]\((https:\/\/[^\s)]+)\)|(\*\*|__|~~|\|\||\*)(.+?)\4/g;
+   let pos=0;
+   for(const m of str.matchAll(re)){
+    node.append(str.slice(pos,m.index));pos=m.index+m[0].length;
+    if(m[4]){
+     const t=make(node,({'**':'b','*':'i','__':'u','~~':'s','||':'button'})[m[4]],m[5]);
+     if(m[4]==='||'){t.type='button';t.className='spoiler';t.onclick=()=>t.classList.toggle('revealed')}
+    }else if(url(m[3])){
+     if(m[1]){const im=make(node,'img');im.alt=m[2];im.loading='lazy';im.referrerPolicy='no-referrer';im.src=url(m[3])}
+     else{const a=make(node,'a',m[2]||m[3]);a.href=url(m[3]);a.target='_blank';a.rel='noopener noreferrer nofollow'}
+    }else node.append(m[0])
+   }
+   node.append(str.slice(pos)||(!str?'\u00a0':''))
+  }
+ }
+ function editor(p,name,value,limit){
+  const box=make(p,'div','','ucEditor'),label=make(box,'label',name),bar=row(box),area=make(box,'textarea'),preview=make(box,'div');
+  area.value=value;area.maxLength=limit;area.rows=4;area.setAttribute('aria-label',name);
+  for(const [text,start,end] of [['B','**','**'],['I','*','*'],['U','__','__'],['Spoiler','||','||'],['Link','[','](https://)'],['Image','![','](https://)'],['H','# ',''],['Centre',':: ','']]){
+   button(bar,text,()=>{let a=area.selectionStart,b=area.selectionEnd;area.setRangeText(start+area.value.slice(a,b)+end,a,b,'end');area.focus();area.dispatchEvent(new Event('input'))})
+  }
+  area.oninput=()=>{preview.replaceChildren();if(area.value)formatted(preview,area.value);label.textContent=name+' · '+area.value.length+'/'+limit};
+  area.oninput();return area
+ }
+ function tip(node,text){
+  if(!text)return;
+  node.tabIndex=0;node.setAttribute('aria-label',text);
+  const show=()=>{const t=$('ucTip');(node.closest('dialog')||document.body).append(t);t.textContent=text;t.hidden=false;let r=node.getBoundingClientRect();t.style.left=Math.max(6,Math.min(innerWidth-t.offsetWidth-6,r.left))+'px';t.style.top=Math.max(4,Math.min(innerHeight-t.offsetHeight-6,r.bottom+6))+'px'};
+  node.onmouseenter=node.onfocus=node.onclick=show;node.onmouseleave=node.onblur=()=>{$('ucTip').hidden=true};
+ }
+ document.addEventListener('pointerdown',()=>$('ucTip').hidden=true,true);
+ document.addEventListener('scroll',()=>$('ucTip').hidden=true,true);
+ function name(n,m){
+  n.textContent=m?.name||'Guest';
+  if(m?.reason){const b=make(n,'span','','ucCheck');b.innerHTML="<svg aria-label=\"Verified\" role=\"img\" viewBox=\"0 0 48 48\" style=\"display:block;width:.76em;height:.76em;flex:none;transform:translateY(.04em)\"><path d=\"M24 2 30 8 38 7 40 15 46 18 42 25 46 32 38 35 37 43 29 41 24 47 18 41 10 43 9 35 2 32 6 25 2 18 9 14 10 7 18 8Z\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"1.5\"/><path d=\"m13 24 7 7 15-15\" fill=\"none\" stroke=\"#181818\" stroke-width=\"5\" stroke-linejoin=\"miter\"/></svg>";tip(b,m.reason)}
+ }
+ function page(title){
+  view++;content.replaceChildren();$('socialName').textContent=title;
+  if(!modal.open)modal.showModal();modal.scrollTop=0;return make(content,'div','','socialBody')
+ }
+ $('socialClose').onclick=()=>modal.close();
+ modal.onclose=()=>{document.body.append($('ucTip'));view++;content.replaceChildren();$('ucTip').hidden=true};
+ async function refresh(){
+  self=await api('self');
+  const ranking=await api('directory');self.rank=ranking.find(m=>m.id===user.id&&m.score)?.place;
+  window.applyMember?.(self);name($('dProfile').querySelector('strong'),me());
+  $('ucID').textContent='UUID · '+user.id;$('ucAdmin').hidden=!admin();
+  $('ucReview').textContent=admin()||self.role==='Verifier'?'Evidence & reviews':'Submit evidence';
+ }
+ async function session(client,next){
+  db=client;if(next?.id===user?.id)return;
+  epoch++;user=next;self=null;modal.close();$('ucAdmin').hidden=true;$('ucID').textContent='';
+  queueMicrotask(()=>{if(!self)window.applyMember?.(null)});name($('dProfile').querySelector('strong'),null);
+  if(user)try{await refresh()}catch(e){$('ucID').textContent=e.message}
+ }
+ function edit(p,draft){
+  if(!me())return ()=>true;
+  const block=make(p,'div','','socialBody');
+  const dn=field(block,'Public display name',me().name,32),status=field(block,'Status',me().status,80),bio=editor(block,'Public bio',me().bio,2000);
+  make(block,'small','Your name, status, bio and selected images will be public.');
+  return async region=>{
+   if(!dn.value.trim()){dn.focus();return false}
+   const appearance={region,avatar:url(draft.avatar),banner:url(draft.banner),frame:draft.frame||'None'};
+   await api('save',{value:dn.value.trim(),status:status.value.trim(),bio:bio.value.trim(),appearance});await refresh();return true
+  }
+ }
+ function itemName(c){return trees[c.domain]?.find(n=>String(n.id)===c.item)?.name||c.item}
+ function posts(p,m){
+  if(!m.posts.length)make(p,'p','No posts yet.');
+  for(const post of m.posts){
+   const card=make(p,'article','','ucCard');
+   make(card,'small',(post.pinned?'Pinned · ':'')+new Date(post.created).toLocaleDateString('en-IE',{dateStyle:'medium'}));
+   formatted(card,post.body);
+   const actions=row(card);
+   const redraw=async()=>{if(m.id===user?.id)await refresh();if(modal.open)await visit(m.id)};
+   if(m.id===user?.id)button(actions,post.pinned?'Unpin':'Pin',async()=>{await api('pin',{id:post.id});await redraw()});
+   if(admin()||m.id===user?.id)button(actions,'Delete',async()=>{if(confirm('Delete this post?')){await api('remove',{id:post.id});await redraw()}})
+  }
+ }
+ function mine(p){
+  const box=make(p,'div','','socialBody');
+  if(!me()){make(box,'p','Sign in from Dashboard → Account to publish.');button(box,'Find members',directory);return}
+  const a=editor(box,'Public post','',4000);
+  button(box,'Publish',async()=>{if(!a.value.trim())return a.focus();await api('post',{value:a.value});await refresh()});
+  posts(box,me())
+ }
+ async function visit(id){
+  const p=page('Player Profile');button(p,'‹ Rankings & members',directory);
+  const m=await api('profile',{id});if(!m){make(p,'p','Profile unavailable.');return}
+  if(!p.isConnected)return;
+  const a=m.appearance;
+  if(url(a.banner)){const banner=make(p,'img','','ucBanner');banner.referrerPolicy='no-referrer';banner.src=url(a.banner)}
+  const head=row(p);window.memberPortrait(head,{avatar:url(a.avatar),frame:a.frame});
+  const identity=make(head,'div');name(make(identity,'h2'),m);
+  if(a.region&&/^[A-Z]{2}$/.test(a.region))make(identity,'small',new Intl.DisplayNames(['en'],{type:'region'}).of(a.region));
+  if(m.title){const b=make(identity,'span',m.title.name,'ucTitle');b.style.color=m.title.color;tip(b,m.title.detail||'Awarded by Founder')}
+  if(m.status)make(p,'div',m.status,'ucBubble');
+  make(p,'small',id);
+  button(p,'Copy profile link',async()=>{const link=location.origin+location.pathname+'?member='+id;try{await navigator.clipboard.writeText(link);$('socialName').textContent='Link copied'}catch{prompt('Profile link',link)}});
+  if(m.bio){make(p,'h3','About me');formatted(p,m.bio)}
+  if(m.verified.length){make(p,'h3','Verified achievements');for(const v of m.verified){const b=make(p,'div','✓ '+itemName(v));tip(b,'Approved '+new Date(v.date).toLocaleDateString('en-IE')+' · Verifier '+v.by)}}
+  make(p,'h3','Posts');posts(p,m)
+ }
+ async function directory(){
+  const p=page('Global rankings'),q=field(p,'Find a member by display name or UUID','',80,'search'),list=make(p,'div','','socialBody');
+  make(p,'small','Ranks count verified achievements among members.');
+  const people=await api('directory');
+  q.oninput=()=>{list.replaceChildren();for(const m of people.filter(m=>(m.name+' '+m.id).toLowerCase().includes(q.value.trim().toLowerCase()))){
+   const b=button(list,'',()=>visit(m.id));b.className='ucMember';make(b,'span',(m.score?'#'+m.place:'—')+'  '+m.name+(m.reason?' ✓':''));make(b,'small',m.id.slice(0,8)+' · '+m.score+' verified')
+  }if(!list.childElementCount)make(list,'p','No members found.')};q.oninput()
+ }
+ async function evidence(){
+  const p=page('Achievement evidence'),list=await api('claims');
+  const options=categories.flatMap(d=>trees[d.id].map(n=>[JSON.stringify([d.id,String(n.id)]),d.name+' · '+n.name]));
+  const item=select(p,'Achievement',options),link=field(p,'Private evidence link (HTTPS)','',2000,'url');
+  make(p,'small','Only you and authorised reviewers can see evidence. Approved achievements appear publicly.');
+  button(p,'Submit for review',async()=>{const [domain,key]=JSON.parse(item.value);if(!url(link.value))return link.focus();await api('submit',{domain,item:key,value:url(link.value)});await evidence()});
+  for(const c of list){
+   const card=make(p,'div','','ucCard');make(card,'h3',itemName(c)+' · '+c.state);
+   if(c.member!==user.id)button(card,'View member '+c.member.slice(0,8),()=>visit(c.member));
+   if(url(c.evidence)){const a=make(card,'a','Open evidence · '+new URL(c.evidence).hostname);a.href=url(c.evidence);a.target='_blank';a.rel='noopener noreferrer'}
+   if(c.notes)make(card,'p',c.notes);
+   if(c.member!==user.id&&c.state==='Pending'){
+    const notes=field(card,'Review notes','',500);for(const value of ['Approved','Rejected'])button(card,value==='Approved'?'Approve':'Reject',async()=>{await api('review',{id:c.id,value,notes:notes.value});await evidence()})
+   }
+  }
+ }
+ async function manage(){
+  const p=page('Administration'),data=await api('manage');
+  const action=async(op,params)=>{await api(op,params);await refresh();await manage()};
+  button(p,'Review evidence',evidence);
+  if(founder()){
+   const invite=make(p,'div','','ucCard'),email=field(invite,'Invite by email','',254,'email');
+   button(invite,'Issue access code',async()=>{
+    if(!email.value||!email.reportValidity())return;
+    const value=email.value.trim().toLowerCase();
+    if(data.invites?.includes(value)&&!confirm('Replace the pending code?'))return;
+    const code=generate();await api('invite',{value,proof:await hash(await hash(code))});
+    invite.replaceChildren();const secret=field(invite,'Share privately with '+value+' · shown once',code,40);secret.readOnly=true;secret.select();
+    button(invite,'Copy code',async()=>{await navigator.clipboard.writeText(code);secret.select()});button(invite,'Done',manage)
+   });
+   for(const value of data.invites||[])button(p,'Cancel invitation · '+value,()=>action('cancel',{value}));
+   const form=make(p,'div','','ucCard'),title=field(form,'New title','',48),detail=field(form,'Tooltip','',160),color=field(form,'Colour','#ffe694',7,'color');
+   button(form,'Create title',()=>action('createTitle',{value:title.value,detail:detail.value,color:color.value}))
+  }
+  const q=field(p,'Find member','',254,'search'),list=make(p,'div','','socialBody');
+  q.oninput=()=>{list.replaceChildren();for(const m of data.members.filter(m=>[m.name,m.id,m.email].join(' ').toLowerCase().includes(q.value.toLowerCase()))){
+   const card=make(list,'details','','ucCard');make(card,'summary',m.name+' · '+m.role+' · '+m.id.slice(0,8));make(card,'small',m.email||m.id);
+   const id=m.id;
+   if(m.role!=='Founder'){
+    if(founder()){
+     const role=select(card,'Permissions',['Member','Verifier','Admin'].map(t=>[t,t]));role.value=m.role;
+     button(card,'Save role',()=>action('role',{id,value:role.value}));
+     const reason=field(card,'Verification reason (blank to remove)','',160);button(card,'Update checkmark',()=>action('verify',{id,value:reason.value}))
+    }
+    button(card,'Clear public profile',()=>confirm('Clear this member’s name, images, status and bio?')&&action('moderate',{id}))
+   }
+   if(founder())for(const t of data.titles||[]){
+    const has=data.awards?.some(a=>a.member===id&&a.title===t.id);
+    button(card,(has?'Revoke · ':'Award · ')+t.name,()=>action(has?'revoke':'award',{id,target:t.id}))
+   }
+  }};q.oninput();
+  const audit=make(p,'details','','ucCard');make(audit,'summary','Recent actions');
+  for(const a of data.audit||[])make(audit,'p',new Date(a.created).toLocaleString('en-IE')+' · '+a.actor.slice(0,8)+' · '+a.action+' '+a.subject.slice(0,8))
+ }
+ const handle=fn=>()=>fn().catch(e=>alert(e.message));
+ $('ucAdmin').onclick=handle(manage);$('ucReview').onclick=handle(evidence);$('ucMembers').onclick=handle(directory);
+ $('ucPublic').onclick=handle(()=>visit(user.id));
+ $('ucRotate').onclick=handle(async()=>{
+  if(!confirm('Replace your current sign-in code? Save the new code before closing this window.'))return;
+  const p=page('Replace access code'),code=generate();const i=field(p,'Save this new private code first',code,40);i.readOnly=true;i.select();
+  button(p,'Activate saved code',async()=>{const {error}=await db.auth.updateUser({password:code});if(error)throw error;p.replaceChildren();make(p,'p','Your new code is active.')})
+ });
+ window.UC={hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
+ addEventListener('load',()=>{const id=new URLSearchParams(location.search).get('member');if(id&&/^[a-f0-9-]{36}$/i.test(id))handle(()=>visit(id))()})
+})();
+

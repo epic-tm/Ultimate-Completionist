@@ -1,0 +1,70 @@
+#social,#cloud,#profile .wardrobe{box-sizing:border-box;max-width:94vw;max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+#social{width:620px;background:#1a1a1e;border:2px solid #060607;box-shadow:inset 2px 2px #64646a,inset -2px -2px #313136;color:#eee;padding:0 18px 18px;font:17px/1.45 Epic,monospace;scrollbar-color:#777 #161618}
+#social::backdrop{background:#000b}
+#social header,.socialRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#social header{position:sticky;top:0;background:#1a1a1e;justify-content:space-between;border-bottom:2px solid #39393c;padding:12px 0;margin-bottom:12px;z-index:3}
+#social h2,#social h3,.ucText h3{margin:0;font-weight:400;text-shadow:2px 2px #08080c}
+#social h2{font-size:21px}
+#social small,#ucID,#login small,.socialBody small{display:block;color:#b9b9c1;font-size:14px;overflow-wrap:anywhere}
+#social button,.socialBody button,#profile .socialBody button,#ucMembers{box-sizing:border-box;aspect-ratio:auto;height:auto;min-height:36px;width:auto;padding:6px 12px;color:#fff;background:#555559;border:2px solid #080808;box-shadow:inset 2px 2px #909094,inset -2px -2px #333335;font:16px Epic,monospace;cursor:pointer;overflow-wrap:anywhere}
+#social button:before,.socialBody button:before,#ucMembers:before{display:none}
+#social button:is(:hover,:focus-visible),.socialBody button:is(:hover,:focus-visible){outline:2px solid white;outline-offset:-2px}
+#social button:active,.socialBody button:active{box-shadow:inset 2px 2px #26262a}
+#social button:disabled,.socialBody button:disabled{opacity:.6}
+.socialBody,.ucCard,.ucEditor,#account:not([hidden]),#login:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);gap:10px;overflow-wrap:anywhere;min-width:0}
+.socialBody,.ucIntro{grid-column:1/-1;text-align:left;width:100%;box-sizing:border-box}
+#profile .socialBody{font:16px/1.45 Epic,monospace}
+#profile #pContent>.socialBody{max-width:720px;margin:auto}
+#social label,.socialBody label{display:block;color:#d4d4d9}
+#social input,#social select,.socialBody textarea,#profile .socialBody input,#profile .socialBody textarea,#login input{width:100%;min-width:0;box-sizing:border-box;color:white;background:#101012;border:2px solid #77777e;padding:9px;font:16px/1.35 Epic,monospace;resize:vertical;margin:5px 0}
+#social input[type=color]{height:42px}
+.ucCard,.ucIntro{background:#141416;border:2px solid #08080b;padding:12px}
+.ucIntro{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 10px}
+.ucIntro details[open]{width:100%}
+.ucBubble,.ucTitle{display:inline-block;background:#28282e;border:1px solid #4e4e53;padding:5px 10px;font-size:15px;overflow-wrap:anywhere}
+.ucBubble{border-radius:15px}
+.ucCheck{font:bold 14px sans-serif;color:#131317;display:inline-grid;place-items:center;vertical-align:middle;background:white;width:18px;height:18px;border-radius:50%;text-shadow:none;margin-left:4px;cursor:help;flex:none}
+#ucTip{position:fixed;z-index:99999;max-width:min(310px,85vw);overflow-wrap:anywhere;background:#100819;color:white;border:2px solid #54288b;box-shadow:0 0 0 2px #09050c;padding:9px;pointer-events:none;font:16px/1.4 Epic,monospace}
+.ucText{overflow-wrap:anywhere;white-space:pre-wrap;max-width:100%;min-width:0;line-height:1.55}
+.ucText img{display:block;max-width:100%;max-height:340px;object-fit:contain;margin:6px auto}
+#social a,.ucText a{display:inline;color:#b4d5ff;text-decoration:underline;background:none;border:0;box-shadow:none;padding:0;font:inherit;overflow-wrap:anywhere}
+.ucText blockquote{margin:0;padding:3px 10px;border-left:3px solid #95959e;color:#ccc}
+.ucText button.spoiler:not(.revealed){color:transparent!important;text-shadow:none}
+#social .ucMember{display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;padding:12px;flex-wrap:wrap}
+#social .ucMember small{color:#eee}
+#social .ucBanner{width:100%;aspect-ratio:3;object-fit:cover}
+#social .portrait{position:relative;display:block;width:70px;height:70px;margin:6px}
+#social .portrait img{width:100%;border-radius:50%;object-fit:cover;aspect-ratio:1}
+#social .portrait .decoration{position:absolute;width:120%;inset:-10%;border-radius:0}
+#social summary,#login summary,.ucIntro summary,.profileSummary .pGrid>div:last-child{cursor:pointer}
+#profile #pTabs{grid-template-columns:1fr 1.3fr 1fr .9fr .8fr}
+#profile #identity .founder-name,#dProfile strong{max-width:100%;overflow-wrap:anywhere}
+#profile #ucMembers{position:static;justify-self:end;width:auto;min-width:0}
+#profile header:has(#ucMembers){display:flex;justify-content:space-between;gap:5px;align-items:center}
+#profile header:has(#ucMembers) h1{position:static;transform:none;flex:1;text-align:center}
+@media(max-width:650px){
+ #profile #pTabs{display:flex;overflow-x:auto;scrollbar-width:thin;gap:3px}
+ #profile #pTabs button{flex:1 0 auto;padding:5px 8px;white-space:nowrap;font-size:14px}
+ #profile #pTabs .uiGlyph{display:none}
+ #profile header:has(#ucMembers) h1{font-size:16px}
+ #profile #ucMembers{font-size:14px;padding:4px 6px}
+ #social{padding:0 11px 12px}
+ #social h2{font-size:17px}
+ .socialRow{gap:4px}
+ #profile .socialBody .socialRow button{padding:5px 7px;font-size:14px}
+}
+#profile header #pBack{width:auto;min-width:60px}
+#profile #pScroll .profileSummary .ucIntro{grid-column:1/-1}
+#profile .socialBody textarea{height:auto}
+#profile #identity .founder-name{white-space:normal;word-break:break-word}
+@media(max-width:650px){
+ #profile #pTabs{display:grid;grid-template-columns:1fr 1.22fr 1fr .8fr .68fr;gap:2px;overflow:visible}
+ #profile #pTabs button{width:100%;min-width:0;font-size:clamp(10px,2.95vw,15px);padding:4px 1px;line-height:1.15}
+}
+#profile #pTabs button{min-width:0}
+#social #ucTip{position:fixed}
+#profile .socialBody .ucEditor .socialRow button{width:auto}
+#profile #identity .founder-name{max-width:min(100%,36vw)}
+@media(max-width:650px){#profile #identity .founder-name{max-width:90%}}
+.ucCheck{background:none;color:white;width:1em;height:1em;font-size:inherit}
+.ucCheck svg{width:1em!important;height:1em!important}

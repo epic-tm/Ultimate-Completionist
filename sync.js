@@ -100,28 +100,9 @@
       if(pending){pending=false;sync()}
     }
   }
-  function renderFounder(account){
-    const meta=account?.app_metadata||{};
-    const verified=meta.uc_verified===true;
-    for(const node of document.querySelectorAll('#identity .uc-verification, .dash-sidebar .uc-verification'))node.remove();
-    if(!verified)return;
-    const targets=[document.querySelector('#identity div:not(.sky):not(.portrait)') ,document.querySelector('.dash-sidebar strong')];
-    const profile=document.querySelector('#identity .uc-name');
-    targets[0]=profile;
-    for(const target of targets){
-      if(!target)continue;
-      const badge=document.createElement('span');
-      badge.className='uc-verification';
-      badge.style.cssText='display:inline-block;margin-left:6px;color:white;font: bold 15px sans-serif;vertical-align:middle';
-      badge.textContent='✓';
-      badge.title=meta.uc_founder===true?'Verified · Founder · Member #0001':'Verified';
-      badge.setAttribute('aria-label',badge.title);
-      target.append(badge);
-    }
-  }
   function switchUser(session){
     const next=session?.user;
-    renderFounder(next);
+    UC.session(client,next);
     if(next?.id===user?.id)return;
     user=next;key=user?device+':'+user.id:device;
     store.select(key);
@@ -144,12 +125,13 @@
       client.auth.onAuthStateChange((event,session)=>setTimeout(()=>switchUser(session),0));
       const {data}=await client.auth.getSession();
       switchUser(data.session);
-      if(data.session){const {data:verifiedData}=await client.auth.getUser();if(user?.id===verifiedData?.user?.id)renderFounder(verifiedData.user);}
+      
     }catch{
       loading=null;
       show('Device only - Retry','Cannot connect to sign-in. Check your internet connection and try again.');
     }
   }
+  window.connectUC=connect;
   window.questSaved=k=>{if(user&&key===k){show('Syncing...','Saving changes.');sync()}};
   status.onclick=()=>{panel.showModal();connect()};
   $('dismiss').onclick=()=>panel.close();
@@ -160,13 +142,15 @@
     const signup=e.submitter?.value==='signup';
     const [email,password]=form.querySelectorAll('input');
     const credentials={email:email.value.trim(),password:password.value};
+    const display=$('ucNewName').value.trim();
+    if(signup&&(!display||!/^[a-f0-9]{40}$/.test(credentials.password))){$('syncInfo').textContent='Enter your invitation code and a display name.';return}
     const buttons=form.querySelectorAll('button');
     buttons.forEach(b=>b.disabled=true);
     try{
       await connect();if(!client)return;
-      const result=signup?await client.auth.signUp({...credentials,options:{emailRedirectTo:location.origin+location.pathname}}):
+      const result=signup?await client.auth.signUp({...credentials,options:{data:{display_name:display,uc_proof:await UC.hash(credentials.password)},emailRedirectTo:location.origin+location.pathname}}):
         await client.auth.signInWithPassword(credentials);
-      if(result.error)throw result.error;
+      if(result.error)throw Error(signup?'Check your invitation and email, or sign in if already activated.':result.error.message);
       password.value='';
       if(result.data.session)switchUser(result.data.session);
       else $('syncInfo').textContent='Check your email to confirm your account, then return here and sign in.';

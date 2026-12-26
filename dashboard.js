@@ -42,7 +42,7 @@
  function tick(){
   const time=clock.format(new Date()),d=nowDay(),hour=Number(time.slice(0,2));
   $('dClock').textContent=time;$('dDate').textContent=fmt(d,{weekday:'long',day:'numeric',month:'long'});
-  $('dGreeting').textContent='Good '+(hour<12?'morning':hour<18?'afternoon':'evening')+', Epic.';
+  $('dGreeting').textContent='Good '+(hour<12?'morning':hour<18?'afternoon':'evening')+', '+(UC.self?.profile.name||'Guest')+'.';
   const start='2027-01-01',end='2028-01-01',span=parse(end)-parse(start);
   const elapsed=Math.max(0,Math.min(span,parse(d)-parse(start)));
   $('dYearFill').style.width=100*elapsed/span+'%';$('dDays').textContent=String(Math.max(0,Math.min(365,Math.ceil((parse(end)-parse(d))/dayMs))));
@@ -163,6 +163,7 @@
   if(route==='dashboard'){$('dWorkspace').scrollTop=0;window.dashboardChooseDate(meta?.day||nowDay());}
   else if(route==='profile')openProfile();else if(route==='study')openStudy();else if(route==='chart')openChart();else if(route==='book')openHandbook();
  });
+ window.refreshAccountDashboard=()=>{tick();profile()};
  window.dashboardRender=(next,context)=>{
   data=next;meta=context;loadPlanner(context.key);
   if(lastView!==meta.view||!month){month=meta.view.slice(0,7);lastView=meta.view;}

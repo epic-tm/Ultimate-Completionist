@@ -1,6 +1,9 @@
 // The core catalogue has its own save namespace. Sample data is left intact.
 const achievementProgress=(()=>{
- const key=domain=>'uc-core-v1:'+domain;
+ const key=domain=>{
+  const account=window.parent.UC||window.UC;
+  return 'uc-core-v1:'+domain+(account?.self?.role==='Founder'?'':':'+(account?.uid||'guest'));
+ };
  const roman=['–','I','II','III','IV','V','VI','VII'];
  function rank(ratio){return roman[1+[.1,.25,.4,.6,.8,1].filter(t=>ratio>=t).length]}
  function records(){try{return (window.questStore||window.parent.questStore)?.snapshot()?.records||{}}catch{return {}}}

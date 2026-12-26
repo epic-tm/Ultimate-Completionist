@@ -38,7 +38,7 @@
  const identity=root.querySelector('#identity'),face=identity.querySelector('img'),original=face.src;
  const panel=add('dialog','','wardrobe',root);
  panel.setAttribute('aria-labelledby','wardrobeTitle');
- const key='uc-profile-v1';
+ let key='uc-profile-v1:guest';
  let prefs={};
  try{prefs=JSON.parse(localStorage.getItem(key))||{}}catch{}
  const collections={
@@ -195,10 +195,15 @@
  }
  function showTitles(){
    openPanel('Equip title');
+   for(const t of UC.self?.titles||[]){
+     const b=add('button',t.name,'',panel);b.style.color=t.color;
+     add('small',t.detail||'Awarded by Founder','',b);
+     b.onclick=async()=>{try{await UC.equip(t.id);panel.close()}catch(e){alert(e.message)}};
+   }
    for(const [label,available,hint] of titles()){
      const b=add('button',label,'',panel);
      emblem(b,titleIcon(label));b.disabled=!available;b.setAttribute('aria-pressed',badge.textContent===label);
-     add('small',hint,'',b);b.onclick=()=>save({title:label});
+     add('small',hint,'',b);b.onclick=async()=>{try{if(UC.self)await UC.equip(null);save({title:label})}catch(e){alert(e.message)}};
    }
    closeButton();
  }
@@ -208,9 +213,8 @@
  const edit=add('button','Edit Profile','',banner);
  const info=identity.querySelector('div');
  info.replaceChildren();
- const playerName=add('span','Epic','founder-name',info);
+ const playerName=add('span','Guest','founder-name',info);
  playerName.style.cssText='display:inline-flex;align-items:center;gap:.22em;line-height:1.15';
- playerName.insertAdjacentHTML('beforeend','<svg aria-label="Founder emblem (decorative)" role="img" viewBox="0 0 48 48" style="display:block;width:.76em;height:.76em;flex:none;transform:translateY(.04em)"><defs><linearGradient id="founderWhite" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d5d5d5"/></linearGradient></defs><path d="M24 2 30 8 38 7 40 15 46 18 42 25 46 32 38 35 37 43 29 41 24 47 18 41 10 43 9 35 2 32 6 25 2 18 9 14 10 7 18 8Z" fill="url(#founderWhite)" stroke="#aaa" stroke-width="1.5"/><path d="m13 24 7 7 15-15" fill="none" stroke="#181818" stroke-width="5" stroke-linejoin="miter"/></svg>');
  const locationLabel=add('small','','',info),badge=add('button','','',info);
  badge.id='titleBadge';badge.title='Equip title';badge.onclick=showTitles;
  face.remove();identity.prepend(banner);
@@ -224,11 +228,22 @@
    const flag=code?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):'🌐';
    locationLabel.textContent=flag+' '+(country().selectedOptions[0]?.text||'International');
    badge.textContent=titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist';
+   const m=UC.self?.profile;UC.name(playerName,m);
+   badge.style.color=m?.title?.color||'';
+   if(m?.title)badge.textContent=m.title.name;
+   badge.title=m?.title?.detail||'Equip title';
    emblem(badge,titleIcon(badge.textContent));
+   summary.querySelector('.ucIntro')?.remove();
+   if(m?.status||m?.bio){
+    const block=add('div','','ucIntro',summary);
+    if(m.status)add('span',m.status,'ucBubble',block);
+    if(m.bio){const more=add('details','','',block);add('summary','About me','',more);UC.formatted(more,m.bio)}
+   }
  }
  edit.onclick=()=>{
    openPanel('Edit Profile');
    const draft={...prefs},preview=add('div','','sky preview',panel);
+   const publish=UC.edit(panel,draft);
    let portrait=avatar(preview,draft);
    const fields=[];
    for(const [prop,label] of [['banner','Header banner (1500 x 500)'],['avatar','Avatar']]){
@@ -288,12 +303,13 @@
    }
    options();search.oninput=()=>{page=0;options()};group.onchange=()=>{page=0;search.value='';options()};
    panel.addEventListener('close',()=>list.replaceChildren(),{once:true});
-   add('small','Decorations sourced from discord-decoration.art. Images load from their hosts. Saved in this browser.','',panel);
+   add('small','Decorations sourced from discord-decoration.art. Images load from their hosts. Public changes sync when signed in.','',panel);
    const actions=add('div','','actions',panel);
    closeButton(actions);
-   add('button','Save','',actions).onclick=()=>{
+   add('button','Save','',actions).onclick=async e=>{
      for(const input of fields)if(input.parentNode.nextSibling.textContent||!input.checkValidity()){input.focus();return}
-     country().value=region.value;country().onchange();save(draft);
+     const submit=e.currentTarget;submit.disabled=true;
+     try{if(!await publish(region.value))return;country().value=region.value;save({...draft,region:region.value})}catch(error){alert(error.message)}finally{submit.disabled=false}
    };
  };
  function showcases(data){
@@ -348,7 +364,9 @@
    const scale=['Boundless','Transcendent','Multiversal','Cosmic','Stellar','Planetary','Tectonic','Nuclear','Urban','Superhuman','Human'];
    summary.querySelector('.pGrid')?.remove();
    summary.querySelector('.xp')?.remove();
-   grid([['Tier',power+' - '+scale[power]],['Streak',duration(a.run)],['Global rank','Unranked']],summary);
+   grid([['Tier',power+' - '+scale[power]],['Streak',duration(a.run)],['Global rank',UC.self?.rank?'#'+UC.self.rank:'Unranked']],summary);
+   const rank=summary.querySelector('.pGrid')?.lastElementChild;
+   if(rank){rank.onclick=UC.directory;rank.tabIndex=0;rank.setAttribute('role','button');rank.onkeydown=e=>{if(e.key==='Enter')UC.directory()};rank.title='Browse members and verified achievements'}
    summary.firstChild.title=earned+' / '+total+' achievement stages. Every 10% advances one tier.';
    const xp=add('div','','xp',summary);
    const pct=100*earned/total;
@@ -504,7 +522,7 @@
    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));
    scroll.classList.toggle('overview',tab===0);
    renderSummary(data);
-   body.replaceChildren();[overview,showcases,records,historyView][tab](data);
+   body.replaceChildren();[overview,showcases,records,historyView,()=>UC.mine(body)][tab](data);
  }
  form.onsubmit=e=>{
    e.preventDefault();
@@ -518,6 +536,16 @@
  root.onclick=e=>{if(e.target.closest('button'))playClick()};
  root.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open&&!panel.open)returnToMenu()};
  window.addEventListener('popstate',()=>{dialog.close();panel.close()});
+ window.memberPortrait=avatar;
+ window.applyMember=s=>{
+   const next='uc-profile-v1:'+(UC.uid||'guest');
+   if(next!==key){panel.close();dialog.close();tab=0}
+   key=next;
+   try{prefs=JSON.parse(localStorage.getItem(key)||(s?.role==='Founder'&&localStorage.getItem('uc-profile-v1'))||'{}')}catch{prefs={}}
+   prefs={...prefs,...s?.profile.appearance};
+   country().value=prefs.region??(s?.role==='Founder'?localStorage.getItem('uc-region')||'':'');
+   render();window.refreshAccountDashboard?.();
+ };
  window.refreshProfile=()=>{tabs[0].onclick();achievementCatalog.refresh()};
  window.updateProfile=()=>{if(!root.inert)render()};
  window.addEventListener('achievementcatalog',()=>{if(!root.inert)render()});
@@ -542,7 +570,7 @@
    });
  }
  attach('nav a',['trophy','quests','player','book','book']);
- attach('#pTabs button',['overview','trophy','book','activity']);
+ attach('#pTabs button',['overview','trophy','book','activity','book']);
  attach('#qTabs button',['calendar','flame']);
 })();
 
@@ -551,7 +579,7 @@
  choice.setAttribute('aria-label','Country or region');choice.id='country';
  choice.add(new Option('International',''));
  for(const code of 'AW AF AO AI AX AL AD AE AR AM AS AQ TF AG AU AT AZ BI BE BJ BQ BF BD BG BH BS BA BL BY BZ BM BO BR BB BN BT BV BW CF CA CC CH CL CN CI CM CD CG CK CO KM CV CR CU CW CX KY CY CZ DE DJ DM DK DO DZ EC EG ER EH ES EE ET FI FJ FK FR FO FM GA GB GE GG GH GI GN GP GM GW GQ GR GD GL GT GF GU GY HK HM HN HR HT HU ID IM IN IO IE IR IQ IS IL IT JM JE JO JP KZ KE KG KH KI KN KR KW LA LB LR LY LC LI LK LS LT LU LV MO MF MA MC MD MG MV MX MH MK ML MT MM ME MN MP MZ MR MS MQ MU MW MY YT NA NC NE NF NG NI NU NL NO NP NR NZ OM PK PA PN PE PH PW PG PL PR KP PT PY PS PF QA RE RO RU RW SA SD SN SG GS SH SJ SB SL SV SM SO PM RS SS ST SR SK SI SE SZ SX SC SY TC TD TG TH TJ TK TM TL TO TT TN TR TV TW TZ UG UA UM UY US UZ VA VC VE VG VI VN VU WF WS YE ZA ZM ZW'.split(' ').sort((a,b)=>region.of(a).localeCompare(region.of(b))))choice.add(new Option(region.of(code),code));
- try{choice.value=localStorage.getItem('uc-region')||''}catch{}
+ choice.value='';
  choice.onchange=()=>{try{localStorage.setItem('uc-region',choice.value)}catch{choice.title='Selection lasts for this session'}};
  choice.hidden=true;document.querySelector('#profile').append(choice);
 })();
