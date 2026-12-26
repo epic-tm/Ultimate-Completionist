@@ -196,8 +196,8 @@
  function showTitles(){
    openPanel('Equip title');
    for(const t of UC.self?.titles||[]){
-     const b=add('button',t.name,'',panel);b.style.color=t.color;
-     add('small',t.detail||'Awarded by Founder','',b);
+     const b=add('button',t.name,'',panel);const detail=UC.titleBadge(b,t);
+     add('small',detail||'Awarded by Founder','',b);
      b.onclick=async()=>{try{await UC.equip(t.id);panel.close()}catch(e){alert(e.message)}};
    }
    for(const [label,available,hint] of titles()){
@@ -232,11 +232,11 @@
    badge.style.color=m?.title?.color||'';
    if(m?.title)badge.textContent=m.title.name;
    badge.title=m?.title?.detail||'Equip title';
-   emblem(badge,titleIcon(badge.textContent));
+   badge.classList.remove('ucAwardTitle');badge.style.removeProperty('--award-color');if(m?.title)UC.titleBadge(badge,m.title);else emblem(badge,titleIcon(badge.textContent));
+   identity.querySelector('.ucAvatarStatus')?.remove();UC.statusBubble(identity,m?.status);
    summary.querySelector('.ucIntro')?.remove();
-   if(m?.status||m?.bio){
+   if(m?.bio){
     const block=add('div','','ucIntro',summary);
-    if(m.status)add('span',m.status,'ucBubble',block);
     if(m.bio){const more=add('details','','',block);add('summary','About me','',more);UC.formatted(more,m.bio)}
    }
  }
