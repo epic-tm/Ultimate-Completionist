@@ -122,6 +122,20 @@
   "inZOI Psycat": "inzoi_psycat.png",
   "Cow Glider": "cow_glider.png"
 };
+ collections["Anime & TV"]={
+  "One Piece": "https://cdn.discordapp.com/avatar-decoration-presets/a_35e64c0eb789d6019a76b1e95ba13497.png?size=512&passthrough=true",
+  "Dragon Balls": "dragon_balls.png",
+  "Cat Onesie": "cat_onesie.png",
+  "Cat Onesie (Pink)": "cat_onesie_pink.png",
+  "Cat Onesie (Black)": "cat_onesie_black.png",
+  "Shy": "shy.png",
+  "Rumbling": "rumbling.png",
+  "Magical Girl": "magical_girl.png",
+  "Sakura Scholar": "sakura_scholar.png",
+  "Sushi Roll": "sushi_roll.png",
+  "Ramen Bowl": "ramen_bowl.png",
+  "Ramen Bowl (Toppings)": "ramen_bowl_toppings.png"
+};
  const decorations=Object.assign({},...Object.values(collections));
  function decorate(el,frame){
    el.querySelector('.decoration')?.remove();
@@ -136,7 +150,7 @@
      if(button){button.disabled=true;add('small','Unavailable','',button)}
      else if(el.closest('.preview'))add('small','Decoration unavailable','warning',el.parentElement);
    };
-   overlay.src='https://discord-decoration.art/decorations/'+decorations[frame];
+   overlay.src=decorations[frame].startsWith('https://')?decorations[frame]:'https://discord-decoration.art/decorations/'+decorations[frame];
  }
  function emblem(parent,symbol){
    parent.insertAdjacentHTML('afterbegin',pixelIcon(symbol,'#ffda78'));
