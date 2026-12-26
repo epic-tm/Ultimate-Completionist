@@ -83,7 +83,7 @@
   else emojiText(make(n,'span','','ucTitleGlyph'),icon);
   emojiText(make(n,'span'),t.name);n.title=detail||'Awarded by Founder';return detail;
  }
- function statusBubble(p,status){if(!status)return;const b=make(p,'span','','ucBubble ucAvatarStatus');emojiText(make(b,'span','','ucStatusPreview'),status);tip(b,status)}
+ function statusBubble(p,status){if(!status)return;const b=make(p,'span','','ucBubble ucAvatarStatus');emojiText(make(b,'span','','ucStatusPreview'),status)}
  function page(title){
   view++;content.replaceChildren();$('socialName').textContent=title;
   if(!modal.open)modal.showModal();modal.scrollTop=0;return make(content,'div','','socialBody')
