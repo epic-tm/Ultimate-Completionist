@@ -25,6 +25,10 @@
   if(error)throw Error(error.code==='23505'?'Already submitted or in use.':error.message);
   return data
  }
+ const emojis=new Map();
+ async function loadEmojis(){if(!db)await window.connectUC();if(!db)return;const {data,error}=await db.from('uc_emojis').select('name,image_url').order('name');if(error)throw error;emojis.clear();for(const e of data)if(url(e.image_url))emojis.set(e.name,e.image_url)}
+ function emojiText(parent,value){for(const part of String(value||'').split(/(:[a-z0-9_]{1,32}:)/g)){const src=emojis.get(part.slice(1,-1));if(src&&part.startsWith(':')&&part.endsWith(':')){const im=make(parent,'img','','ucEmoji');im.alt=part;im.title=part;im.referrerPolicy='no-referrer';im.src=src;im.onerror=()=>im.replaceWith(document.createTextNode(part))}else parent.append(part)}}
+ function picker(p,input){const panel=make(p,'details','','ucEmojiPicker');make(panel,'summary','Emojis');const search=field(panel,'Search emojis','',32,'search'),list=row(panel);const draw=()=>{list.replaceChildren();for(const [key] of emojis)if(key.includes(search.value.toLowerCase())){const b=button(list,'',()=>{input.setRangeText(':'+key+':',input.selectionStart,input.selectionEnd,'end');input.dispatchEvent(new Event('input'));input.focus()});b.title=key;emojiText(b,':'+key+':')}};search.oninput=draw;draw()}
  function formatted(parent,src){
   const out=make(parent,'div','','ucText');
   for(const line of src.split('\n')){
@@ -35,16 +39,16 @@
    const re=/(!?)\[([^\]]{0,120})\]\((https:\/\/[^\s)]+)\)|(\*\*|__|~~|\|\||\*)(.+?)\4/g;
    let pos=0;
    for(const m of str.matchAll(re)){
-    node.append(str.slice(pos,m.index));pos=m.index+m[0].length;
+    emojiText(node,str.slice(pos,m.index));pos=m.index+m[0].length;
     if(m[4]){
      const t=make(node,({'**':'b','*':'i','__':'u','~~':'s','||':'button'})[m[4]],m[5]);
-     if(m[4]==='||'){t.type='button';t.className='spoiler';t.onclick=()=>t.classList.toggle('revealed')}
+     t.replaceChildren();emojiText(t,m[5]);if(m[4]==='||'){t.type='button';t.className='spoiler';t.onclick=()=>t.classList.toggle('revealed')}
     }else if(url(m[3])){
      if(m[1]){const im=make(node,'img');im.alt=m[2];im.loading='lazy';im.referrerPolicy='no-referrer';im.src=url(m[3])}
      else{const a=make(node,'a',m[2]||m[3]);a.href=url(m[3]);a.target='_blank';a.rel='noopener noreferrer nofollow'}
     }else node.append(m[0])
    }
-   node.append(str.slice(pos)||(!str?'\u00a0':''))
+   emojiText(node,str.slice(pos)||(!str?'\u00a0':''))
   }
  }
  function editor(p,name,value,limit){
@@ -54,7 +58,7 @@
    button(bar,text,()=>{let a=area.selectionStart,b=area.selectionEnd;area.setRangeText(start+area.value.slice(a,b)+end,a,b,'end');area.focus();area.dispatchEvent(new Event('input'))})
   }
   area.oninput=()=>{preview.replaceChildren();if(area.value)formatted(preview,area.value);label.textContent=name+' · '+area.value.length+'/'+limit};
-  area.oninput();return area
+  picker(box,area);area.oninput();return area
  }
  function tip(node,text){
   if(!text)return;
@@ -75,10 +79,10 @@
   let detail=t.detail||'',icon='★';
   if(detail.startsWith('~')){try{const data=JSON.parse(detail.slice(1));icon=data.i||icon;detail=data.d||''}catch{}}
   if(url(icon)){const im=make(n,'img','','ucTitleIcon');im.referrerPolicy='no-referrer';im.alt='';im.src=url(icon);im.onerror=()=>im.replaceWith(document.createTextNode('★'))}
-  else make(n,'span',icon,'ucTitleGlyph');
-  make(n,'span',t.name);n.title=detail||'Awarded by Founder';return detail;
+  else emojiText(make(n,'span','','ucTitleGlyph'),icon);
+  emojiText(make(n,'span'),t.name);n.title=detail||'Awarded by Founder';return detail;
  }
- function statusBubble(p,status){if(status)make(p,'span',status,'ucBubble ucAvatarStatus')}
+ function statusBubble(p,status){if(status)emojiText(make(p,'span','','ucBubble ucAvatarStatus'),status)}
  function page(title){
   view++;content.replaceChildren();$('socialName').textContent=title;
   if(!modal.open)modal.showModal();modal.scrollTop=0;return make(content,'div','','socialBody')
@@ -86,7 +90,7 @@
  $('socialClose').onclick=()=>modal.close();
  modal.onclose=()=>{document.body.append($('ucTip'));view++;content.replaceChildren();$('ucTip').hidden=true};
  async function refresh(){
-  self=await api('self');
+  self=await api('self');await loadEmojis().catch(console.warn);
   const ranking=await api('directory');self.rank=ranking.find(m=>m.id===user.id&&m.score)?.place;
   window.applyMember?.(self);name($('dProfile').querySelector('strong'),me());
   $('ucID').textContent='UUID · '+user.id;$('ucAdmin').hidden=!admin();
@@ -102,7 +106,7 @@
   if(!me())return ()=>true;
   const block=make(p,'div','','socialBody');
   const dn=field(block,'Public display name',me().name,32),status=field(block,'Status',me().status,80),bio=editor(block,'Public bio',me().bio,2000);
-  make(block,'small','Your name, status, bio and selected images will be public.');
+  picker(block,status);make(block,'small','Your name, status, bio and selected images will be public.');
   return async region=>{
    if(!dn.value.trim()){dn.focus();return false}
    const appearance={region,avatar:url(draft.avatar),banner:url(draft.banner),frame:draft.frame||'None'};
@@ -131,7 +135,7 @@
  }
  async function visit(id){
   const p=page('Player Profile');button(p,'‹ Rankings & members',directory);
-  const m=await api('profile',{id});if(!m){make(p,'p','Profile unavailable.');return}
+  const m=await api('profile',{id});await loadEmojis().catch(console.warn);if(!m){make(p,'p','Profile unavailable.');return}
   if(!p.isConnected)return;
   const a=m.appearance;
   if(url(a.banner)){const banner=make(p,'img','','ucBanner');banner.referrerPolicy='no-referrer';banner.src=url(a.banner)}
@@ -175,6 +179,10 @@
   const action=async(op,params)=>{await api(op,params);await refresh();await manage()};
   button(p,'Review evidence',evidence);
   if(founder()){
+   await loadEmojis();
+   const ec=make(p,'details','','ucCard');make(ec,'summary','Custom emojis');const en=field(ec,'Emoji name','',32),eu=field(ec,'HTTPS image URL','',2000,'url'),ep=make(ec,'img','','ucEmoji');ep.referrerPolicy='no-referrer';ep.hidden=true;eu.oninput=()=>{const u=url(eu.value);ep.hidden=!u;if(u)ep.src=u;else ep.removeAttribute('src')};
+   button(ec,'Add or update emoji',async()=>{const key=en.value.trim().toLowerCase(),image_url=url(eu.value);if(!/^[a-z0-9_]{1,32}$/.test(key)||!image_url)throw Error('Use a valid emoji name and HTTPS image URL.');const {error}=await db.from('uc_emojis').upsert({name:key,image_url});if(error)throw error;await refresh();await manage()});
+   for(const [key] of emojis){const er=row(ec);emojiText(er,':'+key+':');make(er,'span',':'+key+':');button(er,'Remove',async()=>{if(!confirm('Remove :'+key+':?'))return;const {error}=await db.from('uc_emojis').delete().eq('name',key);if(error)throw error;await refresh();await manage()})}
    const invite=make(p,'div','','ucCard'),email=field(invite,'Invite by email','',254,'email');
    button(invite,'Issue access code',async()=>{
     if(!email.value||!email.reportValidity())return;
@@ -188,7 +196,7 @@
    const form=make(p,'div','','ucCard'),title=field(form,'New title','',48),detail=field(form,'Tooltip','',160),color=field(form,'Colour','#ffe694',7,'color');
    const preset=select(form,'Icon preset',[['★','★ Star'],['♛','♛ Crown'],['✦','✦ Sparkle'],['⚔','⚔ Swords'],['🔥','🔥 Flame'],['💎','💎 Gem'],['🏆','🏆 Trophy'],['☾','☾ Moon']]),custom=field(form,'Custom emoji or HTTPS image URL','',140),preview=make(form,'span','','ucTitle');
    const render=()=>titleBadge(preview,{name:title.value||'Title preview',color:color.value,detail:'~'+JSON.stringify({i:custom.value||preset.value,d:detail.value})});
-   for(const input of [title,detail,color,preset,custom])input.addEventListener('input',render);render();
+   picker(form,custom);for(const input of [title,detail,color,preset,custom])input.addEventListener('input',render);render();
    button(form,'Create title',()=>{const packed='~'+JSON.stringify({i:custom.value.trim()||preset.value,d:detail.value});if(packed.length>160)throw Error('Shorten the icon URL or tooltip to fit 160 characters.');return action('createTitle',{value:title.value,detail:packed,color:color.value})})
   }
   const q=field(p,'Find member','',254,'search'),list=make(p,'div','','socialBody');
