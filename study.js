@@ -137,7 +137,7 @@
   root.addEventListener('click',e=>{
     const button=e.target.closest('button');if(!button||button.disabled)return;
     if(typeof playClick==='function')playClick();
-    if(button.id==='sBack'){returnToMenu();return}
+    if(button.id==='sBack'){openLibrary();return}
     if(button.dataset.subject){selectSubject(button.dataset.subject);return}
     if(button.dataset.mode){selectMode(button.dataset.mode);return}
     if(button.dataset.retry){const [m,i]=button.dataset.retry.split(':');mode=m;cursor=Number(i);render();return}
@@ -154,7 +154,7 @@
   root.addEventListener('input',e=>{if(e.target.id==='sAcceleration')draw()});
   $('sSearch').addEventListener('input',e=>{search=e.target.value.trim().toLowerCase();const found=subjects.filter(matches);if(found.length&&!found.some(s=>s[0]===subject))selectSubject(found[0][0]);else renderNav()});
   $('sSubjectSelect').addEventListener('change',e=>selectSubject(e.target.value));
-  root.addEventListener('keydown',e=>{if(e.key==='Escape')returnToMenu()});
+  root.addEventListener('keydown',e=>{if(e.key==='Escape')openLibrary()});
   window.selectStudyAccount=next=>{
     const account=next===questStore.guestKey?'guest-v2':next.split(':').slice(1).join(':');
     key='uc-study-v1:'+account;state=blank();
