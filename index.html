@@ -117,6 +117,15 @@ nav a:active{
 #cloud #account:not([hidden]){display:grid;gap:16px}#cloud [hidden]{display:none!important}
 #cloud .settingsStaff:not(:has(button:not([hidden]))){display:none}
 #cloud button{min-height:40px}#cloud input,#cloud select{max-width:100%;box-sizing:border-box}
+</style><style>
+#menuScene nav>button:not(:disabled):is(:hover,:focus-visible),#menuScene nav>a:not([aria-disabled="true"]):is(:hover,:focus-visible){outline:2px solid #fff!important;outline-offset:-2px;filter:brightness(1.15)!important;cursor:pointer}
+#cloud button:not(:disabled):is(:hover,:focus-visible),.ucAdminTabs button:is(:hover,:focus-visible){outline:2px solid #fff;outline-offset:-2px;filter:brightness(1.15);cursor:pointer}
+#cloud .settingsTabs,.ucAdminTabs{display:flex;gap:6px;overflow-x:auto;padding:8px 2px;flex-shrink:0}
+#cloud .settingsTabs{width:min(680px,calc(100% - 32px));margin:12px auto 0}
+#cloud .settingsTabs button,.ucAdminTabs button{flex:1 0 auto;width:auto;white-space:nowrap;margin:0;padding:8px 12px}
+#cloud .settingsTabs button[aria-pressed="true"],.ucAdminTabs button[aria-pressed="true"]{background:#383838!important;box-shadow:inset 0 -3px #eee}
+#cloud .settingsBody{margin-top:8px}#cloud .settingsSection[data-inactive="true"],.ucAdminSection[hidden],.ucEmojiAdminGrid [hidden],.ucTitleAdminGrid [hidden]{display:none!important}
+.ucAdminSection{display:grid;gap:12px}.ucEmojiAdminGrid,.ucTitleAdminGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.ucEmojiAdminGrid>div{border:1px solid #555;padding:8px;flex-wrap:wrap}.ucEmojiAdminGrid .ucEmoji{width:28px!important;height:28px!important}
 </style></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
 function splashFor(day){
  const specials={
@@ -218,7 +227,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
   <button type="button" id="qClose">Done</button>
  </form></dialog>
 <dialog id="cloud" aria-labelledby="cloudTitle">
- <header class="settingsHead"><h2 id="cloudTitle">Settings</h2><button id="dismiss" type="button">Done</button></header><div class="settingsBody"><section class="settingsSection"><h3>Account</h3>
+ <header class="settingsHead"><h2 id="cloudTitle">Settings</h2><button id="dismiss" type="button">Done</button></header><div class="settingsTabs" aria-label="Settings categories"></div><div class="settingsBody"><section class="settingsSection"><h3>Account</h3>
  <p id="syncInfo" role="status"></p>
  <div id="authTabs"><button type="button" id="signInTab" aria-pressed="true">Sign in</button><button type="button" id="signUpTab" aria-pressed="false">Create account</button></div>
  <form id="login">
@@ -287,11 +296,11 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
   </div>
  </section>
 </main>
-<script src="study.js?v=110"></script><script src="social.js?v=109"></script><script src="sync.js?v=109"></script><script src="dashboard.js?v=110"></script><script src="portal.js?v=110"></script>
+<script src="study.js?v=110"></script><script src="social.js?v=111"></script><script src="sync.js?v=111"></script><script src="dashboard.js?v=110"></script><script src="portal.js?v=110"></script>
 <script>
 (() => {
   document.addEventListener('keydown',e=>{if(['Tab','Enter',' ','ArrowUp','ArrowDown'].includes(e.key))document.documentElement.classList.add('keyboard')},true);
   document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard'),true);
 })();
 </script>
-<script>document.getElementById("menuSettings").onclick=()=>{playClick();document.getElementById("qSync").click()};</script></body></html>
+<script>document.getElementById("menuSettings").onclick=()=>{playClick();document.getElementById("qSync").click()};</script><script>(()=>{const panel=document.getElementById('cloud'),bar=panel.querySelector('.settingsTabs'),sections=[...panel.querySelectorAll('.settingsSection')];const names=['Account','Preferences','Account','Data & Sync','Administration','About'];let active='Account';const buttons={};for(const name of [...new Set(names)]){const b=document.createElement('button');b.type='button';b.textContent=name;bar.append(b);buttons[name]=b;b.onclick=()=>{active=name;render()}}function render(){const signed=!document.getElementById('account').hidden,staff=signed&&(!document.getElementById('ucAdmin').hidden||!document.getElementById('ucReview').hidden);buttons['Data & Sync'].hidden=!signed;buttons.Administration.hidden=!staff;if(buttons[active].hidden)active='Account';sections.forEach((s,i)=>s.dataset.inactive=String(names[i]!==active));for(const [name,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(name===active))}const observer=new MutationObserver(render);for(const id of ['account','ucAdmin','ucReview'])observer.observe(document.getElementById(id),{attributes:true,attributeFilter:['hidden']});render()})();</script></body></html>
