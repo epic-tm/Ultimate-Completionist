@@ -11,7 +11,7 @@
   const access=()=>window.UC?.self?.role==='Founder';
   window.ucFounderAccess=access;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-  const route=()=>/^#handbook(\/|$)/.test(location.hash)?'book':location.hash==='#study'?'study':location.hash==='#profile'?'profile':location.hash==='#achievements'?'chart':['#quests','#dashboard'].includes(location.hash)?'quests':'menu';
+  const route=()=>location.hash==='#library'?'library':location.hash==='#minigames'?'minigames':/^#handbook(\/|$)/.test(location.hash)?'book':location.hash==='#study'?'study':location.hash==='#profile'?'profile':location.hash==='#achievements'?'chart':['#quests','#dashboard'].includes(location.hash)?'quests':'menu';
   function updateAccess(){
     const allowed=access();
     document.documentElement.classList.toggle('uc-founder-access',allowed);
@@ -31,7 +31,7 @@
     change(route())
   }
   chart.addEventListener('load',checkReady);
-  const scene=name=>name==='study'?study:name==='book'?document.querySelector('#handbook'):name==='profile'?profile:name==='chart'?chart:name==="quests"?quests:menu;
+  const scene=name=>name==='library'||name==='minigames'?document.getElementById(name):name==='study'?study:name==='book'?document.querySelector('#handbook'):name==='profile'?profile:name==='chart'?chart:name==="quests"?quests:menu;
   function visible(element,yes){
     element.style.visibility=yes?'visible':'hidden';
     element.inert=!yes;element.setAttribute('aria-hidden',String(!yes));
@@ -64,6 +64,7 @@
       else if(next==='book')renderBook();
       else if(next==='study')refreshStudy();
       else if(next==='menu')refreshSplash();
+      else if(next==='library'||next==='minigames'){}
       else if(next==="quests")refreshQuests();
       else try{if(domain){chart.contentWindow.select(domain);domain=null}chart.contentWindow.refreshProgress()}catch{}
       visible(incoming,true);incoming.inert=true;
@@ -72,11 +73,12 @@
       incoming.inert=false;
       shown=next;
       if(next==='chart'){gateway.active(false);chart.focus()}
+      else if(next==='library'||next==='minigames')document.getElementById(next==='library'?'libraryBack':'gamesBack').focus({preventScroll:true});
       else if(next==="study")document.getElementById("sBack").focus({preventScroll:true});
       else if(next==="book")document.getElementById("bookBack").focus({preventScroll:true});
       else if(next==="quests"){gateway.active(false);document.getElementById("qBack").focus({preventScroll:true})}
       else if(next==="profile")document.getElementById("pBack").focus({preventScroll:true});
-      else (outgoing===study?studyLink:outgoing===profile?profileLink:outgoing===quests?questLink:link).focus({preventScroll:true});
+      else (outgoing===study?studyLink:outgoing===profile?profileLink:outgoing===quests?questLink:link)?.focus({preventScroll:true});
     }finally{
       running=false;
       if(desired!==shown)change(desired);
@@ -85,10 +87,12 @@
   function navigate(next){
     if(restricted(next)&&!access())return;
     if(next===desired)return;
-    history.pushState({scene:next,fromDashboard:shown==='quests'&&next!=='menu'&&next!=='quests'},'',next==='study'?'#study':next==='profile'?'#profile':next==='chart'?'#achievements':next==='quests'?'#dashboard':location.pathname+location.search);
+    history.pushState({scene:next,fromDashboard:shown==='quests'&&next!=='menu'&&next!=='quests'},'',next==='library'?'#library':next==='minigames'?'#minigames':next==='study'?'#study':next==='profile'?'#profile':next==='chart'?'#achievements':next==='quests'?'#dashboard':location.pathname+location.search);
     change(next);
   }
   // Keep the normal link available for modifier-clicks and standalone navigation.
+  window.openLibrary=()=>navigate("library");
+  window.openMinigames=()=>navigate("minigames");
   window.openStudy=()=>navigate("study");
   window.openProfile=()=>navigate("profile");
   window.openQuests=()=>navigate("quests");
