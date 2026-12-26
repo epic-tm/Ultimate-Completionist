@@ -3,7 +3,7 @@
  let db,user,self,epoch=0,view=0;
  const playerID=m=>Number.isInteger(m?.player_id)&&m.player_id>0?String(m.player_id).padStart(6,'0'):'';
  const matches=(m,value,staff=false)=>{const q=value.trim().toLowerCase();return [m.name,playerID(m),m.id,staff?m.email:''].join(' ').toLowerCase().includes(q)||(/^\d{1,6}$/.test(q)&&Number(q)===m.player_id)};
- const publicLink=m=>location.origin+location.pathname+'?member='+encodeURIComponent(playerID(m)||m.id);
+ const publicLink=m=>new URL(playerID(m)||('?member='+encodeURIComponent(m.id)),document.baseURI).href;
  const me=()=>self?.profile,admin=()=>['Founder','Admin'].includes(self?.role),founder=()=>self?.role==='Founder';
  const make=(parent,tag,text='',cls='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=text;parent.append(n);return n};
  const row=p=>make(p,'div','','socialRow');
@@ -150,6 +150,7 @@
   statusBubble(head,m.status);head.classList.add('ucPublicHead');
   make(p,'small',playerID(m)?'Player ID · '+playerID(m):'Player ID unavailable');
   button(p,'Copy profile link',async()=>{const link=publicLink(m);try{await navigator.clipboard.writeText(link);$('socialName').textContent='Link copied'}catch{prompt('Profile link',link)}});
+  if(m.id===user?.id)button(p,'Edit Profile',()=>{modal.close();openProfile();document.querySelector('#identity .sky button')?.click()});
   if(m.bio){make(p,'h3','About me');formatted(p,m.bio)}
   if(m.verified.length){make(p,'h3','Verified achievements');for(const v of m.verified){const b=make(p,'div','✓ '+itemName(v));tip(b,'Approved '+new Date(v.date).toLocaleDateString('en-IE'))}}
   make(p,'h3','Posts');posts(p,m)
@@ -256,6 +257,6 @@
   })
  });
  window.UC={playerID,titleBadge,statusBubble,hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
- addEventListener('load',()=>{const id=new URLSearchParams(location.search).get('member');if(id&&(/^[0-9]{1,6}$/.test(id)||/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))handle(async()=>{await window.connectUC();await visit(id)})()})
+ addEventListener('load',()=>{const id=location.pathname.match(/\/([0-9]{6})\/?$/)?.[1]||new URLSearchParams(location.search).get('member');if(id&&(/^[0-9]{1,6}$/.test(id)||/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))handle(async()=>{await window.connectUC();await visit(id)})()})
 })();
 
