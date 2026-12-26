@@ -88,3 +88,6 @@
 .ucPublicHead>div:not(.portrait){width:100%}
 
 .ucAvatarStatus{border:1px solid #555;border-radius:10px;background:#242424;box-shadow:none;padding:5px 9px;min-height:0;line-height:1.35}.ucAvatarStatus:before,.ucAvatarStatus:after{border-radius:50%;background:#242424;border:1px solid #555}.ucAvatarStatus:before{width:5px;height:5px;left:-15px;top:-5px}.ucAvatarStatus:after{width:8px;height:8px;left:-9px;top:2px}.ucEmoji,#profile #identity img.ucEmoji,.ucText img.ucEmoji{display:inline-block;width:1.35em!important;height:1.35em!important;object-fit:contain;vertical-align:middle;border:0!important;box-shadow:none!important;background:none!important;margin:0 2px!important;image-rendering:auto!important}.ucEmojiPicker .socialRow{max-height:160px;overflow:auto;flex-wrap:wrap}.ucEmojiPicker button{padding:5px;min-width:32px}.ucEmojiPicker summary{cursor:pointer}
+
+/* Status bubble spacing and scale */
+.ucAvatarStatus{font-size:17px;padding:7px 12px;border-color:#494949;border-radius:12px;line-height:1.35}.ucAvatarStatus:before{left:-24px;top:-7px;width:5px;height:5px}.ucAvatarStatus:after{left:-14px;top:3px;width:7px;height:7px}#profile #identity>.ucAvatarStatus{left:calc(var(--size) + 48px)}.ucPublicHead>.ucAvatarStatus{left:calc(var(--size) + 40px)}.ucAvatarStatus{max-width:min(240px,calc(100% - var(--size,80px) - 65px))}
