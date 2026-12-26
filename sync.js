@@ -8,7 +8,7 @@
   const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   let client,user,key=guestKey,busy=false,pending=false,loading,transition=0,authorizing=false,signupMode=false;
   function show(label,info){
-    status.textContent=label.includes('Retry')?'Account - Retry':'Account';
+    status.textContent=label.includes('Retry')?'Settings - Retry':'Settings';
     status.title=label;
     const message=user?user.email:info;
     if($('syncInfo').textContent!==message)$('syncInfo').textContent=message;
