@@ -2,10 +2,11 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101010;color:#eee;font:16px/1.5 system-ui,sans-serif}main{width:min(980px,92%);display:grid;grid-template-columns: minmax(0,320px) minmax(0,1fr);margin:7vh auto;gap:6%}img{width:100%;display:block;border:1px solid #444}h1{font-size:clamp(34px,5vw,55px);letter-spacing:-.05em;line-height:1;margin:24px 0 16px}a{color:inherit}p,li{color:#ccc}button,input,.button{font:inherit;border:1px solid #555;padding:10px 15px;color:white;background:#2c2c2c;margin:5px 0;max-width:100%;border-radius:4px}button,.button{cursor:pointer;display:inline-block;text-decoration:none}button:hover,.button:hover{background:#444}button:disabled{opacity:.5}#pair,.button{background:white;color:#111;font-weight:600}small{color:#aaa}ol{padding-left:22px}li{margin:10px 0}code{color:white;overflow-wrap:anywhere}input{width:100%;font:14px monospace}hr{border:none;border-top:1px solid #444;margin:24px 0}figure{margin:0}figcaption{text-align:center;font-size:13px;color:#ccc;margin:8px}#status{color:#eee} [hidden]{display:none!important}@media(max-width:680px){main{margin:24px auto;display:flex;flex-direction:column;gap:16px}figure{width:min(68%,240px);margin:auto}h1{margin-top:16px}}
 </style></head>
-<body><main><figure><img id="image" alt="Foundation lock screen" src="assets/genesis-example.jpg"><figcaption id="caption">January preview · Sample data</figcaption></figure>
+<body><main><figure><img id="image" alt="Foundation lock screen" src="assets/genesis-example.jpg?v=2"><figcaption id="caption">January preview · Sample data</figcaption></figure>
 <section><a href="./#dashboard">← Dashboard</a><h1>Daily wallpaper</h1>
 <p id="status" role="status">Checking your sign-in…</p>
 <a id="download" class="button" download="Foundation.png" hidden>Save today’s image</a>
+<button id="copyimage" hidden>Copy image</button>
 <div id="controls" hidden><hr><h2>Connect iPhone Shortcuts</h2>
 <p>A key lets anyone with it fetch your daily wallpaper. Keep it private. A new key replaces the old one and lasts 366 days.</p>
 <button id="pair">Create wallpaper key</button> <button id="revoke">Revoke key</button>
@@ -21,9 +22,9 @@
 const $=id=>document.getElementById(id);
 const endpoint='https://dxelvzanfkecqmwywlis.supabase.co/functions/v1/uc-wallpaper';
 $('endpoint').textContent=endpoint;
-let client,url;
+let client,url,imageBlob;
 function clearKey(){$('key').value='';$('keyarea').hidden=true}
-function reset(){clearKey();$('controls').hidden=true;$('download').hidden=true;$('download').removeAttribute('href');$('image').src='assets/genesis-example.jpg';$('caption').textContent='January preview · Sample data';if(url)URL.revokeObjectURL(url)}
+function reset(){clearKey();$('controls').hidden=true;$('download').hidden=true;$('copyimage').hidden=true;imageBlob=null;$('download').removeAttribute('href');$('image').src='assets/genesis-example.jpg?v=2';$('caption').textContent='January preview · Sample data';if(url)URL.revokeObjectURL(url)}
 const statusText=message=>$('status').textContent=message;
 async function request(action){
  const {data:{session}}=await client.auth.getSession();
@@ -36,7 +37,7 @@ async function preview(){
  try{
  client=window.supabase.createClient('https://dxelvzanfkecqmwywlis.supabase.co','sb_publishable_sYQwqszgirLj8nBoy8lsuA_Pnzd68Kc',{auth:{storageKey:'uc-auth',detectSessionInUrl:false}});
  client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){reset();statusText('Signed out.')}});
- const blob=await request('preview');url=URL.createObjectURL(blob);$('image').src=url;$('download').href=url;$('download').hidden=false;$('controls').hidden=false;$('caption').textContent='Your synced progress';statusText('Today’s wallpaper is ready.');
+ const blob=await request('preview');if(blob.type!=='image/png')throw Error('The wallpaper response was not a PNG. Please refresh.');imageBlob=blob;url=URL.createObjectURL(blob);$('image').src=url;$('download').href=url;$('download').hidden=false;$('copyimage').hidden=!(navigator.clipboard?.write&&window.ClipboardItem);$('controls').hidden=false;$('caption').textContent='Your synced progress';statusText('Today’s wallpaper is ready.');
  }catch(e){statusText(window.supabase?e.message:'Could not load sign-in. Please refresh.')}
 }
 async function manage(action){
@@ -45,6 +46,11 @@ async function manage(action){
  try{const data=await request(action);if(action==='pair'){$('key').value=data.key;$('keyarea').hidden=false;statusText('Copy your key now. It cannot be shown again after you leave.')}else statusText('Key revoked.')}catch(e){statusText(e.message)}finally{$('pair').disabled=$('revoke').disabled=false}
 }
 async function copy(value,button){try{await navigator.clipboard.writeText(value);button.textContent='Copied';setTimeout(()=>button.textContent=button.id==='copy'?'Copy key':'Copy URL',1800)}catch{statusText('Clipboard access is unavailable. Try opening this page in Safari.')}}
+$('copyimage').onclick=async()=>{
+ if(!imageBlob)return;
+ try{await navigator.clipboard.write([new ClipboardItem({'image/png':imageBlob})]);statusText('Wallpaper copied.')}
+ catch{statusText('Image copying is unavailable on this device. Use Save today’s image instead.')}
+};
 $('copy').onclick=()=>copy($('key').value,$('copy'));$('copyurl').onclick=()=>copy(endpoint,$('copyurl'));$('hide').onclick=clearKey;$('pair').onclick=()=>manage('pair');$('revoke').onclick=()=>manage('revoke');
 window.addEventListener('pagehide',reset);window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});preview()
 </script></body></html>

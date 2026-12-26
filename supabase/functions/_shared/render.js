@@ -37,16 +37,25 @@ export function stats(data,date){
 }
 const u32=n=>[n>>>24,n>>>16&255,n>>>8&255,n&255];
 const table=Uint32Array.from({length:256},(_,c)=>{for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);return c});
-function png(w,h,raw){
- const scan=new Uint8Array((w+1)*h);
- for(let i=0;i<h;i++)scan.set(raw.subarray(i*w,i*w+w),i*(w+1)+1);
- const packed=deflateSync(scan,{level:3}),out=new Uint8Array(packed.length+57);
+function png(w,h,raw,rgb=false){
+ const channels=rgb?3:1,stride=w*channels+1;
+ const scan=new Uint8Array(stride*h);
+ for(let y=0;y<h;y++){
+  if(!rgb){scan.set(raw.subarray(y*w,y*w+w),y*stride+1);continue}
+  // Truecolor PNG with a Sub filter. All three channels are identical.
+  let previous=0;scan[y*stride]=1;
+  for(let x=0;x<w;x++){
+   const value=raw[y*w+x],p=y*stride+1+x*3,d=(value-previous)&255;
+   scan[p]=scan[p+1]=scan[p+2]=d;previous=value;
+  }
+ }
+ const packed=deflateSync(scan,{level:rgb?6:3}),out=new Uint8Array(packed.length+57);
  let p=0;function add(bytes){out.set(bytes,p);p+=bytes.length}
  function chunk(name,bytes){add(u32(bytes.length));let start=p;add(new TextEncoder().encode(name));add(bytes);let crc=-1;
  for(let i=start;i<p;i++)crc=table[(crc^out[i])&255]^(crc>>>8);add(u32(~crc))}
- add([137,80,78,71,13,10,26,10]);chunk('IHDR',[...u32(w),...u32(h),8,0,0,0,0]);chunk('IDAT',packed);chunk('IEND',[]);return out
+ add([137,80,78,71,13,10,26,10]);chunk('IHDR',[...u32(w),...u32(h),8,rgb?2:0,0,0,0]);chunk('IDAT',packed);chunk('IEND',[]);return out
 }
-function canvas(w,h,raw=new Uint8Array(w*h).fill(17)){
+function canvas(w,h,raw=new Uint8Array(w*h).fill(17),rgb=false){
  function rect(x,y,a,b,v){x=Math.round(x);y=Math.round(y);for(let i=0;i<b;i++)raw.fill(v,(y+i)*w+x,(y+i)*w+x+a)}
  function type(str,x,y,scale=1,color=245,align='left',font=pixel,track=0){
   const glyphs=[...str].map(k=>font[k]||font[' ']);
@@ -63,7 +72,7 @@ function canvas(w,h,raw=new Uint8Array(w*h).fill(17)){
    x+=a*scale+track
   }
  }
- return {rect,type,finish:()=>png(w,h,raw)}
+ return {rect,type,finish:()=>png(w,h,raw,rgb)}
 }
 const iso=ms=>new Date(ms).toISOString().slice(0,10);
 const pad=(n,l=2)=>String(n).padStart(l,'0');
@@ -97,22 +106,42 @@ export function discord(s){
 }
 export function wallpaper(s,template){
  const {year,month,ordinal,days,date,rates,quote,run}=s;
- const raw=inflateSync(template,{maxOutputLength:1290*2796});
- if(raw.length!==1290*2796)throw Error('Bad background');
+ const w=1290,h=2796,source=inflateSync(template,{maxOutputLength:w*h});
+ if(source.length!==w*h)throw Error('Bad background');
+ const raw=new Uint8Array(w*h).fill(12);
+ // Smaller artwork, framed by untouched space for the system clock and media controls.
+ const left=220,top=990,artW=850,artH=850,srcY=610,srcH=1290;
+ for(let y=0;y<artH;y++){
+  const sy=srcY+(y+.5)*srcH/artH-.5,iy=Math.floor(sy),fy=sy-iy;
+  for(let x=0;x<artW;x++){
+   const sx=(x+.5)*w/artW-.5,ix=Math.floor(sx),fx=sx-ix;
+   const a=source[iy*w+ix]*(1-fx)+source[iy*w+ix+1]*fx;
+   const b=source[(iy+1)*w+ix]*(1-fx)+source[(iy+1)*w+ix+1]*fx;
+   raw[(top+y)*w+left+x]=Math.round(a*(1-fy)+b*fy);
+  }
+ }
+ // Fine fixed monochrome grain: restrained on near-black, a little stronger in the photograph.
+ let seed=0x5eeda123;
+ for(let i=0;i<raw.length;i++){
+  seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;
+  const level=raw[i]>22?5:3;
+  raw[i]=Math.max(0,Math.min(255,raw[i]+((seed>>>0)%(2*level+1))-level));
+ }
  const index=year===2026&&month===11?12:month;
  const runs=JSON.parse(new TextDecoder().decode(inflateSync(Uint8Array.from(atob(titles),c=>c.charCodeAt(0)))))[index];
- for(let k=0;k<runs.length;k+=2)raw.fill(255,1290*1638+runs[k],1290*1638+runs[k]+runs[k+1]);
- const {rect:r,type:t,finish}=canvas(1290,2796,raw);
+ for(let k=0;k<runs.length;k+=2)raw.fill(245,w*815+runs[k],w*815+runs[k]+runs[k+1]);
+ const {rect:r,type:t,finish}=canvas(w,h,raw,true);
  const label=(str,x,y,v=245,align='left',track=0)=>t(str,x,y,1,v,align,body,track);
- label(months[month]+' '+year,86,2092,245,'left',3);
- label('DAY '+pad(ordinal,3)+' / '+days,1204,2092,210,'right',2);
+ label(months[month]+' '+year,175,765,173,'left',3);
+ label('DAY '+pad(ordinal,3)+' / '+days,1115,765,173,'right',2);
+ r(175,1864,940,2,64);
  const n=new Date(Date.UTC(year,month+1,0)).getUTCDate();
  for(let i=0;i<n;i++){
- const d=iso(Date.UTC(year,month,i+1)),x=87+Math.round(i*1116/n),width=Math.floor(1116/n)-6;
- const value=rates.get(d);r(x,2177,width,60,tint(value,d>date));
- if(d===date){r(x,2162,width,6,255);r(x,2246,width,6,255)}
- if(!value&&d<date&&d>=s.start){r(x,2177,width,60,78);r(x+3,2180,width-6,54,15)}
+  const d=iso(Date.UTC(year,month,i+1)),x=175+Math.round(i*940/n),width=Math.floor(940/n)-5;
+  const value=rates.get(d);r(x,1898,width,36,tint(value,d>date));
+  if(!value&&d<date&&d>=s.start){r(x,1898,width,36,78);r(x+3,1901,width-6,30,15)}
+  if(d===date){r(x,1886,width,4,255);r(x,1942,width,4,255)}
  }
- label(quote,86,2295);label(run+'D',1204,2295,180,'right');
+ label(quote,175,1970,218);label(run+'D',1115,2026,165,'right');
  return finish()
 }
