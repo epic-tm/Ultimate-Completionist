@@ -166,11 +166,12 @@ Nine counted achievements have the independent Hidden flag. The final node remai
 - Passed 32 geometry combinations (all eight groups, two modes, two viewports), including additional synthetic nodes per domain.
 - Passed access policy fixture matrix (guest, member, verifier, admin, founder), published/legacy compatibility and non-applying SQL checks.
 - Passed JS syntax and Git diff checks. No production API requests issued by these tests.
-- Local Chromium executable was missing. The first review-branch [GitHub Actions run](https://github.com/epic-tm/Ultimate-Completionist/actions/runs/52015971603) passed all checks, including real desktop/mobile Chromium for all domains, search, progress, legacy save, guest gate and no production requests. All six screenshots were inspected; a follow-up improves the compact mobile starting position and adds a cross-domain link test. See the latest review branch Actions run for the final commit's actual result.
+- Local Chromium executable was missing. The first review-branch [GitHub Actions run](https://github.com/epic-tm/Ultimate-Completionist/actions/runs/52015971603) passed all checks, including real desktop/mobile Chromium for all domains, search, progress, legacy save, guest gate and no production requests. All six screenshots were inspected; a follow-up improves the compact mobile starting position and adds a cross-domain link test. The follow-up [Chromium run](https://github.com/epic-tm/Ultimate-Completionist/actions/runs/52016296221) also passed. Its updated compact mobile screenshot shows the skill and discipline labels with the first card. A separate disposable PostgreSQL fixture job was then added; see the latest branch run for both jobs' results.
 
 ## Unfinished / merge gates
 
-- Recheck the latest commit's Chromium run and screenshots after final mobile refinement. Native iPhone Safari remains a separate release check.
+- Native iPhone Safari remains a separate release check; headless Chromium emulation is not Safari.
+- A dedicated PostgreSQL fixture job exercises the checked-in catalogue-addition SQL, role-gate candidate, claim self-review restriction, direct table write rejection and rollback integrity. It deliberately substitutes minimal local auth, quest-save and player ID setup; it cannot establish production schema equivalence.
 - Agree the criteria and freeze assessment banks, accepted equivalences, eligibility rules, and verification protocols with Epic. Proof requirements are prospective; no silent invalidation of prior accepted claims.
 - Execute staged database tests with fixture users and confirm title award persistence, server-side membership/claim authorization, storage and cross-device integrity. SQL is not applied.
 - Production data, main branch and deployed Pages remain untouched. Merge/release only with explicit approval.
