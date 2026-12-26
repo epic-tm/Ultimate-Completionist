@@ -65,9 +65,20 @@
  document.addEventListener('pointerdown',()=>$('ucTip').hidden=true,true);
  document.addEventListener('scroll',()=>$('ucTip').hidden=true,true);
  function name(n,m){
-  n.textContent=m?.name||'Guest';
+  n.replaceChildren();n.classList.add('ucNameInline');make(n,'span',m?.name||'Guest','ucNameText');
   if(m?.reason){const b=make(n,'span','','ucCheck');b.innerHTML="<svg aria-label=\"Verified\" role=\"img\" viewBox=\"0 0 48 48\" style=\"display:block;width:.76em;height:.76em;flex:none;transform:translateY(.04em)\"><path d=\"M24 2 30 8 38 7 40 15 46 18 42 25 46 32 38 35 37 43 29 41 24 47 18 41 10 43 9 35 2 32 6 25 2 18 9 14 10 7 18 8Z\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"1.5\"/><path d=\"m13 24 7 7 15-15\" fill=\"none\" stroke=\"#181818\" stroke-width=\"5\" stroke-linejoin=\"miter\"/></svg>";tip(b,m.reason)}
  }
+ function titleBadge(n,t){
+  n.replaceChildren();n.classList.add('ucAwardTitle');
+  const color=/^#[0-9a-f]{6}$/i.test(t.color)?t.color:'#ffe694';
+  n.style.setProperty('--award-color',color);
+  let detail=t.detail||'',icon='★';
+  if(detail.startsWith('~')){try{const data=JSON.parse(detail.slice(1));icon=data.i||icon;detail=data.d||''}catch{}}
+  if(url(icon)){const im=make(n,'img','','ucTitleIcon');im.referrerPolicy='no-referrer';im.alt='';im.src=url(icon);im.onerror=()=>im.replaceWith(document.createTextNode('★'))}
+  else make(n,'span',icon,'ucTitleGlyph');
+  make(n,'span',t.name);n.title=detail||'Awarded by Founder';return detail;
+ }
+ function statusBubble(p,status){if(status)make(p,'span',status,'ucBubble ucAvatarStatus')}
  function page(title){
   view++;content.replaceChildren();$('socialName').textContent=title;
   if(!modal.open)modal.showModal();modal.scrollTop=0;return make(content,'div','','socialBody')
@@ -127,8 +138,8 @@
   const head=row(p);window.memberPortrait(head,{avatar:url(a.avatar),frame:a.frame});
   const identity=make(head,'div');name(make(identity,'h2'),m);
   if(a.region&&/^[A-Z]{2}$/.test(a.region))make(identity,'small',new Intl.DisplayNames(['en'],{type:'region'}).of(a.region));
-  if(m.title){const b=make(identity,'span',m.title.name,'ucTitle');b.style.color=m.title.color;tip(b,m.title.detail||'Awarded by Founder')}
-  if(m.status)make(p,'div',m.status,'ucBubble');
+  if(m.title){const b=make(identity,'span',m.title.name,'ucTitle');tip(b,titleBadge(b,m.title)||'Awarded by Founder')}
+  statusBubble(head,m.status);head.classList.add('ucPublicHead');
   make(p,'small',id);
   button(p,'Copy profile link',async()=>{const link=location.origin+location.pathname+'?member='+id;try{await navigator.clipboard.writeText(link);$('socialName').textContent='Link copied'}catch{prompt('Profile link',link)}});
   if(m.bio){make(p,'h3','About me');formatted(p,m.bio)}
@@ -175,7 +186,10 @@
    });
    for(const value of data.invites||[])button(p,'Cancel invitation · '+value,()=>action('cancel',{value}));
    const form=make(p,'div','','ucCard'),title=field(form,'New title','',48),detail=field(form,'Tooltip','',160),color=field(form,'Colour','#ffe694',7,'color');
-   button(form,'Create title',()=>action('createTitle',{value:title.value,detail:detail.value,color:color.value}))
+   const preset=select(form,'Icon preset',[['★','★ Star'],['♛','♛ Crown'],['✦','✦ Sparkle'],['⚔','⚔ Swords'],['🔥','🔥 Flame'],['💎','💎 Gem'],['🏆','🏆 Trophy'],['☾','☾ Moon']]),custom=field(form,'Custom emoji or HTTPS image URL','',140),preview=make(form,'span','','ucTitle');
+   const render=()=>titleBadge(preview,{name:title.value||'Title preview',color:color.value,detail:'~'+JSON.stringify({i:custom.value||preset.value,d:detail.value})});
+   for(const input of [title,detail,color,preset,custom])input.addEventListener('input',render);render();
+   button(form,'Create title',()=>{const packed='~'+JSON.stringify({i:custom.value.trim()||preset.value,d:detail.value});if(packed.length>160)throw Error('Shorten the icon URL or tooltip to fit 160 characters.');return action('createTitle',{value:title.value,detail:packed,color:color.value})})
   }
   const q=field(p,'Find member','',254,'search'),list=make(p,'div','','socialBody');
   q.oninput=()=>{list.replaceChildren();for(const m of data.members.filter(m=>[m.name,m.id,m.email].join(' ').toLowerCase().includes(q.value.toLowerCase()))){
@@ -205,7 +219,7 @@
   const p=page('Replace access code'),code=generate();const i=field(p,'Save this new private code first',code,40);i.readOnly=true;i.select();
   button(p,'Activate saved code',async()=>{const {error}=await db.auth.updateUser({password:code});if(error)throw error;p.replaceChildren();make(p,'p','Your new code is active.')})
  });
- window.UC={hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
+ window.UC={titleBadge,statusBubble,hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
  addEventListener('load',()=>{const id=new URLSearchParams(location.search).get('member');if(id&&/^[a-f0-9-]{36}$/i.test(id))handle(()=>visit(id))()})
 })();
 
