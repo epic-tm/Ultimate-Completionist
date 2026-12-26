@@ -142,8 +142,14 @@
     authorizing=false;
     if(user){sync();panel.close()}else guest();
   }
-  async function connect(){
-    if(client)return;
+  let connecting;
+  function connect(){
+    if(connecting)return connecting;
+    connecting=initializeConnection().finally(()=>{connecting=null});
+    return connecting;
+  }
+  async function initializeConnection(){
+    if(client){await UC.session(client,user);return;}
     if(!loading)loading=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
       script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js';
@@ -161,7 +167,7 @@
       await switchUser(data.session);
       
     }catch{
-      loading=null;
+      client=null;loading=null;
       show('Device only - Retry','Cannot connect to sign-in. Check your internet connection and try again.');
     }
   }
