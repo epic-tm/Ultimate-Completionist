@@ -208,8 +208,9 @@
  const edit=add('button','Edit Profile','',banner);
  const info=identity.querySelector('div');
  info.replaceChildren();
- const playerName=add('span','Epic','uc-name',info);
- playerName.insertAdjacentHTML('beforeend','<svg aria-label="Founder emblem (decorative)" role="img" viewBox="0 0 48 48" style="display:inline-block;width:.85em;height:.85em;vertical-align:-.05em;margin-left:.28em"><defs><linearGradient id="founderWhite" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d5d5d5"/></linearGradient></defs><path d="M24 2 30 8 38 7 40 15 46 18 42 25 46 32 38 35 37 43 29 41 24 47 18 41 10 43 9 35 2 32 6 25 2 18 9 14 10 7 18 8Z" fill="url(#founderWhite)" stroke="#aaa" stroke-width="1.5"/><path d="m13 24 7 7 15-15" fill="none" stroke="#181818" stroke-width="5" stroke-linejoin="miter"/></svg>');
+ const playerName=add('span','Epic','founder-name',info);
+ playerName.style.cssText='display:inline-flex;align-items:center;gap:.22em;line-height:1.15';
+ playerName.insertAdjacentHTML('beforeend','<svg aria-label="Founder emblem (decorative)" role="img" viewBox="0 0 48 48" style="display:block;width:.76em;height:.76em;flex:none;transform:translateY(.04em)"><defs><linearGradient id="founderWhite" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d5d5d5"/></linearGradient></defs><path d="M24 2 30 8 38 7 40 15 46 18 42 25 46 32 38 35 37 43 29 41 24 47 18 41 10 43 9 35 2 32 6 25 2 18 9 14 10 7 18 8Z" fill="url(#founderWhite)" stroke="#aaa" stroke-width="1.5"/><path d="m13 24 7 7 15-15" fill="none" stroke="#181818" stroke-width="5" stroke-linejoin="miter"/></svg>');
  const locationLabel=add('small','','',info),badge=add('button','','',info);
  badge.id='titleBadge';badge.title='Equip title';badge.onclick=showTitles;
  face.remove();identity.prepend(banner);
