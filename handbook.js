@@ -231,7 +231,7 @@ const methods={
   }
   if(!pages.children.length)add('p','No matches. Try another skill or domain.');
  }
- root.querySelector('#bookBack').onclick=()=>history.state?.fromBook?history.back():returnToMenu();
+ root.querySelector('#bookBack').onclick=()=>location.hash.split('/').length>1?openHandbook():openLibrary();
  root.onclick=e=>{if(e.target.closest('a,button'))playClick()};
  root.onkeydown=e=>{if(e.key==='Escape')root.querySelector('#bookBack').click()};
  search.oninput=filter.onchange=window.renderBook=render;
