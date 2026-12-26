@@ -75,7 +75,11 @@ function fit(){
  const w=viewport.clientWidth,h=viewport.clientHeight-58;if(w<=0||h<=0){needsFit=true;return}
  // On mobile start at the first unlock rather than the centre of an enormous map.
  if(selected==='overview'){view.scale=Math.min(1,w/Math.max(1,graph.width),h/graph.height);focusPoint(entryPoint())}
- else{view.scale=1;view.x=Math.min(12,w/2-graph.origin.x);view.y=viewport.clientWidth<600?Math.min(12,65-graph.origin.y+graph.cardH/2):12;update()}
+ else{view.scale=1;
+  // Preserve the skill/discipline labels with the first card on compact phones
+  // when both fit. Expanded intentionally favours the full readable card.
+  const mobile=viewport.clientWidth<600,canSeeLabels=mobile&&mode==='compact'&&graph.origin.x+graph.cardW/2+12<=w;
+  view.x=canSeeLabels?12:Math.min(12,w/2-graph.origin.x);view.y=mobile?Math.min(12,65-graph.origin.y+graph.cardH/2):12;update()}
  needsFit=false;
 }
 function zoomTo(value,from,to=from){

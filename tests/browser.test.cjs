@@ -26,6 +26,8 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   const old=await page.evaluate(()=>JSON.parse(localStorage.getItem('uc-core-v1:physical'))['push-forward'].value);assert.equal(old,25);
   await f.locator('#close').click();
   for(const d of catalogue.domains){await f.locator('#tab-'+d.id).click();assert.equal(await f.locator('.node[data-id]').count(),d.count+(d.id==='convergence'?1:0),d.id+' all nodes');await f.locator('#expandedView').click();assert.equal(await f.locator('.node.expanded[data-id]').count(),d.count+(d.id==='convergence'?1:0),d.id+' expanded');await f.locator('#treeView').click()}
+  await f.locator('#tab-convergence').click();await f.locator('#listView').click();await f.locator('#findAchievement').fill('Game Developer');await f.locator('.listItem').first().click();
+  await f.getByRole('button',{name:'Open Technical · Hello World'}).click();assert.equal(await f.locator('#milestoneTitle').innerText(),'Hello World');assert.equal(await f.locator('#tab-technical').getAttribute('aria-selected'),'true');await f.locator('#close').click();
   await f.locator('#tab-convergence').click();await f.locator('#listView').click();await f.locator('#findAchievement').fill('The One Who Remained Human');await f.locator('.listItem').first().click();assert.equal(await f.locator('#milestoneTitle').innerText(),'The One Who Remained Human');assert.equal(await f.locator('#action').isVisible(),false);await f.locator('#close').click();
   await f.locator('#tab-overview').click();assert.equal(await f.locator('.node.constellation').count(),8);assert.deepEqual(errors,[]);assert.deepEqual(productionRequests,[]);await page.screenshot({path:'test-'+viewport.width+'.png'});await page.close();
  }
