@@ -107,7 +107,7 @@ nav a:active{
 @media(max-width:360px){nav{gap:7px;--unit:2px}nav button:before{left:7px}nav button:nth-last-child(-n+2){padding-left:15px}}
 @media(max-height:540px) and (orientation:landscape){nav{gap:5px}}
 </style>
-<link rel="stylesheet" href="quests.css?v=106"><script src="click.js"></script><link rel="stylesheet" href="profile.css?v=106"><link rel="stylesheet" href="study.css?v=099"><link rel="stylesheet" href="dashboard.css?v=106"><link rel="stylesheet" href="social.css?v=107"></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
+<link rel="stylesheet" href="quests.css?v=106"><script src="click.js"></script><link rel="stylesheet" href="profile.css?v=106"><link rel="stylesheet" href="study.css?v=099"><link rel="stylesheet" href="dashboard.css?v=106"><link rel="stylesheet" href="social.css?v=108"></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
 function splashFor(day){
  const specials={
   '1-1':'A new chapter begins!',
@@ -127,7 +127,7 @@ function refreshSplash(){
 }
 refreshSplash()
 addEventListener('pageshow',e=>{if(e.persisted)refreshSplash()})
-</script><nav aria-label="Main menu"><a href="#dashboard">Dashboard</a><a href="achievements.html?v=107" data-founder-lock aria-disabled="true" tabindex="-1">Achievements<span class="featureLockTag">Locked</span></a><a href="#profile">Player Profile</a><a href="#handbook" data-founder-lock aria-disabled="true" tabindex="-1">Handbook<span class="featureLockTag">Locked</span></a><a href="#study">Study</a><button disabled>Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.10.0</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" data-src="achievements.html?v=107" inert aria-hidden="true"></iframe>
+</script><nav aria-label="Main menu"><a href="#dashboard">Dashboard</a><a href="achievements.html?v=107" data-founder-lock aria-disabled="true" tabindex="-1">Achievements<span class="featureLockTag">Locked</span></a><a href="#profile">Player Profile</a><a href="#handbook" data-founder-lock aria-disabled="true" tabindex="-1">Handbook<span class="featureLockTag">Locked</span></a><a href="#study">Study</a><button id="menuSettings" type="button">Settings</button><button disabled>Credits</button></nav><footer><span>Epic’s Completionist v0.10.0</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" data-src="achievements.html?v=107" inert aria-hidden="true"></iframe>
 <script>
 for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('click',e=>{
  if(entry.getAttribute('aria-disabled')==='true'){e.preventDefault();return}
@@ -239,7 +239,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
 <label>Today’s result<input maxlength="60" placeholder="Optional result"></label>
 <button>Save</button><button type="button" id="cancelRecord">Cancel</button>
 </form></dialog></main>
-<script src="stats.js"></script><script src="quests.js?v=106"></script><dialog id="social" aria-labelledby="socialName"><header><h2 id="socialName"></h2><button id="socialClose">Close</button></header><div id="socialContent"></div></dialog><div id="ucTip" hidden></div>
+<script src="stats.js"></script><script src="quests.js?v=108"></script><dialog id="social" aria-labelledby="socialName"><header><h2 id="socialName"></h2><button id="socialClose">Close</button></header><div id="socialContent"></div></dialog><div id="ucTip" hidden></div>
 
 <main id="profile" inert aria-hidden="true">
 <section>
@@ -279,11 +279,11 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
   </div>
  </section>
 </main>
-<script src="study.js?v=106"></script><script src="social.js?v=107"></script><script src="sync.js?v=106a"></script><script src="dashboard.js?v=106"></script><script src="portal.js?v=107"></script>
+<script src="study.js?v=106"></script><script src="social.js?v=108"></script><script src="sync.js?v=108"></script><script src="dashboard.js?v=106"></script><script src="portal.js?v=107"></script>
 <script>
 (() => {
   document.addEventListener('keydown',e=>{if(['Tab','Enter',' ','ArrowUp','ArrowDown'].includes(e.key))document.documentElement.classList.add('keyboard')},true);
   document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keyboard'),true);
 })();
 </script>
-</body></html>
+<script>document.getElementById("menuSettings").onclick=()=>{playClick();document.getElementById("qSync").click()};</script></body></html>
