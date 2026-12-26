@@ -1,0 +1,2889 @@
+{
+  "domains": [
+    "technical",
+    "practical",
+    "convergence"
+  ],
+  "achievements": [
+    {
+      "id": "t-program",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Software foundations",
+      "title": "Hello World",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "chip",
+      "description": "Make a machine follow your idea.",
+      "requirement": "Independently write a useful program that accepts input, transforms it and produces correct output; handle invalid input without crashing.",
+      "verification": "Source, run and explain it; demonstrate five fresh cases covering ordinary, boundary and invalid input.",
+      "origin": [
+        "legacy",
+        "adjusted"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -163,
+          -349
+        ],
+        "expanded": [
+          -489,
+          -1047
+        ]
+      }
+    },
+    {
+      "id": "t-web",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Web development",
+      "title": "Web Weaver",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program"
+      ],
+      "icon": "laptop",
+      "description": "From local code to a working site.",
+      "requirement": "Build and publish a functioning responsive website with meaningful content and an original interactive feature; all core functions work from a keyboard and at mobile and desktop widths.",
+      "verification": "Working URL or accessible equivalent plus source; reviewer tests the main feature, keyboard operation and layout at 390px and 1280px. Check meaningful text alternatives, visible focus and text contrast using WCAG 2.2.",
+      "origin": [
+        "R3.16"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -114,
+          -512
+        ],
+        "expanded": [
+          -342,
+          -1536
+        ]
+      }
+    },
+    {
+      "id": "t-languages",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Programming languages",
+      "title": "Polyprogrammer",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program"
+      ],
+      "icon": "chip",
+      "description": "Five languages, one problem solver.",
+      "requirement": "Demonstrate practical proficiency in five distinct programming languages; in each implement a nontrivial useful program involving input or data, control flow, decomposition and appropriate error handling.",
+      "verification": "Five projects and test logs; explain each language’s idioms and independently implement a fresh small change in each. HTML/CSS and dialects of the same language do not count as separate programming languages.",
+      "origin": [
+        "R3.17"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          -675
+        ],
+        "expanded": [
+          0,
+          -2025
+        ]
+      }
+    },
+    {
+      "id": "t-app",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Application development",
+      "title": "Software Engineer",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-web",
+        "t-program"
+      ],
+      "icon": "laptop",
+      "description": "Build something people can use.",
+      "requirement": "Release an original functioning application with persistent data, meaningful user workflows, validation, accessible interface and automated tests.",
+      "verification": "Running release, source, reproducible test log and reviewer exercise of create/edit/read workflows, validation, data persistence after restart, keyboard navigation and a failure/recovery case.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          147,
+          -659
+        ],
+        "expanded": [
+          441,
+          -1977
+        ]
+      }
+    },
+    {
+      "id": "t-open",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Collaboration",
+      "title": "Upstream",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program"
+      ],
+      "icon": "chip",
+      "description": "Improve what already exists.",
+      "requirement": "Have a substantive original change accepted by an independent open-source maintainer, solving a real issue or adding a useful capability.",
+      "verification": "Accepted pull request or equivalent contribution record, maintainer review, associated issue or rationale, tests or documented verification; no trivial typo credit.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          223,
+          -475
+        ],
+        "expanded": [
+          669,
+          -1425
+        ]
+      }
+    },
+    {
+      "id": "t-systems",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Systems & networks",
+      "title": "Connected Systems",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program"
+      ],
+      "icon": "server",
+      "description": "Make systems talk to each other.",
+      "requirement": "Design and deploy a functioning three-service networked application with authenticated access, documented configuration, backups and recovery test.",
+      "verification": "Architecture diagram, isolated deployment, independent integration tests, denied unauthorised access check, and timed successful restore from backup. No external systems without permission.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          571,
+          -360
+        ],
+        "expanded": [
+          1713,
+          -1080
+        ]
+      }
+    },
+    {
+      "id": "t-pc",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Computer hardware",
+      "title": "Built from Scratch",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "computer",
+      "description": "Every component in its place.",
+      "requirement": "Build a functioning computer from individual compatible components and successfully run diagnostic tests.",
+      "verification": "Parts and compatibility list, build evidence, successful POST or boot, memory/storage recognition, and stress/diagnostic check within manufacturer limits; no mains repair.",
+      "origin": [
+        "R1.7"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          367,
+          -117
+        ],
+        "expanded": [
+          1101,
+          -351
+        ]
+      }
+    },
+    {
+      "id": "t-repair",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Diagnostics",
+      "title": "System Doctor",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-pc"
+      ],
+      "icon": "tools",
+      "description": "Find the fault, restore the function.",
+      "requirement": "Diagnose and resolve a documented computer hardware or software fault with reproducible before-and-after tests.",
+      "verification": "Record original symptom, controlled diagnosis, safe resolution and before/after reproducible functional test; no unsafe mains or battery repair.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          524,
+          -29
+        ],
+        "expanded": [
+          1572,
+          -87
+        ]
+      }
+    },
+    {
+      "id": "t-circuit",
+      "domain": "technical",
+      "skill": "Electronics",
+      "discipline": "Circuits",
+      "title": "Circuit Breakthrough",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "chip",
+      "description": "Make the current count.",
+      "requirement": "Build a battery-powered or isolated educational low-voltage circuit with a sensor or switch input, a control component and an output responding as designed.",
+      "verification": "Reviewed schematic, components and safe prototype; test expected response, off/idle state and component limits using appropriate educational equipment. No live mains work.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          272,
+          272
+        ],
+        "expanded": [
+          816,
+          816
+        ]
+      }
+    },
+    {
+      "id": "t-embedded",
+      "domain": "technical",
+      "skill": "Electronics",
+      "discipline": "Microcontrollers",
+      "title": "Embedded Mind",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-circuit",
+        "t-program"
+      ],
+      "icon": "chip",
+      "description": "Code meets the physical world.",
+      "requirement": "Build a functioning microcontroller system that reads a sensor and controls an output according to an independently testable specification.",
+      "verification": "Source, schematic, prototype and five externally chosen sensor conditions including a documented out-of-range condition; record expected and observed behavior, only safe educational voltages.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          241,
+          466
+        ],
+        "expanded": [
+          723,
+          1398
+        ]
+      }
+    },
+    {
+      "id": "t-pcb",
+      "domain": "technical",
+      "skill": "Electronics",
+      "discipline": "Circuit design",
+      "title": "Printed Intelligence",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-embedded"
+      ],
+      "icon": "chip",
+      "description": "Turn the schematic into hardware.",
+      "requirement": "Design a custom low-voltage printed circuit board, fabricate or professionally order it, assemble it and verify its intended functions.",
+      "verification": "Original schematic, design-rule and electrical-rule check output, fabricated board, assembly photos and tests of each function. Low voltage only; safe soldering under appropriate supervision.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          114,
+          665
+        ],
+        "expanded": [
+          342,
+          1995
+        ]
+      }
+    },
+    {
+      "id": "t-cad",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "3D modelling",
+      "title": "Blueprint",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "tools",
+      "description": "Measure twice, model once.",
+      "requirement": "Create an original dimensioned 3D CAD model of a multi-part functional assembly, with mechanically coherent fit.",
+      "verification": "Editable assembly, dimensioned drawings, bill of parts and evidence of at least two fitted interfaces with declared tolerances; reviewer reproduces a specified dimensional change.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -161,
+          350
+        ],
+        "expanded": [
+          -483,
+          1050
+        ]
+      }
+    },
+    {
+      "id": "t-mechanism",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "Mechanical design",
+      "title": "Moving Parts",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-cad"
+      ],
+      "icon": "tools",
+      "description": "Make an idea move.",
+      "requirement": "Design, build and test an original safe mechanical mechanism with at least two interacting moving parts that performs a defined useful function.",
+      "verification": "Drawings, prototype, predeclared performance criterion and three repeated trials observed; no high-energy, high-load, weaponised or potentially harmful mechanisms.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -353,
+          388
+        ],
+        "expanded": [
+          -1059,
+          1164
+        ]
+      }
+    },
+    {
+      "id": "t-robot",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "Robotics",
+      "title": "Automaton",
+      "tier": "V",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "t-embedded",
+        "t-mechanism"
+      ],
+      "icon": "robot",
+      "description": "Give a machine independent action.",
+      "requirement": "Build an original programmable robot that senses its environment and completes a defined safe civilian autonomous task in three fresh test arrangements without manual intervention.",
+      "verification": "Code, schematic/CAD, prototype and reviewer-selected trials in controlled environment; document stop mechanism and limits. No weapons, projectiles, targeting or attack tasks.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -753,
+          435
+        ],
+        "expanded": [
+          -2259,
+          1305
+        ]
+      }
+    },
+    {
+      "id": "t-data",
+      "domain": "technical",
+      "skill": "Data & Analysis",
+      "discipline": "Data analysis",
+      "title": "Find the Signal",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program"
+      ],
+      "icon": "chart",
+      "description": "Turn data into understanding.",
+      "requirement": "Clean and analyse a real accessible dataset, create accurate visualisations and substantiate a meaningful conclusion with reproducible code.",
+      "verification": "Dataset provenance and permission, notebook or script, documented cleaning assumptions, readable charts with units, and a reviewer’s fresh reproduction from original input.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -522,
+          -57
+        ],
+        "expanded": [
+          -1566,
+          -171
+        ]
+      }
+    },
+    {
+      "id": "t-model",
+      "domain": "technical",
+      "skill": "Data & Analysis",
+      "discipline": "Machine learning",
+      "title": "Learning Machine",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-data"
+      ],
+      "icon": "chip",
+      "description": "Teach a model to generalise.",
+      "requirement": "Build and evaluate an original machine-learning model for a legitimate task using separated training and test data and a justified baseline.",
+      "verification": "Reproducible code, permission/provenance, separated evaluation data, task-appropriate baseline and metric, error analysis, limitations; independently reproduce held-out evaluation. No high-stakes deployment requirement.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -587,
+          -334
+        ],
+        "expanded": [
+          -1761,
+          -1002
+        ]
+      }
+    },
+    {
+      "id": "t-security",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Defensive security",
+      "title": "Digital Guardian",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-systems"
+      ],
+      "icon": "lock",
+      "description": "Protect what you build.",
+      "requirement": "Secure an intentionally vulnerable authorised lab application by remediating at least three distinct classes of documented security weaknesses and verifying regression tests against an agreed defensive checklist.",
+      "verification": "Isolated lab report, patches and repeatable tests mapped to versioned OWASP ASVS controls appropriate to the application. No testing of third-party targets without explicit scope.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          515,
+          103
+        ],
+        "expanded": [
+          1545,
+          309
+        ]
+      }
+    },
+    {
+      "id": "t-automate",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Automation",
+      "title": "Clockwork",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program"
+      ],
+      "icon": "clock",
+      "description": "Make the machine do the repetitive work.",
+      "requirement": "Build an original automation that safely completes a genuinely repetitive workflow with inputs, meaningful output, failure handling and a dry-run or preview mode.",
+      "verification": "Source and repeatable test cases on dummy inputs including a failure; demonstrate correctly repeated results and safe preview. Never require posting, deleting or modifying someone else’s data.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "t-api",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Service design",
+      "title": "Open the Gate",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program",
+        "t-database"
+      ],
+      "icon": "server",
+      "description": "Make two programs speak to one another.",
+      "requirement": "Implement an original documented HTTP API with persistent resources, input validation, appropriate status codes and a separate client using it.",
+      "verification": "Source, API contract, local demo and independently executed tests for creation, retrieval, update, invalid input and missing resources. Use dummy data; RFC 9110 guides HTTP semantics.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "t-database",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Database design",
+      "title": "Relational Thinking",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program"
+      ],
+      "icon": "database",
+      "description": "Give information a structure that survives change.",
+      "requirement": "Design and populate a relational database for a real or realistic workflow with at least three related tables, integrity constraints and useful queries.",
+      "verification": "Schema, sample data or openly licensed data, queries with known answers, tests for invalid relationships and a transaction rollback demonstrated. PostgreSQL or equivalent relational system.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "t-accessible",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Accessible web",
+      "title": "No Closed Doors",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-web"
+      ],
+      "icon": "globe",
+      "description": "Build a web experience without unnecessary barriers.",
+      "requirement": "Produce or comprehensively retrofit an interactive site so its full core workflow meets a fixed WCAG 2.2 AA accessibility checklist including keyboard operation, focus, contrast, labels, alternatives and responsive reflow.",
+      "verification": "Independent audit using documented relevant WCAG criteria, manual keyboard and screen-reader task tests; confirm every identified in-scope failure corrected. Do not claim whole-site conformance unless fully audited.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "t-recovery",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Backup and recovery",
+      "title": "Second Life",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "folder",
+      "description": "Recover something that would otherwise be lost.",
+      "requirement": "Create a backup of a disposable but realistic multi-file project and successfully restore it in a clean location, demonstrating file integrity and understandable recovery instructions.",
+      "verification": "Before/after hashes or byte comparison, dated backup and independently executed restore instructions. Use a copy, never intentionally destroy an important original.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "t-release",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Release engineering",
+      "title": "Ship It",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program"
+      ],
+      "icon": "chip",
+      "description": "A release another person can trust.",
+      "requirement": "Create a repeatable release pipeline for an original software project that builds, runs automated tests, rejects a deliberately failing test, and generates a usable versioned artifact.",
+      "verification": "Configuration, passing and deliberately failing isolated runs, one independently reproduced installation or deployment. Test fixtures only; no production deployment required.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "t-library",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Reusable software",
+      "title": "The Toolkit",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program",
+        "t-release"
+      ],
+      "icon": "tools",
+      "description": "Build software that helps someone else build.",
+      "requirement": "Develop an original reusable library or component with a documented stable interface, useful examples and tests, then integrate it into two distinct applications or workflows.",
+      "verification": "Source, docs, two working independent integrations, compatibility tests and explanation of interface trade-offs. Distinct from a one-off personal automation.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "t-sim",
+      "domain": "technical",
+      "skill": "Data & Analysis",
+      "discipline": "Numerical modelling",
+      "title": "Virtual Laboratory",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program",
+        "t-data"
+      ],
+      "icon": "chart",
+      "description": "Use a model to explore a real question.",
+      "requirement": "Build a numerical simulation of a safe non-weapon physical or abstract system with documented assumptions and demonstrate how predictions change across parameters.",
+      "verification": "Source, known-case validation, sensitivity analysis across three independently selected settings, discrepancy discussion and reproducible plots. No prohibited weapon modelling.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "t-solder",
+      "domain": "technical",
+      "skill": "Electronics",
+      "discipline": "Assembly and measurement",
+      "title": "Good Connection",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "solder",
+      "description": "Make a circuit that survives its first inspection.",
+      "requirement": "Assemble and verify a safe low-voltage educational electronics kit using sound solder joints and appropriate continuity checks.",
+      "verification": "Independent inspection and functioning demonstration; appropriate ventilation, eye protection and supervision. No mains, batteries requiring hazardous assembly, or unapproved repairs.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "t-fabricate",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "Digital fabrication",
+      "title": "From Screen to Shape",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-cad"
+      ],
+      "icon": "cube",
+      "description": "Turn a design into a useful object.",
+      "requirement": "Create a custom functional part from original CAD using supervised additive or other safe digital fabrication; verify fit to a measured real interface and revise once if necessary.",
+      "verification": "Editable model, measured interface, fabrication record, fit tests and dimensional comparison. Non-load-bearing, harmless application only; access through a school or makerspace is valid.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "t-benchmark",
+      "domain": "technical",
+      "skill": "Data & Analysis",
+      "discipline": "Performance measurement",
+      "title": "Make It Faster",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program",
+        "t-data"
+      ],
+      "icon": "chart",
+      "description": "Improve software with evidence, not guesswork.",
+      "requirement": "Profile an original or authorised program, identify a real bottleneck and achieve a reproducible performance improvement without changing its required outputs.",
+      "verification": "Before/after benchmarks on the same fixtures, multiple runs, source change and regression tests; reviewer confirms the improvement exceeds ordinary run-to-run variance.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "t-maintainer",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Software stewardship",
+      "title": "The Maintainer",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-app",
+        "t-release",
+        "t-recovery",
+        "t-library"
+      ],
+      "icon": "crown",
+      "description": "Build a system that someone else can maintain.",
+      "requirement": "Deliver a substantial original useful software system with documented interfaces, reproducible releases, automated regression tests and tested backup/recovery. Have an independent collaborator use the documentation to install and implement a meaningful requested change without the author intervening.",
+      "verification": "Reviewable project history, release and recovery records, independent collaborator’s patch and test evidence, security and accessibility checklist where relevant. No popularity, sales, money or public identity threshold.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-meal",
+      "domain": "practical",
+      "skill": "Cooking",
+      "discipline": "Meal preparation",
+      "title": "Home Kitchen",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "pot",
+      "description": "Feed yourself, from scratch.",
+      "requirement": "Prepare a complete balanced meal from basic ingredients independently, demonstrating safe food preparation and cleanup.",
+      "verification": "Independent observer checks ingredients, safe storage and preparation, separation of raw and ready-to-eat food, appropriate cooking and cleanup; applicable local food-safety guidance.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -79,
+          -263
+        ],
+        "expanded": [
+          -237,
+          -789
+        ]
+      }
+    },
+    {
+      "id": "r-threecourse",
+      "domain": "practical",
+      "skill": "Cooking",
+      "discipline": "Meal preparation",
+      "title": "Dinner Service",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-meal"
+      ],
+      "icon": "pot",
+      "description": "Three courses, one table.",
+      "requirement": "Prepare and serve a three-course meal from scratch.",
+      "verification": "Menu, ingredient list, preparation sequence and completed three courses served in intended order; observer checks food safety, doneness and timing.",
+      "origin": [
+        "R1.8"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -152,
+          -503
+        ],
+        "expanded": [
+          -456,
+          -1509
+        ]
+      }
+    },
+    {
+      "id": "r-baking",
+      "domain": "practical",
+      "skill": "Cooking",
+      "discipline": "Baking",
+      "title": "Rise and Shine",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "bread",
+      "description": "Turn flour into something real.",
+      "requirement": "Bake a yeast-leavened loaf from basic ingredients with a cooked interior and usable crumb.",
+      "verification": "Recipe and mixing/proofing/baking evidence; sliced finished loaf reviewed for appropriate doneness and crumb. No unsafe tasting of dough.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          -385
+        ],
+        "expanded": [
+          0,
+          -1155
+        ]
+      }
+    },
+    {
+      "id": "r-cuisine",
+      "domain": "practical",
+      "skill": "Cooking",
+      "discipline": "Culinary breadth",
+      "title": "Around the Table",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-threecourse",
+        "r-baking"
+      ],
+      "icon": "pot",
+      "description": "Different places, different flavours.",
+      "requirement": "Prepare five substantial traditional dishes from five distinct culinary traditions, applying their characteristic techniques.",
+      "verification": "Five separate dish records, credible culinary references and documented defining techniques; independent reviewer confirms safe complete dishes and respectful attribution. No cost or nationality requirement.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          195,
+          -646
+        ],
+        "expanded": [
+          585,
+          -1938
+        ]
+      }
+    },
+    {
+      "id": "r-knots",
+      "domain": "practical",
+      "skill": "Outdoor & Navigation",
+      "discipline": "Knots",
+      "title": "All Tied Up",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "rope",
+      "description": "Know how to hold things together.",
+      "requirement": "Correctly tie five essential knots from memory: bowline, figure-eight, clove hitch, sheet bend and taut-line hitch, and explain one appropriate general use for each.",
+      "verification": "An observer names five knots in random order; tie each correctly without aids, inspect structure, and describe one ordinary use. Never use as proof of life-safety rigging competency.",
+      "origin": [
+        "R2.15"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          204,
+          -184
+        ],
+        "expanded": [
+          612,
+          -552
+        ]
+      }
+    },
+    {
+      "id": "r-navigation",
+      "domain": "practical",
+      "skill": "Outdoor & Navigation",
+      "discipline": "Navigation",
+      "title": "Wayfinder",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "compass",
+      "description": "Find the way without a screen.",
+      "requirement": "Navigate a supervised unfamiliar marked route using a paper map and compass, correctly reaching five planned checkpoints without GPS guidance.",
+      "verification": "Competent observer preselects five check points on a safe permitted unfamiliar route and confirms independently arrived at each using map/compass only; emergency GPS/communications always available and use them if necessary, with no penalty for abandoning unsafe attempts.",
+      "origin": [
+        "legacy",
+        "adjusted"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          469,
+          -236
+        ],
+        "expanded": [
+          1407,
+          -708
+        ]
+      }
+    },
+    {
+      "id": "r-camp",
+      "domain": "practical",
+      "skill": "Outdoor & Navigation",
+      "discipline": "Camping",
+      "title": "Under the Stars",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-knots",
+        "r-navigation"
+      ],
+      "icon": "tent",
+      "description": "Make a temporary home outside.",
+      "requirement": "Independently plan and safely complete an overnight camping trip with shelter, appropriate supplies, water access, weather plan and leave-no-trace cleanup.",
+      "verification": "Observer reviews weather, legal access, shelter, food/water, communication and contingency plan; safely complete overnight stay with suitable supervision and leave site clean.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          377,
+          -76
+        ],
+        "expanded": [
+          1131,
+          -228
+        ]
+      }
+    },
+    {
+      "id": "r-sew",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Textiles",
+      "title": "A Stitch in Time",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "needle",
+      "description": "Restore rather than replace.",
+      "requirement": "Repair a common clothing tear, replace a button and hem a garment, producing durable functional results.",
+      "verification": "Before/after record; independent inspection confirms hem holds, button functions securely and tear remains closed under ordinary use.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          367,
+          117
+        ],
+        "expanded": [
+          1101,
+          351
+        ]
+      }
+    },
+    {
+      "id": "r-diy",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Household repair",
+      "title": "Fix It",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "tools",
+      "description": "Bring something back to life.",
+      "requirement": "Safely diagnose and repair a non-electrical household object, restoring its intended function without replacing the entire object.",
+      "verification": "Document initial fault, diagnosis, repair and restored intended function over repeated ordinary-use checks; no mains, gas, asbestos, pressurised or structural work.",
+      "origin": [
+        "legacy",
+        "adjusted"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          332,
+          195
+        ],
+        "expanded": [
+          996,
+          585
+        ]
+      }
+    },
+    {
+      "id": "r-build",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Woodworking",
+      "title": "Measure Twice",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-diy"
+      ],
+      "icon": "tools",
+      "description": "Build something sturdy.",
+      "requirement": "Build a usable piece of simple furniture or storage from a plan, with sound joints and stable construction.",
+      "verification": "Plan and dimensions, materials, process photos and independent inspection of joints, stability and intended lightweight use; appropriate workshop supervision and tools.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          384,
+          358
+        ],
+        "expanded": [
+          1152,
+          1074
+        ]
+      }
+    },
+    {
+      "id": "r-grow",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Gardening",
+      "title": "Seed to Table",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "leaf",
+      "description": "Cultivate something living.",
+      "requirement": "Grow an edible plant from seed to a usable harvest, documenting care and the harvested produce.",
+      "verification": "Dated sowing and growth records, safe harvest of edible species; observer or photos confirm usable crop. Container growing qualifies; no minimum harvest weight.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          218,
+          317
+        ],
+        "expanded": [
+          654,
+          951
+        ]
+      }
+    },
+    {
+      "id": "r-drive",
+      "domain": "practical",
+      "skill": "Transport",
+      "discipline": "Driving",
+      "title": "Licence to Drive",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "wheel",
+      "description": "Earn your independence on the road.",
+      "requirement": "Earn a full valid passenger-car driving licence through the required legal assessment process.",
+      "verification": "Licence or pass record from the jurisdiction’s authorised body (e.g. NDLS/RSA in Ireland), entitlement verified with sensitive identifiers redacted; award is historical, not permission to drive when expired.",
+      "origin": [
+        "R2.16"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          34,
+          524
+        ],
+        "expanded": [
+          102,
+          1572
+        ]
+      }
+    },
+    {
+      "id": "r-bike",
+      "domain": "practical",
+      "skill": "Transport",
+      "discipline": "Bicycle maintenance",
+      "title": "Back on the Road",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "wheel",
+      "description": "Keep your own wheels turning.",
+      "requirement": "Demonstrate a safe bicycle pre-ride inspection and independently replace an inner tube or repair a puncture, returning the bicycle to service.",
+      "verification": "Observer verifies wheel fastening, tyre pressure, brake checks and puncture repair using manufacturer instructions; safe static function test before any ride.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -110,
+          369
+        ],
+        "expanded": [
+          -330,
+          1107
+        ]
+      }
+    },
+    {
+      "id": "r-firstaid",
+      "domain": "practical",
+      "skill": "Safety & Care",
+      "discipline": "First aid",
+      "title": "First Responder",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "aid",
+      "description": "Know how to help.",
+      "requirement": "Earn a recognised first-aid qualification through theoretical and practical assessment (e.g. Irish PHECC First Aid Response or jurisdictional equivalent).",
+      "verification": "Certificate, awarding/training organisation and assessment type; historical credit survives expiry but never implies current authorisation or competence.",
+      "origin": [
+        "R3.18"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -400,
+          340
+        ],
+        "expanded": [
+          -1200,
+          1020
+        ]
+      }
+    },
+    {
+      "id": "r-water",
+      "domain": "practical",
+      "skill": "Safety & Care",
+      "discipline": "Water safety",
+      "title": "Safe Harbour",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-firstaid",
+        "p-swim1"
+      ],
+      "icon": "aid",
+      "description": "Help without putting yourself at risk.",
+      "requirement": "Earn a recognised lifeguarding or water-safety rescue qualification with a practical assessment.",
+      "verification": "Recognised lifeguard or water-rescue qualification and scope (e.g. Water Safety Ireland pool lifeguard, or equivalent); evidence of formal supervised practical assessment and certificate. Historical credit is not current permission to practise.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -634,
+          231
+        ],
+        "expanded": [
+          -1902,
+          693
+        ]
+      }
+    },
+    {
+      "id": "r-budget",
+      "domain": "practical",
+      "skill": "Life Administration",
+      "discipline": "Financial literacy",
+      "title": "Make It Balance",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "coins",
+      "description": "Give every amount a purpose.",
+      "requirement": "Create a balanced monthly budget from a realistic anonymous case study, reconcile a sample statement, and correctly compare total fees and interest for two simulated borrowing or savings products.",
+      "verification": "Case rubric with known answers checks reconciled balance, essential and discretionary costs, contingency, fees, interest and explanation of trade-offs. No real purchase, debt or investment required.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -377,
+          -76
+        ],
+        "expanded": [
+          -1131,
+          -228
+        ]
+      }
+    },
+    {
+      "id": "r-admin",
+      "domain": "practical",
+      "skill": "Life Administration",
+      "discipline": "Independent living",
+      "title": "Life in Order",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "folder",
+      "description": "Know where the important things are.",
+      "requirement": "Correctly complete a realistic simulated independent-living administration pack: tenancy comparison, service bill check, appointment plan and essential-document checklist.",
+      "verification": "Fixed fictional case with cost and deadline facts; reviewer checks correct tenancy comparison, service-bill reconciliation, feasible appointment plan and essential-document/privacy checklist; no real contracts or identifiers.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -344,
+          -173
+        ],
+        "expanded": [
+          -1032,
+          -519
+        ]
+      }
+    },
+    {
+      "id": "r-safefood",
+      "domain": "practical",
+      "skill": "Cooking",
+      "discipline": "Food safety",
+      "title": "Safe to Serve",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-meal"
+      ],
+      "icon": "pot",
+      "description": "Make food people can safely eat.",
+      "requirement": "Safely prepare a complete packed meal for later consumption and explain how to transport, cool, store and reheat it appropriately for its ingredients.",
+      "verification": "Observer checks safe temperature control and storage, cross-contamination prevention, allergen awareness and hygienic cleanup using local food safety guidance; no unsafe prolonged storage.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-banquet",
+      "domain": "practical",
+      "skill": "Cooking",
+      "discipline": "Multi-person cookery",
+      "title": "Table for Eight",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-threecourse",
+        "r-safefood"
+      ],
+      "icon": "pot",
+      "description": "Host a full meal, not just cook one dish.",
+      "requirement": "Plan, prepare and serve a complete meal for eight people with at least one clearly communicated dietary requirement, coordinating timing and safe service.",
+      "verification": "Menu, allergen plan, schedule, ingredient list, meal evidence and independent observer confirms eight portions, timing, appropriate alternative or inclusive meal, hygiene and cleanup. Consenting recipients; costs are irrelevant.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-compass",
+      "domain": "practical",
+      "skill": "Outdoor & Navigation",
+      "discipline": "Map skills",
+      "title": "True North",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "compass",
+      "description": "Know precisely where you are going.",
+      "requirement": "On a safe supervised site, orient a paper map, determine five preselected bearings, and identify five matching mapped landmarks or checkpoints without GPS guidance.",
+      "verification": "Independent observer records bearings within predeclared equipment-appropriate tolerance, correct map orientation and matched landmarks; emergency device remains available.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-orienteer",
+      "domain": "practical",
+      "skill": "Outdoor & Navigation",
+      "discipline": "Applied navigation",
+      "title": "Every Checkpoint",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-compass",
+        "r-navigation"
+      ],
+      "icon": "maproute",
+      "description": "Find your way when the route is not drawn for you.",
+      "requirement": "Complete a sanctioned or equivalently independently assessed orienteering course of an appropriate intermediate technical difficulty with every required control accepted and no navigational prompting.",
+      "verification": "Official valid result or assessor route plan, control records and route choices; course appropriate to experience and age, no unsafe speed or remote-route requirement.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-tools",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Hand tools",
+      "title": "The Right Tool",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "tools",
+      "description": "Know how to measure, assemble and check a simple job.",
+      "requirement": "Independently assemble a useful small flat-pack or simple kit object using correctly measured dimensions, suitable hand tools and safe technique.",
+      "verification": "Instructions or plan, process and independent inspection of secure joints, stability and intended function. No power-tool or hazardous-work requirement.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-garment",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Garment construction",
+      "title": "Made to Fit",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-sew"
+      ],
+      "icon": "needle",
+      "description": "Create something wearable that fits.",
+      "requirement": "Construct a complete wearable garment from a pattern or original measured design, with functional seams, appropriate closures and a fit check.",
+      "verification": "Pattern and process evidence; independent inspection of sound seams and wearable fit. User-defined private fit checks accepted; no public body photos.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-preserve",
+      "domain": "practical",
+      "skill": "Cooking",
+      "discipline": "Food storage",
+      "title": "Preserve the Harvest",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-safefood"
+      ],
+      "icon": "jar",
+      "description": "Avoid wasting a usable harvest or batch.",
+      "requirement": "Prepare, safely cool, portion, label and freeze a batch of suitable food, then thaw and consume a selected portion safely with acceptable quality.",
+      "verification": "Ingredient, date and storage record; observer checks appropriate temperatures, labeling and safe thaw/reheat guidance. No pressure canning, room-temperature preservation or risky fermentation.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-gardenplan",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Growing food",
+      "title": "A Working Garden",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-grow"
+      ],
+      "icon": "leaf",
+      "description": "Plan and maintain a productive growing space.",
+      "requirement": "Produce a documented harvest from three different edible plant species in one growing project, adapting the plan to observed needs and preventing waste.",
+      "verification": "Site or container plan, records of watering/soil/pest management, documented safe harvests from all three species. No minimum land size, purchased input or yield.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-cpr",
+      "domain": "practical",
+      "skill": "Safety & Care",
+      "discipline": "Emergency response",
+      "title": "Keep the Beat",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "heartbeat",
+      "description": "Learn the skills that can matter most.",
+      "requirement": "Earn an assessed basic cardiac first response or CPR/AED qualification from a recognised training provider, including practical manikin assessment.",
+      "verification": "Award record and provider; in Ireland PHECC CFR Community or jurisdictional equivalent. Training-only demonstration, no live emergency required; no current practice claim after expiry.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-prepared",
+      "domain": "practical",
+      "skill": "Safety & Care",
+      "discipline": "Emergency planning",
+      "title": "Ready, Not Rattled",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "aid",
+      "description": "Make a plan before it is needed.",
+      "requirement": "Create and independently demonstrate a realistic household emergency plan covering safe escape, communication, severe-weather readiness and essential supplies; run a tabletop scenario for each.",
+      "verification": "Paper or digital plan with no sensitive addresses published; observer checks three realistic scenarios, safe actions and appropriate emergency escalation. Never simulate dangerous physical conditions.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-transit",
+      "domain": "practical",
+      "skill": "Transport",
+      "discipline": "Independent travel",
+      "title": "The Long Way Round",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "compass",
+      "description": "Get to an unfamiliar destination and adapt.",
+      "requirement": "Plan and complete a safe unfamiliar return journey using public transport, including an independently verified viable alternative for a disruption.",
+      "verification": "Time, route and fare plan; anonymised journey evidence and simulated disruption response. Age-appropriate permission/supervision, no minimum distance or expense; assisted accessibility arrangements allowed.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-repairreuse",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Circular repair",
+      "title": "Not Finished Yet",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": true,
+      "links": [
+        "r-diy",
+        "r-tools"
+      ],
+      "icon": "tools",
+      "description": "Give a discarded object a second useful purpose.",
+      "requirement": "Bring a nonhazardous worn or discarded object into a genuinely useful new function through safe material repair or redesign, and demonstrate that it works.",
+      "verification": "Before/after record, rationale, material list and independent repeated ordinary-use test; distinguish repurposing from r-diy restoration. No unsafe electrical, battery or structural work.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "r-household",
+      "domain": "practical",
+      "skill": "Life Administration",
+      "discipline": "Independent household management",
+      "title": "A Home That Runs",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-admin",
+        "r-budget",
+        "r-prepared",
+        "r-meal",
+        "r-transit"
+      ],
+      "icon": "folder",
+      "description": "Handle practical life without overlooking essentials.",
+      "requirement": "Complete a realistic independent-household simulation spanning four weeks of changing scenarios, including scheduled essential administration, food and transport planning, budget reconciliation, maintenance triage and an unexpected disruption.",
+      "verification": "Frozen fictional input pack and objective rubric; independent assessor checks exact payment/deadline calculations, feasible alternatives, safety/privacy, and final reconciled budget. No actual tenancy, loans or purchases required.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "x-game",
+      "domain": "convergence",
+      "skill": "Creation & Engineering",
+      "discipline": "Technical + Creative",
+      "title": "Game Developer",
+      "tier": "IV",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "t-program",
+        "t-web",
+        "c-design",
+        "c-character"
+      ],
+      "icon": "controller",
+      "description": "Create a world someone else can enter.",
+      "requirement": "Develop and release a functioning original video game with a complete start-to-finish gameplay loop and meaningful original contribution to code and design.",
+      "verification": "Playable release, credited original code and design artefacts, independent playtest of beginning-to-ending loop and fixes based on feedback. No unlicensed distribution or audience-size threshold.",
+      "origin": [
+        "R1.15"
+      ],
+      "status": "draft",
+      "counts": true,
+      "domains": [
+        "technical",
+        "creative"
+      ],
+      "position": {
+        "compact": [
+          0,
+          -300
+        ],
+        "expanded": [
+          0,
+          -900
+        ]
+      }
+    },
+    {
+      "id": "x-science",
+      "domain": "convergence",
+      "skill": "Knowledge & Expression",
+      "discipline": "Intellectual + Communication",
+      "title": "Across Languages",
+      "tier": "IV",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "i-science",
+        "k-b2",
+        "k-speech"
+      ],
+      "icon": "globe",
+      "description": "Explain the world in another language.",
+      "requirement": "Deliver an accurate science presentation in an additional language at B2 or higher proficiency and answer unscripted questions in that language.",
+      "verification": "Independent science reviewer checks accuracy and language assessor confirms B2+ presentation and unscripted Q&A, with consent and privacy. No single presentation substitutes for broad language certification.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "domains": [
+        "intellectual",
+        "communication"
+      ],
+      "position": {
+        "compact": [
+          212,
+          -212
+        ],
+        "expanded": [
+          636,
+          -636
+        ]
+      }
+    },
+    {
+      "id": "x-educator",
+      "domain": "convergence",
+      "skill": "Knowledge & Expression",
+      "discipline": "Intellectual + Creative + Communication",
+      "title": "The Great Explainer",
+      "tier": "V",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "i-literacy",
+        "k-teach",
+        "c-writing"
+      ],
+      "icon": "book",
+      "description": "Make understanding last.",
+      "requirement": "Create and release an original substantial educational resource teaching a coherent subject, then demonstrate that independent learners can use it successfully.",
+      "verification": "Original structured teaching resource with sources, exercises and answer rubric; at least three consenting learners or equivalent supervised pilot independently attempt fresh transfer tasks, and author revises based on evidence. No personal data publishing.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "domains": [
+        "intellectual",
+        "communication",
+        "creative"
+      ],
+      "position": {
+        "compact": [
+          300,
+          0
+        ],
+        "expanded": [
+          900,
+          0
+        ]
+      }
+    },
+    {
+      "id": "x-expedition",
+      "domain": "convergence",
+      "skill": "Capability & Service",
+      "discipline": "Physical + Practical + Communication",
+      "title": "The Pathfinder",
+      "tier": "V",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "p-summit",
+        "r-navigation",
+        "r-firstaid",
+        "k-negotiate"
+      ],
+      "icon": "compass",
+      "description": "Knowledge and teamwork take you further.",
+      "requirement": "Under appropriate qualified oversight plan and lead a safe nontechnical group outdoor expedition, integrating route selection, logistics, communication, contingency planning and navigation.",
+      "verification": "Supervisor assesses participant brief, route and checkpoints, contingency/turn-back judgement, safe group conduct and post-trip review; no dangerous objective or unsupervised expedition requirement.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "domains": [
+        "physical",
+        "practical",
+        "communication"
+      ],
+      "position": {
+        "compact": [
+          212,
+          212
+        ],
+        "expanded": [
+          636,
+          636
+        ]
+      }
+    },
+    {
+      "id": "x-invention",
+      "domain": "convergence",
+      "skill": "Creation & Engineering",
+      "discipline": "Intellectual + Technical + Practical",
+      "title": "From First Principles",
+      "tier": "V",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "i-science",
+        "t-robot",
+        "t-data",
+        "r-diy"
+      ],
+      "icon": "robot",
+      "description": "Discover a problem. Build a solution.",
+      "requirement": "Design, test and document an original safe working invention that solves a real practical problem, comparing its performance to a defined baseline.",
+      "verification": "Predeclared need, independently agreed baseline and performance measure, safe working prototype, iterations and reproducible independent comparison. No dangerous invention or patent/commercial outcome required.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "domains": [
+        "intellectual",
+        "technical",
+        "practical"
+      ],
+      "position": {
+        "compact": [
+          0,
+          300
+        ],
+        "expanded": [
+          0,
+          900
+        ]
+      }
+    },
+    {
+      "id": "x-performance",
+      "domain": "convergence",
+      "skill": "Creation & Expression",
+      "discipline": "Creative + Technical + Communication",
+      "title": "One-Person Production",
+      "tier": "V",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "c-song",
+        "c-design",
+        "k-speech",
+        "t-app"
+      ],
+      "icon": "instrument",
+      "description": "Bring an original production to life.",
+      "requirement": "Create and deliver a complete original multimedia live or recorded production integrating original writing or music, visual design and technical staging or interactive media, with clear audience communication.",
+      "verification": "Complete production, contribution credits, original work files and independent assessment of narrative/score, visual design, staging/media and clear communication. No requirement to publish a recording.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "domains": [
+        "creative",
+        "communication",
+        "technical"
+      ],
+      "position": {
+        "compact": [
+          -212,
+          212
+        ],
+        "expanded": [
+          -636,
+          636
+        ]
+      }
+    },
+    {
+      "id": "x-service",
+      "domain": "convergence",
+      "skill": "Capability & Service",
+      "discipline": "Practical + Communication + Technical",
+      "title": "Make a Difference",
+      "tier": "V",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "r-admin",
+        "k-negotiate",
+        "t-web",
+        "i-media"
+      ],
+      "icon": "aid",
+      "description": "Build something that helps someone.",
+      "requirement": "Identify a genuine community need with consenting stakeholders, deliver a safe functional solution and demonstrate a measurable real-world improvement agreed in advance.",
+      "verification": "Consenting stakeholder defines need and baseline, validates useful delivered solution, agrees an outcome measure and confirms post-delivery improvement; redact identifiers and avoid posting private material.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "domains": [
+        "practical",
+        "communication",
+        "technical"
+      ],
+      "position": {
+        "compact": [
+          -300,
+          0
+        ],
+        "expanded": [
+          -900,
+          0
+        ]
+      }
+    },
+    {
+      "id": "x-scholar",
+      "domain": "convergence",
+      "skill": "Knowledge & Expression",
+      "discipline": "Mental + Intellectual + Communication",
+      "title": "The Living Encyclopedia",
+      "tier": "L",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "m-pi1000",
+        "m-deck120",
+        "i-geography",
+        "i-periodic",
+        "k-teach"
+      ],
+      "icon": "book",
+      "description": "Know it. Recall it. Explain it.",
+      "requirement": "Pass a proctored broad interdisciplinary knowledge-and-explanation examination covering geography, science, mathematics, humanities and reasoning, scoring at least 85% overall and 70% in each subject, and defend selected answers orally unaided.",
+      "verification": "Freeze a new external five-section question bank, equal section weighting, time limits, full marking rubric and oral questions selected at random before launch; independent proctors and markers. Proposed protocol is not an official qualification.",
+      "origin": [
+        "new",
+        "protocol-pending"
+      ],
+      "status": "draft",
+      "counts": true,
+      "domains": [
+        "mental",
+        "intellectual",
+        "communication"
+      ],
+      "position": {
+        "compact": [
+          -212,
+          -212
+        ],
+        "expanded": [
+          -636,
+          -636
+        ]
+      }
+    },
+    {
+      "id": "x-accessibility",
+      "domain": "convergence",
+      "skill": "Capability & Service",
+      "discipline": "Technical + Creative + Communication",
+      "title": "Access for All",
+      "tier": "V",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "t-accessible",
+        "c-design",
+        "k-access"
+      ],
+      "icon": "globe",
+      "description": "Make a meaningful service usable by more people.",
+      "requirement": "Co-design and deliver an original useful digital information service for an accessibility need with consenting representative users or a formal accessibility panel, combining interaction design, implementation and user communication.",
+      "verification": "Need agreement, prototype, WCAG-aligned manual review, consented usability tests or formal panel review, fixes and independently completed task. No identifying user information published.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "domains": [
+        "technical",
+        "creative",
+        "communication"
+      ]
+    },
+    {
+      "id": "x-documentary",
+      "domain": "convergence",
+      "skill": "Creation & Expression",
+      "discipline": "Intellectual + Creative + Communication",
+      "title": "The Witness",
+      "tier": "IV",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "i-media",
+        "c-photo",
+        "c-writing",
+        "k-interview"
+      ],
+      "icon": "filmstrip",
+      "description": "Tell a true story with evidence and care.",
+      "requirement": "Produce a complete original factual documentary in audio, photo-text or video form on a meaningful topic with researched evidence, clear narrative and at least one relevant consenting interview.",
+      "verification": "Finished coherent work, source log, interview consent, contribution credits, independent fact-check and audience comprehension check. Private presentation accepted; no animation or social reach requirement.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "domains": [
+        "intellectual",
+        "creative",
+        "communication"
+      ]
+    },
+    {
+      "id": "x-citizenscience",
+      "domain": "convergence",
+      "skill": "Knowledge & Expression",
+      "discipline": "Intellectual + Technical + Practical",
+      "title": "Open Discovery",
+      "tier": "V",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "i-science",
+        "t-data",
+        "i-media"
+      ],
+      "icon": "flask",
+      "description": "Generate knowledge someone else can use.",
+      "requirement": "Conduct a safe repeatable field or laboratory investigation of a non-sensitive question, produce a well-documented lawful dataset and reproducible analysis, and share the results with an appropriate independent reviewer or project.",
+      "verification": "Method, safe approval where needed, dataset and provenance, code, error/uncertainty analysis, useful report and reviewer reproduction of a key result; no public personal or wildlife location data.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "domains": [
+        "intellectual",
+        "technical",
+        "practical"
+      ]
+    },
+    {
+      "id": "x-exhibition",
+      "domain": "convergence",
+      "skill": "Creation & Expression",
+      "discipline": "Creative + Technical + Communication",
+      "title": "The Exhibition",
+      "tier": "IV",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "c-illustration",
+        "c-design",
+        "t-web",
+        "k-speech"
+      ],
+      "icon": "gallery",
+      "description": "Create a coherent experience for an audience.",
+      "requirement": "Design and deliver an original curated physical or digital exhibition that combines original creative work, technical presentation and explanatory interpretation on one theme.",
+      "verification": "Collection with at least five distinct finished original works, functioning display, curator notes and independent test of navigation and comprehension. Private small viewing accepted.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "domains": [
+        "creative",
+        "technical",
+        "communication"
+      ]
+    },
+    {
+      "id": "x-rebuild",
+      "domain": "convergence",
+      "skill": "Creation & Engineering",
+      "discipline": "Practical + Technical + Creative",
+      "title": "Built Better",
+      "tier": "IV",
+      "kind": "convergence",
+      "hidden": true,
+      "links": [
+        "r-build",
+        "t-cad",
+        "c-craft"
+      ],
+      "icon": "tools",
+      "description": "Create a useful object fit for its setting.",
+      "requirement": "Redesign and fabricate a low-risk everyday object for a genuine user need, integrating safe making, measured engineering fit and coherent appearance, then verify the improved usefulness compared with the original.",
+      "verification": "User-approved need, sketches/CAD, safely completed object, baseline comparison and observer-confirmed ordinary-use test. No medical, structural, weapon, child-safety or hazardous applications.",
+      "origin": [
+        "overnight-expansion"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "domains": [
+        "practical",
+        "technical",
+        "creative"
+      ]
+    },
+    {
+      "id": "x-final",
+      "domain": "convergence",
+      "skill": "Ultimate Core",
+      "discipline": "All seven domains",
+      "title": "The One Who Remained Human",
+      "tier": "L",
+      "kind": "final",
+      "hidden": false,
+      "links": [],
+      "icon": "star",
+      "description": "Everything achieved. Still human.",
+      "requirement": "Complete every counted achievement in the frozen public catalogue version across all seven domains and the convergence core, including hidden achievements, excluding this final node itself.",
+      "verification": "System verifies every required achievement with accepted evidence. Versioned completion title remains earned if future releases add achievements.",
+      "origin": [
+        "agreed"
+      ],
+      "status": "draft",
+      "counts": false,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "audit": [
+    {
+      "id": "t-program",
+      "action": "refine",
+      "reason": "Preserves programming foundation; tests now demonstrate actual functionality."
+    },
+    {
+      "id": "t-web",
+      "action": "refine",
+      "reason": "Preserves calibrated functioning published site; accessibility checks operationalized."
+    },
+    {
+      "id": "t-languages",
+      "action": "refine",
+      "reason": "Preserves calibrated five programming languages, defines proficiency and removes arbitrary language selection."
+    },
+    {
+      "id": "t-app",
+      "action": "refine",
+      "reason": "Different from site: persistence and full workflow, not merely a deployment."
+    },
+    {
+      "id": "t-open",
+      "action": "refine",
+      "reason": "Merged change remains authentic but avoids popularity or reviewer timing as skill measure."
+    },
+    {
+      "id": "t-systems",
+      "action": "refine",
+      "reason": "Defines networking, access and recovery evidence; distinguishes from database/API path."
+    },
+    {
+      "id": "t-pc",
+      "action": "refine",
+      "reason": "Keep calibrated PC build; functional testing is repeatable and not spending-based."
+    },
+    {
+      "id": "t-repair",
+      "action": "refine",
+      "reason": "Repair differs from assembly and must demonstrate durable resolution."
+    },
+    {
+      "id": "t-circuit",
+      "action": "refine",
+      "reason": "Specify functional prototype and safe test cases."
+    },
+    {
+      "id": "t-embedded",
+      "action": "refine",
+      "reason": "Fresh input and output cases test actual embedded behavior."
+    },
+    {
+      "id": "t-pcb",
+      "action": "refine",
+      "reason": "Separate PCB design from embedded prototype; design rules verified."
+    },
+    {
+      "id": "t-cad",
+      "action": "refine",
+      "reason": "Defines fit and dimension interpretation instead of a pretty model."
+    },
+    {
+      "id": "t-mechanism",
+      "action": "refine",
+      "reason": "Verify useful mechanism and repeatability; keep safe scope."
+    },
+    {
+      "id": "t-robot",
+      "action": "refine",
+      "reason": "Keep safe civilian task, exact repeatability criterion."
+    },
+    {
+      "id": "t-data",
+      "action": "refine",
+      "reason": "Independently reproducible analysis; distinguish from ML."
+    },
+    {
+      "id": "t-model",
+      "action": "refine",
+      "reason": "Define meaningful evaluation rather than arbitrary accuracy."
+    },
+    {
+      "id": "t-security",
+      "action": "refine",
+      "reason": "Tie to explicit defensive standard without unauthorised activity."
+    },
+    {
+      "id": "r-meal",
+      "action": "refine",
+      "reason": "Food safety and balanced outcome clearer; no medical dietary claims."
+    },
+    {
+      "id": "r-threecourse",
+      "action": "refine",
+      "reason": "Meaningful cooking progression, distinct from breadth or catering."
+    },
+    {
+      "id": "r-baking",
+      "action": "refine",
+      "reason": "Bread making remains separate from general cookery."
+    },
+    {
+      "id": "r-cuisine",
+      "action": "refine",
+      "reason": "Define breadth with fair cultural attribution and avoid purity judgement."
+    },
+    {
+      "id": "r-knots",
+      "action": "refine",
+      "reason": "Preserve exact calibrated five knots, appropriate practical context."
+    },
+    {
+      "id": "r-navigation",
+      "action": "refine",
+      "reason": "Define no-GPS assessment and safety boundaries."
+    },
+    {
+      "id": "r-camp",
+      "action": "refine",
+      "reason": "Camping is a genuine standalone capability not hardship."
+    },
+    {
+      "id": "r-sew",
+      "action": "refine",
+      "reason": "Distinct completed repairs; avoid cosmetic perfection criterion."
+    },
+    {
+      "id": "r-diy",
+      "action": "refine",
+      "reason": "Safe object repair, not electronics or structural work."
+    },
+    {
+      "id": "r-build",
+      "action": "refine",
+      "reason": "Define stable useful item and safe making."
+    },
+    {
+      "id": "r-grow",
+      "action": "refine",
+      "reason": "Gardening outcome; access and climate neutral."
+    },
+    {
+      "id": "r-drive",
+      "action": "refine",
+      "reason": "Preserved full passenger-car licence; local legal process and historical evidence."
+    },
+    {
+      "id": "r-bike",
+      "action": "refine",
+      "reason": "Competency checklist; no unsafe ride."
+    },
+    {
+      "id": "r-firstaid",
+      "action": "refine",
+      "reason": "Preserved recognised assessed first-aid qualification, equivalent accepted."
+    },
+    {
+      "id": "r-water",
+      "action": "refine",
+      "reason": "Separate supervised rescue assessment, not swimming distance."
+    },
+    {
+      "id": "r-budget",
+      "action": "refine",
+      "reason": "Simulated financial competence, no financial outcome or actual borrowing."
+    },
+    {
+      "id": "r-admin",
+      "action": "refine",
+      "reason": "Admin task has substantive independent-living consequences, not a checklist only."
+    },
+    {
+      "id": "r-research",
+      "action": "retire-and-consolidate",
+      "reason": "Overlaps Intellectual Source of Truth (i-media), which has a clearer primary-evidence and misleading-claim assessment. Keep r-research in historical save/claim lookup; no automatic equivalence or retrospective loss. One active achievement for source evaluation."
+    },
+    {
+      "id": "x-game",
+      "action": "refine",
+      "reason": "Preserved calibrated game release; combined software and creative design evidence."
+    },
+    {
+      "id": "x-science",
+      "action": "refine",
+      "reason": "Distinct multilingual technical explanation, not just language test."
+    },
+    {
+      "id": "x-educator",
+      "action": "refine",
+      "reason": "Resource is more than a one-off teach; learner transfer evidence."
+    },
+    {
+      "id": "x-expedition",
+      "action": "refine",
+      "reason": "Distinct logistical leadership, avoid encouraging dangerous expeditions."
+    },
+    {
+      "id": "x-invention",
+      "action": "refine",
+      "reason": "Different from hardware prototypes: documented real need and comparative usefulness."
+    },
+    {
+      "id": "x-performance",
+      "action": "refine",
+      "reason": "Preserve multi-skill production without standalone animation requirement."
+    },
+    {
+      "id": "x-service",
+      "action": "refine",
+      "reason": "Outcome must be real and opted into, not popularity or unpaid work."
+    },
+    {
+      "id": "x-scholar",
+      "action": "refine",
+      "reason": "Retain Legendary, propose fixed protocol rather than access-dependent assessment."
+    },
+    {
+      "id": "x-final",
+      "action": "retain",
+      "reason": "Derived uncounted completion title; user’s versioned definition unchanged."
+    },
+    {
+      "id": "t-automate",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Automation"
+    },
+    {
+      "id": "t-api",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Service design"
+    },
+    {
+      "id": "t-database",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Database design"
+    },
+    {
+      "id": "t-accessible",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Accessible web"
+    },
+    {
+      "id": "t-recovery",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Backup and recovery"
+    },
+    {
+      "id": "t-release",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Release engineering"
+    },
+    {
+      "id": "t-library",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Reusable software"
+    },
+    {
+      "id": "t-sim",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Numerical modelling"
+    },
+    {
+      "id": "t-solder",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Assembly and measurement"
+    },
+    {
+      "id": "t-fabricate",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Digital fabrication"
+    },
+    {
+      "id": "t-benchmark",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Performance measurement"
+    },
+    {
+      "id": "t-maintainer",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Software stewardship"
+    },
+    {
+      "id": "r-safefood",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Food safety"
+    },
+    {
+      "id": "r-banquet",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Multi-person cookery"
+    },
+    {
+      "id": "r-compass",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Map skills"
+    },
+    {
+      "id": "r-orienteer",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Applied navigation"
+    },
+    {
+      "id": "r-tools",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Hand tools"
+    },
+    {
+      "id": "r-garment",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Garment construction"
+    },
+    {
+      "id": "r-preserve",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Food storage"
+    },
+    {
+      "id": "r-gardenplan",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Growing food"
+    },
+    {
+      "id": "r-cpr",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Emergency response"
+    },
+    {
+      "id": "r-prepared",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Emergency planning"
+    },
+    {
+      "id": "r-transit",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Independent travel"
+    },
+    {
+      "id": "r-repairreuse",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Circular repair"
+    },
+    {
+      "id": "r-household",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Independent household management"
+    },
+    {
+      "id": "x-accessibility",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Technical + Creative + Communication"
+    },
+    {
+      "id": "x-documentary",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Intellectual + Creative + Communication"
+    },
+    {
+      "id": "x-citizenscience",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Intellectual + Technical + Practical"
+    },
+    {
+      "id": "x-exhibition",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Creative + Technical + Communication"
+    },
+    {
+      "id": "x-rebuild",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Practical + Technical + Creative"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "appliesTo": [
+        "t-web",
+        "t-accessible",
+        "x-accessibility"
+      ],
+      "notes": "Primary W3C reference for keyboard access, focus, contrast, alternatives and reflow; formal full conformance not claimed."
+    },
+    {
+      "url": "https://asvs.owasp.org/",
+      "appliesTo": [
+        "t-security",
+        "t-app",
+        "t-maintainer"
+      ],
+      "notes": "Primary application security control verification framework; selected relevant requirements and version must be frozen before formal verification."
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "appliesTo": [
+        "t-release",
+        "t-systems",
+        "t-maintainer"
+      ],
+      "notes": "NIST SSDF specifies secure lifecycle and verification practices; project outcomes are achievement rubric, not official certification."
+    },
+    {
+      "url": "https://datatracker.ietf.org/doc/html/rfc9110",
+      "appliesTo": [
+        "t-api"
+      ],
+      "notes": "Primary HTTP methods and status semantics."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "appliesTo": [
+        "t-database"
+      ],
+      "notes": "Primary transaction tutorial, rollback and all-or-nothing behavior."
+    },
+    {
+      "url": "https://www.nasa.gov/wp-content/uploads/2024/01/edc-02-let-it-glide-facilitation-guide-glenn-edc-508.pdf#page=10",
+      "appliesTo": [
+        "t-mechanism",
+        "t-cad",
+        "t-fabricate",
+        "x-invention",
+        "x-rebuild"
+      ],
+      "notes": "Engineering design process (define, prototype, test, evaluate and improve); project criteria are original, only safe civilian applications."
+    },
+    {
+      "url": "https://www.fsai.ie/consumer-advice/food-safety-and-hygiene/cooking-and-reheating",
+      "appliesTo": [
+        "r-meal",
+        "r-threecourse",
+        "r-safefood",
+        "r-preserve",
+        "r-banquet"
+      ],
+      "notes": "Irish food safety authority cooking and reheating guidance; use the relevant local food safety guidance, safe preparation and temperature controls."
+    },
+    {
+      "url": "https://lnt.org/7-principles/",
+      "appliesTo": [
+        "r-camp",
+        "x-expedition"
+      ],
+      "notes": "Leave No Trace primary guidance; legal access and planning before outdoor milestones."
+    },
+    {
+      "url": "https://www.mountaineering.ie/content/MountainSkills/122",
+      "appliesTo": [
+        "r-compass",
+        "r-navigation",
+        "r-orienteer",
+        "x-expedition"
+      ],
+      "notes": "Primary national training reference for outdoor navigation, hazards, personal equipment and safety; custom assessment is not official Mountain Skills award."
+    },
+    {
+      "url": "https://www.phecit.ie/phecc/Education_and_careers/RI_and_courses/Responder_Level_Digital_Certificates.aspx",
+      "appliesTo": [
+        "r-firstaid",
+        "r-cpr"
+      ],
+      "notes": "Irish statutory regulator and certificate standards; equivalent national qualifications only after verified mapping."
+    },
+    {
+      "url": "https://watersafety.ie/lifeguard-syllabus/",
+      "appliesTo": [
+        "r-water"
+      ],
+      "notes": "Water Safety Ireland primary assessment and scope; qualification currency separate from historical achievement credit."
+    }
+  ]
+}

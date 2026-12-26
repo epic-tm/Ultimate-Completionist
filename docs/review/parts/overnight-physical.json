@@ -1,0 +1,2658 @@
+{
+  "domain": "physical",
+  "achievements": [
+    {
+      "id": "p-run1",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Running",
+      "title": "First Steps",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "shoe",
+      "description": "The journey begins.",
+      "requirement": "Run 1 km continuously without walking.",
+      "verification": "Track laps or mapped measured route and elapsed activity record. One uninterrupted run; no walking or treadmill distance estimate unless treadmill is calibrated.",
+      "origin": [
+        "R2.2"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -100,
+          -256
+        ],
+        "expanded": [
+          -300,
+          -768
+        ]
+      }
+    },
+    {
+      "id": "p-run5",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Running",
+      "title": "Finish Line",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-run1"
+      ],
+      "icon": "medal",
+      "description": "Five kilometres, one finish line.",
+      "requirement": "Complete a continuous measured 5 km run or finish an organised 5 km event.",
+      "verification": "Official 5K event finish or measured route plus continuous-run elapsed record. Event completion permits ordinary walking; independently recorded runs must be continuous.",
+      "origin": [
+        "legacy"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          20,
+          -274
+        ],
+        "expanded": [
+          60,
+          -822
+        ]
+      }
+    },
+    {
+      "id": "p-run10",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Running",
+      "title": "Double Trouble",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-run5"
+      ],
+      "icon": "shoe",
+      "description": "Twice the distance.",
+      "requirement": "Complete a continuous 10 km run.",
+      "verification": "Official 10K result with run record demonstrating no walking breaks, or measured route and uninterrupted elapsed run record.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -140,
+          -359
+        ],
+        "expanded": [
+          -420,
+          -1077
+        ]
+      }
+    },
+    {
+      "id": "p-half",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Running",
+      "title": "Halfway There",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-run10"
+      ],
+      "icon": "medal",
+      "description": "Half a marathon, a whole accomplishment.",
+      "requirement": "Finish a measured half marathon (21.0975 km).",
+      "verification": "Official half-marathon result or documented independently measured 21.0975 km route with elapsed time and uninterrupted outing. Walking or rest stops are permitted.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -191,
+          -489
+        ],
+        "expanded": [
+          -573,
+          -1467
+        ]
+      }
+    },
+    {
+      "id": "p-marathon",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Running",
+      "title": "The Marathoner",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-half"
+      ],
+      "icon": "medal",
+      "description": "Go the distance.",
+      "requirement": "Finish a marathon (42.195 km).",
+      "verification": "Official marathon result or independently documented 42.195 km measured route and elapsed record for one outing. Walking and safe refreshment stops permitted.",
+      "origin": [
+        "R1.1",
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -245,
+          -629
+        ],
+        "expanded": [
+          -735,
+          -1887
+        ]
+      }
+    },
+    {
+      "id": "p-ultra",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Running",
+      "title": "Going the Distance",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-marathon"
+      ],
+      "icon": "mountain",
+      "description": "Beyond the finish line.",
+      "requirement": "Finish an organised ultramarathon of at least 50 km.",
+      "verification": "Organiser result identifying distance of at least 50 km and completed status. Only age-eligible entrants in properly supported events.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -302,
+          -773
+        ],
+        "expanded": [
+          -906,
+          -2319
+        ]
+      }
+    },
+    {
+      "id": "p-sub30",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Running speed",
+      "title": "Against the Clock",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-run5"
+      ],
+      "icon": "clock",
+      "description": "Every second counts.",
+      "requirement": "Run 5 km in under 30 minutes.",
+      "verification": "Official 5K result or stopwatch on a measured track/course; elapsed time including stops <30:00. No GPS-only short-course estimate.",
+      "origin": [
+        "R2.3"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -29,
+          -384
+        ],
+        "expanded": [
+          -87,
+          -1152
+        ]
+      }
+    },
+    {
+      "id": "p-sub20",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Running speed",
+      "title": "Breakthrough",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-sub30"
+      ],
+      "icon": "clock",
+      "description": "Make the clock chase you.",
+      "requirement": "Run 5 km in under 20 minutes.",
+      "verification": "Official measured 5K race result or independently timed measured track/course, elapsed <20:00; no downhill-assisted course or moving-time result.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -125,
+          -663
+        ],
+        "expanded": [
+          -375,
+          -1989
+        ]
+      }
+    },
+    {
+      "id": "p-sub17",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Running speed",
+      "title": "The Speed Demon",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-sub20"
+      ],
+      "icon": "wing",
+      "description": "Become the wind.",
+      "requirement": "Run 5 km in under 17 minutes.",
+      "verification": "Official certified measured road race result or independently timed 5,000 m track performance <17:00. Course must not be materially downhill-assisted.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -189,
+          -1002
+        ],
+        "expanded": [
+          -567,
+          -3006
+        ]
+      }
+    },
+    {
+      "id": "p-marathon3",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Running speed",
+      "title": "The Three-Hour Barrier",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-marathon",
+        "p-sub20"
+      ],
+      "icon": "medal",
+      "description": "A marathon against the clock.",
+      "requirement": "Finish a marathon in under three hours.",
+      "verification": "Official certified marathon result showing elapsed race time <3:00:00; no treadmill or moving-time record.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -299,
+          -975
+        ],
+        "expanded": [
+          -897,
+          -2925
+        ]
+      }
+    },
+    {
+      "id": "p-swim1",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Swimming",
+      "title": "Waterborne",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-swim100"
+      ],
+      "icon": "wave",
+      "description": "Find your rhythm beneath the surface.",
+      "requirement": "Swim 1 km continuously without standing, resting on the wall or using flotation aids.",
+      "verification": "Supervised measured pool lengths or organised continuous swim record; permitted push-offs but no resting, standing or flotation assistance. Never swim alone in open water.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          -525
+        ],
+        "expanded": [
+          0,
+          -1575
+        ]
+      }
+    },
+    {
+      "id": "p-strokes",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Swimming",
+      "title": "Master of the Waters",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "wave",
+      "description": "Four ways to move through water.",
+      "requirement": "Demonstrate 50 m each of freestyle, backstroke, breaststroke and butterfly with recognisable correct technique.",
+      "verification": "Qualified swimming instructor or coach assesses each 50 m stroke against current World Aquatics stroke rules, allowing safe pool starts rather than mandatory dives.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          116,
+          -512
+        ],
+        "expanded": [
+          348,
+          -1536
+        ]
+      }
+    },
+    {
+      "id": "p-ocean",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Swimming",
+      "title": "Oceanborn",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-swim-open3",
+        "p-strokes"
+      ],
+      "icon": "wave",
+      "description": "The water is your world.",
+      "requirement": "Finish an organised 10 km open-water swim.",
+      "verification": "Official timed 10 km finish in organised supported open-water swim; meet event eligibility, medical and safety requirements.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          -1020
+        ],
+        "expanded": [
+          0,
+          -3060
+        ]
+      }
+    },
+    {
+      "id": "p-cycle100",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Cycling",
+      "title": "Century Ride",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-cycle50"
+      ],
+      "icon": "wheel",
+      "description": "A hundred kilometres under your own power.",
+      "requirement": "Complete a 100 km bicycle ride in one outing without motor assistance.",
+      "verification": "GPS route or organiser record for one self-powered 100 km bicycle outing; safe stops allowed, motor assistance not counted.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          235,
+          -470
+        ],
+        "expanded": [
+          705,
+          -1410
+        ]
+      }
+    },
+    {
+      "id": "p-everest",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Cycling",
+      "title": "Everesting",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-cycle200"
+      ],
+      "icon": "mountain",
+      "description": "Climb a mountain's worth of elevation.",
+      "requirement": "Complete a recognised full solo cycling Everesting challenge of at least 8,848 m cumulative ascent under the organiser’s rules.",
+      "verification": "Official accepted full solo submission with route and elevation verification. Age eligibility, safe conditions, support and rest needs take priority; abandon unsafe attempts.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          189,
+          -1002
+        ],
+        "expanded": [
+          567,
+          -3006
+        ]
+      }
+    },
+    {
+      "id": "p-triathlon",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Convergence",
+      "title": "Three Worlds",
+      "tier": "IV",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "p-sprinttri",
+        "p-run10",
+        "p-swim1",
+        "p-cycle100"
+      ],
+      "icon": "medal",
+      "description": "Land, water, and road.",
+      "requirement": "Finish an organised standard-distance triathlon (1.5 km swim, 40 km cycle, 10 km run).",
+      "verification": "Official individual finish result for standard-distance event, with all three legs in order and transitions; follow organiser age, health and safety eligibility.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          316,
+          -811
+        ],
+        "expanded": [
+          948,
+          -2433
+        ]
+      }
+    },
+    {
+      "id": "p-iron",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Convergence",
+      "title": "Iron Will",
+      "tier": "L",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "p-halftri",
+        "p-marathon",
+        "p-cycle200"
+      ],
+      "icon": "crown",
+      "description": "Three disciplines, one relentless finish.",
+      "requirement": "Finish an organised full-distance triathlon (3.8 km swim, 180 km cycle, 42.2 km run).",
+      "verification": "Official individual finish result for all three legs under organiser rules; only age-eligible athletes with appropriate preparation and safety support.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          403,
+          -1034
+        ],
+        "expanded": [
+          1209,
+          -3102
+        ]
+      }
+    },
+    {
+      "id": "p-push10",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Pushing",
+      "title": "Push Comes to Shove",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "dumbbell",
+      "description": "The first ten are yours.",
+      "requirement": "Perform 10 consecutive strict push-ups.",
+      "verification": "Uncut side-view video or assessor: hands on ground, straight body, chest touches a consistent fist-height marker, elbows fully straighten, no resting on floor or knee contact.",
+      "origin": [
+        "R2.1",
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          206,
+          -182
+        ],
+        "expanded": [
+          618,
+          -546
+        ]
+      }
+    },
+    {
+      "id": "p-push50",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Pushing",
+      "title": "Push Through",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-push10"
+      ],
+      "icon": "dumbbell",
+      "description": "Keep pushing.",
+      "requirement": "Perform 50 consecutive strict push-ups.",
+      "verification": "One uncut set using Push Comes to Shove form; count only full repetitions with no external support, knees or floor rest.",
+      "origin": [
+        "R3.1",
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          393,
+          -348
+        ],
+        "expanded": [
+          1179,
+          -1044
+        ]
+      }
+    },
+    {
+      "id": "p-push100",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Pushing",
+      "title": "Unstoppable",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-push50"
+      ],
+      "icon": "dumbbell",
+      "description": "A hundred without surrender.",
+      "requirement": "Perform 100 consecutive strict push-ups.",
+      "verification": "One continuous set under Push Comes to Shove standard, uncut footage or independent assessor.",
+      "origin": [
+        "R1.14"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          621,
+          -551
+        ],
+        "expanded": [
+          1863,
+          -1653
+        ]
+      }
+    },
+    {
+      "id": "p-pull1",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Pulling",
+      "title": "Pulling Power",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "bar",
+      "description": "Get yourself off the ground.",
+      "requirement": "Perform one strict pull-up from full hang to chin above the bar.",
+      "verification": "Uncut footage or assessor; overhand grip, straight-arm dead hang, chin visibly above bar; no jumping, swinging or assistance.",
+      "origin": [
+        "legacy"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          255,
+          -102
+        ],
+        "expanded": [
+          765,
+          -306
+        ]
+      }
+    },
+    {
+      "id": "p-pull10",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Pulling",
+      "title": "A Step Above",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-pull1"
+      ],
+      "icon": "bar",
+      "description": "Rise above the bar.",
+      "requirement": "Perform 10 consecutive strict pull-ups.",
+      "verification": "Uncut continuous set using Pulling Power standard. Each counted repetition starts fully extended and ends with chin above bar; no grip change, assistance or kipping.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          463,
+          -247
+        ],
+        "expanded": [
+          1389,
+          -741
+        ]
+      }
+    },
+    {
+      "id": "p-pull20",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Pulling",
+      "title": "Upper Limit",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-pull10"
+      ],
+      "icon": "bar",
+      "description": "Twenty times above the bar.",
+      "requirement": "Perform 20 consecutive strict pull-ups.",
+      "verification": "One continuous unassisted set using A Step Above standard, independently witnessed or uncut video.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          710,
+          -429
+        ],
+        "expanded": [
+          2130,
+          -1287
+        ]
+      }
+    },
+    {
+      "id": "p-onepull",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Pulling",
+      "title": "Hercules",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-pull20"
+      ],
+      "icon": "bar",
+      "description": "One arm is enough.",
+      "requirement": "Perform one strict unassisted one-arm pull-up with either arm.",
+      "verification": "Qualified calisthenics assessor or clear uncut footage of straight-arm hang to chin above the bar with one hand only; other hand may not contact bar or working arm; no kicking.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          873,
+          -528
+        ],
+        "expanded": [
+          2619,
+          -1584
+        ]
+      }
+    },
+    {
+      "id": "p-muscle1",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Calisthenics",
+      "title": "First Flight",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-pull10",
+        "p-push10"
+      ],
+      "icon": "bar",
+      "description": "Beyond the bar.",
+      "requirement": "Perform one strict bar muscle-up, without kipping or assistance.",
+      "verification": "Uncut side-view video or coach: straight-arm hang, controlled pull and transition above bar, locked-out elbows; no swing, kick, jump or external assistance.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          500,
+          -159
+        ],
+        "expanded": [
+          1500,
+          -477
+        ]
+      }
+    },
+    {
+      "id": "p-muscle5",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Calisthenics",
+      "title": "Above the Bar",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-muscle1",
+        "p-pull20"
+      ],
+      "icon": "bar",
+      "description": "Stay above the ordinary.",
+      "requirement": "Perform five consecutive strict bar muscle-ups.",
+      "verification": "Five consecutive strict repetitions using First Flight standard; each returns to hang. Uncut video or coach.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          776,
+          -294
+        ],
+        "expanded": [
+          2328,
+          -882
+        ]
+      }
+    },
+    {
+      "id": "p-lsit",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Calisthenics",
+      "title": "Right Angle",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-push10"
+      ],
+      "icon": "dumbbell",
+      "description": "Hold your ground at ninety degrees.",
+      "requirement": "Hold a strict L-sit for 30 seconds.",
+      "verification": "Uncut timer video or assessor; palms or handles supporting body, locked elbows, knees straight, heels at hip height or higher, no ground contact.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          519,
+          -76
+        ],
+        "expanded": [
+          1557,
+          -228
+        ]
+      }
+    },
+    {
+      "id": "p-handstand",
+      "domain": "physical",
+      "skill": "Movement",
+      "discipline": "Balance & gymnastics",
+      "title": "Upside Down",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "handstand",
+      "description": "See the world differently.",
+      "requirement": "Hold a freestanding handstand for 30 seconds.",
+      "verification": "Uncut video; 30 seconds unsupported, no wall or partner, no walking hands; safe surface and clear fall area.",
+      "origin": [
+        "R3.3",
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          486,
+          199
+        ],
+        "expanded": [
+          1458,
+          597
+        ]
+      }
+    },
+    {
+      "id": "p-hspu",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Calisthenics",
+      "title": "Defying Gravity",
+      "tier": "V",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "p-handstand",
+        "p-push50"
+      ],
+      "icon": "handstand",
+      "description": "Push against gravity itself.",
+      "requirement": "Perform five consecutive strict freestanding handstand push-ups.",
+      "verification": "Qualified assessor or uncut video; free-standing start/end at locked elbows, controlled head-to-pad touch at hand level, no wall, kicking or assistance. Use a safe setup.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          853,
+          -173
+        ],
+        "expanded": [
+          2559,
+          -519
+        ]
+      }
+    },
+    {
+      "id": "p-planche",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Calisthenics",
+      "title": "Beyond Gravity",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-lsit",
+        "p-push100",
+        "p-handstand"
+      ],
+      "icon": "handstand",
+      "description": "Suspended by strength alone.",
+      "requirement": "Hold a full planche for 10 seconds.",
+      "verification": "Qualified assessor or uncut side view: ten continuous seconds with locked elbows, legs together and body approximately horizontal, feet clear of floor, no bands.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          954,
+          -362
+        ],
+        "expanded": [
+          2862,
+          -1086
+        ]
+      }
+    },
+    {
+      "id": "p-flag",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Calisthenics",
+      "title": "Human Flag",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-pull10",
+        "p-push50"
+      ],
+      "icon": "flag",
+      "description": "Become the flag.",
+      "requirement": "Hold a full horizontal human flag for five seconds.",
+      "verification": "Qualified assessor or clear uncut video: five continuous seconds, arms support body on upright apparatus, trunk and legs straight approximately horizontal, no other support.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          827,
+          -76
+        ],
+        "expanded": [
+          2481,
+          -228
+        ]
+      }
+    },
+    {
+      "id": "p-onepush",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Pushing",
+      "title": "On One Hand",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-push50"
+      ],
+      "icon": "dumbbell",
+      "description": "Half the support, all the strength.",
+      "requirement": "Perform five strict one-arm push-ups on each arm.",
+      "verification": "Uncut footage; nonworking hand held clear, chest touches consistent fist-height marker, full working elbow extension, no knee support; five in a set per side.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          505,
+          -448
+        ],
+        "expanded": [
+          1515,
+          -1344
+        ]
+      }
+    },
+    {
+      "id": "p-pistol",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Leg strength",
+      "title": "On One Leg",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "shoe",
+      "description": "Balance meets power.",
+      "requirement": "Perform five consecutive controlled pistol squats per leg.",
+      "verification": "Uncut video or assessor; heel stays planted, hip crease lowers below knee, other leg off floor, controlled rise to standing, no external balance aid.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          525,
+          19
+        ],
+        "expanded": [
+          1575,
+          57
+        ]
+      }
+    },
+    {
+      "id": "p-deadhang",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Grip",
+      "title": "Hang Time",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-pull1"
+      ],
+      "icon": "bar",
+      "description": "Don't let go.",
+      "requirement": "Hold an unassisted two-handed dead hang for two minutes.",
+      "verification": "Uncut timer video or assessor; continuous two-hand hang on stable bar, arms extended, feet unsupported, no straps or grip resets; stop for pain.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          635,
+          0
+        ],
+        "expanded": [
+          1905,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-splits",
+      "domain": "physical",
+      "skill": "Mobility",
+      "discipline": "Flexibility",
+      "title": "Full Range",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "ribbon",
+      "description": "Make room for movement.",
+      "requirement": "Demonstrate both front splits and a middle split with controlled alignment.",
+      "verification": "Coach or clear uncut video of three separate controlled positions: left and right front split, and middle split. Legs straight, pelvis near floor, hips aligned appropriately; no forced pressure or pain.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          251,
+          626
+        ],
+        "expanded": [
+          753,
+          1878
+        ]
+      }
+    },
+    {
+      "id": "p-dance",
+      "domain": "physical",
+      "skill": "Movement",
+      "discipline": "Dance",
+      "title": "Master of Movement",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-dance1"
+      ],
+      "icon": "ribbon",
+      "description": "Different rhythms, one body.",
+      "requirement": "Demonstrate proficiency in three distinct dance styles through three complete choreographed routines.",
+      "verification": "Qualified dance instructor assesses three complete routines in distinguishable styles, each ≥60 seconds. Each must meet rhythm, style-specific vocabulary, continuity and control criteria without prompting.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          584,
+          338
+        ],
+        "expanded": [
+          1752,
+          1014
+        ]
+      }
+    },
+    {
+      "id": "p-gym",
+      "domain": "physical",
+      "skill": "Movement",
+      "discipline": "Gymnastics",
+      "title": "In Motion",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-handstand"
+      ],
+      "icon": "ribbon",
+      "description": "Turn control into motion.",
+      "requirement": "Perform a connected gymnastics floor routine including a controlled roll, cartwheel, handstand and safe landing.",
+      "verification": "Qualified gymnastics coach assesses a continuous supervised floor routine containing controlled roll, cartwheel, handstand with controlled entry/exit, and safe landing on appropriate matting.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          415,
+          322
+        ],
+        "expanded": [
+          1245,
+          966
+        ]
+      }
+    },
+    {
+      "id": "p-balance",
+      "domain": "physical",
+      "skill": "Movement",
+      "discipline": "Balance",
+      "title": "Steady Ground",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "handstand",
+      "description": "Stand your ground.",
+      "requirement": "Hold a single-leg balance with eyes closed for 30 seconds on each side under supervised safe conditions.",
+      "verification": "One 30-second trial per side on a flat non-slip surface, eyes closed, hands free, no other foot contact; nearby supervised support for falls but not used in scored trial.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          269,
+          275
+        ],
+        "expanded": [
+          807,
+          825
+        ]
+      }
+    },
+    {
+      "id": "p-blackbelt",
+      "domain": "physical",
+      "skill": "Combat",
+      "discipline": "Martial arts",
+      "title": "The Black Belt",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-martial-grade"
+      ],
+      "icon": "belt",
+      "description": "Discipline made visible.",
+      "requirement": "Earn a recognised first-degree black belt or equivalent advanced martial arts rank through formal assessment.",
+      "verification": "Certificate and published grading syllabus from a recognised governing federation; first-degree black belt or formal documented equivalent advanced grade. Age eligibility and local safety policy apply.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -80,
+          826
+        ],
+        "expanded": [
+          -240,
+          2478
+        ]
+      }
+    },
+    {
+      "id": "p-cube",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Speedcubing",
+      "title": "Twist of Fate",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "cube",
+      "description": "Order from chaos.",
+      "requirement": "Solve an externally scrambled 3×3 cube independently without a guide.",
+      "verification": "Externally generated fresh random-state 3×3 scramble, independently witnessed or uncut solve, no solution aid after scramble.",
+      "origin": [
+        "legacy"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -137,
+          239
+        ],
+        "expanded": [
+          -411,
+          717
+        ]
+      }
+    },
+    {
+      "id": "p-cube30",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Speedcubing",
+      "title": "Speedcuber",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-cube"
+      ],
+      "icon": "cube",
+      "description": "Every turn matters.",
+      "requirement": "Achieve a sub-30-second average of five 3×3 solves.",
+      "verification": "Official result or five fresh WCA-style random-state scrambles, 15-second inspection and WCA penalties; remove fastest/slowest, average middle three, <30.00 s.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -261,
+          455
+        ],
+        "expanded": [
+          -783,
+          1365
+        ]
+      }
+    },
+    {
+      "id": "p-cube10",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Speedcubing",
+      "title": "Beyond the Turn",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-cube20"
+      ],
+      "icon": "cube",
+      "description": "Think faster than your hands.",
+      "requirement": "Achieve a sub-10-second average of five 3×3 solves.",
+      "verification": "Official result or uncut five-solve sequence with WCA-style inspection, fresh random-state scrambles and penalties; average middle three <10.00 s.",
+      "origin": [
+        "R1.6"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -413,
+          720
+        ],
+        "expanded": [
+          -1239,
+          2160
+        ]
+      }
+    },
+    {
+      "id": "p-cubebld",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Speedcubing",
+      "title": "In the Dark",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-cube"
+      ],
+      "icon": "cube",
+      "description": "You don't need to see it.",
+      "requirement": "Solve a randomly scrambled 3×3 cube blindfolded after memorisation.",
+      "verification": "Official result or independently scrambled and witnessed uncut attempt. Record memorisation then opaque blindfold and sight blocker during solving; no peeking or external aid; final puzzle fully solved.",
+      "origin": [
+        "R3.6"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -336,
+          586
+        ],
+        "expanded": [
+          -1008,
+          1758
+        ]
+      }
+    },
+    {
+      "id": "p-juggle3",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Juggling",
+      "title": "Keep It Up",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "balls",
+      "description": "Three things, one rhythm.",
+      "requirement": "Juggle three balls continuously for one minute without a drop.",
+      "verification": "Uncut timer video or witness showing a continuous three-ball pattern with no drops for at least 60 seconds; catch all three at finish.",
+      "origin": [
+        "R1.3"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -213,
+          320
+        ],
+        "expanded": [
+          -639,
+          960
+        ]
+      }
+    },
+    {
+      "id": "p-juggle5",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Juggling",
+      "title": "High Five",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-juggle3"
+      ],
+      "icon": "balls",
+      "description": "Two more, twice the challenge.",
+      "requirement": "Juggle five balls continuously for 30 seconds without a drop.",
+      "verification": "Uncut timed video/witness, five balls simultaneously in a continuous pattern with no drop for 30 seconds, controlled finish.",
+      "origin": [
+        "R3.4"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -525,
+          643
+        ],
+        "expanded": [
+          -1575,
+          1929
+        ]
+      }
+    },
+    {
+      "id": "p-card",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Cardistry",
+      "title": "Sleight of Hand",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "cards",
+      "description": "A deck becomes an instrument.",
+      "requirement": "Cleanly perform five distinct recognised cardistry flourishes.",
+      "verification": "Uncut video of five named cardistry flourishes, distinct movement patterns, each three consecutive clean executions without dropped or unrecovered cards.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -301,
+          240
+        ],
+        "expanded": [
+          -903,
+          720
+        ]
+      }
+    },
+    {
+      "id": "p-faro",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Cardistry",
+      "title": "Perfect Shuffle",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": true,
+      "links": [
+        "p-card"
+      ],
+      "icon": "cards",
+      "description": "Everything falls into place.",
+      "requirement": "Perform three consecutive perfect faro shuffles, with exact alternation after each.",
+      "verification": "Use a 52-card ordered deck, show deck order and equal 26-card halves; three consecutive perfect alternations, verify order after each and state in-/out-shuffle method.",
+      "origin": [
+        "legacy"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -377,
+          366
+        ],
+        "expanded": [
+          -1131,
+          1098
+        ]
+      }
+    },
+    {
+      "id": "p-pen",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Pen spinning",
+      "title": "Pen Spinner",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "pen",
+      "description": "More than a writing tool.",
+      "requirement": "Perform five distinct recognised pen-spinning tricks.",
+      "verification": "Uncut footage of five named distinct tricks, each repeated cleanly three times without dropping or manual correction.",
+      "origin": [
+        "R2.5"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -353,
+          154
+        ],
+        "expanded": [
+          -1059,
+          462
+        ]
+      }
+    },
+    {
+      "id": "p-ambidex",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Ambidexterity",
+      "title": "Double Take",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "pen",
+      "description": "Either hand will do.",
+      "requirement": "Handwrite comparable 100-word passages with each hand legibly, within 20% of the faster hand's time.",
+      "verification": "Two matched unseen 100-word passages, randomly assigned hand order; timed samples, at least 95 words intelligible/transcribed correctly in each, slower time ≤120% of faster time.",
+      "origin": [
+        "R3.7"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -562,
+          374
+        ],
+        "expanded": [
+          -1686,
+          1122
+        ]
+      }
+    },
+    {
+      "id": "p-type",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Typing",
+      "title": "Keyboard Wizard",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "keyboard",
+      "description": "Words at your fingertips.",
+      "requirement": "Type at least 100 words per minute with at least 98% accuracy in three separate one-minute tests.",
+      "verification": "Three distinct fresh one-minute tests, five-character standard word equivalent; record ≥100 WPM and ≥98% character accuracy on each, no paste/autocorrect.",
+      "origin": [
+        "R2.13"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -468,
+          239
+        ],
+        "expanded": [
+          -1404,
+          717
+        ]
+      }
+    },
+    {
+      "id": "p-darts",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Target precision",
+      "title": "Triple Trouble",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "target",
+      "description": "Three darts, one perfect visit.",
+      "requirement": "Score 180 in one standard three-dart visit on a regulation dartboard.",
+      "verification": "Independent witness or continuous video from regulation oche showing three darts landing in triple 20 in one visit; standard board, no touching darts between throws.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -500,
+          159
+        ],
+        "expanded": [
+          -1500,
+          477
+        ]
+      }
+    },
+    {
+      "id": "p-reflex",
+      "domain": "physical",
+      "skill": "Reflexes",
+      "discipline": "Reaction time",
+      "title": "Lightning Reflexes",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "clock",
+      "description": "Respond before hesitation.",
+      "requirement": "Achieve a median visual simple reaction time below 180 ms in each of two sessions under a pre-registered standardised protocol.",
+      "verification": "Pre-register apparatus, latency calibration, random foreperiods and anticipation rejection before testing; at least 30 valid trials in each of two sessions, each median <180 ms. Preserve protocol and raw data.",
+      "origin": [
+        "R2.7"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -673,
+          -46
+        ],
+        "expanded": [
+          -2019,
+          -138
+        ]
+      }
+    },
+    {
+      "id": "p-climb",
+      "domain": "physical",
+      "skill": "Adventure",
+      "discipline": "Climbing",
+      "title": "Vertical World",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-climb-v2"
+      ],
+      "icon": "mountain",
+      "description": "Find your footing where the ground ends.",
+      "requirement": "Complete a recognised indoor bouldering route graded V5 or equivalent, without assistance.",
+      "verification": "Facility confirms V5 or published equivalent; uncut witnessed ascent from designated start to controlled finish, no off-route holds or assistance, approved mats and facility safety rules.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -602,
+          -304
+        ],
+        "expanded": [
+          -1806,
+          -912
+        ]
+      }
+    },
+    {
+      "id": "p-summit",
+      "domain": "physical",
+      "skill": "Adventure",
+      "discipline": "Mountaineering",
+      "title": "Above the Clouds",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-summit1000"
+      ],
+      "icon": "mountain",
+      "description": "Stand above the ordinary.",
+      "requirement": "Reach a documented mountain summit above 3,000 metres via a legitimate mountaineering route.",
+      "verification": "Guide/expedition record, route track and summit identification showing self-powered ascent on legitimate route; no vehicle/lift to summit or unsupported high-altitude attempt. Meet permissions and safety requirements.",
+      "origin": [
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -544,
+          -399
+        ],
+        "expanded": [
+          -1632,
+          -1197
+        ]
+      }
+    },
+    {
+      "id": "p-sky",
+      "domain": "physical",
+      "skill": "Adventure",
+      "discipline": "Aerial sports",
+      "title": "Freefall",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "wing",
+      "description": "Take flight, responsibly.",
+      "requirement": "Earn an independent skydiving licence recognised by a governing body.",
+      "verification": "Independent-skydive licence issued by recognised national governing body, under official training and age requirements (e.g. USPA A licence). Do not count tandem or unauthorised jumps.",
+      "origin": [
+        "R1.10",
+        "prior"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -579,
+          -594
+        ],
+        "expanded": [
+          -1737,
+          -1782
+        ]
+      }
+    },
+    {
+      "id": "p-swim100",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Swimming",
+      "title": "First Crossing",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "wave",
+      "description": "Restore meaningful beginner swimming milestone and independent water confidence.",
+      "requirement": "Swim 100 m continuously in a supervised pool without flotation aids.",
+      "verification": "Qualified assessor or supervised measured lap record; ordinary turns permitted, no standing or resting on wall.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-swim-open3",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Swimming",
+      "title": "Beyond the Shore",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-swim1",
+        "p-strokes"
+      ],
+      "icon": "wave",
+      "description": "Restores prior 3 km achievement and bridges to Oceanborn.",
+      "requirement": "Finish an organised individual 3 km open-water swim.",
+      "verification": "Official result in a supported event, with age eligibility and venue safety requirements met.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-cycle50",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Cycling",
+      "title": "Tour de Somewhere",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "wheel",
+      "description": "Restore prior worthwhile intermediate cycling distance.",
+      "requirement": "Complete a self-powered 50 km bicycle ride in one outing.",
+      "verification": "Route log or event result; safe rest stops allowed, no motor assistance.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-cycle200",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Cycling",
+      "title": "The Long Way Home",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-cycle100"
+      ],
+      "icon": "wheel",
+      "description": "Restores distinct all-day endurance feat from earlier Physical work.",
+      "requirement": "Complete a self-powered 200 km bicycle ride in one outing.",
+      "verification": "Organiser finish or GPS route and elapsed record; safe rest stops allowed, no motor assistance.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-sprinttri",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Convergence",
+      "title": "Triple Threat",
+      "tier": "III",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "p-run5",
+        "p-swim100",
+        "p-cycle50"
+      ],
+      "icon": "medal",
+      "description": "World Triathlon standard sprint distance; first meaningful multisport achievement.",
+      "requirement": "Finish an organised individual sprint triathlon (750 m swim, 20 km cycle, 5 km run).",
+      "verification": "Official individual result; organiser eligibility and safety requirements; all three legs and transitions.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-halftri",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Convergence",
+      "title": "Half Iron",
+      "tier": "V",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "p-triathlon",
+        "p-half",
+        "p-cycle100"
+      ],
+      "icon": "medal",
+      "description": "Restores prior half-distance bridge before full-distance Iron Will.",
+      "requirement": "Finish an organised individual half-distance triathlon (1.9 km swim, 90 km cycle, 21.1 km run).",
+      "verification": "Official result for all three legs; age eligibility and safety requirements apply.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-frontlever",
+      "domain": "physical",
+      "skill": "Strength",
+      "discipline": "Calisthenics",
+      "title": "Held Against Gravity",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-pull20",
+        "p-lsit"
+      ],
+      "icon": "gymrings",
+      "description": "Restore distinct straight-arm pulling skill from master catalogue.",
+      "requirement": "Hold a full front lever for five consecutive seconds.",
+      "verification": "Coach or uncut side-view video: arms locked, straight trunk and legs maintained approximately horizontal, feet unsupported, no bands or other aid.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-bridge",
+      "domain": "physical",
+      "skill": "Mobility",
+      "discipline": "Flexibility",
+      "title": "The Arch",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "ribbon",
+      "description": "Restore prior controlled bridge; distinct extension capability, not a split variant.",
+      "requirement": "Hold a controlled full bridge for 10 seconds, with a controlled start and exit.",
+      "verification": "Qualified gymnastics or mobility coach assesses stable palms and soles, elbows straight, no forced assistance or pain; appropriate mats.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-dance1",
+      "domain": "physical",
+      "skill": "Movement",
+      "discipline": "Dance",
+      "title": "Find Your Rhythm",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "ribbon",
+      "description": "Restore prior choreography goal as a meaningful first independent performance.",
+      "requirement": "Perform a complete choreographed dance routine of at least 90 seconds in one identifiable style without prompting.",
+      "verification": "Instructor or uncut video against declared music/choreography: rhythmic timing, continuity, control and identifiable style vocabulary. No spectator-count requirement.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-martial-grade",
+      "domain": "physical",
+      "skill": "Combat",
+      "discipline": "Martial arts",
+      "title": "First Grading",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "belt",
+      "description": "Restore assessed martial art progress without requiring a fight or popularity.",
+      "requirement": "Pass the first formally assessed rank above beginner entry level in a recognised martial art.",
+      "verification": "Certificate or official grading record and governing-body syllabus demonstrating technique and safety competency. Respect age and training rules.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-climb-v2",
+      "domain": "physical",
+      "skill": "Adventure",
+      "discipline": "Climbing",
+      "title": "The First Ascent",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "climb",
+      "description": "Meaningful earlier bouldering goal before advanced V5 route.",
+      "requirement": "Complete a recognised indoor bouldering route graded V2 or documented equivalent.",
+      "verification": "Facility-confirmed grade, witness or uncut recorded clean ascent from designated start to controlled finish; approved mats, no off-route holds.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-summit1000",
+      "domain": "physical",
+      "skill": "Adventure",
+      "discipline": "Mountaineering",
+      "title": "A Higher Place",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "mountain",
+      "description": "Restore earlier summit milestone with actual ascent to test capability rather than tourism.",
+      "requirement": "Reach a summit of at least 1,000 m elevation on a self-powered hiking or mountaineering route involving at least 500 m cumulative ascent.",
+      "verification": "Named summit, route track and witness or guide record; legal access and suitable safety preparation. No obligation to continue in unsafe weather.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-cube-oh",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Speedcubing",
+      "title": "One Hand, One World",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-cube30"
+      ],
+      "icon": "cube",
+      "description": "A distinct competition discipline beyond speed or puzzle size.",
+      "requirement": "Achieve a sub-45-second average of five 3×3 one-handed solves.",
+      "verification": "Official WCA result or uncut five fresh random-state scrambles under WCA One-Handed restrictions and average-of-five calculation; no second hand while solving.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-card-combo",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Cardistry",
+      "title": "Deck of Wonders",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": true,
+      "links": [
+        "p-card",
+        "p-faro"
+      ],
+      "icon": "cards",
+      "description": "Advanced integration; optional unusual hidden unlock that rewards genuine dexterity.",
+      "requirement": "Perform a fluid, continuous 60-second cardistry sequence combining at least eight distinct named flourishes.",
+      "verification": "Uncut video: eight movements identifiable, no dropped cards or manual recoveries, continuous sequence and complete 52-card deck at finish.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-pen-combo",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Pen spinning",
+      "title": "Flow State",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-pen"
+      ],
+      "icon": "pen",
+      "description": "Advanced linking of a known repertoire, rather than a new rote count.",
+      "requirement": "Perform a continuous 45-second pen-spinning combination with at least twelve identifiable linked trick executions and five distinct named tricks.",
+      "verification": "Uncut video and trick list; no drop, pause longer than two seconds or manual catch/reset during combination.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "p-cube20",
+      "domain": "physical",
+      "skill": "Dexterity & Precision",
+      "discipline": "Speedcubing",
+      "title": "The Twenty-Second Barrier",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-cube30"
+      ],
+      "icon": "stopwatch",
+      "description": "Substantial missing intermediate speed threshold before the calibration sub-10 goal.",
+      "requirement": "Achieve a sub-20-second average of five 3×3 solves.",
+      "verification": "Official result or recorded five fresh scrambles using 15-second inspection, WCA penalties and average of middle three <20.00 s.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "audit": [
+    {
+      "id": "p-run1",
+      "action": "refine",
+      "reason": "Latest calibration Keep R2.2; accessible, distinct continuous-running milestone."
+    },
+    {
+      "id": "p-run5",
+      "action": "refine",
+      "reason": "Established 5K; preserve event and independent-route options."
+    },
+    {
+      "id": "p-run10",
+      "action": "refine",
+      "reason": "Explicitly approved 10K; document measurement and stop rules."
+    },
+    {
+      "id": "p-half",
+      "action": "refine",
+      "reason": "Meaningful independent distance threshold, retained by user; distinguish from faster 5K."
+    },
+    {
+      "id": "p-marathon",
+      "action": "refine",
+      "reason": "Calibration Keep R1.1 and approved legacy goal; full standard distance."
+    },
+    {
+      "id": "p-ultra",
+      "action": "refine",
+      "reason": "Explicitly approved 50 km; event-specific eligibility and support matter."
+    },
+    {
+      "id": "p-sub30",
+      "action": "refine",
+      "reason": "Newest calibration Keep R2.3 supersedes older Handbook-only decision."
+    },
+    {
+      "id": "p-sub20",
+      "action": "refine",
+      "reason": "Established advanced standard; same independent timing protocol."
+    },
+    {
+      "id": "p-sub17",
+      "action": "refine",
+      "reason": "Previously approved Legendary; certified course or measured track."
+    },
+    {
+      "id": "p-marathon3",
+      "action": "refine",
+      "reason": "Previously approved Legendary, use actual race result with official distance."
+    },
+    {
+      "id": "p-swim1",
+      "action": "refine",
+      "reason": "Established independent endurance, add meaningful introductory swim link."
+    },
+    {
+      "id": "p-strokes",
+      "action": "refine",
+      "reason": "Technique, not distance, distinguishes it from Waterborne."
+    },
+    {
+      "id": "p-ocean",
+      "action": "refine",
+      "reason": "Previously approved Legendary supervised event; bridge via organised 3 km."
+    },
+    {
+      "id": "p-cycle100",
+      "action": "refine",
+      "reason": "Approved original target; add 50km progression and consistent proof."
+    },
+    {
+      "id": "p-everest",
+      "action": "refine",
+      "reason": "Legendary must mean full solo 8,848 m, not quarter/half/team completion."
+    },
+    {
+      "id": "p-triathlon",
+      "action": "refine",
+      "reason": "Standard-distance official event; add sprint predecessor."
+    },
+    {
+      "id": "p-iron",
+      "action": "refine",
+      "reason": "Previously approved Legendary; use explicit standard distances and half-distance progression."
+    },
+    {
+      "id": "p-push10",
+      "action": "refine",
+      "reason": "Newest calibration Keep; objective strict standard used throughout push-up ladder."
+    },
+    {
+      "id": "p-push50",
+      "action": "refine",
+      "reason": "Calibration Keep; distinct major endurance threshold."
+    },
+    {
+      "id": "p-push100",
+      "action": "refine",
+      "reason": "Calibration Keep R1.14; retain rather than substitute the rejected 75-rep milestone."
+    },
+    {
+      "id": "p-pull1",
+      "action": "refine",
+      "reason": "Meaningful foundational strength skill."
+    },
+    {
+      "id": "p-pull10",
+      "action": "refine",
+      "reason": "Previously approved threshold; standardize repetition starting position."
+    },
+    {
+      "id": "p-pull20",
+      "action": "refine",
+      "reason": "Previously approved; separate long-term threshold."
+    },
+    {
+      "id": "p-onepull",
+      "action": "refine",
+      "reason": "Previously approved Legendary; clarify strict technique and shoulder safety."
+    },
+    {
+      "id": "p-muscle1",
+      "action": "refine",
+      "reason": "Previously approved First Flight, strict transition is a new movement skill."
+    },
+    {
+      "id": "p-muscle5",
+      "action": "refine",
+      "reason": "Previously approved progression and consistency criterion."
+    },
+    {
+      "id": "p-lsit",
+      "action": "refine",
+      "reason": "Previously approved isometric milestone."
+    },
+    {
+      "id": "p-handstand",
+      "action": "refine",
+      "reason": "Latest calibration Keep R3.3, distinct balance skill."
+    },
+    {
+      "id": "p-hspu",
+      "action": "refine",
+      "reason": "Previously approved advanced progression linking strength and balance."
+    },
+    {
+      "id": "p-planche",
+      "action": "refine",
+      "reason": "Previously approved Legendary; evidence captures actual straight-body hold."
+    },
+    {
+      "id": "p-flag",
+      "action": "refine",
+      "reason": "Previously approved milestone; clarify orientation and supported grip only."
+    },
+    {
+      "id": "p-onepush",
+      "action": "refine",
+      "reason": "Previously approved bilateral feat; comparable form on each side."
+    },
+    {
+      "id": "p-pistol",
+      "action": "refine",
+      "reason": "Distinct unilateral strength, keep accessible intermediate progression."
+    },
+    {
+      "id": "p-deadhang",
+      "action": "refine",
+      "reason": "Grip capacity independent of pull-up count."
+    },
+    {
+      "id": "p-splits",
+      "action": "refine",
+      "reason": "Previously approved combined mobility achievement; add bridge for distinct extension."
+    },
+    {
+      "id": "p-dance",
+      "action": "refine",
+      "reason": "Previously approved three-style assessment; restore single style bridge."
+    },
+    {
+      "id": "p-gym",
+      "action": "refine",
+      "reason": "Connected routine tests transitions; safe supervised skill choices."
+    },
+    {
+      "id": "p-balance",
+      "action": "refine",
+      "reason": "Independent balance challenge; preserve accessibility while standardising."
+    },
+    {
+      "id": "p-blackbelt",
+      "action": "refine",
+      "reason": "Recognised advanced qualification not popularity; add assessed lower grade."
+    },
+    {
+      "id": "p-cube",
+      "action": "refine",
+      "reason": "Meaningful independent solve; reject 2x2/4x4 calibration nodes."
+    },
+    {
+      "id": "p-cube30",
+      "action": "refine",
+      "reason": "Established speed milestone; align with WCA average of five rules."
+    },
+    {
+      "id": "p-cube10",
+      "action": "refine",
+      "reason": "Calibration Keep R1.6; preserve achievement and rating threshold."
+    },
+    {
+      "id": "p-cubebld",
+      "action": "refine",
+      "reason": "Calibration Keep R3.6; WCA blindfold rules distinguish memorisation from solving."
+    },
+    {
+      "id": "p-juggle3",
+      "action": "refine",
+      "reason": "Calibration Keep R1.3; consistency earned by one-minute sustained pattern."
+    },
+    {
+      "id": "p-juggle5",
+      "action": "refine",
+      "reason": "Calibration Keep R3.4; major step up; preserve exact duration."
+    },
+    {
+      "id": "p-card",
+      "action": "refine",
+      "reason": "Initial repertoire before fluent combo; all five tricks independently repeatable."
+    },
+    {
+      "id": "p-faro",
+      "action": "refine",
+      "reason": "Distinct precision feat, existing hidden; shuffle exact alternation rather than visual guess."
+    },
+    {
+      "id": "p-pen",
+      "action": "refine",
+      "reason": "Calibration Keep R2.5; distinct repertoire and repeatability."
+    },
+    {
+      "id": "p-ambidex",
+      "action": "refine",
+      "reason": "Calibration Keep R3.7; functional writing not an arbitrary ability claim."
+    },
+    {
+      "id": "p-type",
+      "action": "refine",
+      "reason": "Calibration Keep R2.13; comparable word counting method."
+    },
+    {
+      "id": "p-darts",
+      "action": "refine",
+      "reason": "One perfect three-dart visit is a recognised standard maximum; retain, but proof must establish valid play rather than a lucky photograph."
+    },
+    {
+      "id": "p-reflex",
+      "action": "refine",
+      "reason": "Calibration Keep R2.7; prevent device-dependent or anticipation-biased claims."
+    },
+    {
+      "id": "p-climb",
+      "action": "refine",
+      "reason": "Standalone climbing already exists; intermediate node supplies a progression bridge."
+    },
+    {
+      "id": "p-summit",
+      "action": "refine",
+      "reason": "Previously approved; altitude is distinct from climbing grade. Link lower summit with explicit ascent requirement, not sightseeing."
+    },
+    {
+      "id": "p-sky",
+      "action": "refine",
+      "reason": "Calibration Keep R1.10; independent qualification demonstrates skill, not tandem participation."
+    },
+    {
+      "id": "p-swim100",
+      "action": "add",
+      "reason": "Restore meaningful beginner swimming milestone and independent water confidence."
+    },
+    {
+      "id": "p-swim-open3",
+      "action": "add",
+      "reason": "Restores prior 3 km achievement and bridges to Oceanborn."
+    },
+    {
+      "id": "p-cycle50",
+      "action": "add",
+      "reason": "Restore prior worthwhile intermediate cycling distance."
+    },
+    {
+      "id": "p-cycle200",
+      "action": "add",
+      "reason": "Restores distinct all-day endurance feat from earlier Physical work."
+    },
+    {
+      "id": "p-sprinttri",
+      "action": "add",
+      "reason": "World Triathlon standard sprint distance; first meaningful multisport achievement."
+    },
+    {
+      "id": "p-halftri",
+      "action": "add",
+      "reason": "Restores prior half-distance bridge before full-distance Iron Will."
+    },
+    {
+      "id": "p-frontlever",
+      "action": "add",
+      "reason": "Restore distinct straight-arm pulling skill from master catalogue."
+    },
+    {
+      "id": "p-bridge",
+      "action": "add",
+      "reason": "Restore prior controlled bridge; distinct extension capability, not a split variant."
+    },
+    {
+      "id": "p-dance1",
+      "action": "add",
+      "reason": "Restore prior choreography goal as a meaningful first independent performance."
+    },
+    {
+      "id": "p-martial-grade",
+      "action": "add",
+      "reason": "Restore assessed martial art progress without requiring a fight or popularity."
+    },
+    {
+      "id": "p-climb-v2",
+      "action": "add",
+      "reason": "Meaningful earlier bouldering goal before advanced V5 route."
+    },
+    {
+      "id": "p-summit1000",
+      "action": "add",
+      "reason": "Restore earlier summit milestone with actual ascent to test capability rather than tourism."
+    },
+    {
+      "id": "p-cube-oh",
+      "action": "add",
+      "reason": "A distinct competition discipline beyond speed or puzzle size."
+    },
+    {
+      "id": "p-card-combo",
+      "action": "add",
+      "reason": "Advanced integration; optional unusual hidden unlock that rewards genuine dexterity."
+    },
+    {
+      "id": "p-pen-combo",
+      "action": "add",
+      "reason": "Advanced linking of a known repertoire, rather than a new rote count."
+    },
+    {
+      "id": "p-cube20",
+      "action": "add",
+      "reason": "Substantial missing intermediate speed threshold before the calibration sub-10 goal."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.worldathletics.org/en/stats/records/certified-roadevents",
+      "appliesTo": "Running timed distances",
+      "notes": "Official course measurement and distance standards. Catalogue sub30/sub20/sub17 thresholds are project criteria, not federation rankings."
+    },
+    {
+      "url": "https://www.worldathletics.org/en/disciplines/road-running/marathon",
+      "appliesTo": "p-marathon,p-marathon3",
+      "notes": "Official marathon distance and race context."
+    },
+    {
+      "url": "https://www.swimming.org/swimengland/adult-swimming-awards/",
+      "appliesTo": "p-swim100,p-swim1",
+      "notes": "Swim England distance awards support beginner water-confidence progression."
+    },
+    {
+      "url": "https://resources.fina.org/fina/document/2026/02/18/e6815ecc-06d9-4f0b-98e9-4c441cf5e6a3/2026-02-18_World-Aquatics_CR-Final.pdf",
+      "appliesTo": "p-strokes,p-ocean",
+      "notes": "World Aquatics stroke/event rules; coach can use safe pool starts."
+    },
+    {
+      "url": "https://triathlon.org/agegroup",
+      "appliesTo": "p-sprinttri,p-triathlon",
+      "notes": "Official sprint and standard triathlon event distances."
+    },
+    {
+      "url": "https://www.ironman.com/stories/intro-triathlon/what-is-a-triathlon",
+      "appliesTo": "p-halftri,p-iron",
+      "notes": "IRONMAN distance definitions; rounded 42.2 km displayed by organiser."
+    },
+    {
+      "url": "https://everesting.com/rules/ride/",
+      "appliesTo": "p-everest",
+      "notes": "Official full cycling challenge requires 8,848 m elevation gain; solo achievement excludes team and shorter variants."
+    },
+    {
+      "url": "https://www.worldcubeassociation.org/regulations/full/",
+      "appliesTo": "p-cube,p-cube30,p-cube20,p-cube10,p-cubebld,p-cube-oh",
+      "notes": "WCA events, competition procedures, averages and blindfold/one-handed rules. Specific speed cutoffs are project criteria."
+    },
+    {
+      "url": "https://www.uspa.org/members/licenses/a-license-requirements-and-forms",
+      "appliesTo": "p-sky",
+      "notes": "Example recognised independent licence requires formal skill progression and assessment; local governing body rules prevail."
+    }
+  ]
+}

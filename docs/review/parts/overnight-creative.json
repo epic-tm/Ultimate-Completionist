@@ -1,0 +1,2303 @@
+{
+  "domains": [
+    "creative",
+    "communication"
+  ],
+  "achievements": [
+    {
+      "id": "c-art",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Drawing",
+      "title": "First Impression",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "brush",
+      "description": "See it, then draw it.",
+      "requirement": "Complete an original observational drawing of a physical still life using proportion, perspective and shading.",
+      "verification": "Show the real still-life arrangement or a permissioned reference and the finished drawing with sketches. Use a published-before-attempt catalogue rubric: technical control, intentional composition, coherent form, clear artistic intent. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -81,
+          -263
+        ],
+        "expanded": [
+          -243,
+          -789
+        ]
+      }
+    },
+    {
+      "id": "c-portrait",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Drawing",
+      "title": "Face Value",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-art"
+      ],
+      "icon": "brush",
+      "description": "Bring a face to life.",
+      "requirement": "Draw a realistic portrait from observation, without tracing or generated image substitution.",
+      "verification": "Finished work, consented reference, and intermediate sketches; Use a published-before-attempt catalogue rubric: likeness, facial proportions, value transitions, form and volume. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "R1.13",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -155,
+          -501
+        ],
+        "expanded": [
+          -465,
+          -1503
+        ]
+      }
+    },
+    {
+      "id": "c-character",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Character design",
+      "title": "World Builder",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-art"
+      ],
+      "icon": "brush",
+      "description": "Give an imagined person a form.",
+      "requirement": "Create an original character design sheet with front, side and back views, consistent proportions and a coherent visual identity.",
+      "verification": "Front, side and back views and process sketches; Use a published-before-attempt catalogue rubric: consistent proportions, recognisable silhouette, coherent visual vocabulary, legibility as a model sheet. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "legacy",
+        "adjusted",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          -525
+        ],
+        "expanded": [
+          0,
+          -1575
+        ]
+      }
+    },
+    {
+      "id": "c-illustration",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Illustration",
+      "title": "A World on Paper",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-portrait",
+        "c-character"
+      ],
+      "icon": "brush",
+      "description": "A scene worth stepping into.",
+      "requirement": "Finish a fully original illustration with multiple figures or objects, a coherent environment, deliberate composition and lighting.",
+      "verification": "Final artwork and visual development evidence; Use a published-before-attempt catalogue rubric: composition, spatial relationships, lighting, visual storytelling, originality. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          200,
+          -645
+        ],
+        "expanded": [
+          600,
+          -1935
+        ]
+      }
+    },
+    {
+      "id": "c-piano",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Instrumental performance",
+      "title": "First Note",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "instrument",
+      "description": "One complete piece.",
+      "requirement": "Learn and perform one complete recognisable piece on piano from start to finish.",
+      "verification": "Live witnessed or uncut recording of complete piece, with score or reference and original player visible if consented. Pitch and rhythm must remain recognisable throughout, with stable pulse and no restart; sight-reading and memorisation are not mandatory.",
+      "origin": [
+        "R2.11",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          208,
+          -180
+        ],
+        "expanded": [
+          624,
+          -540
+        ]
+      }
+    },
+    {
+      "id": "c-perform",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Instrumental performance",
+      "title": "Concert Ready",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-piano"
+      ],
+      "icon": "instrument",
+      "description": "The performance is yours.",
+      "requirement": "Perform a prepared set of three contrasting complete pieces on one instrument without restarting, with repertoire at an intermediate level comparable in demand to ABRSM Grades 3–5.",
+      "verification": "Recognised equivalent assessment or the programme, witness/uncut recording, and a competent music assessor. Use a published-before-attempt catalogue rubric: pitch or relevant note accuracy, rhythmic and tempo control, tone, musical phrasing, continuity and expressive delivery. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          397,
+          -344
+        ],
+        "expanded": [
+          1191,
+          -1032
+        ]
+      }
+    },
+    {
+      "id": "c-multi",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Multi-instrument performance",
+      "title": "Multi-Instrumentalist",
+      "tier": "IV",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "c-perform"
+      ],
+      "icon": "instrument",
+      "description": "More than one musical language.",
+      "requirement": "Perform an intermediate-level piece comparable in demand to ABRSM Grade 3 or higher on each of three genuinely distinct instruments. A closely related instrument with identical operating technique does not count twice.",
+      "verification": "Three witnessed or uncut performances and repertoire references; Use a published-before-attempt catalogue rubric: pitch or relevant note accuracy, rhythmic and tempo control, tone, musical phrasing, continuity and expressive delivery. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "R3.13-modified",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          750,
+          -440
+        ],
+        "expanded": [
+          2250,
+          -1320
+        ]
+      }
+    },
+    {
+      "id": "c-sing",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Vocal performance",
+      "title": "Find Your Voice",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "mic",
+      "description": "Make the melody your own.",
+      "requirement": "Sing one complete piece with consistent pitch, rhythm and intelligible delivery in a comfortable key.",
+      "verification": "Witnessed or uncut live vocal recording and a competent music assessor. Use a published-before-attempt catalogue rubric: pitch or relevant note accuracy, rhythmic and tempo control, tone, musical phrasing, continuity and expressive delivery. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. No painful range, forced resonance or pitch target. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          362,
+          -131
+        ],
+        "expanded": [
+          1086,
+          -393
+        ]
+      }
+    },
+    {
+      "id": "c-live",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Performance",
+      "title": "Centre Stage",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-sing",
+        "c-perform"
+      ],
+      "icon": "mic",
+      "description": "Let the audience hear you.",
+      "requirement": "Perform a complete musical piece or prepared set for a live audience independently of whether it is sung or instrumental.",
+      "verification": "An organiser or audience member confirms a real audience and complete performance, or consented recording documents it. No audience-size threshold; school and community recitals count.",
+      "origin": [
+        "legacy",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          518,
+          -86
+        ],
+        "expanded": [
+          1554,
+          -258
+        ]
+      }
+    },
+    {
+      "id": "c-song",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Composition",
+      "title": "Composer",
+      "tier": "III",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "c-sing",
+        "c-perform"
+      ],
+      "icon": "instrument",
+      "description": "From idea to music.",
+      "requirement": "Compose and perform an original complete song or instrumental piece with coherent musical structure and original material.",
+      "verification": "Dated lead sheet, score, demo or project and a complete performance/render; distinguish original contribution from collaborators, samples, tools or assistance, and document rights. Use a published-before-attempt catalogue rubric: motivic or melodic coherence, harmonic or textural intent, rhythmic organisation, complete musical structure. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "R1.5",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          870,
+          15
+        ],
+        "expanded": [
+          2610,
+          45
+        ]
+      }
+    },
+    {
+      "id": "c-album",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Production",
+      "title": "In Harmony",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-song"
+      ],
+      "icon": "instrument",
+      "description": "A collection of your own sound.",
+      "requirement": "Complete and release a coherent original musical release of at least five distinct finished tracks, personally contributing composition or production to each.",
+      "verification": "Five finished recordings and production evidence identifying personal contribution to each, plus public or privately deliverable release package. Verify rights and attribution; assess sequencing and consistent finishing quality. No listener-count requirement.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          813,
+          165
+        ],
+        "expanded": [
+          2439,
+          495
+        ]
+      }
+    },
+    {
+      "id": "c-voices",
+      "domain": "creative",
+      "skill": "Performance",
+      "discipline": "Voice acting",
+      "title": "Voice Vault",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-voice1"
+      ],
+      "icon": "mic",
+      "description": "Five voices, one performer.",
+      "requirement": "Accurately imitate five distinct character voices through short original lines, without voice conversion or generated speech.",
+      "verification": "Five original spoken lines, witnessed live or recorded unedited. At least two independent listeners each match four out of five voices to a predeclared five-character set; no voice conversion, impersonation for deception or vocal strain.",
+      "origin": [
+        "R3.14",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          381,
+          362
+        ],
+        "expanded": [
+          1143,
+          1086
+        ]
+      }
+    },
+    {
+      "id": "c-acting",
+      "domain": "creative",
+      "skill": "Performance",
+      "discipline": "Acting",
+      "title": "In Character",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-voices"
+      ],
+      "icon": "mask",
+      "description": "Become someone else on stage.",
+      "requirement": "Perform a complete dramatic monologue or scene of at least three minutes with consistent character, intention and clear delivery.",
+      "verification": "Witnessed performance or uncut recording using original, licensed or public-domain script. Use a published-before-attempt catalogue rubric: sustained character, clear intention, intelligibility, controlled expression, scene continuity. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          227,
+          473
+        ],
+        "expanded": [
+          681,
+          1419
+        ]
+      }
+    },
+    {
+      "id": "c-writing",
+      "domain": "creative",
+      "skill": "Writing",
+      "discipline": "Fiction",
+      "title": "Once Upon a Time",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "pen",
+      "description": "A story begins and ends.",
+      "requirement": "Write and finish an original short story of at least 1,000 words with a complete narrative arc.",
+      "verification": "Draft history and completed work. Use a published-before-attempt catalogue rubric: complete narrative arc, character or viewpoint, coherence, originality, revision. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -55,
+          381
+        ],
+        "expanded": [
+          -165,
+          1143
+        ]
+      }
+    },
+    {
+      "id": "c-novel",
+      "domain": "creative",
+      "skill": "Writing",
+      "discipline": "Long-form fiction",
+      "title": "The Author",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-writing"
+      ],
+      "icon": "book",
+      "description": "A whole world between covers.",
+      "requirement": "Complete and revise an original novel-length manuscript with a coherent beginning, development and ending (at least 50,000 words).",
+      "verification": "Manuscript with word count, development history including a substantive revision and editorial review. Use a published-before-attempt catalogue rubric: coherent long-form structure, sustained character or narrative voice, stylistic control, revision quality, originality. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -403,
+          726
+        ],
+        "expanded": [
+          -1209,
+          2178
+        ]
+      }
+    },
+    {
+      "id": "c-photo",
+      "domain": "creative",
+      "skill": "Photography & Film",
+      "discipline": "Photography",
+      "title": "Through the Lens",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "camera",
+      "description": "Tell a story with light.",
+      "requirement": "Create an original curated photo essay of eight or more distinct photographs documenting one theme, with intentional framing and lighting.",
+      "verification": "Eight or more original image files and an annotated selection/contact sheet; exclude generated substitutes; Use a published-before-attempt catalogue rubric: intentional composition, exposure or lighting control, theme or visual sequence, editing and selection. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Obtain consent where needed. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -489,
+          191
+        ],
+        "expanded": [
+          -1467,
+          573
+        ]
+      }
+    },
+    {
+      "id": "c-design",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Graphic design",
+      "title": "Visual Language",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "brush",
+      "description": "Make the message visible.",
+      "requirement": "Design a coherent original visual identity for a fictional or real project: mark, typography, palette, and three practical applications.",
+      "verification": "Show process alternatives, rationale, master assets and three final mockups at their intended sizes. Use a published-before-attempt catalogue rubric: readability, consistent visual hierarchy, meaningful fit to audience, repeatable identity across applications. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -499,
+          -165
+        ],
+        "expanded": [
+          -1497,
+          -495
+        ]
+      }
+    },
+    {
+      "id": "c-craft",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Making & craft",
+      "title": "Made by Hand",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "tools",
+      "description": "An idea becomes an object.",
+      "requirement": "Design and create a finished original handcrafted object with deliberate form, fit and finish, using a documented making process.",
+      "verification": "Show original plan, materials and process, and finished item; check safety and appropriate use. Use a published-before-attempt catalogue rubric: design intent, material control, fit and finish, originality or adaptation. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -408,
+          -331
+        ],
+        "expanded": [
+          -1224,
+          -993
+        ]
+      }
+    },
+    {
+      "id": "k-b2",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Language proficiency",
+      "title": "New Tongue",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-b1"
+      ],
+      "icon": "chat",
+      "description": "A new way to understand the world.",
+      "requirement": "Demonstrate B2 proficiency in one language additional to your primary language, across appropriate receptive and productive skills.",
+      "verification": "Use a recognised CEFR-aligned assessment or independent qualified assessor with predeclared tasks and CEFR descriptors for reception, production and interaction in the relevant modality. All assessed skills must reach the stated level. An additional language is one outside the participant’s declared primary language or languages; signed languages count if equivalent modality-appropriate assessment is provided.",
+      "origin": [
+        "R3.19-modified",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -251,
+          -461
+        ],
+        "expanded": [
+          -753,
+          -1383
+        ]
+      }
+    },
+    {
+      "id": "k-c1",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Language proficiency",
+      "title": "Fluent Expression",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-b2"
+      ],
+      "icon": "chat",
+      "description": "Speak beyond everyday conversation.",
+      "requirement": "Demonstrate C1 proficiency in one additional language across appropriate skills.",
+      "verification": "Use a recognised CEFR-aligned assessment or independent qualified assessor with predeclared tasks and CEFR descriptors for reception, production and interaction in the relevant modality. All assessed skills must reach the stated level. An additional language is one outside the participant’s declared primary language or languages; signed languages count if equivalent modality-appropriate assessment is provided.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -323,
+          -593
+        ],
+        "expanded": [
+          -969,
+          -1779
+        ]
+      }
+    },
+    {
+      "id": "k-poly3",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Multilingualism",
+      "title": "Polyglot",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-b2"
+      ],
+      "icon": "globe",
+      "description": "Three languages beyond your own.",
+      "requirement": "Demonstrate B2 or higher proficiency in three additional languages.",
+      "verification": "Use a recognised CEFR-aligned assessment or independent qualified assessor with predeclared tasks and CEFR descriptors for reception, production and interaction in the relevant modality. All assessed skills must reach the stated level. For each distinct additional language. An additional language is one outside the participant’s declared primary language or languages; signed languages count if equivalent modality-appropriate assessment is provided.",
+      "origin": [
+        "R1.9",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          -830
+        ],
+        "expanded": [
+          0,
+          -2490
+        ]
+      }
+    },
+    {
+      "id": "k-poly5",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Multilingualism",
+      "title": "The Linguist",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-poly3",
+        "k-c1"
+      ],
+      "icon": "globe",
+      "description": "Five languages, five doors into the world.",
+      "requirement": "Demonstrate B2 or higher proficiency in five additional languages.",
+      "verification": "Use a recognised CEFR-aligned assessment or independent qualified assessor with predeclared tasks and CEFR descriptors for reception, production and interaction in the relevant modality. All assessed skills must reach the stated level. For five distinct additional languages. An additional language is one outside the participant’s declared primary language or languages; signed languages count if equivalent modality-appropriate assessment is provided.",
+      "origin": [
+        "legacy",
+        "adjusted",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          -1020
+        ],
+        "expanded": [
+          0,
+          -3060
+        ]
+      }
+    },
+    {
+      "id": "k-morse",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Morse code",
+      "title": "Dot Dash",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "signal",
+      "description": "Speak in dots and dashes.",
+      "requirement": "Correctly encode and decode all 26 Latin letters and ten digits in International Morse code from memory.",
+      "verification": "Use ITU-R M.1677-1 character mappings. Test two independent randomised sets in each direction without a reference or decoding tools; all 36 letters and digits correct both directions.",
+      "origin": [
+        "R2.18",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          132,
+          -242
+        ],
+        "expanded": [
+          396,
+          -726
+        ]
+      }
+    },
+    {
+      "id": "k-morsespeed",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Morse code",
+      "title": "Signal Sent",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-morse"
+      ],
+      "icon": "signal",
+      "description": "Send a message through sound.",
+      "requirement": "Accurately receive an unseen 100-character plain text Morse message at 15 words per minute, with at least 98% character accuracy.",
+      "verification": "Use unseen 100-character plain text at 15 effective PARIS words/minute, standard ITU character/word spacing. Record source and transcript; substitution/insertion/deletion each an error, at most two total; no decoder or assistance.",
+      "origin": [
+        "legacy",
+        "adjusted",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          251,
+          -461
+        ],
+        "expanded": [
+          753,
+          -1383
+        ]
+      }
+    },
+    {
+      "id": "k-speech",
+      "domain": "communication",
+      "skill": "Public Speaking",
+      "discipline": "Presentation",
+      "title": "Speak Up",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "mic",
+      "description": "Make yourself understood.",
+      "requirement": "Deliver a coherent five-minute prepared presentation followed by audience questions, with clear organisation and intelligible delivery.",
+      "verification": "Witnessed or permissioned uncut live or recorded presentation; at least two spontaneous relevant audience questions answered. Use a published-before-attempt catalogue rubric: clear purpose, logical structure, accurate support, intelligible delivery, audience-appropriate language. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          383,
+          -40
+        ],
+        "expanded": [
+          1149,
+          -120
+        ]
+      }
+    },
+    {
+      "id": "k-public50",
+      "domain": "communication",
+      "skill": "Public Speaking",
+      "discipline": "Presentation",
+      "title": "All Eyes on You",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-speech"
+      ],
+      "icon": "mic",
+      "description": "Hold a room's attention.",
+      "requirement": "Deliver a successful live public presentation to at least 50 people.",
+      "verification": "Organiser or independently verifiable attendance confirms 50 or more live audience members; record speech outline and assessment. Use a published-before-attempt catalogue rubric: clear purpose, logical structure, accurate support, intelligible delivery, audience-appropriate language. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. No reaction/view-count proxy. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "R3.20",
+        "R2.19-modified",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          522,
+          -54
+        ],
+        "expanded": [
+          1566,
+          -162
+        ]
+      }
+    },
+    {
+      "id": "k-debate",
+      "domain": "communication",
+      "skill": "Public Speaking",
+      "discipline": "Argumentation",
+      "title": "The Other Side",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-speech"
+      ],
+      "icon": "chat",
+      "description": "Defend an idea without losing the conversation.",
+      "requirement": "Participate in a formal structured debate, present a supported argument and respond directly to opposing arguments.",
+      "verification": "Live adjudicator feedback or consented recording identifies assigned resolution, supported case, rebuttal and response. Use a published-before-attempt catalogue rubric: claim/support, fair handling of opponents, reasoned rebuttal, clear delivery. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Winning not required. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          463,
+          247
+        ],
+        "expanded": [
+          1389,
+          741
+        ]
+      }
+    },
+    {
+      "id": "k-teach",
+      "domain": "communication",
+      "skill": "Explanatory Communication",
+      "discipline": "Teaching",
+      "title": "Make It Click",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-speech"
+      ],
+      "icon": "book",
+      "description": "Understanding travels from one person to another.",
+      "requirement": "Teach an unfamiliar skill or topic to a learner who then independently passes a pre-agreed practical or knowledge assessment.",
+      "verification": "Learner consents to an anonymous baseline and fresh post-lesson test; agree a scoring rubric, check baseline does not already pass, then check passes without coaching. Record lesson plan and scored results, not private learner identifiers.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          89,
+          517
+        ],
+        "expanded": [
+          267,
+          1551
+        ]
+      }
+    },
+    {
+      "id": "k-interview",
+      "domain": "communication",
+      "skill": "Explanatory Communication",
+      "discipline": "Interviewing",
+      "title": "Ask the Right Questions",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "mic",
+      "description": "Listen before you speak.",
+      "requirement": "Conduct a structured interview with an informed consenting person, ask meaningful follow-up questions and accurately summarise their viewpoint.",
+      "verification": "Document consent, six prepared open prompts, two responsive follow-ups and a final summary confirmed accurate by the participant. Recording is optional; do not retain personally identifying details unnecessarily.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -133,
+          361
+        ],
+        "expanded": [
+          -399,
+          1083
+        ]
+      }
+    },
+    {
+      "id": "k-negotiate",
+      "domain": "communication",
+      "skill": "Interpersonal Communication",
+      "discipline": "Negotiation",
+      "title": "Common Ground",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "chat",
+      "description": "Find a solution both sides can accept.",
+      "requirement": "Complete a realistic assessed negotiation simulation reaching a feasible agreement that addresses both sides' documented priorities.",
+      "verification": "Choose a documented two-sided scenario with independently assigned priorities and feasible outcomes. Use a published-before-attempt catalogue rubric: active listening, clear proposals, fair trade-offs, feasible documented agreement. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. No coercion or personal disputes. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -491,
+          187
+        ],
+        "expanded": [
+          -1473,
+          561
+        ]
+      }
+    },
+    {
+      "id": "k-access",
+      "domain": "communication",
+      "skill": "Interpersonal Communication",
+      "discipline": "Accessible communication",
+      "title": "Bridge the Gap",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-teach"
+      ],
+      "icon": "chat",
+      "description": "Make information accessible.",
+      "requirement": "Adapt a complex factual explanation into plain language and an accessible multimodal format, then demonstrate comprehension with consenting representative users or a standardised accessibility review.",
+      "verification": "Original and adapted materials; assess plain-language clarity, accurate meaning, and relevant WCAG 2.2 criteria such as text alternatives, captions, and contrast for digital material. A separate consenting user demonstrates comprehension or reviewer checks an equivalent documented test. No public release required.",
+      "origin": [
+        "new",
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -518,
+          -83
+        ],
+        "expanded": [
+          -1554,
+          -249
+        ]
+      }
+    },
+    {
+      "id": "c-paint",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Painting",
+      "title": "Colour Theory",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-art"
+      ],
+      "icon": "palette",
+      "description": "Make colour and form work together.",
+      "requirement": "Complete an original painting, traditional or digital, that uses intentional colour mixing, values, light and composition to represent a subject or express an idea.",
+      "verification": "Show source file or physical work, colour studies, and intermediate stages. Use a published-before-attempt catalogue rubric: technical control, intentional composition, coherent form, clear artistic intent. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-sculpt",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Sculpture",
+      "title": "Taking Shape",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-art"
+      ],
+      "icon": "sculpt",
+      "description": "Give an idea physical form.",
+      "requirement": "Create an original sculpture in the round with coherent form from multiple viewpoints and a stable, safe structure.",
+      "verification": "Photographs or live inspection from front, side, back and above; show study sketches and making process. Use a published-before-attempt catalogue rubric: three-dimensional form, proportion, structural stability, surface or material handling. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-exhibit",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Portfolio",
+      "title": "Gallery of One",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-paint",
+        "c-sculpt",
+        "c-illustration"
+      ],
+      "icon": "brush",
+      "description": "Make a body of work worth experiencing.",
+      "requirement": "Curate a coherent series of at least eight original completed artworks exploring a common theme, for a physical or digital exhibition, including an artist statement and a thoughtful order.",
+      "verification": "Dated process evidence, final collection, selection rationale and exhibition or private showcase. Use a published-before-attempt catalogue rubric: coherence, range of techniques, resolved visual works, expressive intent, curation and presentation. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-sightread",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Sight-reading",
+      "title": "At First Sight",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-piano"
+      ],
+      "icon": "sheetmusic",
+      "description": "Play a piece you have never seen.",
+      "requirement": "Perform an unfamiliar music excerpt at a sight-reading level comparable to ABRSM Grade 3 on one instrument after no more than 30 seconds preparation, with stable pulse.",
+      "verification": "A qualified assessor selects an unseen standard-level excerpt before the session and records the score or result. Use a published-before-attempt catalogue rubric: pitch or relevant note accuracy, rhythmic and tempo control, tone, musical phrasing, continuity and expressive delivery. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-listen",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Aural musicianship",
+      "title": "By Ear",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-piano"
+      ],
+      "icon": "instrument",
+      "description": "Turn sound into music.",
+      "requirement": "Listen to three previously unheard monophonic melodies of 4–8 bars at a comfortable tempo and reproduce each independently on an instrument or in standard notation, at at least 90% pitch and rhythmic-event accuracy across all three.",
+      "verification": "Preselected original or public-domain melodies in a comfortable key; source and attempts archived, up to three listenings per melody, no score or note-identification tool. Independent scoring of pitch and rhythm.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-ensemble",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Ensemble performance",
+      "title": "In Sync",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-perform",
+        "c-sing"
+      ],
+      "icon": "instrument",
+      "description": "Listen and play as one.",
+      "requirement": "Complete a prepared piece of at least three minutes as a distinct performer in an ensemble of at least two people, following cues, maintaining synchronisation and personally contributing musical material.",
+      "verification": "Organiser/witness or consented uncut recording confirms individual role; assessor evaluates entry cues, ensemble balance, rhythm and part accuracy. No requirement for public release.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-grade8",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Advanced instrumental or vocal performance",
+      "title": "Virtuoso",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-perform",
+        "c-sightread"
+      ],
+      "icon": "medal",
+      "description": "Perform with mature technique.",
+      "requirement": "Pass ABRSM Grade 8 Music Performance or Practical Music, a preapproved comparable recognised Grade 8 assessment, or perform a complete equivalent Grade 8 programme to the published performance pass standard under independent qualified assessment.",
+      "verification": "Certificate or repertoire with assessor report explicitly identifying the matched syllabus, piece-level assessment and pass outcome. No paid exam required if the equivalent assessment route meets the same standard.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-diploma",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Diploma-level performance",
+      "title": "Master of the Stage",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-grade8",
+        "c-live"
+      ],
+      "icon": "crown",
+      "description": "Sustain an advanced musical programme.",
+      "requirement": "Pass the ARSM Music Performance diploma, an externally recognised equivalent, or independently demonstrate a 30-minute complete diploma-level performance programme assessed to the relevant published pass standard.",
+      "verification": "Award record or complete programme, syllabus benchmark and independent diploma-standard assessor report. Assess performance technique, interpretation and coherence of the programme.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-improv",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Musical improvisation",
+      "title": "No Sheet Required",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": true,
+      "links": [
+        "c-listen",
+        "c-perform"
+      ],
+      "icon": "instrument",
+      "description": "Make music in real time.",
+      "requirement": "Improvise a coherent unprepared 2-minute musical performance from an assessor-selected simple progression or rhythmic framework, maintaining metre and developing an original musical motif.",
+      "verification": "Framework revealed at start, up to 60 seconds to inspect; uncut witnessed performance, no backing melody or composition tool. Use a published-before-attempt catalogue rubric: rhythmic continuity, musical response to the framework, motif development, originality and shape. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-edit",
+      "domain": "creative",
+      "skill": "Photography & Film",
+      "discipline": "Video editing",
+      "title": "Cut to the Chase",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-photo"
+      ],
+      "icon": "camera",
+      "description": "Make images communicate an idea.",
+      "requirement": "Edit a complete original 60–180 second video from recorded or lawfully provided source footage, with a clear story or purpose, intentional cuts, intelligible audio and accurate credits.",
+      "verification": "Source/project files, exported piece and edit rationale; Use a published-before-attempt catalogue rubric: continuity, pacing, sound intelligibility, completion and creative choices. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. No public upload or animation milestone required. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-film",
+      "domain": "creative",
+      "skill": "Photography & Film",
+      "discipline": "Live-action filmmaking",
+      "title": "Behind the Camera",
+      "tier": "IV",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "c-edit",
+        "c-photo",
+        "c-writing"
+      ],
+      "icon": "camera",
+      "description": "Bring a story from script to screen.",
+      "requirement": "Create a complete original live-action short of 4–12 minutes, personally leading script or documentary treatment, directing shots and editing the finished piece.",
+      "verification": "Treatment/script, footage and edit project, finished film and credited roles; Use a published-before-attempt catalogue rubric: coherent story or documentary structure, intentional cinematography, sound clarity, editing, original contribution. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Consent and rights must be documented. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-sound",
+      "domain": "creative",
+      "skill": "Music",
+      "discipline": "Audio production",
+      "title": "Sound Architect",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-song"
+      ],
+      "icon": "waveform",
+      "description": "Shape sound, not only notes.",
+      "requirement": "Create an original audio production, 2–5 minutes long, with at least four personally recorded, synthesised or lawfully sourced independently editable sound layers, purposeful arrangement and a balanced final mix.",
+      "verification": "Multitrack project, authorised sources, and final export; Use a published-before-attempt catalogue rubric: clear arrangement, audible intentional layers, balance and absence of unintended clipping, creative sound design. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-poem",
+      "domain": "creative",
+      "skill": "Writing",
+      "discipline": "Poetry",
+      "title": "Between the Words",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-writing"
+      ],
+      "icon": "pen",
+      "description": "Say more with less.",
+      "requirement": "Complete and revise an original sequence of three poems of different forms, voices or structures, each showing intentional imagery, language and thematic focus.",
+      "verification": "Drafts and final poems; Use a published-before-attempt catalogue rubric: intentional language, imagery or sound, distinct forms or voices, coherence of the finished works. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-script",
+      "domain": "creative",
+      "skill": "Writing",
+      "discipline": "Scriptwriting",
+      "title": "Page to Stage",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-writing",
+        "c-acting"
+      ],
+      "icon": "scroll",
+      "description": "Write words that can be performed.",
+      "requirement": "Write and revise an original dramatic script for a 5–15 minute reading or performance with a complete central conflict, character motivations and performable dialogue.",
+      "verification": "Drafts, final script and witnessed table read or performance where practical; Use a published-before-attempt catalogue rubric: dramatic arc, character intention, dialogue, performability. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-interface",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Interaction design",
+      "title": "Designed to Use",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-design"
+      ],
+      "icon": "brush",
+      "description": "Give a design an intuitive purpose.",
+      "requirement": "Produce an original clickable prototype for a defined real-world user task, including a complete interaction flow and a second revision informed by at least three informed consenting user trials.",
+      "verification": "Design file, initial and revised prototype, anonymised task-test observations and rationale. Use a published-before-attempt catalogue rubric: clarity of user flow, visual hierarchy, response to observed problems, accessible readable design. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "c-voice1",
+      "domain": "creative",
+      "skill": "Performance",
+      "discipline": "Voice acting",
+      "title": "Second Voice",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "mic",
+      "description": "Find another expressive character.",
+      "requirement": "Create one distinct sustained original character voice, using three original lines in different emotional contexts, without voice conversion or strain.",
+      "verification": "Three witnessed or unedited recordings and contrasting natural speaking sample. Two listeners independently identify a consistent distinct character across the three lines; no impersonation for deception.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "k-a2",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Language proficiency",
+      "title": "Open a Door",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "chat",
+      "description": "Handle everyday exchanges in another language.",
+      "requirement": "Demonstrate CEFR A2 proficiency in one additional language across reception, production and interaction.",
+      "verification": "Use a recognised CEFR-aligned assessment or independent qualified assessor with predeclared tasks and CEFR descriptors for reception, production and interaction in the relevant modality. All assessed skills must reach the stated level. An additional language is one outside the participant’s declared primary language or languages; signed languages count if equivalent modality-appropriate assessment is provided.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "k-b1",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Language proficiency",
+      "title": "Find Your Words",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-a2"
+      ],
+      "icon": "chat",
+      "description": "Communicate independently in everyday situations.",
+      "requirement": "Demonstrate CEFR B1 proficiency in one additional language across reception, production and interaction.",
+      "verification": "Use a recognised CEFR-aligned assessment or independent qualified assessor with predeclared tasks and CEFR descriptors for reception, production and interaction in the relevant modality. All assessed skills must reach the stated level. An additional language is one outside the participant’s declared primary language or languages; signed languages count if equivalent modality-appropriate assessment is provided.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "k-c2",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Language proficiency",
+      "title": "Without Translation",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-c1"
+      ],
+      "icon": "globe",
+      "description": "Communicate with exceptional precision.",
+      "requirement": "Demonstrate CEFR C2 proficiency in one additional language across reception, production and interaction.",
+      "verification": "Use a recognised CEFR-aligned assessment or independent qualified assessor with predeclared tasks and CEFR descriptors for reception, production and interaction in the relevant modality. All assessed skills must reach the stated level. An additional language is one outside the participant’s declared primary language or languages; signed languages count if equivalent modality-appropriate assessment is provided.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "k-interpret",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Mediation",
+      "title": "Between Worlds",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-b2",
+        "k-interview"
+      ],
+      "icon": "globe",
+      "description": "Carry meaning between languages.",
+      "requirement": "Mediate an unfamiliar five-minute spoken, signed or written source into another language at B2 or higher, preserving the main meaning and material details and helping the recipient resolve a misunderstanding.",
+      "verification": "A preselected unseen source, mediation task and a bilingual assessor apply CEFR mediation descriptors. Record or document source, rendition and response; no real confidential material or high-stakes interpreting.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "k-morse20",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Morse code",
+      "title": "On the Air",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-morsespeed"
+      ],
+      "icon": "signal",
+      "description": "Send and receive at working speed.",
+      "requirement": "Send and receive separate unfamiliar 100-character plain text International Morse messages at 20 effective WPM with at least 98% character accuracy in both directions. Use a practice key or simulator only; no radio transmission licence implied.",
+      "verification": "Record key audio/timing and receive transcript; ITU timing and 20 PARIS WPM, no decoder/encoder, at most two insertions, substitutions or deletions per source. ARRL equivalent copying evidence may support receive component.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "k-improv",
+      "domain": "communication",
+      "skill": "Public Speaking",
+      "discipline": "Extemporaneous speaking",
+      "title": "No Script",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": true,
+      "links": [
+        "k-speech"
+      ],
+      "icon": "speech",
+      "description": "Speak clearly when the prompt is unexpected.",
+      "requirement": "Deliver a two-minute coherent speech on an unseen neutral prompt after no more than 30 seconds preparation, without notes, followed by one spontaneous relevant question.",
+      "verification": "Independent facilitator selects prompt; uncut live or permissioned recorded response. Use a published-before-attempt catalogue rubric: clear purpose, logical structure, accurate support, intelligible delivery, audience-appropriate language. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "k-facilitate",
+      "domain": "communication",
+      "skill": "Interpersonal Communication",
+      "discipline": "Facilitation",
+      "title": "Bring It Together",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-interview",
+        "k-negotiate"
+      ],
+      "icon": "chat",
+      "description": "Help a group make a decision.",
+      "requirement": "Facilitate a 20-minute meeting of at least three consenting participants to reach a documented feasible decision, invite contributions and accurately summarise agreed actions.",
+      "verification": "Agreed agenda, anonymised decision notes and participant confirmation of the resulting decision; Use a published-before-attempt catalogue rubric: balanced participation, active listening, accurate synthesis, clear outcome. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "k-explain",
+      "domain": "communication",
+      "skill": "Explanatory Communication",
+      "discipline": "Instructional writing",
+      "title": "Clear Instructions",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "scroll",
+      "description": "Write so someone else can succeed.",
+      "requirement": "Write an illustrated or text instruction guide for a genuine multistep nonhazardous task; a learner unfamiliar with the task must complete it independently using only the guide.",
+      "verification": "Preserve the guide and anonymised task checklist; predefine successful outcomes; one consenting learner completes all essential steps without additional live coaching. Revise any confusing instructions before re-test.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "k-write",
+      "domain": "communication",
+      "skill": "Explanatory Communication",
+      "discipline": "Professional writing",
+      "title": "Make Your Case",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-explain"
+      ],
+      "icon": "pen",
+      "description": "Turn a purpose into clear useful writing.",
+      "requirement": "Create a short original professional proposal for a real or simulated initiative, including audience, problem, evidence, feasible requested action and realistic next steps.",
+      "verification": "Proposal and a factual-source checklist; Use a published-before-attempt catalogue rubric: clear ask, audience fit, reliable facts, feasibility, organisation. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "k-workshop",
+      "domain": "communication",
+      "skill": "Explanatory Communication",
+      "discipline": "Facilitated learning",
+      "title": "Teach the Room",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-teach",
+        "k-facilitate"
+      ],
+      "icon": "book",
+      "description": "Help a group learn together.",
+      "requirement": "Plan and deliver a complete 30-minute live workshop with a small group of at least three consenting learners, including practice and a fresh unaided assessment on which at least two learners who did not pass the baseline meet the agreed success criteria.",
+      "verification": "Agenda, baseline and fresh assessment, anonymised results and witness feedback; no learner identifiers or forced participation. A comparable accessible delivery mode is permitted.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "k-expert",
+      "domain": "communication",
+      "skill": "Public Speaking",
+      "discipline": "Technical presentation",
+      "title": "Defend the Idea",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-debate",
+        "k-speech",
+        "k-public50"
+      ],
+      "icon": "mic",
+      "description": "Explain a challenging idea under scrutiny.",
+      "requirement": "Deliver an original, evidence-based 10-minute talk on a substantive topic to an informed reviewing audience and respond substantively to at least five previously unseen questions, including a counterargument and a limitation.",
+      "verification": "Outline, sources, uncut or witnessed session and independent competent evaluator. Use a published-before-attempt catalogue rubric: accuracy and quality of evidence, coherent explanation, substantive unscripted response, fair counterargument handling, clear limitations. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "origin": [
+        "overnight-review"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "audit": [
+    {
+      "id": "c-art",
+      "action": "refine",
+      "reason": "Retain meaningful beginner observational drawing; make the reference and evaluation repeatable."
+    },
+    {
+      "id": "c-portrait",
+      "action": "refine",
+      "reason": "Preserve calibration R1.13 while replacing vague realism with explicit assessment."
+    },
+    {
+      "id": "c-character",
+      "action": "refine",
+      "reason": "Retain original character design without forcing stylistic realism."
+    },
+    {
+      "id": "c-illustration",
+      "action": "refine",
+      "reason": "Distinguish a complete designed scene from an exercise or character sheet."
+    },
+    {
+      "id": "c-piano",
+      "action": "refine",
+      "reason": "Retain calibration single complete piano piece; set a minimum credible Level I performance, not a grade exam."
+    },
+    {
+      "id": "c-perform",
+      "action": "refine",
+      "reason": "Anchor intermediate recital to ABRSM-style performance criteria without making a paid exam essential."
+    },
+    {
+      "id": "c-multi",
+      "action": "refine",
+      "reason": "Keep modified three-instrument achievement, with a precise independent standard."
+    },
+    {
+      "id": "c-sing",
+      "action": "refine",
+      "reason": "Separate singing skill from timbral imitation; permit comfortable accessible range."
+    },
+    {
+      "id": "c-live",
+      "action": "refine",
+      "reason": "Public performance is distinct from a graded recital; remove pressure for a large audience."
+    },
+    {
+      "id": "c-song",
+      "action": "refine",
+      "reason": "Keep original composition; assess musical authorship, not digital tooling or public reach."
+    },
+    {
+      "id": "c-album",
+      "action": "refine",
+      "reason": "Retain meaningful release distinct from one composition, with quality and distribution safeguards."
+    },
+    {
+      "id": "c-voices",
+      "action": "refine",
+      "reason": "Preserve five-character calibration keep while improving blind recognition and vocal-safety protocol."
+    },
+    {
+      "id": "c-acting",
+      "action": "refine",
+      "reason": "Distinguish coherent expressive performance from voice mimicry and remove unavailable-rubric ambiguity."
+    },
+    {
+      "id": "c-writing",
+      "action": "refine",
+      "reason": "Retain finishable original narrative at Tier II and assess coherence over length alone."
+    },
+    {
+      "id": "c-novel",
+      "action": "refine",
+      "reason": "Retain substantial completed manuscript without popularity/market dependence."
+    },
+    {
+      "id": "c-photo",
+      "action": "refine",
+      "reason": "Retain photography distinct from digital art; specify ethical source files and selection."
+    },
+    {
+      "id": "c-design",
+      "action": "refine",
+      "reason": "Keep identity-design system distinct from a single illustration."
+    },
+    {
+      "id": "c-craft",
+      "action": "refine",
+      "reason": "Clarify creative craft vs practical repair: an original designed outcome."
+    },
+    {
+      "id": "c-paint",
+      "action": "add",
+      "reason": "Painting is distinct from graphite/line drawing and enables a natural colour pathway."
+    },
+    {
+      "id": "c-sculpt",
+      "action": "add",
+      "reason": "Adds actual 3D visual expression, not a CAD functional model or repair."
+    },
+    {
+      "id": "c-exhibit",
+      "action": "add",
+      "reason": "Sustained body of work and curation extend isolated art outputs."
+    },
+    {
+      "id": "c-sightread",
+      "action": "add",
+      "reason": "Real-time musicianship is distinct from prepared repertoire."
+    },
+    {
+      "id": "c-listen",
+      "action": "add",
+      "reason": "Adds aural transcription, a practical music skill rather than perfect-pitch lottery."
+    },
+    {
+      "id": "c-ensemble",
+      "action": "add",
+      "reason": "Ensemble coordination is distinct from solo performing and suits the user’s duet interest."
+    },
+    {
+      "id": "c-grade8",
+      "action": "add",
+      "reason": "A credible advanced musicianship benchmark; difficulty based on proficiency rather than time or cost."
+    },
+    {
+      "id": "c-diploma",
+      "action": "add",
+      "reason": "Rare sustained performance beyond Grade 8; distinct from prepared beginner/intermediate recital."
+    },
+    {
+      "id": "c-improv",
+      "action": "add",
+      "reason": "A distinct expressive ability under real-time constraints; suitable hidden discovery."
+    },
+    {
+      "id": "c-edit",
+      "action": "add",
+      "reason": "Adds editing skill with a compact non-animated deliverable; respects the rejected standalone animation goal."
+    },
+    {
+      "id": "c-film",
+      "action": "add",
+      "reason": "Distinct from animation rejection; sustained live-action filmmaking and multiple production skills."
+    },
+    {
+      "id": "c-sound",
+      "action": "add",
+      "reason": "Standalone recording/production craft distinct from composing and album collection."
+    },
+    {
+      "id": "c-poem",
+      "action": "add",
+      "reason": "Adds a distinct concise literary form without arbitrary word-count vanity."
+    },
+    {
+      "id": "c-script",
+      "action": "add",
+      "reason": "Script writing differs from prose narratives and acting."
+    },
+    {
+      "id": "c-interface",
+      "action": "add",
+      "reason": "Separates design validation from technical website development."
+    },
+    {
+      "id": "c-voice1",
+      "action": "add",
+      "reason": "An accessible progression before the explicitly retained five imitations."
+    },
+    {
+      "id": "k-b2",
+      "action": "refine",
+      "reason": "Preserve modified B2 as independent user threshold, not fluent-by-self-report."
+    },
+    {
+      "id": "k-c1",
+      "action": "refine",
+      "reason": "Retain advanced CEFR distinction and avoid one-skill-only claims."
+    },
+    {
+      "id": "k-poly3",
+      "action": "refine",
+      "reason": "Preserve R1.9 exactly; apply equivalent language assessment across modalities."
+    },
+    {
+      "id": "k-poly5",
+      "action": "refine",
+      "reason": "Retain Legendary multi-language milestone with real evidence."
+    },
+    {
+      "id": "k-morse",
+      "action": "refine",
+      "reason": "Preserve full alphabet plus ten digits; ITU character set reference."
+    },
+    {
+      "id": "k-morsespeed",
+      "action": "refine",
+      "reason": "Define 15 WPM timing and error counting; ARRL offers real practice runs."
+    },
+    {
+      "id": "k-speech",
+      "action": "refine",
+      "reason": "Make skill-based prepared speaking distinct from the 50-person challenge."
+    },
+    {
+      "id": "k-public50",
+      "action": "refine",
+      "reason": "Preserve explicit 50-person Keep; assess performance rather than popularity."
+    },
+    {
+      "id": "k-debate",
+      "action": "refine",
+      "reason": "Retain formal debate as structured reasoning and responsive argumentation."
+    },
+    {
+      "id": "k-teach",
+      "action": "refine",
+      "reason": "Separate explanatory teaching from making content; measured learner improvement."
+    },
+    {
+      "id": "k-interview",
+      "action": "refine",
+      "reason": "Operationalise listening without recording pressure."
+    },
+    {
+      "id": "k-negotiate",
+      "action": "refine",
+      "reason": "Retain fair simulation as capability rather than chance of winning."
+    },
+    {
+      "id": "k-access",
+      "action": "refine",
+      "reason": "Anchor accessibility with W3C reference, plain-language and user comprehension."
+    },
+    {
+      "id": "k-a2",
+      "action": "add",
+      "reason": "Meaningful standalone functional communications threshold rather than a streak; adds early unlock."
+    },
+    {
+      "id": "k-b1",
+      "action": "add",
+      "reason": "Restores a credible intermediate unlock while preserving the separately modified B2 requirement."
+    },
+    {
+      "id": "k-c2",
+      "action": "add",
+      "reason": "C2 is a demanding specialist achievement distinct from multilingual breadth, beyond C1."
+    },
+    {
+      "id": "k-interpret",
+      "action": "add",
+      "reason": "Adds real bilingual mediation distinct from language exams and literary translation."
+    },
+    {
+      "id": "k-morse20",
+      "action": "add",
+      "reason": "Two-way skill and higher benchmark; not just receiving 15 WPM again."
+    },
+    {
+      "id": "k-improv",
+      "action": "add",
+      "reason": "Meaningful controlled on-the-spot ability rather than reinstating rejected fifteen-minute no-notes proposal."
+    },
+    {
+      "id": "k-facilitate",
+      "action": "add",
+      "reason": "Practical group communication distinct from debate, negotiation and teaching."
+    },
+    {
+      "id": "k-explain",
+      "action": "add",
+      "reason": "A distinct asynchronous explanatory skill before live teaching or accessibility adaptation."
+    },
+    {
+      "id": "k-write",
+      "action": "add",
+      "reason": "A real persuasive writing skill not covered by fictional narrative, oral speeches or formal debates."
+    },
+    {
+      "id": "k-workshop",
+      "action": "add",
+      "reason": "Group facilitation combined with measurable learning, beyond tutoring a single person."
+    },
+    {
+      "id": "k-expert",
+      "action": "add",
+      "reason": "Advanced explanatory defence; written and oral reasoning are applied in a genuine setting."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.nationalartsstandards.org/content/visual-arts-high-school-proficient",
+      "appliesTo": [
+        "c-art",
+        "c-portrait",
+        "c-character",
+        "c-illustration",
+        "c-photo",
+        "c-design",
+        "c-craft",
+        "c-paint",
+        "c-sculpt",
+        "c-exhibit",
+        "c-interface"
+      ],
+      "notes": "Primary standards use artistic processes, documented creation, critique, revision and presentation; catalogue rubrics and item counts are local proposals, not official grades."
+    },
+    {
+      "url": "https://www.nationalartsstandards.org/content/media-arts-high-school-student-works-creating",
+      "appliesTo": [
+        "c-edit",
+        "c-film",
+        "c-sound"
+      ],
+      "notes": "Authentic project evidence supports process notes, completed media work and reflection; duration and pass rubrics are local proposals, not official standard cutoffs."
+    },
+    {
+      "url": "https://teacherhub.abrsm.org/mod/page/view.php?id=2019",
+      "appliesTo": [
+        "c-piano",
+        "c-perform",
+        "c-multi",
+        "c-sing",
+        "c-sightread",
+        "c-listen",
+        "c-ensemble",
+        "c-song",
+        "c-improv",
+        "c-grade8"
+      ],
+      "notes": "ABRSM assessors balance musical pitch, time, tone, phrasing and performance; local simplified rubric is not an official ABRSM score conversion."
+    },
+    {
+      "url": "https://www.abrsm.org/en-ie/other-assessments/diplomas/music-performance",
+      "appliesTo": [
+        "c-grade8",
+        "c-diploma"
+      ],
+      "notes": "Grade 8 is the qualification progression reference; higher diploma follows Grade 8. Equivalent routes require matched benchmark evidence, not self-certification."
+    },
+    {
+      "url": "https://www.abrsm.org/sites/default/files/2026-01/ARSM%20Qualification%20Spec%20%282026%29%20%281%29.pdf#page=15",
+      "appliesTo": [
+        "c-diploma"
+      ],
+      "notes": "ARSM explicitly specifies a 30-minute programme after Grade 8; consult current syllabus before using any equivalence."
+    },
+    {
+      "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-%20cefr-3.3-common-reference-levels-global-scale",
+      "appliesTo": [
+        "k-a2",
+        "k-b1",
+        "k-b2",
+        "k-c1",
+        "k-c2",
+        "k-poly3",
+        "k-poly5"
+      ],
+      "notes": "Six-level proficiency progression is externally benchmarked; individual catalogue tier assignment and language-count milestones are proposals."
+    },
+    {
+      "url": "https://www.coe.int/en/web/education/-/common-european-framework-of-reference-for-languages-learning-teaching-assessment-14",
+      "appliesTo": [
+        "k-interpret",
+        "k-a2",
+        "k-b1",
+        "k-b2",
+        "k-c1",
+        "k-c2",
+        "k-poly3",
+        "k-poly5"
+      ],
+      "notes": "Companion Volume covers language mediation, interaction and sign language competence; assess relevant modalities rather than spoken-only skills."
+    },
+    {
+      "url": "https://www.itu.int/rec/R-REC-M.1677-1-200910-I",
+      "appliesTo": [
+        "k-morse",
+        "k-morsespeed",
+        "k-morse20"
+      ],
+      "notes": "ITU International Morse character and transmission timing reference; task accuracy thresholds are catalogue-specific."
+    },
+    {
+      "url": "https://www.arrl.org/code-transmissions",
+      "appliesTo": [
+        "k-morsespeed",
+        "k-morse20"
+      ],
+      "notes": "ARRL publishes practice speeds including 15 and 20 WPM; this supports real benchmarks but does not equate catalogue pass to an ARRL award."
+    },
+    {
+      "url": "https://www.toastmasters.org/resources/international-speech-contest-judges-guide-and-ballot",
+      "appliesTo": [
+        "k-speech",
+        "k-public50",
+        "k-improv",
+        "k-expert",
+        "k-debate"
+      ],
+      "notes": "Primary speech evaluator guide informs clarity, structure and delivery criteria; catalogue scoring and audience counts are not Toastmasters rules."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "appliesTo": [
+        "k-access",
+        "c-interface"
+      ],
+      "notes": "Use relevant WCAG criteria for accessibility review; a single guide or prototype test is not a full conformance claim."
+    }
+  ]
+}

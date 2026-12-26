@@ -1,6 +1,8 @@
 name: Achievement catalogue checks
 on:
   pull_request:
+  push:
+    branches: ["review/overnight-2026-12-27"]
 permissions:
   contents: read
 jobs:
@@ -12,6 +14,8 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/catalogue.test.cjs
+      - run: node tests/access-transition.test.cjs
+      - run: node tests/layout.test.cjs
       - run: npm install --no-save --ignore-scripts playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser.test.cjs

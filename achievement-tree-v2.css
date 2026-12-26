@@ -35,3 +35,55 @@
 @media(min-width:851px){#domains{display:grid}}
 @media(max-width:850px){#domains{display:flex;overflow-x:auto}#domains button{flex:none;font-size:13px;min-width:90px}#skillBar{font-size:12px;gap:5px}#skillBar select{max-width:124px}#skillBar a{font-size:11px}}
 @media(max-width:430px){#domainHeader .viewSwitch{gap:2px}.viewSwitch button{min-width:0;padding:4px;font-size:12px}#domainTitle{font-size:16px}#skillBar{padding:5px}#skillBar select{max-width:106px}#skillBar input{width:100px}}
+
+/* The atlas: skill bands and aligned difficulty columns replace the radial scatter. */
+#stage{isolation:isolate;background:#15171a}
+#stage::before{opacity:.42;background-size:256px}
+#viewport{background:linear-gradient(180deg,#14161a30,#08090b70)}
+#domains button{height:52px;gap:6px;min-width:0;white-space:normal;line-height:1.1}
+#domains button[aria-selected="true"]{outline-color:#eddea3}
+#skillBar{flex-wrap:wrap}
+#skillBar select{min-height:36px;max-width:210px}
+#skillBar input{min-height:36px}
+#skillBar a{color:#c6c6c8}
+#viewport #world{font-family:J,system-ui}
+.uc-column,.uc-skill-title,.uc-lane-label,.uc-band,.uc-lane-rule{position:absolute;pointer-events:none}
+.uc-column{transform:translate(-50%,-50%);background:#33363a;border:2px solid #090b0e;border-bottom:3px solid var(--tier);padding:7px 12px;color:var(--tier);font:14px J,system-ui;white-space:nowrap;box-shadow:inset 1px 1px #ffffff25,0 3px #0007}
+.uc-band{border:2px solid #50545a;border-top-color:#777a7d;border-left-color:#777a7d;box-shadow:inset 0 0 0 1px #111,3px 4px #0007}
+.uc-skill-title{font:18px J,system-ui;color:#eee;background:#26292d;border:1px solid #64696f;box-shadow:inset 2px 2px #ffffff20,inset -2px -2px #141619;padding:5px 9px;white-space:nowrap;z-index:1}
+.uc-lane-rule{border-top:1px dashed #73767b66}
+.uc-lane-label{transform:translateY(-50%);font:14px/1.25 J,system-ui;color:#ccd0d1;background:#202327;border:1px solid #4a4e53;border-left:3px solid #aeb3b7;box-shadow:inset 1px 1px #ffffff14;padding:8px;white-space:normal;overflow-wrap:anywhere;z-index:2}
+.uc-edge{stroke:#b7b9ba;stroke-width:2.5;stroke-opacity:.75;stroke-linecap:square;stroke-linejoin:round}
+.uc-edge.converge{stroke:#e9c379}
+.node.compact,.node.expanded{background:#292c31;border:2px solid var(--tier);box-shadow:inset 2px 2px #ffffff23,inset -3px -3px #0f1215,0 3px #030404;color:#f0f0f0;isolation:isolate;z-index:3}
+.node.compact::before,.node.expanded::before{inset:4px;border:1px solid #0006;z-index:-1}
+.node.compact{width:118px;height:82px;grid-template-rows:32px minmax(0,1fr);align-content:center;justify-items:center;gap:3px;padding:8px 7px 5px}
+.node.compact .ucItemSprite{width:32px;height:32px;filter:drop-shadow(1px 2px #000a)}
+.node.compact .nodeName{display:-webkit-box;position:static;width:auto;transform:none;font:12px/1.1 J,system-ui;white-space:normal;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#f0f0f2;text-align:center;align-self:start}
+.node.compact .nodeDescription{display:none}
+.node.expanded{width:234px;height:118px;grid-template-columns:46px minmax(0,1fr);grid-template-rows:minmax(22px,auto) 1fr;gap:4px 8px;padding:12px 12px 12px 9px;overflow:visible}
+.node.expanded .ucItemSprite{width:42px;height:42px;filter:drop-shadow(2px 2px #0008)}
+.node.expanded .nodeName{font:15px/1.2 J,system-ui;align-self:center}
+.node.expanded .nodeDescription{font:12px/1.35 system-ui;color:#cfd3d6;text-shadow:none;-webkit-line-clamp:4;align-self:start}
+.nodeTier{position:absolute;right:4px;top:3px;font:10px/1 J,system-ui;color:var(--tier);background:#15171a;padding:3px 4px;pointer-events:none}
+.node.done{background:#423316;border-color:#f8cb68;box-shadow:inset 2px 2px #ffdc7f60,inset -3px -3px #251800,0 3px #030404}
+.node.done .nodeName{color:#ffe7a4}
+.node.done::after{right:-5px;bottom:-5px;width:19px;height:17px;font-size:13px;border-width:2px}
+.node .secretIcon{font:28px/1 J,system-ui;color:#bac0c7;font-style:normal}
+.node.ultimate{outline:2px solid #cba96a;outline-offset:3px}
+.node.constellation{width:150px;height:100px;background:#30343a;border:2px solid #9fa4ac;box-shadow:inset 3px 3px #ffffff22,inset -4px -4px #13171b,0 4px #050608;gap:3px;z-index:3}
+.node.constellation .ucItemSprite{width:36px;height:36px}
+.node.constellation span{font:14px/1.15 J,system-ui;color:#f3f4f4}
+.node.constellation .overviewCount{font:11px/1.1 J,system-ui;color:#aeb3be}
+.node.constellation.core{background:#40351e;border-color:#e0bb68}
+#controls{background:#17191bd4;padding:3px;border:1px solid #7778}
+#controls button{min-height:42px;min-width:42px}
+.listItem{border-color:#353a40}
+#detail .detailSection p{font:15px/1.55 system-ui;text-shadow:none;color:#eceeef}
+#detail small{font-family:system-ui;text-shadow:none}
+#detail .detailHeading h2{line-height:1.2}
+#detail .detailSection h3{margin-top:8px}
+.uc-related{max-width:100%;overflow-wrap:anywhere}
+@media(min-width:851px) and (max-width:1150px){#domains button{font-size:12px;flex-direction:column;gap:2px}}
+@media(max-width:850px){#skillBar select{max-width:170px}#domains button{min-width:100px}}
+@media(max-width:430px){#domainHeader .viewSwitch button{min-height:42px}.node.constellation{width:144px;height:100px}#skillBar select{max-width:142px}.viewSwitch{margin-left:0}#detail .detailSection p{font-size:14px}}

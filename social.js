@@ -5,6 +5,8 @@
  const matches=(m,value,staff=false)=>{const q=value.trim().toLowerCase();return [m.name,playerID(m),m.id,staff?m.email:''].join(' ').toLowerCase().includes(q)||(/^\d{1,6}$/.test(q)&&Number(q)===m.player_id)};
  const publicLink=m=>new URL(playerID(m)||('?member='+encodeURIComponent(m.id)),document.baseURI).href;
  const me=()=>self?.profile,admin=()=>['Founder','Admin'].includes(self?.role),founder=()=>self?.role==='Founder';
+ const eligibleEvidence=()=>window.ucAchievementRelease?.evidence({uid:user?.id,self})??founder();
+ const eligibleReview=()=>window.ucAchievementRelease?.review({uid:user?.id,self})??founder();
  const make=(parent,tag,text='',cls='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=text;parent.append(n);return n};
  const row=p=>make(p,'div','','socialRow');
  function button(p,label,fn){
@@ -98,7 +100,7 @@
   const ranking=await api('directory');self.rank=ranking.find(m=>m.id===user.id&&m.score)?.place;
   window.applyMember?.(self);name($('dProfile').querySelector('strong'),me());
   $('ucID').textContent=playerID(me())?'Player ID · '+playerID(me()):'Player ID unavailable';$('ucPublic').hidden=false;$('ucAdmin').hidden=!admin();
-  $('ucReview').hidden=!founder();$('ucReview').textContent='Evidence & reviews';
+  $('ucReview').hidden=!eligibleEvidence();$('ucReview').textContent=eligibleReview()?'Evidence & reviews':'My achievement evidence';
  }
  async function session(client,next){
   db=client;if(next?.id===user?.id)return;
@@ -149,9 +151,9 @@
   }if(!list.childElementCount)make(list,'p','No members found.')};q.oninput()
  }
  async function evidence(){
-  if(!founder())return;
+  if(!eligibleEvidence())return;
   const p=page('Achievement evidence'),list=await api('claims');
-  const options=ucAllCategories.flatMap(d=>trees[d.id].filter(n=>n.kind!=='final').map(n=>[JSON.stringify([d.id,String(n.id)]),d.name+' · '+n.name]));
+  const options=ucAllCategories.flatMap(d=>trees[d.id].filter(n=>n.kind!=='final'&&(window.ucAchievementRelease.flags.cataloguePublish||(typeof ucPublishedV2Ids==='undefined'?false:ucPublishedV2Ids.has(String(n.id))))).map(n=>[JSON.stringify([d.id,String(n.id)]),d.name+' · '+n.name]));
   const item=select(p,'Achievement',options),link=field(p,'Private evidence link (HTTPS)','',2000,'url');
   make(p,'small','Only you and authorised reviewers can see evidence. Approved achievements appear publicly.');
   button(p,'Submit for review',async()=>{const [domain,key]=JSON.parse(item.value);if(!url(link.value))return link.focus();await api('submit',{domain,item:key,value:url(link.value)});await evidence()});
@@ -160,7 +162,7 @@
    if(c.member!==user.id)button(card,'View member',()=>visit(c.member));
    if(url(c.evidence)){const a=make(card,'a','Open evidence · '+new URL(c.evidence).hostname);a.href=url(c.evidence);a.target='_blank';a.rel='noopener noreferrer'}
    if(c.notes)make(card,'p',c.notes);
-   if(c.member!==user.id&&c.state==='Pending'){
+   if(eligibleReview()&&c.member!==user.id&&c.state==='Pending'){
     const notes=field(card,'Review notes','',500);for(const value of ['Approved','Rejected'])button(card,value==='Approved'?'Approve':'Reject',async()=>{await api('review',{id:c.id,value,notes:notes.value});await evidence()})
    }
   }
@@ -170,7 +172,7 @@
   const p=page('Administration'),data=await api('manage');
   const action=async(op,params)=>{await api(op,params);await refresh();await manage()};
   const tabs=make(p,'div','','ucAdminTabs'),sections={};for(const label of (founder()?['Members','Titles','Emojis','Invitations','Audit']:['Members','Audit'])){const b=make(tabs,'button',label);b.type='button';b.onclick=()=>{adminTab=label;selectTab()};const section=make(p,'section','','ucAdminSection');sections[label]={b,section};}function selectTab(){if(!sections[adminTab])adminTab='Members';for(const [label,{b,section}] of Object.entries(sections)){section.hidden=label!==adminTab;b.setAttribute('aria-pressed',String(label===adminTab))}}selectTab();const members=sections.Members.section,auditPanel=sections.Audit.section;
-  if(founder())button(members,'Review evidence',evidence);
+  if(eligibleReview())button(members,'Review evidence',evidence);
   if(founder()){
    await loadEmojis();
    const ec=make(sections.Emojis.section,'div','','ucCard');make(ec,'h3','Custom emojis');const en=field(ec,'Emoji name','',32),eu=field(ec,'HTTPS image URL','',2000,'url'),ep=make(ec,'img','','ucEmoji');ep.referrerPolicy='no-referrer';ep.hidden=true;eu.oninput=()=>{const u=url(eu.value);ep.hidden=!u;if(u)ep.src=u;else ep.removeAttribute('src')};
