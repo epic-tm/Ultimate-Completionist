@@ -46,7 +46,7 @@
   read();day=today();
   window.questStore={
     deviceKey,guestKey,
-    get key(){return key},get founder(){return founder},timezone,today,
+    get key(){return key},get founder(){return founder},get ready(){return ready},timezone,today,
     setTimezone(zone){if(zone){try{new Intl.DateTimeFormat('en',{timeZone:zone})}catch{return}}data.settings={...data.settings,timezone:zone};save();refresh()},
     setFounder(isFounder){if(founder!==isFounder){founder=isFounder;if(founder)window.selectStudyAccount?.(key);refresh()}},
     setReady(){if(!ready){ready=true;refresh()}},

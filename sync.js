@@ -116,7 +116,7 @@
         write(k+':base',progress);
         if(!equal(current,latest)){write(k,latest);store.reload()}
         if(!equal(latest,progress)){pending=true;return}
-        store.setReady();report(progress,uid);
+        store.setReady();window.publishProfileProgress?.();report(progress,uid);
         show('Quests synced','Quest history, custom tasks and instructions are synced. Merging adds device check-ins and custom tasks.');
         return;
       }

@@ -408,3 +408,8 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
 #profile .statChart p{color:#aaa;text-align:center;padding:30px 0}
 #profile #pScroll .profileSummary #identity .sky{flex-shrink:0;min-height:150px}
 @media(max-width:600px){#profile .statLayout{grid-template-columns:1fr}#profile .statSide{grid-auto-flow:column;grid-auto-columns:125px;overflow-x:auto;max-height:none}#profile #pScroll .profileSummary #identity .sky{min-height:100px}}
+
+/* Public player cards retain the equipped title's exact colour and styling. */
+#profile.public-view #titleBadge{cursor:default;filter:none;-webkit-text-fill-color:currentColor}
+#profile.public-view #titleBadge.ucAwardTitle{-webkit-text-fill-color:var(--award-color)}
+#profile.public-view .domain[aria-disabled=true]{cursor:default;filter:none}

@@ -2,7 +2,7 @@
  const root=document.querySelector('#profile'),body=root.querySelector('#pContent'),scroll=root.querySelector('#pScroll');
  const tabs=[...root.querySelector('#pTabs').children],dialog=root.querySelector('dialog'),form=dialog.querySelector('form');
  const [value,date]=form.querySelectorAll('input');
- const today=()=>questStore.today();
+ const today=()=>visitor?.progress?.today||questStore.today();
  let tab=0,metric,visitor=null;
  const metrics=[['Chess rapid','Elo'],['VO2 max','ml/kg/min'],['5 km','seconds',true],['Pi recall','digits'],['3x3 cube','seconds',true],['Typing speed','WPM'],['Marathon','seconds',true],['Strict pull-ups','reps'],['Plank','seconds'],['3x3 average of 5','seconds',true]];
  function add(tag,txt='',cls='',parent=body){
@@ -19,15 +19,16 @@
    const days=new Map();
    let run=0,best=0,last,perfect=0,hits=0,total=0;
    const now=today();
-   for(const d of Object.keys(data.plans||{}).sort()){
+   for(const d of Object.keys(data.daily||data.plans||{}).sort()){
      if(d>now)continue;
-     const plan=data.plans[d],done=n=>data.history[d]?.includes(n.toLowerCase());
-     const items=plan[type];
-     if(!items?.length)continue;
-     const n=items.filter(x=>type==='Schedule'&&x==='Dailies'?plan.Dailies.every(done):done(x)).length;
-     days.set(d,[n,items.length]);hits+=n;total+=items.length;
-     if(d===now&&n<items.length)continue;
-     run=n===items.length?(Date.parse(d)-last===86400000?run+1:1):0;
+     const plan=data.plans?.[d],done=n=>data.history?.[d]?.includes(n.toLowerCase());
+     const items=plan?.[type];
+     const size=data.daily?data.daily[d][1]:items?.length;
+     if(!size)continue;
+     const n=data.daily?data.daily[d][0]:items.filter(x=>type==='Schedule'&&x==='Dailies'?plan.Dailies.every(done):done(x)).length;
+     days.set(d,[n,size]);hits+=n;total+=size;
+     if(d===now&&n<size)continue;
+     run=n===size?(Date.parse(d)-last===86400000?run+1:1):0;
      if(run)perfect++;
      best=Math.max(best,run);last=Date.parse(d);
    }
@@ -158,10 +159,23 @@
  function titleIcon(label){
    return categories.find(d=>label===d.name+' Master')?.symbol||(label==='Ultimate Completionist'?'crown':'star');
  }
+ const viewedPrefs=()=>visitor?{...visitor.appearance,...visitor.progress?.presentation}:prefs;
+ const viewedProgress=(domain,node,data)=>achievementProgress.progress(domain,node,data.records,visitor?visitor.progress?.entries||{}:undefined);
+ const viewedSummary=(domain,data)=>achievementProgress.summary(domain,data.records,visitor?visitor.progress?.entries||{}:undefined);
+ let published='', publishing=false;
+ async function publishProgress(){
+   if(!window.UC?.self||!questStore.ready||publishing)return;
+   const uid=UC.uid,payload={entries:achievementProgress.publicEntries()};
+   if(Object.hasOwn(prefs,'slots'))payload.slots=prefs.slots;
+   if(Object.hasOwn(prefs,'title'))payload.title=prefs.title;
+   const signature=JSON.stringify([uid,payload]);if(signature===published)return;
+   publishing=true;try{await UC.publishProgress(payload);if(UC.uid===uid)published=signature}catch(e){console.warn('Public profile sync pending',e)}finally{publishing=false}
+ }
+ window.publishProfileProgress=publishProgress;
  function save(change){
    prefs={...prefs,...change};
    try{localStorage.setItem(key,JSON.stringify(prefs))}catch{alert('Profile changes will last for this session only.')}
-   panel.close();render();
+   panel.close();render();publishProgress();
  }
  function picture(parent,cls,src,fallback=''){
    const img=add('img','',cls,parent);
@@ -194,6 +208,7 @@
    add('button','Cancel','',parent).onclick=()=>panel.close();
  }
  function showTitles(){
+   if(visitor)return;
    openPanel('Equip title');
    for(const t of UC.self?.titles||[]){
      const b=add('button',t.name,'',panel);const detail=UC.titleBadge(b,t);
@@ -219,19 +234,21 @@
  badge.id='titleBadge';badge.title='Equip title';badge.onclick=showTitles;
  face.remove();identity.prepend(banner);
  window.dashboardIdentity=()=>({avatar:prefs.avatar||(questStore.founder?original:neutral),fallback:questStore.founder?original:neutral,title:titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist'});
- function refreshHeader(){
+ function refreshHeader(data){
+   const settings=viewedPrefs(),m=visitor||UC.self?.profile;
    banner.querySelector('img')?.remove();
-   picture(banner,'',prefs.banner);
+   picture(banner,'',settings.banner);
    identity.querySelector('.portrait')?.remove();
-   info.before(avatar(identity,{...prefs,founder:questStore.founder}));
-   const code=country().value;
+   info.before(avatar(identity,{...settings,founder:visitor?m.founder:questStore.founder}));
+   const code=visitor?(settings.region||''):country().value;
    const flag=code?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):'🌐';
-   locationLabel.textContent=flag+' '+(country().selectedOptions[0]?.text||'International');
-   badge.textContent=titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist';
-   const m=UC.self?.profile;UC.name(playerName,m);const id=UC.playerID(m);playerIdLabel.hidden=!id;playerIdLabel.textContent=id?'Player ID · '+id:'';
+   locationLabel.textContent=flag+' '+(visitor?(Array.from(country().options).find(o=>o.value===code)?.text||'International'):(country().selectedOptions[0]?.text||'International'));
+   const publicTitle=visitor&&(categories.some(d=>settings.title===d.name+' Master'&&viewedSummary(d.id,data).finished===trees[d.id].length)||settings.title==='The One Who Remained Human'&&categories.every(d=>viewedSummary(d.id,data).ratio===1));
+   badge.textContent=visitor?(publicTitle?settings.title:'Ultimate Completionist'):(titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist');
+   UC.name(playerName,m);const id=UC.playerID(m);playerIdLabel.hidden=!id;playerIdLabel.textContent=id?'Player ID · '+id:'';
    badge.style.color=m?.title?.color||'';
    if(m?.title)badge.textContent=m.title.name;
-   badge.title=m?.title?.detail||'Equip title';
+   badge.title=visitor?'Equipped title':'Equip title';
    badge.classList.remove('ucAwardTitle');badge.style.removeProperty('--award-color');if(m?.title)UC.titleBadge(badge,m.title);else emblem(badge,titleIcon(badge.textContent));
    identity.querySelector('.ucAvatarStatus')?.remove();UC.statusBubble(identity,m?.status);
    summary.querySelector('.ucIntro')?.remove();
@@ -313,33 +330,35 @@
    };
  };
  function showcases(data){
-   const earned=categories.flatMap(d=>trees[d.id].filter(n=>achievementProgress.progress(d.id,n,data.records).complete)
+   const earned=categories.flatMap(d=>trees[d.id].filter(n=>viewedProgress(d.id,n,data).complete)
      .map(node=>({node,d,id:d.id+'/'+node.id})));
-   const slots=Array.from({length:6},(_,i)=>earned.find(x=>x.id===prefs.slots?.[i]));
+   const slots=Array.from({length:6},(_,i)=>earned.find(x=>x.id===viewedPrefs().slots?.[i]));
    add('h3','Hall of Fame  /  '+earned.length+' earned');
-   add('small','Choose up to six completed achievements to display.');
+   if(!visitor)add('small','Choose up to six completed achievements to display.');
    const shelf=add('div','','shelf');
    function tile(parent,item){
      const b=add('button','','',parent);
      const stand=add('span','','stand',b);
-     const seal=add('span',item?'':'+','seal',stand);
+     const seal=add('span',item||visitor?'':'+','seal',stand);
      add('span','','pillar',stand);
      if(item){
        const {node,d}=item;
        b.classList.add('earned');
        emblem(seal,artwork[node.id]||node.symbol);
        add('span',node.name,'',b);add('small',d.name,'',b);
-     }else add('span','Add trophy','',b);
+     }else add('span',visitor?'Empty':'Add trophy','',b);
      return b;
    }
    slots.forEach((item,i)=>{
      tile(shelf,item).onclick=()=>{
+       if(visitor&&!item)return;
        openPanel(item?item.node.name:'Choose a trophy');
        if(item){
-         const p=achievementProgress.progress(item.d.id,item.node,data.records);
+         const p=viewedProgress(item.d.id,item.node,data);
          add('p',item.node.desc,'',panel);
          add('small',item.d.name+' / '+(p.date||'Date unavailable'),'',panel);
        }
+       if(visitor){closeButton();return}
        const pick=x=>save({slots:slots.map((s,j)=>(i===j?x:s)?.id||null)});
        if(item)add('button','Remove '+item.node.name,'',panel).onclick=()=>pick(null);
        if(!earned.length){
@@ -354,9 +373,9 @@
    });
  }
  function renderSummary(data){
-   refreshHeader();
+   refreshHeader(data);
    const domains=categories.map(({id,name})=>{
-     return {id,name,...achievementProgress.summary(id)};
+     return {id,name,...viewedSummary(id,data)};
    });
    const total=domains.reduce((s,x)=>s+x.total,0),earned=domains.reduce((s,x)=>s+x.n,0);
    const power=10-Math.floor(10*earned/total);
@@ -364,7 +383,7 @@
    const scale=['Boundless','Transcendent','Multiversal','Cosmic','Stellar','Planetary','Tectonic','Nuclear','Urban','Superhuman','Human'];
    summary.querySelector('.pGrid')?.remove();
    summary.querySelector('.xp')?.remove();
-   grid([['Tier',power+' - '+scale[power]],['Streak',duration(a.run)],['Global rank',UC.self?.rank?'#'+UC.self.rank:'Unranked']],summary);
+   grid([['Tier',power+' - '+scale[power]],['Streak',duration(a.run)],['Global rank',(visitor?visitor.rank:UC.self?.rank)?'#'+(visitor?visitor.rank:UC.self.rank):'Unranked']],summary);
    const rank=summary.querySelector('.pGrid')?.lastElementChild;
    if(rank){rank.onclick=UC.directory;rank.tabIndex=0;rank.setAttribute('role','button');rank.onkeydown=e=>{if(e.key==='Enter')UC.directory()};rank.title='Browse members and verified achievements'}
    summary.firstChild.title=earned+' / '+total+' achievement stages. Every 10% advances one tier.';
@@ -377,19 +396,19 @@
    add('div','','',track).style.width=pct+'%';
  }
  function overview(data){
-   const domains=categories.map(({id,name})=>({id,name,...achievementProgress.summary(id)}));
+   const domains=categories.map(({id,name})=>({id,name,...viewedSummary(id,data)}));
    const a=activity(data,'Dailies');
    const point=(i,r)=>{const a=i*2*Math.PI/domains.length;return [180+Math.sin(a)*r,113-Math.cos(a)*r]};
    const points=r=>domains.map((x,i)=>point(i,78*(r??x.ratio)).join(',')).join(' ');
    const radar=add('div','','radar');
    add('h3','Domain mastery','',radar);
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-   const allowed=!!window.ucFounderAccess?.();
-   svg.setAttribute('viewBox','0 0 360 224');svg.setAttribute('aria-label',allowed?'Domain progress. Select a domain to see achievements.':'Domain progress · achievements locked');
+   const allowed=!visitor&&!!window.ucFounderAccess?.();
+   svg.setAttribute('viewBox','0 0 360 224');svg.setAttribute('aria-label',allowed?'Domain progress. Select a domain to see achievements.':'Domain progress');
    svg.innerHTML=[.2,.4,.6,.8,1].map(r=>'<polygon fill="none" stroke="#56565d" points="'+points(r)+'"/>').join('')+
      domains.map((x,i)=>'<path d="M180 113 L'+point(i,78).join(' ')+'" stroke="#484850"/>').join('')+
      '<polygon points="'+points()+'" stroke="white" stroke-width="2" fill="white" fill-opacity=".2"/>';
-   const go=id=>{if(window.ucFounderAccess?.())openChart(id)};
+   const go=id=>{if(allowed)openChart(id)};
    domains.forEach((x,i)=>{
      const [u,v]=point(i,78*x.ratio),[cx,cy]=point(i,99);
      const tx=cx+(i&&i<4?23:i?-23:0),ty=cy;
@@ -410,7 +429,7 @@
      add('span',x.name,'',b);
      add('span',x.n+'/'+x.total,'domainCount',b);
      add('b','','',add('i','','',b)).style.width=x.ratio*100+'%';
-     b.disabled=!allowed;b.onclick=()=>go(x.id);
+     b.setAttribute('aria-disabled',String(!allowed));b.onclick=()=>go(x.id);if(!allowed)b.tabIndex=-1;
    }
    const year=add('div','','year');
    add('h3','Dailies / Past year','',year);
@@ -437,7 +456,7 @@
    groups.forEach((g,i)=>{const b=add('button',g,'',nav);b.setAttribute('aria-pressed',i===statGroup);b.onclick=()=>{statGroup=i;selectedMetric=ids[i][0]??0;render()}});
    const a=activity(data,'Dailies');
    if(statGroup===0){
-     const domains=categories.map(d=>achievementProgress.summary(d.id));
+     const domains=categories.map(d=>viewedSummary(d.id,data));
      grid([['Achievements unlocked',String(domains.reduce((n,d)=>n+d.finished,0))],['Daily quests completed',String([...a.days.values()].reduce((n,r)=>n+r[0],0))],['Perfect days',String(a.perfect)],['Longest streak',duration(a.best)],['Domains mastered',domains.filter(d=>d.ratio===1).length+'/'+domains.length]]);
      return;
    }
@@ -461,9 +480,9 @@
      svg.innerHTML=[20,48,76,105].map(y=>'<path d="M20 '+y+'H290" stroke="#444" stroke-dasharray="3 3"/>').join('')+'<polyline fill="none" stroke="#ffbf45" stroke-width="2" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(([x,y])=>'<rect x="'+(x-2)+'" y="'+(y-2)+'" width="4" height="4" fill="#ffbf45"/>').join('');
      chart.append(svg);add('small',rows[0].date+' — '+latest.date,'',chart);
    }
-   if(statGroup===2)add('small','Manual records until minigames are connected.','',detail);
-   if(statGroup===3)add('small','Record your cumulative total, not individual increments.','',detail);
-   add('button','Record result','',detail).onclick=()=>{metric=i;dialog.querySelector('h2').textContent=title+' ('+unit+')';value.value='';value.step='any';value.min='0.001';date.max=date.value=today();dialog.showModal()};
+   if(!visitor&&statGroup===2)add('small','Manual records until minigames are connected.','',detail);
+   if(!visitor&&statGroup===3)add('small','Record your cumulative total, not individual increments.','',detail);
+   if(!visitor)add('button','Record result','',detail).onclick=()=>{metric=i;dialog.querySelector('h2').textContent=title+' ('+unit+')';value.value='';value.step='any';value.min='0.001';date.max=date.value=today();dialog.showModal()};
  }
  function legacyRecords(data){
    for(const [group,ids] of [['Physical',[2,6,1,7,8]],['Chess and skills',[0,4,9,5,3]]]){
@@ -494,7 +513,7 @@
  function historyView(data){
    const events=[];
    for(const d of categories)for(const item of trees[d.id]){
-     const p=achievementProgress.progress(d.id,item,data.records);
+     const p=viewedProgress(d.id,item,data);
      if(p.complete&&p.date)events.push([p.date,item.name,'Achievement / '+d.name,artwork[item.id]||item.symbol]);
    }
    metrics.forEach(([title],i)=>{
@@ -517,57 +536,43 @@
      add('small',label+' / '+day,'',add('div',title,'',row));
    }
  }
- function renderVisitor(){
- const m=visitor,a=m.appearance||{};
- banner.querySelector('img')?.remove();picture(banner,'',a.banner);
- identity.querySelector('.portrait')?.remove();info.before(avatar(identity,{...a,founder:m.founder===true}));
- UC.name(playerName,m);playerIdLabel.hidden=false;playerIdLabel.textContent='Player ID · '+UC.playerID(m);
- locationLabel.textContent=a.region&&/^[A-Z]{2}$/.test(a.region)?new Intl.DisplayNames(['en'],{type:'region'}).of(a.region):'🌐 International';
- badge.disabled=true;badge.classList.remove('ucAwardTitle');badge.style.removeProperty('--award-color');badge.style.color='';badge.textContent=m.title?.name||'Ultimate Completionist';if(m.title)UC.titleBadge(badge,m.title);
- identity.querySelector('.ucAvatarStatus')?.remove();UC.statusBubble(identity,m.status);
- summary.querySelector('.ucIntro')?.remove();if(m.bio){const block=add('div','','ucIntro',summary),more=add('details','','',block);add('summary','About me','',more);UC.formatted(more,m.bio)}
- summary.querySelector('.pGrid')?.remove();summary.querySelector('.xp')?.remove();grid([['Verified achievements',String(m.verified?.length||0)],['Streak','Private'],['Global rank','Not available']],summary);
- edit.textContent='Copy Profile Link';tabs.forEach((b,i)=>{b.hidden=i!==0&&i!==4;b.setAttribute('aria-pressed',i===tab)});body.replaceChildren();
- if(tab===4){UC.publicPosts(body,m);return}
- add('h3','Verified achievements');for(const v of m.verified||[])add('div','✓ '+(trees[v.domain]?.find(n=>String(n.id)===v.item)?.name||v.item),'pLine');
- if(!m.verified?.length)add('p','No verified achievements yet.');
- add('p','Detailed progress and activity are private.');
- }
- window.showMemberProfile=m=>{visitor=m.id===UC.uid?null:m;tab=0;openProfile();render();scroll.scrollTop=0};
+ window.showMemberProfile=m=>{visitor=m.id===UC.uid?null:m;tab=0;statGroup=0;openProfile();render();scroll.scrollTop=0};
  function render(){
-   if(visitor){renderVisitor();return}
-   edit.textContent='Edit Profile';badge.disabled=false;tabs.forEach(b=>b.hidden=false);
-   const data=questStore.snapshot();
-   achievementProgress.reconcile(data.records);
+   root.classList.toggle('public-view',!!visitor);
+   edit.textContent=visitor?'Copy Profile Link':'Edit Profile';badge.disabled=false;badge.tabIndex=visitor?-1:0;badge.setAttribute('aria-disabled',String(!!visitor));tabs.forEach(b=>b.hidden=false);
+   const data=visitor?{daily:visitor.progress?.daily||{},records:visitor.progress?.records||{}}:questStore.snapshot();
+   if(!visitor)achievementProgress.reconcile(data.records);
    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));
    scroll.classList.toggle('overview',tab===0);
    renderSummary(data);
-   body.replaceChildren();[overview,showcases,records,historyView,()=>UC.mine(body)][tab](data);
+   body.replaceChildren();[overview,showcases,records,historyView,()=>visitor?UC.publicPosts(body,visitor):UC.mine(body)][tab](data);
+   if(visitor&&tab===0&&visitor.verified?.length){add('h3','Verified achievements');for(const v of visitor.verified)add('div','✓ '+(trees[v.domain]?.find(n=>String(n.id)===v.item)?.name||v.item),'pLine')}
  }
  form.onsubmit=e=>{
    e.preventDefault();
-   if(value.valueAsNumber<=0)return;
+   if(visitor||value.valueAsNumber<=0)return;
    questStore.addRecord({metric,value:value.valueAsNumber,date:date.value});
    dialog.close();render();
  };
  form.querySelector('[type=button]').onclick=()=>dialog.close();
  tabs.forEach((b,i)=>b.onclick=()=>{tab=i;render();scroll.scrollTop=0});
- root.querySelector('#pBack').onclick=()=>{visitor=null;history.replaceState({},'',document.baseURI+'#profile');returnToMenu()};
+ function leaveProfile(){visitor=null;history.replaceState({},'',document.baseURI+'#profile');returnToMenu()}
+ root.querySelector('#pBack').onclick=leaveProfile;
  root.onclick=e=>{if(e.target.closest('button'))playClick()};
- root.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open&&!panel.open)returnToMenu()};
- window.addEventListener('popstate',()=>{dialog.close();panel.close()});
+ root.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open&&!panel.open)leaveProfile()};
+ window.addEventListener('popstate',()=>{dialog.close();panel.close();if(!location.hash.includes('profile'))visitor=null});
  window.memberPortrait=avatar;
  window.applyMember=s=>{
    const next='uc-profile-v1:'+(UC.uid||'guest-v2');
-   if(next!==key){visitor=null;panel.close();dialog.close();tab=0}
+   if(next!==key){if(visitor?.id===UC.uid)visitor=null;panel.close();dialog.close();tab=0;published=''}
    key=next;
    try{prefs=JSON.parse(localStorage.getItem(key)||(s?.role==='Founder'&&localStorage.getItem('uc-profile-v1'))||'{}')}catch{prefs={}}
-   prefs={...prefs,...s?.profile.appearance};
+   prefs={...s?.profile.progress?.presentation,...prefs,...s?.profile.appearance};
    country().value=prefs.region??(s?.role==='Founder'?localStorage.getItem('uc-region')||'':'');
    render();window.refreshAccountDashboard?.();
  };
  window.refreshProfile=()=>{tabs[0].onclick();achievementCatalog.refresh()};
- window.updateProfile=()=>{if(!root.inert)render()};
+ window.updateProfile=()=>{if(!root.inert)render();publishProgress()};
  window.addEventListener('achievementcatalog',()=>{if(!root.inert)render()});
  achievementCatalog.refresh();
 })();

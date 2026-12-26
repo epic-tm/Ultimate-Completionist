@@ -8,8 +8,8 @@ const achievementProgress=(()=>{
  function rank(ratio){return roman[1+[.1,.25,.4,.6,.8,1].filter(t=>ratio>=t).length]}
  function records(){try{return (window.questStore||window.parent.questStore)?.snapshot()?.records||{}}catch{return {}}}
  function read(domain){try{return JSON.parse(localStorage.getItem(key(domain)))||{}}catch{return {}}}
- function progress(domain,node,data=records()){
-  const t=node.tracking,entry=read(domain)[node.id]||{};
+ function progress(domain,node,data=records(),saved){
+  const t=node.tracking,entry=(saved===undefined?(read(domain)[node.id]||(window.parent.UC||window.UC)?.self?.profile?.progress?.entries?.[domain+"/"+node.id]):saved[domain+"/"+node.id])||{};
   let value=Number(entry.value)||0;
   if(t.kind==='record'){
    for(const r of Object.values(data))if(r.metric===t.metric&&Number.isFinite(r.value)&&r.value>0)
@@ -31,10 +31,11 @@ const achievementProgress=(()=>{
    if(p.value&&p.value!==read(domain)[item.id]?.value)set(domain,item,p.value);
   }
  }
- function summary(domain){
-  const data=records(),items=trees[domain].map(n=>progress(domain,n,data));
+ function summary(domain,data=records(),saved){
+  const items=trees[domain].map(n=>progress(domain,n,data,saved));
   const n=items.reduce((a,b)=>a+b.n,0),total=items.reduce((a,b)=>a+b.max,0);
   return {n,total,ratio:n/total,finished:items.filter(i=>i.complete).length};
  }
- return {key,progress,set,reconcile,records,summary,roman,rank};
+ function publicEntries(){return Object.entries(trees).flatMap(([domain,nodes])=>{const store=read(domain);return nodes.filter(n=>Object.hasOwn(store,n.id)).map(n=>({domain,item:n.id,value:Number(store[n.id].value)||0,date:store[n.id].date||null}))})}
+ return {key,publicEntries,progress,set,reconcile,records,summary,roman,rank};
 })();
