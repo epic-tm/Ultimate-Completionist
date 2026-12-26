@@ -344,7 +344,7 @@
        if(item)add('button','Remove '+item.node.name,'',panel).onclick=()=>pick(null);
        if(!earned.length){
          add('small','Complete an achievement to unlock your first trophy.','',panel);
-         add('button','View achievements','',panel).onclick=()=>{panel.close();openChart()};
+         const view=add('button',window.ucFounderAccess?.()?'View achievements':'Achievements locked','',panel);view.disabled=!window.ucFounderAccess?.();view.onclick=()=>{panel.close();openChart()};
        }
        if(earned.some(x=>!slots.includes(x)))add('p',item?'Replace with':'Earned achievements','',panel);
        const list=add('div','','shelf',panel);
@@ -384,20 +384,21 @@
    const radar=add('div','','radar');
    add('h3','Domain mastery','',radar);
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-   svg.setAttribute('viewBox','0 0 360 224');svg.setAttribute('aria-label','Domain progress. Select a domain to see achievements.');
+   const allowed=!!window.ucFounderAccess?.();
+   svg.setAttribute('viewBox','0 0 360 224');svg.setAttribute('aria-label',allowed?'Domain progress. Select a domain to see achievements.':'Domain progress · achievements locked');
    svg.innerHTML=[.2,.4,.6,.8,1].map(r=>'<polygon fill="none" stroke="#56565d" points="'+points(r)+'"/>').join('')+
      domains.map((x,i)=>'<path d="M180 113 L'+point(i,78).join(' ')+'" stroke="#484850"/>').join('')+
      '<polygon points="'+points()+'" stroke="white" stroke-width="2" fill="white" fill-opacity=".2"/>';
-   const go=id=>{document.querySelector('#chart').contentWindow.select(id);openChart()};
+   const go=id=>{if(window.ucFounderAccess?.())openChart(id)};
    domains.forEach((x,i)=>{
      const [u,v]=point(i,78*x.ratio),[cx,cy]=point(i,99);
      const tx=cx+(i&&i<4?23:i?-23:0),ty=cy;
      const g=document.createElementNS(svg.namespaceURI,'g');
-     g.setAttribute('tabindex','0');g.setAttribute('role','button');
+     if(allowed){g.setAttribute('tabindex','0');g.setAttribute('role','button')}
      g.setAttribute('aria-label',x.name+' '+x.n+' of '+x.total+' stages');
      g.innerHTML='<polygon fill="transparent" points="180,113 '+point(i-.5,87).join(',')+' '+point(i+.5,87).join(',')+'"/><rect x="'+(u-2.5)+'" y="'+(v-2.5)+'" width="5" height="5" fill="white"/><rect fill="transparent" x="'+(tx-55)+'" y="'+(ty-16)+'" width="110" height="34"/><text text-anchor="middle" x="'+tx+'" y="'+(ty-2)+'">'+x.name+'</text><text text-anchor="middle" x="'+tx+'" y="'+(ty+13)+'">'+Number((100*x.ratio).toFixed(1))+'%</text>';
-     g.onclick=()=>{playClick();go(x.id)};
-     g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick()}};
+     if(allowed){g.onclick=()=>{playClick();go(x.id)};
+     g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick()}}}
      svg.append(g);
    });
    radar.append(svg);
@@ -409,7 +410,7 @@
      add('span',x.name,'',b);
      add('span',x.n+'/'+x.total,'domainCount',b);
      add('b','','',add('i','','',b)).style.width=x.ratio*100+'%';
-     b.onclick=()=>{document.querySelector('#chart').contentWindow.select(x.id);openChart()};
+     b.disabled=!allowed;b.onclick=()=>go(x.id);
    }
    const year=add('div','','year');
    add('h3','Dailies / Past year','',year);

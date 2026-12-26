@@ -90,15 +90,15 @@
  $('socialClose').onclick=()=>modal.close();
  modal.onclose=()=>{document.body.append($('ucTip'));view++;content.replaceChildren();$('ucTip').hidden=true};
  async function refresh(){
-  self=await api('self');if(window.questStore?.key==='uc-quests-v1:'+user.id)questStore.setFounder(founder());await loadEmojis().catch(console.warn);
+  self=await api('self');window.refreshFeatureLocks?.();if(window.questStore?.key==='uc-quests-v1:'+user.id)questStore.setFounder(founder());await loadEmojis().catch(console.warn);
   const ranking=await api('directory');self.rank=ranking.find(m=>m.id===user.id&&m.score)?.place;
   window.applyMember?.(self);name($('dProfile').querySelector('strong'),me());
   $('ucID').textContent='UUID · '+user.id;$('ucAdmin').hidden=!admin();
-  $('ucReview').textContent=admin()||self.role==='Verifier'?'Evidence & reviews':'Submit evidence';
+  $('ucReview').hidden=!founder();$('ucReview').textContent='Evidence & reviews';
  }
  async function session(client,next){
   db=client;if(next?.id===user?.id)return;
-  epoch++;user=next;self=null;modal.close();$('ucAdmin').hidden=true;$('ucID').textContent='';
+  epoch++;user=next;self=null;window.refreshFeatureLocks?.();modal.close();$('ucReview').hidden=true;$('ucAdmin').hidden=true;$('ucID').textContent='';
   queueMicrotask(()=>{if(!self)window.applyMember?.(null)});name($('dProfile').querySelector('strong'),null);
   if(user)try{await refresh()}catch(e){$('ucID').textContent=e.message}
  }
@@ -159,6 +159,7 @@
   }if(!list.childElementCount)make(list,'p','No members found.')};q.oninput()
  }
  async function evidence(){
+  if(!founder())return;
   const p=page('Achievement evidence'),list=await api('claims');
   const options=categories.flatMap(d=>trees[d.id].map(n=>[JSON.stringify([d.id,String(n.id)]),d.name+' · '+n.name]));
   const item=select(p,'Achievement',options),link=field(p,'Private evidence link (HTTPS)','',2000,'url');
@@ -177,7 +178,7 @@
  async function manage(){
   const p=page('Administration'),data=await api('manage');
   const action=async(op,params)=>{await api(op,params);await refresh();await manage()};
-  button(p,'Review evidence',evidence);
+  if(founder())button(p,'Review evidence',evidence);
   if(founder()){
    await loadEmojis();
    const ec=make(p,'details','','ucCard');make(ec,'summary','Custom emojis');const en=field(ec,'Emoji name','',32),eu=field(ec,'HTTPS image URL','',2000,'url'),ep=make(ec,'img','','ucEmoji');ep.referrerPolicy='no-referrer';ep.hidden=true;eu.oninput=()=>{const u=url(eu.value);ep.hidden=!u;if(u)ep.src=u;else ep.removeAttribute('src')};

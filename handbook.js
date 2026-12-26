@@ -200,7 +200,7 @@ const methods={
  const root=document.querySelector('#handbook'),pages=root.querySelector('#bookPages'),tools=root.querySelector('#bookTools'),search=tools.querySelector('input'),filter=tools.querySelector('select');
  for(const c of categories)filter.add(new Option(c.name,c.id));
  const add=(tag,txt,host=pages)=>{const el=document.createElement(tag);el.textContent=txt;host.append(el);return el};
- window.openHandbook=(d,id)=>{history.pushState({fromBook:true},'',d?'#handbook/'+d+'/'+id:'#handbook');window.dispatchEvent(new Event('hashchange'))};
+ window.openHandbook=(d,id)=>{if(!window.ucFounderAccess?.())return;history.pushState({fromBook:true},'',d?'#handbook/'+d+'/'+id:'#handbook');window.dispatchEvent(new Event('hashchange'))};
  function render(){
   const [,d,id]=location.hash.split('/');
   const nodes=Object.hasOwn(trees,d)?trees[d]:[],node=nodes.find(n=>n.id===id);

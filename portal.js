@@ -6,9 +6,26 @@
   const quests=document.getElementById("quests"), questLink=menu.querySelector('a[href="#dashboard"]');
   const study=document.getElementById('study'),studyLink=menu.querySelector('a[href="#study"]');
   const profile=document.getElementById("profile"),profileLink=menu.querySelector('a[href="#profile"]');
-  let ready=false, shown='menu', desired='menu', running=false, leaving=false;
+  let ready=false, shown='menu', desired='menu', running=false, domain=null;
+  const restricted=next=>next==='chart'||next==='book';
+  const access=()=>window.UC?.self?.role==='Founder';
+  window.ucFounderAccess=access;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   const route=()=>/^#handbook(\/|$)/.test(location.hash)?'book':location.hash==='#study'?'study':location.hash==='#profile'?'profile':location.hash==='#achievements'?'chart':['#quests','#dashboard'].includes(location.hash)?'quests':'menu';
+  function updateAccess(){
+    const allowed=access();
+    document.documentElement.classList.toggle('uc-founder-access',allowed);
+    for(const entry of document.querySelectorAll('[data-founder-lock]')){
+      entry.setAttribute('aria-disabled',String(!allowed));
+      entry.title=allowed?'':'Temporarily locked · Founder only';
+      if(entry.tagName==='BUTTON')entry.disabled=!allowed;else entry.tabIndex=allowed?0:-1;
+      const label=entry.querySelector('.featureLockTag');if(label)label.hidden=allowed;
+    }
+    if(allowed&&!chart.hasAttribute('src'))chart.src=chart.dataset.src;
+    if(!allowed&&chart.hasAttribute('src')){ready=false;chart.removeAttribute('src');domain=null}
+    change(route());
+  }
+  window.refreshFeatureLocks=updateAccess;
   function checkReady(){
     try{ready=typeof chart.contentWindow.returnToMenu==='function'}catch{ready=false}
     change(route())
@@ -25,15 +42,18 @@
     return element.animate([{opacity:from},{opacity:to}],{duration,easing:'ease-in-out'}).finished.catch(()=>{});
   }
   async function change(next){
+    if(restricted(next)&&!access())next='menu';
     if(next==='book')renderBook();
     desired=next;if(running||shown===next)return;
     running=true;
     try{
-      // The well-tested standalone chart remains a fallback on slow loads.
+      // Load the chart only after the server-verified Founder role arrives.
       if(next==='chart'&&!ready){
-        for(let i=0;i<20&&!ready;i++)await wait(50);
-        if(!ready){leaving=true;location.assign(link.href);return}
+        for(let i=0;i<100&&!ready&&access()&&desired==='chart';i++)await wait(50);
+        if(!access()||desired!=='chart')return;
+        if(!ready){desired='menu';history.replaceState({},'',location.pathname+location.search);return}
       }
+      if(restricted(next)&&!access()){desired='menu';return}
       const outgoing=scene(shown),incoming=scene(next),ms=reduced.matches?0:320;
       gateway.active(true);gateway.travel(!reduced.matches);
       outgoing.inert=true;outgoing.setAttribute('aria-hidden','true');
@@ -45,7 +65,7 @@
       else if(next==='study')refreshStudy();
       else if(next==='menu')refreshSplash();
       else if(next==="quests")refreshQuests();
-      else try{chart.contentWindow.refreshProgress()}catch{}
+      else try{if(domain){chart.contentWindow.select(domain);domain=null}chart.contentWindow.refreshProgress()}catch{}
       visible(incoming,true);incoming.inert=true;
       gateway.travel(false);
       await fade(incoming,0,1,ms);
@@ -59,10 +79,11 @@
       else (outgoing===study?studyLink:outgoing===profile?profileLink:outgoing===quests?questLink:link).focus({preventScroll:true});
     }finally{
       running=false;
-      if(!leaving&&desired!==shown)change(desired);
+      if(desired!==shown)change(desired);
     }
   }
   function navigate(next){
+    if(restricted(next)&&!access())return;
     if(next===desired)return;
     history.pushState({scene:next,fromDashboard:shown==='quests'&&next!=='menu'&&next!=='quests'},'',next==='study'?'#study':next==='profile'?'#profile':next==='chart'?'#achievements':next==='quests'?'#dashboard':location.pathname+location.search);
     change(next);
@@ -71,9 +92,9 @@
   window.openStudy=()=>navigate("study");
   window.openProfile=()=>navigate("profile");
   window.openQuests=()=>navigate("quests");
-  window.openChart=()=>navigate('chart');
+  window.openChart=id=>{if(!access())return;if(typeof id==='string'){domain=id;if(ready&&shown==='chart'){chart.contentWindow.select(id);domain=null}}navigate('chart')};
   window.returnToMenu=()=>navigate(history.state?.fromDashboard&&shown!=='quests'?'quests':'menu');
   addEventListener('popstate',()=>change(route()));
   addEventListener('hashchange',()=>change(route()));
-  checkReady();
+  updateAccess();
 })();

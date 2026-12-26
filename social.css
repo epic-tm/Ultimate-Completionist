@@ -108,3 +108,11 @@
 #quests .quest-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 #quests .quest-actions button{padding:5px 8px;min-height:32px;font-size:14px}
 .dash-metrics:has(#dFoundationMetric[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Temporary Founder-only release gate; profiles retain their read-only stats. */
+html:not(.uc-founder-access) #chart,html:not(.uc-founder-access) #handbook{visibility:hidden!important;pointer-events:none!important}
+nav a[data-founder-lock][aria-disabled=true]{background:#454545!important;box-shadow:inset 2px 2px #ffffff18,inset -2px -2px #0008,0 1px #000!important;color:#aaa!important;filter:none!important;outline:none!important;cursor:default;translate:none!important}
+#quests button[data-founder-lock]:disabled{cursor:default;opacity:.62}
+.featureLockTag{font-size:.64em;color:#aaa;margin-left:auto;padding-left:6px;white-space:nowrap;line-height:1}
+.featureLockTag[hidden]{display:none!important}
+nav .featureLockTag{margin-left:8px}
