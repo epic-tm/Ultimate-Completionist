@@ -2,7 +2,7 @@
    The preloaded chart shares the site's origin and storage. */
 (() => {
   const menu=document.getElementById('menuScene'), chart=document.getElementById('chart');
-  const link=menu.querySelector('nav a[href^="achievements.html"]'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const link=menu.querySelector('nav a[href^="achievements-v2.html"]'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const quests=document.getElementById("quests"), questLink=menu.querySelector('a[href="#dashboard"]');
   const study=document.getElementById('study'),studyLink=menu.querySelector('a[href="#study"]');
   const profile=document.getElementById("profile"),profileLink=menu.querySelector('a[href="#profile"]');
@@ -96,9 +96,10 @@
   window.openStudy=()=>navigate("study");
   window.openProfile=()=>navigate("profile");
   window.openQuests=()=>navigate("quests");
-  window.openChart=id=>{if(!access())return;if(typeof id==='string'){domain=id;if(ready&&shown==='chart'){chart.contentWindow.select(id);domain=null}}navigate('chart')};
+  window.openChart=id=>{if(!access())return;if(chart.contentWindow?.location?.pathname?.endsWith('/achievements.html')){ready=false;chart.src=chart.dataset.src;}if(typeof id==='string'){domain=id;if(ready&&shown==='chart'){chart.contentWindow.select(id);domain=null}}navigate('chart')};
   window.returnToMenu=()=>navigate(history.state?.fromDashboard&&shown!=='quests'?'quests':'menu');
   addEventListener('popstate',()=>change(route()));
   addEventListener('hashchange',()=>change(route()));
   updateAccess();
 })();
+

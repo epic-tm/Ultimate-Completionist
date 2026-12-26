@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const d=require('../catalogue-v2.json'),nodes=d.achievements,ids=new Set(nodes.map(n=>n.id));
+assert.equal(nodes.filter(n=>n.counts).length,166);assert.equal(ids.size,167);assert.equal(d.domains.length,8);
+for(const n of nodes){for(const id of n.links)assert(ids.has(id));assert(n.position.compact&&n.position.expanded)}
+const store=new Map(),localStorage={getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)};
+const c={localStorage,console,window:null,Intl,Date};c.window=c;c.parent=c;c.UC={self:{role:'Founder',profile:{progress:{entries:{}}}},uid:'founder'};c.questStore={snapshot:()=>({records:{}}),today:()=> '2026-12-26'};
+vm.createContext(c);for(const f of ['achievement-data.js','achievement-data-v2.js','achievement-progress.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
+const run=s=>vm.runInContext(s,c);
+assert.equal(run('categories.length'),7);assert.equal(run('ucAllCategories.length'),8);assert.equal(run('ucLegacyCategories.length'),7);
+store.set('uc-core-v1:physical',JSON.stringify({'push-forward':{value:25,date:'2026-12-01'}}));
+assert.equal(run("achievementProgress.set('physical',trees.physical[0],1)"),true);
+assert.equal(JSON.parse(store.get('uc-core-v1:physical'))['push-forward'].value,25);
+assert.equal(run("achievementProgress.publicEntries().some(n=>n.item==='push-forward')"),true);
+assert.equal(run("achievementProgress.summary('physical').n"),1);
+assert.equal(run("achievementProgress.summary('convergence').total"),8);
+assert.equal(run("achievementProgress.progress('convergence',trees.convergence.find(n=>n.kind==='final')).complete"),false);
+assert.equal(run("achievementProgress.set('convergence',trees.convergence.find(n=>n.kind==='final'),1)"),false);
+run("for(const [domain,items] of Object.entries(trees))for(const n of items)if(n.kind!=='final')achievementProgress.set(domain,n,1)");
+assert.equal(run("achievementProgress.progress('convergence',trees.convergence.find(n=>n.kind==='final')).complete"),true);
+assert.equal(run("achievementProgress.publicEntries().filter(n=>n.item==='x-final').length"),0);
+console.log('PASS: 166 counted, 7 domains, links, legacy storage/public sync and derived final title');

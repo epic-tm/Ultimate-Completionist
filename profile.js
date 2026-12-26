@@ -197,7 +197,7 @@
      const x=achievementProgress.summary(id);
      return [name+' Master',x.finished===trees[id].length,x.finished+' / '+trees[id].length+' '+name];
    }),
-   ['The One Who Remained Human',categories.every(({id})=>achievementProgress.summary(id).ratio===1),'Complete every domain']
+   ['The One Who Remained Human',ucAllCategories.every(({id})=>achievementProgress.summary(id).ratio===1),'Complete every domain and the Convergence Core']
  ];
  function openPanel(title){
    panel.replaceChildren();
@@ -243,7 +243,7 @@
    const code=visitor?(settings.region||''):country().value;
    const flag=code?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):'🌐';
    locationLabel.textContent=flag+' '+(visitor?(Array.from(country().options).find(o=>o.value===code)?.text||'International'):(country().selectedOptions[0]?.text||'International'));
-   const publicTitle=visitor&&(categories.some(d=>settings.title===d.name+' Master'&&viewedSummary(d.id,data).finished===trees[d.id].length)||settings.title==='The One Who Remained Human'&&categories.every(d=>viewedSummary(d.id,data).ratio===1));
+   const publicTitle=visitor&&(categories.some(d=>settings.title===d.name+' Master'&&viewedSummary(d.id,data).finished===trees[d.id].length)||settings.title==='The One Who Remained Human'&&ucAllCategories.every(d=>viewedSummary(d.id,data).ratio===1));
    badge.textContent=visitor?(publicTitle?settings.title:'Ultimate Completionist'):(titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist');
    UC.name(playerName,m);const id=UC.playerID(m);playerIdLabel.hidden=!id;playerIdLabel.textContent=id?'Player ID · '+id:'';
    badge.style.color=m?.title?.color||'';
@@ -330,8 +330,7 @@
    };
  };
  function showcases(data){
-   const earned=categories.flatMap(d=>trees[d.id].filter(n=>viewedProgress(d.id,n,data).complete)
-     .map(node=>({node,d,id:d.id+'/'+node.id})));
+   const earned=[...ucAllCategories.flatMap(d=>trees[d.id].filter(n=>n.kind!=='final'&&viewedProgress(d.id,n,data).complete).map(node=>({node,d,id:d.id+'/'+node.id}))),...ucArchiveCategories.flatMap(d=>ucLegacyTrees[d.id].filter(n=>viewedProgress(d.id,n,data).complete).map(node=>({node,d,id:d.id+'/'+node.id})))];
    const slots=Array.from({length:6},(_,i)=>earned.find(x=>x.id===viewedPrefs().slots?.[i]));
    add('h3','Hall of Fame  /  '+earned.length+' earned');
    if(!visitor)add('small','Choose up to six completed achievements to display.');
@@ -377,7 +376,7 @@
    const domains=categories.map(({id,name})=>{
      return {id,name,...viewedSummary(id,data)};
    });
-   const total=domains.reduce((s,x)=>s+x.total,0),earned=domains.reduce((s,x)=>s+x.n,0);
+   const core=viewedSummary('convergence',data),total=domains.reduce((s,x)=>s+x.total,core.total),earned=domains.reduce((s,x)=>s+x.n,core.n);
    const power=10-Math.floor(10*earned/total);
    const a=activity(data,'Dailies');
    const scale=['Boundless','Transcendent','Multiversal','Cosmic','Stellar','Planetary','Tectonic','Nuclear','Urban','Superhuman','Human'];
@@ -457,7 +456,7 @@
    const a=activity(data,'Dailies');
    if(statGroup===0){
      const domains=categories.map(d=>viewedSummary(d.id,data));
-     grid([['Achievements unlocked',String(domains.reduce((n,d)=>n+d.finished,0))],['Daily quests completed',String([...a.days.values()].reduce((n,r)=>n+r[0],0))],['Perfect days',String(a.perfect)],['Longest streak',duration(a.best)],['Domains mastered',domains.filter(d=>d.ratio===1).length+'/'+domains.length]]);
+     grid([['Achievements unlocked',String(domains.reduce((n,d)=>n+d.finished,viewedSummary('convergence',data).finished))],['Daily quests completed',String([...a.days.values()].reduce((n,r)=>n+r[0],0))],['Perfect days',String(a.perfect)],['Longest streak',duration(a.best)],['Domains mastered',domains.filter(d=>d.ratio===1).length+'/'+domains.length]]);
      return;
    }
    const layout=add('div','','statLayout'),side=add('div','','statSide',layout),detail=add('div','','statDetail',layout);
@@ -512,9 +511,9 @@
  }
  function historyView(data){
    const events=[];
-   for(const d of categories)for(const item of trees[d.id]){
+   for(const d of [...ucAllCategories,...ucArchiveCategories])for(const item of (d.name.endsWith(' (legacy)')?ucLegacyTrees[d.id]:trees[d.id])){
      const p=viewedProgress(d.id,item,data);
-     if(p.complete&&p.date)events.push([p.date,item.name,'Achievement / '+d.name,artwork[item.id]||item.symbol]);
+     if(item.kind!=='final'&&p.complete&&p.date)events.push([p.date,item.name,'Achievement / '+d.name,artwork[item.id]||item.symbol]);
    }
    metrics.forEach(([title],i)=>{
      let best;
@@ -546,7 +545,7 @@
    scroll.classList.toggle('overview',tab===0);
    renderSummary(data);
    body.replaceChildren();[overview,showcases,records,historyView,()=>visitor?UC.publicPosts(body,visitor):UC.mine(body)][tab](data);
-   if(visitor&&tab===0&&visitor.verified?.length){add('h3','Verified achievements');for(const v of visitor.verified)add('div','✓ '+(trees[v.domain]?.find(n=>String(n.id)===v.item)?.name||v.item),'pLine')}
+   if(visitor&&tab===0&&visitor.verified?.length){add('h3','Verified achievements');for(const v of visitor.verified)add('div','✓ '+(ucFindAchievement(v.domain,v.item)?.name||v.item),'pLine')}
  }
  form.onsubmit=e=>{
    e.preventDefault();
@@ -608,3 +607,4 @@
  choice.onchange=()=>{};
  choice.hidden=true;document.querySelector('#profile').append(choice);
 })();
+

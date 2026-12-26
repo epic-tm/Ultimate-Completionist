@@ -117,7 +117,7 @@
    await api('save',{value:dn.value.trim(),status:status.value.trim(),bio:bio.value.trim(),appearance});await refresh();return true
   }
  }
- function itemName(c){return trees[c.domain]?.find(n=>String(n.id)===c.item)?.name||c.item}
+ function itemName(c){return ucFindAchievement(c.domain,c.item)?.name||c.item}
  function posts(p,m){
   if(!m.posts.length)make(p,'p','No posts yet.');
   for(const post of m.posts){
@@ -151,7 +151,7 @@
  async function evidence(){
   if(!founder())return;
   const p=page('Achievement evidence'),list=await api('claims');
-  const options=categories.flatMap(d=>trees[d.id].map(n=>[JSON.stringify([d.id,String(n.id)]),d.name+' · '+n.name]));
+  const options=ucAllCategories.flatMap(d=>trees[d.id].filter(n=>n.kind!=='final').map(n=>[JSON.stringify([d.id,String(n.id)]),d.name+' · '+n.name]));
   const item=select(p,'Achievement',options),link=field(p,'Private evidence link (HTTPS)','',2000,'url');
   make(p,'small','Only you and authorised reviewers can see evidence. Approved achievements appear publicly.');
   button(p,'Submit for review',async()=>{const [domain,key]=JSON.parse(item.value);if(!url(link.value))return link.focus();await api('submit',{domain,item:key,value:url(link.value)});await evidence()});
@@ -244,4 +244,5 @@
  window.UC={publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
  addEventListener('load',()=>{const id=location.pathname.match(/\/([0-9]{6})\/?$/)?.[1]||new URLSearchParams(location.search).get('member');if(id&&(/^[0-9]{1,6}$/.test(id)||/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))handle(async()=>{await window.connectUC();await visit(id)})()})
 })();
+
 
