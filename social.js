@@ -28,7 +28,8 @@
  const emojis=new Map();
  async function loadEmojis(){if(!db)await window.connectUC();if(!db)return;const {data,error}=await db.from('uc_emojis').select('name,image_url').order('name');if(error)throw error;emojis.clear();for(const e of data)if(url(e.image_url))emojis.set(e.name,e.image_url)}
  function emojiText(parent,value){for(const part of String(value||'').split(/(:[a-z0-9_]{1,32}:)/g)){const src=emojis.get(part.slice(1,-1));if(src&&part.startsWith(':')&&part.endsWith(':')){const im=make(parent,'img','','ucEmoji');im.alt=part;im.title=part;im.referrerPolicy='no-referrer';im.src=src;im.onerror=()=>im.replaceWith(document.createTextNode(part))}else parent.append(part)}}
- function picker(p,input){const panel=make(p,'details','','ucEmojiPicker');make(panel,'summary','Emojis');const search=field(panel,'Search emojis','',32,'search'),list=row(panel);const draw=()=>{list.replaceChildren();for(const [key] of emojis)if(key.includes(search.value.toLowerCase())){const b=button(list,'',()=>{input.setRangeText(':'+key+':',input.selectionStart,input.selectionEnd,'end');input.dispatchEvent(new Event('input'));input.focus()});b.title=key;emojiText(b,':'+key+':')}};search.oninput=draw;draw()}
+ const emojiPickers=new WeakSet();
+ function picker(p,input){if(emojiPickers.has(input))return;emojiPickers.add(input);const panel=make(p,'details','','ucEmojiPicker');make(panel,'summary','Emojis · '+(input.getAttribute('aria-label')||'Text'));const search=field(panel,'Search emojis','',32,'search'),list=row(panel);const draw=()=>{list.replaceChildren();for(const [key] of emojis)if(key.includes(search.value.toLowerCase())){const b=button(list,'',()=>{input.setRangeText(':'+key+':',input.selectionStart,input.selectionEnd,'end');input.dispatchEvent(new Event('input'));input.focus()});b.title=key;emojiText(b,':'+key+':')}};search.oninput=draw;draw()}
  function formatted(parent,src){
   const out=make(parent,'div','','ucText');
   for(const line of src.split('\n')){
@@ -69,7 +70,7 @@
  document.addEventListener('pointerdown',()=>$('ucTip').hidden=true,true);
  document.addEventListener('scroll',()=>$('ucTip').hidden=true,true);
  function name(n,m){
-  n.replaceChildren();n.classList.add('ucNameInline');make(n,'span',m?.name||'Guest','ucNameText');
+  n.replaceChildren();n.classList.add('ucNameInline');const label=make(n,'span',m?.name||'Guest','ucNameText');label.title=m?.name||'Guest';
   if(m?.reason){const b=make(n,'span','','ucCheck');b.innerHTML="<svg aria-label=\"Verified\" role=\"img\" viewBox=\"0 0 48 48\" style=\"display:block;width:.76em;height:.76em;flex:none;transform:translateY(.04em)\"><path d=\"M24 2 30 8 38 7 40 15 46 18 42 25 46 32 38 35 37 43 29 41 24 47 18 41 10 43 9 35 2 32 6 25 2 18 9 14 10 7 18 8Z\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"1.5\"/><path d=\"m13 24 7 7 15-15\" fill=\"none\" stroke=\"#181818\" stroke-width=\"5\" stroke-linejoin=\"miter\"/></svg>";tip(b,m.reason)}
  }
  function titleBadge(n,t){
@@ -82,7 +83,7 @@
   else emojiText(make(n,'span','','ucTitleGlyph'),icon);
   emojiText(make(n,'span'),t.name);n.title=detail||'Awarded by Founder';return detail;
  }
- function statusBubble(p,status){if(status)emojiText(make(p,'span','','ucBubble ucAvatarStatus'),status)}
+ function statusBubble(p,status){if(!status)return;const b=make(p,'span','','ucBubble ucAvatarStatus');emojiText(make(b,'span','','ucStatusPreview'),status);tip(b,status)}
  function page(title){
   view++;content.replaceChildren();$('socialName').textContent=title;
   if(!modal.open)modal.showModal();modal.scrollTop=0;return make(content,'div','','socialBody')
