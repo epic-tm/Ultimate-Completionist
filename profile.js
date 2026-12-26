@@ -215,7 +215,7 @@
  info.replaceChildren();
  const playerName=add('span','Guest','founder-name',info);
  playerName.style.cssText='display:inline-flex;align-items:center;gap:.22em;line-height:1.15';
- const locationLabel=add('small','','',info),badge=add('button','','',info);
+ const locationLabel=add('small','','',info),playerIdLabel=add('small','','',info),badge=add('button','','',info);playerIdLabel.id='profilePlayerId';playerIdLabel.hidden=true;
  badge.id='titleBadge';badge.title='Equip title';badge.onclick=showTitles;
  face.remove();identity.prepend(banner);
  window.dashboardIdentity=()=>({avatar:prefs.avatar||(questStore.founder?original:neutral),fallback:questStore.founder?original:neutral,title:titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist'});
@@ -228,7 +228,7 @@
    const flag=code?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):'🌐';
    locationLabel.textContent=flag+' '+(country().selectedOptions[0]?.text||'International');
    badge.textContent=titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist';
-   const m=UC.self?.profile;UC.name(playerName,m);
+   const m=UC.self?.profile;UC.name(playerName,m);const id=UC.playerID(m);playerIdLabel.hidden=!id;playerIdLabel.textContent=id?'Player ID · '+id:'';
    badge.style.color=m?.title?.color||'';
    if(m?.title)badge.textContent=m.title.name;
    badge.title=m?.title?.detail||'Equip title';

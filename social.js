@@ -1,6 +1,9 @@
 (()=>{
  const $=id=>document.getElementById(id), modal=$('social'),content=$('socialContent');
  let db,user,self,epoch=0,view=0;
+ const playerID=m=>Number.isInteger(m?.player_id)&&m.player_id>0?String(m.player_id).padStart(6,'0'):'';
+ const matches=(m,value,staff=false)=>{const q=value.trim().toLowerCase();return [m.name,playerID(m),m.id,staff?m.email:''].join(' ').toLowerCase().includes(q)||(/^\d{1,6}$/.test(q)&&Number(q)===m.player_id)};
+ const publicLink=m=>location.origin+location.pathname+'?member='+encodeURIComponent(playerID(m)||m.id);
  const me=()=>self?.profile,admin=()=>['Founder','Admin'].includes(self?.role),founder=()=>self?.role==='Founder';
  const make=(parent,tag,text='',cls='')=>{let n=document.createElement(tag);n.className=cls;n.textContent=text;parent.append(n);return n};
  const row=p=>make(p,'div','','socialRow');
@@ -94,12 +97,12 @@
   self=await api('self');window.refreshFeatureLocks?.();if(window.questStore?.key==='uc-quests-v1:'+user.id)questStore.setFounder(founder());await loadEmojis().catch(console.warn);
   const ranking=await api('directory');self.rank=ranking.find(m=>m.id===user.id&&m.score)?.place;
   window.applyMember?.(self);name($('dProfile').querySelector('strong'),me());
-  $('ucID').textContent='UUID · '+user.id;$('ucAdmin').hidden=!admin();
+  $('ucID').textContent=playerID(me())?'Player ID · '+playerID(me()):'Player ID unavailable';$('ucPublic').hidden=false;$('ucAdmin').hidden=!admin();
   $('ucReview').hidden=!founder();$('ucReview').textContent='Evidence & reviews';
  }
  async function session(client,next){
   db=client;if(next?.id===user?.id)return;
-  epoch++;user=next;self=null;window.refreshFeatureLocks?.();modal.close();$('ucReview').hidden=true;$('ucAdmin').hidden=true;$('ucID').textContent='';
+  epoch++;user=next;self=null;window.refreshFeatureLocks?.();modal.close();$('ucReview').hidden=true;$('ucAdmin').hidden=true;$('ucID').textContent='';$('ucPublic').hidden=true;
   queueMicrotask(()=>{if(!self)window.applyMember?.(null)});name($('dProfile').querySelector('strong'),null);
   if(user)try{await refresh()}catch(e){$('ucID').textContent=e.message}
  }
@@ -136,7 +139,7 @@
  }
  async function visit(id){
   const p=page('Player Profile');button(p,'‹ Rankings & members',directory);
-  const m=await api('profile',{id});await loadEmojis().catch(console.warn);if(!m){make(p,'p','Profile unavailable.');return}
+  const m=await api('profile',/^\d{1,6}$/.test(id)?{player_id:id}:{id});await loadEmojis().catch(console.warn);if(!m){make(p,'p','Profile unavailable.');return}
   if(!p.isConnected)return;
   const a=m.appearance;
   if(url(a.banner)){const banner=make(p,'img','','ucBanner');banner.referrerPolicy='no-referrer';banner.src=url(a.banner)}
@@ -145,18 +148,18 @@
   if(a.region&&/^[A-Z]{2}$/.test(a.region))make(identity,'small',new Intl.DisplayNames(['en'],{type:'region'}).of(a.region));
   if(m.title){const b=make(identity,'span',m.title.name,'ucTitle');tip(b,titleBadge(b,m.title)||'Awarded by Founder')}
   statusBubble(head,m.status);head.classList.add('ucPublicHead');
-  make(p,'small',id);
-  button(p,'Copy profile link',async()=>{const link=location.origin+location.pathname+'?member='+id;try{await navigator.clipboard.writeText(link);$('socialName').textContent='Link copied'}catch{prompt('Profile link',link)}});
+  make(p,'small',playerID(m)?'Player ID · '+playerID(m):'Player ID unavailable');
+  button(p,'Copy profile link',async()=>{const link=publicLink(m);try{await navigator.clipboard.writeText(link);$('socialName').textContent='Link copied'}catch{prompt('Profile link',link)}});
   if(m.bio){make(p,'h3','About me');formatted(p,m.bio)}
-  if(m.verified.length){make(p,'h3','Verified achievements');for(const v of m.verified){const b=make(p,'div','✓ '+itemName(v));tip(b,'Approved '+new Date(v.date).toLocaleDateString('en-IE')+' · Verifier '+v.by)}}
+  if(m.verified.length){make(p,'h3','Verified achievements');for(const v of m.verified){const b=make(p,'div','✓ '+itemName(v));tip(b,'Approved '+new Date(v.date).toLocaleDateString('en-IE'))}}
   make(p,'h3','Posts');posts(p,m)
  }
  async function directory(){
-  const p=page('Global rankings'),q=field(p,'Find a member by display name or UUID','',80,'search'),list=make(p,'div','','socialBody');
+  const p=page('Global rankings'),q=field(p,'Find a member by display name or Player ID','',80,'search'),list=make(p,'div','','socialBody');
   make(p,'small','Ranks count verified achievements among members.');
   const people=await api('directory');
-  q.oninput=()=>{list.replaceChildren();for(const m of people.filter(m=>(m.name+' '+m.id).toLowerCase().includes(q.value.trim().toLowerCase()))){
-   const b=button(list,'',()=>visit(m.id));b.className='ucMember';make(b,'span',(m.score?'#'+m.place:'—')+'  '+m.name+(m.reason?' ✓':''));make(b,'small',m.id.slice(0,8)+' · '+m.score+' verified')
+  q.oninput=()=>{list.replaceChildren();for(const m of people.filter(m=>matches(m,q.value))){
+   const b=button(list,'',()=>visit(m.id));b.className='ucMember';make(b,'span',(m.score?'#'+m.place:'—')+'  '+m.name+(m.reason?' ✓':''));make(b,'small',(playerID(m)||'—')+' · '+m.score+' verified')
   }if(!list.childElementCount)make(list,'p','No members found.')};q.oninput()
  }
  async function evidence(){
@@ -168,7 +171,7 @@
   button(p,'Submit for review',async()=>{const [domain,key]=JSON.parse(item.value);if(!url(link.value))return link.focus();await api('submit',{domain,item:key,value:url(link.value)});await evidence()});
   for(const c of list){
    const card=make(p,'div','','ucCard');make(card,'h3',itemName(c)+' · '+c.state);
-   if(c.member!==user.id)button(card,'View member '+c.member.slice(0,8),()=>visit(c.member));
+   if(c.member!==user.id)button(card,'View member',()=>visit(c.member));
    if(url(c.evidence)){const a=make(card,'a','Open evidence · '+new URL(c.evidence).hostname);a.href=url(c.evidence);a.target='_blank';a.rel='noopener noreferrer'}
    if(c.notes)make(card,'p',c.notes);
    if(c.member!==user.id&&c.state==='Pending'){
@@ -204,11 +207,11 @@
    const render=()=>titleBadge(preview,{name:title.value||'Title preview',color:color.value,detail:'~'+JSON.stringify({i:custom.value||preset.value,d:detail.value})});
    picker(form,custom);for(const input of [title,detail,color,preset,custom])input.addEventListener('input',render);render();
    button(form,'Create title',()=>{const packed='~'+JSON.stringify({i:custom.value.trim()||preset.value,d:detail.value});if(packed.length>160)throw Error('Shorten the icon URL or tooltip to fit 160 characters.');return action('createTitle',{value:title.value,detail:packed,color:color.value})});
-   const catalog=make(sections.Titles.section,'div','','ucCard');make(catalog,'h3','Title collection');const tq=field(catalog,'Search titles','',48,'search'),tl=make(catalog,'div','','ucTitleAdminGrid');tq.oninput=()=>{for(const item of tl.children)item.hidden=!item.dataset.name.includes(tq.value.toLowerCase())};for(const t of data.titles||[]){const item=make(tl,'div','','ucCard');item.dataset.name=t.name.toLowerCase();titleBadge(make(item,'span'),t);make(item,'small',(data.awards||[]).filter(a=>a.title===t.id).length+' awarded');const member=select(item,'Member',(data.members||[]).map(m=>[m.id,m.name+' · '+m.id.slice(0,8)]));button(item,'Award',()=>action('award',{id:member.value,target:t.id}));button(item,'Revoke',()=>action('revoke',{id:member.value,target:t.id}))}
+   const catalog=make(sections.Titles.section,'div','','ucCard');make(catalog,'h3','Title collection');const tq=field(catalog,'Search titles','',48,'search'),tl=make(catalog,'div','','ucTitleAdminGrid');tq.oninput=()=>{for(const item of tl.children)item.hidden=!item.dataset.name.includes(tq.value.toLowerCase())};for(const t of data.titles||[]){const item=make(tl,'div','','ucCard');item.dataset.name=t.name.toLowerCase();titleBadge(make(item,'span'),t);make(item,'small',(data.awards||[]).filter(a=>a.title===t.id).length+' awarded');const member=select(item,'Member',(data.members||[]).map(m=>[m.id,m.name+' · '+(playerID(m)||'—')]));button(item,'Award',()=>action('award',{id:member.value,target:t.id}));button(item,'Revoke',()=>action('revoke',{id:member.value,target:t.id}))}
   }
-  const q=field(members,'Find member','',254,'search'),list=make(members,'div','','socialBody');
-  q.oninput=()=>{list.replaceChildren();for(const m of data.members.filter(m=>[m.name,m.id,m.email].join(' ').toLowerCase().includes(q.value.toLowerCase()))){
-   const card=make(list,'details','','ucCard');make(card,'summary',m.name+' · '+m.role+' · '+m.id.slice(0,8));make(card,'small',m.email||m.id);
+  const q=field(members,'Find member by name or Player ID','',254,'search'),list=make(members,'div','','socialBody');
+  q.oninput=()=>{list.replaceChildren();for(const m of data.members.filter(m=>matches(m,q.value,true))){
+   const card=make(list,'details','','ucCard');make(card,'summary',m.name+' · '+m.role+' · '+(playerID(m)||'—'));make(card,'small',m.email||'Player ID · '+(playerID(m)||'—'));
    const id=m.id;
    if(founder()&&id!==user.id)button(card,'Edit public profile',async()=>{
     const member=await api('profile',{id}),panel=page('Edit '+member.name),a=member.appearance||{};
@@ -239,11 +242,11 @@
    }
   }};q.oninput();
   const audit=make(auditPanel,'div','','ucCard');make(audit,'h3','Recent actions');
-  for(const a of data.audit||[])make(audit,'p',new Date(a.created).toLocaleString('en-IE')+' · '+a.actor.slice(0,8)+' · '+a.action+' '+a.subject.slice(0,8))
+  for(const a of data.audit||[])make(audit,'p',new Date(a.created).toLocaleString('en-IE')+' · '+(playerID(data.members.find(m=>m.id===a.actor))||'Former member')+' · '+a.action+' '+(playerID(data.members.find(m=>m.id===a.subject))||a.subject.slice(0,8)))
  }
  const handle=fn=>()=>fn().catch(e=>alert(e.message));
  $('ucAdmin').onclick=handle(manage);$('ucReview').onclick=handle(evidence);$('ucMembers').onclick=handle(directory);
- $('ucPublic').onclick=handle(()=>visit(user.id));
+ $('ucPublic').onclick=handle(()=>visit(playerID(me())||user.id));
  $('ucRotate').onclick=handle(async()=>{
   const p=page('Change password'),password=field(p,'New password','',128,'password'),confirmPassword=field(p,'Confirm password','',128,'password');
   password.autocomplete=confirmPassword.autocomplete='new-password';
@@ -252,7 +255,7 @@
    const {error}=await db.auth.updateUser({password:password.value});if(error)throw error;p.replaceChildren();make(p,'p','Your new password is active.')
   })
  });
- window.UC={titleBadge,statusBubble,hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
- addEventListener('load',()=>{const id=new URLSearchParams(location.search).get('member');if(id&&/^[a-f0-9-]{36}$/i.test(id))handle(()=>visit(id))()})
+ window.UC={playerID,titleBadge,statusBubble,hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
+ addEventListener('load',()=>{const id=new URLSearchParams(location.search).get('member');if(id&&(/^[0-9]{1,6}$/.test(id)||/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))handle(async()=>{await window.connectUC();await visit(id)})()})
 })();
 
