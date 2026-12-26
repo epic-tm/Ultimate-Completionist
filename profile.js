@@ -2,7 +2,7 @@
  const root=document.querySelector('#profile'),body=root.querySelector('#pContent'),scroll=root.querySelector('#pScroll');
  const tabs=[...root.querySelector('#pTabs').children],dialog=root.querySelector('dialog'),form=dialog.querySelector('form');
  const [value,date]=form.querySelectorAll('input');
- const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Dublin'}).format(new Date());
+ const today=()=>questStore.today();
  let tab=0,metric;
  const metrics=[['Chess rapid','Elo'],['VO2 max','ml/kg/min'],['5 km','seconds',true],['Pi recall','digits'],['3x3 cube','seconds',true],['Typing speed','WPM'],['Marathon','seconds',true],['Strict pull-ups','reps'],['Plank','seconds'],['3x3 average of 5','seconds',true]];
  function add(tag,txt='',cls='',parent=body){
@@ -35,10 +35,10 @@
    return {days,run,best,perfect,rate:total?Math.round(100*hits/total)+'%':'-'};
  }
  const duration=n=>n+(n===1?' day':' days');
- const identity=root.querySelector('#identity'),face=identity.querySelector('img'),original=face.src;
+ const identity=root.querySelector('#identity'),face=identity.querySelector('img'),original=face.src, neutral='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#292929"/><circle cx="32" cy="24" r="11" fill="#aaa"/><path d="M10 60v-7a22 22 0 0 1 44 0v7" fill="#aaa"/></svg>');
  const panel=add('dialog','','wardrobe',root);
  panel.setAttribute('aria-labelledby','wardrobeTitle');
- let key='uc-profile-v1:guest';
+ let key='uc-profile-v1:guest-v2';
  let prefs={};
  try{prefs=JSON.parse(localStorage.getItem(key))||{}}catch{}
  const collections={
@@ -172,7 +172,7 @@
  }
  function avatar(parent,settings){
    const el=add('span','','portrait',parent);
-   picture(el,'face',settings.avatar,original);
+   picture(el,'face',settings.avatar,settings.founder?original:neutral);
    decorate(el,settings.frame);
    return el;
  }
@@ -218,12 +218,12 @@
  const locationLabel=add('small','','',info),badge=add('button','','',info);
  badge.id='titleBadge';badge.title='Equip title';badge.onclick=showTitles;
  face.remove();identity.prepend(banner);
- window.dashboardIdentity=()=>({avatar:prefs.avatar||original,fallback:original,title:titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist'});
+ window.dashboardIdentity=()=>({avatar:prefs.avatar||(questStore.founder?original:neutral),fallback:questStore.founder?original:neutral,title:titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist'});
  function refreshHeader(){
    banner.querySelector('img')?.remove();
    picture(banner,'',prefs.banner);
    identity.querySelector('.portrait')?.remove();
-   info.before(avatar(identity,prefs));
+   info.before(avatar(identity,{...prefs,founder:questStore.founder}));
    const code=country().value;
    const flag=code?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):'🌐';
    locationLabel.textContent=flag+' '+(country().selectedOptions[0]?.text||'International');
@@ -242,7 +242,7 @@
  }
  edit.onclick=()=>{
    openPanel('Edit Profile');
-   const draft={...prefs},preview=add('div','','sky preview',panel);
+   const draft={...prefs,founder:questStore.founder},preview=add('div','','sky preview',panel);
    const publish=UC.edit(panel,draft);
    let portrait=avatar(preview,draft);
    const fields=[];
@@ -538,7 +538,7 @@
  window.addEventListener('popstate',()=>{dialog.close();panel.close()});
  window.memberPortrait=avatar;
  window.applyMember=s=>{
-   const next='uc-profile-v1:'+(UC.uid||'guest');
+   const next='uc-profile-v1:'+(UC.uid||'guest-v2');
    if(next!==key){panel.close();dialog.close();tab=0}
    key=next;
    try{prefs=JSON.parse(localStorage.getItem(key)||(s?.role==='Founder'&&localStorage.getItem('uc-profile-v1'))||'{}')}catch{prefs={}}
@@ -580,6 +580,6 @@
  choice.add(new Option('International',''));
  for(const code of 'AW AF AO AI AX AL AD AE AR AM AS AQ TF AG AU AT AZ BI BE BJ BQ BF BD BG BH BS BA BL BY BZ BM BO BR BB BN BT BV BW CF CA CC CH CL CN CI CM CD CG CK CO KM CV CR CU CW CX KY CY CZ DE DJ DM DK DO DZ EC EG ER EH ES EE ET FI FJ FK FR FO FM GA GB GE GG GH GI GN GP GM GW GQ GR GD GL GT GF GU GY HK HM HN HR HT HU ID IM IN IO IE IR IQ IS IL IT JM JE JO JP KZ KE KG KH KI KN KR KW LA LB LR LY LC LI LK LS LT LU LV MO MF MA MC MD MG MV MX MH MK ML MT MM ME MN MP MZ MR MS MQ MU MW MY YT NA NC NE NF NG NI NU NL NO NP NR NZ OM PK PA PN PE PH PW PG PL PR KP PT PY PS PF QA RE RO RU RW SA SD SN SG GS SH SJ SB SL SV SM SO PM RS SS ST SR SK SI SE SZ SX SC SY TC TD TG TH TJ TK TM TL TO TT TN TR TV TW TZ UG UA UM UY US UZ VA VC VE VG VI VN VU WF WS YE ZA ZM ZW'.split(' ').sort((a,b)=>region.of(a).localeCompare(region.of(b))))choice.add(new Option(region.of(code),code));
  choice.value='';
- choice.onchange=()=>{try{localStorage.setItem('uc-region',choice.value)}catch{choice.title='Selection lasts for this session'}};
+ choice.onchange=()=>{};
  choice.hidden=true;document.querySelector('#profile').append(choice);
 })();

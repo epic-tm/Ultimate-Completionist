@@ -22,7 +22,7 @@
     {year:2021,ref:'Q6(a)',paperPage:5,schemePage:11,marks:7,q:'Define acceleration. Hence derive the expression v = u + at.',solution:'Acceleration is the rate of change of velocity. For constant acceleration, a = (v − u)/t. Multiplying by t gives at = v − u, so v = u + at.',points:[[3,'Correct definition of acceleration (or formula with quantities identified)'],[2,'Use a = (v − u)/t'],[2,'Rearrange to v = u + at']]},
     {year:2023,ref:'Q6(a)',paperPage:5,schemePage:11,marks:7,q:'An aircraft accelerates from rest to 290 km/h in 33 s. Express its average acceleration as a multiple of g, taking g = 9.8 m/s².',paraphrased:true,solution:'Convert: 290 ÷ 3.6 = 80.56 m/s. Use a = (v − u)/t = (80.56 − 0)/33 = 2.44 m/s². Then a/g = 2.44/9.8 ≈ 0.25, so a ≈ 0.25g.',points:[[2,'Convert to 80.56 m/s'],[2,'Use the appropriate equation, v = u + at or equivalent'],[2,'Find 2.44 m/s²'],[1,'Give the result as approximately 0.25g']]}
   ];
-  const key='uc-study-v1';
+  let key='uc-study-v1:guest-v2';
   const blank=()=>({subject:'Physics',notes:{},read:false,recall:{},practice:{},exam:{}});
   let state=blank(), storageOK=true;
   try {const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&typeof saved==='object'){state={...state,...saved};for(const k of ['notes','recall','practice','exam'])if(!state[k]||typeof state[k]!=='object')state[k]={};}}catch{}
@@ -155,6 +155,12 @@
   $('sSearch').addEventListener('input',e=>{search=e.target.value.trim().toLowerCase();const found=subjects.filter(matches);if(found.length&&!found.some(s=>s[0]===subject))selectSubject(found[0][0]);else renderNav()});
   $('sSubjectSelect').addEventListener('change',e=>selectSubject(e.target.value));
   root.addEventListener('keydown',e=>{if(e.key==='Escape')returnToMenu()});
+  window.selectStudyAccount=next=>{
+    const account=next===questStore.guestKey?'guest-v2':next.split(':').slice(1).join(':');
+    key='uc-study-v1:'+account;state=blank();
+    try{const saved=JSON.parse(localStorage.getItem(key)||(questStore.founder&&localStorage.getItem('uc-study-v1'))||'null');if(saved&&typeof saved==='object')state={...state,...saved}}catch{}
+    subject=subjects.some(s=>s[0]===state.subject)?state.subject:'Physics';mode=subject==='Physics'?'Learn':'Notes';cursor=0;search='';$('sSearch').value='';render();
+  };
   window.refreshStudy=()=>{if(!opened){render();opened=true}};
   render();
 })();

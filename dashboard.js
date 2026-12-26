@@ -16,9 +16,8 @@
  root.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="'+icons[el.dataset.icon]+'"/></svg>'});
  const dayMs=86400000,parse=d=>Date.parse(d+'T00:00:00Z'),iso=t=>new Date(t).toISOString().slice(0,10),offset=(d,n)=>iso(parse(d)+n*dayMs);
  const fmt=(d,options)=>new Date(parse(d)).toLocaleDateString('en-IE',{...options,timeZone:'UTC'});
- const tz='Europe/Dublin',clock=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
- const dublin=new Intl.DateTimeFormat('sv-SE',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'});
- const nowDay=()=>dublin.format(new Date());
+ const tz=()=>questStore.timezone();
+ const nowDay=()=>questStore.today();
  const empty=()=>({todos:[],notice:''});
  let data={history:{},plans:{}}, meta=null, planner=empty(), plannerKey='', month='', lastView='', warns='';
  function el(tag,cls='',text=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
@@ -40,10 +39,14 @@
   return !last||parse(today)-parse(last)>dayMs?0:n;
  }
  function tick(){
-  const time=clock.format(new Date()),d=nowDay(),hour=Number(time.slice(0,2));
+  const time=new Intl.DateTimeFormat('en-GB',{timeZone:tz(),hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()),d=nowDay(),hour=Number(time.slice(0,2));
   $('dClock').textContent=time;$('dDate').textContent=fmt(d,{weekday:'long',day:'numeric',month:'long'});
   $('dGreeting').textContent='Good '+(hour<12?'morning':hour<18?'afternoon':'evening')+', '+(UC.self?.profile.name||'Guest')+'.';
-  const start='2027-01-01',end='2028-01-01',span=parse(end)-parse(start);
+  $('dTimezone').textContent=tz().replaceAll('_',' ');
+  const owner=questStore.founder;
+  $('dFoundation').textContent=owner?'2027 — FOUNDATION':'ULTIMATE COMPLETIONIST';
+  $('dYearProgress').hidden=!owner;$('dFoundationMetric').hidden=!owner;
+  const start='2027-01-01' ,end='2028-01-01',span=parse(end)-parse(start);
   const elapsed=Math.max(0,Math.min(span,parse(d)-parse(start)));
   $('dYearFill').style.width=100*elapsed/span+'%';$('dDays').textContent=String(Math.max(0,Math.min(365,Math.ceil((parse(end)-parse(d))/dayMs))));
   $('dYearLabel').textContent=d<start?'Foundation begins 1 January':d>=end?'Foundation year finished':Math.floor(100*elapsed/span)+'% of Foundation year elapsed';

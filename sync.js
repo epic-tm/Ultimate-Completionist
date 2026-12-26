@@ -1,19 +1,22 @@
 (() => {
   const $=id=>document.getElementById(id);
-  const store=window.questStore, device=store.deviceKey;
+  const store=window.questStore, device=store.deviceKey, guestKey=store.guestKey;
   const panel=$('cloud'), form=$('login'), status=$('qSync');
   const empty=()=>({history:{},custom:{}});
   const read=k=>JSON.parse(localStorage.getItem(k))||empty();
   const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
   const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-  let client,user,key=device,busy=false,pending=false,loading;
+  let client,user,key=guestKey,busy=false,pending=false,loading,transition=0,authorizing=false,signupMode=false;
   function show(label,info){
     status.textContent=label.includes('Retry')?'Account - Retry':'Account';
     status.title=label;
     $('syncInfo').textContent=(user?user.email+' - ':'')+info;
-    form.hidden=!!user;$('account').hidden=!user;
-    const guestData=read(device);
-    $('importSave').hidden=![...Object.values(guestData.history),...Object.values(guestData.custom)].some(items=>items.length);
+    $('authTabs').hidden=!!user;form.hidden=!!user||signupMode;$('register').hidden=!!user||!signupMode;$('account').hidden=!user;
+    const contains=k=>{const d=read(k);return Object.values(d.history||{}).some(x=>x.length)||Object.values(d.custom||{}).some(x=>x.length)||Object.keys(d.records||{}).length>0};
+    $('importSave').hidden=!user||!contains(guestKey);
+    $('importLegacy').hidden=!user||!store.founder||!contains(device);
+    $('ucZone').value=store.snapshot().settings?.timezone||'';
+
   }
   function guest(){show('Device only - Sign in','Sign in to sync quests across devices. Your device save stays separate until you merge it.')}
   // Apply changes since this device's last successful save to the latest remote copy.
@@ -43,6 +46,28 @@
         if(!out.plans[date]||base.plans?.[date])out.plans[date]=plan;
       }
     }
+    for(const group of ['Schedule','Dailies']){
+      const before=base.questPrefs?.[group]||{},now=local.questPrefs?.[group]||{};
+      for(const [k,v] of Object.entries(now)){
+        if(equal(before[k],v))continue;
+        out.questPrefs??={};out.questPrefs[group]??={};
+        const changed={};for(const [field,val] of Object.entries(v))if(!equal(before[k]?.[field],val))changed[field]=val;
+        Object.defineProperty(out.questPrefs[group],k,{value:{...out.questPrefs[group][k],...changed},enumerable:true,writable:true,configurable:true});
+      }
+      if(!equal(base.questOrder?.[group],local.questOrder?.[group])&&local.questOrder?.[group]){
+        out.questOrder??={};out.questOrder[group]=local.questOrder[group];
+      }
+    }
+    for(const [date,groups] of Object.entries(local.questObjectives||{}))for(const group of ['Schedule','Dailies']){
+      for(const [k,v] of Object.entries(groups[group]||{})){
+        if(equal(base.questObjectives?.[date]?.[group]?.[k],v))continue;
+        out.questObjectives??={};out.questObjectives[date]??={};out.questObjectives[date][group]??={};
+        Object.defineProperty(out.questObjectives[date][group],k,{value:v,enumerable:true,writable:true,configurable:true});
+      }
+    }
+    if(!equal(base.settings?.timezone,local.settings?.timezone)&&Object.hasOwn(local.settings||{},'timezone')){
+      out.settings={...out.settings,timezone:local.settings.timezone};
+    }
     for(const field of ['imports','results','records']){
       for(const [k,v] of Object.entries(local[field]||{})){
         if(!equal(base[field]?.[k],v)){
@@ -54,7 +79,8 @@
   }
   let reported='';
   async function report(progress,uid){
-    const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Dublin'}).format(new Date());
+    if(!store.founder)return;
+    const date=store.today();
     const tasks=progress.plans?.[date]?.Dailies;
     if(reported===uid+date||!tasks?.length||!tasks.every(n=>progress.history[date]?.includes(n.toLowerCase())))return;
     try{
@@ -63,7 +89,7 @@
     }catch{}
   }
   async function sync(){
-    if(!user)return;
+    if(!user||authorizing)return;
     if(busy){pending=true;return}
     const k=key,uid=user.id;
     busy=true;
@@ -88,7 +114,7 @@
         write(k+':base',progress);
         if(!equal(current,latest)){write(k,latest);store.reload()}
         if(!equal(latest,progress)){pending=true;return}
-        report(progress,uid);
+        store.setReady();report(progress,uid);
         show('Quests synced','Quest history, custom tasks and instructions are synced. Merging adds device check-ins and custom tasks.');
         return;
       }
@@ -100,13 +126,19 @@
       if(pending){pending=false;sync()}
     }
   }
-  function switchUser(session){
+  async function switchUser(session){
     const next=session?.user;
-    UC.session(client,next);
-    if(next?.id===user?.id)return;
-    user=next;key=user?device+':'+user.id:device;
+    if(next?.id===user?.id){await UC.session(client,next);return}
+    const current=++transition;authorizing=true;
+    user=next;key=user?device+':'+user.id:guestKey;
+    // session changes UC.uid synchronously, before any account-scoped rendering.
+    const role=UC.session(client,next);
     store.select(key);
-    if(user){show('Syncing...','Loading quest save.');sync()}else guest();
+    if(user)show('Syncing...','Loading account and quest save.');
+    await role;
+    if(current!==transition)return;
+    authorizing=false;
+    if(user){sync()}else guest();
   }
   async function connect(){
     if(client)return;
@@ -119,12 +151,12 @@
       await loading;
       if(client)return;
       client=window.supabase.createClient('https://dxelvzanfkecqmwywlis.supabase.co','sb_publishable_sYQwqszgirLj8nBoy8lsuA_Pnzd68Kc',{
-        auth:{storageKey:'uc-auth',detectSessionInUrl:false},
+        auth:{storageKey:'uc-auth',detectSessionInUrl:true},
         global:{fetch:(url,opts)=>fetch(url,{...opts,signal:opts?.signal||AbortSignal.timeout(15000)})}
       });
       client.auth.onAuthStateChange((event,session)=>setTimeout(()=>switchUser(session),0));
       const {data}=await client.auth.getSession();
-      switchUser(data.session);
+      await switchUser(data.session);
       
     }catch{
       loading=null;
@@ -132,47 +164,62 @@
     }
   }
   window.connectUC=connect;
-  window.questSaved=k=>{if(user&&key===k){show('Syncing...','Saving changes.');sync()}};
+  window.questSaved=k=>{if(user&&key===k&&!authorizing){show('Syncing...','Saving changes.');sync()}};
   status.onclick=()=>{panel.showModal();connect()};
   $('dismiss').onclick=()=>panel.close();
-  panel.onclose=()=>form.reset();
+  panel.onclose=()=>{form.reset();$('register').reset()};
   addEventListener('popstate',()=>panel.close());
-  form.onsubmit=async e=>{
+  function authMode(create){
+    signupMode=create;$('signInTab').setAttribute('aria-pressed',String(!create));$('signUpTab').setAttribute('aria-pressed',String(create));
+    if(!user){form.hidden=create;$('register').hidden=!create}
+    $('syncInfo').textContent=create?'Use your one-time invitation to join.':'Sign in with your email and password.';
+  }
+  $('signInTab').onclick=()=>authMode(false);$('signUpTab').onclick=()=>authMode(true);
+  async function authenticate(e,signup){
     e.preventDefault();
-    const signup=e.submitter?.value==='signup';
-    const [email,password]=form.querySelectorAll('input');
+    const f=e.currentTarget, email=$(signup?'ucNewEmail':'ucEmail'), password=$(signup?'ucNewPassword':'ucPassword'), code=$('ucInvite').value.trim().toLowerCase();
     const credentials={email:email.value.trim(),password:password.value};
     const display=$('ucNewName').value.trim();
-    if(signup&&(!display||!/^[a-f0-9]{40}$/.test(credentials.password))){$('syncInfo').textContent='Enter your invitation code and a display name.';return}
-    const buttons=form.querySelectorAll('button');
-    buttons.forEach(b=>b.disabled=true);
+    if(signup&&(!display||!/^[a-f0-9]{40}$/.test(code)||credentials.password.length<8||credentials.password===code)){
+      $('syncInfo').textContent='Use a valid invite, display name and separate password of at least 8 characters.';return
+    }
+    const buttons=f.querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
     try{
       await connect();if(!client)return;
-      const result=signup?await client.auth.signUp({...credentials,options:{data:{display_name:display,uc_proof:await UC.hash(credentials.password)},emailRedirectTo:location.origin+location.pathname}}):
-        await client.auth.signInWithPassword(credentials);
-      if(result.error)throw Error(signup?'Check your invitation and email, or sign in if already activated.':result.error.message);
-      password.value='';
-      if(result.data.session)switchUser(result.data.session);
-      else $('syncInfo').textContent='Check your email to confirm your account, then return here and sign in.';
+      const result=signup?await client.auth.signUp({...credentials,options:{data:{display_name:display,uc_proof:await UC.hash(code)},emailRedirectTo:location.origin+location.pathname}}):await client.auth.signInWithPassword(credentials);
+      if(result.error)throw Error(signup?'Check the invitation and email, or sign in if already activated.':result.error.message);
+      password.value='';if(signup)$('ucInvite').value='';
+      if(result.data.session)await switchUser(result.data.session);
+      else {authMode(false);$('syncInfo').textContent='Check your email to confirm your account, then sign in with your chosen password.'}
     }catch(err){$('syncInfo').textContent=err.message||'Sign-in failed. Try again.'}
     finally{buttons.forEach(b=>b.disabled=false)}
-  };
+  }
+  form.onsubmit=e=>authenticate(e,false);$('register').onsubmit=e=>authenticate(e,true);
+  const zone=$('ucZone'),auto=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+  zone.add(new Option('Automatic · '+auto,''));
+  for(const z of [...new Set([auto,'UTC','Europe/Dublin',...(Intl.supportedValuesOf?.('timeZone')||['America/New_York','Asia/Manila','Asia/Tokyo','Australia/Sydney'])])].sort())zone.add(new Option(z.replaceAll('_',' '),z));
+  zone.onchange=()=>store.setTimezone(zone.value);
   $('logout').onclick=async()=>{
     try{
       if((busy||!equal(read(key),read(key+':base')))&&
          !confirm('Changes are still pending. Sign out and keep them on this device until your next sign-in?'))return;
       const result=await client.auth.signOut({scope:'local'});
       if(result.error)throw result.error;
-      switchUser(null);
+      await switchUser(null);
     }catch{$('syncInfo').textContent='Could not sign out. Reconnect and try again.'}
   };
   $('retry').onclick=sync;
   $('importSave').onclick=()=>{
     if(!user)return;
     try{
-      write(key,merge(empty(),read(device),read(key)));
+      if(!confirm('Merge this browser’s guest quest activity into your account?'))return;
+      write(key,merge(empty(),read(guestKey),read(key)));
       store.reload();window.questSaved(key);
     }catch{$('syncInfo').textContent='Unable to merge. Check browser storage.'}
+  };
+  $('importLegacy').onclick=()=>{
+    if(!user||!store.founder||!confirm('Recover older device quests into your Founder account? Existing records are preserved.'))return;
+    write(key,merge(empty(),read(device),read(key)));store.reload();window.questSaved(key);
   };
   addEventListener('online',sync);
   addEventListener('storage',e=>{if(e.key==='uc-auth'&&!client)connect()});

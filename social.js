@@ -90,7 +90,7 @@
  $('socialClose').onclick=()=>modal.close();
  modal.onclose=()=>{document.body.append($('ucTip'));view++;content.replaceChildren();$('ucTip').hidden=true};
  async function refresh(){
-  self=await api('self');await loadEmojis().catch(console.warn);
+  self=await api('self');if(window.questStore?.key==='uc-quests-v1:'+user.id)questStore.setFounder(founder());await loadEmojis().catch(console.warn);
   const ranking=await api('directory');self.rank=ranking.find(m=>m.id===user.id&&m.score)?.place;
   window.applyMember?.(self);name($('dProfile').querySelector('strong'),me());
   $('ucID').textContent='UUID · '+user.id;$('ucAdmin').hidden=!admin();
@@ -139,7 +139,7 @@
   if(!p.isConnected)return;
   const a=m.appearance;
   if(url(a.banner)){const banner=make(p,'img','','ucBanner');banner.referrerPolicy='no-referrer';banner.src=url(a.banner)}
-  const head=row(p);window.memberPortrait(head,{avatar:url(a.avatar),frame:a.frame});
+  const head=row(p);window.memberPortrait(head,{avatar:url(a.avatar),frame:a.frame,founder:m.founder===true});
   const identity=make(head,'div');name(make(identity,'h2'),m);
   if(a.region&&/^[A-Z]{2}$/.test(a.region))make(identity,'small',new Intl.DisplayNames(['en'],{type:'region'}).of(a.region));
   if(m.title){const b=make(identity,'span',m.title.name,'ucTitle');tip(b,titleBadge(b,m.title)||'Awarded by Founder')}
@@ -183,16 +183,18 @@
    const ec=make(p,'details','','ucCard');make(ec,'summary','Custom emojis');const en=field(ec,'Emoji name','',32),eu=field(ec,'HTTPS image URL','',2000,'url'),ep=make(ec,'img','','ucEmoji');ep.referrerPolicy='no-referrer';ep.hidden=true;eu.oninput=()=>{const u=url(eu.value);ep.hidden=!u;if(u)ep.src=u;else ep.removeAttribute('src')};
    button(ec,'Add or update emoji',async()=>{const key=en.value.trim().toLowerCase(),image_url=url(eu.value);if(!/^[a-z0-9_]{1,32}$/.test(key)||!image_url)throw Error('Use a valid emoji name and HTTPS image URL.');const {error}=await db.from('uc_emojis').upsert({name:key,image_url});if(error)throw error;await refresh();await manage()});
    for(const [key] of emojis){const er=row(ec);emojiText(er,':'+key+':');make(er,'span',':'+key+':');button(er,'Remove',async()=>{if(!confirm('Remove :'+key+':?'))return;const {error}=await db.from('uc_emojis').delete().eq('name',key);if(error)throw error;await refresh();await manage()})}
-   const invite=make(p,'div','','ucCard'),email=field(invite,'Invite by email','',254,'email');
+   const invite=make(p,'div','','ucCard'),email=field(invite,'Invite by email (optional)','',254,'email');
+   make(invite,'small','Leave email blank to issue a single-use invitation for anyone you choose.');
    button(invite,'Issue access code',async()=>{
-    if(!email.value||!email.reportValidity())return;
+    if(!email.reportValidity())return;
     const value=email.value.trim().toLowerCase();
     if(data.invites?.includes(value)&&!confirm('Replace the pending code?'))return;
-    const code=generate();await api('invite',{value,proof:await hash(await hash(code))});
-    invite.replaceChildren();const secret=field(invite,'Share privately with '+value+' · shown once',code,40);secret.readOnly=true;secret.select();
+    const code=generate(),proof=await hash(await hash(code));await api(value?'invite':'inviteOpen',{value,proof});
+    invite.replaceChildren();const secret=field(invite,'Share privately'+(value?' with '+value:'')+' · shown once',code,40);secret.readOnly=true;secret.select();
     button(invite,'Copy code',async()=>{await navigator.clipboard.writeText(code);secret.select()});button(invite,'Done',manage)
    });
    for(const value of data.invites||[])button(p,'Cancel invitation · '+value,()=>action('cancel',{value}));
+   for(const inv of data.openInvites||[])button(p,'Cancel unused invitation · '+inv.id.slice(0,8),()=>action('cancelOpen',{id:inv.id}));
    const form=make(p,'div','','ucCard'),title=field(form,'New title','',48),detail=field(form,'Tooltip','',160),color=field(form,'Colour','#ffe694',7,'color');
    const preset=select(form,'Icon preset',[['★','★ Star'],['♛','♛ Crown'],['✦','✦ Sparkle'],['⚔','⚔ Swords'],['🔥','🔥 Flame'],['💎','💎 Gem'],['🏆','🏆 Trophy'],['☾','☾ Moon']]),custom=field(form,'Custom emoji or HTTPS image URL','',140),preview=make(form,'span','','ucTitle');
    const render=()=>titleBadge(preview,{name:title.value||'Title preview',color:color.value,detail:'~'+JSON.stringify({i:custom.value||preset.value,d:detail.value})});
@@ -203,11 +205,26 @@
   q.oninput=()=>{list.replaceChildren();for(const m of data.members.filter(m=>[m.name,m.id,m.email].join(' ').toLowerCase().includes(q.value.toLowerCase()))){
    const card=make(list,'details','','ucCard');make(card,'summary',m.name+' · '+m.role+' · '+m.id.slice(0,8));make(card,'small',m.email||m.id);
    const id=m.id;
+   if(founder()&&id!==user.id)button(card,'Edit public profile',async()=>{
+    const member=await api('profile',{id}),panel=page('Edit '+member.name),a=member.appearance||{};
+    button(panel,'‹ Administration',manage);
+    const dn=field(panel,'Display name',member.name,32),status=field(panel,'Status',member.status||'',80),bio=editor(panel,'Public bio',member.bio||'',2000);
+    picker(panel,status);
+    const avatar=field(panel,'Avatar image URL',a.avatar||'',2000,'url'),banner=field(panel,'Banner image URL',a.banner||'',2000,'url');
+    const region=field(panel,'Country code (blank = International)',a.region||'',2),frame=field(panel,'Decoration name',a.frame||'None',100);
+    const options=(data.titles||[]).filter(t=>data.awards?.some(x=>x.member===id&&x.title===t.id));
+    const equipped=select(panel,'Equipped awarded title',[['','None'],...options.map(t=>[t.id,t.name])]);equipped.value=member.title?.id||'';
+    button(panel,'Save member profile',async()=>{
+      const value=dn.value.trim(),r=region.value.trim().toUpperCase();
+      if(!value||r&&!/^[A-Z]{2}$/.test(r)||avatar.value&&!url(avatar.value)||banner.value&&!url(banner.value))throw Error('Use a name, valid HTTPS image URLs and optional two-letter country code.');
+      await action('editMember',{id,value,status:status.value.trim(),bio:bio.value.trim(),appearance:{...a,avatar:url(avatar.value),banner:url(banner.value),region:r,frame:frame.value.trim()||'None'},target:equipped.value||null});
+    })
+   });
    if(m.role!=='Founder'){
     if(founder()){
      const role=select(card,'Permissions',['Member','Verifier','Admin'].map(t=>[t,t]));role.value=m.role;
      button(card,'Save role',()=>action('role',{id,value:role.value}));
-     const reason=field(card,'Verification reason (blank to remove)','',160);button(card,'Update checkmark',()=>action('verify',{id,value:reason.value}))
+     const reason=field(card,'Verification reason (blank to remove)',m.reason||'',160);button(card,'Update checkmark',()=>action('verify',{id,value:reason.value}))
     }
     button(card,'Clear public profile',()=>confirm('Clear this member’s name, images, status and bio?')&&action('moderate',{id}))
    }
@@ -223,9 +240,12 @@
  $('ucAdmin').onclick=handle(manage);$('ucReview').onclick=handle(evidence);$('ucMembers').onclick=handle(directory);
  $('ucPublic').onclick=handle(()=>visit(user.id));
  $('ucRotate').onclick=handle(async()=>{
-  if(!confirm('Replace your current sign-in code? Save the new code before closing this window.'))return;
-  const p=page('Replace access code'),code=generate();const i=field(p,'Save this new private code first',code,40);i.readOnly=true;i.select();
-  button(p,'Activate saved code',async()=>{const {error}=await db.auth.updateUser({password:code});if(error)throw error;p.replaceChildren();make(p,'p','Your new code is active.')})
+  const p=page('Change password'),password=field(p,'New password','',128,'password'),confirmPassword=field(p,'Confirm password','',128,'password');
+  password.autocomplete=confirmPassword.autocomplete='new-password';
+  button(p,'Update password',async()=>{
+   if(password.value.length<8||password.value!==confirmPassword.value)throw Error('Enter matching passwords of at least 8 characters.');
+   const {error}=await db.auth.updateUser({password:password.value});if(error)throw error;p.replaceChildren();make(p,'p','Your new password is active.')
+  })
  });
  window.UC={titleBadge,statusBubble,hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
  addEventListener('load',()=>{const id=new URLSearchParams(location.search).get('member');if(id&&/^[a-f0-9-]{36}$/i.test(id))handle(()=>visit(id))()})

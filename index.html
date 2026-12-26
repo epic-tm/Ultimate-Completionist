@@ -107,7 +107,7 @@ nav a:active{
 @media(max-width:360px){nav{gap:7px;--unit:2px}nav button:before{left:7px}nav button:nth-last-child(-n+2){padding-left:15px}}
 @media(max-height:540px) and (orientation:landscape){nav{gap:5px}}
 </style>
-<link rel="stylesheet" href="quests.css?v=051b"><script src="click.js"></script><link rel="stylesheet" href="profile.css?v=097"><link rel="stylesheet" href="study.css?v=099"><link rel="stylesheet" href="dashboard.css?v=099a"><link rel="stylesheet" href="social.css?v=105"></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
+<link rel="stylesheet" href="quests.css?v=106"><script src="click.js"></script><link rel="stylesheet" href="profile.css?v=106"><link rel="stylesheet" href="study.css?v=099"><link rel="stylesheet" href="dashboard.css?v=106"><link rel="stylesheet" href="social.css?v=106"></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
 function splashFor(day){
  const specials={
   '1-1':'A new chapter begins!',
@@ -164,13 +164,13 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
    </div>
   </aside>
   <div id="dWorkspace" class="dash-workspace">
-   <header class="dash-banner"><div class="dash-greeting"><p>2027 — FOUNDATION</p><h1 id="dGreeting">Good evening, Guest.</h1><div class="dash-year-progress"><div><i id="dYearFill"></i></div><small id="dYearLabel">Foundation begins January 1</small></div></div>
-    <div class="dash-clock"><strong id="dClock">00:00</strong><span id="dDate"></span><small>Dublin</small></div>
+   <header class="dash-banner"><div class="dash-greeting"><p id="dFoundation">ULTIMATE COMPLETIONIST</p><h1 id="dGreeting">Good evening, Guest.</h1><div class="dash-year-progress" id="dYearProgress" hidden><div><i id="dYearFill"></i></div><small id="dYearLabel">Foundation begins January 1</small></div></div>
+    <div class="dash-clock"><strong id="dClock">00:00</strong><span id="dDate"></span><small id="dTimezone">Local time</small></div>
    </header>
    <div class="dash-metrics" aria-label="Today's statistics">
     <div class="dash-metric"><span>Daily completion</span><strong id="dComplete">0 / 0</strong><div class="dash-mini-bar"><i id="dCompleteFill"></i></div></div>
     <div class="dash-metric"><span>Current streak</span><strong><span class="d-icon dash-flame" data-icon="flame"></span><span id="dStreak">0 days</span></strong></div>
-    <div class="dash-metric"><span>Foundation days remaining</span><strong id="dDays">365</strong></div>
+    <div class="dash-metric" id="dFoundationMetric" hidden><span>Foundation days remaining</span><strong id="dDays">365</strong></div>
    </div>
    <div class="dash-columns">
     <div class="dash-routine">
@@ -202,25 +202,31 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
   <h2 id="qHeading"></h2>
   <input aria-label="Quest name" placeholder="Quest name" required maxlength="48" autocomplete="off">
   <input id="qDetails" aria-label="Instructions" placeholder="Instructions (optional)" maxlength="150">
-  <button>Add quest</button>
+  <button>Add quest</button><small>Expand a quest to edit its name, objective, days or availability. Reorder using the arrows.</small>
   <div id="qCustom"></div>
   <button type="button" id="qClose">Done</button>
  </form></dialog>
 <dialog id="cloud" aria-labelledby="cloudTitle">
  <h2 id="cloudTitle">Account</h2>
  <p id="syncInfo" role="status"></p>
+ <div id="authTabs"><button type="button" id="signInTab" aria-pressed="true">Sign in</button><button type="button" id="signUpTab" aria-pressed="false">Create account</button></div>
  <form id="login">
-  <input type="email" placeholder="Email" aria-label="Email" autocomplete="username" required>
-  <input type="password" placeholder="Access code" aria-label="Access code or existing password" autocomplete="current-password" required>
-  <button value="login">Sign in</button>
-  <details><summary>Accept an invitation</summary>
-  <input id="ucNewName" placeholder="Public display name" maxlength="32" aria-label="Public display name">
-  <small>Use the invited email and permanent code above. Your display name, profile and posts are public.</small>
-  <button value="signup">Activate invitation</button></details>
+  <input id="ucEmail" type="email" placeholder="Email" aria-label="Email" autocomplete="username" required>
+  <input id="ucPassword" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+  <button type="submit">Sign in</button>
  </form>
+ <form id="register" hidden>
+  <input id="ucNewName" placeholder="Public display name" maxlength="32" aria-label="Public display name" required>
+  <input id="ucNewEmail" type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+  <input id="ucInvite" placeholder="Single-use invitation code" aria-label="Invitation code" autocomplete="off" required minlength="40" maxlength="40" spellcheck="false">
+  <input id="ucNewPassword" type="password" placeholder="Choose a password" aria-label="Choose a password" autocomplete="new-password" minlength="8" required>
+  <small>Your invitation is used once. Sign in with your email and password afterwards.</small>
+  <button type="submit">Create account</button>
+ </form>
+ <div id="ucTimezone"><label for="ucZone">Daily reset timezone</label><select id="ucZone" aria-label="Daily reset timezone"></select><small>Quests reset at midnight in this timezone.</small></div>
  <div id="account" hidden>
-  <small id="ucID"></small><button id="ucPublic">My public profile</button><button id="ucReview">Submit evidence</button><button id="ucAdmin" hidden>Administration</button><button id="ucRotate">Replace access code</button>
-  <button id="importSave">Merge device quests into account</button>
+  <small id="ucID"></small><button id="ucPublic">My public profile</button><button id="ucReview">Submit evidence</button><button id="ucAdmin" hidden>Administration</button><button id="ucRotate">Change password</button>
+  <button id="importSave" hidden>Merge guest quests into account</button><button id="importLegacy" hidden>Recover older device quests</button>
   <button id="retry">Sync now</button>
   <button id="logout">Sign out</button>
  </div>
@@ -232,7 +238,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
 <label>Today’s result<input maxlength="60" placeholder="Optional result"></label>
 <button>Save</button><button type="button" id="cancelRecord">Cancel</button>
 </form></dialog></main>
-<script src="stats.js"></script><script src="quests.js?v=099"></script><dialog id="social" aria-labelledby="socialName"><header><h2 id="socialName"></h2><button id="socialClose">Close</button></header><div id="socialContent"></div></dialog><div id="ucTip" hidden></div>
+<script src="stats.js"></script><script src="quests.js?v=106"></script><dialog id="social" aria-labelledby="socialName"><header><h2 id="socialName"></h2><button id="socialClose">Close</button></header><div id="socialContent"></div></dialog><div id="ucTip" hidden></div>
 
 <main id="profile" inert aria-hidden="true">
 <section>
@@ -248,7 +254,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
 <label>Date<input type="date" min="1900-01-01" required></label>
 <button>Save result</button><button type="button">Cancel</button></form></dialog>
 </main>
-<script src="achievement-data.js?v=071"></script><script src="achievement-progress.js?v=101"></script><script src="achievement-catalog.js?v=071"></script><script src="profile.js?v=102"></script>
+<script src="achievement-data.js?v=071"></script><script src="achievement-progress.js?v=106"></script><script src="achievement-catalog.js?v=071"></script><script src="profile.js?v=106"></script>
 <main id="handbook" inert aria-hidden="true"><section>
 <header><button id="bookBack">Back</button><h1>Handbook</h1></header>
 <div id="bookTools"><input type="search" placeholder="Find a skill or achievement" aria-label="Search handbook"><select aria-label="Domain"><option value="">All domains</option></select></div>
@@ -272,7 +278,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
   </div>
  </section>
 </main>
-<script src="study.js?v=098"></script><script src="social.js?v=104"></script><script src="sync.js?v=101"></script><script src="dashboard.js?v=101"></script><script src="portal.js?v=099a"></script>
+<script src="study.js?v=106"></script><script src="social.js?v=106"></script><script src="sync.js?v=106"></script><script src="dashboard.js?v=106"></script><script src="portal.js?v=099a"></script>
 <script>
 (() => {
   document.addEventListener('keydown',e=>{if(['Tab','Enter',' ','ArrowUp','ArrowDown'].includes(e.key))document.documentElement.classList.add('keyboard')},true);

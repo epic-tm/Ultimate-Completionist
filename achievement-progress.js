@@ -2,7 +2,7 @@
 const achievementProgress=(()=>{
  const key=domain=>{
   const account=window.parent.UC||window.UC;
-  return 'uc-core-v1:'+domain+(account?.self?.role==='Founder'?'':':'+(account?.uid||'guest'));
+  return 'uc-core-v1:'+domain+(account?.self?.role==='Founder'?'':':'+(account?.uid||'guest-v2'));
  };
  const roman=['–','I','II','III','IV','V','VI','VII'];
  function rank(ratio){return roman[1+[.1,.25,.4,.6,.8,1].filter(t=>ratio>=t).length]}
@@ -22,7 +22,7 @@ const achievementProgress=(()=>{
  function set(domain,node,value){
   const store=read(domain),t=node.tracking;
   const complete=t.levels?(value>0&&(t.lower?value<=t.goal:value>=t.goal)):!!value;
-  store[node.id]={value,date:complete?store[node.id]?.date||new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Dublin'}).format(new Date()):null};
+  store[node.id]={value,date:complete?store[node.id]?.date||(window.questStore||window.parent.questStore)?.today()||new Intl.DateTimeFormat('sv-SE').format(new Date()):null};
   try{localStorage.setItem(key(domain),JSON.stringify(store));return true}catch{return false}
  }
  function reconcile(data=records()){

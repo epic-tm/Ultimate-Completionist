@@ -91,3 +91,20 @@
 
 /* Status bubble spacing and scale */
 .ucAvatarStatus{font-size:17px;padding:7px 12px;border-color:#494949;border-radius:12px;line-height:1.35}.ucAvatarStatus:before{left:-24px;top:-7px;width:5px;height:5px}.ucAvatarStatus:after{left:-14px;top:3px;width:7px;height:7px}#profile #identity>.ucAvatarStatus{left:calc(var(--size) + 48px)}.ucPublicHead>.ucAvatarStatus{left:calc(var(--size) + 40px)}.ucAvatarStatus{max-width:min(240px,calc(100% - var(--size,80px) - 65px))}
+
+#cloud [hidden],#quests [hidden]{display:none!important}
+#authTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+#authTabs button[aria-pressed=true]{border-bottom:2px solid #fff;background:#555}
+#cloud #register,#ucTimezone{display:grid;gap:8px;margin:12px 0}
+#ucTimezone select{max-width:100%;width:100%;background:#151515;color:#fff;padding:8px;font:inherit;border:1px solid #777}
+#ucTimezone small,#cloud #register small{color:#aaa;font-size:.85em}
+#quests dialog:has(#qCustom){width:min(94vw,560px)}
+#quests .quest-setting{border:1px solid #555;padding:8px;background:#191919;overflow-wrap:anywhere}
+#quests .quest-setting summary{cursor:pointer;padding:4px 0}
+#quests .quest-setting label{display:grid;gap:4px;margin:8px 0;font-size:14px}
+#quests .quest-days{display:flex;flex-wrap:wrap;gap:7px}
+#quests .quest-days label{display:flex;align-items:center;font-size:13px;margin:2px}
+#quests .quest-days input[type=checkbox]{width:15px;height:15px;padding:0;accent-color:#aaa}
+#quests .quest-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#quests .quest-actions button{padding:5px 8px;min-height:32px;font-size:14px}
+.dash-metrics:has(#dFoundationMetric[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
