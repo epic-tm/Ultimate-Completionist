@@ -10,12 +10,14 @@
   function show(label,info){
     status.textContent=label.includes('Retry')?'Account - Retry':'Account';
     status.title=label;
-    $('syncInfo').textContent=(user?user.email+' - ':'')+info;
+    const message=user?user.email:info;
+    if($('syncInfo').textContent!==message)$('syncInfo').textContent=message;
+    $('syncInfo').title=label.includes('Retry')?info:'';
     $('authTabs').hidden=!!user;form.hidden=!!user||signupMode;$('register').hidden=!!user||!signupMode;$('account').hidden=!user;
     const contains=k=>{const d=read(k);return Object.values(d.history||{}).some(x=>x.length)||Object.values(d.custom||{}).some(x=>x.length)||Object.keys(d.records||{}).length>0};
     $('importSave').hidden=!user||!contains(guestKey);
     $('importLegacy').hidden=!user||!store.founder||!contains(device);
-    $('ucZone').value=store.snapshot().settings?.timezone||'';
+    const zone=store.snapshot().settings?.timezone||'';if($('ucZone').value!==zone)$('ucZone').value=zone;
 
   }
   function guest(){show('Device only - Sign in','Sign in to sync quests across devices. Your device save stays separate until you merge it.')}
@@ -164,7 +166,7 @@
     }
   }
   window.connectUC=connect;
-  window.questSaved=k=>{if(user&&key===k&&!authorizing){show('Syncing...','Saving changes.');sync()}};
+  window.questSaved=k=>{if(user&&key===k&&!authorizing)sync()};
   status.onclick=()=>{if(!panel.open)panel.showModal();connect()};
   $('dismiss').onclick=()=>panel.close();
   panel.onclose=()=>{form.reset();$('register').reset()};
