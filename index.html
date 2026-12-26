@@ -107,7 +107,17 @@ nav a:active{
 @media(max-width:360px){nav{gap:7px;--unit:2px}nav button:before{left:7px}nav button:nth-last-child(-n+2){padding-left:15px}}
 @media(max-height:540px) and (orientation:landscape){nav{gap:5px}}
 </style>
-<link rel="stylesheet" href="quests.css?v=106"><script src="click.js"></script><link rel="stylesheet" href="profile.css?v=106"><link rel="stylesheet" href="study.css?v=099"><link rel="stylesheet" href="dashboard.css?v=106"><link rel="stylesheet" href="social.css?v=108"><style>#menuScene nav>a::before,#menuScene nav>button::before,#menuScene nav>a>svg,#menuScene nav>button>svg,#menuScene nav>a>img,#menuScene nav>button>img{display:none!important}#menuScene nav>a,#menuScene nav>button{padding-inline:6px!important}</style><style>.ucHub{position:fixed;inset:0;visibility:hidden;opacity:0;background:#181818;display:grid;place-items:center;overflow:auto}.ucHub section{width:min(86vw,440px);display:grid;gap:12px;text-align:center}.ucHub button{min-height:44px;aspect-ratio:auto;background:#747474}.ucHub button:before{display:none}.ucHub button:disabled{background:#484848}.ucHub h1{font-size:28px}#menuScene nav>:nth-child(-n+4){grid-column:span 2}#menuScene nav>:nth-child(n+5){grid-column:span 1;min-height:36px}</style></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
+<link rel="stylesheet" href="quests.css?v=106"><script src="click.js"></script><link rel="stylesheet" href="profile.css?v=106"><link rel="stylesheet" href="study.css?v=099"><link rel="stylesheet" href="dashboard.css?v=106"><link rel="stylesheet" href="social.css?v=108"><style>#menuScene nav>a::before,#menuScene nav>button::before,#menuScene nav>a>svg,#menuScene nav>button>svg,#menuScene nav>a>img,#menuScene nav>button>img{display:none!important}#menuScene nav>a,#menuScene nav>button{padding-inline:6px!important}</style><style>.ucHub{position:fixed;inset:0;visibility:hidden;opacity:0;background:#181818;display:grid;place-items:center;overflow:auto}.ucHub section{width:min(86vw,440px);display:grid;gap:12px;text-align:center}.ucHub button{min-height:44px;aspect-ratio:auto;background:#747474}.ucHub button:before{display:none}.ucHub button:disabled{background:#484848}.ucHub h1{font-size:28px}#menuScene nav>:nth-child(-n+4){grid-column:span 2}#menuScene nav>:nth-child(n+5){grid-column:span 1;min-height:36px}</style><style>
+#cloud{position:fixed!important;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;background:#181818!important;color:#eee;padding:0!important;overflow:auto!important}
+#cloud .settingsHead{position:sticky;top:0;z-index:2;background:#181818;border-bottom:2px solid #444;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(20px,calc((100% - 680px)/2));}
+#cloud .settingsHead h2{margin:0;font-size:26px}#cloud .settingsHead button{width:auto;min-width:100px;margin:0}
+#cloud .settingsBody{width:min(680px,calc(100% - 32px));margin:20px auto 40px;display:grid;gap:16px}
+#cloud .settingsSection{display:grid;gap:10px;padding:16px;background:#242424;border:2px solid #444;text-align:left}
+#cloud .settingsSection h3{margin:0 0 4px;font-size:19px;color:#eee}#cloud .settingsSection p{margin:0;overflow-wrap:anywhere}
+#cloud #account:not([hidden]){display:grid;gap:16px}#cloud [hidden]{display:none!important}
+#cloud .settingsStaff:not(:has(button:not([hidden]))){display:none}
+#cloud button{min-height:40px}#cloud input,#cloud select{max-width:100%;box-sizing:border-box}
+</style></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
 function splashFor(day){
  const specials={
   '1-1':'A new chapter begins!',
@@ -160,7 +170,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
     <button type="button" data-route="minigames"><span class="d-icon" data-icon="game"></span>Minigames</button>
    </div>
    <div class="dash-sidebar-bottom">
-    <button id="qSync" type="button">Account</button>
+    <button id="qSync" type="button">Settings</button>
     <button id="qBack" type="button"><span class="d-icon" data-icon="back"></span>Main menu</button>
    </div>
   </aside>
@@ -208,7 +218,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
   <button type="button" id="qClose">Done</button>
  </form></dialog>
 <dialog id="cloud" aria-labelledby="cloudTitle">
- <h2 id="cloudTitle">Account</h2>
+ <header class="settingsHead"><h2 id="cloudTitle">Settings</h2><button id="dismiss" type="button">Done</button></header><div class="settingsBody"><section class="settingsSection"><h3>Account</h3>
  <p id="syncInfo" role="status"></p>
  <div id="authTabs"><button type="button" id="signInTab" aria-pressed="true">Sign in</button><button type="button" id="signUpTab" aria-pressed="false">Create account</button></div>
  <form id="login">
@@ -224,14 +234,12 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
   <small>Your invitation is used once. Sign in with your email and password afterwards.</small>
   <button type="submit">Create account</button>
  </form>
- <div id="ucTimezone"><label for="ucZone">Daily reset timezone</label><select id="ucZone" aria-label="Daily reset timezone"></select><small>Quests reset at midnight in this timezone.</small></div>
- <div id="account" hidden>
-  <small id="ucID"></small><button id="ucPublic">My public profile</button><button id="ucReview" hidden>Evidence & reviews</button><button id="ucAdmin" hidden>Administration</button><button id="ucRotate">Change password</button>
-  <button id="importSave" hidden>Merge guest quests into account</button><button id="importLegacy" hidden>Recover older device quests</button>
+ </section><section class="settingsSection"><h3>Preferences</h3><div id="ucTimezone"><label for="ucZone">Daily reset timezone</label><select id="ucZone" aria-label="Daily reset timezone"></select><small>Quests reset at midnight in this timezone.</small></div>
+ </section><div id="account" hidden><section class="settingsSection"><h3>Account management</h3>
+  <small id="ucID"></small><button id="ucPublic" hidden>My public profile</button><button id="ucRotate">Change password</button>
+  <button id="logout">Sign out</button></section><section class="settingsSection"><h3>Data &amp; Sync</h3><button id="importSave" hidden>Merge guest quests into account</button><button id="importLegacy" hidden>Recover older device quests</button>
   <button id="retry">Sync now</button>
-  <button id="logout">Sign out</button>
- </div>
- <button id="dismiss">Close</button>
+  </section><section class="settingsSection settingsStaff"><h3>Administration</h3><button id="ucReview" hidden>Evidence &amp; reviews</button><button id="ucAdmin" hidden>Administration</button></section></div><section class="settingsSection"><h3>About</h3><p>Epic’s Completionist · v0.10.0</p><p>Foundation 2027</p></section></div>
 </dialog>
 <dialog id="record"><form>
 <h2 id="recordName"></h2><div id="recordStats"></div>
