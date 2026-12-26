@@ -176,16 +176,18 @@
    }
   }
  }
+ let adminTab='Members';
  async function manage(){
   const p=page('Administration'),data=await api('manage');
   const action=async(op,params)=>{await api(op,params);await refresh();await manage()};
-  if(founder())button(p,'Review evidence',evidence);
+  const tabs=make(p,'div','','ucAdminTabs'),sections={};for(const label of (founder()?['Members','Titles','Emojis','Invitations','Audit']:['Members','Audit'])){const b=make(tabs,'button',label);b.type='button';b.onclick=()=>{adminTab=label;selectTab()};const section=make(p,'section','','ucAdminSection');sections[label]={b,section};}function selectTab(){if(!sections[adminTab])adminTab='Members';for(const [label,{b,section}] of Object.entries(sections)){section.hidden=label!==adminTab;b.setAttribute('aria-pressed',String(label===adminTab))}}selectTab();const members=sections.Members.section,auditPanel=sections.Audit.section;
+  if(founder())button(members,'Review evidence',evidence);
   if(founder()){
    await loadEmojis();
-   const ec=make(p,'details','','ucCard');make(ec,'summary','Custom emojis');const en=field(ec,'Emoji name','',32),eu=field(ec,'HTTPS image URL','',2000,'url'),ep=make(ec,'img','','ucEmoji');ep.referrerPolicy='no-referrer';ep.hidden=true;eu.oninput=()=>{const u=url(eu.value);ep.hidden=!u;if(u)ep.src=u;else ep.removeAttribute('src')};
+   const ec=make(sections.Emojis.section,'div','','ucCard');make(ec,'h3','Custom emojis');const en=field(ec,'Emoji name','',32),eu=field(ec,'HTTPS image URL','',2000,'url'),ep=make(ec,'img','','ucEmoji');ep.referrerPolicy='no-referrer';ep.hidden=true;eu.oninput=()=>{const u=url(eu.value);ep.hidden=!u;if(u)ep.src=u;else ep.removeAttribute('src')};
    button(ec,'Add or update emoji',async()=>{const key=en.value.trim().toLowerCase(),image_url=url(eu.value);if(!/^[a-z0-9_]{1,32}$/.test(key)||!image_url)throw Error('Use a valid emoji name and HTTPS image URL.');const {error}=await db.from('uc_emojis').upsert({name:key,image_url});if(error)throw error;await refresh();await manage()});
-   for(const [key] of emojis){const er=row(ec);emojiText(er,':'+key+':');make(er,'span',':'+key+':');button(er,'Remove',async()=>{if(!confirm('Remove :'+key+':?'))return;const {error}=await db.from('uc_emojis').delete().eq('name',key);if(error)throw error;await refresh();await manage()})}
-   const invite=make(p,'div','','ucCard'),email=field(invite,'Invite by email (optional)','',254,'email');
+   const emojiSearch=field(ec,'Search emojis','','32','search'),emojiGrid=make(ec,'div','','ucEmojiAdminGrid');emojiSearch.oninput=()=>{for(const er of emojiGrid.children)er.hidden=!er.dataset.name.includes(emojiSearch.value.toLowerCase())};for(const [key] of emojis){const er=row(emojiGrid);er.dataset.name=key;emojiText(er,':'+key+':');make(er,'span',':'+key+':');button(er,'Remove',async()=>{if(!confirm('Remove :'+key+':?'))return;const {error}=await db.from('uc_emojis').delete().eq('name',key);if(error)throw error;await refresh();await manage()})}
+   const invite=make(sections.Invitations.section,'div','','ucCard'),email=field(invite,'Invite by email (optional)','',254,'email');
    make(invite,'small','Leave email blank to issue a single-use invitation for anyone you choose.');
    button(invite,'Issue access code',async()=>{
     if(!email.reportValidity())return;
@@ -195,15 +197,16 @@
     invite.replaceChildren();const secret=field(invite,'Share privately'+(value?' with '+value:'')+' · shown once',code,40);secret.readOnly=true;secret.select();
     button(invite,'Copy code',async()=>{await navigator.clipboard.writeText(code);secret.select()});button(invite,'Done',manage)
    });
-   for(const value of data.invites||[])button(p,'Cancel invitation · '+value,()=>action('cancel',{value}));
-   for(const inv of data.openInvites||[])button(p,'Cancel unused invitation · '+inv.id.slice(0,8),()=>action('cancelOpen',{id:inv.id}));
-   const form=make(p,'div','','ucCard'),title=field(form,'New title','',48),detail=field(form,'Tooltip','',160),color=field(form,'Colour','#ffe694',7,'color');
+   for(const value of data.invites||[])button(sections.Invitations.section,'Cancel invitation · '+value,()=>action('cancel',{value}));
+   for(const inv of data.openInvites||[])button(sections.Invitations.section,'Cancel unused invitation · '+inv.id.slice(0,8),()=>action('cancelOpen',{id:inv.id}));
+   const form=make(sections.Titles.section,'div','','ucCard'),title=field(form,'New title','',48),detail=field(form,'Tooltip','',160),color=field(form,'Colour','#ffe694',7,'color');
    const preset=select(form,'Icon preset',[['★','★ Star'],['♛','♛ Crown'],['✦','✦ Sparkle'],['⚔','⚔ Swords'],['🔥','🔥 Flame'],['💎','💎 Gem'],['🏆','🏆 Trophy'],['☾','☾ Moon']]),custom=field(form,'Custom emoji or HTTPS image URL','',140),preview=make(form,'span','','ucTitle');
    const render=()=>titleBadge(preview,{name:title.value||'Title preview',color:color.value,detail:'~'+JSON.stringify({i:custom.value||preset.value,d:detail.value})});
    picker(form,custom);for(const input of [title,detail,color,preset,custom])input.addEventListener('input',render);render();
-   button(form,'Create title',()=>{const packed='~'+JSON.stringify({i:custom.value.trim()||preset.value,d:detail.value});if(packed.length>160)throw Error('Shorten the icon URL or tooltip to fit 160 characters.');return action('createTitle',{value:title.value,detail:packed,color:color.value})})
+   button(form,'Create title',()=>{const packed='~'+JSON.stringify({i:custom.value.trim()||preset.value,d:detail.value});if(packed.length>160)throw Error('Shorten the icon URL or tooltip to fit 160 characters.');return action('createTitle',{value:title.value,detail:packed,color:color.value})});
+   const catalog=make(sections.Titles.section,'div','','ucCard');make(catalog,'h3','Title collection');const tq=field(catalog,'Search titles','',48,'search'),tl=make(catalog,'div','','ucTitleAdminGrid');tq.oninput=()=>{for(const item of tl.children)item.hidden=!item.dataset.name.includes(tq.value.toLowerCase())};for(const t of data.titles||[]){const item=make(tl,'div','','ucCard');item.dataset.name=t.name.toLowerCase();titleBadge(make(item,'span'),t);make(item,'small',(data.awards||[]).filter(a=>a.title===t.id).length+' awarded');const member=select(item,'Member',(data.members||[]).map(m=>[m.id,m.name+' · '+m.id.slice(0,8)]));button(item,'Award',()=>action('award',{id:member.value,target:t.id}));button(item,'Revoke',()=>action('revoke',{id:member.value,target:t.id}))}
   }
-  const q=field(p,'Find member','',254,'search'),list=make(p,'div','','socialBody');
+  const q=field(members,'Find member','',254,'search'),list=make(members,'div','','socialBody');
   q.oninput=()=>{list.replaceChildren();for(const m of data.members.filter(m=>[m.name,m.id,m.email].join(' ').toLowerCase().includes(q.value.toLowerCase()))){
    const card=make(list,'details','','ucCard');make(card,'summary',m.name+' · '+m.role+' · '+m.id.slice(0,8));make(card,'small',m.email||m.id);
    const id=m.id;
@@ -235,7 +238,7 @@
     button(card,(has?'Revoke · ':'Award · ')+t.name,()=>action(has?'revoke':'award',{id,target:t.id}))
    }
   }};q.oninput();
-  const audit=make(p,'details','','ucCard');make(audit,'summary','Recent actions');
+  const audit=make(auditPanel,'div','','ucCard');make(audit,'h3','Recent actions');
   for(const a of data.audit||[])make(audit,'p',new Date(a.created).toLocaleString('en-IE')+' · '+a.actor.slice(0,8)+' · '+a.action+' '+a.subject.slice(0,8))
  }
  const handle=fn=>()=>fn().catch(e=>alert(e.message));
