@@ -138,7 +138,7 @@
     await role;
     if(current!==transition)return;
     authorizing=false;
-    if(user){sync()}else guest();
+    if(user){sync();panel.close()}else guest();
   }
   async function connect(){
     if(client)return;
@@ -165,7 +165,7 @@
   }
   window.connectUC=connect;
   window.questSaved=k=>{if(user&&key===k&&!authorizing){show('Syncing...','Saving changes.');sync()}};
-  status.onclick=()=>{panel.showModal();connect()};
+  status.onclick=()=>{if(!panel.open)panel.showModal();connect()};
   $('dismiss').onclick=()=>panel.close();
   panel.onclose=()=>{form.reset();$('register').reset()};
   addEventListener('popstate',()=>panel.close());
