@@ -104,6 +104,20 @@ export function discord(s){
  for(let j=0;j<3;j++)r(1048+j*22,600,14,14,80+j*80);
  return finish()
 }
+// Resize the composed grayscale image before RGB export to match Epic's iPhone.
+function resizeGray(source,sw,sh,dw,dh){
+ const result=new Uint8Array(dw*dh);
+ for(let y=0;y<dh;y++){
+  const sy=Math.max(0,Math.min(sh-1,(y+.5)*sh/dh-.5)),y0=Math.floor(sy),y1=Math.min(sh-1,y0+1),fy=sy-y0;
+  for(let x=0;x<dw;x++){
+   const sx=Math.max(0,Math.min(sw-1,(x+.5)*sw/dw-.5)),x0=Math.floor(sx),x1=Math.min(sw-1,x0+1),fx=sx-x0;
+   const a=source[y0*sw+x0]*(1-fx)+source[y0*sw+x1]*fx;
+   const b=source[y1*sw+x0]*(1-fx)+source[y1*sw+x1]*fx;
+   result[y*dw+x]=Math.round(a*(1-fy)+b*fy);
+  }
+ }
+ return result;
+}
 export function wallpaper(s,template){
  const {year,month,ordinal,days,date,rates,quote,run}=s;
  const w=1290,h=2796,source=inflateSync(template,{maxOutputLength:w*h});
@@ -130,7 +144,7 @@ export function wallpaper(s,template){
  const index=year===2026&&month===11?12:month;
  const runs=JSON.parse(new TextDecoder().decode(inflateSync(Uint8Array.from(atob(titles),c=>c.charCodeAt(0)))))[index];
  for(let k=0;k<runs.length;k+=2)raw.fill(245,w*815+runs[k],w*815+runs[k]+runs[k+1]);
- const {rect:r,type:t,finish}=canvas(w,h,raw,true);
+ const {rect:r,type:t}=canvas(w,h,raw,true);
  const label=(str,x,y,v=245,align='left',track=0)=>t(str,x,y,1,v,align,body,track);
  label(months[month]+' '+year,175,765,173,'left',3);
  label('DAY '+pad(ordinal,3)+' / '+days,1115,765,173,'right',2);
@@ -143,5 +157,5 @@ export function wallpaper(s,template){
   if(d===date){r(x,1886,width,4,255);r(x,1942,width,4,255)}
  }
  label(quote,175,1970,218);label(run+'D',1115,2026,165,'right');
- return finish()
+ return png(1206,2622,resizeGray(raw,w,h,1206,2622),true)
 }
