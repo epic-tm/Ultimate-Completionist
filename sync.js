@@ -225,5 +225,5 @@
   addEventListener('storage',e=>{if(e.key==='uc-auth'&&!client)connect()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
   setInterval(()=>{if(!document.hidden&&['#quests','#dashboard'].includes(location.hash))sync()},60000);
-  try{guest();if(localStorage.getItem('uc-auth'))connect()}catch{}
+  try{guest();const params=new URLSearchParams(location.search),authHash=new URLSearchParams(location.hash.slice(1));if(localStorage.getItem('uc-auth')||params.has('code')||authHash.has('access_token')||authHash.has('error_description'))connect()}catch{}
 })();
