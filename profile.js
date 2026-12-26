@@ -3,7 +3,7 @@
  const tabs=[...root.querySelector('#pTabs').children],dialog=root.querySelector('dialog'),form=dialog.querySelector('form');
  const [value,date]=form.querySelectorAll('input');
  const today=()=>questStore.today();
- let tab=0,metric;
+ let tab=0,metric,visitor=null;
  const metrics=[['Chess rapid','Elo'],['VO2 max','ml/kg/min'],['5 km','seconds',true],['Pi recall','digits'],['3x3 cube','seconds',true],['Typing speed','WPM'],['Marathon','seconds',true],['Strict pull-ups','reps'],['Plank','seconds'],['3x3 average of 5','seconds',true]];
  function add(tag,txt='',cls='',parent=body){
    const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el;
@@ -240,7 +240,7 @@
     if(m.bio){const more=add('details','','',block);add('summary','About me','',more);UC.formatted(more,m.bio)}
    }
  }
- edit.onclick=()=>{
+ edit.onclick=()=>{if(visitor){const link=new URL(UC.playerID(visitor),document.baseURI).href;navigator.clipboard.writeText(link).catch(()=>prompt('Profile link',link));return}
    openPanel('Edit Profile');
    const draft={...prefs,founder:questStore.founder},preview=add('div','','sky preview',panel);
    const publish=UC.edit(panel,draft);
@@ -517,7 +517,26 @@
      add('small',label+' / '+day,'',add('div',title,'',row));
    }
  }
+ function renderVisitor(){
+ const m=visitor,a=m.appearance||{};
+ banner.querySelector('img')?.remove();picture(banner,'',a.banner);
+ identity.querySelector('.portrait')?.remove();info.before(avatar(identity,{...a,founder:m.founder===true}));
+ UC.name(playerName,m);playerIdLabel.hidden=false;playerIdLabel.textContent='Player ID · '+UC.playerID(m);
+ locationLabel.textContent=a.region&&/^[A-Z]{2}$/.test(a.region)?new Intl.DisplayNames(['en'],{type:'region'}).of(a.region):'🌐 International';
+ badge.disabled=true;badge.classList.remove('ucAwardTitle');badge.style.removeProperty('--award-color');badge.style.color='';badge.textContent=m.title?.name||'Ultimate Completionist';if(m.title)UC.titleBadge(badge,m.title);
+ identity.querySelector('.ucAvatarStatus')?.remove();UC.statusBubble(identity,m.status);
+ summary.querySelector('.ucIntro')?.remove();if(m.bio){const block=add('div','','ucIntro',summary),more=add('details','','',block);add('summary','About me','',more);UC.formatted(more,m.bio)}
+ summary.querySelector('.pGrid')?.remove();summary.querySelector('.xp')?.remove();grid([['Verified achievements',String(m.verified?.length||0)],['Streak','Private'],['Global rank','Not available']],summary);
+ edit.textContent='Copy Profile Link';tabs.forEach((b,i)=>{b.hidden=i!==0&&i!==4;b.setAttribute('aria-pressed',i===tab)});body.replaceChildren();
+ if(tab===4){UC.publicPosts(body,m);return}
+ add('h3','Verified achievements');for(const v of m.verified||[])add('div','✓ '+(trees[v.domain]?.find(n=>String(n.id)===v.item)?.name||v.item),'pLine');
+ if(!m.verified?.length)add('p','No verified achievements yet.');
+ add('p','Detailed progress and activity are private.');
+ }
+ window.showMemberProfile=m=>{visitor=m.id===UC.uid?null:m;tab=0;openProfile();render();scroll.scrollTop=0};
  function render(){
+   if(visitor){renderVisitor();return}
+   edit.textContent='Edit Profile';badge.disabled=false;tabs.forEach(b=>b.hidden=false);
    const data=questStore.snapshot();
    achievementProgress.reconcile(data.records);
    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));
@@ -533,14 +552,14 @@
  };
  form.querySelector('[type=button]').onclick=()=>dialog.close();
  tabs.forEach((b,i)=>b.onclick=()=>{tab=i;render();scroll.scrollTop=0});
- root.querySelector('#pBack').onclick=()=>returnToMenu();
+ root.querySelector('#pBack').onclick=()=>{visitor=null;history.replaceState({},'',document.baseURI+'#profile');returnToMenu()};
  root.onclick=e=>{if(e.target.closest('button'))playClick()};
  root.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open&&!panel.open)returnToMenu()};
  window.addEventListener('popstate',()=>{dialog.close();panel.close()});
  window.memberPortrait=avatar;
  window.applyMember=s=>{
    const next='uc-profile-v1:'+(UC.uid||'guest-v2');
-   if(next!==key){panel.close();dialog.close();tab=0}
+   if(next!==key){visitor=null;panel.close();dialog.close();tab=0}
    key=next;
    try{prefs=JSON.parse(localStorage.getItem(key)||(s?.role==='Founder'&&localStorage.getItem('uc-profile-v1'))||'{}')}catch{prefs={}}
    prefs={...prefs,...s?.profile.appearance};
