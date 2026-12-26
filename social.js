@@ -138,22 +138,7 @@
   posts(box,me())
  }
  async function visit(id){
-  const p=page('Player Profile');button(p,'‹ Rankings & members',directory);
-  const m=await api('profile',/^\d{1,6}$/.test(id)?{player_id:id}:{id});await loadEmojis().catch(console.warn);if(!m){make(p,'p','Profile unavailable.');return}
-  if(!p.isConnected)return;
-  const a=m.appearance;
-  if(url(a.banner)){const banner=make(p,'img','','ucBanner');banner.referrerPolicy='no-referrer';banner.src=url(a.banner)}
-  const head=row(p);window.memberPortrait(head,{avatar:url(a.avatar),frame:a.frame,founder:m.founder===true});
-  const identity=make(head,'div');name(make(identity,'h2'),m);
-  if(a.region&&/^[A-Z]{2}$/.test(a.region))make(identity,'small',new Intl.DisplayNames(['en'],{type:'region'}).of(a.region));
-  if(m.title){const b=make(identity,'span',m.title.name,'ucTitle');tip(b,titleBadge(b,m.title)||'Awarded by Founder')}
-  statusBubble(head,m.status);head.classList.add('ucPublicHead');
-  make(p,'small',playerID(m)?'Player ID · '+playerID(m):'Player ID unavailable');
-  button(p,'Copy profile link',async()=>{const link=publicLink(m);try{await navigator.clipboard.writeText(link);$('socialName').textContent='Link copied'}catch{prompt('Profile link',link)}});
-  if(m.id===user?.id)button(p,'Edit Profile',()=>{modal.close();openProfile();document.querySelector('#identity .sky button')?.click()});
-  if(m.bio){make(p,'h3','About me');formatted(p,m.bio)}
-  if(m.verified.length){make(p,'h3','Verified achievements');for(const v of m.verified){const b=make(p,'div','✓ '+itemName(v));tip(b,'Approved '+new Date(v.date).toLocaleDateString('en-IE'))}}
-  make(p,'h3','Posts');posts(p,m)
+  const m=await api('profile',/^\d{1,6}$/.test(id)?{player_id:id}:{id});await loadEmojis().catch(console.warn);if(!m)throw Error('Profile unavailable.');modal.close();history.replaceState(history.state,'',publicLink(m)+'#profile');window.showMemberProfile(m);
  }
  async function directory(){
   const p=page('Global rankings'),q=field(p,'Find a member by display name or Player ID','',80,'search'),list=make(p,'div','','socialBody');
@@ -256,7 +241,7 @@
    const {error}=await db.auth.updateUser({password:password.value});if(error)throw error;p.replaceChildren();make(p,'p','Your new password is active.')
   })
  });
- window.UC={playerID,titleBadge,statusBubble,hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
+ window.UC={publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
  addEventListener('load',()=>{const id=location.pathname.match(/\/([0-9]{6})\/?$/)?.[1]||new URLSearchParams(location.search).get('member');if(id&&(/^[0-9]{1,6}$/.test(id)||/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))handle(async()=>{await window.connectUC();await visit(id)})()})
 })();
 
