@@ -164,7 +164,7 @@
  root.querySelectorAll('[data-route]').forEach(button=>button.onclick=()=>{
   const route=button.dataset.route;
   if(route==='dashboard'){$('dWorkspace').scrollTop=0;window.dashboardChooseDate(meta?.day||nowDay());}
-  else if(route==='profile')openProfile();else if(route==='study')openStudy();else if(route==='chart')openChart();else if(route==='book')openHandbook();
+  else if(route==='library')openLibrary();else if(route==='minigames')openMinigames();else if(route==='profile')openProfile();else if(route==='study')openStudy();else if(route==='chart')openChart();else if(route==='book')openHandbook();
  });
  window.refreshAccountDashboard=()=>{tick();profile()};
  window.dashboardRender=(next,context)=>{
