@@ -193,7 +193,8 @@
  const banner=add('div','','sky',identity);
  const edit=add('button','Edit Profile','',banner);
  const info=identity.querySelector('div');
- info.replaceChildren('Epic');
+ info.replaceChildren();
+ const playerName=add('span','Epic','uc-name',info);
  const locationLabel=add('small','','',info),badge=add('button','','',info);
  badge.id='titleBadge';badge.title='Equip title';badge.onclick=showTitles;
  face.remove();identity.prepend(banner);
