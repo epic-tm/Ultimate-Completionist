@@ -67,7 +67,7 @@
   const unique=items=>items.filter((n,i)=>items.findIndex(v=>id(v)===id(n))===i);
   const config=(g,n)=>data.questPrefs?.[g]?.[id(n)]||{};
   function allNames(g){
-    return unique(g==='Dailies'?[...(founder?defaults:[]),...(data.custom.Dailies||[])]:[...(founder?routine:[]),...['Schedule','School','Weekend','Minimal'].flatMap(k=>data.custom[k]||[])]);
+    return unique(g==='Dailies'?[...(founder?defaults:[]),...(data.custom.Dailies||[])]:[...(founder?routine:[]),...['Schedule','School','Weekend','Minimal'].flatMap(k=>data.custom[k]||[])]).filter(n=>!config(g,n).deleted);
   }
   function ordered(g,items){
     const order=data.questOrder?.[g]||[];
@@ -76,7 +76,7 @@
   function plan(){
     const weekday=dateAt(0).getUTCDay(),legacy=[0,6].includes(weekday)?'Weekend':'School';
     const extra=['Schedule',legacy,'Minimal'].flatMap(k=>data.custom[k]||[]);
-    const available=(g,n)=>{const c=config(g,n);return !c.paused&&!c.archived&&(!c.days||c.days.includes(weekday))};
+    const available=(g,n)=>{const c=config(g,n);return !c.deleted&&!c.paused&&!c.archived&&(!c.days||c.days.includes(weekday))};
     const daily=ordered('Dailies',unique([...(founder?defaults:[]),...(data.custom.Dailies||[])])).filter(n=>available('Dailies',n));
     let schedule=ordered('Schedule',unique([...(founder?routine:[]),...extra,...(daily.length&&!founder?['Dailies']:[])])).filter(n=>n==='Dailies'?daily.length>0:available('Schedule',n));
     return {Schedule:schedule,Dailies:daily};
@@ -238,6 +238,7 @@
         changeConfig(g,name,{label,details:details.value.trim(),days:checks.filter(([,n])=>n.checked).map(([d])=>d)});edit()});
       button(c.paused?'Resume':'Pause',()=>{changeConfig(g,name,{paused:!c.paused});edit()});
       button(c.archived?'Restore':'Archive',()=>{changeConfig(g,name,{archived:!c.archived});edit()});
+      button('Delete',()=>{if(confirm('Remove '+taskLabel(g,name)+' from your routine? Past activity is retained.')){changeConfig(g,name,{deleted:true});edit()}});
       const move=delta=>{const order=ordered(g,allNames(g));const i=order.indexOf(name),other=items[index+delta],j=order.indexOf(other);if(j<0)return;[order[i],order[j]]=[order[j],order[i]];data.questOrder??={};data.questOrder[g]=order.map(id);save();edit();render()};
       button('↑',()=>move(-1)).disabled=index===0;button('↓',()=>move(1)).disabled=index===items.length-1;
       container.append(box);
@@ -254,7 +255,8 @@
     if(!name||id(name)==='dailies'||['Schedule','Dailies'].some(g=>allNames(g).some(item=>id(item)===id(name)))){
       input.setCustomValidity(name?'Already on this list':'Enter a name');input.reportValidity();return;
     }
-    (data.custom[group()]??=[]).push(name);
+    if(config(group(),name).deleted){changeConfig(group(),name,{deleted:false,archived:false,paused:false})}
+    if(!data.custom[group()]?.some(n=>id(n)===id(name))) (data.custom[group()]??=[]).push(name);
     const hint=get('Details').value.trim();
     if(hint){
       data.instructions??={};
