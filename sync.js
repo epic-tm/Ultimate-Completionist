@@ -8,7 +8,8 @@
   const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   let client,user,key=device,busy=false,pending=false,loading;
   function show(label,info){
-    status.textContent=label;
+    status.textContent=label.includes('Retry')?'Account - Retry':'Account';
+    status.title=label;
     $('syncInfo').textContent=(user?user.email+' - ':'')+info;
     form.hidden=!!user;$('account').hidden=!user;
     const guestData=read(device);
