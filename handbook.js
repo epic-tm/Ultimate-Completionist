@@ -198,27 +198,27 @@ const methods={
 };
 (()=>{
  const root=document.querySelector('#handbook'),pages=root.querySelector('#bookPages'),tools=root.querySelector('#bookTools'),search=tools.querySelector('input'),filter=tools.querySelector('select');
- for(const c of categories)filter.add(new Option(c.name,c.id));
+ for(const c of ucAllCategories)filter.add(new Option(c.name,c.id));
  const add=(tag,txt,host=pages)=>{const el=document.createElement(tag);el.textContent=txt;host.append(el);return el};
  window.openHandbook=(d,id)=>{if(!window.ucFounderAccess?.())return;history.pushState({fromBook:true},'',d?'#handbook/'+d+'/'+id:'#handbook');window.dispatchEvent(new Event('hashchange'))};
  function render(){
   const [,d,id]=location.hash.split('/');
-  const nodes=Object.hasOwn(trees,d)?trees[d]:[],node=nodes.find(n=>n.id===id);
+  const nodes=[...(trees[d]||[]),...(ucLegacyTrees[d]||[])],node=nodes.find(n=>n.id===id);
   pages.replaceChildren();pages.scrollTop=0;tools.hidden=!!node;
   if(node){
    const section=add('article',''),related=nodes[nodes.indexOf(node)-1];
    const method=methods[node.id]||methods[related?.id];
-   add('small',categories.find(c=>c.id===d).name,section);
+   add('small',ucAllCategories.find(c=>c.id===d)?.name||d,section);
    add('h2',node.name,section);add('p',node.desc,section);
-   add('h3','Practice method',section);
-   const practice=node.tracking.levels?method?.[0]:node.guide[0];
+   add('h3','Verification',section);
+   const practice=node.verification||node.guide[0];
    add('p',practice||node.guide[0],section);
    add('h3','Check your result',section);
-   add('p',node.tracking.levels?(method?.[1]||node.guide.at(-1)):'Try a full run without the guide. Check each part of the requirement before marking it complete.',section);
+   add('p','Keep authentic evidence that meets every stated condition. Linked achievements are suggestions, not prerequisites.',section);
    const more=add('button','Browse handbook',section);more.onclick=()=>openHandbook();
    return;
   }
-  for(const c of categories){
+  for(const c of ucAllCategories){
    if(filter.value&&filter.value!==c.id)continue;
    const items=trees[c.id].filter(n=>(n.name+' '+n.desc+' '+c.name).toLowerCase().includes(search.value.toLowerCase().trim()));
    if(!items.length)continue;
@@ -237,3 +237,4 @@ const methods={
  search.oninput=filter.onchange=window.renderBook=render;
  window.addEventListener('achievementcatalog',()=>{if(!root.inert)render()});
 })();
+
