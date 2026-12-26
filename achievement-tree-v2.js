@@ -47,9 +47,13 @@ function apply(){
 }
 function update(){bounds();if(!scheduled)scheduled=requestAnimationFrame(apply)}
 function focusPoint(p){const c=center();view.x=c.x-p.x*view.scale;view.y=c.y-p.y*view.scale;update()}
+function entryPoint(){
+ if(mode==='expanded'&&selected!=='overview'&&selected!=='convergence'){const first=data().find(n=>n.kind==='achievement')||data()[0];if(first)return graph.positions.get(first.id)}
+ return graph.origin;
+}
 function fit(){
  const w=viewport.clientWidth,h=viewport.clientHeight-58;if(w<=0||h<=0){needsFit=true;return}
- view.scale=selected==='overview'?Math.min(1,Math.min(w,h)/680):1;focusPoint(graph.origin);needsFit=false;
+ view.scale=selected==='overview'?Math.min(1,Math.min(w,h)/680):1;focusPoint(entryPoint());needsFit=false;
 }
 function zoomTo(value,from,to=from){
  if(selected==='overview')return; const next=clamp(value,MIN,MAX),ratio=next/view.scale;
@@ -133,7 +137,7 @@ function switchView(list){
 function modeTo(m){const previous=mode;mode=m;try{localStorage.setItem('uc-tree-view-v2',m)}catch{}switchView(false);if(previous!==m){needsFit=true;render()}}
 $('#treeView').onclick=()=>modeTo('compact');$('#expandedView').onclick=()=>modeTo('expanded');$('#listView').onclick=()=>switchView(true);
 $('#findAchievement').oninput=e=>{query=e.target.value.trim().toLowerCase();switchView(true)};
-$('#skillJump').onchange=e=>{const p=graph.hubs.get(e.target.value);if(p){switchView(false);focusPoint(p)}};
+$('#skillJump').onchange=e=>{const skill=e.target.value,first=mode==='expanded'&&data().find(n=>n.skill===skill);const p=first?graph.positions.get(first.id):graph.hubs.get(skill);if(p){switchView(false);focusPoint(p)}};
 function saveState(n,value){
  if(!achievementProgress.set(selected,n,value)){$('#trackingInfo').textContent='Storage unavailable. No changes saved.';return}
  render();show(n.id);try{parent.updateProfile?.()}catch{}

@@ -10,7 +10,7 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   await page.goto('http://127.0.0.1:8765/tests/harness.html');const f=page.frameLocator('iframe');
   await f.locator('#tab-physical').click();await f.locator('.node[data-id="p-run1"]').waitFor({state:'attached'});
   assert.equal(await f.locator('.node[data-id]').count(),55);await page.screenshot({path:'test-compact-'+viewport.width+'.png'});
-  await f.locator('#expandedView').click();assert.equal(await f.locator('.node.expanded[data-id]').count(),55);await page.screenshot({path:'test-expanded-'+viewport.width+'.png'});
+  await f.locator('#expandedView').click();assert.equal(await f.locator('.node.expanded[data-id]').count(),55);await page.waitForTimeout(100);await f.locator('.node.expanded[data-id="p-run1"]').waitFor({state:'visible'});const expanded=await f.locator('.node.expanded[data-id="p-run1"]').boundingBox();assert.ok(expanded.x>=0&&expanded.x+expanded.width<=viewport.width&&expanded.y>=0&&expanded.y+expanded.height<=viewport.height,'Expanded entry point is in view');await page.screenshot({path:'test-expanded-'+viewport.width+'.png'});
   await f.locator('#treeView').click();await f.locator('#findAchievement').fill('First Steps');
   await f.locator('.listItem').first().click();assert.equal(await f.locator('#milestoneTitle').innerText(),'First Steps');
   await f.locator('#action').click();assert.match(await f.locator('#status').innerText(),/earned/);
