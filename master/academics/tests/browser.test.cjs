@@ -106,6 +106,8 @@ const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
    await p.screenshot({path:path.join(shots,name+'-practice-library-'+sub+'.png'),fullPage:false});
    const before=await p.evaluate(()=>localStorage.getItem('uc-master-academics-v1'));
    await p.locator('[data-pack="'+sub+':'+key+'"]').click();
+   assert.equal(new URL(p.url()).searchParams.get('practice'),sub+':'+key);
+   assert.equal(new URL(p.url()).searchParams.has('topic'),false);
    assert.match(await p.locator('#ac-body').innerText(),/Original mixed practice/);
    assert.equal(await p.locator('#ac-practice-feedback .ac-practice-criteria').count(),0);
    for(let j=0;j<4;j++){
@@ -125,6 +127,21 @@ const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
    await p.getByRole('button',{name:'‹ Return to examination references'}).click();
    await p.locator('.ac-pack-grid').waitFor();
   }
+  await p.goto(url+'?topic='+encodeURIComponent('lc2028:maths:binomial-model')+'&practice='+encodeURIComponent('__proto__'));
+  await p.waitForSelector('h2:has-text("Binomial probability")');
+  assert.equal(new URL(p.url()).searchParams.has('practice'),false);
+  await p.getByRole('button',{name:'Exam refs',exact:true}).click();
+  const before=await p.evaluate(()=>localStorage.getItem('uc-master-academics-v1'));
+  await p.locator('[data-pack="maths:data-uncertainty"]').click();
+  await p.locator('#ac-practice-entry').fill('Never persisted raw response');
+  await p.goBack();await p.locator('.ac-pack-grid').waitFor();
+  assert.equal(new URL(p.url()).searchParams.get('topic'),'lc2028:maths:binomial-model');
+  await p.goForward();await p.locator('#ac-practice-entry').waitFor();
+  assert.equal(await p.locator('#ac-practice-entry').inputValue(),'');
+  assert.equal(await p.evaluate(()=>localStorage.getItem('uc-master-academics-v1')),before);
+  await p.getByRole('button',{name:'Lesson',exact:true}).click();
+  assert.equal(new URL(p.url()).searchParams.has('practice'),false);
+  assert.match(await p.locator('#ac-body').innerText(),/Worked example/);
   assert.deepEqual(errors,[]);
   await ctx.close();console.log(name+' browser passed');
  }

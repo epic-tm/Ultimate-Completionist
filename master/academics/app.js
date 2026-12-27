@@ -1,7 +1,7 @@
 (() => {
  'use strict';
  const C=window.UCAcademicContent,E=window.UCLearning,X=window.UCAcademicExams,P=window.UCAcademicPractice, $=id=>document.getElementById(id);
- const ids=C.lessons.map(l=>l.id),byId=new Map(C.lessons.map(l=>[l.id,l]));
+ const ids=C.lessons.map(l=>l.id),byId=new Map(C.lessons.map(l=>[l.id,l])),byPack=new Map(P.sets.filter(p=>p.topicIds.some(id=>byId.get(id)?.subject===p.subject)).map(p=>[p.id,p]));
  let storage;try{storage=localStorage;}catch{storage={getItem(){return null},setItem(){throw Error('Storage unavailable')}}}let state=E.read(storage,ids),search='',view='lesson',stage='learn',path='problem',feedback=null,revealed=false,hint=false,submitted=false,mixed=false,browse=false,examFilter='all';
  const query=new URLSearchParams(location.search);
  let practice=null;
@@ -20,9 +20,36 @@
  function groupedOptions(){return topicGroups().map(g=>'<optgroup label="'+esc(g.strand)+'">'+g.lessons.map(l=>'<option value="'+esc(l.id)+'"'+(l.id===lesson.id?' selected':'')+'>'+esc(l.title)+'</option>').join('')+'</optgroup>').join('')}
 
  function save(){state.selected=lesson.id;try{storage.setItem(E.key,JSON.stringify(state));$('ac-saved').textContent='Saved on this browser • local only.';}catch{$('ac-saved').textContent='Storage unavailable • session only.';}}
- function url(){const u=new URL(location.href);u.searchParams.set('topic',lesson.id);history.replaceState(null,'',u);}
+ function url(mode='replace'){
+  const u=new URL(location.href);
+  if(view==='practice'&&practice){u.searchParams.delete('topic');u.searchParams.set('practice',practice.pack.id);}
+  else{u.searchParams.delete('practice');u.searchParams.set('topic',lesson.id);}
+  history[mode==='push'?'pushState':'replaceState']({acView:view},'',u);
+ }
+ function startPractice(id,focus=false,route=true){
+  const pack=byPack.get(id);if(!pack)return false;
+  const wasPractice=view==='practice';
+  if(route&&!wasPractice)url();
+  const linked=pack.topicIds.includes(lesson.id)&&lesson.subject===pack.subject?lesson:pack.topicIds.map(id=>byId.get(id)).find(l=>l?.subject===pack.subject);
+  if(!linked)return false;
+  lesson=linked;sub=linked.subject;stage='learn';examFilter='all';mixed=false;resetAnswer();
+  practice={pack,index:0,revealed:false,results:[]};view='practice';
+  if(route)url(wasPractice?'replace':'push');
+  render();if(focus)taskFocus('ac-practice-title');return true;
+ }
+ function leavePractice(nextView){
+  const wasPractice=view==='practice';practice=null;view=nextView;resetAnswer();if(wasPractice)url();
+ }
+ function restoreRoute(){
+  const q=new URLSearchParams(location.search);
+  if(byPack.has(q.get('practice'))){startPractice(q.get('practice'),false,false);url();return;}
+  practice=null;lesson=byId.get(q.get('topic'))||byId.get(state.selected)||byId.get('lc2028:physics:acceleration')||C.lessons[0];sub=lesson.subject;stage='learn';mixed=false;examFilter='all';resetAnswer();
+  const prev=history.state?.acView;
+  view=['lesson','exams','map','progress','methods','revision'].includes(prev)?prev:'lesson';
+  url();render();
+ }
  function resetAnswer(){feedback=null;revealed=false;hint=false;submitted=false;}
- function stageTo(s,focus=true){stage=s;view='lesson';mixed=false;resetAnswer();render();if(focus){pulse('ac-stage-title');}}
+ function stageTo(s,focus=true){if(view==='practice')leavePractice('lesson');stage=s;view='lesson';mixed=false;resetAnswer();render();if(focus){pulse('ac-stage-title');}}
  function select(id,s='learn',focus=false){const l=byId.get(id);if(!l)return;practice=null;lesson=l;sub=l.subject;view='lesson';stage=s;mixed=false;resetAnswer();save();url();render();if(focus)pulse('ac-stage-title');}
  function subjectTo(s){if(!Object.hasOwn(C.subjects,s))return;const l=C.lessons.find(l=>l.subject===s);if(l)select(l.id);else{sub=s;view='map';render()}}
  function dueLessons(){return C.lessons.filter(l=>E.status(state.topics[l.id]).ready&&!E.status(state.topics[l.id]).retained);}
@@ -197,8 +224,8 @@
  });
  document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.pack){const pack=P.sets.find(p=>p.id===b.dataset.pack);if(pack){practice={pack,index:0,revealed:false,results:[]};view='practice';render();taskFocus('ac-practice-title')}}
-  else if(b.dataset.action==='practice-back'){practice=null;view='exams';render();taskFocus('ac-exam-filterbar')}
+  if(b.dataset.pack){startPractice(b.dataset.pack,true);}
+  else if(b.dataset.action==='practice-back'){leavePractice('exams');render();taskFocus('ac-exam-filterbar')}
   else if(b.dataset.action==='practice-reveal'&&practice&&!practice.revealed){practice.revealed=true;const el=$('ac-practice-entry');if(el)el.readOnly=true;showPracticeModel();taskFocus('ac-practice-answer')}
   else if(b.dataset.action==='practice-record'&&practice?.revealed){const q=practice.pack.items[practice.index],n=document.querySelectorAll('.ac-practice-criteria:checked').length;practice.results.push({met:n,total:q.criteria.length});practice.index++;practice.revealed=false;render();taskFocus('ac-practice-title')}
   else if(b.dataset.action==='tone-new'){playTone(true);}
@@ -207,10 +234,10 @@
   else if(b.dataset.subject){browse=false;subjectTo(b.dataset.subject);}
   else if(b.dataset.topic){search='';$('ac-search').value='';select(b.dataset.topic,b.dataset.targetStage||'learn',true);}
   else if(b.dataset.stage)stageTo(b.dataset.stage);
-  else if(b.dataset.view){view=b.dataset.view;if(view==='exams')examFilter='all';resetAnswer();render();if(view==='exams')taskFocus('ac-exam-filterbar');}
+  else if(b.dataset.view){leavePractice(b.dataset.view);if(view==='exams')examFilter='all';resetAnswer();render();if(view==='exams')taskFocus('ac-exam-filterbar');}
   else if(b.id==='ac-browse'){browse=!browse;nav();}
-  else if(b.id==='ac-methods'){view='methods';render();}
-  else if(b.id==='ac-revision'){view='revision';render();}
+  else if(b.id==='ac-methods'){leavePractice('methods');render();}
+  else if(b.id==='ac-revision'){leavePractice('revision');render();}
   else if(b.dataset.action==='learned'){E.recordFor(state,lesson.id).learnedAt=Date.now();save();stageTo('guided');}
   else if(b.dataset.action==='hint'){hint=true;const el=$('ac-result');if(el)el.innerHTML='<p class="ac-feedback">'+esc(question().hint)+'</p>'}
   else if(b.dataset.action==='grade'&&!submitted&&revealed){const q=question(),n=document.querySelectorAll('.ac-rubric-item:checked').length,total=q.rubric.length;storeGrade(n===total?1:n===0?0:.5,q);}
@@ -222,6 +249,6 @@
  });
  document.addEventListener('change',e=>{if(e.target.id==='ac-mobile-sub'){browse=false;subjectTo(e.target.value);}else if(e.target.id==='ac-mobile-topic')select(e.target.value,'learn',true);else if(e.target.id==='ac-exam-filter'){examFilter=e.target.value;render();$('ac-exam-filter').focus();}else if(e.target.id==='ac-path'){path=e.target.value;render();$('ac-path').focus();}});
  $('ac-search').addEventListener('input',e=>{search=e.target.value.trim().toLowerCase();nav();});
- window.addEventListener('popstate',()=>{const id=new URLSearchParams(location.search).get('topic');if(byId.has(id))select(id)});
- url();render();
+ window.addEventListener('popstate',restoreRoute);
+ restoreRoute();
 })();
