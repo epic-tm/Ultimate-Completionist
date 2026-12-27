@@ -126,7 +126,7 @@
  box-sizing:border-box;border:2px solid var(--card-edge);border-radius:0;background:#24262a;
  box-shadow:inset 2px 2px #ffffff19,inset -2px -2px #080a0d,0 2px #08090d;
  color:#f5f5f5;text-shadow:none;display:grid;grid-template-columns:52px minmax(0,1fr);
- grid-template-rows:minmax(22px,auto) minmax(0,1fr);gap:0 10px;padding:6px;align-items:start;text-align:left;
+ grid-template-rows:minmax(22px,auto) minmax(0,1fr);gap:0 10px;padding:6px;align-items:start;justify-items:stretch;text-align:left;
 }
 .node.expanded.ucCardFace{width:304px;height:96px;overflow:hidden;position:absolute}
 .ucCardFace .ucFrame{grid-column:1;grid-row:1/3;align-self:center;justify-self:center}
@@ -134,7 +134,7 @@
  position:static;transform:none;width:auto;max-width:100%;margin:0;padding:3px 4px;
  color:var(--card-title);background:#33363b;border-bottom:2px solid var(--card-edge);
  white-space:normal;overflow-wrap:anywhere;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
- font:16px/18px J,monospace;text-shadow:1px 1px #111;text-align:left;
+ font:16px/18px J,monospace;text-shadow:1px 1px #111;text-align:left;justify-self:stretch;
 }
 .ucCardFace .nodeDescription,.node.expanded .nodeDescription,.listItem .nodeDescription{
  display:block;color:#f5f5f5;padding:4px;font:14px/16px J,monospace;text-shadow:none;

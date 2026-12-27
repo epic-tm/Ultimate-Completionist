@@ -47,7 +47,7 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
     const a=source.cloneNode(true),b=source.cloneNode(true);a.classList.remove('earned');b.classList.add('earned');
     const label=document.createElement('span');label.textContent=title;label.style.width='110px';line.append(label,a,b);gallery.append(line);
    }
-   const legend=document.createElement('div');legend.textContent='             Unfinished    Earned';legend.style.cssText='font-size:12px;white-space:pre';gallery.prepend(legend);body.append(gallery);
+   const legend=document.createElement('div');legend.style.cssText='font-size:10px;display:grid;grid-template-columns:110px 52px 52px;gap:16px;text-align:center';for(const text of ['', 'Unfinished','Earned']){const label=document.createElement('span');label.textContent=text;legend.append(label)}gallery.prepend(legend);body.append(gallery);
   });
   await page.screenshot({path:'test-frames-'+viewport.width+'.png'});
   await f.locator('#testFrameGallery').evaluate(e=>e.remove());
