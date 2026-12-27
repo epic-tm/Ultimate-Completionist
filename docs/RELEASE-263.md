@@ -1,0 +1,9 @@
+# 263-achievement release — 27 December 2026
+
+This release promotes the overnight review and 16×16 achievement cards to main for self-tracking. The catalogue has 263 active counted entries and one derived final title node. It has 98 new IDs, 165 retained active IDs, and one retired original ID preserved in history.
+
+- Confirmed members can view the tree and track their own achievements. Guests remain signed out and locked.
+- Public progress and trophy publishing now include new catalogue IDs. Founder-only evidence workflow and existing server authorization remain unchanged; ordinary member evidence submission and reviewer expansion remain deferred. Evidence in the UI is still limited to previous published IDs until revised criteria are formally versioned.
+- The Legacy Archive is hidden from navigation. Historical catalogue and saves are retained. The existing final title remains derived, including historical title eligibility.
+- Supabase migration `supabase/migrations/20261227161501_achievement_catalogue_263_additions.sql` was applied after the successful desktop/mobile and PostgreSQL fixture run 52135904857. A production rollback-only preflight passed. All 98 legacy and 166 original v2 definitions matched their exact prior checksums. The 98 added IDs matched the proposed catalogue. RLS and authenticated write denial remain in place. Member, claim and award rows matched before/after hashes. The quest-save count remained one and its history populated; its full hash changed during the live use window. The migration never writes to quest saves, and no existing data was reset or restored.
+- The earlier review documents remain historical notes. Do not run review SQL candidates as production migrations. Further refinement of criteria, icon outlines, radial/atlas layout, verification versioning and native Safari testing remains planned.
