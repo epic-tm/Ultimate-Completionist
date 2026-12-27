@@ -170,7 +170,7 @@ function layout(){
   sector.x-=left;sector.y-=top;sector.left=sector.x-sector.width/2;sector.top=sector.y-sector.height/2;
   for(const block of sector.blocks){
    const dx=sector.left+12+block.x,dy=sector.top+block.y;
-   block.label={x:dx+12,y:dy};
+   block.label={x:dx+12,y:dy,width:block.layout.width-20};
    for(const [id,p] of block.layout.positions)positions.set(id,{...p,x:p.x+dx,y:p.y+dy,sector:sector.id,block});
   }
  }
@@ -185,7 +185,7 @@ function bounds(){
  view.y=graph.height*view.scale<=h-54?(h-54-graph.height*view.scale)/2:clamp(view.y,64-graph.height*view.scale,h-64);
 }
 function apply(){
- scheduled=0;world.style.transform='translate3d('+view.x+'px,'+view.y+'px,0) scale('+view.scale+')';
+ scheduled=0;world.style.transform='translate3d('+view.x+'px,'+view.y+'px,0) scale('+view.scale+')';world.style.setProperty('--sector-label-scale',String(Math.max(1,.52/view.scale)));
  $('#zoom').textContent=Math.round(view.scale*100)+'%';positionTooltip();
  $('#minus').disabled=view.scale<=minimumZoom()+.001;$('#plus').disabled=view.scale>=MAX-.001;
 }
@@ -195,7 +195,7 @@ function entryPoint(){return graph.origin}
 function fit(){
  const w=viewport.clientWidth,h=viewport.clientHeight-58;if(w<=0||h<=0){needsFit=true;return}
  // On mobile start at the first unlock rather than the centre of an enormous map.
- if(selected==='overview'){view.scale=Math.min(1,w/Math.max(1,graph.width),h/graph.height);focusPoint(entryPoint())}
+ if(selected==='overview'){view.scale=Math.min(1,(w-20)/Math.max(1,graph.width),(h-28)/graph.height);focusPoint(entryPoint())}
  else{view.scale=1;
   // Preserve the skill/discipline labels with the first card on compact phones
   // when both fit. Expanded intentionally favours the full readable card.
@@ -203,7 +203,7 @@ function fit(){
   view.x=mobile?Math.min(12,w/2-graph.origin.x):12;view.y=12;update()}
  needsFit=false;
 }
-function minimumZoom(){return selected==='overview'?Math.min(MIN,viewport.clientWidth/graph.width,Math.max(1,viewport.clientHeight-58)/graph.height):MIN}
+function minimumZoom(){return selected==='overview'?Math.min(MIN,Math.max(1,viewport.clientWidth-20)/graph.width,Math.max(1,viewport.clientHeight-86)/graph.height):MIN}
 function zoomTo(value,from,to=from){
  const next=clamp(value,minimumZoom(),MAX),ratio=next/view.scale;
  view.x=to.x-(from.x-view.x)*ratio;view.y=to.y-(from.y-view.y)*ratio;view.scale=next;update();
@@ -271,7 +271,7 @@ function render(){
   // available in the left/top tabs. Only real progression links join cards.
   for(const sector of graph.sectors){
    const label=panel('uc-sector-title',{left:sector.x+'px',top:sector.top+'px'},sector.name);label.dataset.sector=sector.id;
-   for(const block of sector.blocks)if(block.skill)panel('uc-overview-skill',{left:block.label.x+'px',top:block.label.y+'px'},block.skill);
+   for(const block of sector.blocks)if(block.skill)panel('uc-overview-skill',{left:block.label.x+'px',top:block.label.y+'px',maxWidth:block.label.width+'px'},block.skill);
   }
   // An ordinary orthogonal family-tree backbone joins the core to the seven
   // domain branches. These are navigation structure, not achievement prerequisites.
@@ -295,7 +295,7 @@ function render(){
   for(const n of data()){
    const p=graph.positions.get(n.id);if(!p)continue;
    for(const id of n.links){
-    const target=graph.positions.get(id);if(!target||target.lane.skill!==p.lane.skill||target.sector!==p.sector)continue;
+    const target=graph.positions.get(id),related=ucById[id];if(!target||!related||target.lane.skill!==p.lane.skill||target.sector!==p.sector||related.discipline!==n.discipline||n.kind==='convergence')continue;
     const key=[id,n.id].sort().join(':');if(linkSet.has(key))continue;linkSet.add(key);edge(target,p);
    }
    const b=document.createElement('button');b.type='button';b.className='node '+status(n)+' '+mode+(n.kind==='convergence'?' convergent':'')+(n.kind==='final'?' ultimate':'');b.dataset.id=n.id;

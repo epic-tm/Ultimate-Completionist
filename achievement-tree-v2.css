@@ -262,8 +262,8 @@ body,button,input,select,dialog{font-family:J,monospace}
 #detail #prerequisite{color:#ffdb91}
 #detail .detailSection h3{font-weight:400}
 .uc-sector-title,.uc-overview-skill{position:absolute;pointer-events:none;white-space:nowrap;color:#e8e8e8;text-shadow:1px 2px #000;background:#202023;border:1px solid #6c6c70;padding:4px 8px;z-index:2}
-.uc-sector-title{transform:translateX(-50%);font-size:25px;border:2px solid #8a8a8a;padding:5px 12px}
+.uc-sector-title{transform:translate(-50%,-75%) scale(var(--sector-label-scale,1));transform-origin:50% 100%;font-size:25px;border:2px solid #8a8a8a;padding:5px 12px}
 .uc-sector-title[data-sector=convergence]{color:#ffdf86;border-color:#ac8b4b}
-.uc-overview-skill{font:15px/1.2 J,monospace}
+.uc-overview-skill{font:15px/1.2 J,monospace;overflow:hidden;text-overflow:ellipsis}
 #treeToolbar:has(#skillJump[hidden]){display:none}
 @media(max-width:600px){.atlasHeader h1{letter-spacing:.5px}#detail .detailSection p{font-size:16px}}
