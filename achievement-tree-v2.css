@@ -164,6 +164,7 @@
 /* UC hybrid chrome — original monochrome shell, item tabs and a continuous
    parent gateway canvas. Cards and native frame artwork are unchanged. */
 html,body{background:transparent}
+html{color-scheme:normal}
 body{grid-template-rows:auto auto minmax(0,1fr);font-size:16px}
 .srOnly{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap}
 .atlasHeader{display:grid;grid-template-columns: minmax(44px,1fr) auto minmax(44px,1fr);gap:8px;align-items:center;padding:5px max(10px,env(safe-area-inset-left));background:#dedede;border-bottom:3px solid #141414;box-shadow:inset 0 -2px #969696;color:#222;text-shadow:none;min-height:56px}

@@ -27,6 +27,7 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   assert.ok(await f.locator('#domains button').evaluateAll(bs=>bs.every(b=>b.offsetWidth>=44&&b.offsetHeight>=44&&b.querySelector('img')?.offsetWidth===32)));
   assert.equal(await f.locator('#stage').evaluate(e=>getComputedStyle(e).backgroundImage),'none');
   assert.equal(await f.locator('html').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+  assert.equal(await f.locator('html').evaluate(e=>getComputedStyle(e).colorScheme),'normal');
   assert.ok(await page.evaluate(()=>typeof gateway.active==='function'));
   await f.locator('#tab-physical').focus();await f.locator('#tab-physical').press('ArrowRight');assert.equal(await f.locator('#tab-mental').getAttribute('aria-selected'),'true');await f.locator('#tab-mental').press('ArrowLeft');assert.equal(await f.locator('#tab-physical').getAttribute('aria-selected'),'true');
   await f.locator('#viewToggle').click();assert.equal(await f.locator('#sound').isVisible(),true);assert.equal(await f.locator('#skillJump').isVisible(),true);await page.screenshot({path:'test-options-'+viewport.width+'.png'});await f.locator('#viewToggle').press('Escape');assert.equal(await f.locator('#sound').isVisible(),false);
