@@ -1,0 +1,38 @@
+'use strict';
+const assert=require('node:assert/strict'),{chromium}=require('playwright'),{spawn}=require('node:child_process'),fs=require('node:fs'),path=require('node:path');
+const fixture='tests/master/atlas.html';fs.mkdirSync(path.dirname(fixture),{recursive:true});
+fs.writeFileSync(fixture,`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;background:#090909}iframe{width:100vw;height:100dvh;border:0;display:block}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}</style><canvas id="portal" aria-hidden="true"></canvas><script src="../../gateway.js"></script><script>
+window.UC_MASTER_REVIEW=true;window.UC={uid:'master-achievement-fixture',self:{role:'Member',profile:{progress:{entries:{}}}}};window.ucAchievementAccess=()=>true;window.ucLegacyArchiveVisible=()=>false;window.returnToMenu=()=>{};window.updateProfile=()=>{};window.openHandbook=(d,id)=>{window.guideRequested=d+'/'+id};window.questStore={snapshot:()=>({records:{}}),today:()=> '2026-12-28'};localStorage.setItem('uc-audio','off');
+</script><iframe id="atlas"></iframe><script>const q=new URLSearchParams(location.search).get('achievement');document.getElementById('atlas').src='../../achievements-v2.html'+(q?'?achievement='+encodeURIComponent(q):'')</script>`);
+const server=spawn('python3',['-m','http.server','8766','--bind','127.0.0.1'],{stdio:'ignore'});const out=process.env.UC_SCREENSHOT_DIR||'/tmp/uc-achievement-screenshots';fs.mkdirSync(out,{recursive:true});
+const screenshot=async(page,name)=>{await page.waitForTimeout(100);await page.screenshot({path:path.join(out,name+'.png')})};
+(async()=>{let browser;try{
+ await new Promise(r=>setTimeout(r,500));browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
+ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+  const page=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500,deviceScaleFactor:1});
+  const errors=[],prod=[];page.on('pageerror',e=>errors.push(String(e)));page.on('request',r=>{if(/supabase\.co|epic-tm\.github\.io/.test(r.url()))prod.push(r.url())});
+  const url='http://127.0.0.1:8766/tests/master/atlas.html';
+  await page.goto(url);const f=page.frameLocator('iframe'),w=viewport.width;
+  await f.locator('.node[data-id="x-final"]').waitFor();assert.equal(await f.locator('.node[data-id]').count(),293);assert.match(await f.locator('#domainCount').innerText(),/292/);assert.equal(await f.locator('#zoom').innerText(),'100%');await screenshot(page,'master-core-'+w);
+  await f.locator('#fit').click();await screenshot(page,'master-map-'+w);await f.locator('#homeCore').click();assert.equal(await f.locator('#zoom').innerText(),'100%');await f.locator('#viewToggle').click();await f.locator('#listView').click();assert.equal(await f.locator('.listItem').count(),100);await f.locator('.uc-list-more').click();assert.equal(await f.locator('.listItem').count(),200);await f.locator('#viewToggle').click();await f.locator('#treeView').click();
+  await f.locator('#tab-physical').click();
+  if(w>999)await f.locator('#skillButtons button[data-skill="Endurance"]').click();else await f.locator('#skillJump').selectOption('Endurance');
+  await screenshot(page,'master-family-'+w);await f.locator('#viewToggle').click();await f.locator('#expandedView').click();await screenshot(page,'master-expanded-'+w);
+  await page.goto(url+'?achievement=physical%2Fp-row2k');await f.locator('#detail[open]').waitFor();assert.equal(await f.locator('#milestoneTitle').innerText(),'Find Your Stroke');assert.match(await f.locator('#reviewSources').innerText(),/Proposed milestone/);assert.equal(await f.locator('#action').innerText(),'Mark complete');await screenshot(page,'master-candidate-'+w);
+  await f.locator('#practiceValue').fill('37');await f.locator('#practiceForm button').click();assert.match(await f.locator('#progressLabel').innerText(),/37%/);assert.match(await f.locator('#domainCount').innerText(),/^0 \/ 75/);await f.locator('#pinToggle').click();assert.equal(await f.locator('#pinToggle').getAttribute('aria-pressed'),'true');
+  await f.locator('#practiceHistory summary').click();assert.match(await f.locator('#historyRows').innerText(),/37% practice/);await screenshot(page,'master-progress-'+w);
+  await f.locator('#guideBtn').click();assert.equal(await page.evaluate(()=>window.guideRequested),'physical/p-row2k');
+  await f.locator('#close').click();await f.locator('#viewToggle').click();await f.locator('#pinnedView').click();assert.equal(await f.locator('.listItem').count(),1);await screenshot(page,'master-pinned-'+w);await f.locator('.listItem').first().click();await f.locator('#action').click();assert.match(await f.locator('#status').innerText(),/earned/);assert.match(await f.locator('#save').innerText(),/Achievement made!/);await screenshot(page,'master-earned-'+w);
+  await f.locator('#action').click();assert.match(await f.locator('#progressLabel').innerText(),/37%/);await page.reload();await f.locator('#detail[open]').waitFor();assert.equal(await f.locator('#pinToggle').getAttribute('aria-pressed'),'true');assert.equal(await f.locator('#practiceValue').inputValue(),'37');await f.locator('#practiceHistory summary').click();assert.match(await f.locator('#historyRows').innerText(),/Completion undone/);assert.match(await f.locator('#historyRows').innerText(),/Earned/);
+  const note=await page.evaluate(()=>JSON.parse(localStorage.getItem('uc-learning-notes-v1:master-achievement-fixture'))['physical/p-row2k']);assert.equal(note.partial,37);assert.equal(note.pin,true);assert.equal(note.history.length,3);
+  assert.deepEqual(errors,[]);assert.deepEqual(prod,[]);
+  if(w>999){
+   // Render every icon once in an inventory composition using the actual atlas renderer.
+   await f.locator('body').evaluate(body=>{const box=document.createElement('section');box.id='ucTestInventory';box.style.cssText='position:fixed;inset:0;z-index:1000;overflow:auto;background:#292929;display:grid;grid-template-columns:repeat(12,1fr);align-content:start;gap:4px;padding:12px;';for(const n of ucCatalogue.achievements){const slot=document.createElement('div');slot.style.cssText='display:grid;justify-items:center;gap:3px;padding:4px;background:#a2a2a2;color:#151515;font:12px J,monospace;text-align:center;border:2px solid #484848';slot.innerHTML=ucRemasteredIcon(n);slot.querySelector('img').style.cssText='width:32px;height:32px';const t=document.createElement('span');t.textContent=n.id;slot.append(t);box.append(slot)}body.append(box)});
+   const images=await f.locator('#ucTestInventory img').evaluateAll(async imgs=>{await Promise.all(imgs.map(x=>x.decode()));return {all:imgs.length,unique:new Set(imgs.map(x=>x.src)).size,native:imgs.every(x=>x.naturalHeight===16&&x.naturalWidth===16)}});assert.equal(images.all,293);assert.equal(images.native,true);assert(images.unique>110);console.log('Rendered distinct sprite variants',images.unique);await screenshot(page,'master-icon-inventory-top');await f.locator('#ucTestInventory').evaluate(e=>e.scrollTop=e.scrollHeight);await screenshot(page,'master-icon-inventory-bottom');
+  }
+  await page.close();
+ }
+ console.log('PASS: review fixture desktop/mobile with 292 count, readable default core, actual candidate, deep link, pin, partial, history, completion/undo, guide routing, saved notes, no production requests.');
+ }finally{await browser?.close();server.kill();fs.rmSync(fixture,{force:true})}
+})().catch(err=>{console.error(err);process.exitCode=1});
