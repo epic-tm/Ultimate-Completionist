@@ -193,7 +193,7 @@ function bounds(){
 }
 function apply(){
  scheduled=0;world.style.transform='translate3d('+view.x+'px,'+view.y+'px,0) scale('+view.scale+')';world.style.setProperty('--sector-label-scale',String(Math.max(1,.52/view.scale)));
- $('#zoom').textContent=Math.round(view.scale*100)+'%';positionTooltip();
+ $('#zoom').textContent=Math.round(view.scale*100)+'%';$('#fit').setAttribute('aria-label',$('#zoom').textContent+' '+$('#fit small').textContent+(selected==='overview'?' — fit whole atlas':' — return to beginning'));positionTooltip();
  $('#minus').disabled=view.scale<=minimumZoom()+.001;$('#plus').disabled=view.scale>=MAX-.001;
 }
 function update(){bounds();if(!scheduled)scheduled=requestAnimationFrame(apply)}
@@ -362,7 +362,7 @@ function renderList(){
  }finally{snapshot=previous}
 }
 function switchView(list){
- hideTooltip();if(list&&!listMode)listLimit=100;listMode=list;$('#viewLabel').textContent=list?(pinnedOnly?'Pinned':'Catalogue'):mode==='expanded'?'Expanded':'Compact';$('#milestoneList').hidden=!list;viewport.hidden=list;$('#controls').hidden=list;
+ hideTooltip();if(list&&!listMode)listLimit=100;listMode=list;$('#viewLabel').textContent=list?(pinnedOnly?'Pinned':'Catalogue'):mode==='expanded'?'Expanded':'Compact';$('#viewToggle').setAttribute('aria-label',$('#viewLabel').textContent+' view and settings');$('#milestoneList').hidden=!list;viewport.hidden=list;$('#controls').hidden=list;
  $('#treeView').setAttribute('aria-pressed',String(!list&&mode==='compact'));$('#expandedView').setAttribute('aria-pressed',String(!list&&mode==='expanded'));$('#listView').setAttribute('aria-pressed',String(list&&!pinnedOnly));$('#pinnedView').setAttribute('aria-pressed',String(list&&pinnedOnly));
  if(list)renderList();else update()
 }
