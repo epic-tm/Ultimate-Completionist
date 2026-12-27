@@ -22,7 +22,7 @@ function assertGeometry(nodes,layout){
    const q=pts[j];assert(Math.abs(p.x-q.x)>=layout.cardW||Math.abs(p.y-q.y)>=(p.h+q.h)/2,'No card overlap');
   }
  }
- for(const n of nodes){const p=layout.positions.get(n.id);assert.equal(p.lane.skill,n.skill);assert.equal(p.lane.discipline,n.discipline||'General');assert.equal(layout.columns[p.c].tier,n.tier)}
+ for(const n of nodes){const p=layout.positions.get(n.id);assert.equal(p.lane.skill,n.skill);assert.equal(p.lane.discipline,n.discipline||'General');for(const id of n.links||[]){const parent=layout.positions.get(id);if(parent?.lane.skill===p.lane.skill)assert(parent.c<p.c,'Progression links advance left to right')}}
 }
 let tested=0;
 for(const d of catalogue.domains)for(const mode of ['compact','expanded'])for(const width of [390,1440]){
@@ -38,4 +38,4 @@ for(const width of [390,1440]){
  const r=calc('overview','compact',width);assert.equal(r.positions.size,catalogue.domains.length);
  const points=[...r.positions.values()];assert.equal(new Set(points.map(p=>p.x)).size,width<600?2:4);
 }
-console.log('PASS:',tested,'domain/mode/viewport layouts, exact tier and skill grouping, no node overlaps, expanded synthetic catalogue sizing, responsive overview');
+console.log('PASS:',tested,'domain/mode/viewport layouts, progression link and skill grouping, no node overlaps, expanded synthetic catalogue sizing, responsive overview');

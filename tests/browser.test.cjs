@@ -30,8 +30,25 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   assert.equal(await f.locator('html').evaluate(e=>getComputedStyle(e).colorScheme),'normal');
   assert.ok(await page.evaluate(()=>typeof gateway.active==='function'));
   await f.locator('#tab-physical').focus();await f.locator('#tab-physical').press('ArrowRight');assert.equal(await f.locator('#tab-mental').getAttribute('aria-selected'),'true');await f.locator('#tab-mental').press('ArrowLeft');assert.equal(await f.locator('#tab-physical').getAttribute('aria-selected'),'true');
-  await f.locator('#viewToggle').click();assert.equal(await f.locator('#sound').isVisible(),true);assert.equal(await f.locator('#skillJump').isVisible(),true);await page.screenshot({path:'test-options-'+viewport.width+'.png'});await f.locator('#viewToggle').press('Escape');assert.equal(await f.locator('#sound').isVisible(),false);
+  await f.locator('#viewToggle').click();assert.equal(await f.locator('#sound').isVisible(),true);assert.equal(await f.locator('#skillJump').isVisible(),viewport.width<1000);await page.screenshot({path:'test-options-'+viewport.width+'.png'});await f.locator('#viewToggle').press('Escape');assert.equal(await f.locator('#sound').isVisible(),false);
   await f.locator('#searchToggle').click();assert.equal(await f.locator('#findAchievement').isVisible(),true);await f.locator('#searchClose').click();assert.equal(await f.locator('#findAchievement').isVisible(),false);
+  assert.equal(await f.locator('#sidebarSkills').isVisible(),viewport.width>=1000);
+  assert.equal(await f.locator('#difficultyKey .tierKey').count(),6);
+  assert.equal(await f.locator('.uc-column').count(),0);
+  if(viewport.width>=1000)await f.locator('#skillButtons button[data-skill="Endurance"]').click();
+  else await f.locator('#skillJump').selectOption('Endurance');
+  assert.equal(await f.locator('#domainTitle').innerText(),'Endurance');
+  assert.equal(await f.locator('.node[data-id]').count(),catalogue.achievements.filter(n=>n.domain==='physical'&&n.skill==='Endurance').length);
+  await page.screenshot({path:'test-branch-'+viewport.width+'.png'});
+  await f.locator('.node[data-id="p-run1"]').click();
+  assert.equal(await f.locator('#detail').isVisible(),true);
+  assert.equal(await f.locator('#milestoneTitle').innerText(),'First Steps');
+  const detail=await f.locator('#detail').boundingBox();
+  assert.ok(viewport.width>=1000?detail.x>viewport.width/2:detail.y+detail.height>=viewport.height-3);
+  await page.screenshot({path:'test-branch-detail-'+viewport.width+'.png'});
+  await f.locator('#close').click();
+  if(viewport.width>=1000)await f.locator('#skillButtons button[data-skill=""]').click();else await f.locator('#skillJump').selectOption('');
+
 
   assert.equal(await f.locator('.node[data-id]').count(),catalogue.domains.find(d=>d.id==='physical').count);await f.locator('.node.compact[data-id="p-run1"] img').evaluate(img=>img.decode());const compactStyle=await f.locator('.node.compact[data-id="p-run1"]').evaluate(e=>{const img=e.querySelector('img'),r=img.getBoundingClientRect();return {width:e.offsetWidth,height:e.offsetHeight,iconW:img.naturalWidth,iconH:img.naturalHeight,renderW:r.width,renderH:r.height,rendering:getComputedStyle(img).imageRendering}});assert.deepEqual(compactStyle,{width:52,height:52,iconW:16,iconH:16,renderW:32,renderH:32,rendering:'pixelated'});await page.screenshot({path:'test-compact-'+viewport.width+'.png'});
   assert.equal(await f.locator('.node[data-id="p-run1"] .ucFrame.task').count(),1);
