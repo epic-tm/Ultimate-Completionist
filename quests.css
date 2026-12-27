@@ -107,3 +107,33 @@ nav a[data-remaining]:not([data-remaining=""]):before{content:attr(data-remainin
 #record label{font-size:17px}
 #record input{margin-top:5px}
 @media(max-width:370px){.dailyWrap .daily>svg{display:none}.dailyWrap .task em{width:7px}}
+
+/* Target meters and learning links: private practice, not XP or verified results. */
+#quests .quest-linked{min-width:0;border-bottom:1px solid #161616;background:#303030}
+#quests .quest-linked .task{width:100%;margin:0}
+#quests .quest-link-actions{display:flex;flex-wrap:wrap;gap:3px;padding:4px;align-items:stretch}
+#quests .quest-link-actions button,#quests #qDailyList .quest-link-actions button{flex:1;min-width:76px;width:auto;min-height:36px;border:1px solid #171717;box-shadow:inset 1px 1px #636363,inset -1px -1px #292929;background:#414141;color:#f2f2f2;padding:6px;line-height:1.2;font-size:13px;text-align:center}
+#quests .quest-target-line{display:grid;gap:4px;margin-top:8px;color:#e3e3e3;text-decoration:none}
+#quests .quest-target-text{font-size:13px;overflow-wrap:anywhere}
+#quests .quest-target-bar{display:block;height:7px;min-width:60px;background:#1a1a1a;border:1px solid #101010;box-shadow:inset 1px 1px #0f0f0f}
+#quests .quest-target-bar>span{display:block;height:100%;background:#a6c58c;box-shadow:inset 0 -2px #66884e}
+#quests .quest-target-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#quests .quest-target-fields label{min-width:0}
+#quests .quest-setting select{font:inherit;color:white;background:#202020;border:2px solid #888;padding:8px;min-width:0;width:100%}
+#quests .quest-private{color:#c0c0c0;line-height:1.4;font-size:13px}
+#questPracticeDialog{max-width:min(420px,calc(100vw - 24px))}
+#questPracticeDialog p{margin:0;line-height:1.4}
+#questPracticeDialog label{display:grid;gap:7px}
+@media(max-width:600px){#quests .quest-link-actions button,#quests #qDailyList .quest-link-actions button{min-height:44px}}
+/* Refinement after 1440/390px visual inspection: fill the available inventory
+   width for single quests and preserve readable target meters after completion. */
+#quests #qDailyList .dailyWrap:only-child,#quests #qDailyList>.daily:only-child{grid-column:1/-1}
+#quests .task[aria-checked=true] .dash-task-label,#quests .task[aria-checked=true] .dash-task-label span{text-decoration:none}
+#quests .task[aria-checked=true] .dash-task-label .quest-name{text-decoration:line-through}
+#quests .quest-editor-header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:3;background:#242424;padding:4px 0 8px;border-bottom:1px solid #555}
+#quests .quest-editor-header h2{flex:1;margin:0;text-align:left;font-size:clamp(20px,4.6vw,24px)}
+#quests .quest-editor-header button{width:auto;min-width:76px;min-height:44px;font-size:15px}
+@media(max-width:600px){
+ #quests #qDailyList{grid-template-columns:1fr}
+ #quests #qList .task{min-height:44px}
+}

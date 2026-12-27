@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#181818"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Ultimate Completionist · Knowledge Library</title><link rel="stylesheet" href="../shared/design.css"><link rel="stylesheet" href="knowledge.css"><script src="../shared/route.js" defer></script><script src="../shared/audio.js" defer></script><script type="module" src="knowledge.js"></script></head>
+<body>
+<a class="skipLink" href="#layout">Skip to content</a>
+<header class="library-header"><a class="uc-button back" href="../index.html" title="Return to learning hub">&lt; Back</a><div class="title-block"><h1>LIBRARY</h1><p>THE KNOWLEDGE OF HUMANITY</p></div><div class="mode-switch" aria-label="Library mode"><button id="encyclopediaTab" type="button" aria-pressed="true">Encyclopedia</button><button id="handbookTab" type="button" aria-pressed="false">Handbook</button></div></header>
+<main class="library-layout" id="layout" tabindex="-1">
+ <aside class="categories uc-panel" aria-label="Library categories"><div class="section-label" id="categoryTitle">Subject shelves</div><nav id="categoryButtons"></nav><div class="sidebar-note" id="sidebarNote">Explore linked knowledge, one book at a time.</div></aside>
+ <section class="browser uc-panel" id="browser" aria-label="Browse entries">
+   <div class="browse-head"><h2 id="indexTitle">All knowledge</h2><p id="indexSubtitle" class="uc-muted">Choose a book.</p></div>
+   <label class="mobile-category">Shelf<select id="categorySelect" aria-label="Filter by shelf"></select></label>
+   <label class="search-label" for="search">Search the library</label><input id="search" type="search" placeholder="Name, skill, concept…" autocomplete="off">
+   <div class="filters"><label id="levelWrap">Difficulty<select id="level"><option value="">All</option><option>Foundation</option><option>Intermediate</option><option>Advanced</option></select></label><label id="prereqWrap">Prerequisite<select id="prereq"><option value="">Any</option></select></label></div>
+   <div class="browse-actions"><button id="savedOnly" type="button" aria-pressed="false">Bookmarked</button><button id="pathToggle" type="button" aria-pressed="false">Topic paths</button></div>
+   <div id="results" class="book-index" aria-live="polite"></div>
+   <div class="index-footer" id="indexFooter"></div>
+ </section>
+ <section id="content" class="reader uc-panel" tabindex="-1" aria-label="Reading area"><div id="document"></div></section>
+</main>
+<footer class="site-note">Review library · Progress and bookmarks remain in this browser · Not a qualification or official examination resource</footer>
+<noscript><p>This library requires JavaScript. Enable it to browse the original learning material.</p></noscript>
+</body></html>

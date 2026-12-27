@@ -14,7 +14,7 @@ button:active,.uc-button:active{box-shadow:inset 2px 2px #111,inset -1px -1px #f
 button:disabled,.uc-button[aria-disabled=true]{background:#343434;color:#aaa;cursor:not-allowed}
 :focus-visible{outline:2px solid #f1f1f1;outline-offset:3px}
 input,select,textarea{min-height:44px;background:#111;border:2px solid #4b4b4b;box-shadow:inset 2px 2px #000;padding:6px 9px;border-radius:0}
-a{color:inherit}img.uc-pixel,.uc-pixel{image-rendering:pixelated;image-rendering:crisp-edges}
+a{color:inherit}img.uc-pixel,.uc-pixel{image-rendering:crisp-edges;image-rendering:pixelated}
 .uc-panel{border:2px solid var(--uc-edge);box-shadow:var(--uc-bevel);background:var(--uc-panel)}
 .uc-kicker{color:var(--uc-muted);font-size:18px;letter-spacing:.03em}
 .uc-muted{color:var(--uc-muted)}.uc-gold{color:var(--uc-gold)}

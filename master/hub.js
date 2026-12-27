@@ -1,9 +1,9 @@
 'use strict';
-const labels={atlas:'Achievements',encyclopedia:'Encyclopedia',handbook:'Handbook',recall:'Recall',games:'Minigames',academics:'Academics'};
+const labels={atlas:'Achievements',encyclopedia:'Encyclopedia',handbook:'Handbook',recall:'Recall',games:'Minigames',academics:'Academics',trails:'Learning Paths'};
 function describe(route){
   const u=new URL(route,ucMasterRoute.base),p=u.searchParams;
-  const type=u.pathname.endsWith('atlas.html')?'atlas':u.pathname.includes('/knowledge/')?(p.get('mode')==='handbook'?'handbook':'encyclopedia'):u.pathname.includes('/recall/')?'recall':u.pathname.includes('/games/')?'games':'academics';
-  const id=p.get('entry')||p.get('achievement')||p.get('article')||p.get('guide')||p.get('topic')||p.get('game');
+  const type=u.pathname.endsWith('atlas.html')?'atlas':u.pathname.endsWith('trails.html')?'trails':u.pathname.includes('/knowledge/')?(p.get('mode')==='handbook'?'handbook':'encyclopedia'):u.pathname.includes('/recall/')?'recall':u.pathname.includes('/games/')?'games':'academics';
+  const id=p.get('entry')||p.get('achievement')||p.get('article')||p.get('guide')||p.get('topic')||p.get('game')||p.get('path');
   return {label:labels[type],detail:id?id.split(/[./:]/).at(-1).replaceAll('-',' '):'Resume station'};
 }
 function renderRecent(){

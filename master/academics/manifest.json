@@ -1,0 +1,1499 @@
+{
+  "schemaVersion": 1,
+  "cohort": 2028,
+  "lessonCount": 46,
+  "lessons": [
+    {
+      "id": "lc2028:maths:linear-equations",
+      "subject": "maths",
+      "title": "Linear equations",
+      "goal": "Solve linear equations by preserving equality.",
+      "article": "knowledge.mathematics.linear-equations",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:maths:quadratics",
+      "subject": "maths",
+      "title": "Quadratic equations",
+      "goal": "Recognise factorable quadratics and find both roots.",
+      "article": "knowledge.mathematics.linear-equations",
+      "prerequisites": [
+        "lc2028:maths:linear-equations"
+      ]
+    },
+    {
+      "id": "lc2028:maths:derivatives",
+      "subject": "maths",
+      "title": "Power-rule differentiation",
+      "goal": "Find a tangent's gradient for polynomial functions.",
+      "article": "knowledge.mathematics.derivatives",
+      "prerequisites": [
+        "lc2028:maths:linear-equations"
+      ]
+    },
+    {
+      "id": "lc2028:maths:probability",
+      "subject": "maths",
+      "title": "Independent probability",
+      "goal": "Use multiplication for independent events and complements.",
+      "article": "knowledge.mathematics.probability",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:maths:trigonometry",
+      "subject": "maths",
+      "title": "Right triangles",
+      "goal": "Select and apply the correct trigonometric ratio.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:maths:compound-growth",
+      "subject": "maths",
+      "title": "Compound growth",
+      "goal": "Model repeated percentage changes multiplicatively.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:physics:acceleration",
+      "subject": "physics",
+      "title": "Acceleration",
+      "goal": "Find signed acceleration and interpret velocity-time graphs.",
+      "article": "knowledge.physics.motion",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:physics:forces",
+      "subject": "physics",
+      "title": "Newton's second law",
+      "goal": "Calculate acceleration from the resultant force.",
+      "article": "knowledge.physics.forces",
+      "prerequisites": [
+        "lc2028:physics:acceleration"
+      ]
+    },
+    {
+      "id": "lc2028:physics:waves",
+      "subject": "physics",
+      "title": "Waves",
+      "goal": "Relate wavelength, speed, frequency and period.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:physics:circuits",
+      "subject": "physics",
+      "title": "Ohmic circuits",
+      "goal": "Calculate electric current and resistance safely on paper.",
+      "article": "knowledge.physics.circuits",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:physics:half-life",
+      "subject": "physics",
+      "title": "Radioactive half-life",
+      "goal": "Predict remaining undecayed nuclei using half-life.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:physics:investigation",
+      "subject": "physics",
+      "title": "Fair investigation and uncertainty",
+      "goal": "Distinguish variables, repeats and evaluation in an investigation.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:chemistry:moles",
+      "subject": "chemistry",
+      "title": "Amount of substance",
+      "goal": "Convert between mass, molar mass and amount of substance.",
+      "article": "knowledge.chemistry.moles",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:chemistry:atomic-structure",
+      "subject": "chemistry",
+      "title": "Atomic structure",
+      "goal": "Use atomic and mass numbers to identify particle counts.",
+      "article": "knowledge.chemistry.atoms",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:chemistry:bonding",
+      "subject": "chemistry",
+      "title": "Bonding and properties",
+      "goal": "Connect bonding models to macroscopic properties.",
+      "article": "knowledge.chemistry.bonding",
+      "prerequisites": [
+        "lc2028:chemistry:atomic-structure"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:stoichiometry",
+      "subject": "chemistry",
+      "title": "Balanced equations and ratios",
+      "goal": "Use coefficients in balanced equations to calculate quantities.",
+      "article": "knowledge.chemistry.moles",
+      "prerequisites": [
+        "lc2028:chemistry:moles"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:acids",
+      "subject": "chemistry",
+      "title": "pH and neutralisation",
+      "goal": "Relate pH to hydrogen ion activity in dilute solutions.",
+      "article": "knowledge.chemistry.acids",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:chemistry:rates",
+      "subject": "chemistry",
+      "title": "Reaction rates",
+      "goal": "Explain how conditions affect reaction speed using collision theory.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:business:stakeholders",
+      "subject": "business",
+      "title": "Stakeholders and conflict",
+      "goal": "Apply stakeholder mapping to a business decision.",
+      "article": "knowledge.economics.markets",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:business:enterprise",
+      "subject": "business",
+      "title": "Enterprise and innovation",
+      "goal": "Distinguish entrepreneurship, creativity and implemented innovation.",
+      "article": "knowledge.economics.markets",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:business:support",
+      "subject": "business",
+      "title": "Enterprise support in Ireland",
+      "goal": "Identify relevant enterprise support without assuming eligibility.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:business:leadership",
+      "subject": "business",
+      "title": "Leadership and communication",
+      "goal": "Match a leadership approach to a business context.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:business:break-even",
+      "subject": "business",
+      "title": "Break-even and contribution",
+      "goal": "Calculate break-even volume and interpret assumptions.",
+      "article": "knowledge.economics.scarcity",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:business:investigating",
+      "subject": "business",
+      "title": "Evidence-based business investigation",
+      "goal": "Develop a neutral research question and recognise source limits.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:music:rhythm",
+      "subject": "music",
+      "title": "Rhythm and metre",
+      "goal": "Count notated durations in simple and compound metre.",
+      "article": "knowledge.music.rhythm",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:music:intervals",
+      "subject": "music",
+      "title": "Intervals",
+      "goal": "Identify diatonic interval size and semitone distance.",
+      "article": "knowledge.music.intervals",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:music:harmony",
+      "subject": "music",
+      "title": "Primary triads",
+      "goal": "Build tonic, subdominant and dominant triads in major keys.",
+      "article": "knowledge.music.intervals",
+      "prerequisites": [
+        "lc2028:music:intervals"
+      ]
+    },
+    {
+      "id": "lc2028:music:listening-analysis",
+      "subject": "music",
+      "title": "Musical evidence and listening",
+      "goal": "Explain audible musical features using accurate terminology.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:english:comprehension",
+      "subject": "english",
+      "title": "Reading for purpose and effect",
+      "goal": "Make a precise point, support it and explain the reader effect.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:english:composition",
+      "subject": "english",
+      "title": "Writing for audience",
+      "goal": "Plan an effective composition by choosing purpose, register and structure.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:english:comparison",
+      "subject": "english",
+      "title": "Compare, don't summarise",
+      "goal": "Connect similarities/differences across texts under a clear comparative focus.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:english:poetry",
+      "subject": "english",
+      "title": "Unseen poetry",
+      "goal": "Use close reading to support an interpretation.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:irish:oral-personal",
+      "subject": "irish",
+      "title": "An saol laethúil · Daily life",
+      "goal": "Answer familiar oral questions in short accurate sentences.",
+      "article": "knowledge.languages.proficiency",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:irish:past-tense",
+      "subject": "irish",
+      "title": "An aimsir chaite · Past tense",
+      "goal": "Use common past forms accurately in simple writing.",
+      "article": "knowledge.languages.grammar",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:irish:reading",
+      "subject": "irish",
+      "title": "Léamhthuiscint · Reading comprehension",
+      "goal": "Find facts in short original Irish passages without translating every word.",
+      "article": "knowledge.languages.grammar",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:irish:functional-writing",
+      "subject": "irish",
+      "title": "Teachtaireacht · A short message",
+      "goal": "Write a purposeful practical Irish message.",
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:past-tense"
+      ]
+    },
+    {
+      "id": "lc2028:maths:integration",
+      "subject": "maths",
+      "title": "Integrals and area",
+      "goal": "Integrate basic polynomial terms and find definite integrals.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:derivatives"
+      ]
+    },
+    {
+      "id": "lc2028:maths:complex-numbers",
+      "subject": "maths",
+      "title": "Complex number arithmetic",
+      "goal": "Multiply complex numbers using i²=−1.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:physics:energy",
+      "subject": "physics",
+      "title": "Work, power and energy",
+      "goal": "Use conservation of energy and calculate mechanical work.",
+      "article": "knowledge.physics.energy",
+      "prerequisites": [
+        "lc2028:physics:forces"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:materials",
+      "subject": "chemistry",
+      "title": "Material choices and sustainability",
+      "goal": "Evaluate material properties and lifecycle trade-offs.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:chemistry:investigation",
+      "subject": "chemistry",
+      "title": "Measurement and controls",
+      "goal": "Plan a reliable safe investigation on paper.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:music:performing",
+      "subject": "music",
+      "title": "Independent performance practice",
+      "goal": "Improve an actual piece without equating practice time with mastery.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:music:elective-plan",
+      "subject": "music",
+      "title": "HL elective planning",
+      "goal": "Understand the extra 25% elective as a separate pathway.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:english:single-text",
+      "subject": "english",
+      "title": "Single-text analysis",
+      "goal": "Build an evidence-based argument about character, theme or technique.",
+      "article": null,
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:irish:listening",
+      "subject": "irish",
+      "title": "Éisteacht · Numbers and times",
+      "goal": "Train listening comprehension with an actual speaker or authorised recording.",
+      "article": "knowledge.languages.proficiency",
+      "prerequisites": []
+    },
+    {
+      "id": "lc2028:irish:literature",
+      "subject": "irish",
+      "title": "Prós agus filíocht · Literature",
+      "goal": "Practise explaining a literary moment in clear Irish.",
+      "article": null,
+      "prerequisites": []
+    }
+  ],
+  "recallCards": [
+    {
+      "id": "lc2028:maths:linear-equations:recall:1",
+      "front": "What must you do to both sides of an equation?",
+      "back": "Apply the same valid operation.",
+      "topicId": "lc2028:maths:linear-equations",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Linear equations"
+      ]
+    },
+    {
+      "id": "lc2028:maths:linear-equations:recall:2",
+      "front": "How do you check a solution?",
+      "back": "Substitute it into the original equation.",
+      "topicId": "lc2028:maths:linear-equations",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Linear equations"
+      ]
+    },
+    {
+      "id": "lc2028:maths:quadratics:recall:1",
+      "front": "What is the zero-product rule?",
+      "back": "If ab=0 over the reals, a=0 or b=0.",
+      "topicId": "lc2028:maths:quadratics",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Quadratic equations"
+      ]
+    },
+    {
+      "id": "lc2028:maths:quadratics:recall:2",
+      "front": "Why reject a negative length?",
+      "back": "The original context requires positive dimensions.",
+      "topicId": "lc2028:maths:quadratics",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Quadratic equations"
+      ]
+    },
+    {
+      "id": "lc2028:maths:derivatives:recall:1",
+      "front": "Derivative of x⁵?",
+      "back": "5x⁴.",
+      "topicId": "lc2028:maths:derivatives",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Power-rule differentiation"
+      ]
+    },
+    {
+      "id": "lc2028:maths:derivatives:recall:2",
+      "front": "What does a derivative represent on a graph?",
+      "back": "The tangent slope or instantaneous rate of change.",
+      "topicId": "lc2028:maths:derivatives",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Power-rule differentiation"
+      ]
+    },
+    {
+      "id": "lc2028:maths:probability:recall:1",
+      "front": "What does independent mean?",
+      "back": "Knowing one outcome does not change the probability of another.",
+      "topicId": "lc2028:maths:probability",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Independent probability"
+      ]
+    },
+    {
+      "id": "lc2028:maths:probability:recall:2",
+      "front": "Probability of a complement?",
+      "back": "1−P(event).",
+      "topicId": "lc2028:maths:probability",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Independent probability"
+      ]
+    },
+    {
+      "id": "lc2028:maths:trigonometry:recall:1",
+      "front": "What ratio uses opposite and adjacent?",
+      "back": "Tangent.",
+      "topicId": "lc2028:maths:trigonometry",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Right triangles"
+      ]
+    },
+    {
+      "id": "lc2028:maths:trigonometry:recall:2",
+      "front": "Which side is the hypotenuse?",
+      "back": "Opposite the right angle.",
+      "topicId": "lc2028:maths:trigonometry",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Right triangles"
+      ]
+    },
+    {
+      "id": "lc2028:maths:compound-growth:recall:1",
+      "front": "Multiplier for 8% reduction?",
+      "back": "0.92.",
+      "topicId": "lc2028:maths:compound-growth",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Compound growth"
+      ]
+    },
+    {
+      "id": "lc2028:maths:compound-growth:recall:2",
+      "front": "Why are successive percentages multiplicative?",
+      "back": "Each change is based on the updated amount.",
+      "topicId": "lc2028:maths:compound-growth",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Compound growth"
+      ]
+    },
+    {
+      "id": "lc2028:physics:acceleration:recall:1",
+      "front": "SI unit of acceleration?",
+      "back": "m/s².",
+      "topicId": "lc2028:physics:acceleration",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Acceleration"
+      ]
+    },
+    {
+      "id": "lc2028:physics:acceleration:recall:2",
+      "front": "Slope and signed area under a velocity-time graph?",
+      "back": "Acceleration and displacement, respectively.",
+      "topicId": "lc2028:physics:acceleration",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Acceleration"
+      ]
+    },
+    {
+      "id": "lc2028:physics:forces:recall:1",
+      "front": "What does resultant force determine?",
+      "back": "Acceleration for a given mass.",
+      "topicId": "lc2028:physics:forces",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Newton's second law"
+      ]
+    },
+    {
+      "id": "lc2028:physics:forces:recall:2",
+      "front": "Can an object experience balanced forces while moving?",
+      "back": "Yes, if its velocity is constant.",
+      "topicId": "lc2028:physics:forces",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Newton's second law"
+      ]
+    },
+    {
+      "id": "lc2028:physics:waves:recall:1",
+      "front": "Relation between period and frequency?",
+      "back": "T=1/f.",
+      "topicId": "lc2028:physics:waves",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Waves"
+      ]
+    },
+    {
+      "id": "lc2028:physics:waves:recall:2",
+      "front": "Wave equation?",
+      "back": "v=fλ.",
+      "topicId": "lc2028:physics:waves",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Waves"
+      ]
+    },
+    {
+      "id": "lc2028:physics:circuits:recall:1",
+      "front": "Define current.",
+      "back": "Rate of flow of electric charge.",
+      "topicId": "lc2028:physics:circuits",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Ohmic circuits"
+      ]
+    },
+    {
+      "id": "lc2028:physics:circuits:recall:2",
+      "front": "When is V proportional to I for an ohmic conductor?",
+      "back": "At constant temperature and unchanged physical conditions.",
+      "topicId": "lc2028:physics:circuits",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Ohmic circuits"
+      ]
+    },
+    {
+      "id": "lc2028:physics:half-life:recall:1",
+      "front": "Does half-life predict when one nucleus decays?",
+      "back": "No; individual decays are random.",
+      "topicId": "lc2028:physics:half-life",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Radioactive half-life"
+      ]
+    },
+    {
+      "id": "lc2028:physics:half-life:recall:2",
+      "front": "If background count is measured, what is corrected activity?",
+      "back": "Measured count rate minus background, with matching units.",
+      "topicId": "lc2028:physics:half-life",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Radioactive half-life"
+      ]
+    },
+    {
+      "id": "lc2028:physics:investigation:recall:1",
+      "front": "What kind of error is a constant offset?",
+      "back": "Systematic error.",
+      "topicId": "lc2028:physics:investigation",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Fair investigation and uncertainty"
+      ]
+    },
+    {
+      "id": "lc2028:physics:investigation:recall:2",
+      "front": "Does correlation alone establish causation?",
+      "back": "No.",
+      "topicId": "lc2028:physics:investigation",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Fair investigation and uncertainty"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:moles:recall:1",
+      "front": "Relation among amount, mass, molar mass?",
+      "back": "n=m/M.",
+      "topicId": "lc2028:chemistry:moles",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Amount of substance"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:moles:recall:2",
+      "front": "Unit of molar mass usually used in these calculations?",
+      "back": "g/mol.",
+      "topicId": "lc2028:chemistry:moles",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Amount of substance"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:atomic-structure:recall:1",
+      "front": "What determines element identity?",
+      "back": "Number of protons.",
+      "topicId": "lc2028:chemistry:atomic-structure",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Atomic structure"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:atomic-structure:recall:2",
+      "front": "How do isotopes differ?",
+      "back": "Neutron counts, not proton counts.",
+      "topicId": "lc2028:chemistry:atomic-structure",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Atomic structure"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:bonding:recall:1",
+      "front": "What carries charge through molten ionic solids?",
+      "back": "Mobile ions.",
+      "topicId": "lc2028:chemistry:bonding",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Bonding and properties"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:bonding:recall:2",
+      "front": "Why is a material's bonding model useful?",
+      "back": "It explains and predicts properties.",
+      "topicId": "lc2028:chemistry:bonding",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Bonding and properties"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:stoichiometry:recall:1",
+      "front": "What do coefficients indicate?",
+      "back": "Relative numbers of specified particles or moles.",
+      "topicId": "lc2028:chemistry:stoichiometry",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Balanced equations and ratios"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:stoichiometry:recall:2",
+      "front": "Should you alter subscripts to balance an equation?",
+      "back": "No.",
+      "topicId": "lc2028:chemistry:stoichiometry",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Balanced equations and ratios"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:acids:recall:1",
+      "front": "What does strong acid signify?",
+      "back": "Extensive dissociation in water, not necessarily concentrated.",
+      "topicId": "lc2028:chemistry:acids",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "pH and neutralisation"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:acids:recall:2",
+      "front": "One pH unit difference corresponds to what activity ratio?",
+      "back": "Tenfold.",
+      "topicId": "lc2028:chemistry:acids",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "pH and neutralisation"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:rates:recall:1",
+      "front": "What does a catalyst change?",
+      "back": "Reaction pathway and activation barrier.",
+      "topicId": "lc2028:chemistry:rates",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Reaction rates"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:rates:recall:2",
+      "front": "Why are repeats useful?",
+      "back": "Assess random variation and reliability.",
+      "topicId": "lc2028:chemistry:rates",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Reaction rates"
+      ]
+    },
+    {
+      "id": "lc2028:business:stakeholders:recall:1",
+      "front": "What is a stakeholder?",
+      "back": "A person or group affected by or able to affect the business.",
+      "topicId": "lc2028:business:stakeholders",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Stakeholders and conflict"
+      ]
+    },
+    {
+      "id": "lc2028:business:stakeholders:recall:2",
+      "front": "Give one stakeholder conflict.",
+      "back": "Owners may seek profit while customers seek affordable prices.",
+      "topicId": "lc2028:business:stakeholders",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Stakeholders and conflict"
+      ]
+    },
+    {
+      "id": "lc2028:business:enterprise:recall:1",
+      "front": "What is innovation?",
+      "back": "Putting a new or improved approach into use to create value.",
+      "topicId": "lc2028:business:enterprise",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Enterprise and innovation"
+      ]
+    },
+    {
+      "id": "lc2028:business:enterprise:recall:2",
+      "front": "Why test demand?",
+      "back": "Reduce uncertainty and avoid committing resources based only on assumptions.",
+      "topicId": "lc2028:business:enterprise",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Enterprise and innovation"
+      ]
+    },
+    {
+      "id": "lc2028:business:support:recall:1",
+      "front": "LEO stands for?",
+      "back": "Local Enterprise Office.",
+      "topicId": "lc2028:business:support",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Enterprise support in Ireland"
+      ]
+    },
+    {
+      "id": "lc2028:business:support:recall:2",
+      "front": "What must be checked before saying a company qualifies for a support?",
+      "back": "Current eligibility and programme conditions.",
+      "topicId": "lc2028:business:support",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Enterprise support in Ireland"
+      ]
+    },
+    {
+      "id": "lc2028:business:leadership:recall:1",
+      "front": "What is the purpose of feedback in communication?",
+      "back": "Check understanding and adapt.",
+      "topicId": "lc2028:business:leadership",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Leadership and communication"
+      ]
+    },
+    {
+      "id": "lc2028:business:leadership:recall:2",
+      "front": "Name two management activities.",
+      "back": "Planning and organising; monitoring/controlling also valid.",
+      "topicId": "lc2028:business:leadership",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Leadership and communication"
+      ]
+    },
+    {
+      "id": "lc2028:business:break-even:recall:1",
+      "front": "Contribution per unit formula?",
+      "back": "Selling price minus variable cost per unit.",
+      "topicId": "lc2028:business:break-even",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Break-even and contribution"
+      ]
+    },
+    {
+      "id": "lc2028:business:break-even:recall:2",
+      "front": "Why can break-even be misleading?",
+      "back": "It assumes the model's prices and costs hold and that units can be sold.",
+      "topicId": "lc2028:business:break-even",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Break-even and contribution"
+      ]
+    },
+    {
+      "id": "lc2028:business:investigating:recall:1",
+      "front": "Primary vs secondary evidence?",
+      "back": "Primary is collected first-hand for the inquiry; secondary uses existing sources or data.",
+      "topicId": "lc2028:business:investigating",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Evidence-based business investigation"
+      ]
+    },
+    {
+      "id": "lc2028:business:investigating:recall:2",
+      "front": "Why keep a source log?",
+      "back": "Traceability and evaluation.",
+      "topicId": "lc2028:business:investigating",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Evidence-based business investigation"
+      ]
+    },
+    {
+      "id": "lc2028:music:rhythm:recall:1",
+      "front": "What does a dot do to a note value?",
+      "back": "Adds half its original duration.",
+      "topicId": "lc2028:music:rhythm",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Rhythm and metre"
+      ]
+    },
+    {
+      "id": "lc2028:music:rhythm:recall:2",
+      "front": "Typical beat grouping in 6/8?",
+      "back": "Two groups of three quavers.",
+      "topicId": "lc2028:music:rhythm",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Rhythm and metre"
+      ]
+    },
+    {
+      "id": "lc2028:music:intervals:recall:1",
+      "front": "Major third semitones?",
+      "back": "4.",
+      "topicId": "lc2028:music:intervals",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Intervals"
+      ]
+    },
+    {
+      "id": "lc2028:music:intervals:recall:2",
+      "front": "Why count note letters before naming an interval?",
+      "back": "To identify its interval number independent of enharmonic spelling.",
+      "topicId": "lc2028:music:intervals",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Intervals"
+      ]
+    },
+    {
+      "id": "lc2028:music:harmony:recall:1",
+      "front": "Notes of C major tonic triad?",
+      "back": "C, E, G.",
+      "topicId": "lc2028:music:harmony",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Primary triads"
+      ]
+    },
+    {
+      "id": "lc2028:music:harmony:recall:2",
+      "front": "What does V–I generally imply?",
+      "back": "Dominant to tonic resolution.",
+      "topicId": "lc2028:music:harmony",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Primary triads"
+      ]
+    },
+    {
+      "id": "lc2028:music:listening-analysis:recall:1",
+      "front": "Texture with one melodic line and chord accompaniment?",
+      "back": "Melody-dominated homophony.",
+      "topicId": "lc2028:music:listening-analysis",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Musical evidence and listening"
+      ]
+    },
+    {
+      "id": "lc2028:music:listening-analysis:recall:2",
+      "front": "What is timbre?",
+      "back": "Tone colour/quality of a sound.",
+      "topicId": "lc2028:music:listening-analysis",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Musical evidence and listening"
+      ]
+    },
+    {
+      "id": "lc2028:english:comprehension:recall:1",
+      "front": "What follows a quotation in analysis?",
+      "back": "A reasoned explanation tied to the question.",
+      "topicId": "lc2028:english:comprehension",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Reading for purpose and effect"
+      ]
+    },
+    {
+      "id": "lc2028:english:comprehension:recall:2",
+      "front": "Why use short quotation fragments?",
+      "back": "Precision and relevance rather than copying whole sections.",
+      "topicId": "lc2028:english:comprehension",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Reading for purpose and effect"
+      ]
+    },
+    {
+      "id": "lc2028:english:composition:recall:1",
+      "front": "Name three planning decisions before writing.",
+      "back": "Audience, purpose, genre/structure.",
+      "topicId": "lc2028:english:composition",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Writing for audience"
+      ]
+    },
+    {
+      "id": "lc2028:english:composition:recall:2",
+      "front": "What is a counterargument?",
+      "back": "A plausible objection acknowledged and addressed with reasoning.",
+      "topicId": "lc2028:english:composition",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Writing for audience"
+      ]
+    },
+    {
+      "id": "lc2028:english:comparison:recall:1",
+      "front": "What distinguishes comparison from summary?",
+      "back": "Explains a relationship and its significance.",
+      "topicId": "lc2028:english:comparison",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Compare, don't summarise"
+      ]
+    },
+    {
+      "id": "lc2028:english:comparison:recall:2",
+      "front": "What governs your comparative mode?",
+      "back": "The actual prescribed mode and question; verify with the teacher/list.",
+      "topicId": "lc2028:english:comparison",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Compare, don't summarise"
+      ]
+    },
+    {
+      "id": "lc2028:english:poetry:recall:1",
+      "front": "What supports a good interpretation?",
+      "back": "Relevant textual evidence and explanation.",
+      "topicId": "lc2028:english:poetry",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Unseen poetry"
+      ]
+    },
+    {
+      "id": "lc2028:english:poetry:recall:2",
+      "front": "What is a tonal shift?",
+      "back": "A change in the speaker's attitude or mood communicated through the text.",
+      "topicId": "lc2028:english:poetry",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Unseen poetry"
+      ]
+    },
+    {
+      "id": "lc2028:irish:oral-personal:recall:1",
+      "front": "Cad a dhéanann tú?",
+      "back": "What do you do?",
+      "topicId": "lc2028:irish:oral-personal",
+      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "An saol laethúil · Daily life"
+      ]
+    },
+    {
+      "id": "lc2028:irish:oral-personal:recall:2",
+      "front": "Cén fáth?",
+      "back": "Why?",
+      "topicId": "lc2028:irish:oral-personal",
+      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "An saol laethúil · Daily life"
+      ]
+    },
+    {
+      "id": "lc2028:irish:past-tense:recall:1",
+      "front": "Past tense of téigh (go)?",
+      "back": "Chuaigh.",
+      "topicId": "lc2028:irish:past-tense",
+      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "An aimsir chaite · Past tense"
+      ]
+    },
+    {
+      "id": "lc2028:irish:past-tense:recall:2",
+      "front": "What does aréir mean?",
+      "back": "Last night.",
+      "topicId": "lc2028:irish:past-tense",
+      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "An aimsir chaite · Past tense"
+      ]
+    },
+    {
+      "id": "lc2028:irish:reading:recall:1",
+      "front": "Cathain?",
+      "back": "When?",
+      "topicId": "lc2028:irish:reading",
+      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Léamhthuiscint · Reading comprehension"
+      ]
+    },
+    {
+      "id": "lc2028:irish:reading:recall:2",
+      "front": "Cá?",
+      "back": "Where?",
+      "topicId": "lc2028:irish:reading",
+      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Léamhthuiscint · Reading comprehension"
+      ]
+    },
+    {
+      "id": "lc2028:irish:functional-writing:recall:1",
+      "front": "An bhfuil tú saor?",
+      "back": "Are you free?",
+      "topicId": "lc2028:irish:functional-writing",
+      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Teachtaireacht · A short message"
+      ]
+    },
+    {
+      "id": "lc2028:irish:functional-writing:recall:2",
+      "front": "Tar éis na scoile?",
+      "back": "After school.",
+      "topicId": "lc2028:irish:functional-writing",
+      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Teachtaireacht · A short message"
+      ]
+    },
+    {
+      "id": "lc2028:maths:integration:recall:1",
+      "front": "Derivative of antiderivative?",
+      "back": "Original function.",
+      "topicId": "lc2028:maths:integration",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Integrals and area"
+      ]
+    },
+    {
+      "id": "lc2028:maths:integration:recall:2",
+      "front": "Why can a definite integral be negative?",
+      "back": "It measures signed area.",
+      "topicId": "lc2028:maths:integration",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Integrals and area"
+      ]
+    },
+    {
+      "id": "lc2028:maths:complex-numbers:recall:1",
+      "front": "What is i²?",
+      "back": "−1.",
+      "topicId": "lc2028:maths:complex-numbers",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Complex number arithmetic"
+      ]
+    },
+    {
+      "id": "lc2028:maths:complex-numbers:recall:2",
+      "front": "Conjugate of a+bi?",
+      "back": "a−bi.",
+      "topicId": "lc2028:maths:complex-numbers",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Complex number arithmetic"
+      ]
+    },
+    {
+      "id": "lc2028:physics:energy:recall:1",
+      "front": "SI unit of work and energy?",
+      "back": "Joule (J).",
+      "topicId": "lc2028:physics:energy",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Work, power and energy"
+      ]
+    },
+    {
+      "id": "lc2028:physics:energy:recall:2",
+      "front": "Power relationship to time?",
+      "back": "Energy transferred divided by elapsed time.",
+      "topicId": "lc2028:physics:energy",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Work, power and energy"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:materials:recall:1",
+      "front": "What is a lifecycle perspective?",
+      "back": "Evaluation across extraction, production, transport, use and disposal.",
+      "topicId": "lc2028:chemistry:materials",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Material choices and sustainability"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:materials:recall:2",
+      "front": "Why avoid universal 'greenest material' claims?",
+      "back": "Actual usage and system boundaries change results.",
+      "topicId": "lc2028:chemistry:materials",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Material choices and sustainability"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:investigation:recall:1",
+      "front": "What is an independent variable?",
+      "back": "The variable deliberately changed or selected.",
+      "topicId": "lc2028:chemistry:investigation",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Measurement and controls"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:investigation:recall:2",
+      "front": "Why not invent missing observations?",
+      "back": "It invalidates evidence and scientific conclusions.",
+      "topicId": "lc2028:chemistry:investigation",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Measurement and controls"
+      ]
+    },
+    {
+      "id": "lc2028:music:performing:recall:1",
+      "front": "What does a metronome measure or provide?",
+      "back": "Steady beat/tempo reference.",
+      "topicId": "lc2028:music:performing",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Independent performance practice"
+      ]
+    },
+    {
+      "id": "lc2028:music:performing:recall:2",
+      "front": "Why practise complete phrases after a small segment?",
+      "back": "To test transitions and contextual control.",
+      "topicId": "lc2028:music:performing",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Independent performance practice"
+      ]
+    },
+    {
+      "id": "lc2028:music:elective-plan:recall:1",
+      "front": "How much extra weighting is the HL elective?",
+      "back": "25%.",
+      "topicId": "lc2028:music:elective-plan",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "HL elective planning"
+      ]
+    },
+    {
+      "id": "lc2028:music:elective-plan:recall:2",
+      "front": "Where are exact elective requirements found?",
+      "back": "The applicable official syllabus and teacher/SEC guidance.",
+      "topicId": "lc2028:music:elective-plan",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "HL elective planning"
+      ]
+    },
+    {
+      "id": "lc2028:english:single-text:recall:1",
+      "front": "What is a useful basis for a claim about a literary character?",
+      "back": "Accurate textual evidence of action, dialogue or presentation.",
+      "topicId": "lc2028:english:single-text",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Single-text analysis"
+      ]
+    },
+    {
+      "id": "lc2028:english:single-text:recall:2",
+      "front": "Why is a prepared essay risky?",
+      "back": "It may not respond to the specific question.",
+      "topicId": "lc2028:english:single-text",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Single-text analysis"
+      ]
+    },
+    {
+      "id": "lc2028:irish:listening:recall:1",
+      "front": "Ag a hocht a chlog?",
+      "back": "At eight o'clock.",
+      "topicId": "lc2028:irish:listening",
+      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Éisteacht · Numbers and times"
+      ]
+    },
+    {
+      "id": "lc2028:irish:listening:recall:2",
+      "front": "Cá mhéad?",
+      "back": "How many/how much?",
+      "topicId": "lc2028:irish:listening",
+      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Éisteacht · Numbers and times"
+      ]
+    },
+    {
+      "id": "lc2028:irish:literature:recall:1",
+      "front": "Cad is téama ann?",
+      "back": "What is a theme?",
+      "topicId": "lc2028:irish:literature",
+      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Prós agus filíocht · Literature"
+      ]
+    },
+    {
+      "id": "lc2028:irish:literature:recall:2",
+      "front": "Léiríonn sé seo…",
+      "back": "This shows…",
+      "topicId": "lc2028:irish:literature",
+      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Prós agus filíocht · Literature"
+      ]
+    }
+  ]
+}

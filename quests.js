@@ -2,6 +2,9 @@
   const root=document.getElementById('quests');
   const get=id=>document.getElementById('q'+id);
   const dialog=root.querySelector('dialog'), input=dialog.querySelector('input');
+  const editorHeader=document.createElement('header');editorHeader.className='quest-editor-header';
+  const editorHeading=dialog.querySelector('h2'),editorDone=document.createElement('button');editorDone.type='button';editorDone.textContent='Close';editorDone.onclick=()=>dialog.close();
+  editorHeading.before(editorHeader);editorHeader.append(editorHeading,editorDone);
   const routine=['Wake up and hygiene','Stretching','Study','Running','Chess practice','Dailies','Reading','Creative practice','Prepare for tomorrow'];
   const defaults=['Chess puzzles','Wordle','RNGdle','Microsoft Rewards','AniList','Discord channel change'];
   const training=['Rest day','Easy run or walk','Recovery walk','Aerobic practice','Recovery walk','Easy run or walk','Longer easy walk or run'];
@@ -56,16 +59,58 @@
       data.records[crypto.randomUUID()]=entry;
       save();
     },
-    select(next){document.getElementById("pEdit")?.close();record.close();dialog.close();key=next;founder=false;ready=next===guestKey;data={history:{},custom:{}};read();day=today();view=day;window.selectStudyAccount?.(next);refresh()},
+    select(next){document.getElementById("pEdit")?.close();record.close();practiceDialog.close();dialog.close();key=next;loadFocus();founder=false;ready=next===guestKey;data={history:{},custom:{}};read();day=today();view=day;window.selectStudyAccount?.(next);refresh()},
     reload(){read();refresh();edit()}
   };
   let view=day;
   const dateAt=n=>new Date(Date.parse(view)-n*86400000);
   const dateKey=n=>dateAt(n).toISOString().slice(0,10);
   const group=()=>daily?'Dailies':'Schedule';
+  const focusButton=document.createElement('button');focusButton.type='button';focusButton.id='qFocus';focusButton.textContent='Hide done';focusButton.setAttribute('aria-pressed','false');
+  get('Edit').before(focusButton);let focusOnly=false;
+  function loadFocus(){try{focusOnly=localStorage.getItem(key+':focus-v1')==='true'}catch{focusOnly=false}}
+  loadFocus();
+  focusButton.onclick=()=>{focusOnly=!focusOnly;try{localStorage.setItem(key+':focus-v1',String(focusOnly))}catch{}render()};
+
   const id=name=>name.toLowerCase();
   const unique=items=>items.filter((n,i)=>items.findIndex(v=>id(v)===id(n))===i);
-  const config=(g,n)=>data.questPrefs?.[g]?.[id(n)]||{};
+  const own=(o,k)=>o&&Object.hasOwn(o,k)?o[k]:undefined;
+  const config=(g,n)=>own(data.questPrefs?.[g],id(n))||{};
+  // Private targets use the existing account-scoped quest save and never enter public profiles.
+  const targetKinds={handbook:'Handbook',encyclopedia:'Encyclopedia',recall:'Recall',academics:'Academics',minigames:'Minigames'};
+  const validRef=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9/_.:-]{0,100}$/i.test(v)&&!v.split('/').some(k=>['__proto__','constructor','prototype'].includes(k));
+  function targetConfig(c){
+    const value=Number(c.targetValue);
+    return Number.isFinite(value)&&value>0&&value<=1000000000&&typeof c.targetUnit==='string'&&c.targetUnit.trim()
+      ?{value,unit:c.targetUnit.trim().slice(0,24)}:null;
+  }
+  function plannedTarget(g,n){return view<day?own(data.questPractice?.[view]?.[g],id(n))?.target:targetConfig(config(g,n))}
+  function practiceEntry(g,n){return own(data.questPractice?.[view]?.[g],id(n))}
+  function snapshotTarget(g,n,value,logged){
+    const target=targetConfig(config(g,n));
+    if(!target)return false;
+    data.questPractice??={};data.questPractice[day]??={};data.questPractice[day][g]??={};
+    const old=own(data.questPractice[day][g],id(n));
+    const next={target,value:Math.max(0,Math.min(1000000000,Number(value)||0)),logged:logged??old?.logged??false};
+    if(JSON.stringify(old)===JSON.stringify(next))return false;
+    Object.defineProperty(data.questPractice[day][g],id(n),{value:next,enumerable:true,writable:true,configurable:true});
+    return true;
+  }
+  function openPractice(g,n){
+    const cfg=config(g,n),kind=cfg.practiceKind,ref=cfg.practiceRef;
+    if(!Object.hasOwn(targetKinds,kind))return;
+    if(typeof window.ucMasterOpen==='function'&&window.ucMasterOpen(kind,validRef(ref)?ref:undefined)!==false)return;
+    if(window.ucAchievementRelease&&!window.ucAchievementRelease.canConnect(location)){
+      const paths={encyclopedia:'knowledge',handbook:'knowledge',recall:'recall',academics:'academics',minigames:'games'};
+      const link=new URL('master/'+paths[kind]+'/index.html',document.baseURI);
+      if(kind==='handbook'||kind==='encyclopedia'){link.searchParams.set('mode',kind);if(validRef(ref))link.searchParams.set(kind==='handbook'?'achievement':'entry',ref)}
+      else if(validRef(ref))link.searchParams.set(kind==='academics'?'topic':kind==='minigames'?'game':'article',ref);
+      location.assign(link.href);return;
+    }
+    const methods={handbook:'openHandbook',encyclopedia:'openLibrary',recall:'openLibrary',academics:'openStudy',minigames:'openMinigames'};
+    if(kind==='handbook'&&validRef(ref)&&ref.includes('/'))window.openHandbook?.(...ref.split('/').slice(0,2));
+    else window[methods[kind]]?.();
+  }
   function allNames(g){
     return unique(g==='Dailies'?[...(founder?defaults:[]),...(data.custom.Dailies||[])]:[...(founder?routine:[]),...['Schedule','School','Weekend','Minimal'].flatMap(k=>data.custom[k]||[])]).filter(n=>!config(g,n).deleted);
   }
@@ -101,9 +146,25 @@
     if(ready&&live&&(current.Schedule.length||current.Dailies.length||data.plans?.[day])&&JSON.stringify(data.plans?.[day])!==JSON.stringify(current)){
       data.plans??={};data.plans[day]=current;save();
     }
+    if(live&&ready){
+      let changed=false;
+      for(const g of ['Schedule','Dailies'])for(const n of current[g])if(n!=='Dailies'){
+        const existing=own(data.questPractice?.[day]?.[g],id(n));
+        const configured=targetConfig(config(g,n));
+        if(configured){
+          changed=snapshotTarget(g,n,existing?.value??0)||changed;
+          if(existing?.logged){
+            const checked=new Set(data.history[day]),complete=existing.value>=configured.value;
+            if(complete!==checked.has(id(n))){if(complete)checked.add(id(n));else checked.delete(id(n));data.history[day]=[...checked];changed=true}
+          }
+        }
+      }
+      if(changed)save();
+    }
     const completed=current.Dailies.filter(n=>done(n)).length;
     const complete=n=>n==='Dailies'?completed===current.Dailies.length:done(n);
     const count=current.Schedule.filter(complete).length;
+    focusButton.hidden=!live;focusButton.textContent=focusOnly?'Show all':'Hide done';focusButton.setAttribute('aria-pressed',String(focusOnly));
     get('Edit').disabled=!live||!ready;
     get('EditDailies').disabled=!live||!ready;
     get('Calendar').value=view;
@@ -121,7 +182,9 @@
   function renderList(items,isDaily,live,current,completed){
     const list=isDaily?get('DailyList'):get('List'), taskGroup=isDaily?'Dailies':'Schedule';
     list.replaceChildren();
-    if(!items.length){const empty=document.createElement('p');empty.className='dash-empty';empty.textContent=live?'No quests scheduled. Edit to add your own.':'No quests recorded.';list.append(empty)}
+    const hasPlan=items.length>0;
+    if(focusOnly&&live)items=items.filter(n=>n==='Dailies'&&!isDaily?completed!==current.Dailies.length:!done(n));
+    if(!items.length){const empty=document.createElement('p');empty.className='dash-empty';empty.textContent=live&&focusOnly&&hasPlan?'All quests on this list complete. Show all to review.':live?'No quests scheduled. Edit to add your own.':'No quests recorded.';list.append(empty)}
     items.forEach((name,index)=>{
       const row=document.createElement('button');
       row.type='button';row.className=isDaily?'task daily':'task';
@@ -131,8 +194,17 @@
       row.disabled=!live||!ready;
       row.innerHTML='<i aria-hidden="true"></i><span></span>';
       const label=row.querySelector('span');label.className='dash-task-label';
-      label.textContent=taskLabel(taskGroup,name);
+      const nameText=document.createElement('span');nameText.className='quest-name';nameText.textContent=taskLabel(taskGroup,name);label.append(nameText);
       const hint=bundle?completed+' / '+current.Dailies.length+' complete':taskHint(taskGroup,name);
+      const target=plannedTarget(taskGroup,name),progress=practiceEntry(taskGroup,name);
+      if(target&&live&&ready)row.setAttribute('aria-haspopup','dialog');
+      if(target){
+        const value=Number(progress?.value)||0;
+        const meter=document.createElement('span');meter.className='quest-target-line';
+        const text=document.createElement('span');text.className='quest-target-text';text.textContent=value.toLocaleString('en-IE')+' / '+Number(target.value).toLocaleString('en-IE')+' '+target.unit;meter.append(text);
+        const bar=document.createElement('span');bar.className='quest-target-bar';
+        const fill=document.createElement('span');fill.style.width=Math.max(0,Math.min(100,100*value/target.value))+'%';bar.append(fill);meter.append(bar);label.append(meter);
+      }
       if(founder&&name==='Anki'){
         const deck=document.createElement('span');deck.className='decks';
         for(const title of decks){const item=document.createElement('span');item.textContent=title;deck.append(item)}
@@ -154,7 +226,7 @@
         const result=data.results?.[view+':'+id(name)];
         if(result){const line=document.createElement('span');line.className='detail';line.textContent=result;label.append(line)}
         row.insertAdjacentHTML('beforeend','<strong class="dash-streak-number">'+icon(flame,15)+streak+'</strong>');
-        row.setAttribute('aria-label',name+', '+streak+' day streak');
+        row.setAttribute('aria-label',name+', '+streak+' day streak'+(target?', '+(Number(progress?.value)||0)+' of '+target.value+' '+target.unit:''));
       }
       if(bundle){
         row.disabled=false;row.classList.add('dash-bundle');row.removeAttribute('role');row.removeAttribute('aria-checked');
@@ -163,19 +235,45 @@
         row.onclick=()=>document.getElementById('dStreakPanel').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
       }else row.onclick=()=>{
         if(today()!==day||view!==day){refresh();return}
+        if(target){openTarget(taskGroup,name);return}
         const checked=new Set(data.history[day]);
         if(checked.has(id(name)))checked.delete(id(name));else checked.add(id(name));
         data.history[day]=[...checked];
-        save();render();const item=list.children[index];(item?.querySelector('button')||item)?.focus({preventScroll:true});
+        save();render();const item=list.children[index];(item?.querySelector('button')||item||focusButton)?.focus({preventScroll:true});
       };
-      if(isDaily&&live&&ready){
-        const wrap=document.createElement('div'),edit=document.createElement('button');
-        wrap.className='dailyWrap';edit.className='recordButton';edit.type='button';
-        edit.textContent='Edit';edit.setAttribute('aria-label','Edit streak and result for '+name);
-        edit.onclick=()=>openRecord(name);wrap.append(row,edit);list.append(wrap);
+      const cfg=config(taskGroup,name),linked=Object.hasOwn(targetKinds,cfg.practiceKind);
+      if((isDaily&&live&&ready)||linked||target){
+        const wrap=document.createElement('div'),actions=document.createElement('div');
+        wrap.className=isDaily?'dailyWrap quest-linked':'quest-linked';actions.className='quest-link-actions';
+        wrap.append(row,actions);
+        const action=(title,aria,handler)=>{const b=document.createElement('button');b.type='button';b.className='recordButton';b.textContent=title;b.setAttribute('aria-label',aria);b.onclick=handler;actions.append(b)};
+        if(target&&live&&ready)action('Log progress','Log progress for '+name,()=>openTarget(taskGroup,name));
+        if(linked)action('Open '+targetKinds[cfg.practiceKind],'Open '+targetKinds[cfg.practiceKind]+' for '+name,()=>openPractice(taskGroup,name));
+        if(isDaily&&live&&ready)action('Edit','Edit streak and result for '+name,()=>openRecord(name));
+        if(!actions.childElementCount)actions.remove();
+        list.append(wrap);
       }else list.append(row);
     });
   }
+  const practiceDialog=document.createElement('dialog');practiceDialog.id='questPracticeDialog';practiceDialog.setAttribute('aria-labelledby','questPracticeTitle');
+  practiceDialog.innerHTML='<form><h2 id="questPracticeTitle">Log practice</h2><p id="questPracticeHint"></p><label>Actual amount<input type="number" min="0" max="1000000000" step="any" required inputmode="decimal"></label><p class="quest-private">Reaching the target completes this quest. Results are private account practice data.</p><div class="quest-link-actions"><button type="submit">Save progress</button><button type="button" class="quest-cancel">Cancel</button></div></form>';
+  root.append(practiceDialog);const practiceInput=practiceDialog.querySelector('input');let practiceSelection;
+  function openTarget(g,n){
+    const t=targetConfig(config(g,n));if(!ready||view!==day||!t)return;
+    practiceSelection={g,n,day,key};practiceDialog.querySelector('h2').textContent=taskLabel(g,n);
+    practiceDialog.querySelector('#questPracticeHint').textContent='Today’s target: '+t.value+' '+t.unit;
+    practiceInput.value=String(own(data.questPractice?.[day]?.[g],id(n))?.value??0);practiceDialog.showModal();practiceInput.focus();practiceInput.select();
+  }
+  practiceDialog.querySelector('.quest-cancel').onclick=()=>practiceDialog.close();
+  practiceDialog.querySelector('form').onsubmit=e=>{
+    e.preventDefault();const p=practiceSelection;
+    if(!p||p.day!==today()||p.key!==key||!ready||view!==day){practiceDialog.close();refresh();return}
+    const t=targetConfig(config(p.g,p.n)),value=practiceInput.valueAsNumber;
+    if(!t||!Number.isFinite(value)||value<0||value>1000000000)return;
+    snapshotTarget(p.g,p.n,value,true);
+    const checked=new Set(data.history[day]);if(value>=t.value)checked.add(id(p.n));else checked.delete(id(p.n));
+    data.history[day]=[...checked];save();practiceDialog.close();render();
+  };
   const record=document.getElementById('record');
   const [amount,score]=record.querySelectorAll('input');
   let selected;
@@ -207,9 +305,9 @@
     entry.dataset.remaining=notice?String(missing.length):'';
   }
   setInterval(remind,30000);remind();
-  window.addEventListener('popstate',()=>record.close());
+  window.addEventListener('popstate',()=>{record.close();practiceDialog.close()});
   function refresh(){
-    if(day!==today()){day=today();view=day;record.close();dialog.close();document.getElementById('dWorkspace').scrollTop=0}
+    if(day!==today()){day=today();view=day;record.close();practiceDialog.close();dialog.close();document.getElementById('dWorkspace').scrollTop=0}
     render();
     window.updateProfile?.();
   }
@@ -229,13 +327,30 @@
       details.placeholder='Default: '+(taskHint(g,name)||'No objective');
       const specific=field("Today's objective (optional)",data.questObjectives?.[day]?.[g]?.[id(name)]||'',150);
       specific.placeholder='Override for today only';
+      const targetRow=make('div');targetRow.className='quest-target-fields';
+      const targetLabel=document.createElement('label');targetLabel.textContent='Target amount (optional)';
+      const amount=document.createElement('input');amount.type='number';amount.min='0.001';amount.max='1000000000';amount.step='any';amount.value=c.targetValue||'';amount.inputMode='decimal';targetLabel.append(amount);
+      const unitLabel=document.createElement('label');unitLabel.textContent='Unit';
+      const unit=document.createElement('input');unit.value=c.targetUnit||'';unit.maxLength=24;unit.placeholder='questions, pages, minutes…';unitLabel.append(unit);targetRow.append(targetLabel,unitLabel);
+      const practiceLabel=make('label','Linked learning activity (optional)'),kind=document.createElement('select');
+      kind.append(new Option('No link',''),...Object.entries(targetKinds).map(([v,t])=>new Option(t,v)));kind.value=c.practiceKind||'';practiceLabel.append(kind);
+      const ref=field('Topic, guide or activity ID (optional)',c.practiceRef||'',101);ref.placeholder='e.g. physical/p-run5';
+      for(const field of [amount,unit,ref,kind])field.addEventListener('input',()=>{amount.setCustomValidity('');unit.setCustomValidity('');ref.setCustomValidity('')});
+      const note=make('small','Log actual amounts to complete a target. Links open a learning activity without auto-completing the quest. Target edits apply to today and later.');note.className='quest-private';
       const weekdays=make('div');weekdays.className='quest-days';
       const checks=[1,2,3,4,5,6,0].map((d,i)=>{const l=document.createElement('label'),n=document.createElement('input');n.type='checkbox';n.checked=!c.days||c.days.includes(d);l.append(n,['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]);weekdays.append(l);return [d,n]});
       const actions=make('div');actions.className='quest-actions';
       const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;actions.append(b);b.onclick=fn;return b};
-      button('Save',()=>{const label=title.value.trim();if(!label)return title.focus();data.questObjectives??={};data.questObjectives[day]??={};data.questObjectives[day][g]??={};
+      button('Save',()=>{const label=title.value.trim();if(!label)return title.focus();
+        const targetValue=amount.value===''?null:amount.valueAsNumber,targetUnit=unit.value.trim(),practiceRef=ref.value.trim();
+        amount.setCustomValidity(!Number.isFinite(targetValue)&&targetValue!==null?'Enter a valid amount.':'');
+        const existing=own(data.questPractice?.[day]?.[g],id(name));
+        unit.setCustomValidity(targetValue!==null&&!targetUnit?'Enter a unit.':targetValue!==null&&existing?.logged&&existing.target.unit!==targetUnit?'Today’s result is logged in '+existing.target.unit+'. Use a new quest for a different unit, or edit tomorrow.':'');
+        ref.setCustomValidity(practiceRef&&(!kind.value||!validRef(practiceRef))?'Use a learning activity and a valid ID.':'');
+        if(!amount.reportValidity()||!unit.reportValidity()||!ref.reportValidity())return;
+        data.questObjectives??={};data.questObjectives[day]??={};data.questObjectives[day][g]??={};
         Object.defineProperty(data.questObjectives[day][g],id(name),{value:specific.value.trim(),enumerable:true,configurable:true,writable:true});
-        changeConfig(g,name,{label,details:details.value.trim(),days:checks.filter(([,n])=>n.checked).map(([d])=>d)});edit()});
+        changeConfig(g,name,{label,details:details.value.trim(),days:checks.filter(([,n])=>n.checked).map(([d])=>d),targetValue,targetUnit,practiceKind:kind.value,practiceRef});edit()});
       button(c.paused?'Resume':'Pause',()=>{changeConfig(g,name,{paused:!c.paused});edit()});
       button(c.archived?'Restore':'Archive',()=>{changeConfig(g,name,{archived:!c.archived});edit()});
       button('Delete',()=>{if(confirm('Remove '+taskLabel(g,name)+' from your routine? Past activity is retained.')){changeConfig(g,name,{deleted:true});edit()}});

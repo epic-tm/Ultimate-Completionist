@@ -1,0 +1,11 @@
+# Local development artefacts and secrets (never commit these).
+node_modules/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+/test-*.png
+/test-output/
+/tests/harness.html
+/tests/master/atlas.html

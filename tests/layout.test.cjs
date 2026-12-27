@@ -22,7 +22,7 @@ function assertGeometry(nodes,layout){
    const q=pts[j];assert(Math.abs(p.x-q.x)>=layout.cardW||Math.abs(p.y-q.y)>=(p.h+q.h)/2,'No card overlap');
   }
  }
- for(const n of nodes){const p=layout.positions.get(n.id);assert.equal(p.lane.skill,n.skill);assert.equal(p.lane.discipline,n.discipline||'General');for(const id of n.links||[]){const parent=layout.positions.get(id);if(parent?.lane.skill===p.lane.skill)assert(parent.c<p.c,'Progression links advance left to right')}}
+ for(const n of nodes){const p=layout.positions.get(n.id);assert.equal(p.lane.skill,n.skill);assert.equal(p.lane.discipline,n.discipline||'General');if(p.primary){const parent=layout.positions.get(p.primary);assert(parent&&parent.c<p.c,'Primary progression advances left to right');assert(n.links.includes(p.primary));}}
 }
 let tested=0;
 for(const d of catalogue.domains)for(const mode of ['compact','expanded'])for(const width of [390,1440]){

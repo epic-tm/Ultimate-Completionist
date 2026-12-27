@@ -77,6 +77,19 @@
         }
       }
     }
+    // Each date / group / quest practice record merges independently; no private
+    // target data is copied into profile progress, and no existing field is reset.
+    for(const [date,groups] of Object.entries(local.questPractice||{})){
+      if(!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(date))continue;
+      for(const group of ['Schedule','Dailies']){
+        for(const [name,value] of Object.entries(groups?.[group]||{})){
+          if(equal(base.questPractice?.[date]?.[group]?.[name],value))continue;
+          if(!value||typeof value!=='object'||!Number.isFinite(value.value)||value.value<0||value.value>1000000000||!Number.isFinite(value.target?.value)||value.target.value<=0||value.target.value>1000000000||typeof value.target.unit!=='string'||value.target.unit.length>24)continue;
+          out.questPractice??={};out.questPractice[date]??={};out.questPractice[date][group]??={};
+          Object.defineProperty(out.questPractice[date][group],name,{value:{target:{value:value.target.value,unit:value.target.unit},value:value.value,...(typeof value.logged==='boolean'?{logged:value.logged}:{})},enumerable:true,writable:true,configurable:true});
+        }
+      }
+    }
     return out;
   }
   let reported='';

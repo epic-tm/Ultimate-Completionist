@@ -8,7 +8,14 @@ if(localReview){
   window.ucFounderAccess=()=>true; // compatibility only in review fixture
   window.ucLegacyArchiveVisible=()=>false;
   window.questStore={snapshot:()=>({records:{}}),today:()=>new Intl.DateTimeFormat('sv-SE').format(new Date())};
-  window.returnToMenu=()=>location.assign('index.html');
-  window.openHandbook=(domain,id)=>location.assign('knowledge/index.html?mode=handbook&achievement='+encodeURIComponent(domain+'/'+id));
-  const frame=document.getElementById('achievement-atlas');frame.hidden=false;frame.src='../achievements-v2.html?master-review=1';
+  // Resolve against the parent's route at initialization, not the iframe's
+  // incumbent document when it invokes a parent callback.
+  const reviewBase=new URL('./',window.location.href);
+  window.returnToMenu=()=>window.location.assign(new URL('index.html',reviewBase).href);
+  window.openHandbook=(domain,id)=>{const target=new URL('knowledge/index.html',reviewBase);target.searchParams.set('mode','handbook');target.searchParams.set('achievement',domain+'/'+id);window.location.assign(target.href)};
+
+  const frame=document.getElementById('achievement-atlas');frame.hidden=false;const target=new URLSearchParams(location.search).get('achievement');
+  const url=new URL('../achievements-v2.html?master-review=1',location.href);
+  if(/^(physical|mental|intellectual|creative|technical|practical|communication|convergence)\/[a-z0-9-]{1,80}$/.test(target||''))url.searchParams.set('achievement',target);
+  frame.src=url.href;
 }else document.getElementById('blocked').hidden=false;

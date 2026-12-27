@@ -1,0 +1,119 @@
+name: Master platform integrated review
+on:
+  push:
+    branches: ['review/master-platform-2026-12-28']
+  pull_request:
+    paths:
+      - 'master/**'
+      - 'tests/master-*'
+      - 'achievement-*.js'
+      - 'achievement-*.css'
+      - 'achievements-v2.html'
+      - 'review/master-community.sql'
+      - 'tools/serve-master-review.py'
+      - '.github/workflows/master-platform-review.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node tests/catalogue.test.cjs
+          node tests/access-transition.test.cjs
+          node tests/layout.test.cjs
+          node tests/master-achievement.test.cjs
+          node tests/candidate-guide-map.test.mjs "$PWD/master/knowledge/content.js"
+          node master/knowledge/test-content.mjs
+          node --test master/recall/tests/core.test.mjs
+          node --test master/games/tests/engine.test.js
+          node master/academics/tests/learning.test.cjs
+          node tests/master-profile.test.cjs
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1 axe-core@4.14.1
+      - run: npx playwright install --with-deps chromium
+      - run: python -m pip install playwright==1.51.0
+      - name: Configure browser and evidence paths
+        run: |
+          echo "CHROMIUM_PATH=$(node -e 'console.log(require("playwright").chromium.executablePath())')" >> "$GITHUB_ENV"
+          echo "CHROMIUM=$(node -e 'console.log(require("playwright").chromium.executablePath())')" >> "$GITHUB_ENV"
+          echo "UC_CHROMIUM=$(node -e 'console.log(require("playwright").chromium.executablePath())')" >> "$GITHUB_ENV"
+          echo "UC_AXE_JS=$PWD/node_modules/axe-core/axe.min.js" >> "$GITHUB_ENV"
+          echo "UC_AXE=$PWD/node_modules/axe-core/axe.min.js" >> "$GITHUB_ENV"
+          echo "AXE_CORE=$PWD/node_modules/axe-core/axe.min.js" >> "$GITHUB_ENV"
+          echo "UC_SCREENSHOT_DIR=$PWD/test-output/atlas" >> "$GITHUB_ENV"
+          echo "UC_KNOWLEDGE_SCREENSHOTS=$PWD/test-output/knowledge" >> "$GITHUB_ENV"
+          echo "UC_RECALL_SHOTS=$PWD/test-output/recall" >> "$GITHUB_ENV"
+          echo "SCREENSHOT_DIR=$PWD/test-output/games" >> "$GITHUB_ENV"
+          echo "AC_SCREENSHOTS=$PWD/test-output/academics" >> "$GITHUB_ENV"
+          echo "UC_PROFILE_SCREENSHOTS=$PWD/test-output/profile" >> "$GITHUB_ENV"
+          mkdir -p test-output/{atlas,knowledge,recall,games,academics,profile}
+      - name: Review hub, paths and achievement regression
+        run: |
+          node tests/master-hub.test.cjs
+          node tests/master-trails.test.cjs
+          node tests/browser.test.cjs
+          node tests/master-achievement.browser.cjs
+      - name: Library, Recall and play
+        run: |
+          python master/knowledge/test-browser.py
+          python master/knowledge/test-accessibility.py
+          python master/recall/tests/browser_test.py
+          node master/games/tests/browser.cjs
+          node master/games/tests/integration.cjs
+          node master/games/tests/accessibility.cjs
+      - name: Learning Hall and profile
+        run: |
+          python3 -m http.server 8127 --bind 127.0.0.1 >/tmp/uc-ci-academics.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          sleep 1
+          node master/academics/tests/browser.test.cjs
+          node tests/master-profile-browser.test.cjs
+      - name: Full crosslink and accessibility checks
+        run: |
+          node tests/master-integration.test.cjs
+          node tests/master-accessibility.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: master-platform-desktop-mobile-evidence
+          path: |
+            test-output/
+            test-*.png
+  community-sql:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: uc_review_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d uc_review_fixture"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: fixture-only
+      PGDATABASE: uc_review_fixture
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+      - run: bash tests/master-community-sql.test.sh
