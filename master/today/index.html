@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Today · Ultimate Completionist</title>
+<link rel="icon" type="image/png" href="../shared/icons/handbook.png">
+<link rel="stylesheet" href="../shared/design.css"><link rel="stylesheet" href="today.css">
+<script src="../academics/content.js" defer></script><script src="../academics/learning.js" defer></script><script src="../recall/vendor/ts-fsrs-6.0.1.js" defer></script><script type="module" src="today.mjs"></script>
+</head><body>
+<a class="skip" href="#main">Skip to learning queue</a>
+<div class="shell">
+<header class="header"><a class="uc-button" href="../index.html">← Library</a><div class="brand"><img class="uc-pixel" src="../shared/icons/handbook.png" width="48" height="48" alt=""><div><span class="uc-kicker">Ultimate Completionist</span><h1>Today</h1></div></div><div class="tag"><strong>REVIEW BUILD</strong><small>Device-local only</small></div></header>
+<main id="main">
+ <div class="intro"><div><h2>Choose what to learn next.</h2><p>No required daily target. Resume real progress or open one practice check when you have time.</p></div></div>
+ <div class="queue-tools"><p class="notice" role="status" id="status">Reading compatible learning records…</p><button id="refresh" type="button" disabled>Refresh queue</button></div>
+ <div id="queue" hidden class="layout">
+  <div class="queue-main">
+   <section class="uc-panel" aria-labelledby="due-title"><header class="panel-top"><h2 id="due-title">Ready now</h2><span id="due-count" class="count"></span></header><p class="hint">Actual review availability and delayed checkpoints, not deadlines.</p><div id="due-list" class="rows"></div><button id="due-more" class="more" type="button" hidden>Show more</button></section>
+   <section class="uc-panel" aria-labelledby="next-title"><header class="panel-top"><h2 id="next-title">Continue when ready</h2><span id="next-count" class="count"></span></header><p class="hint">Your next unchecked recipe step, in-progress lesson and optional new cards.</p><div id="next-list" class="rows"></div><button id="next-more" class="more" type="button" hidden>Show more</button></section>
+  </div>
+  <aside class="queue-side" aria-label="Optional learning and data status">
+   <section class="uc-panel" aria-labelledby="browse-title"><header class="panel-top"><h2 id="browse-title">Explore the library</h2></header><nav class="library-links" aria-label="Learning modules">
+    <a class="uc-button" href="../recall/index.html"><img src="../shared/icons/recall.png" width="32" height="32" class="uc-pixel" alt=""> Recall</a>
+    <a class="uc-button" href="../academics/index.html"><img src="../shared/icons/academics.png" width="32" height="32" class="uc-pixel" alt=""> Academics</a>
+    <a class="uc-button" href="../trails.html"><img src="../shared/icons/atlas.png" width="32" height="32" class="uc-pixel" alt=""> Learning Paths</a>
+    <a class="uc-button" href="../knowledge/index.html"><img src="../shared/icons/encyclopedia.png" width="32" height="32" class="uc-pixel" alt=""> Knowledge &amp; Handbook</a>
+   </nav></section>
+   <section class="uc-panel" aria-labelledby="upcoming-title"><header class="panel-top"><h2 id="upcoming-title">Later checks</h2><span id="upcoming-count" class="count"></span></header><p class="hint">Academic delayed checks only. These aren't due yet.</p><div id="upcoming-list" class="rows compact"></div><button id="upcoming-more" class="more" type="button" hidden>Show more</button></section>
+   <section class="uc-panel" aria-labelledby="saved-title"><header class="panel-top"><h2 id="saved-title">Saved reading</h2><span id="saved-count" class="count"></span></header><div id="saved-list" class="rows compact"></div><button id="saved-more" class="more" type="button" hidden>Show more</button></section>
+   <details class="uc-panel data-box"><summary>Local record status</summary><p class="hint">The queue reads four module records only. It never writes to your browser or account.</p><ul id="source-states"></ul><div id="notes"></div><a class="uc-button backup-link" href="../records/index.html">Back up learning records</a></details>
+  </aside>
+ </div>
+ <noscript>JavaScript is required to calculate local review availability. This page never modifies learning records.</noscript>
+</main><footer><span id="checked">Not yet refreshed</span><span>Private browser learning records · no verified credit or rank</span></footer>
+</div></body></html>
