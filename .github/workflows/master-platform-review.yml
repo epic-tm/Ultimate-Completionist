@@ -39,6 +39,8 @@ jobs:
           node master/academics/tests/learning.test.cjs
           node tests/master-profile.test.cjs
           node tests/master-trails-content.test.mjs
+          node tools/build-master-search.mjs --check
+          node tests/master-search.test.mjs
           npm --prefix master/assessments test
           python master/assessments/tests/evidence-schema.test.py
           python3 master/games/duel/tests/test_duel.py
@@ -73,6 +75,7 @@ jobs:
       - name: Review hub, paths and achievement regression
         run: |
           node tests/master-hub.test.cjs
+          UC_SEARCH_SHOTS="$PWD/test-output/search" node tests/master-search.browser.cjs
           node tests/master-trails.test.cjs
           node tests/browser.test.cjs
           node tests/master-achievement.browser.cjs
@@ -148,6 +151,11 @@ jobs:
         env:
           UC_WEBKIT_SHOTS: test-output/webkit
         run: node tests/master-webkit.test.cjs
+      - name: WebKit public learning index
+        env:
+          UC_SEARCH_BROWSER: webkit
+          UC_SEARCH_SHOTS: test-output/webkit-search
+        run: UC_AXE_JS="$PWD/node_modules/axe-core/axe.min.js" node tests/master-search.browser.cjs
       - name: WebKit genuine Ear Lab audio and interaction
         env:
           UC_EAR_BROWSER: webkit
@@ -172,3 +180,4 @@ jobs:
             test-output/webkit-ear
             test-output/webkit-duel
             test-output/webkit-assessments
+            test-output/webkit-search

@@ -105,3 +105,10 @@ Actual public seeded diagnostic workbench, not official results or automated att
 | Digit recall presentation | [Open](screenshots/assessments/chromium-memory-desktop.webp) | [Open](screenshots/assessments/chromium-memory-mobile.webp) | [Open](screenshots/assessments/webkit-memory-desktop.webp) | [Open](screenshots/assessments/webkit-memory-mobile.webp) |
 | Optics diagram question | [Open](screenshots/assessments/chromium-optics-diagram-desktop.webp) | [Open](screenshots/assessments/chromium-optics-diagram-mobile.webp) | [Open](screenshots/assessments/webkit-optics-diagram-desktop.webp) | [Open](screenshots/assessments/webkit-optics-diagram-mobile.webp) |
 | Observer-only evidence protocol | [Open](screenshots/assessments/chromium-observer-desktop.webp) | [Open](screenshots/assessments/chromium-observer-mobile.webp) | [Open](screenshots/assessments/webkit-observer-desktop.webp) | [Open](screenshots/assessments/webkit-observer-mobile.webp) |
+
+## Unified learning index
+Actual filtered public search results and direct navigation, no private records or hidden achievements exposed.
+
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Learning world search | [Open](screenshots/search/chromium-desktop.webp) | [Open](screenshots/search/chromium-mobile.webp) | [Open](screenshots/search/webkit-desktop.webp) | [Open](screenshots/search/webkit-mobile.webp) |
