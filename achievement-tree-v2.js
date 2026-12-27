@@ -75,7 +75,7 @@ function layout(){
   return {positions,hubs,bands,lanes,columns,width,height,origin:{x:width/2,y:height/2}};
  }
  const all=data(),nodes=typeof activeSkill!=='undefined'&&activeSkill?all.filter(n=>n.skill===activeSkill):all,d=domInfo(selected),compact=mode==='compact';
- const cardW=compact?52:336,cardH=compact?52:80,gapX=compact?62:56,gapY=compact?24:32;
+ const cardW=compact?52:336,cardH=compact?52:80,gapX=compact?Math.max(52,Math.min(120,Math.round(((viewport.clientWidth||390)-100)/6-52))):56,gapY=compact?24:32;
  const measured=compact?null:typeof measureExpanded==='function'?measureExpanded(nodes):null;
  const nodeH=n=>compact?52:Math.max(cardH,measured?.get(n.id)??(32+22*Math.ceil((n.title||n.name||'').length/26)+22*Math.ceil((n.desc||n.requirement||'').length/26)));
  const pad=26,labelW=0,stepX=cardW+gapX,stepY=cardH+gapY;
@@ -193,10 +193,11 @@ function renderKey(){
 function render(){
  hideTooltip();graph=layout();world.style.width=graph.width+'px';world.style.height=graph.height+'px';wires.setAttribute('viewBox','0 0 '+graph.width+' '+graph.height);wires.replaceChildren();nodesEl.replaceChildren();
  const total=totals(),domain=selected==='overview'?total:summary(selected);
+ const scoped=activeSkill?data().filter(n=>n.skill===activeSkill&&n.kind!=='final'):null,shown=scoped?{n:scoped.filter(n=>progress(selected,n).complete).length,total:scoped.length}:domain;
  $('#count').textContent=total.n+' / '+total.total;$('#count').setAttribute('aria-label',total.n+' of '+total.total+' achievements');$('#sample').textContent='Player tier '+rank(total.n/total.total);
  $('#domainTitle').textContent=selected==='overview'?'Achievement Atlas':activeSkill||domInfo(selected).label;
- $('#domainCount').textContent=domain.n+' / '+domain.total+' earned';
- $('.domainProgress').setAttribute('aria-valuenow',Math.floor(domain.n/domain.total*100));$('.domainProgress i').style.width=(domain.n/domain.total*100)+'%';
+ $('#domainCount').textContent=shown.n+' / '+shown.total+' earned';
+ $('.domainProgress').setAttribute('aria-valuenow',Math.floor(shown.n/Math.max(1,shown.total)*100));$('.domainProgress i').style.width=(shown.n/Math.max(1,shown.total)*100)+'%';
  renderSkillNavigation();renderKey();
  if(selected==='overview'){
   for(const n of overviewItems()){
@@ -330,7 +331,7 @@ function show(id){
  $('#allTiers').hidden=true;$('#counterForm').hidden=true;
  const action=$('#action');action.hidden=n.kind==='final';action.textContent=done?'Undo completion':'Mark complete';action.onclick=()=>saveState(n,Number(!done));
  const link=$('#guideBtn');link.href='index.html#handbook/'+selected+'/'+n.id;link.onclick=e=>{if(parent.openHandbook&&!e.ctrlKey&&!e.metaKey){e.preventDefault();parent.openHandbook(selected,n.id)}};
- if(!dlg.open){if(matchMedia('(min-width:1000px)').matches)dlg.show();else dlg.showModal()}
+ if(!dlg.open){if(matchMedia('(min-width:1000px)').matches)dlg.show();else dlg.showModal();dlg.scrollTop=0}
 }
 $('#close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{if(!dlg.open)current=null});

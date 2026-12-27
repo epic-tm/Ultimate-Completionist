@@ -223,14 +223,15 @@ main#panel{margin:0 max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-ins
 .uc-skill-title{font:19px J,monospace;background:transparent;border:0;box-shadow:none;padding:2px 0;color:#e8e8e8}
 .uc-lane-label{width:auto;max-width:260px;padding:4px 8px;border:1px solid #6c6c70;background:#202023;font:13px J,monospace;box-shadow:none}
 .node.compact[data-tier]::after{content:'';display:block;position:absolute;left:calc(50% - 7px);right:auto;bottom:-6px;width:14px;height:3px;background:var(--tier);border:0;box-shadow:none}
-.uc-edge.converge{stroke:#c7ae70;stroke-dasharray:6 4}
-#detail .detailHeading{padding-right:30px}
-#detail #close.detailClose{position:absolute;top:8px;right:8px;min-width:44px;min-height:44px;padding:4px;font:26px/1 J,monospace;z-index:2}
+.uc-edge.converge{stroke:#c7ae70;stroke-opacity:.55;stroke-width:1.5;stroke-dasharray:6 4}
+#detail .detailHeading{padding-right:48px}
+#detail #close.detailClose{position:absolute;top:8px;right:8px;width:44px;min-width:44px;min-height:44px;padding:4px;font:26px/1 J,monospace;z-index:2}
 @media(min-width:1000px){
  body{grid-template-columns:244px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0 8px}
  .atlasHeader{grid-column:1/-1}
- #atlasSidebar{grid-column:1;grid-row:2;margin:8px 0 8px 8px}
- #domains{display:grid;grid-template-columns:1fr;min-height:0;gap:3px;padding:8px;overflow:visible;background:none;justify-content:stretch;align-items:stretch}
+ #atlasSidebar{grid-column:1;grid-row:2;margin:8px 0 8px 8px;display:flex;flex-direction:column;overflow:hidden}
+ #sidebarSkills{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+ #domains{display:grid;grid-template-columns:1fr;min-height:0;gap:3px;padding:8px;flex:0 0 auto;max-height:53%;overflow:auto;background:none;justify-content:stretch;align-items:stretch}
  #domains button,#domains button[aria-selected=true]{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;width:100%;height:45px;min-height:44px;padding:4px 9px;border:2px solid #141414;box-shadow:inset 2px 2px #ffffff25,inset -2px -2px #1119;background:#3c3c40;color:#f0f0f1}
  #domains button[aria-selected=true]{background:#cfcece;color:#252525;border-color:#eeeeee;text-shadow:none;box-shadow:inset 2px 2px #fff,inset -2px -2px #969696}
  #domains button span{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;text-align:left;font:16px J,monospace}

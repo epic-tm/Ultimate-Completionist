@@ -38,12 +38,14 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   if(viewport.width>=1000)await f.locator('#skillButtons button[data-skill="Endurance"]').click();
   else await f.locator('#skillJump').selectOption('Endurance');
   assert.equal(await f.locator('#domainTitle').innerText(),'Endurance');
+  assert.equal(await f.locator('#domainCount').innerText(),'0 / '+catalogue.achievements.filter(n=>n.domain==='physical'&&n.skill==='Endurance').length+' earned');
   assert.equal(await f.locator('.node[data-id]').count(),catalogue.achievements.filter(n=>n.domain==='physical'&&n.skill==='Endurance').length);
   await page.screenshot({path:'test-branch-'+viewport.width+'.png'});
   await f.locator('.node[data-id="p-run1"]').click();
   assert.equal(await f.locator('#detail').isVisible(),true);
   assert.equal(await f.locator('#milestoneTitle').innerText(),'First Steps');
   const detail=await f.locator('#detail').boundingBox();
+  const close=await f.locator('#close').boundingBox(),title=await f.locator('#milestoneTitle').boundingBox();assert.ok(close.width<=46&&title.x+title.width<=close.x+1);
   assert.ok(viewport.width>=1000?detail.x>viewport.width/2:detail.y+detail.height>=viewport.height-3);
   await page.screenshot({path:'test-branch-detail-'+viewport.width+'.png'});
   await f.locator('#close').click();
