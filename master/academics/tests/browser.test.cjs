@@ -1,4 +1,5 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const C=require('../content.js'),X=require('../exam-references.js');
 const path=require('node:path');
 const url=process.env.AC_URL||'http://127.0.0.1:8127/master/academics/index.html';
 const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
@@ -17,9 +18,9 @@ const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await p.screenshot({path:path.join(shots,name+'-lesson.png'),fullPage:false});
   await p.getByRole('button',{name:'Exam refs',exact:true}).click();
-  assert.equal(await p.locator('.ac-exam-card').count(),7);assert.match(await p.locator('#ac-body').innerText(),/not published marking schemes/);
+  assert.equal(await p.locator('.ac-exam-card').count(),X.records.filter(r=>r.subject==='physics').length);assert.match(await p.locator('#ac-body').innerText(),/not published marking schemes/);
   await p.locator('#ac-exam-filter').selectOption('lc2028:physics:acceleration');assert.equal(await p.locator('.ac-exam-card').count(),2);
-  assert.match(await p.locator('.ac-exam-card a').first().getAttribute('href'),/#page=63/);
+  assert.equal(await p.locator('.ac-exam-card a[href$="#page=63"]').count(),1);
   await p.screenshot({path:path.join(shots,name+'-examrefs.png'),fullPage:false});
   await p.getByRole('button',{name:'Lesson',exact:true}).click();
   await p.getByRole('button',{name:'Test yourself first'}).click();await p.locator('#ac-entry').fill('m/s²');
@@ -42,7 +43,7 @@ const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
     if(name==='mobile'){let map={'Mathematics HL':'maths','Chemistry HL':'chemistry','Business HL':'business','Music HL':'music','English HL':'english','Irish OL':'irish'};await p.locator('#ac-mobile-sub').selectOption(map[s]);}else await p.getByRole('button',{name:s,exact:true}).click();
     assert.match(await p.locator('#ac-body').innerText(),/Worked example/);
     await p.getByRole('button',{name:'Exam refs',exact:true}).click();
-    const counts={'Mathematics HL':0,'Chemistry HL':9,'Business HL':8,'Music HL':0,'English HL':0,'Irish OL':0};
+    const mapCourse={'Mathematics HL':'maths','Chemistry HL':'chemistry','Business HL':'business','Music HL':'music','English HL':'english','Irish OL':'irish'};const counts=Object.fromEntries(Object.entries(mapCourse).map(([k,v])=>[k,X.records.filter(r=>r.subject===v).length]));
     assert.equal(await p.locator('.ac-exam-card').count(),counts[s]);
     if(!counts[s])assert.match(await p.locator('#ac-body').innerText(),/No verified question index yet/);
     await p.getByRole('button',{name:'Curriculum',exact:true}).click();
@@ -57,6 +58,27 @@ const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
   await p.getByRole('button',{name:'Learning methods',exact:true}).click();await p.locator('#ac-path').selectOption('motor');assert.match(await p.locator('#ac-body').innerText(),/Physical & motor skills/);
   await p.screenshot({path:path.join(shots,name+'-methods.png'),fullPage:false});
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  for(const sample of [
+    {id:'lc2028:physics:circular-motion',title:'Uniform circular motion',number:'12',page:18,diagram:true},
+    {id:'lc2028:chemistry:volumetric-analysis',title:'Titration stoichiometry',number:'0.2',page:31,diagram:true},
+    {id:'lc2028:business:cash-flow',title:'Cash flow forecasting',number:'350',page:22,diagram:false},
+    {id:'lc2028:irish:future-plans',title:'An aimsir fháistineach',page:14,diagram:false}
+  ]){
+    await p.goto(url+'?topic='+encodeURIComponent(sample.id));
+    await p.waitForSelector('h2:has-text("'+sample.title+'")');
+    assert.match(await p.locator('#ac-body').innerText(),/Common mistake/);
+    assert.equal(await p.locator('.ac-alignment a[href$="#page='+sample.page+'"]').count(),1);
+    assert.equal(await p.locator('.ac-diagram').count(),sample.diagram?1:0);
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    if(sample.diagram){await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:path.join(shots,name+'-extension-'+sample.id.split(':').at(-1)+'.png'),fullPage:false});
+    if(name==='mobile'){await p.locator('.ac-diagram').scrollIntoViewIfNeeded();await p.screenshot({path:path.join(shots,name+'-extension-diagram-'+sample.id.split(':').at(-1)+'.png'),fullPage:false})}
+    if(await p.locator('.ac-prereq').count()){assert.equal(await p.locator('.ac-prereq').getAttribute('open'),null);await p.locator('.ac-prereq summary').click();assert.notEqual(await p.locator('.ac-prereq').getAttribute('open'),null);await p.locator('.ac-prereq summary').click();}
+    }
+    await p.getByRole('button',{name:'Start guided question ›'}).click();
+    if(sample.number){await p.locator('#ac-entry').fill(sample.number);await p.getByRole('button',{name:'Check answer'}).click();assert.match(await p.locator('#ac-result').innerText(),/Matched/)}
+    else {await p.locator('#ac-entry').fill("Déanfaidh mé m'obair bhaile amárach");await p.getByRole('button',{name:'Reveal answer & self-assess'}).click();for(const box of await p.locator('.ac-rubric-item').all())await box.check();await p.getByRole('button',{name:'Record self-assessment'}).click();assert.match(await p.locator('#ac-result').innerText(),/all criteria met/)}
+    assert.ok(p.url().includes(encodeURIComponent(sample.id)));
+  }
   assert.deepEqual(errors,[]);
   await ctx.close();console.log(name+' browser passed');
  }

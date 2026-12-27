@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "cohort": 2028,
-  "lessonCount": 46,
+  "lessonCount": 84,
   "lessons": [
     {
       "id": "lc2028:maths:linear-equations",
@@ -9,7 +9,13 @@
       "title": "Linear equations",
       "goal": "Solve linear equations by preserving equality.",
       "article": "knowledge.mathematics.linear-equations",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Algebra",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:maths:quadratics",
@@ -19,7 +25,13 @@
       "article": "knowledge.mathematics.linear-equations",
       "prerequisites": [
         "lc2028:maths:linear-equations"
-      ]
+      ],
+      "curriculumAlignment": {
+        "section": "Algebra",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:maths:derivatives",
@@ -29,7 +41,13 @@
       "article": "knowledge.mathematics.derivatives",
       "prerequisites": [
         "lc2028:maths:linear-equations"
-      ]
+      ],
+      "curriculumAlignment": {
+        "section": "Functions",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:maths:probability",
@@ -37,7 +55,13 @@
       "title": "Independent probability",
       "goal": "Use multiplication for independent events and complements.",
       "article": "knowledge.mathematics.probability",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Statistics and probability",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:maths:trigonometry",
@@ -45,7 +69,13 @@
       "title": "Right triangles",
       "goal": "Select and apply the correct trigonometric ratio.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Geometry and trigonometry",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:maths:compound-growth",
@@ -53,7 +83,13 @@
       "title": "Compound growth",
       "goal": "Model repeated percentage changes multiplicatively.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Number",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:physics:acceleration",
@@ -61,7 +97,13 @@
       "title": "Acceleration",
       "goal": "Find signed acceleration and interpret velocity-time graphs.",
       "article": "knowledge.physics.motion",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "1.1 · Straight-line motion",
+        "pdfPage": 15,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=15",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:physics:forces",
@@ -71,7 +113,13 @@
       "article": "knowledge.physics.forces",
       "prerequisites": [
         "lc2028:physics:acceleration"
-      ]
+      ],
+      "curriculumAlignment": {
+        "section": "1.2 · Force and Newton’s laws",
+        "pdfPage": 16,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=16",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:physics:waves",
@@ -79,7 +127,13 @@
       "title": "Waves",
       "goal": "Relate wavelength, speed, frequency and period.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "2.2 · Travelling waves",
+        "pdfPage": 20,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:physics:circuits",
@@ -87,7 +141,13 @@
       "title": "Ohmic circuits",
       "goal": "Calculate electric current and resistance safely on paper.",
       "article": "knowledge.physics.circuits",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "3.3 · Electric circuits",
+        "pdfPage": 24,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:physics:half-life",
@@ -95,7 +155,13 @@
       "title": "Radioactive half-life",
       "goal": "Predict remaining undecayed nuclei using half-life.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "4.4 · Radioactivity",
+        "pdfPage": 28,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=28",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:physics:investigation",
@@ -103,7 +169,13 @@
       "title": "Fair investigation and uncertainty",
       "goal": "Distinguish variables, repeats and evaluation in an investigation.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "U2 · Investigating in science",
+        "pdfPage": 13,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=13",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:chemistry:moles",
@@ -111,7 +183,13 @@
       "title": "Amount of substance",
       "goal": "Convert between mass, molar mass and amount of substance.",
       "article": "knowledge.chemistry.moles",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "1.4 · Quantifying matter",
+        "pdfPage": 19,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=19",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:chemistry:atomic-structure",
@@ -119,7 +197,13 @@
       "title": "Atomic structure",
       "goal": "Use atomic and mass numbers to identify particle counts.",
       "article": "knowledge.chemistry.atoms",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "1.2 · Atomic structure",
+        "pdfPage": 18,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=18",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:chemistry:bonding",
@@ -129,7 +213,13 @@
       "article": "knowledge.chemistry.bonding",
       "prerequisites": [
         "lc2028:chemistry:atomic-structure"
-      ]
+      ],
+      "curriculumAlignment": {
+        "section": "2.1 · Chemical bonding",
+        "pdfPage": 21,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:chemistry:stoichiometry",
@@ -139,7 +229,13 @@
       "article": "knowledge.chemistry.moles",
       "prerequisites": [
         "lc2028:chemistry:moles"
-      ]
+      ],
+      "curriculumAlignment": {
+        "section": "1.4 · Quantifying matter",
+        "pdfPage": 19,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=19",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:chemistry:acids",
@@ -147,7 +243,13 @@
       "title": "pH and neutralisation",
       "goal": "Relate pH to hydrogen ion activity in dilute solutions.",
       "article": "knowledge.chemistry.acids",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "3.4 · Acid-base systems",
+        "pdfPage": 28,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=28",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:chemistry:rates",
@@ -155,7 +257,13 @@
       "title": "Reaction rates",
       "goal": "Explain how conditions affect reaction speed using collision theory.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "3.2 · Rates of reaction",
+        "pdfPage": 26,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=26",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:business:stakeholders",
@@ -163,7 +271,13 @@
       "title": "Stakeholders and conflict",
       "goal": "Apply stakeholder mapping to a business decision.",
       "article": "knowledge.economics.markets",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Strand 1, section 1 · Stakeholders",
+        "pdfPage": 16,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=16",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:business:enterprise",
@@ -171,7 +285,13 @@
       "title": "Enterprise and innovation",
       "goal": "Distinguish entrepreneurship, creativity and implemented innovation.",
       "article": "knowledge.economics.markets",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Strand 2, section 1 · Enterprise",
+        "pdfPage": 20,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:business:support",
@@ -179,7 +299,13 @@
       "title": "Enterprise support in Ireland",
       "goal": "Identify relevant enterprise support without assuming eligibility.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Strand 2, section 1 · Government support for enterprise",
+        "pdfPage": 20,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:business:leadership",
@@ -187,7 +313,13 @@
       "title": "Leadership and communication",
       "goal": "Match a leadership approach to a business context.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Strand 3, section 1 · Management and leadership",
+        "pdfPage": 24,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=24",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:business:break-even",
@@ -195,7 +327,13 @@
       "title": "Break-even and contribution",
       "goal": "Calculate break-even volume and interpret assumptions.",
       "article": "knowledge.economics.scarcity",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Strand 2, section 5 · Operations and finance",
+        "pdfPage": 22,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+        "scope": "Supplementary financial-literacy practice; not a claim that this exact calculation is prescribed."
+      }
     },
     {
       "id": "lc2028:business:investigating",
@@ -203,7 +341,13 @@
       "title": "Evidence-based business investigation",
       "goal": "Develop a neutral research question and recognise source limits.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "U1 · Developing questions to research",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:music:rhythm",
@@ -211,7 +355,13 @@
       "title": "Rhythm and metre",
       "goal": "Count notated durations in simple and compound metre.",
       "article": "knowledge.music.rhythm",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Composing",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:music:intervals",
@@ -219,7 +369,13 @@
       "title": "Intervals",
       "goal": "Identify diatonic interval size and semitone distance.",
       "article": "knowledge.music.intervals",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Listening",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:music:harmony",
@@ -229,7 +385,13 @@
       "article": "knowledge.music.intervals",
       "prerequisites": [
         "lc2028:music:intervals"
-      ]
+      ],
+      "curriculumAlignment": {
+        "section": "Composing",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:music:listening-analysis",
@@ -237,7 +399,13 @@
       "title": "Musical evidence and listening",
       "goal": "Explain audible musical features using accurate terminology.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Listening",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:english:comprehension",
@@ -245,7 +413,13 @@
       "title": "Reading for purpose and effect",
       "goal": "Make a precise point, support it and explain the reader effect.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Comprehending",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:english:composition",
@@ -253,7 +427,13 @@
       "title": "Writing for audience",
       "goal": "Plan an effective composition by choosing purpose, register and structure.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Composing",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:english:comparison",
@@ -261,7 +441,13 @@
       "title": "Compare, don't summarise",
       "goal": "Connect similarities/differences across texts under a clear comparative focus.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Comparative study",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:english:poetry",
@@ -269,7 +455,13 @@
       "title": "Unseen poetry",
       "goal": "Use close reading to support an interpretation.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Poetry",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:irish:oral-personal",
@@ -277,7 +469,13 @@
       "title": "An saol laethúil · Daily life",
       "goal": "Answer familiar oral questions in short accurate sentences.",
       "article": "knowledge.languages.proficiency",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · An Scoláire Féin agus a Thimpeallacht",
+        "pdfPage": 18,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=18",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:irish:past-tense",
@@ -285,7 +483,13 @@
       "title": "An aimsir chaite · Past tense",
       "goal": "Use common past forms accurately in simple writing.",
       "article": "knowledge.languages.grammar",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Feidhmeanna; communication of past events",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:irish:reading",
@@ -293,7 +497,13 @@
       "title": "Léamhthuiscint · Reading comprehension",
       "goal": "Find facts in short original Irish passages without translating every word.",
       "article": "knowledge.languages.grammar",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Cuspóirí Múinteoireachta",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:irish:functional-writing",
@@ -303,7 +513,13 @@
       "article": "knowledge.languages.grammar",
       "prerequisites": [
         "lc2028:irish:past-tense"
-      ]
+      ],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Saothrú Feidhmiúil",
+        "pdfPage": 17,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:maths:integration",
@@ -313,7 +529,13 @@
       "article": null,
       "prerequisites": [
         "lc2028:maths:derivatives"
-      ]
+      ],
+      "curriculumAlignment": {
+        "section": "Functions",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:maths:complex-numbers",
@@ -321,7 +543,13 @@
       "title": "Complex number arithmetic",
       "goal": "Multiply complex numbers using i²=−1.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Number",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:physics:energy",
@@ -331,7 +559,13 @@
       "article": "knowledge.physics.energy",
       "prerequisites": [
         "lc2028:physics:forces"
-      ]
+      ],
+      "curriculumAlignment": {
+        "section": "1.4 · Work-energy model",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:chemistry:materials",
@@ -339,7 +573,13 @@
       "title": "Material choices and sustainability",
       "goal": "Evaluate material properties and lifecycle trade-offs.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "4.3 · Our chemical environment",
+        "pdfPage": 34,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=34",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:chemistry:investigation",
@@ -347,7 +587,13 @@
       "title": "Measurement and controls",
       "goal": "Plan a reliable safe investigation on paper.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "U2 · Investigating in chemistry",
+        "pdfPage": 15,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=15",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:music:performing",
@@ -355,7 +601,13 @@
       "title": "Independent performance practice",
       "goal": "Improve an actual piece without equating practice time with mastery.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Performing",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:music:elective-plan",
@@ -363,7 +615,13 @@
       "title": "HL elective planning",
       "goal": "Understand the extra 25% elective as a separate pathway.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Higher level elective",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:english:single-text",
@@ -371,7 +629,13 @@
       "title": "Single-text analysis",
       "goal": "Build an evidence-based argument about character, theme or technique.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Single text",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:irish:listening",
@@ -379,7 +643,13 @@
       "title": "Éisteacht · Numbers and times",
       "goal": "Train listening comprehension with an actual speaker or authorised recording.",
       "article": "knowledge.languages.proficiency",
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Cuspóirí Múinteoireachta",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     },
     {
       "id": "lc2028:irish:literature",
@@ -387,7 +657,638 @@
       "title": "Prós agus filíocht · Literature",
       "goal": "Practise explaining a literary moment in clear Irish.",
       "article": null,
-      "prerequisites": []
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Cuspóirí Múinteoireachta; use 2028 prescribed list separately",
+        "pdfPage": 12,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=12",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:constant-acceleration",
+      "subject": "physics",
+      "title": "Kinematics: choosing the equation",
+      "goal": "Solve straight-line constant-acceleration problems by identifying the missing quantity.",
+      "article": "knowledge.physics.motion",
+      "prerequisites": [
+        "lc2028:physics:acceleration"
+      ],
+      "curriculumAlignment": {
+        "section": "1.1 · Straight-line motion",
+        "pdfPage": 15,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=15",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:momentum",
+      "subject": "physics",
+      "title": "Momentum and impulse",
+      "goal": "Use signed momentum and conservation in a one-dimensional closed collision model.",
+      "article": "knowledge.physics.forces",
+      "prerequisites": [
+        "lc2028:physics:forces",
+        "lc2028:physics:constant-acceleration"
+      ],
+      "curriculumAlignment": {
+        "section": "1.2 · Force, momentum and Newton's laws",
+        "pdfPage": 16,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=16",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:elasticity",
+      "subject": "physics",
+      "title": "Hooke's law and elastic energy",
+      "goal": "Use a force–extension model within the proportional range.",
+      "article": "knowledge.physics.forces",
+      "prerequisites": [
+        "lc2028:physics:forces",
+        "lc2028:physics:energy"
+      ],
+      "curriculumAlignment": {
+        "section": "1.3 · Stretching and compressing objects",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:circular-motion",
+      "subject": "physics",
+      "title": "Uniform circular motion",
+      "goal": "Calculate centripetal acceleration and force; distinguish constant speed from velocity.",
+      "article": "knowledge.physics.motion",
+      "prerequisites": [
+        "lc2028:physics:forces",
+        "lc2028:physics:constant-acceleration"
+      ],
+      "curriculumAlignment": {
+        "section": "1.6 · Uniform circular motion",
+        "pdfPage": 18,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=18",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:heat",
+      "subject": "physics",
+      "title": "Heat, specific heat and latent heat",
+      "goal": "Calculate thermal energy changes and distinguish temperature increase from state change.",
+      "article": "knowledge.physics.energy",
+      "prerequisites": [
+        "lc2028:physics:energy"
+      ],
+      "curriculumAlignment": {
+        "section": "2.1 · Transfer of heat energy",
+        "pdfPage": 19,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=19",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:refraction",
+      "subject": "physics",
+      "title": "Refraction and total internal reflection",
+      "goal": "Use refractive index and Snell's law, checking angle conventions.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:waves"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2–2.3 · Wave modelling and refraction",
+        "pdfPage": 20,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:doppler",
+      "subject": "physics",
+      "title": "Doppler effect: moving sources",
+      "goal": "Predict observed frequency shifts and handle a stationary-observer source model.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:waves",
+        "lc2028:physics:circular-motion"
+      ],
+      "curriculumAlignment": {
+        "section": "2.7 · Wave effects",
+        "pdfPage": 22,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:charge-resistivity",
+      "subject": "physics",
+      "title": "Charge, current and resistivity",
+      "goal": "Use charge transport and material-dependent resistance in circuits.",
+      "article": "knowledge.physics.circuits",
+      "prerequisites": [
+        "lc2028:physics:circuits"
+      ],
+      "curriculumAlignment": {
+        "section": "3.3 · Electric circuits",
+        "pdfPage": 24,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:electric-fields",
+      "subject": "physics",
+      "title": "Electrostatic forces and fields",
+      "goal": "Use Coulomb's law and electric field strength with correct directions.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:forces",
+        "lc2028:physics:charge-resistivity"
+      ],
+      "curriculumAlignment": {
+        "section": "3.1–3.2 · Charge interaction and electric fields",
+        "pdfPage": 23,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=23",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:induction",
+      "subject": "physics",
+      "title": "Electromagnetic induction",
+      "goal": "Connect changing magnetic flux with induced emf and transformer ratios.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:circuits",
+        "lc2028:physics:electric-fields"
+      ],
+      "curriculumAlignment": {
+        "section": "3.6 · Induced potential difference and generator",
+        "pdfPage": 26,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=26",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:photoelectric",
+      "subject": "physics",
+      "title": "Photoelectric effect",
+      "goal": "Relate photon energy, work function and emitted electron energy.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:energy"
+      ],
+      "curriculumAlignment": {
+        "section": "4.2 · Photoelectric effect",
+        "pdfPage": 28,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=28",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:electron-configuration",
+      "subject": "chemistry",
+      "title": "Electron configuration and ions",
+      "goal": "Write simple configurations using shell/subshell occupancy and ion electron counts.",
+      "article": "knowledge.chemistry.atoms",
+      "prerequisites": [
+        "lc2028:chemistry:atomic-structure"
+      ],
+      "curriculumAlignment": {
+        "section": "1.2 · Atomic structure",
+        "pdfPage": 18,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=18",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:periodic-trends",
+      "subject": "chemistry",
+      "title": "Periodic trends",
+      "goal": "Explain general trends using nuclear charge, shielding and distance.",
+      "article": "knowledge.chemistry.atoms",
+      "prerequisites": [
+        "lc2028:chemistry:electron-configuration"
+      ],
+      "curriculumAlignment": {
+        "section": "1.3 · Periodic table",
+        "pdfPage": 18,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=18",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:concentration",
+      "subject": "chemistry",
+      "title": "Molar concentration and dilution",
+      "goal": "Convert between amount, concentration and solution volume.",
+      "article": "knowledge.chemistry.moles",
+      "prerequisites": [
+        "lc2028:chemistry:moles"
+      ],
+      "curriculumAlignment": {
+        "section": "1.4 · Quantifying matter",
+        "pdfPage": 19,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=19",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:molecular-shapes",
+      "subject": "chemistry",
+      "title": "Molecular shape and polarity",
+      "goal": "Use electron-domain repulsion and molecular geometry to reason about polarity.",
+      "article": "knowledge.chemistry.bonding",
+      "prerequisites": [
+        "lc2028:chemistry:bonding",
+        "lc2028:chemistry:electron-configuration"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2 · Intermolecular forces and molecular shapes",
+        "pdfPage": 22,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:intermolecular-forces",
+      "subject": "chemistry",
+      "title": "Intermolecular interactions and properties",
+      "goal": "Explain differences in molecular boiling and solubility using appropriate interactions.",
+      "article": "knowledge.chemistry.bonding",
+      "prerequisites": [
+        "lc2028:chemistry:molecular-shapes"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2 · Intermolecular forces and molecular shapes",
+        "pdfPage": 22,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:ideal-gas",
+      "subject": "chemistry",
+      "title": "Ideal gas equation and unit analysis",
+      "goal": "Use PV=nRT to calculate amounts and predict pressure/volume relationships.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:moles",
+        "lc2028:chemistry:concentration"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3 · Behaviour of gases",
+        "pdfPage": 23,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=23",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:thermochemistry",
+      "subject": "chemistry",
+      "title": "Enthalpy changes and bond energies",
+      "goal": "Use exothermic/endothermic signs and approximate bond-energy accounting.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:bonding",
+        "lc2028:chemistry:stoichiometry"
+      ],
+      "curriculumAlignment": {
+        "section": "3.1 · Thermochemistry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:equilibrium",
+      "subject": "chemistry",
+      "title": "Dynamic equilibrium",
+      "goal": "Interpret concentration changes and compare reaction quotient with an equilibrium constant.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:rates",
+        "lc2028:chemistry:concentration",
+        "lc2028:chemistry:thermochemistry"
+      ],
+      "curriculumAlignment": {
+        "section": "3.3 · Chemical equilibrium",
+        "pdfPage": 27,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=27",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:redox",
+      "subject": "chemistry",
+      "title": "Oxidation, reduction and electron transfer",
+      "goal": "Identify oxidation-state changes and electron bookkeeping.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:electron-configuration",
+        "lc2028:chemistry:stoichiometry"
+      ],
+      "curriculumAlignment": {
+        "section": "3.5 · Electrochemistry",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:volumetric-analysis",
+      "subject": "chemistry",
+      "title": "Titration stoichiometry",
+      "goal": "Use titration data, balanced equations and authentic endpoint observations in calculations.",
+      "article": "knowledge.chemistry.acids",
+      "prerequisites": [
+        "lc2028:chemistry:concentration",
+        "lc2028:chemistry:stoichiometry",
+        "lc2028:chemistry:acids"
+      ],
+      "curriculumAlignment": {
+        "section": "4.1 · Volumetric analysis",
+        "pdfPage": 31,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=31",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:organic-naming",
+      "subject": "chemistry",
+      "title": "Organic functional groups and naming",
+      "goal": "Identify common carbon-chain functional groups and interpret simple structural formulae.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:bonding",
+        "lc2028:chemistry:molecular-shapes"
+      ],
+      "curriculumAlignment": {
+        "section": "4.2 · Reactivity of organic compounds",
+        "pdfPage": 32,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=32",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:business:business-forms",
+      "subject": "business",
+      "title": "Business structures and liability",
+      "goal": "Compare sole trading and limited-company structures using responsibility, control and risk.",
+      "article": null,
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Strand 1, section 2 · Business forms",
+        "pdfPage": 17,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:business:economic-indicators",
+      "subject": "business",
+      "title": "Inflation and economic indicators",
+      "goal": "Interpret price-index change and explain why it affects households and firms differently.",
+      "article": "knowledge.economics.markets",
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Strand 1, section 3 · Business and the economy",
+        "pdfPage": 17,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:business:market-research",
+      "subject": "business",
+      "title": "Target markets and research",
+      "goal": "Identify target-market needs and select credible primary/secondary evidence.",
+      "article": "knowledge.economics.markets",
+      "prerequisites": [
+        "lc2028:business:enterprise",
+        "lc2028:business:investigating"
+      ],
+      "curriculumAlignment": {
+        "section": "Strand 2, section 4 · Target market",
+        "pdfPage": 21,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:business:digital-models",
+      "subject": "business",
+      "title": "Technology-driven business models",
+      "goal": "Compare subscription, advertising-supported, marketplace and crowdfunding mechanisms.",
+      "article": "knowledge.economics.markets",
+      "prerequisites": [
+        "lc2028:business:enterprise",
+        "lc2028:business:market-research"
+      ],
+      "curriculumAlignment": {
+        "section": "Strand 2, section 3 · Business planning and digital models",
+        "pdfPage": 21,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:business:cash-flow",
+      "subject": "business",
+      "title": "Cash flow forecasting",
+      "goal": "Calculate closing cash balances and distinguish cash from profit.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:enterprise"
+      ],
+      "curriculumAlignment": {
+        "section": "Strand 2, section 5 · Operations and finance",
+        "pdfPage": 22,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:business:profit-margins",
+      "subject": "business",
+      "title": "Profit, margin and financial comparison",
+      "goal": "Compute gross/net-style margins in simplified scenarios and interpret changes.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:break-even",
+        "lc2028:business:cash-flow"
+      ],
+      "curriculumAlignment": {
+        "section": "Strand 2, section 5 · Operations and finance",
+        "pdfPage": 22,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+        "scope": "Supplementary financial-literacy practice; not a claim that this exact calculation is prescribed."
+      }
+    },
+    {
+      "id": "lc2028:business:employee-motivation",
+      "subject": "business",
+      "title": "Employee motivation and development",
+      "goal": "Connect management choices to employee engagement, performance and retention.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:leadership"
+      ],
+      "curriculumAlignment": {
+        "section": "Strand 3, section 2 · Leading and managing people",
+        "pdfPage": 25,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:business:consumer-comparison",
+      "subject": "business",
+      "title": "Consumer price and value comparisons",
+      "goal": "Compare like-for-like offers using unit cost and total ownership cost.",
+      "article": "knowledge.economics.scarcity",
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "Strand 4, section 1 · Consumer decisions",
+        "pdfPage": 28,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=28",
+        "scope": "Supplementary financial-literacy practice; not a claim that this exact calculation is prescribed."
+      }
+    },
+    {
+      "id": "lc2028:business:risk-management",
+      "subject": "business",
+      "title": "Risk identification and contingency planning",
+      "goal": "Identify business risks, their possible effects and reasonable controls.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:enterprise",
+        "lc2028:business:cash-flow"
+      ],
+      "curriculumAlignment": {
+        "section": "Strand 2, section 7 · Managing risk",
+        "pdfPage": 23,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=23",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:irish:school-oral",
+      "subject": "irish",
+      "title": "Mo scoil · School conversation",
+      "goal": "Answer unpredictable questions about school with concise, relevant Irish.",
+      "article": "knowledge.languages.proficiency",
+      "prerequisites": [
+        "lc2028:irish:oral-personal"
+      ],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Cúrsaí Scoile agus Oibre",
+        "pdfPage": 22,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:irish:present-habit",
+      "subject": "irish",
+      "title": "An aimsir láithreach · Habits",
+      "goal": "Use common present-tense forms for routine and habitual actions.",
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:oral-personal"
+      ],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · An Scoláire Féin agus a Thimpeallacht",
+        "pdfPage": 18,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=18",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:irish:future-plans",
+      "subject": "irish",
+      "title": "An aimsir fháistineach · Plans",
+      "goal": "Use high-frequency future verb forms and relevant time expressions.",
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:present-habit"
+      ],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Feidhmeanna; exchanging information about future activities",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:irish:yes-no",
+      "subject": "irish",
+      "title": "Ceisteanna · Yes/no responses",
+      "goal": "Answer common yes/no questions by reusing the appropriate verb rather than translating English yes/no mechanically.",
+      "article": "knowledge.languages.proficiency",
+      "prerequisites": [
+        "lc2028:irish:present-habit",
+        "lc2028:irish:past-tense",
+        "lc2028:irish:future-plans"
+      ],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Feidhmeanna (asking and exchanging information)",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:irish:prepositional-pronouns",
+      "subject": "irish",
+      "title": "Forainmneacha réamhfhoclacha · Common pronouns",
+      "goal": "Use common ag, le and ar pronouns in frequent real-life sentence patterns.",
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:present-habit"
+      ],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · An Fheasacht Teanga (language awareness) and communicative functions",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:irish:picture-narrative",
+      "subject": "irish",
+      "title": "Scéal ó phictiúir · Sequence narration",
+      "goal": "Narrate a short visible sequence in Irish using connected events, not a memorised script.",
+      "article": "knowledge.languages.proficiency",
+      "prerequisites": [
+        "lc2028:irish:past-tense",
+        "lc2028:irish:yes-no"
+      ],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Cuspóirí Múinteoireachta; connected oral description",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:irish:opinion-paragraph",
+      "subject": "irish",
+      "title": "Mo thuairim · Short opinion paragraph",
+      "goal": "Write a clear short opinion with a reason, example and conclusion.",
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:present-habit",
+        "lc2028:irish:prepositional-pronouns"
+      ],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Saol an Duine Óig and expressing opinions",
+        "pdfPage": 29,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     }
   ],
   "recallCards": [
@@ -540,7 +1441,7 @@
       "front": "SI unit of acceleration?",
       "back": "m/s².",
       "topicId": "lc2028:physics:acceleration",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=15",
       "tags": [
         "LC 2028",
         "Physics",
@@ -552,7 +1453,7 @@
       "front": "Slope and signed area under a velocity-time graph?",
       "back": "Acceleration and displacement, respectively.",
       "topicId": "lc2028:physics:acceleration",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=15",
       "tags": [
         "LC 2028",
         "Physics",
@@ -564,7 +1465,7 @@
       "front": "What does resultant force determine?",
       "back": "Acceleration for a given mass.",
       "topicId": "lc2028:physics:forces",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=16",
       "tags": [
         "LC 2028",
         "Physics",
@@ -576,7 +1477,7 @@
       "front": "Can an object experience balanced forces while moving?",
       "back": "Yes, if its velocity is constant.",
       "topicId": "lc2028:physics:forces",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=16",
       "tags": [
         "LC 2028",
         "Physics",
@@ -588,7 +1489,7 @@
       "front": "Relation between period and frequency?",
       "back": "T=1/f.",
       "topicId": "lc2028:physics:waves",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=20",
       "tags": [
         "LC 2028",
         "Physics",
@@ -600,7 +1501,7 @@
       "front": "Wave equation?",
       "back": "v=fλ.",
       "topicId": "lc2028:physics:waves",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=20",
       "tags": [
         "LC 2028",
         "Physics",
@@ -612,7 +1513,7 @@
       "front": "Define current.",
       "back": "Rate of flow of electric charge.",
       "topicId": "lc2028:physics:circuits",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
       "tags": [
         "LC 2028",
         "Physics",
@@ -624,7 +1525,7 @@
       "front": "When is V proportional to I for an ohmic conductor?",
       "back": "At constant temperature and unchanged physical conditions.",
       "topicId": "lc2028:physics:circuits",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
       "tags": [
         "LC 2028",
         "Physics",
@@ -636,7 +1537,7 @@
       "front": "Does half-life predict when one nucleus decays?",
       "back": "No; individual decays are random.",
       "topicId": "lc2028:physics:half-life",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=28",
       "tags": [
         "LC 2028",
         "Physics",
@@ -648,7 +1549,7 @@
       "front": "If background count is measured, what is corrected activity?",
       "back": "Measured count rate minus background, with matching units.",
       "topicId": "lc2028:physics:half-life",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=28",
       "tags": [
         "LC 2028",
         "Physics",
@@ -660,7 +1561,7 @@
       "front": "What kind of error is a constant offset?",
       "back": "Systematic error.",
       "topicId": "lc2028:physics:investigation",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=13",
       "tags": [
         "LC 2028",
         "Physics",
@@ -672,7 +1573,7 @@
       "front": "Does correlation alone establish causation?",
       "back": "No.",
       "topicId": "lc2028:physics:investigation",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=13",
       "tags": [
         "LC 2028",
         "Physics",
@@ -684,7 +1585,7 @@
       "front": "Relation among amount, mass, molar mass?",
       "back": "n=m/M.",
       "topicId": "lc2028:chemistry:moles",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=19",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -696,7 +1597,7 @@
       "front": "Unit of molar mass usually used in these calculations?",
       "back": "g/mol.",
       "topicId": "lc2028:chemistry:moles",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=19",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -708,7 +1609,7 @@
       "front": "What determines element identity?",
       "back": "Number of protons.",
       "topicId": "lc2028:chemistry:atomic-structure",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=18",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -720,7 +1621,7 @@
       "front": "How do isotopes differ?",
       "back": "Neutron counts, not proton counts.",
       "topicId": "lc2028:chemistry:atomic-structure",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=18",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -732,7 +1633,7 @@
       "front": "What carries charge through molten ionic solids?",
       "back": "Mobile ions.",
       "topicId": "lc2028:chemistry:bonding",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=21",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -744,7 +1645,7 @@
       "front": "Why is a material's bonding model useful?",
       "back": "It explains and predicts properties.",
       "topicId": "lc2028:chemistry:bonding",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=21",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -756,7 +1657,7 @@
       "front": "What do coefficients indicate?",
       "back": "Relative numbers of specified particles or moles.",
       "topicId": "lc2028:chemistry:stoichiometry",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=19",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -768,7 +1669,7 @@
       "front": "Should you alter subscripts to balance an equation?",
       "back": "No.",
       "topicId": "lc2028:chemistry:stoichiometry",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=19",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -780,7 +1681,7 @@
       "front": "What does strong acid signify?",
       "back": "Extensive dissociation in water, not necessarily concentrated.",
       "topicId": "lc2028:chemistry:acids",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=28",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -792,7 +1693,7 @@
       "front": "One pH unit difference corresponds to what activity ratio?",
       "back": "Tenfold.",
       "topicId": "lc2028:chemistry:acids",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=28",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -804,7 +1705,7 @@
       "front": "What does a catalyst change?",
       "back": "Reaction pathway and activation barrier.",
       "topicId": "lc2028:chemistry:rates",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=26",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -816,7 +1717,7 @@
       "front": "Why are repeats useful?",
       "back": "Assess random variation and reliability.",
       "topicId": "lc2028:chemistry:rates",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=26",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -828,7 +1729,7 @@
       "front": "What is a stakeholder?",
       "back": "A person or group affected by or able to affect the business.",
       "topicId": "lc2028:business:stakeholders",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=16",
       "tags": [
         "LC 2028",
         "Business",
@@ -840,7 +1741,7 @@
       "front": "Give one stakeholder conflict.",
       "back": "Owners may seek profit while customers seek affordable prices.",
       "topicId": "lc2028:business:stakeholders",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=16",
       "tags": [
         "LC 2028",
         "Business",
@@ -852,7 +1753,7 @@
       "front": "What is innovation?",
       "back": "Putting a new or improved approach into use to create value.",
       "topicId": "lc2028:business:enterprise",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=20",
       "tags": [
         "LC 2028",
         "Business",
@@ -864,7 +1765,7 @@
       "front": "Why test demand?",
       "back": "Reduce uncertainty and avoid committing resources based only on assumptions.",
       "topicId": "lc2028:business:enterprise",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=20",
       "tags": [
         "LC 2028",
         "Business",
@@ -876,7 +1777,7 @@
       "front": "LEO stands for?",
       "back": "Local Enterprise Office.",
       "topicId": "lc2028:business:support",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=20",
       "tags": [
         "LC 2028",
         "Business",
@@ -888,7 +1789,7 @@
       "front": "What must be checked before saying a company qualifies for a support?",
       "back": "Current eligibility and programme conditions.",
       "topicId": "lc2028:business:support",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=20",
       "tags": [
         "LC 2028",
         "Business",
@@ -900,7 +1801,7 @@
       "front": "What is the purpose of feedback in communication?",
       "back": "Check understanding and adapt.",
       "topicId": "lc2028:business:leadership",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=24",
       "tags": [
         "LC 2028",
         "Business",
@@ -912,7 +1813,7 @@
       "front": "Name two management activities.",
       "back": "Planning and organising; monitoring/controlling also valid.",
       "topicId": "lc2028:business:leadership",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=24",
       "tags": [
         "LC 2028",
         "Business",
@@ -924,7 +1825,7 @@
       "front": "Contribution per unit formula?",
       "back": "Selling price minus variable cost per unit.",
       "topicId": "lc2028:business:break-even",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
       "tags": [
         "LC 2028",
         "Business",
@@ -936,7 +1837,7 @@
       "front": "Why can break-even be misleading?",
       "back": "It assumes the model's prices and costs hold and that units can be sold.",
       "topicId": "lc2028:business:break-even",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
       "tags": [
         "LC 2028",
         "Business",
@@ -948,7 +1849,7 @@
       "front": "Primary vs secondary evidence?",
       "back": "Primary is collected first-hand for the inquiry; secondary uses existing sources or data.",
       "topicId": "lc2028:business:investigating",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=14",
       "tags": [
         "LC 2028",
         "Business",
@@ -960,7 +1861,7 @@
       "front": "Why keep a source log?",
       "back": "Traceability and evaluation.",
       "topicId": "lc2028:business:investigating",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=14",
       "tags": [
         "LC 2028",
         "Business",
@@ -1164,7 +2065,7 @@
       "front": "Cad a dhéanann tú?",
       "back": "What do you do?",
       "topicId": "lc2028:irish:oral-personal",
-      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=18",
       "tags": [
         "LC 2028",
         "Irish",
@@ -1176,7 +2077,7 @@
       "front": "Cén fáth?",
       "back": "Why?",
       "topicId": "lc2028:irish:oral-personal",
-      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=18",
       "tags": [
         "LC 2028",
         "Irish",
@@ -1188,7 +2089,7 @@
       "front": "Past tense of téigh (go)?",
       "back": "Chuaigh.",
       "topicId": "lc2028:irish:past-tense",
-      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
       "tags": [
         "LC 2028",
         "Irish",
@@ -1200,7 +2101,7 @@
       "front": "What does aréir mean?",
       "back": "Last night.",
       "topicId": "lc2028:irish:past-tense",
-      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
       "tags": [
         "LC 2028",
         "Irish",
@@ -1212,7 +2113,7 @@
       "front": "Cathain?",
       "back": "When?",
       "topicId": "lc2028:irish:reading",
-      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
       "tags": [
         "LC 2028",
         "Irish",
@@ -1224,7 +2125,7 @@
       "front": "Cá?",
       "back": "Where?",
       "topicId": "lc2028:irish:reading",
-      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
       "tags": [
         "LC 2028",
         "Irish",
@@ -1236,7 +2137,7 @@
       "front": "An bhfuil tú saor?",
       "back": "Are you free?",
       "topicId": "lc2028:irish:functional-writing",
-      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=17",
       "tags": [
         "LC 2028",
         "Irish",
@@ -1248,7 +2149,7 @@
       "front": "Tar éis na scoile?",
       "back": "After school.",
       "topicId": "lc2028:irish:functional-writing",
-      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=17",
       "tags": [
         "LC 2028",
         "Irish",
@@ -1308,7 +2209,7 @@
       "front": "SI unit of work and energy?",
       "back": "Joule (J).",
       "topicId": "lc2028:physics:energy",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=17",
       "tags": [
         "LC 2028",
         "Physics",
@@ -1320,7 +2221,7 @@
       "front": "Power relationship to time?",
       "back": "Energy transferred divided by elapsed time.",
       "topicId": "lc2028:physics:energy",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=17",
       "tags": [
         "LC 2028",
         "Physics",
@@ -1332,7 +2233,7 @@
       "front": "What is a lifecycle perspective?",
       "back": "Evaluation across extraction, production, transport, use and disposal.",
       "topicId": "lc2028:chemistry:materials",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=34",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -1344,7 +2245,7 @@
       "front": "Why avoid universal 'greenest material' claims?",
       "back": "Actual usage and system boundaries change results.",
       "topicId": "lc2028:chemistry:materials",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=34",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -1356,7 +2257,7 @@
       "front": "What is an independent variable?",
       "back": "The variable deliberately changed or selected.",
       "topicId": "lc2028:chemistry:investigation",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=15",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -1368,7 +2269,7 @@
       "front": "Why not invent missing observations?",
       "back": "It invalidates evidence and scientific conclusions.",
       "topicId": "lc2028:chemistry:investigation",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=15",
       "tags": [
         "LC 2028",
         "Chemistry",
@@ -1452,7 +2353,7 @@
       "front": "Ag a hocht a chlog?",
       "back": "At eight o'clock.",
       "topicId": "lc2028:irish:listening",
-      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
       "tags": [
         "LC 2028",
         "Irish",
@@ -1464,7 +2365,7 @@
       "front": "Cá mhéad?",
       "back": "How many/how much?",
       "topicId": "lc2028:irish:listening",
-      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
       "tags": [
         "LC 2028",
         "Irish",
@@ -1476,7 +2377,7 @@
       "front": "Cad is téama ann?",
       "back": "What is a theme?",
       "topicId": "lc2028:irish:literature",
-      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=12",
       "tags": [
         "LC 2028",
         "Irish",
@@ -1488,11 +2389,923 @@
       "front": "Léiríonn sé seo…",
       "back": "This shows…",
       "topicId": "lc2028:irish:literature",
-      "sourceUrl": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=12",
       "tags": [
         "LC 2028",
         "Irish",
         "Prós agus filíocht · Literature"
+      ]
+    },
+    {
+      "id": "lc2028:physics:constant-acceleration:recall:1",
+      "front": "When are these SUVAT equations valid?",
+      "back": "Straight-line motion with constant acceleration.",
+      "topicId": "lc2028:physics:constant-acceleration",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=15",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Kinematics: choosing the equation"
+      ]
+    },
+    {
+      "id": "lc2028:physics:constant-acceleration:recall:2",
+      "front": "At the top of a vertical throw, is acceleration zero?",
+      "back": "No; gravitational acceleration remains downward (ignoring other forces).",
+      "topicId": "lc2028:physics:constant-acceleration",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=15",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Kinematics: choosing the equation"
+      ]
+    },
+    {
+      "id": "lc2028:physics:momentum:recall:1",
+      "front": "When is total momentum conserved?",
+      "back": "When net external impulse on the system is negligible.",
+      "topicId": "lc2028:physics:momentum",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=16",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Momentum and impulse"
+      ]
+    },
+    {
+      "id": "lc2028:physics:momentum:recall:2",
+      "front": "Does an inelastic collision conserve total kinetic energy?",
+      "back": "Not generally; momentum can still be conserved.",
+      "topicId": "lc2028:physics:momentum",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=16",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Momentum and impulse"
+      ]
+    },
+    {
+      "id": "lc2028:physics:elasticity:recall:1",
+      "front": "Spring constant from an F–x graph?",
+      "back": "Gradient in the proportional region.",
+      "topicId": "lc2028:physics:elasticity",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Hooke's law and elastic energy"
+      ]
+    },
+    {
+      "id": "lc2028:physics:elasticity:recall:2",
+      "front": "Why not simply multiply endpoint F by x for spring energy?",
+      "back": "Force varies during loading; use the area, one-half Fx for a linear spring.",
+      "topicId": "lc2028:physics:elasticity",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Hooke's law and elastic energy"
+      ]
+    },
+    {
+      "id": "lc2028:physics:circular-motion:recall:1",
+      "front": "Why is constant-speed circular motion not constant velocity?",
+      "back": "Direction changes.",
+      "topicId": "lc2028:physics:circular-motion",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=18",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Uniform circular motion"
+      ]
+    },
+    {
+      "id": "lc2028:physics:circular-motion:recall:2",
+      "front": "Which direction does centripetal acceleration point?",
+      "back": "Toward the centre.",
+      "topicId": "lc2028:physics:circular-motion",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=18",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Uniform circular motion"
+      ]
+    },
+    {
+      "id": "lc2028:physics:heat:recall:1",
+      "front": "When use Q=mL rather than mc∆T?",
+      "back": "During a phase change.",
+      "topicId": "lc2028:physics:heat",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=19",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Heat, specific heat and latent heat"
+      ]
+    },
+    {
+      "id": "lc2028:physics:heat:recall:2",
+      "front": "What would a real calorimetry setup lose to surroundings?",
+      "back": "Some thermal energy; account for apparatus and environment.",
+      "topicId": "lc2028:physics:heat",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=19",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Heat, specific heat and latent heat"
+      ]
+    },
+    {
+      "id": "lc2028:physics:refraction:recall:1",
+      "front": "From what line are angles measured?",
+      "back": "The normal.",
+      "topicId": "lc2028:physics:refraction",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=20",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Refraction and total internal reflection"
+      ]
+    },
+    {
+      "id": "lc2028:physics:refraction:recall:2",
+      "front": "Conditions for total internal reflection?",
+      "back": "Higher-to-lower index and incidence above critical angle.",
+      "topicId": "lc2028:physics:refraction",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=20",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Refraction and total internal reflection"
+      ]
+    },
+    {
+      "id": "lc2028:physics:doppler:recall:1",
+      "front": "Approaching source: observed frequency higher or lower?",
+      "back": "Higher, for the specified stationary observer model.",
+      "topicId": "lc2028:physics:doppler",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Doppler effect: moving sources"
+      ]
+    },
+    {
+      "id": "lc2028:physics:doppler:recall:2",
+      "front": "Why use the radial component in circular motion?",
+      "back": "Only motion toward or away from the observer changes the rate at which wavefronts arrive in this model.",
+      "topicId": "lc2028:physics:doppler",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Doppler effect: moving sources"
+      ]
+    },
+    {
+      "id": "lc2028:physics:charge-resistivity:recall:1",
+      "front": "What is the unit of resistivity?",
+      "back": "Ω m.",
+      "topicId": "lc2028:physics:charge-resistivity",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Charge, current and resistivity"
+      ]
+    },
+    {
+      "id": "lc2028:physics:charge-resistivity:recall:2",
+      "front": "Why square the conversion factor when converting mm²?",
+      "back": "Area has two length dimensions; (10⁻³ m)²=10⁻⁶ m².",
+      "topicId": "lc2028:physics:charge-resistivity",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Charge, current and resistivity"
+      ]
+    },
+    {
+      "id": "lc2028:physics:electric-fields:recall:1",
+      "front": "What defines the direction of E?",
+      "back": "Force direction on a positive test charge.",
+      "topicId": "lc2028:physics:electric-fields",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=23",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Electrostatic forces and fields"
+      ]
+    },
+    {
+      "id": "lc2028:physics:electric-fields:recall:2",
+      "front": "If distance triples, what happens to force magnitude?",
+      "back": "It becomes 1/9 for fixed point charges.",
+      "topicId": "lc2028:physics:electric-fields",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=23",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Electrostatic forces and fields"
+      ]
+    },
+    {
+      "id": "lc2028:physics:induction:recall:1",
+      "front": "What causes induced emf?",
+      "back": "Changing magnetic flux linkage.",
+      "topicId": "lc2028:physics:induction",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=26",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Electromagnetic induction"
+      ]
+    },
+    {
+      "id": "lc2028:physics:induction:recall:2",
+      "front": "What does Lenz's law describe?",
+      "back": "Induced effects oppose the change in flux linkage.",
+      "topicId": "lc2028:physics:induction",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=26",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Electromagnetic induction"
+      ]
+    },
+    {
+      "id": "lc2028:physics:photoelectric:recall:1",
+      "front": "What is threshold frequency?",
+      "back": "Minimum frequency for ideal one-photon emission from a given material.",
+      "topicId": "lc2028:physics:photoelectric",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=28",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Photoelectric effect"
+      ]
+    },
+    {
+      "id": "lc2028:physics:photoelectric:recall:2",
+      "front": "What sets individual photon energy?",
+      "back": "Frequency, E=hf.",
+      "topicId": "lc2028:physics:photoelectric",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=28",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Photoelectric effect"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:electron-configuration:recall:1",
+      "front": "Maximum electrons in an s subshell?",
+      "back": "2.",
+      "topicId": "lc2028:chemistry:electron-configuration",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=18",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Electron configuration and ions"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:electron-configuration:recall:2",
+      "front": "What must change when an ion forms?",
+      "back": "The electron count; proton count is unchanged for the chemical process.",
+      "topicId": "lc2028:chemistry:electron-configuration",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=18",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Electron configuration and ions"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:periodic-trends:recall:1",
+      "front": "What is first ionisation energy?",
+      "back": "Energy for removal of one electron from a gaseous atom (ground state).",
+      "topicId": "lc2028:chemistry:periodic-trends",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=18",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Periodic trends"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:periodic-trends:recall:2",
+      "front": "Why are periodic trends not exceptionless laws?",
+      "back": "Subshell structure and electron pairing matter.",
+      "topicId": "lc2028:chemistry:periodic-trends",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=18",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Periodic trends"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:concentration:recall:1",
+      "front": "How many mL are in one litre?",
+      "back": "1000.",
+      "topicId": "lc2028:chemistry:concentration",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=19",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Molar concentration and dilution"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:concentration:recall:2",
+      "front": "What is conserved in ideal dilution of a non-reacting solute?",
+      "back": "Amount of solute, not concentration.",
+      "topicId": "lc2028:chemistry:concentration",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=19",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Molar concentration and dilution"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:molecular-shapes:recall:1",
+      "front": "Bond polarity and molecular polarity: difference?",
+      "back": "Unequal sharing in a bond versus overall molecular dipole.",
+      "topicId": "lc2028:chemistry:molecular-shapes",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Molecular shape and polarity"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:molecular-shapes:recall:2",
+      "front": "What is water's molecular shape?",
+      "back": "Bent.",
+      "topicId": "lc2028:chemistry:molecular-shapes",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Molecular shape and polarity"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:intermolecular-forces:recall:1",
+      "front": "What attraction does water exhibit strongly?",
+      "back": "Hydrogen bonding among molecules.",
+      "topicId": "lc2028:chemistry:intermolecular-forces",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Intermolecular interactions and properties"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:intermolecular-forces:recall:2",
+      "front": "Does solubility depend only on whether two substances are polar?",
+      "back": "No; compare interactions and total energetic/entropic factors.",
+      "topicId": "lc2028:chemistry:intermolecular-forces",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Intermolecular interactions and properties"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:ideal-gas:recall:1",
+      "front": "Why use kelvin rather than Celsius in PV=nRT?",
+      "back": "It is an absolute temperature scale.",
+      "topicId": "lc2028:chemistry:ideal-gas",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=23",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Ideal gas equation and unit analysis"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:ideal-gas:recall:2",
+      "front": "What is 1 L in cubic metres?",
+      "back": "0.001 m³.",
+      "topicId": "lc2028:chemistry:ideal-gas",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=23",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Ideal gas equation and unit analysis"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:thermochemistry:recall:1",
+      "front": "Energy sign for bond breaking?",
+      "back": "Positive input.",
+      "topicId": "lc2028:chemistry:thermochemistry",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Enthalpy changes and bond energies"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:thermochemistry:recall:2",
+      "front": "Sign of exothermic reaction enthalpy?",
+      "back": "Negative.",
+      "topicId": "lc2028:chemistry:thermochemistry",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Enthalpy changes and bond energies"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:equilibrium:recall:1",
+      "front": "At dynamic equilibrium, are reactant and product concentrations necessarily equal?",
+      "back": "No. Forward and reverse reaction rates are equal.",
+      "topicId": "lc2028:chemistry:equilibrium",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=27",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Dynamic equilibrium"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:equilibrium:recall:2",
+      "front": "Does catalyst change K?",
+      "back": "No, at constant temperature.",
+      "topicId": "lc2028:chemistry:equilibrium",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=27",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Dynamic equilibrium"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:redox:recall:1",
+      "front": "Oxidation means loss or gain of electrons?",
+      "back": "Loss.",
+      "topicId": "lc2028:chemistry:redox",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Oxidation, reduction and electron transfer"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:redox:recall:2",
+      "front": "What happens to the oxidising agent?",
+      "back": "It is reduced.",
+      "topicId": "lc2028:chemistry:redox",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Oxidation, reduction and electron transfer"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:volumetric-analysis:recall:1",
+      "front": "Why use a balanced equation in titration calculations?",
+      "back": "It supplies mole ratio between reacting species.",
+      "topicId": "lc2028:chemistry:volumetric-analysis",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=31",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Titration stoichiometry"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:volumetric-analysis:recall:2",
+      "front": "Does equivalence always occur at pH 7?",
+      "back": "No; depends on strengths and reaction system.",
+      "topicId": "lc2028:chemistry:volumetric-analysis",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=31",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Titration stoichiometry"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:organic-naming:recall:1",
+      "front": "What functional group defines alcohols?",
+      "back": "Hydroxyl (–OH) attached to the appropriate saturated carbon in these examples.",
+      "topicId": "lc2028:chemistry:organic-naming",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=32",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Organic functional groups and naming"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:organic-naming:recall:2",
+      "front": "What distinguishes structural isomers?",
+      "back": "Same molecular formula, different atom connectivity.",
+      "topicId": "lc2028:chemistry:organic-naming",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=32",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Organic functional groups and naming"
+      ]
+    },
+    {
+      "id": "lc2028:business:business-forms:recall:1",
+      "front": "Separate legal identity in these examples?",
+      "back": "A registered limited company generally has separate legal identity.",
+      "topicId": "lc2028:business:business-forms",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Business structures and liability"
+      ]
+    },
+    {
+      "id": "lc2028:business:business-forms:recall:2",
+      "front": "What must a decision about a real structure consider?",
+      "back": "Control, administration, risk, funding, legal obligations and advice.",
+      "topicId": "lc2028:business:business-forms",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Business structures and liability"
+      ]
+    },
+    {
+      "id": "lc2028:business:economic-indicators:recall:1",
+      "front": "Percentage change formula?",
+      "back": "(New−old)/old×100.",
+      "topicId": "lc2028:business:economic-indicators",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Inflation and economic indicators"
+      ]
+    },
+    {
+      "id": "lc2028:business:economic-indicators:recall:2",
+      "front": "Can a person's experienced price change differ from headline CPI?",
+      "back": "Yes, their consumption basket may differ.",
+      "topicId": "lc2028:business:economic-indicators",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Inflation and economic indicators"
+      ]
+    },
+    {
+      "id": "lc2028:business:market-research:recall:1",
+      "front": "Primary market research means what?",
+      "back": "New information collected specifically for the inquiry.",
+      "topicId": "lc2028:business:market-research",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Target markets and research"
+      ]
+    },
+    {
+      "id": "lc2028:business:market-research:recall:2",
+      "front": "Why might survey sampling bias alter a marketing plan?",
+      "back": "Responses may not represent the intended customer group.",
+      "topicId": "lc2028:business:market-research",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Target markets and research"
+      ]
+    },
+    {
+      "id": "lc2028:business:digital-models:recall:1",
+      "front": "Why is retention important to subscriptions?",
+      "back": "Recurring revenue depends on customers continuing to subscribe.",
+      "topicId": "lc2028:business:digital-models",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Technology-driven business models"
+      ]
+    },
+    {
+      "id": "lc2028:business:digital-models:recall:2",
+      "front": "What does an advertising-supported platform sell commercially?",
+      "back": "Access to or placement before audiences, under applicable rules.",
+      "topicId": "lc2028:business:digital-models",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Technology-driven business models"
+      ]
+    },
+    {
+      "id": "lc2028:business:cash-flow:recall:1",
+      "front": "Closing cash formula?",
+      "back": "Opening balance + cash receipts − cash payments.",
+      "topicId": "lc2028:business:cash-flow",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Cash flow forecasting"
+      ]
+    },
+    {
+      "id": "lc2028:business:cash-flow:recall:2",
+      "front": "Does profit always mean cash on hand?",
+      "back": "No; timing and non-cash accounting matter.",
+      "topicId": "lc2028:business:cash-flow",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Cash flow forecasting"
+      ]
+    },
+    {
+      "id": "lc2028:business:profit-margins:recall:1",
+      "front": "Why use the same profit definition when comparing margins?",
+      "back": "Otherwise different costs may be included and the comparison is invalid.",
+      "topicId": "lc2028:business:profit-margins",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Profit, margin and financial comparison"
+      ]
+    },
+    {
+      "id": "lc2028:business:profit-margins:recall:2",
+      "front": "Gross profit formula?",
+      "back": "Sales revenue minus cost of sales.",
+      "topicId": "lc2028:business:profit-margins",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Profit, margin and financial comparison"
+      ]
+    },
+    {
+      "id": "lc2028:business:employee-motivation:recall:1",
+      "front": "Does increased pay automatically solve all motivation issues?",
+      "back": "No; context and other conditions matter.",
+      "topicId": "lc2028:business:employee-motivation",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Employee motivation and development"
+      ]
+    },
+    {
+      "id": "lc2028:business:employee-motivation:recall:2",
+      "front": "What is one way to evaluate a training intervention?",
+      "back": "Compare relevant skill/task performance and feedback before and after.",
+      "topicId": "lc2028:business:employee-motivation",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Employee motivation and development"
+      ]
+    },
+    {
+      "id": "lc2028:business:consumer-comparison:recall:1",
+      "front": "Why standardise units?",
+      "back": "So different sizes can be compared consistently.",
+      "topicId": "lc2028:business:consumer-comparison",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=28",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Consumer price and value comparisons"
+      ]
+    },
+    {
+      "id": "lc2028:business:consumer-comparison:recall:2",
+      "front": "Where check current Irish consumer guidance?",
+      "back": "CCPC official information.",
+      "topicId": "lc2028:business:consumer-comparison",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=28",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Consumer price and value comparisons"
+      ]
+    },
+    {
+      "id": "lc2028:business:risk-management:recall:1",
+      "front": "Name one useful element of a contingency plan.",
+      "back": "Trigger, responsible person, alternative action or communication plan.",
+      "topicId": "lc2028:business:risk-management",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=23",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Risk identification and contingency planning"
+      ]
+    },
+    {
+      "id": "lc2028:business:risk-management:recall:2",
+      "front": "Why review risks periodically?",
+      "back": "Conditions, likelihood and impact can change.",
+      "topicId": "lc2028:business:risk-management",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=23",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Risk identification and contingency planning"
+      ]
+    },
+    {
+      "id": "lc2028:irish:school-oral:recall:1",
+      "front": "Cén t-ábhar?",
+      "back": "Which subject?",
+      "topicId": "lc2028:irish:school-oral",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Mo scoil · School conversation"
+      ]
+    },
+    {
+      "id": "lc2028:irish:school-oral:recall:2",
+      "front": "Cén fáth?",
+      "back": "Why?",
+      "topicId": "lc2028:irish:school-oral",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Mo scoil · School conversation"
+      ]
+    },
+    {
+      "id": "lc2028:irish:present-habit:recall:1",
+      "front": "What is téim?",
+      "back": "I go.",
+      "topicId": "lc2028:irish:present-habit",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=18",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "An aimsir láithreach · Habits"
+      ]
+    },
+    {
+      "id": "lc2028:irish:present-habit:recall:2",
+      "front": "Difference between Tá mé and Bím?",
+      "back": "Current state versus habitual state, respectively.",
+      "topicId": "lc2028:irish:present-habit",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=18",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "An aimsir láithreach · Habits"
+      ]
+    },
+    {
+      "id": "lc2028:irish:future-plans:recall:1",
+      "front": "Future form of téigh (go)?",
+      "back": "Rachaidh.",
+      "topicId": "lc2028:irish:future-plans",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "An aimsir fháistineach · Plans"
+      ]
+    },
+    {
+      "id": "lc2028:irish:future-plans:recall:2",
+      "front": "What does amárach mean?",
+      "back": "Tomorrow.",
+      "topicId": "lc2028:irish:future-plans",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "An aimsir fháistineach · Plans"
+      ]
+    },
+    {
+      "id": "lc2028:irish:yes-no:recall:1",
+      "front": "Answer forms for An bhfuil…?",
+      "back": "Tá / Níl.",
+      "topicId": "lc2028:irish:yes-no",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Ceisteanna · Yes/no responses"
+      ]
+    },
+    {
+      "id": "lc2028:irish:yes-no:recall:2",
+      "front": "Answer forms for An raibh…?",
+      "back": "Bhí / Ní raibh.",
+      "topicId": "lc2028:irish:yes-no",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Ceisteanna · Yes/no responses"
+      ]
+    },
+    {
+      "id": "lc2028:irish:prepositional-pronouns:recall:1",
+      "front": "Ag + mé?",
+      "back": "Agam.",
+      "topicId": "lc2028:irish:prepositional-pronouns",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Forainmneacha réamhfhoclacha · Common pronouns"
+      ]
+    },
+    {
+      "id": "lc2028:irish:prepositional-pronouns:recall:2",
+      "front": "Is maith ___ (he likes)?",
+      "back": "Leis.",
+      "topicId": "lc2028:irish:prepositional-pronouns",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Forainmneacha réamhfhoclacha · Common pronouns"
+      ]
+    },
+    {
+      "id": "lc2028:irish:picture-narrative:recall:1",
+      "front": "Ar dtús?",
+      "back": "At first/first.",
+      "topicId": "lc2028:irish:picture-narrative",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Scéal ó phictiúir · Sequence narration"
+      ]
+    },
+    {
+      "id": "lc2028:irish:picture-narrative:recall:2",
+      "front": "Ina dhiaidh sin?",
+      "back": "After that.",
+      "topicId": "lc2028:irish:picture-narrative",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Scéal ó phictiúir · Sequence narration"
+      ]
+    },
+    {
+      "id": "lc2028:irish:opinion-paragraph:recall:1",
+      "front": "Dar liom?",
+      "back": "In my opinion.",
+      "topicId": "lc2028:irish:opinion-paragraph",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Mo thuairim · Short opinion paragraph"
+      ]
+    },
+    {
+      "id": "lc2028:irish:opinion-paragraph:recall:2",
+      "front": "Ach?",
+      "back": "But.",
+      "topicId": "lc2028:irish:opinion-paragraph",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Mo thuairim · Short opinion paragraph"
       ]
     }
   ]

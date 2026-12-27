@@ -1,0 +1,24 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const C=require('../content.js');
+const url=process.env.AC_URL||'http://127.0.0.1:8127/master/academics/index.html';
+(async()=>{
+ const options={headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']};
+ if(process.env.CHROMIUM)options.executablePath=process.env.CHROMIUM;
+ else if(require('node:fs').existsSync('/usr/bin/chromium'))options.executablePath='/usr/bin/chromium';
+ const browser=await chromium.launch(options);
+ try{for(const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]]){
+  const ctx=await browser.newContext({viewport,isMobile:name==='mobile',hasTouch:name==='mobile'});
+  const p=await ctx.newPage();let errors=[];p.on('pageerror',e=>errors.push(String(e)));
+  for(const l of C.lessons){
+   await p.goto(url+'?topic='+encodeURIComponent(l.id));
+   await p.locator('#ac-body h2').waitFor();
+   assert.equal(await p.locator('#ac-body h2').first().innerText(),l.title,l.id);
+   assert.equal(await p.locator('.ac-alignment a').getAttribute('href'),l.curriculumAlignment.url,l.id);
+   assert.equal(await p.getByRole('button',{name:'Start guided question ›'}).count(),1,l.id);
+   assert.equal(await p.locator('.ac-pitfall').count(),l.pitfall?1:0,l.id);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),l.id+' overflow on '+name);
+   assert.equal(await p.locator('.ac-prereq .ac-topic').count(),l.prerequisites.length,l.id);
+  }
+  assert.deepEqual(errors,[]);await ctx.close();console.log(name+' rendered '+C.lessons.length+' lesson routes, sources, prerequisites and width without error');
+ }}finally{await browser.close()}
+})().catch(err=>{console.error(err);process.exit(1)});
