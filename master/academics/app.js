@@ -21,7 +21,7 @@
  const fmtDate=t=>new Intl.DateTimeFormat('en-IE',{dateStyle:'medium',timeStyle:'short'}).format(new Date(t));
  function nav(){
   $('ac-count').textContent=C.lessons.length;
-  $('ac-subjects').innerHTML=Object.entries(C.subjects).map(([id,s])=>'<div><button class="ac-subject" type="button" data-subject="'+id+'" aria-pressed="'+(sub===id)+'" aria-label="'+esc(s.name+' '+s.level)+'"><img class="uc-pixel" src="assets/'+id+'.png" alt=""><span>'+esc(s.name)+'</span><small>'+s.level+'</small></button>'+(id===sub?'<div class="ac-topic-list">'+subjectLessons().map(l=>topicButton(l,true)).join('')+'</div>':'')+'</div>').join('');
+  $('ac-subjects').innerHTML=Object.entries(C.subjects).map(([id,s])=>'<div><button class="ac-subject" type="button" data-subject="'+id+'" aria-pressed="'+(sub===id)+'"><img class="uc-pixel" src="assets/'+id+'.png" alt=""><span>'+esc(s.name)+'</span><small>'+s.level+'</small></button>'+(id===sub?'<div class="ac-topic-list">'+subjectLessons().map(l=>topicButton(l,true)).join('')+'</div>':'')+'</div>').join('');
   $('ac-mobile-sub').innerHTML=Object.entries(C.subjects).map(([id,s])=>'<option value="'+id+'"'+(id===sub?' selected':'')+'>'+esc(s.name+' '+s.level)+'</option>').join('');
   $('ac-subjects').classList.toggle('ac-browse-open',browse);$('ac-browse').setAttribute('aria-expanded',String(browse));
   $('ac-mobile-topic').innerHTML=subjectLessons().map(l=>'<option value="'+esc(l.id)+'"'+(l.id===lesson.id?' selected':'')+'>'+esc(l.title)+'</option>').join('');
