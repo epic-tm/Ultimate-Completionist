@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:uc:review:assessment-evidence:v1",
+  "title": "UC independent assessment review evidence proposal",
+  "description": "Review-only design contract, not a submission API, proof of identity, authentication, official test record or production data change. Keep raw answers and supporting evidence private. Public practice cannot create a verified award.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "assessmentId",
+    "protocolId",
+    "protocolVersion",
+    "criteriaVersion",
+    "administration",
+    "result",
+    "review"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1-draft"
+    },
+    "assessmentId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{16,128}$",
+      "description": "Opaque, randomly issued assessment ID, not a name, email or username."
+    },
+    "protocolId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,79}$"
+    },
+    "protocolVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "criteriaVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Exact approved/frozen catalogue version; draft criteria cannot award a live achievement."
+    },
+    "dataKeyVersion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 100
+    },
+    "generatorVersion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 100
+    },
+    "administration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "preRegistered",
+        "startedAt",
+        "endedAt",
+        "freshInput",
+        "allowedConditionsSummary"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "public-practice",
+            "independent-observer",
+            "recognised-official-result"
+          ]
+        },
+        "preRegistered": {
+          "type": "boolean"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "freshInput": {
+          "enum": [
+            "public-repeat",
+            "public-fresh-seed",
+            "independently-issued-unseen",
+            "official-event",
+            "unknown"
+          ]
+        },
+        "inputDigest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA256 of a private input/response artifact for data continuity; not a signature or evidence of independence by itself."
+        },
+        "allowedConditionsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "No personal device identifiers, credentials, or sensitive account data."
+        },
+        "accommodations": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Describe relevant changed measurement conditions, not disabilities or private medical information."
+        },
+        "applicableApparatus": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Calibrated apparatus or input method when relevant, no serial numbers."
+        },
+        "privateEvidenceRef": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 240,
+          "description": "Opaque reference to authorised private evidence storage, never a public bearer link.",
+          "pattern": "^[A-Za-z0-9_-]{1,240}$"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "scoringRule",
+        "score",
+        "total",
+        "timingSatisfied",
+        "invalidReasons"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unverified-practice",
+            "awaiting-review",
+            "criterion-met",
+            "criterion-not-met",
+            "invalid",
+            "needs-reassessment"
+          ]
+        },
+        "scoringRule": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "total": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "units": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 80
+        },
+        "elapsedMilliseconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "timingSatisfied": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "invalidReasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 250
+          },
+          "maxItems": 20
+        },
+        "manualReviewRequired": {
+          "type": "boolean"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not-verified",
+            "pending-independent-review",
+            "accepted",
+            "rejected",
+            "needs-reassessment"
+          ]
+        },
+        "reviewerRole": {
+          "enum": [
+            "not-applicable",
+            "approved-independent-reviewer",
+            "recognised-official-organiser"
+          ]
+        },
+        "decisionAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 1500
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "administration": {
+            "properties": {
+              "mode": {
+                "const": "public-practice"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "result": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "unverified-practice",
+                  "invalid"
+                ]
+              }
+            }
+          },
+          "review": {
+            "properties": {
+              "status": {
+                "const": "not-verified"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review": {
+            "properties": {
+              "status": {
+                "const": "accepted"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "administration": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "independent-observer",
+                  "recognised-official-result"
+                ]
+              },
+              "freshInput": {
+                "enum": [
+                  "independently-issued-unseen",
+                  "official-event"
+                ]
+              }
+            }
+          },
+          "result": {
+            "properties": {
+              "status": {
+                "const": "criterion-met"
+              },
+              "invalidReasons": {
+                "maxItems": 0
+              },
+              "manualReviewRequired": {
+                "const": false
+              }
+            }
+          },
+          "review": {
+            "required": [
+              "reviewerRole",
+              "decisionAt"
+            ],
+            "properties": {
+              "reviewerRole": {
+                "enum": [
+                  "approved-independent-reviewer",
+                  "recognised-official-organiser"
+                ]
+              },
+              "decisionAt": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "administration": {
+            "properties": {
+              "mode": {
+                "const": "independent-observer"
+              }
+            }
+          },
+          "review": {
+            "properties": {
+              "status": {
+                "const": "accepted"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "administration": {
+            "properties": {
+              "preRegistered": {
+                "const": true
+              },
+              "freshInput": {
+                "const": "independently-issued-unseen"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
