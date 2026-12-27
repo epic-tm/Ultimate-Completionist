@@ -36,3 +36,38 @@ All copy and worked examples were authored for this project. References are link
 2. Expand grouped Handbook pathways into skill-specific chapters and criterion-specific assessment banks, particularly the new proposed catalogue candidates; high-risk activities continue to require recognized supervised training. Candidate-map gap statuses remain authoritative for unimplemented candidate guidance.
 3. Add richer cross-topic graph visualization, accessible deep navigation, more original diagrams, larger authored recall banks, content editing/review/versioning workflow and offline media where appropriate. Current topic path view is compact prerequisite-based browsing, not a fully plotted network.
 4. Actual iPhone Safari screen reader/touch QA, formal accessibility audit, and real-device visual comparison remain required. Add account-linked local-data opt-in migration only after authenticated privacy design, consent and conflict tests. No production publication by this work.
+
+## Additive follow-up · content v2026-12-28.2
+
+The first release above remains historically accurate for commit `3fa06eb`. Accessibility/CSP commit `247131c` uses visible accessible names, one main landmark at mobile browse and strict local runtime policy. The expansion builds on it and preserves the original 46 articles, 59 guides and 210 recall prompt IDs/data exactly.
+
+**Current expanded counts:** 61 articles across all 16 categories (+15, including six Advanced articles), 85 learning pathways (+26 candidate-specific), 307 linked recall prompts (+97). Baseline catalogue links remain 264/264 inclusive of the derived final. Candidate IDs remain separate from baseline `.achievementIds` and appear visibly labelled Proposed; checking local guide milestones cannot award them. All 29 candidates now have a dedicated authored core pathway. This means genuinely tailored instruction and candidate-specific testing/safety guidance, **not completed official qualification, frozen independent assessment bank, or approval of candidate achievements**.
+
+### New depth and candidate practice
+
+| Area | Added article/guide content |
+|---|---|
+| Mathematics | Combinations and expected value, integrals, signed running totals, mixed probability practice |
+| Physics and chemistry | Refraction/thin lenses, wave optics, synthetic titration calculations and teacher-approved practical route |
+| Geography and computing | Drainage divides from contours, spatial data/CRS, GIS analysis, spreadsheet validation/reconciliation, Git branching and recovery, controlled regression fault testing |
+| Biology and history | Diagnostic species identification with safe field guide, consented oral history and preservation |
+| Psychology and communication | Working memory, one-pass spoken digits, ordered binary grids, constructive feedback, neutral mediation, source briefings, two-learner revisions |
+| Physical | Supervised indoor-rowing progression (2,000/10,000/21,097 m) and coached 400 m individual medley |
+| Creative | Original relief edition, sequential comic, eight-page editorial publication and original arrangement (no reproduction of protected music) |
+| Practical | Disposable account security/recovery, supervised FSAI-based controls/temperature-log training, manufacturer-guided parked car checks, disconnected/mock water isolation |
+
+Additional references include verified OpenStax topic-specific chapters, USGS, QGIS training manual, Microsoft Support, Pro Git, Python unittest documentation, Concept2, World Rowing, World Aquatics overview, UK NCSC, FSAI training/skills, MII ethics, EEF, National Biodiversity Data Centre (Ireland), OHA, National Gallery of Art, Library of Congress, Adobe typography guidance, RSA and Uisce Éireann. References are link-only; specific regulated training and current local standards must be verified by authorized qualified professionals. User-provided or original music only; no scores, recordings or copied Minecraft assets added.
+
+### Candidate-map reconciliation
+
+`candidate-guide-upgrades.js` exports `candidateGuideUpgrades`, `candidateDefinitions` and `getCandidateUpgrade(domain/id or id)`; `docs/master/knowledge-candidate-upgrades.json` provides machine-readable **proposed** map update. It does not replace the independently authored `candidate-guide-map.js` (root owns integration). Each of the 29 entries now maps to a real `guideId`, related knowledge and an explicit unresolved assessment gate. The original catalogue's proposed requirements and verification are surfaced exactly in the candidate guide's expandable achievement section; they are not added to canonical released definitions. `findCandidateGuideForAchievement()` is separately exported; `findGuideForAchievement()` remains baseline-only. Example: `?achievement=physical/p-row2k` opens `skill.indoor-rowing` with a visible candidate notice, `?achievement=technical/t-gis` opens `skill.gis`, and `?achievement=creative/c-arrange` opens `skill.arrangement`. The earlier map statuses/metrics describe pre-expansion history; current upgrade is 29 direct-core, 0 partial, 0 missing, pending integration review. Remaining gaps are independent content/assessment review, qualified observations, actual proof and explicit catalogue approval, not absent guide text.
+
+### Additional validation and visual loop
+
+`node master/knowledge/test-content.mjs` validated 61/16 articles/categories, 85 guides, 307 unique Recall IDs, no unresolved relations or source references, 264/264 baseline catalogue coverage and all 29 distinct proposed candidate mappings with valid guide IDs; none are silently inserted in baseline IDs. Browser flows test advanced difficulty, new candidate deep links, prior routes, responsive controls, bookmarks/checkmarks, return-to-list, keyboard order, no overflow and no page errors. Axe-core scanned desktop/mobile browse, article, guide, advanced article and candidate guide (10 route scans; WCAG 2.0/2.1 A/AA + best-practice rules): zero violations. Added strict CSP to review index. Candidate notice originally repeated all related guide links, making mobile readers scroll past excessive material; moved related links to the existing related section for direct-core and compacted candidate notice, then re-rendered desktop/mobile. Direct route selects and scrolls the appropriate shelf/index row. Captured `/tmp/uc-knowledge-screenshots/{desktop-candidate-rowing,mobile-candidate-gis,desktop-advanced-article,mobile-advanced-article}.png` along with baseline route screenshots. Actual iPhone Safari remains unverified.
+
+### Still unfinished
+
+Full independent subject review, assessed question banks, specialist instruction and all professional/physical verification; comprehensive subject coverage through school and university levels; actual iPhone Safari and screen-reader testing; content editing and moderation model; privacy-safe opt-in account synchronization. No production data was modified, no credentials used, no new candidate is awarded or active outside approved review. 
+
+`python master/knowledge/test-all-routes.py` additionally rendered all 146 content routes (61 articles + 85 guides) and all 29 candidate achievement deep links at both 1440×900 desktop and 390×844 mobile, **350 actual browser route visits**, verifying expected content title, at least two recall prompts per entry, candidate title and exact Atlas link, no horizontal overflow and no page JavaScript errors. All passed.

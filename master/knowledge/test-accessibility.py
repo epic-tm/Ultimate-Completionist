@@ -16,8 +16,10 @@ with sync_playwright() as p:
  all_results=[]
  for name,w,h in [('desktop',1440,900),('mobile',390,844)]:
   page=browser.new_page(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=name=='mobile',has_touch=name=='mobile')
-  for route,query in [('browse',''),('article','?article=knowledge.physics.forces'),('guide','?guide=skill.running')]:
-   page.goto(base+query);page.wait_for_selector('.book-row',state='attached');page.wait_for_function('document.fonts.status === "loaded"');page.evaluate(AXE)
+  for route,query in [('browse',''),('article','?article=knowledge.physics.forces'),('guide','?guide=skill.running'),('advanced','?article=knowledge.chemistry.titration'),('candidate','?achievement=technical%2Ft-gis')]:
+   page.goto(base+query);page.wait_for_selector('.book-row',state='attached');page.wait_for_function('document.fonts.status === "loaded"');
+   if route=='candidate':page.wait_for_selector('[data-candidate-coverage="direct-core"]')
+   page.evaluate(AXE)
    res=page.evaluate('async()=>await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa","best-practice"]}})')
    violations=[{'id':v['id'],'nodes':[n['target'] for n in v['nodes']]}for v in res['violations']]
    all_results.append({'route':name+' '+route,'violations':violations});print(name,route,'violations',json.dumps(violations))
