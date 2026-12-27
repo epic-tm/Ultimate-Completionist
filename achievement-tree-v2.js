@@ -169,7 +169,7 @@ function totals(){return ucAllCategories.reduce((acc,c)=>{const x=summary(c.id);
 function render(){
  hideTooltip();graph=layout();world.style.width=graph.width+'px';world.style.height=graph.height+'px';wires.setAttribute('viewBox','0 0 '+graph.width+' '+graph.height);wires.replaceChildren();nodesEl.replaceChildren();
  const total=totals(),domain=selected==='overview'?total:summary(selected);
- $('#count').textContent=total.n+' / '+total.total+' achievements';$('#sample').textContent='Player tier '+rank(total.n/total.total);
+ $('#count').textContent=total.n+' / '+total.total;$('#count').setAttribute('aria-label',total.n+' of '+total.total+' achievements');$('#sample').textContent='Player tier '+rank(total.n/total.total);
  $('#domainTitle').textContent=selected==='overview'?'Achievement Atlas':domInfo(selected).label;
  $('#domainCount').textContent=domain.n+' / '+domain.total+' earned';
  $('.domainProgress').setAttribute('aria-valuenow',Math.floor(domain.n/domain.total*100));$('.domainProgress i').style.width=(domain.n/domain.total*100)+'%';
@@ -218,18 +218,20 @@ function render(){
    b.onclick=()=>{hideTooltip();playClick();show(n.id)};placed(b,p);
   }
  }
- paintBlocks(selected);renderList();if(needsFit)fit();else update();
+ renderList();if(needsFit)fit();else update();
 }
 function tabs(){
  tablist.replaceChildren();
  for(const cat of [{id:'overview',name:'Overview',symbol:'star'},...ucAllCategories]){
-  const b=document.createElement('button');b.type='button';b.dataset.domain=cat.id;b.id='tab-'+cat.id;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');b.innerHTML=pixelIcon(cat.symbol,'#ddd')+'<span></span>';b.querySelector('span').textContent=cat.name;b.onclick=()=>select(cat.id);tablist.append(b)
+  const b=document.createElement('button');b.type='button';b.dataset.domain=cat.id;b.id='tab-'+cat.id;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');b.innerHTML=pixelIcon(cat.symbol,'#ddd')+'<span></span>';b.querySelector('span').textContent=cat.name;b.setAttribute('aria-label',cat.name);b.title=cat.name;b.onclick=()=>select(cat.id);tablist.append(b)
  }updateTabs()
 }
-function updateTabs(){for(const b of tablist.querySelectorAll('button')){b.setAttribute('aria-selected',String(b.dataset.domain===selected));b.tabIndex=b.dataset.domain===selected?0:-1}$('#panel').setAttribute('aria-labelledby','tab-'+selected)}
+function updateTabs(){for(const b of tablist.querySelectorAll('button')){b.setAttribute('aria-selected',String(b.dataset.domain===selected));b.tabIndex=b.dataset.domain===selected?0:-1}$('#panel').setAttribute('aria-labelledby','tab-'+selected);
+ const active=$('#tab-'+selected);if(active){const r=active.getBoundingClientRect(),t=tablist.getBoundingClientRect();if(r.left<t.left)tablist.scrollLeft-=t.left-r.left+6;if(r.right>t.right)tablist.scrollLeft+=r.right-t.right+6}}
+
 function select(id){
  if(id!=='overview'&&!Object.hasOwn(trees,id))return;
- if(dlg.open)dlg.close();current=null;selected=id;query='';$('#findAchievement').value='';needsFit=true;switchView(false);updateTabs();render()
+ if(dlg.open)dlg.close();current=null;selected=id;query='';$('#findAchievement').value='';setSearch(false);closeOptions();needsFit=true;switchView(false);updateTabs();render()
 }
 tablist.addEventListener('keydown',e=>{
  const cats=[{id:'overview'},...ucAllCategories],current=cats.findIndex(d=>d.id===selected);
@@ -251,17 +253,32 @@ function renderList(){
  }
 }
 function switchView(list){
- hideTooltip();listMode=list;$('#milestoneList').hidden=!list;viewport.hidden=list;$('#controls').hidden=list;
+ hideTooltip();listMode=list;$('#viewLabel').textContent=list?'Catalogue':mode==='expanded'?'Expanded':'Compact';$('#milestoneList').hidden=!list;viewport.hidden=list;$('#controls').hidden=list;
  $('#treeView').setAttribute('aria-pressed',String(!list&&mode==='compact'));$('#expandedView').setAttribute('aria-pressed',String(!list&&mode==='expanded'));$('#listView').setAttribute('aria-pressed',String(list));
  if(list)renderList();else update()
 }
 function modeTo(m){const previous=mode;mode=m;try{localStorage.setItem('uc-tree-view-v2',m)}catch{}switchView(false);if(previous!==m){needsFit=true;render()}}
-$('#treeView').onclick=()=>modeTo('compact');$('#expandedView').onclick=()=>modeTo('expanded');$('#listView').onclick=()=>switchView(true);
+const options=$('#viewOptions'),searchPanel=$('#searchPanel'),searchToggle=$('#searchToggle');
+function closeOptions(refocus=false){if(options.open){options.open=false;if(refocus)$('#viewToggle').focus({preventScroll:true})}}
+function setSearch(open,refocus=false){
+ searchPanel.hidden=!open;searchToggle.setAttribute('aria-expanded',String(open));
+ if(open){closeOptions();$('#findAchievement').focus({preventScroll:true})}
+ else{if(query){query='';$('#findAchievement').value='';switchView(false)}if(refocus)searchToggle.focus({preventScroll:true})}
+}
+searchToggle.onclick=()=>setSearch(searchPanel.hidden,true);
+$('#searchClose').onclick=()=>setSearch(false,true);
+options.addEventListener('toggle',()=>{if(options.open)hideTooltip()});
+document.addEventListener('pointerdown',e=>{if(options.open&&!options.contains(e.target))closeOptions()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||dlg.open)return;if(options.open){closeOptions(true);e.preventDefault()}else if(!searchPanel.hidden){setSearch(false,true);e.preventDefault()}});
+function chooseView(m){if(query){query='';$('#findAchievement').value=''}setSearch(false);if(m==='list')switchView(true);else modeTo(m);closeOptions(true)}
+$('#treeView').onclick=()=>chooseView('compact');$('#expandedView').onclick=()=>chooseView('expanded');$('#listView').onclick=()=>chooseView('list');
 $('#findAchievement').oninput=e=>{query=e.target.value.trim().toLowerCase();switchView(true)};
-$('#skillJump').onchange=e=>{const skill=e.target.value;if(!skill)return;const p=[...graph.positions.values()].filter(p=>p.lane?.skill===skill).sort((a,b)=>a.y-b.y||a.x-b.x)[0];if(p){switchView(false);view.x=Math.min(12,viewport.clientWidth/2-p.x*view.scale);view.y=100-p.y*view.scale;update()}};
+$('#skillJump').onchange=e=>{const skill=e.target.value;if(!skill)return;const p=[...graph.positions.values()].filter(p=>p.lane?.skill===skill).sort((a,b)=>a.y-b.y||a.x-b.x)[0];if(p){query='';$('#findAchievement').value='';setSearch(false);switchView(false);view.x=Math.min(12,viewport.clientWidth/2-p.x*view.scale);view.y=100-p.y*view.scale;update();closeOptions(true)}};
+let saveTimer;
+function notifySave(){const el=$('#save');el.textContent='Progress saved';el.classList.add('visible');clearTimeout(saveTimer);saveTimer=setTimeout(()=>{el.classList.remove('visible');el.textContent=''},2600)}
 function saveState(n,value){
  if(!achievementProgress.set(selected,n,value)){$('#trackingInfo').textContent='Storage unavailable. No changes saved.';return}
- render();show(n.id);try{parent.updateProfile?.()}catch{}
+ render();show(n.id);notifySave();try{parent.updateProfile?.()}catch{}
 }
 function show(id){
  const n=byId(id);if(!n)return;current=id;const result=progress(selected,n),done=result.complete;
@@ -412,30 +429,3 @@ document.fonts?.ready.then(()=>{if(mode==='expanded'&&selected!=='overview'){nee
 window.addEventListener('achievementcatalog',()=>{loadProgress();render();if(dlg.open&&current!==null){if(byId(current))show(current);else dlg.close()}});
 achievementCatalog.refresh();
 
-// Seamless, original rough stone. The quantised multi-scale grain creates
-// irregular mineral patches instead of mortar seams or brick rectangles.
-function paintBlocks(domain){
- const stage=$('#stage');if(stage.dataset.block==='stone')return;
- stage.dataset.block='stone';
- const tile=document.createElement('canvas');tile.width=tile.height=32;
- const ctx=tile.getContext('2d');let seed=68291;
- const rand=()=>((seed=seed*16807%2147483647)/2147483647);
- const field=n=>Array.from({length:n*n},rand);
- const coarse=field(8),medium=field(16),fine=field(32);
- function sample(f,n,x,y){
-  const u=x*n/32,v=y*n/32,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j;
-  const at=(i,j)=>f[((j+n)%n)*n+(i+n)%n];
-  return (at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)+(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b;
- }
- const colours=[62,67,72,78,83,89,94];
- for(let y=0;y<32;y++)for(let x=0;x<32;x++){
-  const dx=sample(medium,16,x,y)>.55?1:0;
-  const n=.49*sample(coarse,8,x+dx,y)+.38*sample(medium,16,x,y)+.13*fine[y*32+x];
-  const v=colours[Math.max(0,Math.min(6,Math.floor((n-.13)*9)))];
-  ctx.fillStyle='rgb('+v+','+v+','+v+')';ctx.fillRect(x,y,1,1);
- }
- // Pre-scale into a 128px PNG, so CSS background interpolation cannot blur it.
- const scaled=document.createElement('canvas');scaled.width=scaled.height=128;
- const pixelCtx=scaled.getContext('2d');pixelCtx.imageSmoothingEnabled=false;pixelCtx.drawImage(tile,0,0,128,128);
- stage.style.setProperty('--blocks','url('+scaled.toDataURL()+')');
-}

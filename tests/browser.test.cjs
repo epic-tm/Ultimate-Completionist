@@ -1,8 +1,10 @@
 const assert=require('node:assert/strict'),{chromium}=require('playwright'),{spawn}=require('node:child_process');
 const fs=require('node:fs'),catalogue=require('../catalogue-v2.json');const fixture='tests/harness.html';
-fs.writeFileSync(fixture,`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}iframe{width:100vw;height:100vh;border:0}</style><script>
+fs.writeFileSync(fixture,`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;background:#020202}#portal{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#portal[hidden]{display:none}.gateway-fallback{background-image:radial-gradient(circle,#444 1px,transparent 2px);background-size:61px 83px}iframe{position:relative;width:100vw;height:100vh;border:0}</style><canvas id="portal" aria-hidden="true"></canvas><script src="../gateway.js"></script><script>
 const member=new URLSearchParams(location.search).has('member');window.UC={uid:member?'test-member':'test-founder',self:{role:member?'Member':'Founder',profile:{progress:{entries:{}}}}};window.returnToMenu=()=>{};window.updateProfile=()=>{};window.questStore={snapshot:()=>({records:{}}),today:()=> '2026-12-27'};
 localStorage.setItem('uc-audio','off');localStorage.setItem('uc-core-v1:physical',JSON.stringify({'push-forward':{value:25,date:'2026-12-01'}}));</script><script src="../achievement-release-policy.js"></script><iframe src="../achievements-v2.html"></iframe>`);
+const choose=async(f,id)=>{if(!await f.locator('#viewOptions').getAttribute('open')&&await f.locator('#viewOptions[open]').count()===0)await f.locator('#viewToggle').click();await f.locator('#'+id).click()};
+const search=async(f,value)=>{if(!await f.locator('#findAchievement').isVisible())await f.locator('#searchToggle').click();await f.locator('#findAchievement').fill(value)};
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{stdio:'ignore'});
 (async()=>{let browser;try{
  await new Promise(r=>setTimeout(r,700));browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}:{})});
@@ -17,6 +19,19 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   const errors=[];const productionRequests=[];page.on('pageerror',e=>errors.push(String(e)));page.on('request',req=>{if(req.url().includes('supabase.co'))productionRequests.push(req.url())});
   await page.goto('http://127.0.0.1:8765/tests/harness.html');const f=page.frameLocator('iframe');
   await f.locator('#tab-physical').click();await f.locator('.node[data-id="p-run1"]').waitFor({state:'attached'});assert.equal(await f.locator('#legacyArchive').isVisible(),false);
+  assert.equal(await f.locator('footer').count(),0);
+  assert.equal(await f.locator('#searchPanel').isVisible(),false);
+  assert.equal(await f.locator('#sound').isVisible(),false);
+  assert.equal(await f.locator('#tab-physical').getAttribute('aria-label'),'Physical');
+  assert.equal(await f.locator('#tab-physical').getAttribute('aria-selected'),'true');
+  assert.ok(await f.locator('#domains button').evaluateAll(bs=>bs.every(b=>b.offsetWidth>=44&&b.offsetHeight>=44&&b.querySelector('img')?.offsetWidth===32)));
+  assert.equal(await f.locator('#stage').evaluate(e=>getComputedStyle(e).backgroundImage),'none');
+  assert.equal(await f.locator('html').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
+  assert.ok(await page.evaluate(()=>typeof gateway.active==='function'));
+  await f.locator('#tab-physical').focus();await f.locator('#tab-physical').press('ArrowRight');assert.equal(await f.locator('#tab-mental').getAttribute('aria-selected'),'true');await f.locator('#tab-mental').press('ArrowLeft');assert.equal(await f.locator('#tab-physical').getAttribute('aria-selected'),'true');
+  await f.locator('#viewToggle').click();assert.equal(await f.locator('#sound').isVisible(),true);assert.equal(await f.locator('#skillJump').isVisible(),true);await page.screenshot({path:'test-options-'+viewport.width+'.png'});await f.locator('#viewToggle').press('Escape');assert.equal(await f.locator('#sound').isVisible(),false);
+  await f.locator('#searchToggle').click();assert.equal(await f.locator('#findAchievement').isVisible(),true);await f.locator('#searchClose').click();assert.equal(await f.locator('#findAchievement').isVisible(),false);
+
   assert.equal(await f.locator('.node[data-id]').count(),catalogue.domains.find(d=>d.id==='physical').count);await f.locator('.node.compact[data-id="p-run1"] img').evaluate(img=>img.decode());const compactStyle=await f.locator('.node.compact[data-id="p-run1"]').evaluate(e=>{const img=e.querySelector('img'),r=img.getBoundingClientRect();return {width:e.offsetWidth,height:e.offsetHeight,iconW:img.naturalWidth,iconH:img.naturalHeight,renderW:r.width,renderH:r.height,rendering:getComputedStyle(img).imageRendering}});assert.deepEqual(compactStyle,{width:52,height:52,iconW:16,iconH:16,renderW:32,renderH:32,rendering:'pixelated'});await page.screenshot({path:'test-compact-'+viewport.width+'.png'});
   assert.equal(await f.locator('.node[data-id="p-run1"] .ucFrame.task').count(),1);
   assert.equal(await f.locator('.node[data-id="p-marathon"] .ucFrame.goal').count(),1);
@@ -26,16 +41,16 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
    await f.locator('#ucNodeTooltip').waitFor({state:'visible'});
    assert.equal(await f.locator('#ucNodeTooltip .nodeName').innerText(),'First Steps');assert.equal(await f.locator('#ucNodeTooltip .ucFrame').count(),0);
    await page.screenshot({path:'test-tooltip-'+viewport.width+'.png'});
-   await f.locator('#expandedView').hover();assert.equal(await f.locator('#ucNodeTooltip').isVisible(),false);
+   await f.locator('#viewToggle').hover();assert.equal(await f.locator('#ucNodeTooltip').isVisible(),false);
   }
-  await f.locator('#expandedView').click();assert.equal(await f.locator('.node.expanded[data-id]').count(),catalogue.domains.find(d=>d.id==='physical').count);
+  await choose(f,'expandedView');assert.equal(await f.locator('.node.expanded[data-id]').count(),catalogue.domains.find(d=>d.id==='physical').count);
   await f.locator('.node.expanded[data-id="p-run1"]').waitFor({state:'visible'});await page.waitForTimeout(100);
   const expanded=await f.locator('.node.expanded[data-id="p-run1"]').boundingBox();assert.ok(expanded.x>=-1&&expanded.x+expanded.width<=viewport.width+1&&expanded.y>=0&&expanded.y+expanded.height<=viewport.height,'Expanded entry point is in view');await f.locator('.node.expanded[data-id="p-run1"] img').evaluate(img=>img.decode());const expandedStyle=await f.locator('.node.expanded[data-id="p-run1"]').evaluate(e=>{const img=e.querySelector('img'),title=e.querySelector('.nodeName'),desc=e.querySelector('.nodeDescription'),a=getComputedStyle(e),b=getComputedStyle(desc);return {width:e.offsetWidth,height:e.offsetHeight,iconW:img.naturalWidth,iconH:img.naturalHeight,renderW:img.offsetWidth,renderH:img.offsetHeight,background:a.backgroundColor,descriptionColor:b.color,descriptionFont:b.fontFamily,titleFont:getComputedStyle(title).fontFamily,titleAlign:getComputedStyle(title).textAlign,tier:e.querySelector('.nodeTier')!==null}});assert.equal(expandedStyle.width,304);assert.ok(expandedStyle.height>=64&&expandedStyle.height<=100);assert.equal(expandedStyle.iconW,16);assert.equal(expandedStyle.iconH,16);assert.equal(expandedStyle.renderW,32);assert.equal(expandedStyle.renderH,32);assert.equal(expandedStyle.background,'rgb(34, 34, 34)');assert.equal(expandedStyle.descriptionColor,'rgb(245, 245, 245)');assert.match(expandedStyle.descriptionFont,/^J,/);assert.match(expandedStyle.titleFont,/^J,/);assert.equal(expandedStyle.titleAlign,'left');assert.equal(expandedStyle.tier,false);await page.screenshot({path:'test-expanded-'+viewport.width+'.png'});
-  await f.locator('#treeView').click();await f.locator('#findAchievement').fill('First Steps');
-  await f.locator('.listItem').first().click();assert.equal(await f.locator('#milestoneTitle').innerText(),'First Steps');await f.locator('#action').click();assert.match(await f.locator('#status').innerText(),/earned/);await page.screenshot({path:'test-earned-'+viewport.width+'.png'});
+  await choose(f,'treeView');await search(f,'First Steps');await page.screenshot({path:'test-search-'+viewport.width+'.png'});
+  await f.locator('.listItem').first().click();assert.equal(await f.locator('#milestoneTitle').innerText(),'First Steps');await f.locator('#action').click();assert.match(await f.locator('#status').innerText(),/earned/);assert.equal(await f.locator('#save').innerText(),'Progress saved');await page.screenshot({path:'test-earned-'+viewport.width+'.png'});
   const old=await page.evaluate(()=>JSON.parse(localStorage.getItem('uc-core-v1:physical'))['push-forward'].value);assert.equal(old,25);
   await f.locator('#close').click();
-  await f.locator('#treeView').click();
+  await choose(f,'treeView');
   assert.equal(await f.locator('.node[data-id="p-run1"] .ucFrame.earned').count(),1);
   // A focused fixture shows all three original frame variants and their earned states.
   await f.locator('body').evaluate(body=>{
@@ -51,17 +66,17 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   });
   await page.screenshot({path:'test-frames-'+viewport.width+'.png'});
   await f.locator('#testFrameGallery').evaluate(e=>e.remove());
-  for(const d of catalogue.domains){await f.locator('#tab-'+d.id).click();assert.equal(await f.locator('.node[data-id]').count(),d.count+(d.id==='convergence'?1:0),d.id+' all nodes');await f.locator('#expandedView').click();assert.equal(await f.locator('.node.expanded[data-id]').count(),d.count+(d.id==='convergence'?1:0),d.id+' expanded');const allSprites=await f.locator('.node.expanded[data-id] img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth===16&&img.naturalHeight===16&&img.offsetWidth===32&&img.offsetHeight===32)});assert.ok(allSprites,d.id+' native sprites');
+  for(const d of catalogue.domains){await f.locator('#tab-'+d.id).click();assert.equal(await f.locator('.node[data-id]').count(),d.count+(d.id==='convergence'?1:0),d.id+' all nodes');await choose(f,'expandedView');assert.equal(await f.locator('.node.expanded[data-id]').count(),d.count+(d.id==='convergence'?1:0),d.id+' expanded');const allSprites=await f.locator('.node.expanded[data-id] img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth===16&&img.naturalHeight===16&&img.offsetWidth===32&&img.offsetHeight===32)});assert.ok(allSprites,d.id+' native sprites');
    const fullCards=await f.locator('.node.expanded[data-id]').evaluateAll(nodes=>nodes.every(e=>{const title=e.querySelector('.nodeName'),desc=e.querySelector('.nodeDescription'),a=e.getBoundingClientRect(),b=desc.getBoundingClientRect();return e.querySelector('.ucCardIcon')&&!e.querySelector('.ucFrame')&&getComputedStyle(title).backgroundColor==='rgba(0, 0, 0, 0)'&&b.bottom<=a.bottom+1}));
-   assert.ok(fullCards,d.id+' untruncated descriptions, unframed sprite, plain title');await f.locator('#treeView').click()}
-  await f.locator('#tab-convergence').click();await f.locator('#listView').click();await f.locator('#findAchievement').fill('Game Developer');await f.locator('.listItem').first().click();
+   assert.ok(fullCards,d.id+' untruncated descriptions, unframed sprite, plain title');await choose(f,'treeView')}
+  await f.locator('#tab-convergence').click();await choose(f,'listView');await search(f,'Game Developer');await f.locator('.listItem').first().click();
   await f.getByRole('button',{name:'Open Technical · Hello World'}).click();assert.equal(await f.locator('#milestoneTitle').innerText(),'Hello World');assert.equal(await f.locator('#tab-technical').getAttribute('aria-selected'),'true');await f.locator('#close').click();
-  await f.locator('#tab-convergence').click();await f.locator('#listView').click();await f.locator('#findAchievement').fill('The One Who Remained Human');await f.locator('.listItem').first().click();assert.equal(await f.locator('#milestoneTitle').innerText(),'The One Who Remained Human');assert.equal(await f.locator('#action').isVisible(),false);await f.locator('#close').click();
+  await f.locator('#tab-convergence').click();await choose(f,'listView');await search(f,'The One Who Remained Human');await f.locator('.listItem').first().click();assert.equal(await f.locator('#milestoneTitle').innerText(),'The One Who Remained Human');assert.equal(await f.locator('#action').isVisible(),false);await f.locator('#close').click();
   await f.locator('#tab-overview').click();assert.equal(await f.locator('.node.constellation').count(),8);assert.deepEqual(errors,[]);assert.deepEqual(productionRequests,[]);await page.screenshot({path:'test-'+viewport.width+'.png'});await page.close();
   const memberPage=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
   const memberRequests=[];memberPage.on('request',req=>{if(req.url().includes('supabase.co'))memberRequests.push(req.url())});
   await memberPage.goto('http://127.0.0.1:8765/tests/harness.html?member=1');const m=memberPage.frameLocator('iframe');
-  await m.locator('#tab-physical').click();assert.equal(await m.locator('#legacyArchive').isVisible(),false);await m.locator('#findAchievement').fill('First Crossing');await m.locator('.listItem').first().click();assert.equal(await m.locator('#milestoneTitle').innerText(),'First Crossing');await m.locator('#action').click();assert.match(await m.locator('#status').innerText(),/earned/);
+  await m.locator('#tab-physical').click();assert.equal(await m.locator('#legacyArchive').isVisible(),false);await search(m,'First Crossing');await m.locator('.listItem').first().click();assert.equal(await m.locator('#milestoneTitle').innerText(),'First Crossing');await m.locator('#action').click();assert.match(await m.locator('#status').innerText(),/earned/);
   const local=await memberPage.evaluate(()=>({member:JSON.parse(localStorage.getItem('uc-core-v1:physical:test-member'))['p-swim100'].value,founder:JSON.parse(localStorage.getItem('uc-core-v1:physical'))['push-forward'].value,evidence:ucAchievementRelease.evidence(UC),publish:ucAchievementRelease.flags.cataloguePublish}));assert.deepEqual(local,{member:1,founder:25,evidence:false,publish:true});assert.deepEqual(memberRequests,[]);await memberPage.close();
  }
  console.log('PASS: desktop/mobile Chromium, all domain cards, search, progress, final title and untouched legacy save; no production requests.');

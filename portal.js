@@ -73,7 +73,7 @@
       await fade(incoming,0,1,ms);
       incoming.inert=false;
       shown=next;
-      if(next==='chart'){gateway.active(false);chart.focus()}
+      if(next==='chart'){gateway.active(true);chart.focus()}
       else if(next==='library'||next==='minigames')document.getElementById(next==='library'?'libraryBack':'gamesBack').focus({preventScroll:true});
       else if(next==="study")document.getElementById("sBack").focus({preventScroll:true});
       else if(next==="book")document.getElementById("bookBack").focus({preventScroll:true});

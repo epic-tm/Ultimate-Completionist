@@ -5,3 +5,6 @@ Preview only: do not merge until Epic approves. Desktop and mobile Chromium test
 
 ## Revision: stone and plain cards
 Compact frames are unchanged. Expanded cards, hover tooltips and catalogue cards now share a plain charcoal surface, a single pixel-step bevel, a bare 32px item and unboxed coloured title over white text. Expanded layout measures the real rendered text before reserving each row, so long requirements wrap without truncating or colliding. The atlas background uses a newly generated seamless grayscale stone texture, not the previous brick grid. No catalogue or production changes.
+
+## Revision: accessible achievement interface
+The original gateway canvas in the host page stays active while the achievement iframe is shown; the iframe is transparent and reuses the continuous animation with its existing reduced-motion and fallback behavior. A compact, monochrome header provides an accessible back and search button; native item tabs have 44px or larger touch targets, accessible names, keyboard navigation and horizontal scrolling. The view menu groups compact/expanded/catalogue, skill jumping, sound and the existing archive link. The status footer is replaced by a transient save announcement. The catalogue, native sprites, frames, adaptive cards, progress logic and account access are unchanged. Preview only.
