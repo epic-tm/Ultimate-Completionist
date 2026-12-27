@@ -70,7 +70,8 @@ export function createPrivateLearningSync({releaseEnabled=false,storage,transpor
  function nsCheck(ns){if(typeof ns!=='string'||!Object.hasOwn(LEARNING_NAMESPACES,ns)||typeof validators[ns]!=='function')fail('unknown_or_unsupported_namespace')}
  function validated(ns,payload){
   nsCheck(ns);const v=safeJSON(payload,LEARNING_NAMESPACES[ns]);
-  if(ns==='recall'&&Array.isArray(v.cards)&&v.cards.some(c=>c?.mediaFront!==null||c?.mediaBack!==null||c?.mask!==null))fail('recall_media_local_only');
+  // Legacy text cards omit occlusionGroup; current text cards emit JSON null. No non-null group can cross this boundary, even with a permissive module validator.
+  if(ns==='recall'&&Array.isArray(v.cards)&&v.cards.some(c=>c?.mediaFront!==null||c?.mediaBack!==null||c?.mask!==null||(Object.hasOwn(c,'occlusionGroup')&&c.occlusionGroup!==null)))fail('recall_media_local_only');
   let ok;try{ok=validators[ns](clone(v))}catch{fail('invalid_payload')}
   if(ok!==true)fail('invalid_payload');return v;
  }

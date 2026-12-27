@@ -1,7 +1,7 @@
 /* Native PostgreSQL disposable fixture runner, never a production connection. */
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {createPrivateLearningSync} from '../review/private-learning-client.mjs';
 const {PGHOST,PGDATABASE,UC_DISPOSABLE_LEARNING_FIXTURE}=process.env;
@@ -11,6 +11,10 @@ const {Client}=pg;
 const root=path.dirname(fileURLToPath(import.meta.url))+'/../';
 const read=f=>readFile(root+f,'utf8');
 const candidate=await read('review/private-learning-sync.sql');
+const recallFixture=JSON.parse(await read('tests/master-learning-sync-recall-v1.json'));
+// The separately reviewed Recall module may be injected into this disposable test, never a production transport.
+let recallValidator=v=>v?.format==='uc-recall-backup-v1'&&v.model==='FSRS-6'&&Array.isArray(v.cards)&&Array.isArray(v.logs)&&Array.isArray(v.decks);
+if(process.env.UC_RECALL_MODULE_ROOT){const moduleRoot=path.resolve(process.env.UC_RECALL_MODULE_ROOT),core=await import(pathToFileURL(path.join(moduleRoot,'core.mjs')).href),vendor=(await import(pathToFileURL(path.join(moduleRoot,'vendor/ts-fsrs-6.0.1.js')).href)).default,scheduler=await core.makeScheduler(vendor);recallValidator=v=>{core.validateState(v,scheduler);return true};assert.ok(recallValidator(recallFixture));console.log('PASS actual Recall FSRS-6 module validator injected into fixture adapter');}
 assert.ok(candidate.trimEnd().endsWith('ROLLBACK;'));
 const options={statement_timeout:20000};const main=new Client(options),c1=new Client(options),c2=new Client(options),c3=new Client(options);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -78,7 +82,7 @@ try{
    if(kind==='write'&&loseResponse){loseResponse=false;throw Error('fixture simulated post-commit transport failure')}
    return r.rows[0].response;
   }
-  const adapter=createPrivateLearningSync({releaseEnabled:true,nonce:refNonce,validators:{knowledge:v=>Array.isArray(v?.bookmarks)&&v.milestones!==null&&typeof v.last==='string'},
+  const adapter=createPrivateLearningSync({releaseEnabled:true,nonce:refNonce,validators:{knowledge:v=>Array.isArray(v?.bookmarks)&&v.milestones!==null&&typeof v.last==='string',recall:recallValidator},
    storage:{get:k=>raw.get(k)??null,cas:(k,expected,next)=>{if((raw.get(k)??null)!==expected)return false;raw.set(k,next);return true}},
    transport:{identity:async()=>({uid:actor,confirmed:true}),read:req=>rpc(req,'read'),write:req=>rpc(req,'write')}});
   return {adapter,lose:()=>{loseResponse=true}};
@@ -97,6 +101,11 @@ try{
  const owners=await main.query("SELECT member_id,revision,payload FROM uc_learning.states WHERE namespace='knowledge' ORDER BY member_id");
  assert.deepEqual(owners.rows.map(r=>[r.member_id,Number(r.revision),r.payload]),[[id1,5,payload('knowledge.psychology.memory')],[id2,1,payload('knowledge.art.colour')]]);
  console.log('PASS reference adapter + actual PostgreSQL RPC response mapping, stale conflict, explicit rebase, post-commit loss replay and separate owner states');
+ const legacyRecall=JSON.parse(JSON.stringify(recallFixture));for(const c of legacyRecall.cards)delete c.occlusionGroup;assert.ok(recallValidator(legacyRecall));assert.ok(recallFixture.cards.every(c=>c.occlusionGroup===null));
+ assert.equal((await x.setLocal('recall',legacyRecall)).status,'ok');assert.equal((await x.pull('recall')).status,'ready');assert.equal((await x.push('recall',{confirmUpload:true})).baseRevision,1);
+ assert.equal((await x.setLocal('recall',recallFixture)).status,'ok');left.lose();const recallTimeout=await x.push('recall',{confirmUpload:true});assert.equal(recallTimeout.status,'transport_error');const recallReplay=await x.push('recall',{confirmUpload:true});assert.equal(recallReplay.replayed,true);assert.equal(recallReplay.baseRevision,2);assert.equal(recallReplay.mutationId,recallTimeout.pending.mutationId);assert.deepEqual(recallReplay.local,recallFixture);
+ const readCurrent=await y.pull('recall');assert.equal(readCurrent.baseRevision,2);assert.deepEqual(readCurrent.local,recallFixture);const forbidden=JSON.parse(JSON.stringify(recallFixture));forbidden.cards[0].occlusionGroup={id:'occlusion:test',count:2,index:1,mode:'all',context:[{x:1,y:1,w:10,h:10}]};assert.equal((await x.setLocal('recall',forbidden)).status,'recall_media_local_only');assert.deepEqual((await x.inspect('recall')).local,recallFixture);
+ assert.equal((await z.pull('recall')).status,'empty');const dbRecall=(await main.query("SELECT revision,payload FROM uc_learning.states WHERE member_id=$1 AND namespace='recall'",[id1])).rows[0];assert.equal(Number(dbRecall.revision),2);assert.deepEqual(dbRecall.payload,recallFixture);console.log('PASS Recall legacy/explicit-null snapshots through adapter and actual RPC, exact retry, group rejected, owner isolation, IDs/schedules/logs preserved');
  await step('no historical mutation from actual parallel writes',await read('tests/master-learning-sync-preservation.sql'));
  console.log('PASS: native PostgreSQL two-session first-insert and update races, independent-account writes, and all owner/RLS/payload/security/rollback checks');
 }finally{await Promise.allSettled([c1.end(),c2.end(),c3.end(),main.end()]);}

@@ -1,0 +1,60 @@
+{
+  "format": "uc-recall-backup-v1",
+  "model": "FSRS-6",
+  "settings": {
+    "newLimit": 20
+  },
+  "decks": [
+    {
+      "id": "deck:2e2e7a71-11e3-4e57-b68e-cbda8fc9aa94",
+      "title": "Synthetic compatibility deck",
+      "description": "Generated with pinned FSRS-6",
+      "kind": "personal",
+      "archived": false
+    }
+  ],
+  "cards": [
+    {
+      "id": "card:d1aa0259-d195-4709-a7b3-1466cbb7134b",
+      "deckId": "deck:2e2e7a71-11e3-4e57-b68e-cbda8fc9aa94",
+      "front": "Fixture text prompt",
+      "back": "Fixture text response",
+      "mediaFront": null,
+      "mediaBack": null,
+      "altFront": "",
+      "altBack": "",
+      "mask": null,
+      "occlusionGroup": null,
+      "links": {},
+      "tags": [
+        "fixture"
+      ],
+      "createdAt": "2026-12-27T09:00:00.000Z",
+      "archived": false,
+      "schedule": {
+        "state": 2,
+        "scheduleStatus": "review",
+        "cardId": "card:d1aa0259-d195-4709-a7b3-1466cbb7134b",
+        "dueAt": "2027-01-04T09:00:00.000Z",
+        "lastReviewAt": "2026-12-27T09:00:00.000Z",
+        "stability": 8.2956,
+        "difficulty": 1,
+        "reps": 1,
+        "lapses": 0,
+        "scheduledDays": 8,
+        "learningStep": 0
+      }
+    }
+  ],
+  "logs": [
+    {
+      "id": "review:61139e04-485d-4122-a84a-748c148ea4b1",
+      "cardId": "card:d1aa0259-d195-4709-a7b3-1466cbb7134b",
+      "rating": 4,
+      "reviewTime": "2026-12-27T09:00:00.000Z",
+      "previousState": 0,
+      "previousReview": null,
+      "dueAt": "2027-01-04T09:00:00.000Z"
+    }
+  ]
+}

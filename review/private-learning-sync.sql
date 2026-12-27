@@ -208,6 +208,7 @@ BEGIN
 END $$;
 
 -- Snapshot v1 accepts only text cards; media and masks are NOT silently stripped.
+-- The optional occlusionGroup key is accepted only as JSON null (old cards omit it).
 -- Full FSRS mathematical/semantic validation remains in the client scheduler.
 CREATE FUNCTION uc_learning.valid_recall(v jsonb) RETURNS boolean
 LANGUAGE plpgsql IMMUTABLE SET search_path='' AS $$
@@ -230,12 +231,13 @@ BEGIN
  END LOOP;
  FOR item IN SELECT value FROM jsonb_array_elements(v->'cards') LOOP
   IF NOT uc_learning.keys_exact(item,
-   ARRAY['id','deckId','front','back','mediaFront','mediaBack','altFront','altBack','mask','links','tags','createdAt','archived','schedule'],
+   ARRAY['id','deckId','front','back','mediaFront','mediaBack','altFront','altBack','mask','occlusionGroup','links','tags','createdAt','archived','schedule'],
    ARRAY['id','deckId','front','back','mediaFront','mediaBack','altFront','altBack','mask','links','tags','createdAt','archived','schedule'])
    OR NOT uc_learning.is_id(item->'id') OR NOT uc_learning.is_id(item->'deckId')
    OR NOT uc_learning.is_string(item->'front',1,4000) OR btrim(item->>'front')=''
    OR NOT uc_learning.is_string(item->'back',1,4000) OR btrim(item->>'back')=''
    OR item->'mediaFront'<>'null'::jsonb OR item->'mediaBack'<>'null'::jsonb OR item->'mask'<>'null'::jsonb
+   OR (item ? 'occlusionGroup' AND item->'occlusionGroup' IS DISTINCT FROM 'null'::jsonb)
    OR NOT uc_learning.is_string(item->'altFront',0,400) OR NOT uc_learning.is_string(item->'altBack',0,400)
    OR NOT uc_learning.keys_exact(item->'links',ARRAY['article','guide','topic'],ARRAY[]::text[])
    OR jsonb_typeof(item->'tags') IS DISTINCT FROM 'array'

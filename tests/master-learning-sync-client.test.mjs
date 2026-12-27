@@ -228,3 +228,15 @@ test('owner-bound transport rejects a session that changes between verification 
  const original=await sync.inspect('paths');assert.deepEqual(original.local,value(4));assert.ok(original.pending);
  assert.equal((await push(sync)).status,'ok');assert.equal(t.records.has(b+':paths'),false);
 });
+
+// The independent transport gate must reject non-null groups even when an
+// injected development validator accepts broad text-like card objects.
+test('Recall legacy absent and current null groups round-trip; all non-null groups stay local',async()=>{
+ const t=mock(),s=store(),x=build(s,t);await enable(x);const legacy={cards:[{mediaFront:null,mediaBack:null,mask:null}]},current={cards:[{...legacy.cards[0],occlusionGroup:null}]};
+ assert.equal((await x.setLocal('recall',legacy)).status,'ok');assert.equal((await x.pull('recall')).status,'ready');assert.equal((await push(x,'recall')).baseRevision,1);assert.deepEqual(t.records.get(a+':recall').payload,legacy);
+ assert.equal((await x.setLocal('recall',current)).status,'ok');assert.equal((await push(x,'recall')).baseRevision,2);assert.deepEqual(t.records.get(a+':recall').payload,current);
+ const before=s.data.get(LEARNING_STORAGE_PREFIX+a+':recall'),count=t.calls.filter(c=>c.kind==='write').length;for(const value of [{},{id:'occlusion:test',count:2,index:1,mode:'all',context:[{x:1,y:1,w:10,h:10}]},[],false,0,'null']){const bad={cards:[{...current.cards[0],occlusionGroup:value}]};assert.equal((await x.setLocal('recall',bad)).status,'recall_media_local_only');assert.equal(s.data.get(LEARNING_STORAGE_PREFIX+a+':recall'),before);}
+ const badMask={cards:[{...current.cards[0],mask:{x:1,y:1,w:10,h:10}}]};assert.equal((await x.setLocal('recall',badMask)).status,'recall_media_local_only');assert.equal((await x.setLocal('recall',{cards:[{...current.cards[0],occlusionGroup:undefined}]})).status,'invalid_payload');
+ t.onRead(r=>({...r,revision:3,payload:{cards:[{...current.cards[0],occlusionGroup:{}}]}}));assert.equal((await x.pull('recall')).status,'invalid_remote_payload');assert.equal(s.data.get(LEARNING_STORAGE_PREFIX+a+':recall'),before);assert.equal(t.calls.filter(c=>c.kind==='write').length,count);
+ t.onRead(null);assert.equal((await x.setLocal('recall',legacy)).status,'ok');assert.equal((await push(x,'recall')).baseRevision,3);assert.deepEqual(t.records.get(a+':recall').payload,legacy);
+});

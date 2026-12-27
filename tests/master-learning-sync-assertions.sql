@@ -30,7 +30,7 @@ DO $test$ DECLARE
  games jsonb:='[{"schema":1,"id":"world","variant":"Flags","mode":"practice","level":"normal","metric":"accuracy","value":92.4,"eligible":true,"date":"2026-12-27T23:00:00.000Z"}]';
  recall jsonb:='{"format":"uc-recall-backup-v1","model":"FSRS-6","settings":{"newLimit":20},"decks":[{"id":"deck:fixture","title":"Fixture private deck","description":"Private study","kind":"personal","archived":false}],"cards":[{"id":"card:fixture","deckId":"deck:fixture","front":"Fixture question","back":"Fixture answer","mediaFront":null,"mediaBack":null,"altFront":"","altBack":"","mask":null,"links":{"article":"knowledge.physics.motion","topic":"lc2028:physics:motion"},"tags":["physics"],"createdAt":"2026-12-27T10:00:00.000Z","archived":false,"schedule":{"state":2,"scheduleStatus":"review","cardId":"card:fixture","dueAt":"2026-12-28T10:00:00.000Z","lastReviewAt":"2026-12-27T10:00:00.000Z","stability":1,"difficulty":5,"reps":1,"lapses":0,"scheduledDays":1,"learningStep":0}}],"logs":[{"id":"review:fixture","cardId":"card:fixture","rating":3,"reviewTime":"2026-12-27T10:00:00.000Z","previousState":0,"previousReview":null,"dueAt":"2026-12-28T10:00:00.000Z"}]}';
  ear jsonb:='[{"variant":"intervals","level":"foundation","mode":"practice","date":"2026-12-27","count":10,"correct":8}]';
- result jsonb; x record;
+ result jsonb; x record; recall_null jsonb;
 BEGIN
  result:=public.uc_learning_state_read('knowledge');
  IF result->>'status'<>'empty' OR result->>'revision'<>'0' OR result->'payload'<>'null'::jsonb THEN RAISE EXCEPTION 'Initial empty snapshot invalid';END IF;
@@ -62,6 +62,14 @@ BEGIN
  END LOOP;
  result:=public.uc_learning_state_write('minigames',1,1,jsonb_build_object('records',games,'earHistory',ear),'10000000-0000-0000-0000-000000000020');
  IF result->>'revision'<>'2' OR public.uc_learning_state_read('minigames')->'payload'->'earHistory'<>ear THEN RAISE EXCEPTION 'Ear Lab optional history round-trip failed';END IF;
+ -- Current text-only Recall cards emit occlusionGroup:null; legacy cards omit it.
+ recall_null:=jsonb_set(recall,'{cards,0,occlusionGroup}','null'::jsonb);
+ result:=public.uc_learning_state_write('recall',1,1,recall_null,'10000000-0000-0000-0000-000000000021');
+ IF result->>'status'<>'ok' OR result->>'revision'<>'2' OR public.uc_learning_state_read('recall')->'payload'<>recall_null OR public.uc_learning_state_read('recall')->>'schemaVersion'<>'1' THEN RAISE EXCEPTION 'Recall null occlusion group did not round-trip';END IF;
+ result:=public.uc_learning_state_write('recall',1,1,recall_null,'10000000-0000-0000-0000-000000000021');
+ IF result->>'replayed'<>'true' OR result->>'revision'<>'2' THEN RAISE EXCEPTION 'Recall null-group exact replay failed';END IF;
+ result:=public.uc_learning_state_write('recall',1,1,recall,'10000000-0000-0000-0000-000000000022');
+ IF result->>'code'<>'stale_revision' OR result->>'revision'<>'2' OR public.uc_learning_state_read('recall')->'payload'<>recall_null THEN RAISE EXCEPTION 'Legacy Recall stale CAS changed current data';END IF;
  -- All invalid inputs must fail atomically with the same bounded input error.
  FOR x IN SELECT * FROM (VALUES
   ('achievements',0::bigint,1,'{}'::jsonb),('profile',0,1,'{}'),('dailies',0,1,'{}'),('resume',0,1,'{}'),
@@ -80,21 +88,31 @@ BEGIN
   ('minigames',2,1,jsonb_build_object('records',games,'earHistory',jsonb_set(ear,'{0,correct}','11'))),
   ('minigames',2,1,jsonb_build_object('records',games,'earHistory',jsonb_set(ear,'{0,date}','"2026-02-31"'))),
   ('minigames',2,1,jsonb_build_object('records',games,'earHistory',jsonb_set(ear,'{0,mode}','"ranked"'))),
-  ('recall',1,1,jsonb_set(recall,'{cards,0,mediaFront}','"data:image/png;base64,abc"')),
-  ('recall',1,1,jsonb_set(recall,'{cards,0,mediaBack}','"https://fixture.invalid/media"')),
-  ('recall',1,1,jsonb_set(recall,'{cards,0,links,article}','"https://fixture.invalid/"')),
-  ('recall',1,1,jsonb_set(recall,'{cards,0,deckId}','"deck:unknown"')),
-  ('recall',1,1,jsonb_set(recall,'{cards,0,schedule,cardId}','"card:wrong"')),
-  ('recall',1,1,jsonb_set(recall,'{logs}','[]')),
-  ('recall',1,1,jsonb_set(recall,'{logs,0,previousReview}','"2026-12-26T10:00:00.000Z"')),
-  ('recall',1,1,jsonb_set(recall,'{logs,0,dueAt}','"2026-12-29T10:00:00.000Z"'))
+  ('recall',2,1,jsonb_set(recall,'{cards,0,mediaFront}','"data:image/png;base64,abc"')),
+  ('recall',2,1,jsonb_set(recall,'{cards,0,mediaBack}','"https://fixture.invalid/media"')),
+  ('recall',2,1,jsonb_set(recall_null,'{cards,0,occlusionGroup}','{}')),
+  ('recall',2,1,jsonb_set(recall_null,'{cards,0,occlusionGroup}','{"id":"occlusion:test","count":2,"index":1,"mode":"all","context":[{"x":1,"y":1,"w":10,"h":10}]}')),
+  ('recall',2,1,jsonb_set(recall_null,'{cards,0,occlusionGroup}','[]')),
+  ('recall',2,1,jsonb_set(recall_null,'{cards,0,occlusionGroup}','"null"')),
+  ('recall',2,1,jsonb_set(recall_null,'{cards,0,occlusionGroup}','false')),
+  ('recall',2,1,jsonb_set(recall_null,'{cards,0,occlusionGroup}','0')),
+  ('recall',2,1,jsonb_set(recall_null,'{cards,0,mask}','{"x":1,"y":1,"w":10,"h":10}')),
+  ('recall',2,1,jsonb_set(recall_null,'{cards,0,unexpected}','null')),
+  ('recall',2,1,jsonb_set(recall,'{cards,0,links,article}','"https://fixture.invalid/"')),
+  ('recall',2,1,jsonb_set(recall,'{cards,0,deckId}','"deck:unknown"')),
+  ('recall',2,1,jsonb_set(recall,'{cards,0,schedule,cardId}','"card:wrong"')),
+  ('recall',2,1,jsonb_set(recall,'{logs}','[]')),
+  ('recall',2,1,jsonb_set(recall,'{logs,0,previousReview}','"2026-12-26T10:00:00.000Z"')),
+  ('recall',2,1,jsonb_set(recall,'{logs,0,dueAt}','"2026-12-29T10:00:00.000Z"'))
  ) t(ns,expected,version,payload) LOOP
   BEGIN
    PERFORM public.uc_learning_state_write(x.ns,x.expected,x.version,x.payload,'10000000-0000-0000-0000-000000000010');
    RAISE EXCEPTION 'Invalid write allowed for namespace %',x.ns;
   EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
  END LOOP;
- IF public.uc_learning_state_read('knowledge')->'payload'<>updated OR public.uc_learning_state_read('recall')->'payload'<>recall THEN RAISE EXCEPTION 'Invalid writes changed accepted state';END IF;
+ IF public.uc_learning_state_read('knowledge')->'payload'<>updated OR public.uc_learning_state_read('recall')->'payload'<>recall_null OR public.uc_learning_state_read('recall')->>'revision'<>'2' THEN RAISE EXCEPTION 'Invalid writes changed accepted state';END IF;
+ result:=public.uc_learning_state_write('recall',2,1,recall,'10000000-0000-0000-0000-000000000023');
+ IF result->>'status'<>'ok' OR result->>'revision'<>'3' OR public.uc_learning_state_read('recall')->'payload'<>recall THEN RAISE EXCEPTION 'Legacy absent group no longer accepted after current null snapshot';END IF;
  BEGIN PERFORM public.uc_learning_state_read('achievements');RAISE EXCEPTION 'Invalid namespace read';EXCEPTION WHEN invalid_parameter_value THEN NULL;END;
  BEGIN PERFORM public.uc_learning_state_write('paths',1,1,'{}',NULL);RAISE EXCEPTION 'Null mutation ID allowed';EXCEPTION WHEN invalid_parameter_value THEN NULL;END;
  BEGIN PERFORM public.uc_learning_state_write('paths',NULL,1,'{}','10000000-0000-0000-0000-000000000010');RAISE EXCEPTION 'Null revision allowed';EXCEPTION WHEN invalid_parameter_value THEN NULL;END;
