@@ -1,7 +1,7 @@
 (()=>{
  const root=document.querySelector('#profile'),body=root.querySelector('#pContent'),scroll=root.querySelector('#pScroll');
  const tabs=[...root.querySelector('#pTabs').children],dialog=root.querySelector('dialog'),form=dialog.querySelector('form');
- const [value,date]=form.querySelectorAll('input');
+ const [value,date]=form.querySelectorAll('input');value.addEventListener('input',()=>value.setCustomValidity(''));dialog.addEventListener('close',()=>value.setCustomValidity(''));
  const today=()=>visitor?.progress?.today||questStore.today();
  let tab=0,metric,visitor=null;
  const metrics=[['Chess rapid','Elo'],['VO2 max','ml/kg/min'],['5 km','seconds',true],['Pi recall','digits'],['3x3 cube','seconds',true],['Typing speed','WPM'],['Marathon','seconds',true],['Strict pull-ups','reps'],['Plank','seconds'],['3x3 average of 5','seconds',true]];
@@ -272,7 +272,7 @@
    locationLabel.textContent=flag+' '+(visitor?(Array.from(country().options).find(o=>o.value===code)?.text||'International'):(country().selectedOptions[0]?.text||'International'));
    const publicTitle=visitor&&(historicalTitle(settings.title,data,visitor.progress?.entries||{})||(window.ucAchievementRelease.flags.cataloguePublish&&(categories.some(d=>settings.title===d.name+' Master'&&viewedSummary(d.id,data).ratio===1)||settings.title==='The One Who Remained Human'&&ucAllCategories.every(d=>viewedSummary(d.id,data).ratio===1))));
    badge.textContent=visitor?(publicTitle?settings.title:'Ultimate Completionist'):(titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist');
-   UC.name(playerName,m);const id=UC.playerID(m);playerIdLabel.hidden=!id;playerIdLabel.textContent=id?'Player ID · '+id:'';
+   UC.name(playerName,m);playerName.classList.remove('ucNamecard-stone','ucNamecard-obsidian','ucNamecard-gold','ucNamecard-frost');if(['stone','obsidian','gold','frost'].includes(settings.namecard))playerName.classList.add('ucNamecard-'+settings.namecard);const id=UC.playerID(m);playerIdLabel.hidden=!id;playerIdLabel.textContent=id?'Player ID · '+id:'';
    badge.style.color=m?.title?.color||'';
    if(m?.title)badge.textContent=m.title.name;
    badge.title=visitor?'Equipped title':'Equip title';
@@ -288,6 +288,7 @@
    openPanel('Edit Profile');
    const draft={...prefs,founder:questStore.founder},preview=add('div','','sky preview',panel);
    const publish=UC.edit(panel,draft);
+   UC.privacyControl?.(panel);
    let portrait=avatar(preview,draft);
    const fields=[];
    for(const [prop,label] of [['banner','Header banner (1500 x 500)'],['avatar','Avatar']]){
@@ -317,6 +318,11 @@
    }
    const region=country().cloneNode(true);region.hidden=false;region.removeAttribute('id');region.value=country().value;
    add('label','Country or region','',panel).append(region);
+   const namecard=add('select','','',add('label','Namecard','',panel));
+   for(const [k,v] of [['','Default'],['stone','Chiseled stone'],['obsidian','Obsidian'],['gold','Gold leaf'],['frost','Frost']])namecard.add(new Option(v,k));
+   namecard.value=draft.namecard||'';
+   const sample=add('span',playerName.textContent,'ucNamecardPreview',panel);const updateNamecard=()=>{draft.namecard=namecard.value;sample.className='ucNamecardPreview'+(draft.namecard?' ucNamecard-'+draft.namecard:'')};
+   namecard.onchange=updateNamecard;updateNamecard();
    const search=add('input','','',add('label','Avatar decoration','',panel));
    search.placeholder='Search decorations';search.type='search';
    const group=add('select','','',panel);
@@ -347,7 +353,7 @@
    }
    options();search.oninput=()=>{page=0;options()};group.onchange=()=>{page=0;search.value='';options()};
    panel.addEventListener('close',()=>list.replaceChildren(),{once:true});
-   add('small','Decorations sourced from discord-decoration.art. Images load from their hosts. Public changes sync when signed in.','',panel);
+   add('small','Decorations sourced from discord-decoration.art. Images load from their hosts. Public appearance syncs when signed in; namecards require the reviewed account service.','',panel);
    const actions=add('div','','actions',panel);
    closeButton(actions);
    add('button','Save','',actions).onclick=async e=>{
@@ -409,7 +415,7 @@
    const scale=['Boundless','Transcendent','Multiversal','Cosmic','Stellar','Planetary','Tectonic','Nuclear','Urban','Superhuman','Human'];
    summary.querySelector('.pGrid')?.remove();
    summary.querySelector('.xp')?.remove();
-   grid([['Tier',power+' - '+scale[power]],['Streak',duration(a.run)],['Global rank',(visitor?visitor.rank:UC.self?.rank)?'#'+(visitor?visitor.rank:UC.self.rank):'Unranked']],summary);
+   grid([['Tier',power+' - '+scale[power]],['Current streak',visitor?.privacy&&visitor.privacy.shareDaily===false?'Private':duration(a.run)],['Global rank',(visitor?visitor.rank:UC.self?.rank)?'#'+(visitor?visitor.rank:UC.self.rank):'Unranked']],summary);
    const rank=summary.querySelector('.pGrid')?.lastElementChild;
    if(rank){rank.onclick=UC.directory;rank.tabIndex=0;rank.setAttribute('role','button');rank.onkeydown=e=>{if(e.key==='Enter')UC.directory()};rank.title='Browse members and verified achievements'}
    summary.firstChild.title=earned+' / '+total+' achievement stages. Every 10% advances one tier.';
@@ -459,7 +465,9 @@
    }
    const year=add('div','','year');
    add('h3','Dailies / Past year','',year);
-   heatmap(a,year);
+   if(visitor?.privacy&&visitor.privacy.shareDaily===false)add('p','Activity history is private.','profile-note',year);
+   else heatmap(a,year);
+   if(!visitor)add('small','Achievement stages and practice records are self-tracked unless independently verified.','profile-note',body);
  }
  function heatmap(a,parent=body){
  const heat=add('div','','',parent);heat.id='pHeat';heat.setAttribute('role','img');heat.setAttribute('aria-label','Daily completion over the past year');
@@ -470,7 +478,7 @@
  const shade=r?Math.round(58+197*r[0]/r[1]):41;
  cell.style.background=i<pad||i>=pad+365?'transparent':'rgb('+[shade,shade,shade]+')';
  }
- add('small',a.perfect+' perfect days  /  Best streak: '+duration(a.best),'heatSummary',parent);
+ add('small','Brighter cells represent a greater proportion of quests completed.','heatSummary',parent);
  }
  const extraMetrics=[['10 km','seconds',true],['Half marathon','seconds',true],['Push-ups','reps'],['Dead hang','seconds'],['Resting heart rate','bpm',true],['Chess blitz','Elo'],['Chess bullet','Elo'],['Chess puzzles','rating'],['3x3 average of 12','seconds',true],['Typing accuracy','%'],['Flags identified','count'],['Capitals recalled','count'],['Juggling catches','count'],['Longest cycle','km'],['Longest swim','m'],['Reaction time','ms',true],['Memory test','level'],['Number memory','digits'],['Aim trainer','seconds',true],['Flag quiz','score'],['Pages read','pages'],['Hours studied','hours'],['Chess puzzles solved','count'],['Cubes solved','count'],['Language lessons','count'],['Drawings completed','count'],['Training sessions','count']];
  metrics.push(...extraMetrics);
@@ -483,9 +491,10 @@
    const a=activity(data,'Dailies');
    if(statGroup===0){
      const domains=categories.map(d=>viewedSummary(d.id,data));
-     grid([['Achievements unlocked',String(domains.reduce((n,d)=>n+d.finished,viewedSummary('convergence',data).finished))],['Daily quests completed',String([...a.days.values()].reduce((n,r)=>n+r[0],0))],['Perfect days',String(a.perfect)],['Longest streak',duration(a.best)],['Domains mastered',domains.filter(d=>d.ratio===1).length+'/'+domains.length]]);
+     grid([['Achievements unlocked',String(domains.reduce((n,d)=>n+d.finished,viewedSummary('convergence',data).finished))],['Daily quests completed',visitor?.privacy&&visitor.privacy.shareDaily===false?'Private':String([...a.days.values()].reduce((n,r)=>n+r[0],0))],['Current streak',visitor?.privacy&&visitor.privacy.shareDaily===false?'Private':duration(a.run)],['Domains mastered',domains.filter(d=>d.ratio===1).length+'/'+domains.length]]);
      return;
    }
+   if(visitor?.privacy&&visitor.privacy.shareRecords===false){add('p','Personal records are private.','profile-note');return}
    const layout=add('div','','statLayout'),side=add('div','','statSide',layout),detail=add('div','','statDetail',layout);
    const bestFor=i=>results(data,i).reduce((b,r)=>!b||better(i,r.value,b.value)?r:b,null);
    if(!ids[statGroup].includes(selectedMetric))selectedMetric=ids[statGroup][0];
@@ -506,8 +515,8 @@
      svg.innerHTML=[20,48,76,105].map(y=>'<path d="M20 '+y+'H290" stroke="#444" stroke-dasharray="3 3"/>').join('')+'<polyline fill="none" stroke="#ffbf45" stroke-width="2" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>'+pts.map(([x,y])=>'<rect x="'+(x-2)+'" y="'+(y-2)+'" width="4" height="4" fill="#ffbf45"/>').join('');
      chart.append(svg);add('small',rows[0].date+' — '+latest.date,'',chart);
    }
-   if(!visitor&&statGroup===2)add('small','Manual records until minigames are connected.','',detail);
-   if(!visitor&&statGroup===3)add('small','Record your cumulative total, not individual increments.','',detail);
+   if(!visitor&&statGroup===2)add('small','Manual personal records; not a verified score or ranking.','',detail);
+   if(!visitor&&statGroup===3)add('small','Private cumulative totals, not individual increments.','',detail);
    if(!visitor)add('button','Record result','',detail).onclick=()=>{metric=i;dialog.querySelector('h2').textContent=title+' ('+unit+')';value.value='';value.step='any';value.min='0.001';date.max=date.value=today();dialog.showModal()};
  }
  function legacyRecords(data){
@@ -576,8 +585,10 @@
  }
  form.onsubmit=e=>{
    e.preventDefault();
-   if(visitor||value.valueAsNumber<=0)return;
-   questStore.addRecord({metric,value:value.valueAsNumber,date:date.value});
+   const v=value.valueAsNumber;
+   if(visitor||!Number.isFinite(v)||v<=0||v>1000000000||!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(date.value)||date.value>today())return;
+   if(metrics[metric]?.[1]==='%'&&v>100){value.setCustomValidity('Accuracy cannot exceed 100%.');value.reportValidity();return}
+   questStore.addRecord({metric,value:v,date:date.value});
    dialog.close();render();
  };
  form.querySelector('[type=button]').onclick=()=>dialog.close();

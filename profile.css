@@ -413,3 +413,22 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
 #profile.public-view #titleBadge{cursor:default;filter:none;-webkit-text-fill-color:currentColor}
 #profile.public-view #titleBadge.ucAwardTitle{-webkit-text-fill-color:var(--award-color)}
 #profile.public-view .domain[aria-disabled=true]{cursor:default;filter:none}
+
+#profile .profile-note{font-size:14px;color:#c5c5c5;line-height:1.45;margin:7px 10px}
+#profile .overview #pContent>.profile-note{grid-column:1/-1}
+#profile .domainList .domain:focus-visible,#profile .pGrid>div[role=button]:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#profile .wardrobe .ucPrivacyEntry{display:grid;gap:6px;border:2px solid #121212;background:#292929;box-shadow:inset 1px 1px #545454;padding:9px}
+#profile .wardrobe .ucPrivacyEntry button{width:100%;min-height:44px}
+/* Current catalogue supplies native 16px PNG sprites, not only SVG emblems;
+   prevent the inherited avatar treatment from inflating title badges. */
+#profile #identity #titleBadge .ucItemSprite{display:block;width:32px;height:32px;padding:0;border:0;margin:0;background:transparent;box-shadow:none;border-radius:0;flex:none;object-fit:contain;image-rendering:pixelated}
+#profile .domainList .domain .ucItemSprite{width:16px;height:16px;flex:none;image-rendering:pixelated}
+#profile .seal .ucItemSprite{width:48px;height:48px;image-rendering:pixelated}
+#profile .event .ucItemSprite{width:32px;height:32px;flex:none;image-rendering:pixelated}
+#profile .wardrobe .ucItemSprite{width:32px;height:32px;image-rendering:pixelated;flex:none}
+#profile .overview .year .heatSummary{color:#bbb;line-height:1.35}
+#profile :is(.ucNamecardPreview,.ucNamecard-stone,.ucNamecard-obsidian,.ucNamecard-gold,.ucNamecard-frost){width:fit-content;max-width:100%;padding:5px 8px;background:#303030;border:2px solid #151515;box-shadow:inset 1px 1px #757575,inset -1px -1px #151515;color:#f4f4f4;text-shadow:1px 1px #151515;overflow-wrap:anywhere}
+#profile .ucNamecard-obsidian{background:#24232c;border-color:#0e0d10;box-shadow:inset 1px 1px #6a6475,inset -1px -1px #16131b}
+#profile .ucNamecard-gold{background:#43391f;border-color:#221b0e;box-shadow:inset 1px 1px #ad9453,inset -1px -1px #2b2314;color:#ffe6a3}
+#profile .ucNamecard-frost{background:#30414d;border-color:#141c22;box-shadow:inset 1px 1px #8fbdcf,inset -1px -1px #1c3038;color:#edfaff}
+#profile .ucNamecardPreview{font-size:20px;align-self:start;margin:4px 0 9px}

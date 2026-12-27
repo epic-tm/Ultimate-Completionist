@@ -4,6 +4,7 @@
  const playerID=m=>Number.isInteger(m?.player_id)&&m.player_id>0?String(m.player_id).padStart(6,'0'):'';
  const matches=(m,value,staff=false)=>{const q=value.trim().toLowerCase();return [m.name,playerID(m),m.id,staff?m.email:''].join(' ').toLowerCase().includes(q)||(/^\d{1,6}$/.test(q)&&Number(q)===m.player_id)};
  const publicLink=m=>new URL(playerID(m)||('?member='+encodeURIComponent(m.id)),document.baseURI).href;
+ const communityReady=()=>self?.communityVersion===1;
  const me=()=>self?.profile,admin=()=>['Founder','Admin'].includes(self?.role),founder=()=>self?.role==='Founder';
  const eligibleEvidence=()=>window.ucAchievementRelease?.evidence({uid:user?.id,self})??founder();
  const eligibleReview=()=>window.ucAchievementRelease?.review({uid:user?.id,self})??founder();
@@ -99,12 +100,13 @@
   self=await api('self');window.refreshFeatureLocks?.();if(window.questStore?.key==='uc-quests-v1:'+user.id)questStore.setFounder(founder());await loadEmojis().catch(console.warn);
   const ranking=await api('directory');self.rank=ranking.find(m=>m.id===user.id&&m.score)?.place;
   window.applyMember?.(self);name($('dProfile').querySelector('strong'),me());
-  $('ucID').textContent=playerID(me())?'Player ID · '+playerID(me()):'Player ID unavailable';$('ucPublic').hidden=false;$('ucAdmin').hidden=!admin();
+  $('ucID').textContent=playerID(me())?'Player ID · '+playerID(me()):'Player ID unavailable';$('ucPublic').hidden=false;$('ucPublic').textContent=me()?.privacy?.profilePublic===false?'My private profile':'My public profile';$('ucAdmin').hidden=!admin();
+  communitySettings.hidden=!communityReady();
   $('ucReview').hidden=!eligibleEvidence();$('ucReview').textContent=eligibleReview()?'Evidence & reviews':'My achievement evidence';
  }
  async function session(client,next){
   db=client;if(next?.id===user?.id)return;
-  epoch++;user=next;self=null;window.refreshFeatureLocks?.();modal.close();$('ucReview').hidden=true;$('ucAdmin').hidden=true;$('ucID').textContent='';$('ucPublic').hidden=true;
+  epoch++;user=next;self=null;window.refreshFeatureLocks?.();modal.close();$('ucReview').hidden=true;$('ucAdmin').hidden=true;$('ucID').textContent='';$('ucPublic').hidden=true;communitySettings.hidden=true;
   queueMicrotask(()=>{if(!self)window.applyMember?.(null)});name($('dProfile').querySelector('strong'),null);
   if(user)try{await refresh()}catch(e){$('ucID').textContent=e.message}
  }
@@ -112,10 +114,10 @@
   if(!me())return ()=>true;
   const block=make(p,'div','','socialBody');
   const dn=field(block,'Public display name',me().name,32),status=field(block,'Status',me().status,80),bio=editor(block,'Public bio',me().bio,2000);
-  picker(block,status);make(block,'small','Your name, status, bio and selected images will be public.');
+  picker(block,status);make(block,'small',me()?.privacy?.profilePublic===false?'Your profile is currently private. These details appear if you enable public visibility.':'Your name, status, bio and selected images appear on your public profile.');
   return async region=>{
    if(!dn.value.trim()){dn.focus();return false}
-   const appearance={region,avatar:url(draft.avatar),banner:url(draft.banner),frame:draft.frame||'None'};
+   const appearance={region,avatar:url(draft.avatar),banner:url(draft.banner),frame:draft.frame||'None',namecard:['stone','obsidian','gold','frost'].includes(draft.namecard)?draft.namecard:''};
    await api('save',{value:dn.value.trim(),status:status.value.trim(),bio:bio.value.trim(),appearance});await refresh();return true
   }
  }
@@ -142,13 +144,104 @@
  async function visit(id){
   const m=await api('profile',/^\d{1,6}$/.test(id)?{player_id:id}:{id});await loadEmojis().catch(console.warn);if(!m)throw Error('Profile unavailable.');modal.close();history.replaceState(history.state,'',publicLink(m)+'#profile');window.showMemberProfile(m);
  }
+ const gameNames={world:'World Explorer',memory:'Memory Arena',maths:'Maths Rush',reflex:'Reflex Lab',typing:'Type Battle',knowledge:'Knowledge Arena',personal:'Personal practice'};
+ function openChallengeGame(activity){
+  if(activity==='personal')return;
+  if(typeof window.ucMasterOpen==='function'&&window.ucMasterOpen('minigames',activity)!==false)return;
+  if(window.ucAchievementRelease&&!window.ucAchievementRelease.canConnect(location)){
+   const link=new URL('master/games/index.html',document.baseURI);link.searchParams.set('game',activity);location.assign(link.href);return;
+  }
+  window.openMinigames?.();
+ }
+ function privacyControl(parent){
+  const block=make(parent,'section','','ucPrivacyEntry');make(block,'h3','Profile privacy');
+  if(communityReady()){
+   make(block,'small',me()?.privacy?.profilePublic?'Public profile · sharing preferences configured separately.':'Private profile · excluded from public directory.');
+   button(block,'Manage visibility',privacy);
+  }else make(block,'small',me()?'Account privacy controls require the validated community service; these are not live yet.':'Sign in after the reviewed community release to manage public profile visibility.');
+ }
+ async function privacy(){
+  if(!communityReady())return;
+  const p=page('Profile privacy'),pref=me().privacy||{};
+  make(p,'p','Control what others can see. These changes are enforced by the account service, not just hidden on your device.');
+  const form=make(p,'form','','ucPrivacyForm');
+  const box=(label,key,detail)=>{const l=make(form,'label','','ucPrivacyOption'),i=make(l,'input');i.type='checkbox';i.checked=Boolean(pref[key]);
+   const copy=make(l,'span');make(copy,'strong',label);make(copy,'small',detail);return i};
+  const pub=box('Public profile','profilePublic','Anyone with your profile link can view your public identity and achievement showcase.');
+  const rank=box('Appear in rankings','ranking','Rank only independently approved achievements. Unranked profiles remain discoverable if public.');
+  const daily=box('Share daily activity','shareDaily','Share current streak and aggregate heatmap. Quest names and instructions remain private.');
+  const records=box('Share personal records','shareRecords','Eligible skill and sport records only. Private study totals and health-related records remain excluded.');
+  const syncOptions=()=>[rank,daily,records].forEach(i=>i.disabled=!pub.checked);pub.onchange=syncOptions;syncOptions();
+  form.onsubmit=e=>e.preventDefault();
+  button(form,'Save visibility',async()=>{await api('masterPrivacy',{profilePublic:pub.checked,ranking:rank.checked,shareDaily:daily.checked,shareRecords:records.checked});await refresh();await privacy()});
+  button(p,'Friends & challenges',community);
+ }
+ async function community(){
+  if(!communityReady())return;
+  const p=page('Friends & challenges'),token=view,result=await api('masterCommunity');if(view!==token)return;
+  const friends=result?.friends||[],challenges=result?.challenges||[],blocked=result?.blocked||[];
+  const action=async(op,id,more={})=>{await api(op,{id,...more});await community()};
+  const top=row(p);button(top,'Find members',directory);button(top,'Privacy',privacy);
+  make(p,'p','Practice together by invitation. Self-reported challenges are private and never grant achievement verification or ranking points.','ucCommunityNotice');
+  make(p,'h3','Friends & requests');
+  if(!friends.length)make(p,'p','No friends or requests yet.');
+  for(const f of friends){
+   const item=make(p,'div','','ucCard ucCommunityRow'),label=make(item,'div');make(label,'strong',f.name);make(label,'small',(playerID(f)||'Member')+' · '+(f.state==='accepted'?'Friend':f.incoming?'Incoming request':'Request sent'));
+   const actions=row(item);
+   if(f.state==='pending'&&f.incoming)button(actions,'Accept',()=>action('masterFriendAccept',f.id));
+   button(actions,f.state==='accepted'?'Remove':f.incoming?'Decline':'Cancel request',()=>{if(f.state==='accepted'&&!confirm('Remove this friend? Open challenges will be cancelled; old history remains.'))return;return action('masterFriendRemove',f.id)});
+   button(actions,'Block requests',()=>{if(!confirm('Block requests from this member? Open challenges and friendship end; public profiles may still be visible.'))return;return action('masterBlock',f.id)});
+  }
+  if(blocked.length){make(p,'h3','Blocked requests');for(const b of blocked){const item=row(p);make(item,'span',b.name);button(item,'Unblock',()=>action('masterUnblock',b.id))}}
+  const eligible=friends.filter(f=>f.state==='accepted');
+  if(eligible.length){
+   const create=make(p,'div','','ucCard');make(create,'h3','Invite a friend to practise');
+   const target=select(create,'Friend',eligible.map(f=>[f.id,f.name]));
+   const activity=select(create,'Activity',Object.entries(gameNames));
+   const goal=field(create,'Goal (max 120 characters)','','120');goal.placeholder='e.g. Recall 30 flags without hints';
+   button(create,'Send private challenge',()=>{if(!goal.value.trim()){goal.focus();return}return action('masterChallengeCreate',target.value,{activity:activity.value,goal:goal.value.trim()})});
+  }
+  make(p,'h3','Challenges');
+  if(!challenges.length)make(p,'p','No challenge history.');
+  for(const c of challenges){
+   const item=make(p,'article','','ucCard');make(item,'h3',gameNames[c.activity]||'Practice');
+   make(item,'p',c.goal);make(item,'small',c.peer_name+' · '+c.state+' · '+(c.incoming?'Received':'Sent'));
+   if(['accepted','completed'].includes(c.state))make(item,'small',(c.my_done?'You logged completion':'Your completion pending')+' · Partner '+((c.incoming?c.sender_done:c.recipient_done)?'logged completion':'pending'));
+   const actions=row(item);
+   if(c.state==='pending'&&c.incoming){button(actions,'Accept',()=>action('masterChallengeAccept',c.id));button(actions,'Decline',()=>action('masterChallengeDecline',c.id))}
+   if(c.state==='accepted'){if(c.activity!=='personal')button(actions,'Open activity',()=>openChallengeGame(c.activity));if(!c.my_done)button(actions,'Log my completion',()=>action('masterChallengeComplete',c.id))}
+   if(['pending','accepted'].includes(c.state))button(actions,'Cancel',()=>action('masterChallengeCancel',c.id));
+  }
+ }
  async function directory(){
-  const p=page('Global rankings'),q=field(p,'Find a member by display name or Player ID','',80,'search'),list=make(p,'div','','socialBody');
-  make(p,'small','Ranks count verified achievements among members.');
-  const people=await api('directory');
-  q.oninput=()=>{list.replaceChildren();for(const m of people.filter(m=>matches(m,q.value))){
-   const b=button(list,'',()=>visit(m.id));b.className='ucMember';make(b,'span',(m.score?'#'+m.place:'—')+'  '+m.name+(m.reason?' ✓':''));make(b,'small',(playerID(m)||'—')+' · '+m.score+' verified')
-  }if(!list.childElementCount)make(list,'p','No members found.')};q.oninput()
+  const p=page('Member directory'),token=view;
+  const controls=make(p,'div','','ucDirectoryControls');
+  const q=field(controls,'Find a member by display name or Player ID','',80,'search');
+  const hint=make(p,'small','Ranks count verified achievements among members.');
+  if(communityReady())button(p,'Friends & challenges',community);
+  const list=make(p,'div','','socialBody');
+  let people=await api('directory');if(view!==token)return;
+  let selector;
+  if(communityReady()||people.some(m=>Object.hasOwn(m,'region'))){
+   const names=new Intl.DisplayNames(['en'],{type:'region'});
+   const regions=[...new Set(people.map(m=>m.region).filter(x=>/^[A-Z]{2}$/.test(x||'')))].map(code=>[code,names.of(code)]).sort((a,b)=>a[1].localeCompare(b[1]));
+   selector=select(controls,'Ranking region',[['','Global'],...regions]);
+   hint.textContent='Ranks use distinct active-catalogue achievements approved by another member. Country rankings use self-selected profile regions.';
+  }
+  let friends=[],blocked=[];
+  if(communityReady()){const c=await api('masterCommunity');if(view!==token)return;friends=c.friends||[];blocked=c.blocked||[]}
+  const draw=()=>{list.replaceChildren();for(const m of people.filter(m=>matches(m,q.value))){
+   const item=make(list,'div','','ucDirectoryRow'),b=button(item,'',()=>visit(m.id));b.className='ucMember';make(b,'span',(m.score&&m.place?'#'+m.place:'—')+'  '+m.name+(m.reason?' ✓':''));make(b,'small',(playerID(m)||'—')+' · '+(m.ranking===false?'Ranking private':m.score+' verified')+(m.region?' · '+m.region:''));
+   if(communityReady()&&m.id!==user.id){
+    const friend=friends.find(f=>f.id===m.id);
+    if(blocked.some(b=>b.id===m.id))make(item,'small','Requests blocked','ucFriendStatus');
+    else if(friend)make(item,'small',friend.state==='accepted'?'Friend':friend.incoming?'Incoming request':'Request sent','ucFriendStatus');
+    else{const actions=make(item,'div','','ucDirectoryActions');button(actions,'Add friend',async()=>{await api('masterFriendRequest',{id:m.id});friends.push({id:m.id,state:'pending',incoming:false});draw()});button(actions,'Block requests',async()=>{if(!confirm('Block requests from '+m.name+'?'))return;await api('masterBlock',{id:m.id});blocked.push({id:m.id});draw()})}
+   }
+  }if(!list.childElementCount)make(list,'p','No members found.')};
+  q.oninput=draw;
+  if(selector)selector.onchange=async()=>{try{const selected=selector.value,items=await api('directory',{region:selected});if(view!==token||selector.value!==selected)return;people=items;draw()}catch(error){alert(error.message)}};
+  draw();
  }
  async function evidence(){
   if(!eligibleEvidence())return;
@@ -171,8 +264,26 @@
  async function manage(){
   const p=page('Administration'),data=await api('manage');
   const action=async(op,params)=>{await api(op,params);await refresh();await manage()};
-  const tabs=make(p,'div','','ucAdminTabs'),sections={};for(const label of (founder()?['Members','Titles','Emojis','Invitations','Audit']:['Members','Audit'])){const b=make(tabs,'button',label);b.type='button';b.onclick=()=>{adminTab=label;selectTab()};const section=make(p,'section','','ucAdminSection');sections[label]={b,section};}function selectTab(){if(!sections[adminTab])adminTab='Members';for(const [label,{b,section}] of Object.entries(sections)){section.hidden=label!==adminTab;b.setAttribute('aria-pressed',String(label===adminTab))}}selectTab();const members=sections.Members.section,auditPanel=sections.Audit.section;
+  const tabs=make(p,'div','','ucAdminTabs'),sections={};for(const label of [...(founder()?['Members','Titles','Emojis','Invitations','Audit']:['Members','Audit']),...(communityReady()?['Content','System']:[])]){const b=make(tabs,'button',label);b.type='button';b.onclick=()=>{adminTab=label;selectTab()};const section=make(p,'section','','ucAdminSection');sections[label]={b,section};}function selectTab(){if(!sections[adminTab])adminTab='Members';for(const [label,{b,section}] of Object.entries(sections)){section.hidden=label!==adminTab;b.setAttribute('aria-pressed',String(label===adminTab))}}selectTab();const members=sections.Members.section,auditPanel=sections.Audit.section;
   if(eligibleReview())button(members,'Review evidence',evidence);
+  if(communityReady()){
+   const health=sections.System.section;make(health,'h3','Account service status');
+   const refreshHealth=async()=>{health.querySelector('.ucHealthResults')?.remove();const d=await api('masterHealth'),results=make(health,'dl','','ucHealthResults');
+    for(const [label,value] of [['Catalogue domain rows',d.catalogueRows],['Registered members',d.members],['Pending evidence',d.pendingEvidence],['Open private challenges',d.openChallenges],['Content awaiting review',d.pendingContent],['Last audit',d.lastAudit?new Date(d.lastAudit).toLocaleString('en-IE'):'None'],['Database checked',new Date(d.databaseTime).toLocaleString('en-IE')]]){make(results,'dt',label);make(results,'dd',String(value))}};
+   make(health,'p','Live response from the authenticated account service. Not a comprehensive uptime or security monitoring system.');button(health,'Check service',refreshHealth);
+   const content=sections.Content.section;make(content,'h3','Content review queue');make(content,'p','Record a reviewed Git revision and an independent approval. This queue never publishes, merges or edits content automatically.');
+   const proposal=make(content,'div','','ucCard'),kind=select(proposal,'Content type',['achievements','encyclopedia','handbook','recall','minigames','academics'].map(v=>[v,v[0].toUpperCase()+v.slice(1)]));
+   const entry=field(proposal,'Content ID','','121'),revision=field(proposal,'Git commit SHA (40 or 64 hex digits)','','64'),summary=field(proposal,'Change summary','','500');
+   const refreshContent=async()=>{content.querySelector('.ucContentQueue')?.remove();const d=await api('masterContentQueue'),list=make(content,'div','','ucContentQueue');
+    if(!d.length)make(list,'p','No content reviews.');
+    for(const c of d){const card=make(list,'article','','ucCard');make(card,'h3',c.kind+' · '+c.content_id);make(card,'p',c.change_summary);make(card,'small','Revision '+c.revision_ref+' · '+c.state);
+      if(c.notes)make(card,'p',c.notes);
+      if(!c.mine&&c.state==='pending'){const notes=field(card,'Review notes','','500');for(const state of ['approved','rejected'])button(card,state==='approved'?'Approve revision':'Reject revision',async()=>{await api('masterContentReview',{id:c.id,state,notes:notes.value});await refreshContent()})}
+      else if(c.mine&&c.state==='pending')make(card,'small','Another administrator must review this proposal.');
+    }};
+   button(proposal,'Submit review proposal',async()=>{await api('masterContentPropose',{kind:kind.value,contentId:entry.value.trim(),revision:revision.value.trim().toLowerCase(),summary:summary.value.trim()});entry.value=revision.value=summary.value='';await refreshContent()});
+   button(content,'Load review queue',refreshContent);
+  }
   if(founder()){
    await loadEmojis();
    const ec=make(sections.Emojis.section,'div','','ucCard');make(ec,'h3','Custom emojis');const en=field(ec,'Emoji name','',32),eu=field(ec,'HTTPS image URL','',2000,'url'),ep=make(ec,'img','','ucEmoji');ep.referrerPolicy='no-referrer';ep.hidden=true;eu.oninput=()=>{const u=url(eu.value);ep.hidden=!u;if(u)ep.src=u;else ep.removeAttribute('src')};
@@ -202,7 +313,7 @@
    const card=make(list,'details','','ucCard');make(card,'summary',m.name+' · '+m.role+' · '+(playerID(m)||'—'));make(card,'small',m.email||'Player ID · '+(playerID(m)||'—'));
    const id=m.id;
    if(founder()&&id!==user.id)button(card,'Edit public profile',async()=>{
-    const member=await api('profile',{id}),panel=page('Edit '+member.name),a=member.appearance||{};
+    const member=await api(communityReady()?'masterModerationProfile':'profile',{id}),panel=page('Edit '+member.name),a=member.appearance||{};
     button(panel,'‹ Administration',manage);
     const dn=field(panel,'Display name',member.name,32),status=field(panel,'Status',member.status||'',80),bio=editor(panel,'Public bio',member.bio||'',2000);
     picker(panel,status);
@@ -233,6 +344,8 @@
   for(const a of data.audit||[])make(audit,'p',new Date(a.created).toLocaleString('en-IE')+' · '+(playerID(data.members.find(m=>m.id===a.actor))||'Former member')+' · '+a.action+' '+(playerID(data.members.find(m=>m.id===a.subject))||a.subject.slice(0,8)))
  }
  const handle=fn=>()=>fn().catch(e=>alert(e.message));
+ const communitySettings=document.createElement('button');communitySettings.type='button';communitySettings.textContent='Privacy, friends & challenges';communitySettings.hidden=true;
+ $('ucPublic').after(communitySettings);communitySettings.onclick=handle(privacy);
  $('ucAdmin').onclick=handle(manage);$('ucReview').onclick=handle(evidence);$('ucMembers').onclick=handle(directory);
  $('ucPublic').onclick=handle(()=>visit(playerID(me())||user.id));
  $('ucRotate').onclick=handle(async()=>{
@@ -243,7 +356,7 @@
    const {error}=await db.auth.updateUser({password:password.value});if(error)throw error;p.replaceChildren();make(p,'p','Your new password is active.')
   })
  });
- window.UC={publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
+ window.UC={privacyControl,publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
  addEventListener('load',()=>{const id=location.pathname.match(/\/([0-9]{6})\/?$/)?.[1]||new URLSearchParams(location.search).get('member');if(id&&(/^[0-9]{1,6}$/.test(id)||/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))handle(async()=>{await window.connectUC();await visit(id)})()})
 })();
 

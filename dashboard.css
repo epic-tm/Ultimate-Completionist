@@ -178,3 +178,12 @@
 }
 @media(max-width:370px){#quests #qDailyList{grid-template-columns:1fr}#quests #qSync{max-width:91px}#quests .dash-profile small{font-size:11px}#quests .dash-banner h1{font-size:19px}#quests .dash-metric strong{font-size:17px}}
 @media(max-height:500px) and (orientation:landscape) and (min-width:651px){#quests .dash-shell{padding:3px 0}#quests .dash-sidebar{gap:6px;padding:7px}#quests .dash-brand{font-size:16px;padding-bottom:5px}#quests .dash-profile{min-height:35px;padding:3px}#quests .dash-profile img{width:31px;height:31px}#quests .dash-directory{gap:3px}#quests .dash-directory button{min-height:27px;padding:3px 5px;font-size:13px}#quests .dash-sidebar-bottom{gap:3px}}
+@media(max-width:600px){#quests #qDailyList{grid-template-columns:1fr}#quests #qList .task{min-height:44px}}
+#quests #qDailyList .dailyWrap:only-child,#quests #qDailyList>.daily:only-child{grid-column:1/-1}
+#quests .task[aria-checked=true] .dash-task-label,#quests .task[aria-checked=true] .dash-task-label span{text-decoration:none}
+#quests .task[aria-checked=true] .dash-task-label .quest-name{text-decoration:line-through}
+#quests #qFocus{min-height:36px;font-size:13px;white-space:nowrap;margin-left:auto}
+#quests #qFocus[aria-pressed=true]{color:#e5ca73;box-shadow:inset 2px 2px #1a1a1a,inset -2px -2px #595959;outline:1px solid #e5ca73}
+@media(max-width:600px){#quests #qFocus{min-height:44px;padding-inline:5px}}
+#quests #qEdit,#quests #qEditDailies{min-height:36px}
+@media(max-width:600px){#quests #qEdit,#quests #qEditDailies{min-height:44px}}
