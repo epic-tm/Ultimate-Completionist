@@ -1,0 +1,351 @@
+{
+  "version": "2026-12-28.2",
+  "reviewOnly": true,
+  "approvedCount": 263,
+  "proposedCount": 292,
+  "recordsReviewed": 29,
+  "checks": {
+    "p-row2k": {
+      "ambiguity": "A boat row, machine distance during intervals, and manufacturer-specific rankings were easy to confuse.",
+      "decision": "Keep the standard indoor distance, no universal pace and no competition-record claim.",
+      "releaseGate": "Independent evidence remains reviewed; equipment equivalence and age-appropriate training require approval.",
+      "changedFields": [
+        "requirement",
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.concept2.com/blog/using-the-online-ranking-as-a-training-tool",
+        "https://www.concept2.com/records/individual-requirements"
+      ]
+    },
+    "p-row10k": {
+      "ambiguity": "A boat row, machine distance during intervals, and manufacturer-specific rankings were easy to confuse.",
+      "decision": "Keep the standard indoor distance, no universal pace and no competition-record claim.",
+      "releaseGate": "Independent evidence remains reviewed; equipment equivalence and age-appropriate training require approval.",
+      "changedFields": [
+        "requirement",
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.concept2.com/blog/using-the-online-ranking-as-a-training-tool",
+        "https://www.concept2.com/records/individual-requirements"
+      ]
+    },
+    "p-rowhalf": {
+      "ambiguity": "A boat row, machine distance during intervals, and manufacturer-specific rankings were easy to confuse.",
+      "decision": "Keep the standard indoor distance, no universal pace and no competition-record claim.",
+      "releaseGate": "Independent evidence remains reviewed; equipment equivalence and age-appropriate training require approval.",
+      "changedFields": [
+        "requirement",
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.concept2.com/blog/using-the-online-ranking-as-a-training-tool",
+        "https://www.concept2.com/records/individual-requirements"
+      ]
+    },
+    "p-medley400": {
+      "ambiguity": "Legal freestyle section in IM differs from a separate freestyle race; observer pathway may need safe start adaptation.",
+      "decision": "Freeze competition rule edition and no race time threshold.",
+      "releaseGate": "A qualified coach must confirm legal turns and freestyle restriction; safe accessible pool start equivalence must be approved.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.worldaquatics.com/rules/competition-regulations",
+        "https://www.worldaquatics.com/swimming/rules"
+      ]
+    },
+    "m-spoken30": {
+      "ambiguity": "Does listening imply no simultaneous visual transcript, and when does recall start?",
+      "decision": "Align with independent protocol; preserve one digit/s, 30 and three-minute limit.",
+      "releaseGate": "Validate playback cadence and absence of visual transcript; no client-synthesized recording accepted without timing check.",
+      "changedFields": [
+        "verification"
+      ],
+      "sourceChecks": []
+    },
+    "m-spoken60": {
+      "ambiguity": "Two attempts must mean two fresh sequences, not repeated exposure. Existing candidate says under five minutes; protocol paraphrases within five.",
+      "decision": "Preserve stricter original under five minutes; document in protocol and test boundary before release.",
+      "releaseGate": "Timing-validated audio and two genuinely fresh sequences; five-minute equality must fail for this proposal.",
+      "changedFields": [
+        "verification"
+      ],
+      "sourceChecks": []
+    },
+    "m-pattern": {
+      "ambiguity": "Length of display per pattern, duplicates and recall window unresolved.",
+      "decision": "No automatic benchmark award. Match public diagnostic generator: twelve novel balanced matrices with 12 or 13 marked cells, 10 seconds each. Leave final recall deadline explicitly pending.",
+      "releaseGate": "Approve recall deadline, sequence originality, accessibility and independent administration; public generator does not prove mastery.",
+      "changedFields": [
+        "verification"
+      ],
+      "sourceChecks": []
+    },
+    "m-signedsum": {
+      "ambiguity": "Whether +0/negative zero or one-digit operands count; when does answer timer begin?",
+      "decision": "Exactly signed integers with magnitude 10–99; at least two negatives; retain 8/10. 15-second public practice window not yet candidate criterion.",
+      "releaseGate": "Freeze answer window and enforce no written working, replay, or aid.",
+      "changedFields": [
+        "verification"
+      ],
+      "sourceChecks": []
+    },
+    "i-watersheds": {
+      "ambiguity": "A watershed can include groundwater; contour inference alone establishes surface drainage, not hidden subsurface drainage.",
+      "decision": "Specify surface drainage to named outlet and distinguish divide from arbitrary boundary.",
+      "releaseGate": "Independently reviewed frozen maps with unambiguous terrain, scoring tolerance and permission to use maps.",
+      "changedFields": [
+        "requirement",
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins"
+      ]
+    },
+    "i-titration": {
+      "ambiguity": "Agreed uncertainty may become a post-hoc loose tolerance; concentration reference must be independent.",
+      "decision": "Practical laboratory requirement remains; teacher predeclares independent reference value, tolerances and assessment.",
+      "releaseGate": "No home experiment, no numerical-only diagnostic award. Qualified teacher and approved low-risk laboratory practical required.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty",
+        "https://www.nist.gov/mml/csd/primary-focus-areas/chemical-metrology"
+      ]
+    },
+    "i-optics": {
+      "ambiguity": "Numeric score alone could count while omitting both mandatory application explanations.",
+      "decision": "Retain 8/10 problem score plus two assessed applications.",
+      "releaseGate": "Frozen marking scheme and manual diagrams/application review; public workbench is diagnostic only.",
+      "changedFields": [
+        "verification"
+      ],
+      "sourceChecks": []
+    },
+    "i-probability": {
+      "ambiguity": "A lucky numeric answer or repeated identical structure could qualify.",
+      "decision": "Retain 8/10 and all listed content areas, require reasoning.",
+      "releaseGate": "Independent unseen bank, calculator policy, time limit policy and rubric must be frozen before release.",
+      "changedFields": [
+        "verification"
+      ],
+      "sourceChecks": []
+    },
+    "c-print": {
+      "ambiguity": "Five near-identical prints alone do not prove design or control.",
+      "decision": "Require process evidence plus visible consistent intent; do not impose price or professional equipment.",
+      "releaseGate": "Rubric and safe age-appropriate material/tool choice; assessor compares five prints to final proof.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.nationalartsstandards.org/content/reflect-refine-continue"
+      ]
+    },
+    "c-comic": {
+      "ambiguity": "Eight disconnected images could count. Two readers need defined test.",
+      "decision": "Assess narrative retrieval rather than aesthetics or outside explanation.",
+      "releaseGate": "Freeze reader prompts; independent reviewers verify originality and consent.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.nationalartsstandards.org/content/reflect-refine-continue"
+      ]
+    },
+    "c-editorial": {
+      "ambiguity": "Eight pages could include empty padding; final export might be illegible.",
+      "decision": "Count substantive pages and test navigation/readability on intended medium.",
+      "releaseGate": "Review intended medium, text and asset license, no claim of formal accessibility certification.",
+      "changedFields": [
+        "requirement",
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.nationalartsstandards.org/content/reflect-refine-continue"
+      ]
+    },
+    "c-arrange": {
+      "ambiguity": "Requirement says original melody, verification also permits public-domain score; ambiguity over arrangement versus merely transposition.",
+      "decision": "Use learner-created original melody only for this candidate to match stated requirement; no protected melodies.",
+      "releaseGate": "Manual music review of intended melody identity plus substantive purposeful change; source score and output must be original.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards"
+      ]
+    },
+    "t-version": {
+      "ambiguity": "A conflict can be resolved by throwing away intended changes; recovery can be destructive.",
+      "decision": "Verify both behaviors and safe worktree/revision recovery; use disposable repository.",
+      "releaseGate": "Independent test establishes behavior A and B before/after conflict; no live repo.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+      ]
+    },
+    "t-test": {
+      "ambiguity": "Faults can be three copies of same defect; tests can simply assert implementation internals.",
+      "decision": "Require distinguishable behavior failures and test reproducibility.",
+      "releaseGate": "Independent reviewer approves nontrivial requirement and normal/boundary/invalid/failure test coverage; no real service faults.",
+      "changedFields": [
+        "verification"
+      ],
+      "sourceChecks": []
+    },
+    "t-gis": {
+      "ambiguity": "Mapping two layers alone is not spatial analysis.",
+      "decision": "Require appropriate spatial operation, CRS justification and measurable answer, not visual stacking.",
+      "releaseGate": "Reproduction on lawful inputs; data limitations and licensing documented.",
+      "changedFields": [
+        "requirement",
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/map_production.html",
+        "https://docs.qgis.org/testing/en/docs/gentle_gis_introduction/coordinate_reference_systems.html"
+      ]
+    },
+    "t-spreadsheet": {
+      "ambiguity": "Some spreadsheet validation rules do not fire on paste; cosmetic summary can hide errors.",
+      "decision": "Use synthetic scenario, independently calculate totals and demonstrate visible error detection.",
+      "releaseGate": "Test direct invalid input plus imported/pasted invalid value if supported, and changed valid input.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://help.libreoffice.org/latest/en-GB/text/scalc/guide/validity.html?DbPAR=MATH&System=WIN"
+      ]
+    },
+    "r-carcare": {
+      "ambiguity": "A parked inspection is not fitness-to-drive certification, underhood checks may be dangerous.",
+      "decision": "Require manual-guided low-risk checks and simulated defect escalation.",
+      "releaseGate": "Qualified assessor or owner with competence; vehicle stationary and off, age and authorization checked.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.rsa.ie/docs/default-source/services/s1.9-learner-driver-faqs/ldt_syllabus.pdf"
+      ]
+    },
+    "r-waterstop": {
+      "ambiguity": "Which control and what recovery means could lead to actual household plumbing.",
+      "decision": "Use disconnected non-pressurized training fixture only; assess identification, simulated containment and escalation.",
+      "releaseGate": "No real utilities; independently assessed mock-up; clearly separate from licensed repair.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.water.ie/help/supply/turn-off-water-supply"
+      ]
+    },
+    "r-accountcare": {
+      "ambiguity": "Recovery evidence could expose secrets or lock a real account.",
+      "decision": "Disposable demo only; no secrets recorded; complete recovery and safer authentication.",
+      "releaseGate": "Server-side review does not yet exist; no actual secret or personal account handling.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://pages.nist.gov/800-63-4-Implementation-Resources/account-recovery/index.html"
+      ]
+    },
+    "r-foodcontrol": {
+      "ambiguity": "Course attendance or “recognised” without syllabus is insufficient; jurisdiction differs.",
+      "decision": "Use named provider and assessed competencies; instructor equivalent remains available; no regulatory credential claim.",
+      "releaseGate": "Independent assessor validates local syllabus/equivalence and observes practical simulation; unsafe action fails.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.fsai.ie/business-advice/starting-a-food-business/training-and-online-learning"
+      ]
+    },
+    "k-mediation": {
+      "ambiguity": "Agreement may incentivise coercion and real disputes may be unsafe.",
+      "decision": "Observe neutral role-play; no agreement required.",
+      "releaseGate": "All participating adults/age-appropriate consent; assessor signs off impartiality, self-determination and confidentiality.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.americanbar.org/content/dam/aba/administrative/dispute_resolution/dispute_resolution/model_standards_conduct_april2007.pdf"
+      ]
+    },
+    "k-briefing": {
+      "ambiguity": "Three questions could be unrelated or the source contain no caveat.",
+      "decision": "Freeze unfamiliar source including explicit caveat and answer key.",
+      "releaseGate": "Independent proctor; source licensed and neutral, rubric not post-hoc.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search"
+      ]
+    },
+    "k-feedback": {
+      "ambiguity": "Learner improvement may be reviewer rewriting rather than learner understanding; privacy issue.",
+      "decision": "Assess learner-led revision on two different consenting learners with specific feedback.",
+      "releaseGate": "Independent judge and private evidence; feedback is actionable but not sufficient alone.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/Feedback"
+      ]
+    },
+    "x-fieldguide": {
+      "ambiguity": "“Correctly identify ten” ambiguous per user or combined; sensitive species/location concern.",
+      "decision": "Two unfamiliar users must each identify ten safe examples; include uncertainty and no unsafe handling.",
+      "releaseGate": "Expert reviews all 20 entries and licenses; test images/observations safe, frozen and no collection/public sensitive locations.",
+      "changedFields": [
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://biodiversityireland.ie/faq/need-help-with-identification/",
+        "https://biodiversityireland.ie/faq/"
+      ]
+    },
+    "x-oralarchive": {
+      "ambiguity": "Consent to interview does not equal permission for long-term publication; review transcript access.",
+      "decision": "Preserve private archive, explicit consent scope, review and withdrawal process.",
+      "releaseGate": "No third-party interviews conducted for this work; independent ethics, storage and rights review before verified release.",
+      "changedFields": [
+        "requirement",
+        "verification",
+        "sources"
+      ],
+      "sourceChecks": [
+        "https://oralhistory.org/best-practices/",
+        "https://oralhistory.org/archives-principles-and-best-practices-complete-manual/"
+      ]
+    }
+  }
+}
