@@ -1,8 +1,8 @@
-/* Review-only release switches. Change only after approving the catalogue, staging
-   access tests and matching server migration. These are navigation controls, NOT authorization. */
+/* Release switches: confirmed-member self-tracking and current catalogue publishing.
+   Evidence review remains Founder-only. Navigation controls, NOT server authorization. */
 (function (root) {
   'use strict';
-  const flags=Object.freeze({memberAccess:false, memberEvidence:false, hideLegacyArchive:false, cataloguePublish:false});
+  const flags=Object.freeze({memberAccess:true, memberEvidence:false, hideLegacyArchive:true, cataloguePublish:true});
   const memberRoles=new Set(['Founder','Admin','Verifier','Member']);
   const confirmed=account=>Boolean(account?.uid && memberRoles.has(account?.self?.role));
   const founder=account=>confirmed(account)&&account.self.role==='Founder';

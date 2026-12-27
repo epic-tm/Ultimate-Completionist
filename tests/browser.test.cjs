@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict'),{chromium}=require('playwright'),{spawn}=require('node:child_process');
 const fs=require('node:fs'),catalogue=require('../catalogue-v2.json');const fixture='tests/harness.html';
 fs.writeFileSync(fixture,`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0}iframe{width:100vw;height:100vh;border:0}</style><script>
-window.UC={uid:'test-founder',self:{role:'Founder',profile:{progress:{entries:{}}}}};window.ucFounderAccess=()=>true;window.ucAchievementAccess=()=>true;window.ucLegacyArchiveVisible=()=>true;window.returnToMenu=()=>{};window.updateProfile=()=>{};window.questStore={snapshot:()=>({records:{}}),today:()=> '2026-12-27'};
-localStorage.setItem('uc-audio','off');localStorage.setItem('uc-core-v1:physical',JSON.stringify({'push-forward':{value:25,date:'2026-12-01'}}));</script><iframe src="../achievements-v2.html"></iframe>`);
+const member=new URLSearchParams(location.search).has('member');window.UC={uid:member?'test-member':'test-founder',self:{role:member?'Member':'Founder',profile:{progress:{entries:{}}}}};window.returnToMenu=()=>{};window.updateProfile=()=>{};window.questStore={snapshot:()=>({records:{}}),today:()=> '2026-12-27'};
+localStorage.setItem('uc-audio','off');localStorage.setItem('uc-core-v1:physical',JSON.stringify({'push-forward':{value:25,date:'2026-12-01'}}));</script><script src="../achievement-release-policy.js"></script><iframe src="../achievements-v2.html"></iframe>`);
 const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{stdio:'ignore'});
 (async()=>{let browser;try{
  await new Promise(r=>setTimeout(r,700));browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}:{})});
@@ -16,7 +16,7 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   assert.deepEqual(guestRequests,[]);assert.deepEqual(guestErrors,[]);await guestPage.close();
   const errors=[];const productionRequests=[];page.on('pageerror',e=>errors.push(String(e)));page.on('request',req=>{if(req.url().includes('supabase.co'))productionRequests.push(req.url())});
   await page.goto('http://127.0.0.1:8765/tests/harness.html');const f=page.frameLocator('iframe');
-  await f.locator('#tab-physical').click();await f.locator('.node[data-id="p-run1"]').waitFor({state:'attached'});
+  await f.locator('#tab-physical').click();await f.locator('.node[data-id="p-run1"]').waitFor({state:'attached'});assert.equal(await f.locator('#legacyArchive').isVisible(),false);
   assert.equal(await f.locator('.node[data-id]').count(),catalogue.domains.find(d=>d.id==='physical').count);await f.locator('.node.compact[data-id="p-run1"] img').evaluate(img=>img.decode());const compactStyle=await f.locator('.node.compact[data-id="p-run1"]').evaluate(e=>{const img=e.querySelector('img'),r=img.getBoundingClientRect();return {width:e.offsetWidth,height:e.offsetHeight,iconW:img.naturalWidth,iconH:img.naturalHeight,renderW:r.width,renderH:r.height,rendering:getComputedStyle(img).imageRendering}});assert.deepEqual(compactStyle,{width:112,height:72,iconW:16,iconH:16,renderW:32,renderH:32,rendering:'pixelated'});await page.screenshot({path:'test-compact-'+viewport.width+'.png'});
   await f.locator('#expandedView').click();assert.equal(await f.locator('.node.expanded[data-id]').count(),catalogue.domains.find(d=>d.id==='physical').count);
   await f.locator('.node.expanded[data-id="p-run1"]').waitFor({state:'visible'});await page.waitForTimeout(100);
@@ -30,6 +30,11 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   await f.getByRole('button',{name:'Open Technical · Hello World'}).click();assert.equal(await f.locator('#milestoneTitle').innerText(),'Hello World');assert.equal(await f.locator('#tab-technical').getAttribute('aria-selected'),'true');await f.locator('#close').click();
   await f.locator('#tab-convergence').click();await f.locator('#listView').click();await f.locator('#findAchievement').fill('The One Who Remained Human');await f.locator('.listItem').first().click();assert.equal(await f.locator('#milestoneTitle').innerText(),'The One Who Remained Human');assert.equal(await f.locator('#action').isVisible(),false);await f.locator('#close').click();
   await f.locator('#tab-overview').click();assert.equal(await f.locator('.node.constellation').count(),8);assert.deepEqual(errors,[]);assert.deepEqual(productionRequests,[]);await page.screenshot({path:'test-'+viewport.width+'.png'});await page.close();
+  const memberPage=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+  const memberRequests=[];memberPage.on('request',req=>{if(req.url().includes('supabase.co'))memberRequests.push(req.url())});
+  await memberPage.goto('http://127.0.0.1:8765/tests/harness.html?member=1');const m=memberPage.frameLocator('iframe');
+  await m.locator('#tab-physical').click();assert.equal(await m.locator('#legacyArchive').isVisible(),false);await m.locator('#findAchievement').fill('First Crossing');await m.locator('.listItem').first().click();assert.equal(await m.locator('#milestoneTitle').innerText(),'First Crossing');await m.locator('#action').click();assert.match(await m.locator('#status').innerText(),/earned/);
+  const local=await memberPage.evaluate(()=>({member:JSON.parse(localStorage.getItem('uc-core-v1:physical:test-member'))['p-swim100'].value,founder:JSON.parse(localStorage.getItem('uc-core-v1:physical'))['push-forward'].value,evidence:ucAchievementRelease.evidence(UC),publish:ucAchievementRelease.flags.cataloguePublish}));assert.deepEqual(local,{member:1,founder:25,evidence:false,publish:true});assert.deepEqual(memberRequests,[]);await memberPage.close();
  }
  console.log('PASS: desktop/mobile Chromium, all domain cards, search, progress, final title and untouched legacy save; no production requests.');
  }finally{await browser?.close();server.kill();fs.rmSync(fixture,{force:true})}})().catch(e=>{console.error(e);process.exitCode=1});

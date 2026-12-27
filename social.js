@@ -153,9 +153,9 @@
  async function evidence(){
   if(!eligibleEvidence())return;
   const p=page('Achievement evidence'),list=await api('claims');
-  const options=ucAllCategories.flatMap(d=>trees[d.id].filter(n=>n.kind!=='final'&&(window.ucAchievementRelease.flags.cataloguePublish||(typeof ucPublishedV2Ids==='undefined'?false:ucPublishedV2Ids.has(String(n.id))))).map(n=>[JSON.stringify([d.id,String(n.id)]),d.name+' · '+n.name]));
+  const options=ucAllCategories.flatMap(d=>trees[d.id].filter(n=>n.kind!=='final'&&typeof ucPublishedV2Ids!=='undefined'&&ucPublishedV2Ids.has(String(n.id))).map(n=>[JSON.stringify([d.id,String(n.id)]),d.name+' · '+n.name]));
   const item=select(p,'Achievement',options),link=field(p,'Private evidence link (HTTPS)','',2000,'url');
-  make(p,'small','Only you and authorised reviewers can see evidence. Approved achievements appear publicly.');
+  make(p,'small','Evidence uses the previously published criteria; new and revised achievements are self-tracked while verification is refined. Only you and authorised reviewers can see evidence.');
   button(p,'Submit for review',async()=>{const [domain,key]=JSON.parse(item.value);if(!url(link.value))return link.focus();await api('submit',{domain,item:key,value:url(link.value)});await evidence()});
   for(const c of list){
    const card=make(p,'div','','ucCard');make(card,'h3',itemName(c)+' · '+c.state);
