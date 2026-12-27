@@ -1,0 +1,26 @@
+// Public reusable learning content contract for Recall, Academy, Minigames and the Knowledge UI.
+import {articles,subjects,references} from './articles.js';
+import {guides} from './guides.js';
+export {articles,subjects,guides,references};
+export const contentVersion='2026-12-28.1';
+export const allEntries=[...articles,...guides];
+const entries=new Map(allEntries.map(e=>[e.id,e]));
+export const getEntry=id=>entries.get(id)||null;
+export const findGuideForAchievement=id=>guides.find(g=>g.achievementIds.includes(String(id||'').split('/').pop()))||null;
+export function getRecallCards(id){
+  const entry=getEntry(id);if(!entry)return [];
+  return entry.recall.map(({question,answer},i)=>({id:`${entry.id}.recall.${i+1}`,front:question,back:answer,[entry.kind==='article'?'articleId':'guideId']:id,subject:entry.subject||entry.domain}));
+}
+export function getLinkedEntries(id){
+  const entry=getEntry(id);if(!entry)return [];
+  const forward=(entry.related||[]).map(getEntry).filter(Boolean);
+  const reverse=allEntries.filter(e=>e.id!==id&&e.related.includes(id));
+  return [...new Map([...forward,...reverse].map(e=>[e.id,e])).values()];
+}
+export function searchEntries(q,mode='encyclopedia',category='',difficulty='',prerequisite=''){
+  const query=String(q||'').trim().toLowerCase().split(/\s+/).filter(Boolean),pool=mode==='handbook'?guides:articles;
+  return pool.filter(entry=>{
+    const hay=[entry.title,entry.intro,entry.subject,entry.domain,entry.level,entry.id,entry.deeper,entry.example,entry.application,entry.misconception,entry.technique,entry.entry,entry.practice,entry.advanced,...(entry.concepts||[]),...(entry.exercises||[]),...(entry.corrections||[]),...(entry.equipment||[]),...(entry.milestones||[]),...entry.recall.flatMap(x=>[x.question,x.answer]),...entry.achievementIds].filter(Boolean).join(' ').toLowerCase();
+    return (!category||(entry.subject||entry.domain)===category)&&(!difficulty||entry.level===difficulty)&&(!prerequisite||entry.prerequisites.includes(prerequisite))&&query.every(word=>hay.includes(word));
+  });
+}

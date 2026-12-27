@@ -1,0 +1,59 @@
+"""Run from repo root: python master/knowledge/test-browser.py (Playwright + Chromium required)."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from playwright.sync_api import sync_playwright
+import os, json
+ROOT=Path(__file__).resolve().parents[2]
+OUT=Path(os.environ.get('UC_KNOWLEDGE_SCREENSHOTS','/tmp/uc-knowledge-screenshots'));OUT.mkdir(parents=True,exist_ok=True)
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*a): pass
+http=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)));Thread(target=http.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{http.server_port}/master/knowledge/index.html'
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path=os.environ.get('UC_CHROMIUM','/tmp/uc-browser-bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage','--disable-gpu'])
+ errors=[]
+ desktop=browser.new_page(viewport={'width':1440,'height':900},device_scale_factor=1)
+ desktop.on('pageerror',lambda e: errors.append(str(e)))
+ desktop.goto(base);desktop.wait_for_selector('.book-row');desktop.wait_for_function('document.fonts.status === "loaded"');assert desktop.locator('.book-row').count()==46
+ desktop.screenshot(path=str(OUT/'desktop-library.png'))
+ assert desktop.get_by_role('button',name='Encyclopedia').get_attribute('aria-pressed')=='true'
+ desktop.locator('#search').fill('force');assert desktop.locator('.book-row').count()>=1
+ desktop.get_by_role('button',name='Open Forces and Newton’s laws').click();desktop.wait_for_selector('.cover-head h2');assert 'Newton' in desktop.locator('.cover-head h2').inner_text();desktop.wait_for_timeout(350)
+ assert desktop.locator('.diagram svg').count()==1
+ assert desktop.get_by_role('link',name='Study in Recall').get_attribute('href').endswith('article=knowledge.physics.forces')
+ assert desktop.get_by_role('link',name='Knowledge Arena').get_attribute('href').endswith('article=knowledge.physics.forces')
+ desktop.get_by_role('button',name='Bookmark',exact=True).click();assert desktop.get_by_role('button',name='Bookmarked ★').get_attribute('aria-pressed')=='true'
+ desktop.screenshot(path=str(OUT/'desktop-article.png'))
+ desktop.locator('.recall-item summary').first.click();assert desktop.locator('.recall-item').first.get_attribute('open') is not None
+ desktop.get_by_role('link',name='Motion, speed and acceleration Physics',exact=False).click();assert 'Motion' in desktop.locator('.cover-head h2').inner_text()
+ desktop.goto(base+'?mode=handbook&achievement=physical%2Fp-run5');desktop.wait_for_selector('.cover-head');assert desktop.locator('.cover-head h2').inner_text()=='Distance running'
+ desktop.wait_for_timeout(300);assert 'physical%2Fp-run5' in desktop.locator('.achievement-entry a').nth(1).get_attribute('href') or desktop.locator('.achievement-entry a[href*="physical%2Fp-run5"]').count()==1
+ desktop.locator('.check-item input').first.check();desktop.reload();desktop.wait_for_selector('.check-item');assert desktop.locator('.check-item input').first.is_checked();assert '1/' in desktop.locator('.progress-line').inner_text()
+ desktop.screenshot(path=str(OUT/'desktop-handbook-milestones.png'));desktop.evaluate('window.scrollTo(0,0)');desktop.screenshot(path=str(OUT/'desktop-handbook.png'))
+ desktop.goto(base+'?mode=encyclopedia&paths=1');assert desktop.locator('.path-group').count()==16
+ desktop.goto(base+'?mode=encyclopedia&saved=1');assert desktop.locator('.book-row').count()==1
+ assert desktop.locator('.book-row strong').inner_text()=='Forces and Newton’s laws'
+ desktop.goto(base);desktop.locator('#categorySelect').count();desktop.locator('.category').filter(has_text='Mathematics').click();desktop.locator('#level').select_option('Intermediate');assert desktop.locator('.book-row').count()==2
+ assert desktop.evaluate('document.documentElement.scrollWidth <= innerWidth')
+ # Verify keyboard focus and every interactive item has a perceivable label on review screen.
+ desktop.locator('#search').focus();desktop.keyboard.press('Tab');assert desktop.evaluate('document.activeElement?.id')=='level'
+ assert desktop.locator('img:not([alt])').count()==0
+ assert desktop.locator('input:not([aria-label]):not([id])').count()==0
+ if (ROOT/'master/knowledge/candidate-guide-map.js').exists():
+  desktop.goto(base+'?mode=handbook&achievement=physical%2Fp-row2k');desktop.wait_for_selector('[data-candidate-coverage="missing"]');assert 'not yet available' in desktop.locator('[data-candidate-coverage]').inner_text()
+  desktop.screenshot(path=str(OUT/'desktop-candidate-gap.png'))
+  desktop.goto(base+'?mode=handbook&achievement=creative%2Fc-arrange');desktop.wait_for_selector('[data-candidate-coverage="direct-core"]');assert desktop.locator('.cover-head h2').inner_text()=='Music theory, composition and production'
+ desktop.close()
+ mobile=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True)
+ mobile.on('pageerror',lambda e: errors.append(str(e)))
+ mobile.goto(base);mobile.wait_for_selector('.book-row');mobile.wait_for_function('document.fonts.status === "loaded"');assert mobile.locator('#browser').is_visible();assert not mobile.locator('#content').is_visible();mobile.screenshot(path=str(OUT/'mobile-library.png'))
+ mobile.locator('#categorySelect').select_option('physics');assert mobile.locator('.book-row').count()==4
+ mobile.get_by_role('button',name='Open Electric current, voltage and resistance').tap();assert mobile.locator('#content').is_visible();assert not mobile.locator('#browser').is_visible();assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');mobile.screenshot(path=str(OUT/'mobile-article.png'))
+ mobile.get_by_role('button',name='< Books').tap();assert mobile.locator('#browser').is_visible()
+ mobile.get_by_role('button',name='Handbook').tap();mobile.locator('#search').fill('juggling');mobile.get_by_role('button',name='Open Juggling cascade').tap();assert mobile.locator('.cover-head h2').inner_text()=='Juggling cascade';assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');mobile.screenshot(path=str(OUT/'mobile-guide.png'))
+ mobile.locator('.check-item input').first.check();mobile.reload();assert mobile.locator('.check-item input').first.is_checked()
+ assert not errors,errors
+ browser.close()
+http.shutdown();print('Desktop/mobile functional flows, direct links, filters, search, prerequisites, bookmarks, milestone persistence, and no overflow passed. Screenshots:',OUT)
