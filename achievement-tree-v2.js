@@ -17,7 +17,7 @@ const frameFor=(n,done)=>'<span class="ucFrame '+frameType(n)+(done?' earned':''
 const visibleName=(n,done)=>n.hidden&&!done?'Hidden achievement':n.name;
 const visibleDescription=(n,done)=>n.hidden&&!done?'Discover this challenge':n.desc;
 const cardIconFor=(n,done)=>'<span class="ucCardIcon" aria-hidden="true">'+(n.hidden&&!done?'<i class="secretIcon">?</i>':iconFor(n))+'</span>';
-function cardContent(n,done){return cardIconFor(n,done)+'<span class="nodeName"></span><small class="nodeDescription"></small>'}
+function cardContent(n,done){return cardIconFor(n,done)+'<span class="ucCardCopy"><span class="nodeName"></span><small class="nodeDescription"></small></span>'}
 function fillCard(el,n,done){
  el.innerHTML=cardContent(n,done);
  el.querySelector('.nodeName').textContent=visibleName(n,done);
@@ -75,7 +75,7 @@ function layout(){
   return {positions,hubs,bands,lanes,columns,width,height,origin:{x:width/2,y:height/2}};
  }
  const nodes=data(),d=domInfo(selected),compact=mode==='compact';
- const cardW=compact?52:304,cardH=compact?52:64,gapX=compact?42:40,gapY=32;
+ const cardW=compact?52:336,cardH=compact?52:80,gapX=compact?42:40,gapY=32;
  const measured=compact?null:typeof measureExpanded==='function'?measureExpanded(nodes):null;
  const nodeH=n=>compact?52:Math.max(cardH,measured?.get(n.id)??(26+18*Math.ceil((n.name||n.title||'').length/28)+16*Math.ceil((n.desc||n.requirement||'').length/28)));
  const labelW=compact?156:196,pad=26,stepX=cardW+gapX,stepY=cardH+gapY;
@@ -208,8 +208,7 @@ function render(){
    const done=progress(selected,n).complete,name=visibleName(n,done);
    b.dataset.frame=frameType(n);
    b.setAttribute('aria-label',name+', '+(n.tier==='L'?'Legendary':'Tier '+n.tier)+(done?', earned':''));
-   b.innerHTML=(mode==='compact'?frameFor(n,done):cardIconFor(n,done))+'<span class="nodeName"></span><small class="nodeDescription"></small>';
-   b.querySelector('.nodeName').textContent=name;b.querySelector('.nodeDescription').textContent=visibleDescription(n,done);
+   if(mode==='compact'){b.innerHTML=frameFor(n,done)}else fillCard(b,n,done);
    if(mode==='expanded'){b.classList.add('ucCardFace');b.style.height=p.h+'px'}
    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showTooltip(b,n)});
    b.addEventListener('pointerleave',hideTooltip);
@@ -247,8 +246,7 @@ function renderList(){
  const list=$('#milestoneList');list.replaceChildren();
  const all=(selected==='overview'?Object.values(trees).flat():data()).filter(n=>!query||[n.hidden&&!progress(n.domain,n).complete?'Hidden achievement':n.name,n.skill,n.discipline,n.domain].join(' ').toLowerCase().includes(query));
  for(const n of all){
-  const done=progress(n.domain,n).complete,b=document.createElement('button');b.className='listItem ucCardFace '+(done?'done':'ready');b.type='button';b.dataset.frame=frameType(n);b.innerHTML=cardIconFor(n,done)+'<span class="listText"><strong class="nodeName"></strong><small class="nodeDescription"></small></span><span class="listValue"></span>';
-  b.querySelector('strong').textContent=n.hidden&&!done?'Hidden achievement':n.name;b.style.setProperty('--tier',n.color);b.querySelector('small').textContent=n.hidden&&!done?'Tap to discover':n.desc;b.querySelector('.listValue').textContent=done?'Earned':n.tier==='L'?'Legendary':'Tier '+n.tier;
+  const done=progress(n.domain,n).complete,b=document.createElement('button');b.className='listItem ucCardFace '+(done?'done':'ready');b.type='button';b.dataset.frame=frameType(n);fillCard(b,n,done);b.setAttribute('aria-label',visibleName(n,done)+', '+(n.tier==='L'?'Legendary':'Tier '+n.tier)+(done?', earned':''));
   b.onclick=()=>{if(n.domain!==selected)select(n.domain);show(n.id)};list.append(b)
  }
 }
