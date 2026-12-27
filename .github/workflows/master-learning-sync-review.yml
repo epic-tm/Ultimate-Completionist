@@ -1,0 +1,42 @@
+name: Private learning-state sync review checks
+on:
+  pull_request:
+    paths:
+      - 'review/private-learning-sync.sql'
+      - 'review/private-learning-client.mjs'
+      - 'tests/master-learning-sync-*'
+      - '.github/workflows/master-learning-sync-review.yml'
+  push:
+    branches: ['review/master-learning-sync-2026-12-28']
+permissions:
+  contents: read
+jobs:
+  native-postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: uc_review_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d uc_review_fixture"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: fixture-only
+      PGDATABASE: uc_review_fixture
+      UC_DISPOSABLE_LEARNING_FIXTURE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/master-learning-sync-client.test.mjs
+      - run: npm install --no-save --ignore-scripts pg@8.16.3
+      - run: node tests/master-learning-sync-native.mjs
