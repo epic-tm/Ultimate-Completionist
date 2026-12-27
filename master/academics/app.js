@@ -1,15 +1,17 @@
 (() => {
  'use strict';
- const C=window.UCAcademicContent,E=window.UCLearning,X=window.UCAcademicExams, $=id=>document.getElementById(id);
+ const C=window.UCAcademicContent,E=window.UCLearning,X=window.UCAcademicExams,P=window.UCAcademicPractice, $=id=>document.getElementById(id);
  const ids=C.lessons.map(l=>l.id),byId=new Map(C.lessons.map(l=>[l.id,l]));
  let storage;try{storage=localStorage;}catch{storage={getItem(){return null},setItem(){throw Error('Storage unavailable')}}}let state=E.read(storage,ids),search='',view='lesson',stage='learn',path='problem',feedback=null,revealed=false,hint=false,submitted=false,mixed=false,browse=false,examFilter='all';
  const query=new URLSearchParams(location.search);
+ let practice=null;
  let audioContext=null,toneRound=null,toneScore=0,toneTotal=0,toneBusy=false;
  const toneOptions=[[0,'Unison'],[3,'Minor third'],[4,'Major third'],[7,'Perfect fifth'],[12,'Octave']];
  let lesson=byId.get(query.get('topic'))||byId.get(state.selected)||byId.get('lc2028:physics:acceleration')||C.lessons[0],sub=lesson.subject;
  const stages=[['diagnose','Diagnose'],['learn','Learn'],['guided','Practise'],['independent','Correct'],['transfer','Verify'],['retention','Retain']];
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function link(url,label,external=true){return '<a href="'+esc(url)+'"'+(external?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(label)+'</a>'}
+ function taskFocus(id){pulse(id);$(id)?.scrollIntoView({block:'start'});}
  function pulse(id){const el=$(id);if(el){el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}}
  const current=()=>E.status(state.topics[lesson.id]);
  const subjectLessons=()=>C.lessons.filter(l=>l.subject===sub);
@@ -21,7 +23,7 @@
  function url(){const u=new URL(location.href);u.searchParams.set('topic',lesson.id);history.replaceState(null,'',u);}
  function resetAnswer(){feedback=null;revealed=false;hint=false;submitted=false;}
  function stageTo(s,focus=true){stage=s;view='lesson';mixed=false;resetAnswer();render();if(focus){pulse('ac-stage-title');}}
- function select(id,s='learn',focus=false){const l=byId.get(id);if(!l)return;lesson=l;sub=l.subject;view='lesson';stage=s;mixed=false;resetAnswer();save();url();render();if(focus)pulse('ac-stage-title');}
+ function select(id,s='learn',focus=false){const l=byId.get(id);if(!l)return;practice=null;lesson=l;sub=l.subject;view='lesson';stage=s;mixed=false;resetAnswer();save();url();render();if(focus)pulse('ac-stage-title');}
  function subjectTo(s){if(!Object.hasOwn(C.subjects,s))return;const l=C.lessons.find(l=>l.subject===s);if(l)select(l.id);else{sub=s;view='map';render()}}
  function dueLessons(){return C.lessons.filter(l=>E.status(state.topics[l.id]).ready&&!E.status(state.topics[l.id]).retained);}
  const fmtDate=t=>new Intl.DateTimeFormat('en-IE',{dateStyle:'medium',timeStyle:'short'}).format(new Date(t));
@@ -33,7 +35,7 @@
   $('ac-mobile-topic').innerHTML=groupedOptions();
   const activeList=$('ac-subjects').querySelector('.ac-topic-list'),activeTopic=activeList?.querySelector('[aria-current=true]');if(activeTopic)activeList.scrollTop=Math.max(0,activeTopic.getBoundingClientRect().top-activeList.getBoundingClientRect().top-2);
   $('ac-due-count').textContent='('+dueLessons().length+')';
-  $('ac-views').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+  $('ac-views').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view||(b.dataset.view==='exams'&&view==='practice'))));
   const found=search?C.lessons.filter(l=>(l.title+' '+l.strand+' '+C.subjects[l.subject].name+' '+l.goal+' '+(l.curriculumAlignment?.section||'')).toLowerCase().includes(search)):[];
   $('ac-search-status').textContent=search?found.length+' matching lessons':'';
   $('ac-search-results').hidden=!search;
@@ -49,9 +51,9 @@
   return '<div class="ac-box ac-reading"><h3>Official references</h3><ul class="ac-source-list">'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="ac-detail">The original drills in this preview are <strong>not SEC questions</strong> or official marking schemes. In the SEC archive choose examination, subject, level and year; compare actual written work against that paper\'s marking scheme. For revised subjects use the new-specification sample papers and guidance. The SEC does not issue official marking schemes for its sample papers; marks available on samples are not a model marking scheme. Old questions may practise shared concepts; they do not establish the 2028 format.</p></div>';
  }
  function crosslinks(){
-  const refs=X.records.filter(r=>r.lessonIds.includes(lesson.id));
+  const refs=X.records.filter(r=>r.lessonIds.includes(lesson.id));const packs=P.sets.filter(p=>p.topicIds.includes(lesson.id));
   const article=lesson.article?link('../knowledge/index.html?mode=encyclopedia&entry='+encodeURIComponent(lesson.article),'Encyclopedia • related concept',false):'';
-  return '<div class="ac-links"><strong>Continue learning</strong>'+article+link('../recall/index.html?topic='+encodeURIComponent(lesson.id),'Recall • '+lesson.recall.length+' linked cards',false)+(refs.length?'<button data-action="lesson-exams">Exam refs • '+refs.length+' linked excerpt'+(refs.length===1?'':'s')+'</button>':'')+link('../knowledge/index.html?mode=encyclopedia&entry=knowledge.psychology.practice','Encyclopedia • how to practise and transfer',false)+((lesson.subject==='maths')?link('../games/index.html?game=maths','Minigames • Maths Rush',false):'')+'</div>';
+  return '<div class="ac-links"><strong>Continue learning</strong>'+article+link('../recall/index.html?topic='+encodeURIComponent(lesson.id),'Recall • '+lesson.recall.length+' linked cards',false)+(refs.length?'<button data-action="lesson-exams">Exam refs • '+refs.length+' linked excerpt'+(refs.length===1?'':'s')+'</button>':'')+(packs.length?'<button data-pack="'+esc(packs[0].id)+'">Original mixed practice • '+esc(packs[0].title)+'</button>':'')+link('../knowledge/index.html?mode=encyclopedia&entry=knowledge.psychology.practice','Encyclopedia • how to practise and transfer',false)+((lesson.subject==='maths')?link('../games/index.html?game=maths','Minigames • Maths Rush',false):'')+'</div>';
  }
  function isDone(s){
   const r=state.topics[lesson.id];
@@ -154,10 +156,37 @@
  function renderExams(){
   const all=X.records.filter(r=>r.subject===sub),rset=all.filter(r=>examFilter==='all'||r.lessonIds.includes(examFilter)).sort((a,b)=>Number(a.extension)-Number(b.extension));
   const options=subjectLessons().map(l=>'<option value="'+esc(l.id)+'"'+(examFilter===l.id?' selected':'')+'>'+esc(l.title)+'</option>').join('');
-  return pageHeader(C.subjects[sub].name+' examination references','<p>Official sample excerpts • links to source, not reproduced questions</p>')+'<div class="ac-page"><section class="ac-box ac-reading ac-exam-source"><h3>Read the official excerpt</h3><p>Verified question references from Oide educator webinars. Revised 2025 courses; not full papers. <strong>The SEC has not published marking schemes for the sample papers.</strong> Advice here is original, not official marks.</p><details><summary>About sources and marking</summary><p>Current indexed excerpts: revised Physics, Chemistry and Business, first examination 2027. Page numbers refer to the Oide PDFs, not the original SEC papers. Use the complete SEC paper for context and official live marking schemes for the correct year, level and syllabus version. No paraphrased questions are presented as official.</p></details>'+link('https://www.examinations.ie/scr/?l=en&sc=scr','SEC redeveloped sample materials')+' • '+link(C.examArchive,'SEC past paper archive')+'</section><div class="ac-filter"><label for="ac-exam-filter">Filter by lesson</label><select id="ac-exam-filter"><option value="all"'+(examFilter==='all'?' selected':'')+'>All subject references ('+all.length+')</option>'+options+'</select><span aria-live="polite">'+rset.length+' found</span></div>'+ (rset.length?rset.map(examCard).join(''):'<section class="ac-box ac-reading"><h3>No verified question index yet</h3><p>We have not opened and confirmed an official paper excerpt for this subject or chosen lesson. Use the archive and syllabus links below; no unofficial question will be presented as an official one.</p></section>')+sources(C.subjects[sub])+'</div>';
+  const filteredPacks=P.sets.filter(p=>p.subject===sub&&(examFilter==='all'||p.topicIds.includes(examFilter)));
+  const filter='<div class="ac-filter" id="ac-exam-filterbar"><label for="ac-exam-filter">Filter by lesson</label><select id="ac-exam-filter"><option value="all"'+(examFilter==='all'?' selected':'')+'>All lessons</option>'+options+'</select><span aria-live="polite">'+rset.length+' excerpts • '+filteredPacks.length+' sets</span></div>';
+  const excerpts='<section class="ac-box ac-reading ac-exam-source"><h3 id="ac-exam-title">Official question excerpts</h3>'+(all.length?'<p>Verified question references from Oide educator webinars. Revised 2025 courses; not full papers. <strong>The SEC has not published marking schemes for the sample papers.</strong> Advice here is original, not official marks.</p><details><summary>About sources and marking</summary><p>Current indexed excerpts: revised Physics, Chemistry and Business, first examination 2027. Page numbers refer to the Oide PDFs, not the original SEC papers. Use the complete SEC paper for context and official live marking schemes for the correct year, level and syllabus version.</p></details>'+link('https://www.examinations.ie/scr/?l=en&sc=scr','SEC redeveloped sample materials')+' • ':'<p><strong>No verified question index yet.</strong> We could not open and verify an official question excerpt for this subject. No third-party transcription or original practice prompt is labelled official.</p>')+link(C.examArchive,'SEC past paper archive')+'</section>'+ (rset.length?rset.map(examCard).join(''):all.length?'<section class="ac-box ac-reading"><h3>No verified question index yet for this lesson</h3><p>Use the archive or choose another lesson.</p></section>':'');
+  return pageHeader(C.subjects[sub].name+' examination references','<p>Official references and clearly labelled original mixed practice</p>')+'<div class="ac-page">'+filter+(all.length?excerpts+practiceLibrary():practiceLibrary()+excerpts)+officialGuidance()+sources(C.subjects[sub])+'</div>';
  }
+ function practiceLibrary(){
+  const packs=P.sets.filter(p=>p.subject===sub&& (examFilter==='all'||p.topicIds.includes(examFilter)));
+  return '<section class="ac-box ac-reading"><h3>Original mixed practice</h3><p>These are original study exercises aligned with the syllabus, not SEC questions, marks or 2028 paper layouts. Try the suggested time as a personal target; no timer or grade prediction.</p>'+(packs.length?'<div class="ac-pack-grid">'+packs.map(p=>'<article class="ac-pack"><div><h4>'+esc(p.title)+'</h4><p>'+esc(p.description)+'</p><p class="ac-meta">'+p.items.length+' tasks • Suggested '+p.minutes+' min</p></div><button data-pack="'+esc(p.id)+'" class="primary">Open practice set ›</button></article>').join('')+'</div>':'<p>No mixed set yet for this selection. Individual lesson exercises remain available.</p>')+'</section>';
+ }
+ function officialGuidance(){
+  const records=P.official.filter(r=>r.subject===sub);
+  if(!records.length)return '';
+  return '<section class="ac-box ac-reading"><h3>Verified curriculum and assessment guidance</h3><p>Official documents reviewed at the indicated pages. These are not question-level references or marking schemes; historical adjustments are explicitly labelled.</p><div class="ac-guidance-list">'+records.map(r=>'<details><summary>'+esc(r.title)+' · '+esc(r.level)+'</summary><p>'+esc(r.scope)+'</p>'+link(r.url,'Open official source · PDF p. '+r.page)+'</details>').join('')+'</div></section>';
+ }
+ function renderPractice(){
+  if(!practice){view='exams';return renderExams()}
+  const p=practice.pack,done=practice.index>=p.items.length,q=p.items[practice.index];
+  const head=pageHeader(p.title,'<p>Original mixed practice • '+p.items.length+' tasks • Suggested '+p.minutes+' min</p>');
+  const back='<div class="ac-actions"><button data-action="practice-back">‹ Return to examination references</button></div>';
+  if(done){const met=practice.results.reduce((n,r)=>n+r.met,0),total=practice.results.reduce((n,r)=>n+r.total,0);
+   return head+'<div class="ac-page">'+back+'<section class="ac-box ac-reading"><h3 id="ac-practice-title">Practice set complete</h3><p class="ac-practice-result">'+met+' / '+total+' self-assessed criteria</p><p>This is your own rubric result, not a Leaving Certificate grade, official mark or proof of mastery. Correct missed concepts, then try fresh questions. Results remain in this session only.</p><ol>'+practice.results.map((r,i)=>'<li>Task '+(i+1)+': '+r.met+'/'+r.total+' criteria</li>').join('')+'</ol><div class="ac-actions"><button class="primary" data-pack="'+esc(p.id)+'">Try the set again</button></div></section>'+practiceRelated(p)+'</div>';
+  }
+  return head+'<div class="ac-page">'+back+'<section class="ac-box ac-reading"><div class="ac-meta">Task '+(practice.index+1)+' of '+p.items.length+'</div><h3 id="ac-practice-title">Attempt independently</h3><p class="ac-prompt">'+esc(q.prompt)+'</p><p>Work on paper or type a brief response. Answer before revealing the model. Responses are not saved or sent anywhere.</p><label for="ac-practice-entry">Your response (optional, local only)</label><textarea id="ac-practice-entry" maxlength="4000" rows="5" placeholder="Your working or response"></textarea><div class="ac-actions"><button data-action="practice-reveal" id="ac-practice-reveal" class="primary">Reveal model and assess</button></div><div id="ac-practice-feedback" aria-live="polite"></div></section>'+practiceRelated(p)+'</div>';
+ }
+ function showPracticeModel(){
+  const q=practice.pack.items[practice.index];$('ac-practice-reveal').hidden=true;
+  $('ac-practice-feedback').innerHTML='<div class="ac-feedback"><h4 id="ac-practice-answer">Original model • self-assess</h4><p>'+esc(q.model)+'</p><fieldset><legend>What did your response actually demonstrate?</legend><div class="ac-rubric">'+q.criteria.map(c=>'<label><input type="checkbox" class="ac-practice-criteria">'+esc(c)+'</label>').join('')+'</div></fieldset><button data-action="practice-record" class="primary">Record criteria and continue ›</button></div>';
+ }
+ function practiceRelated(p){return '<section class="ac-box ac-reading"><h3>Review related topics</h3><div class="ac-practice-topics">'+p.topicIds.map(id=>topicButton(byId.get(id))).join('')+'</div><p>'+link(p.sourceUrl,'Official syllabus alignment · viewer p. '+p.page)+' • Original prompts and criteria, not official questions or scheme.</p></section>'}
  function examCard(r){return '<article class="ac-exam-card"><div class="ac-exam-head"><h3>'+esc(r.topic)+'</h3><span class="ac-label-chip">'+(r.extension?'Extension':'Linked')+'</span></div><p class="ac-meta">'+esc(r.level+' · '+r.paper+' · '+r.number+' · 2025 specification')+'</p><p class="ac-reading">'+esc(r.advice)+'</p><div class="ac-exam-lessons"><span>Related lessons:</span>'+r.lessonIds.map(id=>'<button data-topic="'+esc(id)+'">'+esc(byId.get(id).title)+'</button>').join('')+'</div><a class="uc-button" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">Open Oide excerpt • PDF p. '+r.page+' ↗</a></article>'}
- function render(){nav();$('ac-body').innerHTML=view==='exams'?renderExams():view==='map'?renderMap():view==='progress'?renderProgress():view==='revision'?renderProgress(true):view==='methods'?renderMethods():renderLesson();if(view==='lesson')showFeedback();}
+ function render(){nav();$('ac-body').innerHTML=view==='practice'?renderPractice():view==='exams'?renderExams():view==='map'?renderMap():view==='progress'?renderProgress():view==='revision'?renderProgress(true):view==='methods'?renderMethods():renderLesson();if(view==='lesson')showFeedback();}
  function storeGrade(score,q,entry=''){
   E.log(state,lesson.id,stage,score,{grading:q.grading,assisted:stage==='guided'||hint});submitted=true;revealed=false;feedback={score,entry};save();render();pulse('ac-result');
  }
@@ -168,13 +197,17 @@
  });
  document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.action==='tone-new'){playTone(true);}
+  if(b.dataset.pack){const pack=P.sets.find(p=>p.id===b.dataset.pack);if(pack){practice={pack,index:0,revealed:false,results:[]};view='practice';render();taskFocus('ac-practice-title')}}
+  else if(b.dataset.action==='practice-back'){practice=null;view='exams';render();taskFocus('ac-exam-filterbar')}
+  else if(b.dataset.action==='practice-reveal'&&practice&&!practice.revealed){practice.revealed=true;const el=$('ac-practice-entry');if(el)el.readOnly=true;showPracticeModel();taskFocus('ac-practice-answer')}
+  else if(b.dataset.action==='practice-record'&&practice?.revealed){const q=practice.pack.items[practice.index],n=document.querySelectorAll('.ac-practice-criteria:checked').length;practice.results.push({met:n,total:q.criteria.length});practice.index++;practice.revealed=false;render();taskFocus('ac-practice-title')}
+  else if(b.dataset.action==='tone-new'){playTone(true);}
   else if(b.dataset.action==='tone-replay'){playTone(false);}
   else if(b.dataset.tone!==undefined){gradeTone(Number(b.dataset.tone));}
   else if(b.dataset.subject){browse=false;subjectTo(b.dataset.subject);}
   else if(b.dataset.topic){search='';$('ac-search').value='';select(b.dataset.topic,b.dataset.targetStage||'learn',true);}
   else if(b.dataset.stage)stageTo(b.dataset.stage);
-  else if(b.dataset.view){view=b.dataset.view;if(view==='exams')examFilter='all';resetAnswer();render();}
+  else if(b.dataset.view){view=b.dataset.view;if(view==='exams')examFilter='all';resetAnswer();render();if(view==='exams')taskFocus('ac-exam-filterbar');}
   else if(b.id==='ac-browse'){browse=!browse;nav();}
   else if(b.id==='ac-methods'){view='methods';render();}
   else if(b.id==='ac-revision'){view='revision';render();}

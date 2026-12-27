@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
-const C=require('../content.js');
+const C=require('../content.js'),P=require('../practice-sets.js');
 const url=process.env.AC_URL||'http://127.0.0.1:8127/master/academics/index.html';
 (async()=>{
  const options={headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']};
@@ -19,6 +19,16 @@ const url=process.env.AC_URL||'http://127.0.0.1:8127/master/academics/index.html
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),l.id+' overflow on '+name);
    assert.equal(await p.locator('.ac-prereq .ac-topic').count(),l.prerequisites.length,l.id);
   }
-  assert.deepEqual(errors,[]);await ctx.close();console.log(name+' rendered '+C.lessons.length+' lesson routes, sources, prerequisites and width without error');
+  for(const set of P.sets){
+   await p.goto(url+'?topic='+encodeURIComponent(set.topicIds[0]));
+   await p.getByRole('button',{name:'Exam refs',exact:true}).click();
+   await p.locator('[data-pack="'+set.id+'"]').click();
+   assert.equal(await p.locator('#ac-body h2').innerText(),set.title,set.id);
+   assert.equal(await p.locator('.ac-prompt').innerText(),set.items[0].prompt,set.id);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),set.id+' overflow on '+name);
+   await p.getByRole('button',{name:'Reveal model and assess'}).click();
+   assert.equal(await p.locator('.ac-practice-criteria').count(),set.items[0].criteria.length,set.id);
+  }
+  assert.deepEqual(errors,[]);await ctx.close();console.log(name+' rendered '+C.lessons.length+' lesson routes and '+P.sets.length+' original set routes, sources, prerequisites and width without error');
  }}finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exit(1)});
