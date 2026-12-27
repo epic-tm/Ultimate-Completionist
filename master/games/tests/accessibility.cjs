@@ -12,7 +12,7 @@ const srv=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeU
  const results=[],kb=[];
  async function scan(p,name){
   await p.evaluate(()=>document.fonts.ready);
-  await p.addScriptTag({path:AXE});
+  await p.evaluate(fs.readFileSync(AXE,"utf8"));
   const data=await p.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}});return{violations:r.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary,html:n.html.slice(0,200)}))})),incomplete:r.incomplete.map(v=>({id:v.id,count:v.nodes.length,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary,html:n.html.slice(0,200)}))})),passes:r.passes.length}});
   results.push({name,...data});console.log(name+': '+data.violations.length+' violations, '+data.passes+' passing rules, '+data.incomplete.length+' needs manual review');
   for(const v of data.violations)console.log('  '+v.id+' ('+v.impact+') '+v.nodes.map(n=>n.target.join(' ')+': '+n.summary).join('\n  '));
