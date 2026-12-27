@@ -1,4 +1,5 @@
 import {WORLD,WORLD_MAP} from './world-data.js';
+import {variants as strategyVariants} from './strategy/catalog.mjs';
 export {WORLD,WORLD_MAP};
 
 export const GAMES=[
@@ -9,6 +10,7 @@ export const GAMES=[
 {id:'typing',name:'Type Battle',description:'Speed, accuracy and typing endurance.',detail:'Type original passages and measure correct characters per minute. Compare results only under similar device conditions.',variants:[['Speed','Complete a short passage'],['Accuracy','Complete a punctuation-rich passage'],['Endurance','Type continuously for sixty seconds'],['Custom text','Use your own private practice text']],links:['p-type'],skill:'Typing'},
 {id:'knowledge',name:'Knowledge Arena',description:'Subject quizzes and mixed knowledge tests.',detail:'Retrieve key principles across disciplines. Correct misconceptions immediately, then practise again after a delay.',variants:[['Mixed','Sample across topics'],['Science','Physics, chemistry, biology and astronomy'],['Humanities','History, geography, economics and philosophy'],['Computing & mathematics','Logic, algorithms and mathematical reasoning'],['Language & arts','Language, writing, art and music'],['Periodic table','Recall all 118 element symbols, names and atomic numbers'],['Morse code','Encode and decode the 26 letters and 10 digits']],links:['i-chemistry','i-periodic','k-morse','x-scholar'],skill:'Knowledge retrieval'},
 {id:'ear',name:'Ear Lab',description:'Pitch, intervals, triads and pulse grouping.',detail:'Hear isolated tones, intervals, triads and accented pulse groups. Audible playback required.',variants:[['Pitch direction','Hear whether a second tone is higher, lower or the same'],['Intervals','Recognise relative distance between two tones'],['Triad quality','Hear major, minor, diminished and augmented triads'],['Pulse grouping','Identify repeated accented pulse groups']],links:['c-listen'],skill:'Aural foundations'},
+{id:'strategy',name:'Strategy Arena',description:'Chess board vision and legal tactics.',detail:'Train coordinates, attacks and forced checkmate in original legal positions. No chess rating or automatic achievement award.',variants:strategyVariants.map(v=>[v.name,v.description]),links:['i-chess1000','i-chess1500','i-chessblind'],skill:'Chess & strategy'}
 ];
 export const MODES=[['practice','Practice','Short scored sessions with corrections'],['daily','Daily challenge','Fixed daily content, local result only'],['unlimited','Unlimited','Continue practising and finish when ready']];
 export {SUBDIVISIONS} from './subdivision-data.js';

@@ -1,6 +1,7 @@
 import {GAMES,MODES,WORLD_MAP,FACES,KNOWLEDGE} from './game-data.js';
 import {ACHIEVEMENT_LINKS} from './achievement-links.js';
 import {readRecords as readEarRecords,personalBest as earBest,dayKey as earDay} from './ear-lab/engine.mjs';
+import {readRecords as readStrategyRecords,personalBest as strategyBest} from './strategy/catalog.mjs';
 import {RECORD_KEY,SCORE_SCHEMA,WORLD_DATASET_VERSION,LEGACY_WORLD_DATASET_VERSION,variantSlug,variantFromSlug,UTCday,makeRng,shuffle,choose,randint,CARDS,ARROWS,worldQuestion,mathsQuestion,knowledgeQuestion,numericAnswer,memoryChallenge,memoryScore,typingTarget,typingScore,median,loadRecords,saveRecord,bestRecord,bestGame,formatResult} from './engine.js';
 
 const $=id=>document.getElementById(id);
@@ -19,7 +20,7 @@ const clear=el=>el.replaceChildren();
 const btn=(label,fn,attrs={})=>h('button',{type:'button',onClick:fn,...attrs},label);
 const par=(s,cls='')=>h('p',{class:cls},s);
 const storage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)};
-const aliases={'world-explorer':'world','memory-arena':'memory','maths-rush':'maths','reflex-lab':'reflex','type-battle':'typing','knowledge-arena':'knowledge','ear-lab':'ear'};
+const aliases={'world-explorer':'world','memory-arena':'memory','maths-rush':'maths','reflex-lab':'reflex','type-battle':'typing','knowledge-arena':'knowledge','ear-lab':'ear','strategy-arena':'strategy'};
 const params=new URLSearchParams(location.search);
 const requested=aliases[params.get('game')]||params.get('game');
 let requestedArticle=/^knowledge\.[a-z0-9._-]{1,110}$/i.test(params.get('article')||'')?params.get('article'):null;
@@ -55,7 +56,7 @@ function repeat(fn,ms){const id=setInterval(fn,ms);timers.add(id);return id}
 function stopTimer(id){clearTimeout(id);clearInterval(id);timers.delete(id)}
 function stopAll(){for(const id of timers){clearTimeout(id);clearInterval(id)}timers.clear()}
 function routeGame(){const url=new URL(location.href);url.searchParams.set('game',game.id);url.searchParams.set('variant',variantSlug(settings.variant));if(game.id!=='knowledge'||!requestedArticle)url.searchParams.delete('article');history.replaceState(null,'',url)}
-function sprite(id){return h('span',{class:'server-icon','aria-hidden':'true'},h('img',{src:id==='ear'?'ear-lab/ear.png':'assets/'+id+'.png',alt:'',width:64,height:64}))}
+function sprite(id){return h('span',{class:'server-icon','aria-hidden':'true'},h('img',{src:id==='ear'?'ear-lab/ear.png':id==='strategy'?'strategy/strategy.png':'assets/'+id+'.png',alt:'',width:64,height:64}))}
 function showPage(which){
  screen=which;$('browser-page').hidden=which!=='browser';$('play-page').hidden=which!=='play';$('record-page').hidden=which!=='records';
  window.scrollTo({top:0,behavior:'auto'});
@@ -64,9 +65,9 @@ function selectGame(g,open=false){if(game.id!==g.id){game=g;settings={id:g.id,va
 function renderBrowser(){
  const list=$('server-list');clear(list);
  for(const g of GAMES){
-  const current=g.id===game.id,last=g.id==='ear'?readEarRecords(storage)[0]:bestGame(records,g.id);
+  const current=g.id===game.id,last=g.id==='ear'?readEarRecords(storage)[0]:g.id==='strategy'?readStrategyRecords(storage)[0]:bestGame(records,g.id);
   const title=h('span',{class:'server-info'},h('span',{class:'server-title'},g.name),h('span',{class:'server-desc'},g.description));
-  const meta=h('span',{class:'server-meta'},h('span',{class:'offline-label'},last?'Last session':'Solo'),h('span',{class:'server-record'},last?(g.id==='ear'?last.correct+'/'+last.count+' correct':formatResult(last)):'Unplayed'));
+  const meta=h('span',{class:'server-meta'},h('span',{class:'offline-label'},last?'Last session':'Solo'),h('span',{class:'server-record'},last?(['ear','strategy'].includes(g.id)?last.correct+'/'+last.count+' correct':formatResult(last)):'Unplayed'));
   const row=btn('',()=>selectGame(g,matchMedia('(max-width:720px)').matches),{class:'server-row','aria-pressed':String(current),'data-game':g.id});
   row.replaceChildren(sprite(g.id),title,meta);list.append(h('li',{},row))
  }
@@ -97,8 +98,8 @@ function renderLobby(){
   for(const [id,label] of [['normal','Normal'],['challenge','Challenge']])difficulty.append(btn(label,()=>{settings.level=id;renderLobby();lobby.querySelector('[data-level="'+id+'"]')?.focus()},{'aria-pressed':String(settings.level===id),'data-level':id}));
   lobby.append(difficulty);
  }
- const best=game.id==='ear'?earBest(readEarRecords(storage),variantSlug(settings.variant),settings.level==='challenge'?'challenge':'foundation',settings.mode):bestRecord(records,settings);
- lobby.append(h('div',{class:'best-row'},h('span',{},'Personal best'),h('strong',{},game.id==='ear'?(settings.mode==='unlimited'?'Practice history':best===null?'Unplayed':best+'/10 correct'):formatResult(best))));
+ const best=game.id==='ear'?earBest(readEarRecords(storage),variantSlug(settings.variant),settings.level==='challenge'?'challenge':'foundation',settings.mode):game.id==='strategy'?strategyBest(readStrategyRecords(storage),variantSlug(settings.variant),settings.level==='challenge'?'challenge':'foundation',settings.mode):bestRecord(records,settings);
+ lobby.append(h('div',{class:'best-row'},h('span',{},'Personal best'),h('strong',{},['ear','strategy'].includes(game.id)?(settings.mode==='unlimited'?'Practice history':best===null?'Unplayed':best+'/10 correct'):formatResult(best))));
  if(game.id==='world'&&records.some(r=>r.id==='world'&&(!r.contentVersion||r.contentVersion===LEGACY_WORLD_DATASET_VERSION)))lobby.append(par('Expanded edition: older 87-entry results remain in history, separate from new personal bests.','variant-caption'));
  const multiplayerNote=par('Multiplayer modes are not available in this local preview.','no-multiplayer');
  if(game.id==='knowledge')lobby.append(par(articleQuestions.length?`${articleQuestions.length} linked Encyclopedia recall prompts loaded.`:'Standalone sourced question bank; article recall appears when Encyclopedia content is present.','variant-caption'));
@@ -110,7 +111,7 @@ $('show-records').addEventListener('click',renderRecords);
 function leaveSession(){if(session&&!session.finished&&!confirm('Leave this session? The unfinished result will not be recorded.'))return;returnBrowser()}
 function returnBrowser(){stopAll();session=null;showPage('browser');$('browser').classList.remove('lobby-open');renderBrowser();$('server-list').querySelector('[aria-pressed=true]')?.focus()}
 function start(){
- if(settings.id==='ear'){const target=new URL('ear-lab/index.html',location.href);target.searchParams.set('variant',variantSlug(settings.variant));target.searchParams.set('mode',settings.mode);target.searchParams.set('level',settings.level==='challenge'?'challenge':'foundation');target.searchParams.set('start','1');location.assign(target.href);return}
+ if(['ear','strategy'].includes(settings.id)){const target=new URL(settings.id==='ear'?'ear-lab/index.html':'strategy/index.html',location.href);target.searchParams.set('variant',variantSlug(settings.variant));target.searchParams.set('mode',settings.mode);target.searchParams.set('level',settings.level==='challenge'?'challenge':'foundation');target.searchParams.set('start','1');location.assign(target.href);return}
  if(settings.id==='typing'&&settings.variant==='Custom text'&&String(settings.custom||'').trim().length<20){$('lobby-error').textContent='Enter at least 20 characters for a useful timing session.';$('custom-text')?.focus();return}
  stopAll();
  session={...settings,game,started:performance.now(),rng:makeRng(settings),finished:false,hidden:false,questions:0,correct:0,seen:new Set(),limit:settings.mode==='unlimited'?Infinity:(settings.level==='challenge'?12:10)};
@@ -390,11 +391,12 @@ function renderRecords(){
  const wrap=h('div',{class:'records-wrap uc-panel',style:'padding:16px'});
  page.append(h('div',{class:'session-heading'},h('h2',{id:'record-heading',class:'session-title'},'Personal records'),btn('‹ Server list',returnBrowser)),wrap);
  wrap.append(par('Most recent completed sessions on this browser. Records are separate by game, mode, variant, difficulty and World Explorer dataset edition; no global or verified ranking.','uc-muted'));
- const earRecords=readEarRecords(storage);if(!records.length&&!earRecords.length){wrap.append(par('No results yet. Play any game to begin.','empty'));return}
+ const earRecords=readEarRecords(storage),strategyRecords=readStrategyRecords(storage);if(!records.length&&!earRecords.length&&!strategyRecords.length){wrap.append(par('No results yet. Play any game to begin.','empty'));return}
  const table=h('table',{class:'records-table'},h('thead',{},h('tr',{},h('th',{},'Game'),h('th',{},'Mode'),h('th',{},'Result'))));
  const body=h('tbody',{},[...records].reverse().map(r=>h('tr',{},h('td',{},GAMES.find(g=>g.id===r.id)?.name||r.id,h('small',{},r.variant),r.id==='world'?h('small',{},r.contentVersion===WORLD_DATASET_VERSION?'195-entry edition':(!r.contentVersion||r.contentVersion===LEGACY_WORLD_DATASET_VERSION?'87-entry edition (historical)':'Earlier geography edition')):null),h('td',{},r.mode,h('small',{},r.date.slice(0,10)+' · '+r.level)),h('td',{},formatResult(r),h('small',{},r.eligible?'Local record eligible':'Practice only')))));
  if(records.length){table.append(body);wrap.append(table)}
  if(earRecords.length){wrap.append(h('h3',{},'Ear Lab records'),h('div',{class:'ear-history'},earRecords.slice(0,20).map(r=>h('p',{},h('strong',{},r.correct+'/'+r.count+' correct'), ' · '+r.variant.replaceAll('-',' ')+' · '+r.level+' · '+r.mode+' · '+r.date))))}
+ if(strategyRecords.length){wrap.append(h('h3',{},'Strategy Arena records'),h('div',{class:'ear-history'},strategyRecords.slice(0,20).map(r=>h('p',{},h('strong',{},r.correct+'/'+r.count+' correct'), ' · '+r.variant.replaceAll('-',' ')+' · '+r.level+' · '+r.mode+' · '+r.date))))}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session&&!session.finished)session.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(screen==='play')leaveSession();else if(screen==='records')returnBrowser();else if($('browser').classList.contains('lobby-open')){$('browser').classList.remove('lobby-open');$('server-list').querySelector('[aria-pressed=true]')?.focus()}}});
