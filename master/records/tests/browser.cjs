@@ -10,23 +10,32 @@ const server=spawn('python3',['tools/serve-master-review.py','--port','8697'],{s
  const {MODULES,FORMAT,createRegistry,parseBackup}=await import('../core.mjs');
  const {default:FSRS}=await import('../../recall/vendor/ts-fsrs-6.0.1.js');
  const {default:Academic}=await import('../../academics/content.js');
- const {blank,seedDeck,newDeck,newCard,makeScheduler}=await import('../../recall/core.mjs');
+ const {blank,seedDeck,newDeck,newCard,newOcclusionCards,rate,makeScheduler}=await import('../../recall/core.mjs');
  const {starterDeck,starterCards,graphImage}=await import('../../recall/starter.mjs');
+ const {record:recordStrategy,readRecords:readStrategy}=await import('../../games/strategy/catalog.mjs');
  const scheduler=await makeScheduler(FSRS),registry=createRegistry({academicIds:Academic.lessons.map(l=>l.id),scheduler}),date=new Date('2026-12-27T10:00:00.000Z');
  const lesson=Academic.lessons.find(l=>l.id.startsWith('lc2028:physics:')).id;
  const initial={
   knowledge:{bookmarks:['knowledge.physics.motion'],milestones:{'skill.running':[0]},last:'knowledge.physics.motion'},
   paths:{geography:[0,1]},academics:{version:1,selected:lesson,topics:{[lesson]:{learnedAt:+date,attempts:[{kind:'diagnose',at:+date,score:.5,assisted:false,delayed:false,grading:'numeric'}]}}},
   games:[{schema:1,id:'world',variant:'Flags',mode:'practice',level:'normal',metric:'accuracy',value:90,eligible:true,date:date.toISOString()}],
-  ear:[{variant:'intervals',level:'foundation',mode:'practice',date:'2026-12-27',count:10,correct:8}],recall:blank()
+  ear:[{variant:'intervals',level:'foundation',mode:'practice',date:'2026-12-27',count:10,correct:8}],strategy:[],recall:blank()
  };
  seedDeck(initial.recall,scheduler,starterDeck,starterCards,date);
+ const strategyMap=new Map(),strategyStore={getItem:k=>strategyMap.get(k)??null,setItem:(k,v)=>strategyMap.set(k,v)};
+ recordStrategy(strategyStore,{variant:'coordinates',mode:'daily',level:'foundation',date:'2026-12-27'},[true,true,false,true,true,true,true,false,true,true]);initial.strategy=readStrategy(strategyStore);
+ recordStrategy(strategyStore,{variant:'attack-map',mode:'daily',level:'challenge',date:'2026-12-28'},Array(10).fill(true));const strategyExtension=readStrategy(strategyStore);
  const key=id=>MODULES.find(m=>m.id===id).key;
  const unrelated=['uc-auth','uc-profile-v1:test','uc-quests-v1:guest','uc-core-v1:physical','uc.master.resume.v1','unknown-key'];
- const seed=Object.fromEntries(Object.entries(initial).map(([id,v])=>[key(id),JSON.stringify(v)]));for(const k of unrelated)seed[k]='SYNTHETIC credential/token sentinel; never include';
+ const legacyRecall=JSON.parse(JSON.stringify(initial.recall));for(const c of legacyRecall.cards)delete c.occlusionGroup;
+ const seed=Object.fromEntries(Object.entries(initial).map(([id,v])=>[key(id),JSON.stringify(id==='recall'?legacyRecall:v)]));for(const k of unrelated)seed[k]='SYNTHETIC credential/token sentinel; never include';
  const raw=entries=>JSON.stringify({format:FORMAT,version:1,kind:'backup',createdAt:date.toISOString(),modules:entries.map(([id,data])=>({id,schema:MODULES.find(m=>m.id===id).schema,present:true,data}))});
  const recall=JSON.parse(JSON.stringify(initial.recall)),deck=newDeck(recall,'Fixture personal'),card=newCard(recall,scheduler,{deckId:deck.id,front:'Image',back:'Answer',mediaFront:graphImage,mask:{x:1,y:2,w:3,h:4}},date);
- const first=raw([['knowledge',{bookmarks:['knowledge.geography.coordinates'],milestones:{'skill.running':[1]},last:'knowledge.geography.coordinates'}],['paths',{geography:[5]}],['recall',recall]]);
+ const siblings=newOcclusionCards(recall,scheduler,{deckId:deck.id,front:'Image regions',mediaFront:graphImage},[{rect:{x:1,y:2,w:3,h:4},answer:'First'},{rect:{x:10,y:15,w:10,h:12},answer:'Second'}],'all',date);
+ rate(recall,scheduler,siblings[0].id,4,date);rate(recall,scheduler,siblings[1].id,1,date);
+ const mixedRecall=JSON.parse(JSON.stringify(recall));for(const c of mixedRecall.cards)if(c.occlusionGroup===null)delete c.occlusionGroup;
+ const first=raw([['knowledge',{bookmarks:['knowledge.geography.coordinates'],milestones:{'skill.running':[1]},last:'knowledge.geography.coordinates'}],['paths',{geography:[5]}],['recall',mixedRecall],['strategy',strategyExtension]]);
+ const invalidGroup=JSON.parse(JSON.stringify(mixedRecall));invalidGroup.cards.find(c=>c.id===siblings[0].id).occlusionGroup.context[0].extra='unknown';
  const second=raw([['knowledge',{bookmarks:[],milestones:{},last:null}],['paths',{geography:[4]}]]);
  const screenshot=async(p,name,suffix)=>{if(process.env.UC_RECORDS_NO_SCREENSHOTS==='1')return;await p.evaluate(()=>document.fonts.ready);await p.screenshot({caret:'initial',path:path.join(output,engine+'-'+name+'-'+suffix+'.png')})};
  const file=async(p,text,name='fixture.json')=>{await p.locator('#file').setInputFiles({name,mimeType:'application/json',buffer:Buffer.from(text)});};
@@ -53,19 +62,20 @@ const server=spawn('python3',['tools/serve-master-review.py','--port','8697'],{s
    window.__raw=(k)=>get.call(localStorage,k);window.__directSet=(k,v)=>set.call(localStorage,k,v);
   },seed);
   await page.goto(url);await page.locator('#export-list .module-row').last().waitFor();await page.locator('#download:enabled').waitFor();
-  assert.equal(await page.locator('#export-list .badge.ready').count(),6);await screenshot(page,'export',suffix);await audit(page,'export',suffix);
-  const out=parseBackup(registry,await download(page,'#download'));assert.equal(out.modules.length,6);assert.deepEqual(out.modules.find(m=>m.id==='recall').data,initial.recall);
+  assert.equal(await page.locator('#export-list .badge.ready').count(),7);await screenshot(page,'export',suffix);await audit(page,'export',suffix);
+  const out=parseBackup(registry,await download(page,'#download'));assert.equal(out.modules.length,7);assert.deepEqual(out.modules.find(m=>m.id==='strategy').data,initial.strategy);assert.deepEqual(out.modules.find(m=>m.id==='recall').data,initial.recall);assert.equal(await page.evaluate(k=>window.__raw(k),key('recall')),JSON.stringify(legacyRecall));
   assert.ok(!JSON.stringify(out).includes('SYNTHETIC credential'));
   assert.ok(await page.locator('body').evaluate(e=>e.scrollWidth<=document.documentElement.clientWidth+1));
   assert.ok(await page.locator('#download').evaluate(e=>e.offsetHeight>=44));
   await page.getByRole('button',{name:'Inspect & restore'}).click();await file(page,first);await page.locator('#preview').waitFor({state:'visible'});
   assert.equal(await page.locator('#prepare').isDisabled(),true);
   assert.equal(await page.locator('#restore-recall').inputValue(),'keep');await screenshot(page,'preview',suffix);await audit(page,'preview',suffix);
-  await prepare(page,{knowledge:'merge',paths:'replace',recall:'merge'},suffix);await screenshot(page,'plan',suffix);await audit(page,'plan',suffix);
-  const rollback=parseBackup(registry,await confirm(page));assert.equal(rollback.kind,'rollback');assert.equal(rollback.modules.length,3);assert.deepEqual(rollback.modules.find(m=>m.id==='paths').data,initial.paths);await page.locator('#rollback-download').scrollIntoViewIfNeeded();await screenshot(page,'confirmation',suffix);
-  await page.locator('#apply').click();await page.getByText('Restored 3 local learning modules.',{exact:false}).waitFor();await screenshot(page,'restored',suffix);
-  let snapshot=await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,JSON.parse(window.__raw(k))])),[key('knowledge'),key('paths'),key('recall')]);
-  assert.deepEqual(snapshot[key('knowledge')].bookmarks,['knowledge.physics.motion','knowledge.geography.coordinates']);assert.deepEqual(snapshot[key('paths')],{geography:[5]});assert.ok(snapshot[key('recall')].cards.some(c=>c.id===card.id&&c.mask&&c.mediaFront));
+  await prepare(page,{knowledge:'merge',paths:'replace',recall:'merge',strategy:'merge'},suffix);await screenshot(page,'plan',suffix);await audit(page,'plan',suffix);
+  const rollback=parseBackup(registry,await confirm(page));assert.equal(rollback.kind,'rollback');assert.equal(rollback.modules.length,4);assert.deepEqual(rollback.modules.find(m=>m.id==='strategy').data,initial.strategy);assert.deepEqual(rollback.modules.find(m=>m.id==='paths').data,initial.paths);await page.locator('#rollback-download').scrollIntoViewIfNeeded();await screenshot(page,'confirmation',suffix);
+  await page.locator('#apply').click();await page.getByText('Restored 4 local learning modules.',{exact:false}).waitFor();await screenshot(page,'restored',suffix);
+  let snapshot=await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,JSON.parse(window.__raw(k))])),[key('knowledge'),key('paths'),key('recall'),key('strategy')]);
+  assert.deepEqual(snapshot[key('knowledge')].bookmarks,['knowledge.physics.motion','knowledge.geography.coordinates']);assert.deepEqual(snapshot[key('paths')],{geography:[5]});assert.ok(snapshot[key('recall')].cards.some(c=>c.id===card.id&&c.mask&&c.mediaFront));assert.deepEqual(snapshot[key('recall')],recall);assert.deepEqual(snapshot[key('strategy')],strategyExtension);
+  const recallBefore=await page.evaluate(k=>window.__raw(k),key('recall'));await file(page,raw([['recall',invalidGroup]]),'invalid-group.json');await page.getByText('Unexpected field in a module snapshot.',{exact:false}).waitFor();assert.equal(await page.evaluate(k=>window.__raw(k),key('recall')),recallBefore);
   const unknown=JSON.parse(first);unknown.modules[0].id='uc-auth';await file(page,JSON.stringify(unknown),'bad.json');await page.getByText('The file contains an unsupported module.',{exact:false}).waitFor();
   assert.deepEqual(JSON.parse(await page.evaluate(k=>window.__raw(k),key('paths'))),{geography:[5]});
   await file(page,second);await page.locator('#preview').waitFor({state:'visible'});await prepare(page,{knowledge:'replace',paths:'replace'},suffix);
@@ -79,6 +89,6 @@ const server=spawn('python3',['tools/serve-master-review.py','--port','8697'],{s
   for(const k of unrelated)assert.equal(await page.evaluate(k=>window.__raw(k),k),seed[k]);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(consoleErrors,[]);await page.close();
  }
- console.log('PASS',engine,'desktop/mobile: six-module local export, actual validated Recall media merge, explicit preview/rollback/restore, malformed reject, quota rollback, stale preflight, allowlisted keys only; zero production/network/error traffic.');
+ console.log('PASS',engine,'desktop/mobile: seven-module local export, actual legacy and grouped Recall media/schedules merge, explicit preview/rollback/restore, malformed reject, quota rollback, stale preflight, allowlisted keys only; zero production/network/error traffic.');
  }finally{await browser?.close();server.kill()}
 })().catch(e=>{console.error(e);process.exitCode=1});

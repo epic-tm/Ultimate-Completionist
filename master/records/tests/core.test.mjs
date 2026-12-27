@@ -1,7 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import FSRS from '../../recall/vendor/ts-fsrs-6.0.1.js';
 import Academic from '../../academics/content.js';
-import {blank,newDeck,newCard,rate,makeScheduler,seedDeck} from '../../recall/core.mjs';
+import {blank,newDeck,newCard,newOcclusionCards,rate,makeScheduler,seedDeck} from '../../recall/core.mjs';
+import {record as recordStrategy,readRecords as readStrategy,STORAGE_KEY as STRATEGY_KEY} from '../../games/strategy/catalog.mjs';
 import {starterDeck,starterCards,graphImage} from '../../recall/starter.mjs';
 import {FORMAT,MODULES,MAX_FILE_BYTES,createRegistry,readLocal,scanLocal,buildBackup,parseBackup,inspectImport,prepareRestore,applyRestore} from '../core.mjs';
 const date=new Date('2026-12-27T10:00:00.000Z'),scheduler=await makeScheduler(FSRS);
@@ -19,6 +20,7 @@ const values={
  paths:{geography:[0,1]},academics:{version:1,selected:'lc2028:physics:motion',topics:{}},
  games:[{schema:1,id:'world',variant:'Flags',mode:'practice',level:'normal',metric:'accuracy',value:90,eligible:true,date:date.toISOString()}],
  ear:[{variant:'intervals',level:'foundation',mode:'practice',date:'2026-12-27',count:10,correct:8}],
+ strategy:[{dataset:'strategy-v1',variant:'coordinates',mode:'daily',level:'foundation',date:'2026-12-27',count:10,correct:8}],
  recall:blank()
 };
 seedDeck(values.recall,scheduler,starterDeck,starterCards,date);
@@ -29,11 +31,11 @@ function fixture(all=values){const initial=Object.fromEntries(Object.entries(all
 const manifest=(entries,kind='backup')=>({format:FORMAT,version:1,kind,createdAt:date.toISOString(),modules:entries.map(([id,data])=>({id,schema:MODULES.find(x=>x.id===id).schema,present:data!==null,data}))});
 const restore=(store,backup,actions)=>{const plan=prepareRestore(registry,store.storage,backup,actions,{now:date});return [plan,applyRestore(store.storage,plan,{confirmation:'RESTORE',rollbackSaved:true})]};
 
-test('six exact allowlisted keys, current real schemas, Recall media/occlusion backup roundtrip untouched',()=>{
- const f=fixture(),scan=scanLocal(registry,f.storage);assert.equal(scan.filter(s=>s.status==='ready').length,6);
+test('seven exact allowlisted keys, current real schemas, Recall media/occlusion backup roundtrip untouched',()=>{
+ const f=fixture(),scan=scanLocal(registry,f.storage);assert.equal(scan.filter(s=>s.status==='ready').length,7);
  assert.deepEqual(new Set(f.reads),new Set(MODULES.map(m=>m.key)));assert.deepEqual(f.writes,[]);
  const text=buildBackup(registry,scan,MODULES.map(m=>m.id),{now:date}),m=parseBackup(registry,text);
- assert.equal(m.kind,'backup');assert.equal(m.modules.length,6);assert.deepEqual(m.modules.find(x=>x.id==='recall').data,values.recall);
+ assert.equal(m.kind,'backup');assert.equal(m.modules.length,7);assert.deepEqual(m.modules.find(x=>x.id==='recall').data,values.recall);
  assert.ok(m.modules.find(x=>x.id==='recall').data.cards.some(c=>c.mask&&c.mediaFront));
  assert.ok(!text.includes('SYNTHETIC private sentinel'));for(const k of unrelated)assert.ok(!text.includes(k));assert.equal(f.writes.length,0);
 });
@@ -103,7 +105,7 @@ test('Recall delegates FSRS validated merge and preserves divergent existing rev
  rate(incoming,scheduler,incoming.cards[0].id,4,date);const deck=newDeck(incoming,'New personal deck');
  const newC=newCard(incoming,scheduler,{deckId:deck.id,front:'Image prompt',back:'Answer',mediaFront:graphImage,mask:{x:1,y:2,w:3,h:4}},date);
  const f=fixture({recall:local}),m=manifest([['recall',incoming]]);
- const view=inspectImport(registry,f.storage,m)[0];assert.ok(view.options.includes('merge'));assert.match(view.mergeNote,/1 divergent reviewed cards kept local/);
+ const view=inspectImport(registry,f.storage,m)[0];assert.ok(view.options.includes('merge'));assert.match(view.mergeNote,/1 divergent reviewed card kept local/);
  restore(f,m,{recall:'merge'});const updated=JSON.parse(f.data.get(key('recall')));
  assert.deepEqual(updated.cards[0].schedule,local.cards[0].schedule);assert.ok(updated.cards.some(x=>x.id===newC.id&&x.mediaFront&&x.mask));assert.equal(updated.logs.length,local.logs.length);
 });
@@ -132,4 +134,66 @@ test('failed write after actual mutation and rollback quota failure never claim 
  const plan=prepareRestore(registry,f.storage,m,{paths:'replace',knowledge:'replace'},{now:date});
  f.hook((k,v,data)=>{if(k===key('knowledge')){data.set(k,v);throw Error('write after mutate')}if(k===key('paths')&&v===raw(values.paths))throw Error('rollback quota')});
  const r=applyRestore(f.storage,plan,{confirmation:'RESTORE',rollbackSaved:true});assert.equal(r.status,'partial');assert.ok(r.unresolved.includes('paths'));assert.ok(r.unresolved.includes('knowledge'));assert.ok(plan.rollback);
+});
+
+test('legacy Recall v1 omission defaults only occlusionGroup to null, without mutating local storage',()=>{
+ const legacy=copy(values.recall);for(const c of legacy.cards)delete c.occlusionGroup;
+ const rawLegacy=raw(legacy),f=fixture({recall:legacy});
+ const normalized=parseBackup(registry,raw(manifest([['recall',legacy]]))).modules[0].data;
+ assert.deepEqual(normalized,values.recall);
+ assert.equal(f.data.get(key('recall')),rawLegacy);
+ assert.equal(readLocal(registry,f.storage,'recall').status,'ready');
+ const out=parseBackup(registry,buildBackup(registry,scanLocal(registry,f.storage),['recall'],{now:date}));
+ assert.deepEqual(out.modules[0].data,values.recall);assert.equal(f.data.get(key('recall')),rawLegacy);assert.equal(f.writes.length,0);
+ const unsupported=copy(legacy);unsupported.cards[0].altFront=42;
+ assert.throws(()=>parseBackup(registry,raw(manifest([['recall',unsupported]]))));
+});
+test('grouped Recall preserves two independent FSRS siblings, both masks/context, reviews and schedule history',()=>{
+ const grouped=copy(values.recall),deck=newDeck(grouped,'Grouped regions');
+ const siblings=newOcclusionCards(grouped,scheduler,{deckId:deck.id,front:'Image prompt',mediaFront:graphImage},[{rect:{x:1,y:2,w:3,h:4},answer:'First'},{rect:{x:10,y:15,w:10,h:12},answer:'Second'}],'all',date);
+ rate(grouped,scheduler,siblings[0].id,4,date);rate(grouped,scheduler,siblings[1].id,1,date);
+ const m=parseBackup(registry,raw(manifest([['recall',grouped]])));
+ assert.deepEqual(m.modules[0].data,grouped);
+ const f=fixture({recall:values.recall});
+ restore(f,m,{recall:'merge'});
+ const updated=JSON.parse(f.data.get(key('recall')));
+ for(const sibling of siblings)assert.deepEqual(updated.cards.find(c=>c.id===sibling.id),grouped.cards.find(c=>c.id===sibling.id));
+ assert.deepEqual(updated.logs,grouped.logs);
+ const exported=parseBackup(registry,buildBackup(registry,scanLocal(registry,f.storage),['recall'],{now:date})).modules[0].data;
+ assert.deepEqual(exported,grouped);
+ const wrong=[
+  x=>x.occlusionGroup.extra='secret',
+  x=>x.occlusionGroup.context[0].extra='secret',
+  x=>x.occlusionGroup.count=9,
+  x=>x.occlusionGroup.context[0]={...x.mask},
+  x=>x.occlusionGroup.context=[],
+  x=>x.occlusionGroup.mode='unknown'
+ ];
+ for(const mutate of wrong){const bad=copy(grouped);mutate(bad.cards.find(c=>c.id===siblings[0].id));assert.throws(()=>parseBackup(registry,raw(manifest([['recall',bad]]))))}
+ const dup=copy(grouped);dup.cards.find(c=>c.id===siblings[1].id).occlusionGroup.index=1;
+ assert.throws(()=>parseBackup(registry,raw(manifest([['recall',dup]]))));
+});
+
+test('Strategy Arena exact actual records, prepend history extension only, bounded validation and old six-module compatibility',()=>{
+ const store=fixture({strategy:values.strategy}),local=copy(values.strategy);
+ const result=recordStrategy(store.storage,{variant:'attack-map',mode:'daily',level:'challenge',date:'2026-12-28'},Array(10).fill(true));
+ assert.ok(result.saved);
+ const extension=readStrategy(store.storage);
+ assert.equal(STRATEGY_KEY,key('strategy'));assert.equal(extension[0].correct,10);assert.equal(extension.length,2);
+ const destination=fixture({strategy:local}),m=manifest([['strategy',extension]]);
+ assert.ok(inspectImport(registry,destination.storage,m)[0].options.includes('merge'));
+ restore(destination,m,{strategy:'merge'});assert.deepEqual(JSON.parse(destination.data.get(key('strategy'))),extension);
+ const divergent=copy(extension);divergent[0].correct=1;
+ const preview=inspectImport(registry,destination.storage,manifest([['strategy',divergent]]))[0];
+ assert.ok(!preview.options.includes('merge'));assert.match(preview.mergeNote,/preserve local/);
+ const mutations=[x=>x.dataset='other',x=>x.variant='alien',x=>x.mode='ranked',x=>x.level='elite',x=>x.date='2026-02-31',x=>x.correct=11,x=>x.count=1001,x=>x.rank=55,x=>x.extra='secret'];
+ for(const mutate of mutations){const bad=copy(local);mutate(bad[0]);assert.throws(()=>parseBackup(registry,raw(manifest([['strategy',bad]]))))}
+ assert.throws(()=>parseBackup(registry,raw(manifest([['strategy',Array(101).fill(local[0])]]))));
+ const oldEntries=Object.entries(values).filter(([id])=>id!=='strategy');
+ const old=parseBackup(registry,raw(manifest(oldEntries)));
+ assert.equal(old.modules.length,6);
+ const state=destination.data.get(key('strategy'));
+ restore(destination,old,{paths:'restore'});
+ assert.equal(destination.data.get(key('strategy')),state);
+ assert.equal(destination.writes.some(([op,key])=>key===STRATEGY_KEY&&op==='remove'),false);
 });

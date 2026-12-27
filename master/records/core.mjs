@@ -1,9 +1,10 @@
 /* Private device-local learning backup. This module has no browser/network API.
-   The only storage access is the six exact module keys below, never discovery. */
+   The only storage access is the seven exact module keys below, never discovery. */
 import {allEntries,guides} from '../knowledge/content.js';
 import {paths} from '../trails-data.mjs';
 import {validRecord as gameRecord} from '../games/engine.js';
 import {variants as earVariants,levels as earLevels,modes as earModes} from '../games/ear-lab/engine.mjs';
+import {variants as strategyVariants,LEVELS as strategyLevels,MODES as strategyModes,STORAGE_KEY as STRATEGY_KEY,DATASET as STRATEGY_DATASET} from '../games/strategy/catalog.mjs';
 import {validateState as validateRecall,mergeBackup as mergeRecall,MAX_BACKUP as RECALL_MAX,STORAGE_KEY as RECALL_KEY} from '../recall/core.mjs';
 
 export const FORMAT='uc-learning-records-v1';
@@ -14,6 +15,7 @@ export const MODULES=Object.freeze([
  {id:'academics',key:'uc-master-academics-v1',schema:'academics-local-v1',name:'Academics',icon:'../shared/icons/academics.png',href:'../academics/index.html',cap:8388608},
  {id:'games',key:'uc.master.games.v1',schema:'games-local-v1',name:'Minigames',icon:'../shared/icons/games.png',href:'../games/index.html',cap:262144},
  {id:'ear',key:'uc.master.ear.v1',schema:'ear-lab-local-v1',name:'Ear Lab',icon:'../games/ear-lab/ear.png',href:'../games/ear-lab/index.html',cap:131072},
+ {id:'strategy',key:STRATEGY_KEY,schema:'strategy-local-v1',name:'Strategy Arena',icon:'../games/strategy/strategy.png',href:'../games/strategy/index.html',cap:131072},
  {id:'recall',key:RECALL_KEY,schema:'uc-recall-backup-v1',name:'Recall',icon:'../shared/icons/recall.png',href:'../recall/index.html',cap:16777216}
 ].map(Object.freeze));
 const byId=new Map(MODULES.map(m=>[m.id,m]));
@@ -92,29 +94,46 @@ function ear(v){
  for(const r of v){ok(exact(r,['variant','level','mode','date','count','correct']),'unknown_key');
   ok(earVariants.some(x=>x.id===r.variant)&&earLevels.includes(r.level)&&earModes.includes(r.mode)&&day(r.date)&&integer(r.count,1,1000)&&integer(r.correct,0,r.count))}
 }
+function strategy(v){
+ ok(Array.isArray(v)&&v.length<=100);
+ for(const r of v){ok(exact(r,['dataset','variant','mode','level','date','count','correct']),'unknown_key');
+  ok(r.dataset===STRATEGY_DATASET&&strategyVariants.some(x=>x.id===r.variant)&&strategyModes.includes(r.mode)&&strategyLevels.includes(r.level)&&day(r.date)&&integer(r.count,1,1000)&&integer(r.correct,0,r.count))}
+}
 function recall(v,scheduler){
  ok(scheduler,'validator_unavailable');
  ok(JSON.stringify(v).length<=RECALL_MAX,'module_too_large');
  ok(exact(v,['format','model','settings','decks','cards','logs'])&&exact(v.settings,['newLimit']),'unknown_key');
  ok(v.format==='uc-recall-backup-v1'&&v.model==='FSRS-6'&&Array.isArray(v.decks)&&Array.isArray(v.cards)&&Array.isArray(v.logs),'schema_mismatch');
  for(const d of v.decks)ok(exact(d,['id','title','description','kind','archived']),'unknown_key');
+ const cardFields=['id','deckId','front','back','mediaFront','mediaBack','altFront','altBack','mask','links','tags','createdAt','archived','schedule'];
+ const rectangle=r=>exact(r,['x','y','w','h']);
  for(const c of v.cards){
-  ok(exact(c,['id','deckId','front','back','mediaFront','mediaBack','altFront','altBack','mask','links','tags','createdAt','archived','schedule']),'unknown_key');
-  ok(c.mask===null||exact(c.mask,['x','y','w','h']),'unknown_key');
+  const legacy=plain(c)&&!own(c,'occlusionGroup');
+  ok(exact(c,legacy?cardFields:[...cardFields,'occlusionGroup']),'unknown_key');
+  ok(c.mask===null||rectangle(c.mask),'unknown_key');
+  // Explicit backward-compatibility default: v1 cards before grouped occlusion
+  // had no field. Nothing else is added/removed or normalized.
+  if(legacy)c.occlusionGroup=null;
+  if(c.occlusionGroup!==null){
+   const g=c.occlusionGroup;
+   ok(exact(g,['id','count','index','mode','context']),'unknown_key');
+   ok(Array.isArray(g.context)&&g.context.every(rectangle),'unknown_key');
+  }
   ok(plain(c.links)&&Object.keys(c.links).every(k=>['article','guide','topic'].includes(k)),'unknown_key');
   ok(exact(c.schedule,['state','scheduleStatus','cardId','dueAt','lastReviewAt','stability','difficulty','reps','lapses','scheduledDays','learningStep']),'unknown_key');
  }
  for(const l of v.logs)ok(exact(l,['id','cardId','rating','reviewTime','previousState','previousReview','dueAt']),'unknown_key');
  let validated;try{validated=validateRecall(copy(v),scheduler)}catch{throw new BackupError('recall_invalid')}
- // Do not silently normalize, drop fields, truncate tags or change card text.
- ok(equal(validated,v),'recall_normalization_required');return validated;
+ // Beyond the explicit legacy null-group default, do not normalize, drop fields, truncate tags or change card text.
+ ok(equal(validated,v),'recall_normalization_required');
+ ok(JSON.stringify(validated).length<=RECALL_MAX,'module_too_large');return validated;
 }
 export function createRegistry({academicIds=[],scheduler=null}={}){
  const list=academicIds instanceof Set?new Set(academicIds):new Set(academicIds);
  return Object.freeze({validate(id,input){
   const m=byId.get(id);ok(m,'unknown_module');const v=structural(input,m.cap);
   if(id==='knowledge')knowledge(v);else if(id==='paths')pathState(v);else if(id==='academics')academics(v,list);
-  else if(id==='games')games(v);else if(id==='ear')ear(v);else if(id==='recall')return recall(v,scheduler);
+  else if(id==='games')games(v);else if(id==='ear')ear(v);else if(id==='strategy')strategy(v);else if(id==='recall')return recall(v,scheduler);
   return v;
  },scheduler});
 }
@@ -126,6 +145,7 @@ export function summary(id,v){
  if(id==='academics'){const n=Object.values(v.topics).reduce((a,r)=>a+r.attempts.length,0);return {count:n,text:countText(Object.keys(v.topics).length,'topic')+' · '+countText(n,'attempt')}}
  if(id==='games')return {count:v.length,text:countText(v.length,'practice result')};
  if(id==='ear')return {count:v.length,text:countText(v.length,'ear-training session')};
+ if(id==='strategy')return {count:v.length,text:countText(v.length,'strategy session')};
  if(id==='recall'){const media=v.cards.reduce((n,c)=>n+Number(!!c.mediaFront)+Number(!!c.mediaBack),0);return {count:v.cards.length,text:countText(v.decks.length,'deck')+' · '+countText(v.cards.length,'card')+' · '+countText(v.logs.length,'review')+(media?' · '+countText(media,'attachment'):'')}}
  throw new BackupError('unknown_module');
 }
@@ -189,8 +209,8 @@ function mergeLearning(id,local,incoming,registry){
   }
   return {data:out,note:countText(added,'topic history','topic histories')+' added/extended; '+countText(conflicts,'divergent history','divergent histories')+' kept local (do not combine uncertain attempts).',conflicts};
  }
- if(id==='games'||id==='ear'){
-  const extendsFrom=id==='ear'?suffix:prefix;
+ if(id==='games'||id==='ear'||id==='strategy'){
+  const extendsFrom=id==='games'?prefix:suffix;
   if(extendsFrom(local,incoming))return {data:incoming,note:'Backup is an exact extension of local history.'};
   if(extendsFrom(incoming,local))return {data:local,note:'Local history already includes the backup.'};
   return {data:local,note:'Histories differ without immutable event IDs; preserve local history, choose explicit replacement only if intended.',conflicts:1};

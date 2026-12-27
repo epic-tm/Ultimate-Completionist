@@ -89,3 +89,13 @@
 .inventory-download .primary{min-height:44px;flex:none}
 .inventory-download small{color:#d2d2d2;font-size:18px;line-height:1.2}
 @media(max-width:600px){.inventory-download{padding:7px 8px;gap:8px}.inventory-download .primary{font-size:17px;padding:5px 8px}.inventory-download small{font-size:16px;line-height:1.15}}
+/* Seven module inventory: keep desktop rows compact without reducing touch controls. */
+@media(min-width:801px){
+ .records-header{padding:5px 0 9px}
+ .intro{padding:8px 0}
+ .inventory-tools{padding:6px 12px}
+ .inventory-download{padding:6px 12px}
+ .module-list{padding:6px;gap:4px}
+ .module-row{min-height:58px;padding:5px 8px}
+ .module-row .module-icon{width:44px;height:44px}
+}
