@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>Minigames · Ultimate Completionist</title>
+<link rel="stylesheet" href="../shared/design.css"><link rel="stylesheet" href="games.css">
+</head>
+<body>
+<header class="stone header">
+  <div class="topbar"><a class="uc-button back-link" href="../index.html">‹ Learning hub</a><div class="brand">ULTIMATE COMPLETIONIST</div><button id="sound-preference" type="button" aria-pressed="false" title="Toggle original menu clicks">Sound: Off</button></div>
+  <h1>Play Minigames</h1><p class="subtitle">Real skills. Your own progress.</p>
+</header>
+<main id="main">
+ <div id="browser-page">
+  <div class="list-top"><span>SELECT GAME</span><span class="local-status">● LOCAL PLAY</span></div>
+  <div class="server-browser" id="browser">
+   <section aria-label="Game list" id="server-list" class="server-list" role="list"></section>
+   <section id="lobby" class="uc-panel lobby" aria-label="Selected game options"></section>
+  </div>
+  <div class="browser-footer"><button id="show-records">Personal records</button><a class="uc-button" href="../atlas.html">Achievements</a><button type="button" class="mobile-configure" id="configure">Choose mode ›</button></div>
+  <p class="under-note">Single-player preview · Scores on this device only · No live players, ranking or multiplayer yet.</p>
+ </div>
+ <section id="play-page" hidden></section>
+ <section id="record-page" hidden aria-labelledby="record-heading"></section>
+</main>
+<footer class="stone footer"><span>MINIGAMES</span><a href="sources.html" target="_blank" rel="noopener">Sources &amp; limitations</a><span>REVIEW v1</span></footer>
+<script src="../shared/route.js"></script><script src="../shared/audio.js"></script><script type="module" src="games.js"></script>
+</body></html>
