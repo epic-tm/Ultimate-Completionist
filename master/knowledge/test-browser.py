@@ -20,7 +20,7 @@ with sync_playwright() as p:
  desktop.screenshot(path=str(OUT/'desktop-library.png'))
  assert desktop.get_by_role('button',name='Encyclopedia').get_attribute('aria-pressed')=='true'
  desktop.locator('#search').fill('force');assert desktop.locator('.book-row').count()>=1
- desktop.get_by_role('button',name='Open Forces and Newton’s laws').click();desktop.wait_for_selector('.cover-head h2');assert 'Newton' in desktop.locator('.cover-head h2').inner_text();desktop.wait_for_timeout(350)
+ desktop.locator('.book-row').filter(has_text='Forces and Newton’s laws').click();desktop.wait_for_selector('.cover-head h2');assert 'Newton' in desktop.locator('.cover-head h2').inner_text();desktop.wait_for_timeout(350)
  assert desktop.locator('.diagram svg').count()==1
  assert desktop.get_by_role('link',name='Study in Recall').get_attribute('href').endswith('article=knowledge.physics.forces')
  assert desktop.get_by_role('link',name='Knowledge Arena').get_attribute('href').endswith('article=knowledge.physics.forces')
@@ -50,9 +50,9 @@ with sync_playwright() as p:
  mobile.on('pageerror',lambda e: errors.append(str(e)))
  mobile.goto(base);mobile.wait_for_selector('.book-row');mobile.wait_for_function('document.fonts.status === "loaded"');assert mobile.locator('#browser').is_visible();assert not mobile.locator('#content').is_visible();mobile.screenshot(path=str(OUT/'mobile-library.png'))
  mobile.locator('#categorySelect').select_option('physics');assert mobile.locator('.book-row').count()==4
- mobile.get_by_role('button',name='Open Electric current, voltage and resistance').tap();assert mobile.locator('#content').is_visible();assert not mobile.locator('#browser').is_visible();assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');mobile.screenshot(path=str(OUT/'mobile-article.png'))
+ mobile.locator('.book-row').filter(has_text='Electric current, voltage and resistance').tap();assert mobile.locator('#content').is_visible();assert not mobile.locator('#browser').is_visible();assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');mobile.screenshot(path=str(OUT/'mobile-article.png'))
  mobile.get_by_role('button',name='< Books').tap();assert mobile.locator('#browser').is_visible()
- mobile.get_by_role('button',name='Handbook').tap();mobile.locator('#search').fill('juggling');mobile.get_by_role('button',name='Open Juggling cascade').tap();assert mobile.locator('.cover-head h2').inner_text()=='Juggling cascade';assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');mobile.screenshot(path=str(OUT/'mobile-guide.png'))
+ mobile.get_by_role('button',name='Handbook').tap();mobile.locator('#search').fill('juggling');mobile.locator('.book-row').filter(has_text='Juggling cascade').tap();assert mobile.locator('.cover-head h2').inner_text()=='Juggling cascade';assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');mobile.screenshot(path=str(OUT/'mobile-guide.png'))
  mobile.locator('.check-item input').first.check();mobile.reload();assert mobile.locator('.check-item input').first.is_checked()
  assert not errors,errors
  browser.close()
