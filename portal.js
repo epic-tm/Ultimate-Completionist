@@ -8,7 +8,8 @@
   const profile=document.getElementById("profile"),profileLink=menu.querySelector('a[href="#profile"]');
   let ready=false, shown='menu', desired='menu', running=false, domain=null;
   const restricted=next=>next==='chart'||next==='book';
-  const access=()=>window.UC?.self?.role==='Founder';
+  const access=()=>window.ucAchievementRelease.achievements(window.UC);
+  // Old embedded catalogue documents still call this compatibility name.
   window.ucFounderAccess=access;
   const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   const route=()=>location.hash==='#library'?'library':location.hash==='#minigames'?'minigames':/^#handbook(\/|$)/.test(location.hash)?'book':location.hash==='#study'?'study':location.hash==='#profile'?'profile':location.hash==='#achievements'?'chart':['#quests','#dashboard'].includes(location.hash)?'quests':'menu';
@@ -17,7 +18,7 @@
     document.documentElement.classList.toggle('uc-founder-access',allowed);
     for(const entry of document.querySelectorAll('[data-founder-lock]')){
       entry.setAttribute('aria-disabled',String(!allowed));
-      entry.title=allowed?'':'Temporarily locked · Founder only';
+      entry.title=allowed?'':window.ucAchievementRelease.flags.memberAccess?'Sign in to access achievements':'Temporarily locked · Founder only';
       if(entry.tagName==='BUTTON')entry.disabled=!allowed;else entry.tabIndex=allowed?0:-1;
       const label=entry.querySelector('.featureLockTag');if(label)label.hidden=allowed;
     }
@@ -47,7 +48,7 @@
     desired=next;if(running||shown===next)return;
     running=true;
     try{
-      // Load the chart only after the server-verified Founder role arrives.
+      // Load the chart only after the server-verified eligible membership arrives.
       if(next==='chart'&&!ready){
         for(let i=0;i<100&&!ready&&access()&&desired==='chart';i++)await wait(50);
         if(!access()||desired!=='chart')return;

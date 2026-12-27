@@ -1,0 +1,3564 @@
+{
+  "stats": {
+    "version": "1.1-overnight-review",
+    "oldCount": 166,
+    "newCount": 263,
+    "added": [
+      {
+        "id": "p-swim100",
+        "title": "First Crossing",
+        "domain": "physical",
+        "tier": "I"
+      },
+      {
+        "id": "p-swim-open3",
+        "title": "Beyond the Shore",
+        "domain": "physical",
+        "tier": "IV"
+      },
+      {
+        "id": "p-cycle50",
+        "title": "Tour de Somewhere",
+        "domain": "physical",
+        "tier": "II"
+      },
+      {
+        "id": "p-cycle200",
+        "title": "The Long Way Home",
+        "domain": "physical",
+        "tier": "V"
+      },
+      {
+        "id": "p-sprinttri",
+        "title": "Triple Threat",
+        "domain": "physical",
+        "tier": "III"
+      },
+      {
+        "id": "p-halftri",
+        "title": "Half Iron",
+        "domain": "physical",
+        "tier": "V"
+      },
+      {
+        "id": "p-frontlever",
+        "title": "Held Against Gravity",
+        "domain": "physical",
+        "tier": "V"
+      },
+      {
+        "id": "p-bridge",
+        "title": "The Arch",
+        "domain": "physical",
+        "tier": "III"
+      },
+      {
+        "id": "p-dance1",
+        "title": "Find Your Rhythm",
+        "domain": "physical",
+        "tier": "II"
+      },
+      {
+        "id": "p-martial-grade",
+        "title": "First Grading",
+        "domain": "physical",
+        "tier": "II"
+      },
+      {
+        "id": "p-climb-v2",
+        "title": "The First Ascent",
+        "domain": "physical",
+        "tier": "II"
+      },
+      {
+        "id": "p-summit1000",
+        "title": "A Higher Place",
+        "domain": "physical",
+        "tier": "II"
+      },
+      {
+        "id": "p-cube-oh",
+        "title": "One Hand, One World",
+        "domain": "physical",
+        "tier": "IV"
+      },
+      {
+        "id": "p-card-combo",
+        "title": "Deck of Wonders",
+        "domain": "physical",
+        "tier": "IV"
+      },
+      {
+        "id": "p-pen-combo",
+        "title": "Flow State",
+        "domain": "physical",
+        "tier": "IV"
+      },
+      {
+        "id": "p-cube20",
+        "title": "The Twenty-Second Barrier",
+        "domain": "physical",
+        "tier": "IV"
+      },
+      {
+        "id": "m-pi500",
+        "title": "Half a Thousand",
+        "domain": "mental",
+        "tier": "IV"
+      },
+      {
+        "id": "m-deck300",
+        "title": "Five Minutes of Memory",
+        "domain": "mental",
+        "tier": "IV"
+      },
+      {
+        "id": "m-names",
+        "title": "Never Forget a Face",
+        "domain": "mental",
+        "tier": "II"
+      },
+      {
+        "id": "m-delayed",
+        "title": "Long Game",
+        "domain": "mental",
+        "tier": "IV"
+      },
+      {
+        "id": "m-calendar10",
+        "title": "Daykeeper",
+        "domain": "mental",
+        "tier": "II"
+      },
+      {
+        "id": "m-estimate",
+        "title": "Order of Magnitude",
+        "domain": "mental",
+        "tier": "III"
+      },
+      {
+        "id": "m-spatial-build",
+        "title": "Mindcraft",
+        "domain": "mental",
+        "tier": "II"
+      },
+      {
+        "id": "m-digits60",
+        "title": "Minute to Remember",
+        "domain": "mental",
+        "tier": "V"
+      },
+      {
+        "id": "m-deck30",
+        "title": "Blink and You Miss It",
+        "domain": "mental",
+        "tier": "L"
+      },
+      {
+        "id": "i-map50",
+        "title": "World in Your Hands",
+        "domain": "intellectual",
+        "tier": "I"
+      },
+      {
+        "id": "i-flags50",
+        "title": "Standard Bearer",
+        "domain": "intellectual",
+        "tier": "I"
+      },
+      {
+        "id": "i-capitals50",
+        "title": "Capital City",
+        "domain": "intellectual",
+        "tier": "II"
+      },
+      {
+        "id": "i-chemistry",
+        "title": "Elemental Understanding",
+        "domain": "intellectual",
+        "tier": "III"
+      },
+      {
+        "id": "i-data",
+        "title": "Beyond the Average",
+        "domain": "intellectual",
+        "tier": "III"
+      },
+      {
+        "id": "i-proof-found",
+        "title": "Explain Yourself",
+        "domain": "intellectual",
+        "tier": "II"
+      },
+      {
+        "id": "i-linguistic",
+        "title": "Cipher of Languages",
+        "domain": "intellectual",
+        "tier": "III"
+      },
+      {
+        "id": "i-iol",
+        "title": "Rosetta Mind",
+        "domain": "intellectual",
+        "tier": "V"
+      },
+      {
+        "id": "i-media",
+        "title": "Source of Truth",
+        "domain": "intellectual",
+        "tier": "II"
+      },
+      {
+        "id": "i-map-inference",
+        "title": "Where in the World",
+        "domain": "intellectual",
+        "tier": "IV"
+      },
+      {
+        "id": "i-fide1600",
+        "title": "Tournament Tested",
+        "domain": "intellectual",
+        "tier": "III"
+      },
+      {
+        "id": "i-chess1800",
+        "title": "Endgame Authority",
+        "domain": "intellectual",
+        "tier": "IV"
+      },
+      {
+        "id": "i-scrabble",
+        "title": "Wordsmith at the Board",
+        "domain": "intellectual",
+        "tier": "III"
+      },
+      {
+        "id": "i-scrabble-expert",
+        "title": "Lexicon Champion",
+        "domain": "intellectual",
+        "tier": "V"
+      },
+      {
+        "id": "i-celestial",
+        "title": "The Night Reader",
+        "domain": "intellectual",
+        "tier": "II"
+      },
+      {
+        "id": "i-math-olympiad-hidden",
+        "title": "Perfect Proof",
+        "domain": "intellectual",
+        "tier": "L"
+      },
+      {
+        "id": "c-paint",
+        "title": "Colour Theory",
+        "domain": "creative",
+        "tier": "II"
+      },
+      {
+        "id": "c-sculpt",
+        "title": "Taking Shape",
+        "domain": "creative",
+        "tier": "III"
+      },
+      {
+        "id": "c-exhibit",
+        "title": "Gallery of One",
+        "domain": "creative",
+        "tier": "V"
+      },
+      {
+        "id": "c-sightread",
+        "title": "At First Sight",
+        "domain": "creative",
+        "tier": "III"
+      },
+      {
+        "id": "c-listen",
+        "title": "By Ear",
+        "domain": "creative",
+        "tier": "III"
+      },
+      {
+        "id": "c-ensemble",
+        "title": "In Sync",
+        "domain": "creative",
+        "tier": "III"
+      },
+      {
+        "id": "c-grade8",
+        "title": "Virtuoso",
+        "domain": "creative",
+        "tier": "V"
+      },
+      {
+        "id": "c-diploma",
+        "title": "Master of the Stage",
+        "domain": "creative",
+        "tier": "L"
+      },
+      {
+        "id": "c-improv",
+        "title": "No Sheet Required",
+        "domain": "creative",
+        "tier": "IV"
+      },
+      {
+        "id": "c-edit",
+        "title": "Cut to the Chase",
+        "domain": "creative",
+        "tier": "II"
+      },
+      {
+        "id": "c-film",
+        "title": "Behind the Camera",
+        "domain": "creative",
+        "tier": "IV"
+      },
+      {
+        "id": "c-sound",
+        "title": "Sound Architect",
+        "domain": "creative",
+        "tier": "III"
+      },
+      {
+        "id": "c-poem",
+        "title": "Between the Words",
+        "domain": "creative",
+        "tier": "II"
+      },
+      {
+        "id": "c-script",
+        "title": "Page to Stage",
+        "domain": "creative",
+        "tier": "III"
+      },
+      {
+        "id": "c-interface",
+        "title": "Designed to Use",
+        "domain": "creative",
+        "tier": "III"
+      },
+      {
+        "id": "c-voice1",
+        "title": "Second Voice",
+        "domain": "creative",
+        "tier": "II"
+      },
+      {
+        "id": "k-a2",
+        "title": "Open a Door",
+        "domain": "communication",
+        "tier": "I"
+      },
+      {
+        "id": "k-b1",
+        "title": "Find Your Words",
+        "domain": "communication",
+        "tier": "II"
+      },
+      {
+        "id": "k-c2",
+        "title": "Without Translation",
+        "domain": "communication",
+        "tier": "L"
+      },
+      {
+        "id": "k-interpret",
+        "title": "Between Worlds",
+        "domain": "communication",
+        "tier": "IV"
+      },
+      {
+        "id": "k-morse20",
+        "title": "On the Air",
+        "domain": "communication",
+        "tier": "IV"
+      },
+      {
+        "id": "k-improv",
+        "title": "No Script",
+        "domain": "communication",
+        "tier": "III"
+      },
+      {
+        "id": "k-facilitate",
+        "title": "Bring It Together",
+        "domain": "communication",
+        "tier": "III"
+      },
+      {
+        "id": "k-explain",
+        "title": "Clear Instructions",
+        "domain": "communication",
+        "tier": "II"
+      },
+      {
+        "id": "k-write",
+        "title": "Make Your Case",
+        "domain": "communication",
+        "tier": "II"
+      },
+      {
+        "id": "k-workshop",
+        "title": "Teach the Room",
+        "domain": "communication",
+        "tier": "IV"
+      },
+      {
+        "id": "k-expert",
+        "title": "Defend the Idea",
+        "domain": "communication",
+        "tier": "V"
+      },
+      {
+        "id": "t-automate",
+        "title": "Clockwork",
+        "domain": "technical",
+        "tier": "II"
+      },
+      {
+        "id": "t-api",
+        "title": "Open the Gate",
+        "domain": "technical",
+        "tier": "III"
+      },
+      {
+        "id": "t-database",
+        "title": "Relational Thinking",
+        "domain": "technical",
+        "tier": "II"
+      },
+      {
+        "id": "t-accessible",
+        "title": "No Closed Doors",
+        "domain": "technical",
+        "tier": "IV"
+      },
+      {
+        "id": "t-recovery",
+        "title": "Second Life",
+        "domain": "technical",
+        "tier": "I"
+      },
+      {
+        "id": "t-release",
+        "title": "Ship It",
+        "domain": "technical",
+        "tier": "III"
+      },
+      {
+        "id": "t-library",
+        "title": "The Toolkit",
+        "domain": "technical",
+        "tier": "IV"
+      },
+      {
+        "id": "t-sim",
+        "title": "Virtual Laboratory",
+        "domain": "technical",
+        "tier": "III"
+      },
+      {
+        "id": "t-solder",
+        "title": "Good Connection",
+        "domain": "technical",
+        "tier": "I"
+      },
+      {
+        "id": "t-fabricate",
+        "title": "From Screen to Shape",
+        "domain": "technical",
+        "tier": "III"
+      },
+      {
+        "id": "t-benchmark",
+        "title": "Make It Faster",
+        "domain": "technical",
+        "tier": "III"
+      },
+      {
+        "id": "t-maintainer",
+        "title": "The Maintainer",
+        "domain": "technical",
+        "tier": "L"
+      },
+      {
+        "id": "r-safefood",
+        "title": "Safe to Serve",
+        "domain": "practical",
+        "tier": "I"
+      },
+      {
+        "id": "r-banquet",
+        "title": "Table for Eight",
+        "domain": "practical",
+        "tier": "V"
+      },
+      {
+        "id": "r-compass",
+        "title": "True North",
+        "domain": "practical",
+        "tier": "I"
+      },
+      {
+        "id": "r-orienteer",
+        "title": "Every Checkpoint",
+        "domain": "practical",
+        "tier": "IV"
+      },
+      {
+        "id": "r-tools",
+        "title": "The Right Tool",
+        "domain": "practical",
+        "tier": "I"
+      },
+      {
+        "id": "r-garment",
+        "title": "Made to Fit",
+        "domain": "practical",
+        "tier": "IV"
+      },
+      {
+        "id": "r-preserve",
+        "title": "Preserve the Harvest",
+        "domain": "practical",
+        "tier": "II"
+      },
+      {
+        "id": "r-gardenplan",
+        "title": "A Working Garden",
+        "domain": "practical",
+        "tier": "IV"
+      },
+      {
+        "id": "r-cpr",
+        "title": "Keep the Beat",
+        "domain": "practical",
+        "tier": "II"
+      },
+      {
+        "id": "r-prepared",
+        "title": "Ready, Not Rattled",
+        "domain": "practical",
+        "tier": "II"
+      },
+      {
+        "id": "r-transit",
+        "title": "The Long Way Round",
+        "domain": "practical",
+        "tier": "II"
+      },
+      {
+        "id": "r-repairreuse",
+        "title": "Not Finished Yet",
+        "domain": "practical",
+        "tier": "III"
+      },
+      {
+        "id": "r-household",
+        "title": "A Home That Runs",
+        "domain": "practical",
+        "tier": "V"
+      },
+      {
+        "id": "x-accessibility",
+        "title": "Access for All",
+        "domain": "convergence",
+        "tier": "V"
+      },
+      {
+        "id": "x-documentary",
+        "title": "The Witness",
+        "domain": "convergence",
+        "tier": "IV"
+      },
+      {
+        "id": "x-citizenscience",
+        "title": "Open Discovery",
+        "domain": "convergence",
+        "tier": "V"
+      },
+      {
+        "id": "x-exhibition",
+        "title": "The Exhibition",
+        "domain": "convergence",
+        "tier": "IV"
+      },
+      {
+        "id": "x-rebuild",
+        "title": "Built Better",
+        "domain": "convergence",
+        "tier": "IV"
+      }
+    ],
+    "removed": [
+      {
+        "id": "r-research",
+        "title": "Check Your Sources",
+        "domain": "practical"
+      }
+    ],
+    "changed": [
+      {
+        "id": "p-run1",
+        "title": "First Steps",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-run5",
+        "title": "Finish Line",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-run10",
+        "title": "Double Trouble",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-half",
+        "title": "Halfway There",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-marathon",
+        "title": "The Marathoner",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-ultra",
+        "title": "Going the Distance",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-sub30",
+        "title": "Against the Clock",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-sub20",
+        "title": "Breakthrough",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-sub17",
+        "title": "The Speed Demon",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-marathon3",
+        "title": "The Three-Hour Barrier",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-swim1",
+        "title": "Waterborne",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-strokes",
+        "title": "Master of the Waters",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-ocean",
+        "title": "Oceanborn",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-cycle100",
+        "title": "Century Ride",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-everest",
+        "title": "Everesting",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "p-triathlon",
+        "title": "Three Worlds",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-iron",
+        "title": "Iron Will",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "p-push10",
+        "title": "Push Comes to Shove",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-push50",
+        "title": "Push Through",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-push100",
+        "title": "Unstoppable",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-pull1",
+        "title": "Pulling Power",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-pull10",
+        "title": "A Step Above",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-pull20",
+        "title": "Upper Limit",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-onepull",
+        "title": "Hercules",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-muscle1",
+        "title": "First Flight",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-muscle5",
+        "title": "Above the Bar",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-lsit",
+        "title": "Right Angle",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-handstand",
+        "title": "Upside Down",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-hspu",
+        "title": "Defying Gravity",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-planche",
+        "title": "Beyond Gravity",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-flag",
+        "title": "Human Flag",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-onepush",
+        "title": "On One Hand",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-pistol",
+        "title": "On One Leg",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-deadhang",
+        "title": "Hang Time",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-splits",
+        "title": "Full Range",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-dance",
+        "title": "Master of Movement",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-gym",
+        "title": "In Motion",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-balance",
+        "title": "Steady Ground",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-blackbelt",
+        "title": "The Black Belt",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-cube",
+        "title": "Twist of Fate",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-cube30",
+        "title": "Speedcuber",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-cube10",
+        "title": "Beyond the Turn",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-cubebld",
+        "title": "In the Dark",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-juggle3",
+        "title": "Keep It Up",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-juggle5",
+        "title": "High Five",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-card",
+        "title": "Sleight of Hand",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-faro",
+        "title": "Perfect Shuffle",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-pen",
+        "title": "Pen Spinner",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-ambidex",
+        "title": "Double Take",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-type",
+        "title": "Keyboard Wizard",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-darts",
+        "title": "Triple Trouble",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-reflex",
+        "title": "Lightning Reflexes",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-climb",
+        "title": "Vertical World",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-summit",
+        "title": "Above the Clouds",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "p-sky",
+        "title": "Freefall",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "m-pi100",
+        "title": "Irrational",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "m-pi1000",
+        "title": "Beyond the Decimal",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "m-deck",
+        "title": "Mind Palace",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "m-deck120",
+        "title": "Full Deck",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "m-deck60",
+        "title": "Memory Master",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "m-words",
+        "title": "Total Recall",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "m-digits",
+        "title": "Number Vault",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "m-binary",
+        "title": "Binary Brain",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "m-calendar",
+        "title": "Human Calendar",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "m-arithmetic",
+        "title": "Mental Maths",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "m-bigmath",
+        "title": "The Human Calculator",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "m-spatial",
+        "title": "Mind's Eye",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "i-countries",
+        "title": "Cartographer",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-flags",
+        "title": "Flying Colours",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-capitals",
+        "title": "Capital Knowledge",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-subdivisions",
+        "title": "World Atlas",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-geography",
+        "title": "The Human Atlas",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "i-periodic",
+        "title": "Periodic",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-physics",
+        "title": "First Principles",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-science",
+        "title": "The Investigator",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-math",
+        "title": "Problem Solver",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-calculus",
+        "title": "Beyond the Limit",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-proof",
+        "title": "Q.E.D.",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-olympiad",
+        "title": "Olympiad Mind",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "i-history",
+        "title": "Timeline",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-literacy",
+        "title": "Between the Lines",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-philosophy",
+        "title": "Think Again",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-economics",
+        "title": "The Bigger Picture",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-chess1000",
+        "title": "The Strategist",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-chess1500",
+        "title": "Tactician",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-otb",
+        "title": "Over the Board",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "i-fide2000",
+        "title": "Mastermind",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-gm",
+        "title": "Grandmaster",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-chessblind",
+        "title": "Without a Board",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-logic",
+        "title": "Unravelled",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "i-astronomy",
+        "title": "Star Chart",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "i-biology",
+        "title": "Life's Blueprint",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-art",
+        "title": "First Impression",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-portrait",
+        "title": "Face Value",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-character",
+        "title": "World Builder",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-illustration",
+        "title": "A World on Paper",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-piano",
+        "title": "First Note",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-perform",
+        "title": "Concert Ready",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "c-multi",
+        "title": "Multi-Instrumentalist",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "c-sing",
+        "title": "Find Your Voice",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-live",
+        "title": "Centre Stage",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-song",
+        "title": "Composer",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-album",
+        "title": "In Harmony",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-voices",
+        "title": "Voice Vault",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-acting",
+        "title": "In Character",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-writing",
+        "title": "Once Upon a Time",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-novel",
+        "title": "The Author",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-photo",
+        "title": "Through the Lens",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-design",
+        "title": "Visual Language",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "c-craft",
+        "title": "Made by Hand",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-b2",
+        "title": "New Tongue",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-c1",
+        "title": "Fluent Expression",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-poly3",
+        "title": "Polyglot",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-poly5",
+        "title": "The Linguist",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-morse",
+        "title": "Dot Dash",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-morsespeed",
+        "title": "Signal Sent",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-speech",
+        "title": "Speak Up",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-public50",
+        "title": "All Eyes on You",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-debate",
+        "title": "The Other Side",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-teach",
+        "title": "Make It Click",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-interview",
+        "title": "Ask the Right Questions",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-negotiate",
+        "title": "Common Ground",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "k-access",
+        "title": "Bridge the Gap",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "t-program",
+        "title": "Hello World",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "t-web",
+        "title": "Web Weaver",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "t-languages",
+        "title": "Polyprogrammer",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "t-app",
+        "title": "Software Engineer",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "t-open",
+        "title": "Upstream",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "t-systems",
+        "title": "Connected Systems",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "t-pc",
+        "title": "Built from Scratch",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "t-repair",
+        "title": "System Doctor",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "t-circuit",
+        "title": "Circuit Breakthrough",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "t-embedded",
+        "title": "Embedded Mind",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "t-pcb",
+        "title": "Printed Intelligence",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "t-cad",
+        "title": "Blueprint",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "t-mechanism",
+        "title": "Moving Parts",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "t-robot",
+        "title": "Automaton",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "t-data",
+        "title": "Find the Signal",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "t-model",
+        "title": "Learning Machine",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "t-security",
+        "title": "Digital Guardian",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "r-meal",
+        "title": "Home Kitchen",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-threecourse",
+        "title": "Dinner Service",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-baking",
+        "title": "Rise and Shine",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-cuisine",
+        "title": "Around the Table",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-knots",
+        "title": "All Tied Up",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-navigation",
+        "title": "Wayfinder",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-camp",
+        "title": "Under the Stars",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-sew",
+        "title": "A Stitch in Time",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-diy",
+        "title": "Fix It",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-build",
+        "title": "Measure Twice",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-grow",
+        "title": "Seed to Table",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-drive",
+        "title": "Licence to Drive",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-bike",
+        "title": "Back on the Road",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-firstaid",
+        "title": "First Responder",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "r-water",
+        "title": "Safe Harbour",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "r-budget",
+        "title": "Make It Balance",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "r-admin",
+        "title": "Life in Order",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "x-game",
+        "title": "Game Developer",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "x-science",
+        "title": "Across Languages",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "x-educator",
+        "title": "The Great Explainer",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "x-expedition",
+        "title": "The Pathfinder",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      },
+      {
+        "id": "x-invention",
+        "title": "From First Principles",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "x-performance",
+        "title": "One-Person Production",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "x-service",
+        "title": "Make a Difference",
+        "fields": [
+          "verification"
+        ]
+      },
+      {
+        "id": "x-scholar",
+        "title": "The Living Encyclopedia",
+        "fields": [
+          "requirement",
+          "verification"
+        ]
+      }
+    ],
+    "domains": [
+      {
+        "id": "physical",
+        "name": "Physical",
+        "before": 55,
+        "after": 71,
+        "added": 16,
+        "removed": 0
+      },
+      {
+        "id": "mental",
+        "name": "Mental",
+        "before": 12,
+        "after": 21,
+        "added": 9,
+        "removed": 0
+      },
+      {
+        "id": "intellectual",
+        "name": "Intellectual",
+        "before": 25,
+        "after": 41,
+        "added": 16,
+        "removed": 0
+      },
+      {
+        "id": "creative",
+        "name": "Creative",
+        "before": 18,
+        "after": 34,
+        "added": 16,
+        "removed": 0
+      },
+      {
+        "id": "technical",
+        "name": "Technical",
+        "before": 17,
+        "after": 29,
+        "added": 12,
+        "removed": 0
+      },
+      {
+        "id": "practical",
+        "name": "Practical",
+        "before": 18,
+        "after": 30,
+        "added": 13,
+        "removed": 1
+      },
+      {
+        "id": "communication",
+        "name": "Communication",
+        "before": 13,
+        "after": 24,
+        "added": 11,
+        "removed": 0
+      },
+      {
+        "id": "convergence",
+        "name": "Convergence Core",
+        "before": 8,
+        "after": 13,
+        "added": 5,
+        "removed": 0
+      }
+    ],
+    "tiers": {
+      "I": 19,
+      "II": 50,
+      "III": 87,
+      "IV": 52,
+      "V": 38,
+      "L": 17
+    },
+    "hidden": [
+      "p-faro",
+      "p-card-combo",
+      "i-chessblind",
+      "m-deck30",
+      "i-math-olympiad-hidden",
+      "c-improv",
+      "k-improv",
+      "r-repairreuse",
+      "x-rebuild"
+    ],
+    "retiredLinks": [],
+    "reviewedCount": 166
+  },
+  "audit": [
+    {
+      "id": "p-run1",
+      "action": "refine",
+      "reason": "Latest calibration Keep R2.2; accessible, distinct continuous-running milestone."
+    },
+    {
+      "id": "p-run5",
+      "action": "refine",
+      "reason": "Established 5K; preserve event and independent-route options."
+    },
+    {
+      "id": "p-run10",
+      "action": "refine",
+      "reason": "Explicitly approved 10K; document measurement and stop rules."
+    },
+    {
+      "id": "p-half",
+      "action": "refine",
+      "reason": "Meaningful independent distance threshold, retained by user; distinguish from faster 5K."
+    },
+    {
+      "id": "p-marathon",
+      "action": "refine",
+      "reason": "Calibration Keep R1.1 and approved legacy goal; full standard distance."
+    },
+    {
+      "id": "p-ultra",
+      "action": "refine",
+      "reason": "Explicitly approved 50 km; event-specific eligibility and support matter."
+    },
+    {
+      "id": "p-sub30",
+      "action": "refine",
+      "reason": "Newest calibration Keep R2.3 supersedes older Handbook-only decision."
+    },
+    {
+      "id": "p-sub20",
+      "action": "refine",
+      "reason": "Established advanced standard; same independent timing protocol."
+    },
+    {
+      "id": "p-sub17",
+      "action": "refine",
+      "reason": "Previously approved Legendary; certified course or measured track."
+    },
+    {
+      "id": "p-marathon3",
+      "action": "refine",
+      "reason": "Previously approved Legendary, use actual race result with official distance."
+    },
+    {
+      "id": "p-swim1",
+      "action": "refine",
+      "reason": "Established independent endurance, add meaningful introductory swim link."
+    },
+    {
+      "id": "p-strokes",
+      "action": "refine",
+      "reason": "Technique, not distance, distinguishes it from Waterborne."
+    },
+    {
+      "id": "p-ocean",
+      "action": "refine",
+      "reason": "Previously approved Legendary supervised event; bridge via organised 3 km."
+    },
+    {
+      "id": "p-cycle100",
+      "action": "refine",
+      "reason": "Approved original target; add 50km progression and consistent proof."
+    },
+    {
+      "id": "p-everest",
+      "action": "refine",
+      "reason": "Legendary must mean full solo 8,848 m, not quarter/half/team completion."
+    },
+    {
+      "id": "p-triathlon",
+      "action": "refine",
+      "reason": "Standard-distance official event; add sprint predecessor."
+    },
+    {
+      "id": "p-iron",
+      "action": "refine",
+      "reason": "Previously approved Legendary; use explicit standard distances and half-distance progression."
+    },
+    {
+      "id": "p-push10",
+      "action": "refine",
+      "reason": "Newest calibration Keep; objective strict standard used throughout push-up ladder."
+    },
+    {
+      "id": "p-push50",
+      "action": "refine",
+      "reason": "Calibration Keep; distinct major endurance threshold."
+    },
+    {
+      "id": "p-push100",
+      "action": "refine",
+      "reason": "Calibration Keep R1.14; retain rather than substitute the rejected 75-rep milestone."
+    },
+    {
+      "id": "p-pull1",
+      "action": "refine",
+      "reason": "Meaningful foundational strength skill."
+    },
+    {
+      "id": "p-pull10",
+      "action": "refine",
+      "reason": "Previously approved threshold; standardize repetition starting position."
+    },
+    {
+      "id": "p-pull20",
+      "action": "refine",
+      "reason": "Previously approved; separate long-term threshold."
+    },
+    {
+      "id": "p-onepull",
+      "action": "refine",
+      "reason": "Previously approved Legendary; clarify strict technique and shoulder safety."
+    },
+    {
+      "id": "p-muscle1",
+      "action": "refine",
+      "reason": "Previously approved First Flight, strict transition is a new movement skill."
+    },
+    {
+      "id": "p-muscle5",
+      "action": "refine",
+      "reason": "Previously approved progression and consistency criterion."
+    },
+    {
+      "id": "p-lsit",
+      "action": "refine",
+      "reason": "Previously approved isometric milestone."
+    },
+    {
+      "id": "p-handstand",
+      "action": "refine",
+      "reason": "Latest calibration Keep R3.3, distinct balance skill."
+    },
+    {
+      "id": "p-hspu",
+      "action": "refine",
+      "reason": "Previously approved advanced progression linking strength and balance."
+    },
+    {
+      "id": "p-planche",
+      "action": "refine",
+      "reason": "Previously approved Legendary; evidence captures actual straight-body hold."
+    },
+    {
+      "id": "p-flag",
+      "action": "refine",
+      "reason": "Previously approved milestone; clarify orientation and supported grip only."
+    },
+    {
+      "id": "p-onepush",
+      "action": "refine",
+      "reason": "Previously approved bilateral feat; comparable form on each side."
+    },
+    {
+      "id": "p-pistol",
+      "action": "refine",
+      "reason": "Distinct unilateral strength, keep accessible intermediate progression."
+    },
+    {
+      "id": "p-deadhang",
+      "action": "refine",
+      "reason": "Grip capacity independent of pull-up count."
+    },
+    {
+      "id": "p-splits",
+      "action": "refine",
+      "reason": "Previously approved combined mobility achievement; add bridge for distinct extension."
+    },
+    {
+      "id": "p-dance",
+      "action": "refine",
+      "reason": "Previously approved three-style assessment; restore single style bridge."
+    },
+    {
+      "id": "p-gym",
+      "action": "refine",
+      "reason": "Connected routine tests transitions; safe supervised skill choices."
+    },
+    {
+      "id": "p-balance",
+      "action": "refine",
+      "reason": "Independent balance challenge; preserve accessibility while standardising."
+    },
+    {
+      "id": "p-blackbelt",
+      "action": "refine",
+      "reason": "Recognised advanced qualification not popularity; add assessed lower grade."
+    },
+    {
+      "id": "p-cube",
+      "action": "refine",
+      "reason": "Meaningful independent solve; reject 2x2/4x4 calibration nodes."
+    },
+    {
+      "id": "p-cube30",
+      "action": "refine",
+      "reason": "Established speed milestone; align with WCA average of five rules."
+    },
+    {
+      "id": "p-cube10",
+      "action": "refine",
+      "reason": "Calibration Keep R1.6; preserve achievement and rating threshold."
+    },
+    {
+      "id": "p-cubebld",
+      "action": "refine",
+      "reason": "Calibration Keep R3.6; WCA blindfold rules distinguish memorisation from solving."
+    },
+    {
+      "id": "p-juggle3",
+      "action": "refine",
+      "reason": "Calibration Keep R1.3; consistency earned by one-minute sustained pattern."
+    },
+    {
+      "id": "p-juggle5",
+      "action": "refine",
+      "reason": "Calibration Keep R3.4; major step up; preserve exact duration."
+    },
+    {
+      "id": "p-card",
+      "action": "refine",
+      "reason": "Initial repertoire before fluent combo; all five tricks independently repeatable."
+    },
+    {
+      "id": "p-faro",
+      "action": "refine",
+      "reason": "Distinct precision feat, existing hidden; shuffle exact alternation rather than visual guess."
+    },
+    {
+      "id": "p-pen",
+      "action": "refine",
+      "reason": "Calibration Keep R2.5; distinct repertoire and repeatability."
+    },
+    {
+      "id": "p-ambidex",
+      "action": "refine",
+      "reason": "Calibration Keep R3.7; functional writing not an arbitrary ability claim."
+    },
+    {
+      "id": "p-type",
+      "action": "refine",
+      "reason": "Calibration Keep R2.13; comparable word counting method."
+    },
+    {
+      "id": "p-darts",
+      "action": "refine",
+      "reason": "One perfect three-dart visit is a recognised standard maximum; retain, but proof must establish valid play rather than a lucky photograph."
+    },
+    {
+      "id": "p-reflex",
+      "action": "refine",
+      "reason": "Calibration Keep R2.7; prevent device-dependent or anticipation-biased claims."
+    },
+    {
+      "id": "p-climb",
+      "action": "refine",
+      "reason": "Standalone climbing already exists; intermediate node supplies a progression bridge."
+    },
+    {
+      "id": "p-summit",
+      "action": "refine",
+      "reason": "Previously approved; altitude is distinct from climbing grade. Link lower summit with explicit ascent requirement, not sightseeing."
+    },
+    {
+      "id": "p-sky",
+      "action": "refine",
+      "reason": "Calibration Keep R1.10; independent qualification demonstrates skill, not tandem participation."
+    },
+    {
+      "id": "p-swim100",
+      "action": "add",
+      "reason": "Restore meaningful beginner swimming milestone and independent water confidence."
+    },
+    {
+      "id": "p-swim-open3",
+      "action": "add",
+      "reason": "Restores prior 3 km achievement and bridges to Oceanborn."
+    },
+    {
+      "id": "p-cycle50",
+      "action": "add",
+      "reason": "Restore prior worthwhile intermediate cycling distance."
+    },
+    {
+      "id": "p-cycle200",
+      "action": "add",
+      "reason": "Restores distinct all-day endurance feat from earlier Physical work."
+    },
+    {
+      "id": "p-sprinttri",
+      "action": "add",
+      "reason": "World Triathlon standard sprint distance; first meaningful multisport achievement."
+    },
+    {
+      "id": "p-halftri",
+      "action": "add",
+      "reason": "Restores prior half-distance bridge before full-distance Iron Will."
+    },
+    {
+      "id": "p-frontlever",
+      "action": "add",
+      "reason": "Restore distinct straight-arm pulling skill from master catalogue."
+    },
+    {
+      "id": "p-bridge",
+      "action": "add",
+      "reason": "Restore prior controlled bridge; distinct extension capability, not a split variant."
+    },
+    {
+      "id": "p-dance1",
+      "action": "add",
+      "reason": "Restore prior choreography goal as a meaningful first independent performance."
+    },
+    {
+      "id": "p-martial-grade",
+      "action": "add",
+      "reason": "Restore assessed martial art progress without requiring a fight or popularity."
+    },
+    {
+      "id": "p-climb-v2",
+      "action": "add",
+      "reason": "Meaningful earlier bouldering goal before advanced V5 route."
+    },
+    {
+      "id": "p-summit1000",
+      "action": "add",
+      "reason": "Restore earlier summit milestone with actual ascent to test capability rather than tourism."
+    },
+    {
+      "id": "p-cube-oh",
+      "action": "add",
+      "reason": "A distinct competition discipline beyond speed or puzzle size."
+    },
+    {
+      "id": "p-card-combo",
+      "action": "add",
+      "reason": "Advanced integration; optional unusual hidden unlock that rewards genuine dexterity."
+    },
+    {
+      "id": "p-pen-combo",
+      "action": "add",
+      "reason": "Advanced linking of a known repertoire, rather than a new rote count."
+    },
+    {
+      "id": "p-cube20",
+      "action": "add",
+      "reason": "Substantial missing intermediate speed threshold before the calibration sub-10 goal."
+    },
+    {
+      "id": "m-pi100",
+      "action": "refine",
+      "reason": "Calibration Keep; distinguish decimal digits from integer digit."
+    },
+    {
+      "id": "m-pi1000",
+      "action": "refine",
+      "reason": "Calibration Keep; consistent counting and explicit no restart."
+    },
+    {
+      "id": "m-deck",
+      "action": "refine",
+      "reason": "Progressive memorisation has an objective protocol; distinguish memorisation from recall."
+    },
+    {
+      "id": "m-deck120",
+      "action": "refine",
+      "reason": "Calibration Keep; align deck procedures."
+    },
+    {
+      "id": "m-deck60",
+      "action": "refine",
+      "reason": "Repeat on fresh deck to distinguish mastery from lucky performance."
+    },
+    {
+      "id": "m-words",
+      "action": "refine",
+      "reason": "Recall should use reproducible corpus and word difficulty."
+    },
+    {
+      "id": "m-digits",
+      "action": "refine",
+      "reason": "Prevent favourable sequence selection."
+    },
+    {
+      "id": "m-binary",
+      "action": "refine",
+      "reason": "Binary coding is distinct from decimal mnemonic recall and retained with exact protocol."
+    },
+    {
+      "id": "m-calendar",
+      "action": "refine",
+      "reason": "Calibration Keep; uniform dates and leap-year coverage."
+    },
+    {
+      "id": "m-arithmetic",
+      "action": "refine",
+      "reason": "Specify operand range and exact correctness."
+    },
+    {
+      "id": "m-bigmath",
+      "action": "refine",
+      "reason": "Progression from 2-digit multiplication; prevent cherry-picking easy operand pairs."
+    },
+    {
+      "id": "m-spatial",
+      "action": "refine",
+      "reason": "Unfrozen test bank is a release blocker; make rubric explicit."
+    },
+    {
+      "id": "i-countries",
+      "action": "refine",
+      "reason": "Use reproducible UN scope and avoid political recognition claims."
+    },
+    {
+      "id": "i-flags",
+      "action": "refine",
+      "reason": "Calibration Keep; explicit geographic list."
+    },
+    {
+      "id": "i-capitals",
+      "action": "refine",
+      "reason": "Calibration Keep; account for official multiple capital cases."
+    },
+    {
+      "id": "i-subdivisions",
+      "action": "refine",
+      "reason": "Freeze representative sampling and map resolution rather than political assertion."
+    },
+    {
+      "id": "i-geography",
+      "action": "refine",
+      "reason": "Integrated transfer is harder but otherwise repeats three existing thresholds; distinguish mixed recall with time budget and association requirement."
+    },
+    {
+      "id": "i-periodic",
+      "action": "refine",
+      "reason": "Calibration Keep; official periodic table rather than mutable third-party list."
+    },
+    {
+      "id": "i-physics",
+      "action": "refine",
+      "reason": "Define measurable assessment conditions; do not claim a universal qualification."
+    },
+    {
+      "id": "i-science",
+      "action": "refine",
+      "reason": "Distinct original work; align safe fair-test and reproducibility standard."
+    },
+    {
+      "id": "i-math",
+      "action": "refine",
+      "reason": "Require independent transfer across four listed content areas."
+    },
+    {
+      "id": "i-calculus",
+      "action": "refine",
+      "reason": "University introductory standard must cover both techniques and applications."
+    },
+    {
+      "id": "i-proof",
+      "action": "refine",
+      "reason": "Proof check must not reward merely giving answers."
+    },
+    {
+      "id": "i-olympiad",
+      "action": "refine",
+      "reason": "Clarify actual IMO duration and marks without claiming official medal."
+    },
+    {
+      "id": "i-history",
+      "action": "refine",
+      "reason": "Global historical causation not trivia; use dated blueprint."
+    },
+    {
+      "id": "i-literacy",
+      "action": "refine",
+      "reason": "Require named evidence and complete comparison."
+    },
+    {
+      "id": "i-philosophy",
+      "action": "refine",
+      "reason": "Measure counterargument and revision not agreement with examiner."
+    },
+    {
+      "id": "i-economics",
+      "action": "refine",
+      "reason": "Require applied analysis in addition to vocabulary recall."
+    },
+    {
+      "id": "i-chess1000",
+      "action": "refine",
+      "reason": "Calibration Keep; distinguish platform-specific rating and fair play."
+    },
+    {
+      "id": "i-chess1500",
+      "action": "refine",
+      "reason": "Calibration Keep; consistent scale with prior achievement."
+    },
+    {
+      "id": "i-otb",
+      "action": "refine",
+      "reason": "Meaningful independent competition milestone; distinguish standard rating."
+    },
+    {
+      "id": "i-fide2000",
+      "action": "refine",
+      "reason": "Keep stated FIDE threshold; no online conversion."
+    },
+    {
+      "id": "i-gm",
+      "action": "refine",
+      "reason": "Official title independent of route or unofficial rating."
+    },
+    {
+      "id": "i-chessblind",
+      "action": "refine",
+      "reason": "25-move minimum reproducible and independent legal checks."
+    },
+    {
+      "id": "i-logic",
+      "action": "refine",
+      "reason": "Use fixed published challenge sets with fresh variants rather than arbitrary difficulty."
+    },
+    {
+      "id": "i-astronomy",
+      "action": "refine",
+      "reason": "IAU constellations are regions rather than an official stick-figure system; define supplied charts."
+    },
+    {
+      "id": "i-biology",
+      "action": "refine",
+      "reason": "Cover all five topics, documented standard and marking."
+    },
+    {
+      "id": "m-pi500",
+      "action": "add",
+      "reason": "A substantial bridge between a hundred digits and a thousand."
+    },
+    {
+      "id": "m-deck300",
+      "action": "add",
+      "reason": "Earn a tangible speed-memory milestone before the elite two-minute target."
+    },
+    {
+      "id": "m-names",
+      "action": "add",
+      "reason": "Remember people by associating names with unfamiliar faces."
+    },
+    {
+      "id": "m-delayed",
+      "action": "add",
+      "reason": "Recall survives beyond the immediate practice session."
+    },
+    {
+      "id": "m-calendar10",
+      "action": "add",
+      "reason": "An accessible yet useful first calendar-calculation win."
+    },
+    {
+      "id": "m-estimate",
+      "action": "add",
+      "reason": "Make reliable rough estimates before reaching for a calculator."
+    },
+    {
+      "id": "m-spatial-build",
+      "action": "add",
+      "reason": "Reconstruct a three-dimensional object from views."
+    },
+    {
+      "id": "m-digits60",
+      "action": "add",
+      "reason": "High-speed numeric encoding that transfers to fresh input."
+    },
+    {
+      "id": "m-deck30",
+      "action": "add",
+      "reason": "An optional hidden breakthrough in elite memorisation."
+    },
+    {
+      "id": "i-map50",
+      "action": "add",
+      "reason": "A useful first geography milestone before all countries."
+    },
+    {
+      "id": "i-flags50",
+      "action": "add",
+      "reason": "Recognise a meaningful set of flags before memorising every nation."
+    },
+    {
+      "id": "i-capitals50",
+      "action": "add",
+      "reason": "Build practical recall across multiple regions."
+    },
+    {
+      "id": "i-chemistry",
+      "action": "add",
+      "reason": "Knowing elemental names is not the same as understanding chemical change."
+    },
+    {
+      "id": "i-data",
+      "action": "add",
+      "reason": "Use data responsibly to answer a real question."
+    },
+    {
+      "id": "i-proof-found",
+      "action": "add",
+      "reason": "Construct proof rather than memorise formulas."
+    },
+    {
+      "id": "i-linguistic",
+      "action": "add",
+      "reason": "Decode unfamiliar writing and grammar through evidence, not prior fluency."
+    },
+    {
+      "id": "i-iol",
+      "action": "add",
+      "reason": "Apply reasoning to several unfamiliar language systems under competition conditions."
+    },
+    {
+      "id": "i-media",
+      "action": "add",
+      "reason": "Know how to distinguish a claim from its evidence."
+    },
+    {
+      "id": "i-map-inference",
+      "action": "add",
+      "reason": "Apply geography knowledge to unfamiliar visual clues rather than recognition drills."
+    },
+    {
+      "id": "i-fide1600",
+      "action": "add",
+      "reason": "A real classical-rating milestone below expert level."
+    },
+    {
+      "id": "i-chess1800",
+      "action": "add",
+      "reason": "A meaningful online progression milestone after 1500."
+    },
+    {
+      "id": "i-scrabble",
+      "action": "add",
+      "reason": "Develop strategic vocabulary through an actual match rather than a word-list streak."
+    },
+    {
+      "id": "i-scrabble-expert",
+      "action": "add",
+      "reason": "Build competitive expertise beyond participation."
+    },
+    {
+      "id": "i-celestial",
+      "action": "add",
+      "reason": "Use knowledge of the visible sky in an authentic observation."
+    },
+    {
+      "id": "i-math-olympiad-hidden",
+      "action": "add",
+      "reason": "A hidden exceptional proof accomplishment beyond the four-problem milestone."
+    },
+    {
+      "id": "c-art",
+      "action": "refine",
+      "reason": "Retain meaningful beginner observational drawing; make the reference and evaluation repeatable."
+    },
+    {
+      "id": "c-portrait",
+      "action": "refine",
+      "reason": "Preserve calibration R1.13 while replacing vague realism with explicit assessment."
+    },
+    {
+      "id": "c-character",
+      "action": "refine",
+      "reason": "Retain original character design without forcing stylistic realism."
+    },
+    {
+      "id": "c-illustration",
+      "action": "refine",
+      "reason": "Distinguish a complete designed scene from an exercise or character sheet."
+    },
+    {
+      "id": "c-piano",
+      "action": "refine",
+      "reason": "Retain calibration single complete piano piece; set a minimum credible Level I performance, not a grade exam."
+    },
+    {
+      "id": "c-perform",
+      "action": "refine",
+      "reason": "Anchor intermediate recital to ABRSM-style performance criteria without making a paid exam essential."
+    },
+    {
+      "id": "c-multi",
+      "action": "refine",
+      "reason": "Keep modified three-instrument achievement, with a precise independent standard."
+    },
+    {
+      "id": "c-sing",
+      "action": "refine",
+      "reason": "Separate singing skill from timbral imitation; permit comfortable accessible range."
+    },
+    {
+      "id": "c-live",
+      "action": "refine",
+      "reason": "Public performance is distinct from a graded recital; remove pressure for a large audience."
+    },
+    {
+      "id": "c-song",
+      "action": "refine",
+      "reason": "Keep original composition; assess musical authorship, not digital tooling or public reach."
+    },
+    {
+      "id": "c-album",
+      "action": "refine",
+      "reason": "Retain meaningful release distinct from one composition, with quality and distribution safeguards."
+    },
+    {
+      "id": "c-voices",
+      "action": "refine",
+      "reason": "Preserve five-character calibration keep while improving blind recognition and vocal-safety protocol."
+    },
+    {
+      "id": "c-acting",
+      "action": "refine",
+      "reason": "Distinguish coherent expressive performance from voice mimicry and remove unavailable-rubric ambiguity."
+    },
+    {
+      "id": "c-writing",
+      "action": "refine",
+      "reason": "Retain finishable original narrative at Tier II and assess coherence over length alone."
+    },
+    {
+      "id": "c-novel",
+      "action": "refine",
+      "reason": "Retain substantial completed manuscript without popularity/market dependence."
+    },
+    {
+      "id": "c-photo",
+      "action": "refine",
+      "reason": "Retain photography distinct from digital art; specify ethical source files and selection."
+    },
+    {
+      "id": "c-design",
+      "action": "refine",
+      "reason": "Keep identity-design system distinct from a single illustration."
+    },
+    {
+      "id": "c-craft",
+      "action": "refine",
+      "reason": "Clarify creative craft vs practical repair: an original designed outcome."
+    },
+    {
+      "id": "c-paint",
+      "action": "add",
+      "reason": "Painting is distinct from graphite/line drawing and enables a natural colour pathway."
+    },
+    {
+      "id": "c-sculpt",
+      "action": "add",
+      "reason": "Adds actual 3D visual expression, not a CAD functional model or repair."
+    },
+    {
+      "id": "c-exhibit",
+      "action": "add",
+      "reason": "Sustained body of work and curation extend isolated art outputs."
+    },
+    {
+      "id": "c-sightread",
+      "action": "add",
+      "reason": "Real-time musicianship is distinct from prepared repertoire."
+    },
+    {
+      "id": "c-listen",
+      "action": "add",
+      "reason": "Adds aural transcription, a practical music skill rather than perfect-pitch lottery."
+    },
+    {
+      "id": "c-ensemble",
+      "action": "add",
+      "reason": "Ensemble coordination is distinct from solo performing and suits the user’s duet interest."
+    },
+    {
+      "id": "c-grade8",
+      "action": "add",
+      "reason": "A credible advanced musicianship benchmark; difficulty based on proficiency rather than time or cost."
+    },
+    {
+      "id": "c-diploma",
+      "action": "add",
+      "reason": "Rare sustained performance beyond Grade 8; distinct from prepared beginner/intermediate recital."
+    },
+    {
+      "id": "c-improv",
+      "action": "add",
+      "reason": "A distinct expressive ability under real-time constraints; suitable hidden discovery."
+    },
+    {
+      "id": "c-edit",
+      "action": "add",
+      "reason": "Adds editing skill with a compact non-animated deliverable; respects the rejected standalone animation goal."
+    },
+    {
+      "id": "c-film",
+      "action": "add",
+      "reason": "Distinct from animation rejection; sustained live-action filmmaking and multiple production skills."
+    },
+    {
+      "id": "c-sound",
+      "action": "add",
+      "reason": "Standalone recording/production craft distinct from composing and album collection."
+    },
+    {
+      "id": "c-poem",
+      "action": "add",
+      "reason": "Adds a distinct concise literary form without arbitrary word-count vanity."
+    },
+    {
+      "id": "c-script",
+      "action": "add",
+      "reason": "Script writing differs from prose narratives and acting."
+    },
+    {
+      "id": "c-interface",
+      "action": "add",
+      "reason": "Separates design validation from technical website development."
+    },
+    {
+      "id": "c-voice1",
+      "action": "add",
+      "reason": "An accessible progression before the explicitly retained five imitations."
+    },
+    {
+      "id": "k-b2",
+      "action": "refine",
+      "reason": "Preserve modified B2 as independent user threshold, not fluent-by-self-report."
+    },
+    {
+      "id": "k-c1",
+      "action": "refine",
+      "reason": "Retain advanced CEFR distinction and avoid one-skill-only claims."
+    },
+    {
+      "id": "k-poly3",
+      "action": "refine",
+      "reason": "Preserve R1.9 exactly; apply equivalent language assessment across modalities."
+    },
+    {
+      "id": "k-poly5",
+      "action": "refine",
+      "reason": "Retain Legendary multi-language milestone with real evidence."
+    },
+    {
+      "id": "k-morse",
+      "action": "refine",
+      "reason": "Preserve full alphabet plus ten digits; ITU character set reference."
+    },
+    {
+      "id": "k-morsespeed",
+      "action": "refine",
+      "reason": "Define 15 WPM timing and error counting; ARRL offers real practice runs."
+    },
+    {
+      "id": "k-speech",
+      "action": "refine",
+      "reason": "Make skill-based prepared speaking distinct from the 50-person challenge."
+    },
+    {
+      "id": "k-public50",
+      "action": "refine",
+      "reason": "Preserve explicit 50-person Keep; assess performance rather than popularity."
+    },
+    {
+      "id": "k-debate",
+      "action": "refine",
+      "reason": "Retain formal debate as structured reasoning and responsive argumentation."
+    },
+    {
+      "id": "k-teach",
+      "action": "refine",
+      "reason": "Separate explanatory teaching from making content; measured learner improvement."
+    },
+    {
+      "id": "k-interview",
+      "action": "refine",
+      "reason": "Operationalise listening without recording pressure."
+    },
+    {
+      "id": "k-negotiate",
+      "action": "refine",
+      "reason": "Retain fair simulation as capability rather than chance of winning."
+    },
+    {
+      "id": "k-access",
+      "action": "refine",
+      "reason": "Anchor accessibility with W3C reference, plain-language and user comprehension."
+    },
+    {
+      "id": "k-a2",
+      "action": "add",
+      "reason": "Meaningful standalone functional communications threshold rather than a streak; adds early unlock."
+    },
+    {
+      "id": "k-b1",
+      "action": "add",
+      "reason": "Restores a credible intermediate unlock while preserving the separately modified B2 requirement."
+    },
+    {
+      "id": "k-c2",
+      "action": "add",
+      "reason": "C2 is a demanding specialist achievement distinct from multilingual breadth, beyond C1."
+    },
+    {
+      "id": "k-interpret",
+      "action": "add",
+      "reason": "Adds real bilingual mediation distinct from language exams and literary translation."
+    },
+    {
+      "id": "k-morse20",
+      "action": "add",
+      "reason": "Two-way skill and higher benchmark; not just receiving 15 WPM again."
+    },
+    {
+      "id": "k-improv",
+      "action": "add",
+      "reason": "Meaningful controlled on-the-spot ability rather than reinstating rejected fifteen-minute no-notes proposal."
+    },
+    {
+      "id": "k-facilitate",
+      "action": "add",
+      "reason": "Practical group communication distinct from debate, negotiation and teaching."
+    },
+    {
+      "id": "k-explain",
+      "action": "add",
+      "reason": "A distinct asynchronous explanatory skill before live teaching or accessibility adaptation."
+    },
+    {
+      "id": "k-write",
+      "action": "add",
+      "reason": "A real persuasive writing skill not covered by fictional narrative, oral speeches or formal debates."
+    },
+    {
+      "id": "k-workshop",
+      "action": "add",
+      "reason": "Group facilitation combined with measurable learning, beyond tutoring a single person."
+    },
+    {
+      "id": "k-expert",
+      "action": "add",
+      "reason": "Advanced explanatory defence; written and oral reasoning are applied in a genuine setting."
+    },
+    {
+      "id": "t-program",
+      "action": "refine",
+      "reason": "Preserves programming foundation; tests now demonstrate actual functionality."
+    },
+    {
+      "id": "t-web",
+      "action": "refine",
+      "reason": "Preserves calibrated functioning published site; accessibility checks operationalized."
+    },
+    {
+      "id": "t-languages",
+      "action": "refine",
+      "reason": "Preserves calibrated five programming languages, defines proficiency and removes arbitrary language selection."
+    },
+    {
+      "id": "t-app",
+      "action": "refine",
+      "reason": "Different from site: persistence and full workflow, not merely a deployment."
+    },
+    {
+      "id": "t-open",
+      "action": "refine",
+      "reason": "Merged change remains authentic but avoids popularity or reviewer timing as skill measure."
+    },
+    {
+      "id": "t-systems",
+      "action": "refine",
+      "reason": "Defines networking, access and recovery evidence; distinguishes from database/API path."
+    },
+    {
+      "id": "t-pc",
+      "action": "refine",
+      "reason": "Keep calibrated PC build; functional testing is repeatable and not spending-based."
+    },
+    {
+      "id": "t-repair",
+      "action": "refine",
+      "reason": "Repair differs from assembly and must demonstrate durable resolution."
+    },
+    {
+      "id": "t-circuit",
+      "action": "refine",
+      "reason": "Specify functional prototype and safe test cases."
+    },
+    {
+      "id": "t-embedded",
+      "action": "refine",
+      "reason": "Fresh input and output cases test actual embedded behavior."
+    },
+    {
+      "id": "t-pcb",
+      "action": "refine",
+      "reason": "Separate PCB design from embedded prototype; design rules verified."
+    },
+    {
+      "id": "t-cad",
+      "action": "refine",
+      "reason": "Defines fit and dimension interpretation instead of a pretty model."
+    },
+    {
+      "id": "t-mechanism",
+      "action": "refine",
+      "reason": "Verify useful mechanism and repeatability; keep safe scope."
+    },
+    {
+      "id": "t-robot",
+      "action": "refine",
+      "reason": "Keep safe civilian task, exact repeatability criterion."
+    },
+    {
+      "id": "t-data",
+      "action": "refine",
+      "reason": "Independently reproducible analysis; distinguish from ML."
+    },
+    {
+      "id": "t-model",
+      "action": "refine",
+      "reason": "Define meaningful evaluation rather than arbitrary accuracy."
+    },
+    {
+      "id": "t-security",
+      "action": "refine",
+      "reason": "Tie to explicit defensive standard without unauthorised activity."
+    },
+    {
+      "id": "r-meal",
+      "action": "refine",
+      "reason": "Food safety and balanced outcome clearer; no medical dietary claims."
+    },
+    {
+      "id": "r-threecourse",
+      "action": "refine",
+      "reason": "Meaningful cooking progression, distinct from breadth or catering."
+    },
+    {
+      "id": "r-baking",
+      "action": "refine",
+      "reason": "Bread making remains separate from general cookery."
+    },
+    {
+      "id": "r-cuisine",
+      "action": "refine",
+      "reason": "Define breadth with fair cultural attribution and avoid purity judgement."
+    },
+    {
+      "id": "r-knots",
+      "action": "refine",
+      "reason": "Preserve exact calibrated five knots, appropriate practical context."
+    },
+    {
+      "id": "r-navigation",
+      "action": "refine",
+      "reason": "Define no-GPS assessment and safety boundaries."
+    },
+    {
+      "id": "r-camp",
+      "action": "refine",
+      "reason": "Camping is a genuine standalone capability not hardship."
+    },
+    {
+      "id": "r-sew",
+      "action": "refine",
+      "reason": "Distinct completed repairs; avoid cosmetic perfection criterion."
+    },
+    {
+      "id": "r-diy",
+      "action": "refine",
+      "reason": "Safe object repair, not electronics or structural work."
+    },
+    {
+      "id": "r-build",
+      "action": "refine",
+      "reason": "Define stable useful item and safe making."
+    },
+    {
+      "id": "r-grow",
+      "action": "refine",
+      "reason": "Gardening outcome; access and climate neutral."
+    },
+    {
+      "id": "r-drive",
+      "action": "refine",
+      "reason": "Preserved full passenger-car licence; local legal process and historical evidence."
+    },
+    {
+      "id": "r-bike",
+      "action": "refine",
+      "reason": "Competency checklist; no unsafe ride."
+    },
+    {
+      "id": "r-firstaid",
+      "action": "refine",
+      "reason": "Preserved recognised assessed first-aid qualification, equivalent accepted."
+    },
+    {
+      "id": "r-water",
+      "action": "refine",
+      "reason": "Separate supervised rescue assessment, not swimming distance."
+    },
+    {
+      "id": "r-budget",
+      "action": "refine",
+      "reason": "Simulated financial competence, no financial outcome or actual borrowing."
+    },
+    {
+      "id": "r-admin",
+      "action": "refine",
+      "reason": "Admin task has substantive independent-living consequences, not a checklist only."
+    },
+    {
+      "id": "r-research",
+      "action": "retire-and-consolidate",
+      "reason": "Overlaps Intellectual Source of Truth (i-media), which has a clearer primary-evidence and misleading-claim assessment. Keep r-research in historical save/claim lookup; no automatic equivalence or retrospective loss. One active achievement for source evaluation."
+    },
+    {
+      "id": "x-game",
+      "action": "refine",
+      "reason": "Preserved calibrated game release; combined software and creative design evidence."
+    },
+    {
+      "id": "x-science",
+      "action": "refine",
+      "reason": "Distinct multilingual technical explanation, not just language test."
+    },
+    {
+      "id": "x-educator",
+      "action": "refine",
+      "reason": "Resource is more than a one-off teach; learner transfer evidence."
+    },
+    {
+      "id": "x-expedition",
+      "action": "refine",
+      "reason": "Distinct logistical leadership, avoid encouraging dangerous expeditions."
+    },
+    {
+      "id": "x-invention",
+      "action": "refine",
+      "reason": "Different from hardware prototypes: documented real need and comparative usefulness."
+    },
+    {
+      "id": "x-performance",
+      "action": "refine",
+      "reason": "Preserve multi-skill production without standalone animation requirement."
+    },
+    {
+      "id": "x-service",
+      "action": "refine",
+      "reason": "Outcome must be real and opted into, not popularity or unpaid work."
+    },
+    {
+      "id": "x-scholar",
+      "action": "refine",
+      "reason": "Retain Legendary, propose fixed protocol rather than access-dependent assessment."
+    },
+    {
+      "id": "x-final",
+      "action": "retain",
+      "reason": "Derived uncounted completion title; user’s versioned definition unchanged."
+    },
+    {
+      "id": "t-automate",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Automation"
+    },
+    {
+      "id": "t-api",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Service design"
+    },
+    {
+      "id": "t-database",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Database design"
+    },
+    {
+      "id": "t-accessible",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Accessible web"
+    },
+    {
+      "id": "t-recovery",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Backup and recovery"
+    },
+    {
+      "id": "t-release",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Release engineering"
+    },
+    {
+      "id": "t-library",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Reusable software"
+    },
+    {
+      "id": "t-sim",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Numerical modelling"
+    },
+    {
+      "id": "t-solder",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Assembly and measurement"
+    },
+    {
+      "id": "t-fabricate",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Digital fabrication"
+    },
+    {
+      "id": "t-benchmark",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Performance measurement"
+    },
+    {
+      "id": "t-maintainer",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Software stewardship"
+    },
+    {
+      "id": "r-safefood",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Food safety"
+    },
+    {
+      "id": "r-banquet",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Multi-person cookery"
+    },
+    {
+      "id": "r-compass",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Map skills"
+    },
+    {
+      "id": "r-orienteer",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Applied navigation"
+    },
+    {
+      "id": "r-tools",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Hand tools"
+    },
+    {
+      "id": "r-garment",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Garment construction"
+    },
+    {
+      "id": "r-preserve",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Food storage"
+    },
+    {
+      "id": "r-gardenplan",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Growing food"
+    },
+    {
+      "id": "r-cpr",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Emergency response"
+    },
+    {
+      "id": "r-prepared",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Emergency planning"
+    },
+    {
+      "id": "r-transit",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Independent travel"
+    },
+    {
+      "id": "r-repairreuse",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Circular repair"
+    },
+    {
+      "id": "r-household",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Independent household management"
+    },
+    {
+      "id": "x-accessibility",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Technical + Creative + Communication"
+    },
+    {
+      "id": "x-documentary",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Intellectual + Creative + Communication"
+    },
+    {
+      "id": "x-citizenscience",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Intellectual + Technical + Practical"
+    },
+    {
+      "id": "x-exhibition",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Creative + Technical + Communication"
+    },
+    {
+      "id": "x-rebuild",
+      "action": "add",
+      "reason": "Distinct worthwhile accomplishment: Practical + Technical + Creative"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.worldathletics.org/en/stats/records/certified-roadevents",
+      "appliesTo": "Running timed distances",
+      "notes": "Official course measurement and distance standards. Catalogue sub30/sub20/sub17 thresholds are project criteria, not federation rankings."
+    },
+    {
+      "url": "https://www.worldathletics.org/en/disciplines/road-running/marathon",
+      "appliesTo": "p-marathon,p-marathon3",
+      "notes": "Official marathon distance and race context."
+    },
+    {
+      "url": "https://www.swimming.org/swimengland/adult-swimming-awards/",
+      "appliesTo": "p-swim100,p-swim1",
+      "notes": "Swim England distance awards support beginner water-confidence progression."
+    },
+    {
+      "url": "https://resources.fina.org/fina/document/2026/02/18/e6815ecc-06d9-4f0b-98e9-4c441cf5e6a3/2026-02-18_World-Aquatics_CR-Final.pdf",
+      "appliesTo": "p-strokes,p-ocean",
+      "notes": "World Aquatics stroke/event rules; coach can use safe pool starts."
+    },
+    {
+      "url": "https://triathlon.org/agegroup",
+      "appliesTo": "p-sprinttri,p-triathlon",
+      "notes": "Official sprint and standard triathlon event distances."
+    },
+    {
+      "url": "https://www.ironman.com/stories/intro-triathlon/what-is-a-triathlon",
+      "appliesTo": "p-halftri,p-iron",
+      "notes": "IRONMAN distance definitions; rounded 42.2 km displayed by organiser."
+    },
+    {
+      "url": "https://everesting.com/rules/ride/",
+      "appliesTo": "p-everest",
+      "notes": "Official full cycling challenge requires 8,848 m elevation gain; solo achievement excludes team and shorter variants."
+    },
+    {
+      "url": "https://www.worldcubeassociation.org/regulations/full/",
+      "appliesTo": "p-cube,p-cube30,p-cube20,p-cube10,p-cubebld,p-cube-oh",
+      "notes": "WCA events, competition procedures, averages and blindfold/one-handed rules. Specific speed cutoffs are project criteria."
+    },
+    {
+      "url": "https://www.uspa.org/members/licenses/a-license-requirements-and-forms",
+      "appliesTo": "p-sky",
+      "notes": "Example recognised independent licence requires formal skill progression and assessment; local governing body rules prevail."
+    },
+    {
+      "url": "https://www.un.org/en/about-us/member-states",
+      "appliesTo": [
+        "i-countries",
+        "i-map50",
+        "i-flags",
+        "i-capitals",
+        "i-geography"
+      ],
+      "notes": "193 member-state list; combine with observer-state source to define a dated catalogue scope, not a political assertion."
+    },
+    {
+      "url": "https://www.un.org/en/about-us/non-member-states",
+      "appliesTo": [
+        "i-countries",
+        "i-flags",
+        "i-capitals",
+        "i-geography"
+      ],
+      "notes": "Permanent observer states Holy See and Palestine."
+    },
+    {
+      "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "appliesTo": [
+        "i-periodic",
+        "i-chemistry"
+      ],
+      "notes": "Official table basis for element names and symbols, not an official mastery rating."
+    },
+    {
+      "url": "https://www.imo-official.org/about/",
+      "appliesTo": [
+        "i-olympiad",
+        "i-math-olympiad-hidden"
+      ],
+      "notes": "Official contest format: six tasks, seven points per task, two 4.5-hour days. Simulations must not claim official awards."
+    },
+    {
+      "url": "https://www.imo-official.org/regulations/",
+      "appliesTo": [
+        "i-olympiad",
+        "i-math-olympiad-hidden"
+      ],
+      "notes": "Competition conditions including time and independent work."
+    },
+    {
+      "url": "https://handbook.fide.com/chapter/B022024",
+      "appliesTo": [
+        "i-otb",
+        "i-fide1600",
+        "i-fide2000"
+      ],
+      "notes": "Official rating definitions and rating period; catalogue cutoffs are proposed proficiency milestones."
+    },
+    {
+      "url": "https://handbook.fide.com/",
+      "appliesTo": [
+        "i-gm"
+      ],
+      "notes": "Use official title decision/profile rather than assuming rating confers title."
+    },
+    {
+      "url": "https://ioling.org/",
+      "appliesTo": [
+        "i-linguistic",
+        "i-iol"
+      ],
+      "notes": "Official past problems and olympiad context; catalogue simulated marks not official awards."
+    },
+    {
+      "url": "https://worldpuzzle.org/wp-content/uploads/2026/10/WPC2026_IB_Final.pdf",
+      "appliesTo": [
+        "i-logic",
+        "m-spatial",
+        "m-spatial-build"
+      ],
+      "notes": "Official competition booklet illustrates reproducible puzzle rules. Freeze chosen comparable sets separately."
+    },
+    {
+      "url": "https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx",
+      "appliesTo": [
+        "i-astronomy",
+        "i-celestial"
+      ],
+      "notes": "88 official sky regions; catalogue charts must freeze region outlines and names; no official stick-figure standard."
+    },
+    {
+      "url": "https://wespa.org/",
+      "appliesTo": [
+        "i-scrabble",
+        "i-scrabble-expert"
+      ],
+      "notes": "International English-language Scrabble rating records and competition rules; proposed 1600 threshold not a formal title."
+    },
+    {
+      "url": "https://www.ioling.org/faq/",
+      "appliesTo": [
+        "i-linguistic",
+        "i-iol"
+      ],
+      "notes": "Official individual contest guidance and difference between answers and justified solutions; sample selection/scoring availability must be checked."
+    },
+    {
+      "url": "https://www.nationalartsstandards.org/content/visual-arts-high-school-proficient",
+      "appliesTo": [
+        "c-art",
+        "c-portrait",
+        "c-character",
+        "c-illustration",
+        "c-photo",
+        "c-design",
+        "c-craft",
+        "c-paint",
+        "c-sculpt",
+        "c-exhibit",
+        "c-interface"
+      ],
+      "notes": "Primary standards use artistic processes, documented creation, critique, revision and presentation; catalogue rubrics and item counts are local proposals, not official grades."
+    },
+    {
+      "url": "https://www.nationalartsstandards.org/content/media-arts-high-school-student-works-creating",
+      "appliesTo": [
+        "c-edit",
+        "c-film",
+        "c-sound"
+      ],
+      "notes": "Authentic project evidence supports process notes, completed media work and reflection; duration and pass rubrics are local proposals, not official standard cutoffs."
+    },
+    {
+      "url": "https://teacherhub.abrsm.org/mod/page/view.php?id=2019",
+      "appliesTo": [
+        "c-piano",
+        "c-perform",
+        "c-multi",
+        "c-sing",
+        "c-sightread",
+        "c-listen",
+        "c-ensemble",
+        "c-song",
+        "c-improv",
+        "c-grade8"
+      ],
+      "notes": "ABRSM assessors balance musical pitch, time, tone, phrasing and performance; local simplified rubric is not an official ABRSM score conversion."
+    },
+    {
+      "url": "https://www.abrsm.org/en-ie/other-assessments/diplomas/music-performance",
+      "appliesTo": [
+        "c-grade8",
+        "c-diploma"
+      ],
+      "notes": "Grade 8 is the qualification progression reference; higher diploma follows Grade 8. Equivalent routes require matched benchmark evidence, not self-certification."
+    },
+    {
+      "url": "https://www.abrsm.org/sites/default/files/2026-01/ARSM%20Qualification%20Spec%20%282026%29%20%281%29.pdf#page=15",
+      "appliesTo": [
+        "c-diploma"
+      ],
+      "notes": "ARSM explicitly specifies a 30-minute programme after Grade 8; consult current syllabus before using any equivalence."
+    },
+    {
+      "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-%20cefr-3.3-common-reference-levels-global-scale",
+      "appliesTo": [
+        "k-a2",
+        "k-b1",
+        "k-b2",
+        "k-c1",
+        "k-c2",
+        "k-poly3",
+        "k-poly5"
+      ],
+      "notes": "Six-level proficiency progression is externally benchmarked; individual catalogue tier assignment and language-count milestones are proposals."
+    },
+    {
+      "url": "https://www.coe.int/en/web/education/-/common-european-framework-of-reference-for-languages-learning-teaching-assessment-14",
+      "appliesTo": [
+        "k-interpret",
+        "k-a2",
+        "k-b1",
+        "k-b2",
+        "k-c1",
+        "k-c2",
+        "k-poly3",
+        "k-poly5"
+      ],
+      "notes": "Companion Volume covers language mediation, interaction and sign language competence; assess relevant modalities rather than spoken-only skills."
+    },
+    {
+      "url": "https://www.itu.int/rec/R-REC-M.1677-1-200910-I",
+      "appliesTo": [
+        "k-morse",
+        "k-morsespeed",
+        "k-morse20"
+      ],
+      "notes": "ITU International Morse character and transmission timing reference; task accuracy thresholds are catalogue-specific."
+    },
+    {
+      "url": "https://www.arrl.org/code-transmissions",
+      "appliesTo": [
+        "k-morsespeed",
+        "k-morse20"
+      ],
+      "notes": "ARRL publishes practice speeds including 15 and 20 WPM; this supports real benchmarks but does not equate catalogue pass to an ARRL award."
+    },
+    {
+      "url": "https://www.toastmasters.org/resources/international-speech-contest-judges-guide-and-ballot",
+      "appliesTo": [
+        "k-speech",
+        "k-public50",
+        "k-improv",
+        "k-expert",
+        "k-debate"
+      ],
+      "notes": "Primary speech evaluator guide informs clarity, structure and delivery criteria; catalogue scoring and audience counts are not Toastmasters rules."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "appliesTo": [
+        "k-access",
+        "c-interface"
+      ],
+      "notes": "Use relevant WCAG criteria for accessibility review; a single guide or prototype test is not a full conformance claim."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/quickref/",
+      "appliesTo": [
+        "t-web",
+        "t-accessible",
+        "x-accessibility"
+      ],
+      "notes": "Primary W3C reference for keyboard access, focus, contrast, alternatives and reflow; formal full conformance not claimed."
+    },
+    {
+      "url": "https://asvs.owasp.org/",
+      "appliesTo": [
+        "t-security",
+        "t-app",
+        "t-maintainer"
+      ],
+      "notes": "Primary application security control verification framework; selected relevant requirements and version must be frozen before formal verification."
+    },
+    {
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "appliesTo": [
+        "t-release",
+        "t-systems",
+        "t-maintainer"
+      ],
+      "notes": "NIST SSDF specifies secure lifecycle and verification practices; project outcomes are achievement rubric, not official certification."
+    },
+    {
+      "url": "https://datatracker.ietf.org/doc/html/rfc9110",
+      "appliesTo": [
+        "t-api"
+      ],
+      "notes": "Primary HTTP methods and status semantics."
+    },
+    {
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "appliesTo": [
+        "t-database"
+      ],
+      "notes": "Primary transaction tutorial, rollback and all-or-nothing behavior."
+    },
+    {
+      "url": "https://www.nasa.gov/wp-content/uploads/2024/01/edc-02-let-it-glide-facilitation-guide-glenn-edc-508.pdf#page=10",
+      "appliesTo": [
+        "t-mechanism",
+        "t-cad",
+        "t-fabricate",
+        "x-invention",
+        "x-rebuild"
+      ],
+      "notes": "Engineering design process (define, prototype, test, evaluate and improve); project criteria are original, only safe civilian applications."
+    },
+    {
+      "url": "https://www.fsai.ie/consumer-advice/food-safety-and-hygiene/cooking-and-reheating",
+      "appliesTo": [
+        "r-meal",
+        "r-threecourse",
+        "r-safefood",
+        "r-preserve",
+        "r-banquet"
+      ],
+      "notes": "Irish food safety authority cooking and reheating guidance; use the relevant local food safety guidance, safe preparation and temperature controls."
+    },
+    {
+      "url": "https://lnt.org/7-principles/",
+      "appliesTo": [
+        "r-camp",
+        "x-expedition"
+      ],
+      "notes": "Leave No Trace primary guidance; legal access and planning before outdoor milestones."
+    },
+    {
+      "url": "https://www.mountaineering.ie/content/MountainSkills/122",
+      "appliesTo": [
+        "r-compass",
+        "r-navigation",
+        "r-orienteer",
+        "x-expedition"
+      ],
+      "notes": "Primary national training reference for outdoor navigation, hazards, personal equipment and safety; custom assessment is not official Mountain Skills award."
+    },
+    {
+      "url": "https://www.phecit.ie/phecc/Education_and_careers/RI_and_courses/Responder_Level_Digital_Certificates.aspx",
+      "appliesTo": [
+        "r-firstaid",
+        "r-cpr"
+      ],
+      "notes": "Irish statutory regulator and certificate standards; equivalent national qualifications only after verified mapping."
+    },
+    {
+      "url": "https://watersafety.ie/lifeguard-syllabus/",
+      "appliesTo": [
+        "r-water"
+      ],
+      "notes": "Water Safety Ireland primary assessment and scope; qualification currency separate from historical achievement credit."
+    }
+  ]
+}

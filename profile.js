@@ -162,12 +162,33 @@
  const viewedPrefs=()=>visitor?{...visitor.appearance,...visitor.progress?.presentation}:prefs;
  const viewedProgress=(domain,node,data)=>achievementProgress.progress(domain,node,data.records,visitor?visitor.progress?.entries||{}:undefined);
  const viewedSummary=(domain,data)=>achievementProgress.summary(domain,data.records,visitor?visitor.progress?.entries||{}:undefined);
+ // Titles earned under a published catalogue are permanent. Resolve those IDs
+ // separately from the expanded review catalogue and from historical v1 rows.
+ const publishedTitleIds=typeof ucPublishedV2Ids==='undefined'?new Set():ucPublishedV2Ids;
+ const publishedTitleGroups=ucAllCategories.map(d=>({domain:d.id,name:d.name,nodes:[...publishedTitleIds].map(id=>ucFindAchievement(d.id,id)).filter(Boolean)}));
+ const legacyTitleGroups=ucLegacyCategories.map(d=>({domain:d.id,name:d.name,nodes:(ucLegacyTrees[d.id]||[]).filter(n=>!publishedTitleIds.has(String(n.id))&&!n.retired&&n.kind!=='final')}));
+ function historicalTitle(label,data=questStore.snapshot(),saved){
+   const check=(d,n)=>achievementProgress.progress(d,n,data.records||{},saved).complete;
+   return window.ucAchievementRelease.historicalTitle(label,publishedTitleGroups,legacyTitleGroups,check,publishedTitleIds.size);
+ }
+
  let published='', publishing=false;
  async function publishProgress(){
    if(!window.UC?.self||!questStore.ready||publishing)return;
-   const uid=UC.uid,payload={entries:achievementProgress.publicEntries()};
-   if(Object.hasOwn(prefs,'slots'))payload.slots=prefs.slots;
-   if(Object.hasOwn(prefs,'title'))payload.title=prefs.title;
+   const uid=UC.uid,release=window.ucAchievementRelease;
+   const eligible=e=>release.publishable(e,typeof ucPublishedV2Ids==='undefined'?undefined:ucPublishedV2Ids,ucLegacyTrees);
+   const payload={entries:achievementProgress.publicEntries().filter(eligible)};
+   if(Array.isArray(prefs.slots)){
+     const previous=UC.self.profile?.progress?.presentation?.slots||[];
+     payload.slots=prefs.slots.map((slot,i)=>{
+       if(!slot)return null;
+       if(typeof slot!=='string')return previous[i]||null;
+       const [domain,item]=slot.split('/');
+       return eligible({domain,item})?slot:(previous[i]||null);
+     });
+   }
+   // The server title is never downgraded just because a draft expands its requirements.
+   if(Object.hasOwn(prefs,'title')&&(release.flags.cataloguePublish||historicalTitle(prefs.title)))payload.title=prefs.title;
    const signature=JSON.stringify([uid,payload]);if(signature===published)return;
    publishing=true;try{await UC.publishProgress(payload);if(UC.uid===uid)published=signature}catch(e){console.warn('Public profile sync pending',e)}finally{publishing=false}
  }
@@ -191,14 +212,19 @@
    return el;
  }
  const country=()=>root.querySelector('#country');
- const titles=()=>[
-   ['Ultimate Completionist',true,'Default'],
-   ...categories.map(({id,name})=>{
-     const x=achievementProgress.summary(id);
-     return [name+' Master',x.finished===trees[id].length,x.finished+' / '+trees[id].length+' '+name];
-   }),
-   ['The One Who Remained Human',ucAllCategories.every(({id})=>achievementProgress.summary(id).ratio===1),'Complete every domain and the Convergence Core']
- ];
+ const titles=()=>{
+   const data=questStore.snapshot(),release=window.ucAchievementRelease;
+   const ordinary=[...new Set([...categories.map(d=>d.name),...ucLegacyCategories.map(d=>d.name)])];
+   return [
+     ['Ultimate Completionist',true,'Default'],
+     ...ordinary.map(name=>{
+       const d=categories.find(x=>x.name===name),x=d&&achievementProgress.summary(d.id);
+       const historical=historicalTitle(name+' Master',data);
+       return [name+' Master',historical||Boolean(release.flags.cataloguePublish&&x&&x.ratio===1),historical?'Earned in a published catalogue':x?x.finished+' / '+x.total+' '+name:'Historical title'];
+     }),
+     ['The One Who Remained Human',historicalTitle('The One Who Remained Human',data)||(release.flags.cataloguePublish&&ucAllCategories.every(({id})=>achievementProgress.summary(id).ratio===1)),'Complete every domain and the Convergence Core']
+   ];
+ };
  function openPanel(title){
    panel.replaceChildren();
    add('h2',title,'',panel).id='wardrobeTitle';
@@ -217,8 +243,9 @@
    }
    for(const [label,available,hint] of titles()){
      const b=add('button',label,'',panel);
-     emblem(b,titleIcon(label));b.disabled=!available;b.setAttribute('aria-pressed',badge.textContent===label);
-     add('small',hint,'',b);b.onclick=async()=>{try{if(UC.self)await UC.equip(null);save({title:label})}catch(e){alert(e.message)}};
+     const draftAward=!window.ucAchievementRelease.flags.cataloguePublish&&!historicalTitle(label);
+     emblem(b,titleIcon(label));b.disabled=!available||draftAward;b.setAttribute('aria-pressed',badge.textContent===label);
+     add('small',draftAward?'Awaiting catalogue release':hint,'',b);b.onclick=async()=>{try{if(UC.self)await UC.equip(null);save({title:label})}catch(e){alert(e.message)}};
    }
    closeButton();
  }
@@ -243,7 +270,7 @@
    const code=visitor?(settings.region||''):country().value;
    const flag=code?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):'🌐';
    locationLabel.textContent=flag+' '+(visitor?(Array.from(country().options).find(o=>o.value===code)?.text||'International'):(country().selectedOptions[0]?.text||'International'));
-   const publicTitle=visitor&&(categories.some(d=>settings.title===d.name+' Master'&&viewedSummary(d.id,data).finished===trees[d.id].length)||settings.title==='The One Who Remained Human'&&ucAllCategories.every(d=>viewedSummary(d.id,data).ratio===1));
+   const publicTitle=visitor&&(historicalTitle(settings.title,data,visitor.progress?.entries||{})||(window.ucAchievementRelease.flags.cataloguePublish&&(categories.some(d=>settings.title===d.name+' Master'&&viewedSummary(d.id,data).ratio===1)||settings.title==='The One Who Remained Human'&&ucAllCategories.every(d=>viewedSummary(d.id,data).ratio===1))));
    badge.textContent=visitor?(publicTitle?settings.title:'Ultimate Completionist'):(titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist');
    UC.name(playerName,m);const id=UC.playerID(m);playerIdLabel.hidden=!id;playerIdLabel.textContent=id?'Player ID · '+id:'';
    badge.style.color=m?.title?.color||'';
@@ -362,7 +389,7 @@
        if(item)add('button','Remove '+item.node.name,'',panel).onclick=()=>pick(null);
        if(!earned.length){
          add('small','Complete an achievement to unlock your first trophy.','',panel);
-         const view=add('button',window.ucFounderAccess?.()?'View achievements':'Achievements locked','',panel);view.disabled=!window.ucFounderAccess?.();view.onclick=()=>{panel.close();openChart()};
+         const view=add('button',(window.ucAchievementAccess?.()??window.ucFounderAccess?.())?'View achievements':'Achievements locked','',panel);view.disabled=!(window.ucAchievementAccess?.()??window.ucFounderAccess?.());view.onclick=()=>{panel.close();openChart()};
        }
        if(earned.some(x=>!slots.includes(x)))add('p',item?'Replace with':'Earned achievements','',panel);
        const list=add('div','','shelf',panel);
@@ -402,7 +429,7 @@
    const radar=add('div','','radar');
    add('h3','Domain mastery','',radar);
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-   const allowed=!visitor&&!!window.ucFounderAccess?.();
+   const allowed=!visitor&&!!(window.ucAchievementAccess?.()??window.ucFounderAccess?.());
    svg.setAttribute('viewBox','0 0 360 224');svg.setAttribute('aria-label',allowed?'Domain progress. Select a domain to see achievements.':'Domain progress');
    svg.innerHTML=[.2,.4,.6,.8,1].map(r=>'<polygon fill="none" stroke="#56565d" points="'+points(r)+'"/>').join('')+
      domains.map((x,i)=>'<path d="M180 113 L'+point(i,78).join(' ')+'" stroke="#484850"/>').join('')+

@@ -1,0 +1,2362 @@
+{
+  "domains": [
+    "mental",
+    "intellectual"
+  ],
+  "achievements": [
+    {
+      "id": "m-pi100",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Long-term recall",
+      "title": "Irrational",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "scroll",
+      "description": "A little piece of infinity.",
+      "requirement": "Recite the first 100 digits after the decimal point of pi, in order without error or aids.",
+      "verification": "Continuous unaided oral or written recall; verify the exact sequence against the fixed decimal expansion key.",
+      "origin": [
+        "R3.9"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -299,
+          -242
+        ],
+        "expanded": [
+          -897,
+          -726
+        ]
+      }
+    },
+    {
+      "id": "m-pi1000",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Long-term recall",
+      "title": "Beyond the Decimal",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-pi100",
+        "m-pi500"
+      ],
+      "icon": "scroll",
+      "description": "A thousand digits, one mind.",
+      "requirement": "Recite the first 1,000 digits after the decimal point of pi without error, in one uninterrupted attempt without aids.",
+      "verification": "Independent observer or uncut recording; compare exact sequence to a fixed published decimal expansion, including zeros.",
+      "origin": [
+        "R1.4"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -645,
+          -523
+        ],
+        "expanded": [
+          -1935,
+          -1569
+        ]
+      }
+    },
+    {
+      "id": "m-deck",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Ordered recall",
+      "title": "Mind Palace",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "cards",
+      "description": "Every card has its place.",
+      "requirement": "Memorise and accurately recall a freshly shuffled 52-card deck in order, within ten minutes of memorisation.",
+      "verification": "Independent shuffle, start/stop timer, then up to five minutes to reproduce the deck order from memory; exact suit and rank sequence, no notes, repeats or corrections after submission.",
+      "origin": [
+        "legacy"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -267,
+          -452
+        ],
+        "expanded": [
+          -801,
+          -1356
+        ]
+      }
+    },
+    {
+      "id": "m-deck120",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Speed memory",
+      "title": "Full Deck",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-deck",
+        "m-deck300"
+      ],
+      "icon": "cards",
+      "description": "Fifty-two in two.",
+      "requirement": "Memorise a freshly shuffled 52-card deck in under two minutes and recall it perfectly in order.",
+      "verification": "Independent shuffle, memorisation under 120 seconds, followed by up to five minutes to write or reconstruct the complete order; verify exact suit and rank sequence, no notes.",
+      "origin": [
+        "R1.12"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -147,
+          -817
+        ],
+        "expanded": [
+          -441,
+          -2451
+        ]
+      }
+    },
+    {
+      "id": "m-deck60",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Speed memory",
+      "title": "Memory Master",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-deck120"
+      ],
+      "icon": "cards",
+      "description": "A deck in the blink of a minute.",
+      "requirement": "Memorise a freshly shuffled 52-card deck in under one minute and recall it perfectly in order, in two independently proctored attempts.",
+      "verification": "Two newly shuffled decks on separate attempts; each memorised under 60 seconds with a five-minute recall window; verify exact suit and rank order with observer or official result. Catalogue threshold, not an official title.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -181,
+          -1004
+        ],
+        "expanded": [
+          -543,
+          -3012
+        ]
+      }
+    },
+    {
+      "id": "m-words",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Verbal recall",
+      "title": "Total Recall",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "book",
+      "description": "A list becomes a landscape.",
+      "requirement": "Memorise 30 randomly chosen concrete words in order in ten minutes, then reproduce all 30 without error.",
+      "verification": "Select 30 distinct common concrete nouns from a frozen word pool, in random order; study for up to ten minutes, then reproduce all in five minutes; record prompts, elapsed time and exact ordering.",
+      "origin": [
+        "legacy"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          119,
+          -664
+        ],
+        "expanded": [
+          357,
+          -1992
+        ]
+      }
+    },
+    {
+      "id": "m-digits",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Novel numerical recall",
+      "title": "Number Vault",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "scroll",
+      "description": "Make the unfamiliar unforgettable.",
+      "requirement": "Memorise 100 newly generated random decimal digits in five minutes and reproduce them in exact order.",
+      "verification": "Independent uniform random digit sequence, including leading zeros; five-minute memorisation, five-minute recall, exact 100 digits in order.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          344,
+          -581
+        ],
+        "expanded": [
+          1032,
+          -1743
+        ]
+      }
+    },
+    {
+      "id": "m-binary",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Pattern recall",
+      "title": "Binary Brain",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "chip",
+      "description": "Zeros and ones become a story.",
+      "requirement": "Memorise 100 freshly generated binary digits in five minutes and reproduce them in exact order.",
+      "verification": "Independent unbiased sequence of 100 bits; five minutes to memorise and five minutes to recall; all bits correct, no aids. Keep original IDs; no duplicate counting for a decimal test.",
+      "origin": [
+        "legacy"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          408,
+          -331
+        ],
+        "expanded": [
+          1224,
+          -993
+        ]
+      }
+    },
+    {
+      "id": "m-calendar",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Calendar calculation",
+      "title": "Human Calendar",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-calendar10"
+      ],
+      "icon": "calendar",
+      "description": "Any date, any weekday.",
+      "requirement": "Correctly name the weekday for 30 uniformly sampled valid Gregorian dates from 1900–2099 in ten minutes, mentally and without aids.",
+      "verification": "Observer draws 30 distinct dates uniformly within the stated range and checks with a Gregorian calendar; at least five leap-year dates must be sampled (redraw if needed). No notes, calculator or calendar; all answers in ten minutes.",
+      "origin": [
+        "R3.8"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          471,
+          231
+        ],
+        "expanded": [
+          1413,
+          693
+        ]
+      }
+    },
+    {
+      "id": "m-arithmetic",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Arithmetic",
+      "title": "Mental Maths",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "abacus",
+      "description": "No calculator necessary.",
+      "requirement": "Correctly multiply 20 randomly generated pairs of integers from 10–99 in five minutes mentally, without written working.",
+      "verification": "Independent uniform operand pairs; record answers only, with timer visible; 20/20.",
+      "origin": [
+        "legacy"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          181,
+          493
+        ],
+        "expanded": [
+          543,
+          1479
+        ]
+      }
+    },
+    {
+      "id": "m-bigmath",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Arithmetic",
+      "title": "The Human Calculator",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-arithmetic"
+      ],
+      "icon": "abacus",
+      "description": "Calculate beyond the ordinary.",
+      "requirement": "Correctly multiply ten independently random pairs of integers from 100–999 in ten minutes mentally, without written working.",
+      "verification": "Independently generated pairs, timed written answers only, 10/10; reject pre-seen questions.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          287,
+          779
+        ],
+        "expanded": [
+          861,
+          2337
+        ]
+      }
+    },
+    {
+      "id": "m-spatial",
+      "domain": "mental",
+      "skill": "Visualisation",
+      "discipline": "Spatial reasoning",
+      "title": "Mind's Eye",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-spatial-build"
+      ],
+      "icon": "cube",
+      "description": "Turn an object without touching it.",
+      "requirement": "Correctly identify at least 27 of 30 unseen 3-D mental-rotation matching tasks under a 30-minute limit, without handling models or rotating images.",
+      "verification": "An independently prepared, fixed, versioned set of matching problems with distractors and answer key; 27/30. Pilot and freeze the difficulty-matched bank before releasing verification.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -443,
+          282
+        ],
+        "expanded": [
+          -1329,
+          846
+        ]
+      }
+    },
+    {
+      "id": "i-countries",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Countries",
+      "title": "Cartographer",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-map50"
+      ],
+      "icon": "globe",
+      "description": "No country left behind.",
+      "requirement": "Identify all 195 countries on an unlabelled world map in one unaided pass, using the catalogue's fixed country list.",
+      "verification": "Use the frozen catalogue map and name key covering the 193 UN member states and two UN observer states, with microstate insets. One unaided pass, 195/195; alternative names defined in key.",
+      "origin": [
+        "R1.2"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -196,
+          -487
+        ],
+        "expanded": [
+          -588,
+          -1461
+        ]
+      }
+    },
+    {
+      "id": "i-flags",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Flags",
+      "title": "Flying Colours",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-flags50"
+      ],
+      "icon": "flag",
+      "description": "Know every flag.",
+      "requirement": "Identify the national flags of all 195 countries in one unaided pass.",
+      "verification": "Use the catalogue 193 UN member states plus two observer states name and flag key, versioned at release. Shuffle all 195; accept frozen alternate names; 195/195 unaided.",
+      "origin": [
+        "R3.10"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -70,
+          -520
+        ],
+        "expanded": [
+          -210,
+          -1560
+        ]
+      }
+    },
+    {
+      "id": "i-capitals",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Capitals",
+      "title": "Capital Knowledge",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-capitals50"
+      ],
+      "icon": "globe",
+      "description": "Every capital has a name.",
+      "requirement": "Name the capital of each of the catalogue's 195 countries without aids.",
+      "verification": "Shuffle the fixed 195-entry country list. Use a release-versioned answer key with documented multiple or disputed capital cases and accepted spellings; all correct, no aids.",
+      "origin": [
+        "R3.11"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          60,
+          -522
+        ],
+        "expanded": [
+          180,
+          -1566
+        ]
+      }
+    },
+    {
+      "id": "i-subdivisions",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Subdivisions",
+      "title": "World Atlas",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-countries"
+      ],
+      "icon": "globe",
+      "description": "The world within the world.",
+      "requirement": "Locate 500 first-level administrative subdivisions from a fixed international atlas set without hints.",
+      "verification": "Publish the dated 500-item first-level subdivision list, boundaries, small-region insets and alternate names, sampled across inhabited continents. Independently shuffled prompts and all 500 marked correctly without lookup.",
+      "origin": [
+        "legacy",
+        "adjusted"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          158,
+          -815
+        ],
+        "expanded": [
+          474,
+          -2445
+        ]
+      }
+    },
+    {
+      "id": "i-geography",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Convergence",
+      "title": "The Human Atlas",
+      "tier": "V",
+      "kind": "convergence",
+      "hidden": false,
+      "links": [
+        "i-countries",
+        "i-flags",
+        "i-capitals"
+      ],
+      "icon": "globe",
+      "description": "Map, flag, and capital as one.",
+      "requirement": "Correctly link all 195 entries on the catalogue country list to map location, flag and capital in one mixed, unaided session, within two hours.",
+      "verification": "Use a shuffled mix of visual flag prompts, map prompts and country-name prompts, with all three facts supplied for each entry; independently mark all associations against one frozen key. Pilot timing before enforcing.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          326,
+          -807
+        ],
+        "expanded": [
+          978,
+          -2421
+        ]
+      }
+    },
+    {
+      "id": "i-periodic",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Chemistry",
+      "title": "Periodic",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "flask",
+      "description": "All the elements in order.",
+      "requirement": "Recall all 118 elements by atomic number, with correct symbol and name, without aids.",
+      "verification": "Shuffle atomic numbers 1–118 and require correct official IUPAC element names and symbols; accept catalogued spelling variants (aluminium/aluminum, caesium/cesium); no aids.",
+      "origin": [
+        "R2.8"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          404,
+          -335
+        ],
+        "expanded": [
+          1212,
+          -1005
+        ]
+      }
+    },
+    {
+      "id": "i-physics",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Physics",
+      "title": "First Principles",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "flask",
+      "description": "Make the laws of nature work on paper.",
+      "requirement": "Pass a proctored general physics mastery examination covering mechanics, energy, waves, electricity and thermal physics at upper-secondary level.",
+      "verification": "Use an unseen officially released upper-secondary paper and its marking scheme, or a published equivalent full-length blueprint covering every listed area. Honour paper rules on calculator, data sheet and timing; independently mark at least 80%.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          460,
+          -252
+        ],
+        "expanded": [
+          1380,
+          -756
+        ]
+      }
+    },
+    {
+      "id": "i-science",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Scientific method",
+      "title": "The Investigator",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-physics",
+        "i-periodic"
+      ],
+      "icon": "flask",
+      "description": "Ask, test, and explain.",
+      "requirement": "Complete an original safe investigation with a testable hypothesis, controlled method, data, uncertainty analysis and evidence-based conclusion.",
+      "verification": "Submit a dated method, raw results, uncertainty/limitations and a replicable report. Educator independently scores hypothesis, controls, measurements, uncertainty and evidence-based conclusion, requiring all five; no human/animal experiments without appropriate approval.",
+      "origin": [
+        "legacy",
+        "adjusted"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          643,
+          -205
+        ],
+        "expanded": [
+          1929,
+          -615
+        ]
+      }
+    },
+    {
+      "id": "i-math",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Problem solving",
+      "title": "Problem Solver",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "abacus",
+      "description": "Find the answer, not the shortcut.",
+      "requirement": "Achieve at least 80% on an unseen standardised upper-secondary mathematics assessment covering algebra, geometry, functions and statistics.",
+      "verification": "Use a released or independently composed unseen upper-secondary paper with at least one substantive task in algebra, geometry, functions and statistics, with official/independent marking scheme and permitted aids. Score at least 80% overall, at least half the marks in each area.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          441,
+          285
+        ],
+        "expanded": [
+          1323,
+          855
+        ]
+      }
+    },
+    {
+      "id": "i-calculus",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Higher mathematics",
+      "title": "Beyond the Limit",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-math"
+      ],
+      "icon": "abacus",
+      "description": "Understand change itself.",
+      "requirement": "Pass an unseen introductory university calculus assessment covering differentiation, integration and applications at 80% or higher.",
+      "verification": "Independently proctored unseen introductory university calculus paper with derivatives, integrals and applications; permitted aids and duration follow paper specification; at least 80%, with no omitted topic.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          473,
+          482
+        ],
+        "expanded": [
+          1419,
+          1446
+        ]
+      }
+    },
+    {
+      "id": "i-proof",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Proof & logic",
+      "title": "Q.E.D.",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-math",
+        "i-proof-found"
+      ],
+      "icon": "book",
+      "description": "Show why it must be true.",
+      "requirement": "Construct valid proofs for five unseen problems spanning direct proof, contradiction, induction and elementary combinatorics.",
+      "verification": "Independent math assessor selects five unseen problems, spanning listed proof modes. Complete proofs required for all five; feedback identifies invalid steps. No solver aids or AI-generated proofs.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          355,
+          574
+        ],
+        "expanded": [
+          1065,
+          1722
+        ]
+      }
+    },
+    {
+      "id": "i-olympiad",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Competition",
+      "title": "Olympiad Mind",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-proof",
+        "i-calculus"
+      ],
+      "icon": "medal",
+      "description": "Solve what few can solve.",
+      "requirement": "On an unseen released International Mathematical Olympiad paper, obtain full credit for at least four of six problems under simulated official conditions.",
+      "verification": "Two separate 4.5-hour sessions, three problems per session, no electronic aids; competent assessor grades complete proofs against official solutions and seven-point criteria. Not an official medal or qualification.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          332,
+          965
+        ],
+        "expanded": [
+          996,
+          2895
+        ]
+      }
+    },
+    {
+      "id": "i-history",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "World history",
+      "title": "Timeline",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "book",
+      "description": "See the threads of history.",
+      "requirement": "Pass a fixed, broad world-history assessment covering major eras across all inhabited continents, including chronology and causal explanations.",
+      "verification": "Publish a balanced continent/era blueprint and source list. Independently mark an unseen written paper with chronology, primary-source interpretation and causal comparisons; at least 80%, with no region omitted.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -90,
+          517
+        ],
+        "expanded": [
+          -270,
+          1551
+        ]
+      }
+    },
+    {
+      "id": "i-literacy",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "Literature & analysis",
+      "title": "Between the Lines",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "book",
+      "description": "Read beyond the words.",
+      "requirement": "Produce a comparative analysis of two substantial works from different authors, using accurate textual evidence and a clear argument.",
+      "verification": "Original essay with a defensible argument, accurately cited quotations or passages from two works, contextual understanding, and comparison. Independent reviewer checks all four published rubric dimensions; disclose any permitted editorial assistance.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -201,
+          485
+        ],
+        "expanded": [
+          -603,
+          1455
+        ]
+      }
+    },
+    {
+      "id": "i-philosophy",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "Reasoning & ethics",
+      "title": "Think Again",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "book",
+      "description": "Examine the reasons beneath a belief.",
+      "requirement": "Construct and defend an argument on a philosophical question, fairly represent two objections and revise the conclusion where warranted.",
+      "verification": "Written argument, two steel-manned objections, reasoned replies and a revised or defended conclusion. Independent reader verifies logical consistency, evidence and faithful representation without judging worldview.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -326,
+          412
+        ],
+        "expanded": [
+          -978,
+          1236
+        ]
+      }
+    },
+    {
+      "id": "i-economics",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "Economics",
+      "title": "The Bigger Picture",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "coins",
+      "description": "Understand how systems exchange value.",
+      "requirement": "Pass an unseen general economics assessment covering markets, incentives, macroeconomic indicators and public policy trade-offs.",
+      "verification": "Unseen released upper-secondary economics assessment or frozen equivalent with case interpretation, diagrams/data and policy trade-offs. Independent published mark scheme and 80% threshold.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -408,
+          330
+        ],
+        "expanded": [
+          -1224,
+          990
+        ]
+      }
+    },
+    {
+      "id": "i-chess1000",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Chess",
+      "title": "The Strategist",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "chess",
+      "description": "See beyond the next move.",
+      "requirement": "Reach 1,000 online rapid chess rating on a pre-approved major platform.",
+      "verification": "Public Chess.com rapid or a pre-published equivalent platform-specific benchmark; historical peak and at least 30 rated rapid games. No engine, assistance, rating manipulation or provisional rating. Platform list and equivalence must be frozen.",
+      "origin": [
+        "R2.9"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -385,
+          16
+        ],
+        "expanded": [
+          -1155,
+          48
+        ]
+      }
+    },
+    {
+      "id": "i-chess1500",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Chess",
+      "title": "Tactician",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-chess1000"
+      ],
+      "icon": "chess",
+      "description": "Find the patterns that win.",
+      "requirement": "Reach 1,500 online rapid chess rating on the same approved platform scale.",
+      "verification": "Same approved scale as The Strategist; historical public peak and ≥50 rated rapid games, non-provisional and fair-play compliant. Not a FIDE equivalent.",
+      "origin": [
+        "R3.12"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -525,
+          21
+        ],
+        "expanded": [
+          -1575,
+          63
+        ]
+      }
+    },
+    {
+      "id": "i-otb",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Chess",
+      "title": "Over the Board",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-chess1000"
+      ],
+      "icon": "chess",
+      "description": "From screen to board.",
+      "requirement": "Complete an officially rated over-the-board chess event and establish a published standard/classical rating with FIDE or a recognized national federation.",
+      "verification": "Official event results and a published standard/classical rating profile, which may require multiple events; no guarantee after one event.",
+      "origin": [
+        "legacy"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -368,
+          113
+        ],
+        "expanded": [
+          -1104,
+          339
+        ]
+      }
+    },
+    {
+      "id": "i-fide2000",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Chess",
+      "title": "Mastermind",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-chess1500",
+        "i-otb",
+        "i-fide1600",
+        "i-chess1800"
+      ],
+      "icon": "chess",
+      "description": "Hold your own among serious players.",
+      "requirement": "Reach an official FIDE standard rating of 2,000 or more.",
+      "verification": "Official FIDE standard rating history showing 2000 or above. Rapid, blitz and online ratings are excluded.",
+      "origin": [
+        "R1.11"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -829,
+          34
+        ],
+        "expanded": [
+          -2487,
+          102
+        ]
+      }
+    },
+    {
+      "id": "i-gm",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Chess",
+      "title": "Grandmaster",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-fide2000"
+      ],
+      "icon": "crown",
+      "description": "The title speaks for itself.",
+      "requirement": "Be officially awarded the FIDE Grandmaster title.",
+      "verification": "FIDE player profile or official decision listing the unrestricted Grandmaster title (GM); not a rating estimate, online title or WGM.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -1019,
+          41
+        ],
+        "expanded": [
+          -3057,
+          123
+        ]
+      }
+    },
+    {
+      "id": "i-chessblind",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Chess",
+      "title": "Without a Board",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": true,
+      "links": [
+        "i-chess1500"
+      ],
+      "icon": "chess",
+      "description": "The whole board lives in your head.",
+      "requirement": "Complete a full legal blindfold chess game of at least 25 moves per side, without an illegal move, against a rated opponent who plays normally.",
+      "verification": "Uncut supervised game of at least 25 moves per side, no board view or board aids by participant; opponent announces moves using notation, normal rated strength, independent observer checks PGN legality and outcome. No minimum result.",
+      "origin": [
+        "legacy"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -674,
+          27
+        ],
+        "expanded": [
+          -2022,
+          81
+        ]
+      }
+    },
+    {
+      "id": "i-logic",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Logic puzzles",
+      "title": "Unravelled",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "chess",
+      "description": "Untangle the impossible.",
+      "requirement": "Solve five unseen, difficult deduction puzzles across at least three types, including a logic grid, Sudoku and nonogram, within a set session.",
+      "verification": "Five unseen puzzles spanning logic-grid, Sudoku and nonogram types selected from a published, difficulty-piloted pool. All five correct, 120 minutes, no external aid; preserve puzzle IDs and solutions.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          -461,
+          -251
+        ],
+        "expanded": [
+          -1383,
+          -753
+        ]
+      }
+    },
+    {
+      "id": "i-astronomy",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Astronomy",
+      "title": "Star Chart",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-celestial"
+      ],
+      "icon": "star",
+      "description": "Learn the sky.",
+      "requirement": "Identify all 88 IAU constellations from unlabeled charts showing their stars and standardized region outlines without aids.",
+      "verification": "Freeze the chart set, orientation variations and accepted English/Latin names before use; 88/88 against the key. IAU defines regions, not a single official stick figure.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          521,
+          -62
+        ],
+        "expanded": [
+          1563,
+          -186
+        ]
+      }
+    },
+    {
+      "id": "i-biology",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Biology",
+      "title": "Life's Blueprint",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "leaf",
+      "description": "Understand the patterns of life.",
+      "requirement": "Pass an unseen upper-secondary biology assessment covering cells, genetics, ecology, evolution and human systems.",
+      "verification": "Use an unseen released upper-secondary paper or frozen equivalent covering cells, genetics, ecology, evolution and human systems; official/independent marking scheme; ≥80% overall with every topic attempted.",
+      "origin": [
+        "new"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          524,
+          39
+        ],
+        "expanded": [
+          1572,
+          117
+        ]
+      }
+    },
+    {
+      "id": "m-pi500",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Long-term recall",
+      "title": "Half a Thousand",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-pi100"
+      ],
+      "icon": "scroll",
+      "description": "A substantial bridge between a hundred digits and a thousand.",
+      "requirement": "Recite the first 500 digits after the decimal point of pi in order without errors or aids.",
+      "verification": "Uncut oral or written recall, exact published expansion key; one attempt.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "m-deck300",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Speed memory",
+      "title": "Five Minutes of Memory",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-deck"
+      ],
+      "icon": "cards",
+      "description": "Earn a tangible speed-memory milestone before the elite two-minute target.",
+      "requirement": "Memorise a freshly shuffled 52-card deck in under five minutes and recall the full order perfectly.",
+      "verification": "Independent deck shuffle and timer; five minutes for recall, no aids, exact rank and suit.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "m-names",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Associative recall",
+      "title": "Never Forget a Face",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "faces",
+      "description": "Remember people by associating names with unfamiliar faces.",
+      "requirement": "Study 20 distinct fictional or consented face–name pairs for five minutes and correctly recall at least 18 names from the shuffled faces ten minutes later.",
+      "verification": "Use a frozen, age-neutral set of consented/synthetic portraits and unique names; no aids or notes during interval; observer checks answers.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "m-delayed",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Delayed recall",
+      "title": "Long Game",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "book",
+      "description": "Recall survives beyond the immediate practice session.",
+      "requirement": "Study a new 40-item list of concrete nouns for 15 minutes; recall at least 36 distinct items after 24 hours, without reviewing or recording the list in between.",
+      "verification": "Independent observer records study prompts and delayed attempt, participant attests to no review; order not required; at least 36 distinct matches.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "m-calendar10",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Calendar calculation",
+      "title": "Daykeeper",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "calendar",
+      "description": "An accessible yet useful first calendar-calculation win.",
+      "requirement": "Correctly give the weekday for ten independently selected dates within a single declared Gregorian year, unaided in three minutes.",
+      "verification": "Observer chooses distinct dates spanning at least six months after the year is fixed; check all ten using a Gregorian calendar.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "m-estimate",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Estimation",
+      "title": "Order of Magnitude",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "abacus",
+      "description": "Make reliable rough estimates before reaching for a calculator.",
+      "requirement": "Correctly estimate at least 8 of 10 fresh quantitative real-world problems within a pre-declared factor of two, giving sound assumptions and units for every answer.",
+      "verification": "Freeze questions, data ranges and acceptable exact answers; independent reviewer checks arithmetic and assumptions; no calculator or lookup.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "m-spatial-build",
+      "domain": "mental",
+      "skill": "Visualisation",
+      "discipline": "Spatial reasoning",
+      "title": "Mindcraft",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "cube",
+      "description": "Reconstruct a three-dimensional object from views.",
+      "requirement": "Reconstruct six unseen arrangements of 5–10 unit cubes using top, front and side views with a unique solution, in 25 minutes.",
+      "verification": "Observer picks a frozen puzzle set with verified unique solutions; physical cubes allowed only for construction; all six correct.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "m-digits60",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Novel numerical recall",
+      "title": "Minute to Remember",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-digits"
+      ],
+      "icon": "clock",
+      "description": "High-speed numeric encoding that transfers to fresh input.",
+      "requirement": "Memorise 60 freshly generated random decimal digits in 60 seconds, then recall all 60 exactly in order within three minutes.",
+      "verification": "Independent uniform random sequence with leading zero allowed; unaided timed recall, exact check.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "m-deck30",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Speed memory",
+      "title": "Blink and You Miss It",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": true,
+      "links": [
+        "m-deck60"
+      ],
+      "icon": "stopwatch",
+      "description": "An optional hidden breakthrough in elite memorisation.",
+      "requirement": "Memorise a fresh standard 52-card deck in under 30 seconds and reproduce its exact order, twice with different decks.",
+      "verification": "Observer or official results; five-minute recall per attempt; independently shuffled decks, no aids. Catalogue benchmark, not an official record.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-map50",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Countries",
+      "title": "World in Your Hands",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "globe",
+      "description": "A useful first geography milestone before all countries.",
+      "requirement": "Locate 50 countries on an unlabelled map, drawn from a fixed 75-country starter list spanning six inhabited continents.",
+      "verification": "Independent random sample without replacement, no hints; all 50 correct; publish list/map key and microstate handling.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-flags50",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Flags",
+      "title": "Standard Bearer",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "flag",
+      "description": "Recognise a meaningful set of flags before memorising every nation.",
+      "requirement": "Identify 50 randomly selected national flags from a fixed list of 75 countries spanning six inhabited continents.",
+      "verification": "Independent shuffle, score 50/50 without aids against frozen flag/name key.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-capitals50",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Capitals",
+      "title": "Capital City",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "globe",
+      "description": "Build practical recall across multiple regions.",
+      "requirement": "Name the capitals of 50 independently sampled countries from the same frozen 75-country starter set.",
+      "verification": "All 50 correct without lookup; alternate names and multiple capitals defined by versioned key.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-chemistry",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Chemistry",
+      "title": "Elemental Understanding",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-periodic"
+      ],
+      "icon": "flask",
+      "description": "Knowing elemental names is not the same as understanding chemical change.",
+      "requirement": "Score at least 80% on an unseen upper-secondary chemistry assessment spanning atomic structure, bonding, stoichiometry, reactions and chemical energetics.",
+      "verification": "Released official or blueprint-equivalent full-length paper, independent marks, allowed aids according to paper; attempt all listed topics.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-data",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Statistics",
+      "title": "Beyond the Average",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-math"
+      ],
+      "icon": "histogram",
+      "description": "Use data responsibly to answer a real question.",
+      "requirement": "Analyse a real or frozen public dataset, choosing a sound summary, visualisation, variability measure and confidence interval or justified alternative, then explain limitations.",
+      "verification": "Submit reproducible calculations, dataset citation and report; independent assessor checks data handling, appropriate methods, interpretation and limitations against a fixed rubric.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-proof-found",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Proof & logic",
+      "title": "Explain Yourself",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "scroll",
+      "description": "Construct proof rather than memorise formulas.",
+      "requirement": "Write independently valid proofs for three fresh elementary statements using direct argument, contradiction and induction.",
+      "verification": "Proctor chooses from a frozen unseen problem set; mathematics assessor verifies each logically complete proof.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-linguistic",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Linguistic puzzles",
+      "title": "Cipher of Languages",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "scroll",
+      "description": "Decode unfamiliar writing and grammar through evidence, not prior fluency.",
+      "requirement": "Solve two unseen official Linguistics Olympiad problems of distinct types within 150 minutes, earning at least 75% of each official score where available.",
+      "verification": "Use released national/IOL problems and marking keys, independent observer verifies freshness. If no official scoring is available, choose another published task.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-iol",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Linguistic puzzles",
+      "title": "Rosetta Mind",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-linguistic"
+      ],
+      "icon": "medal",
+      "description": "Apply reasoning to several unfamiliar language systems under competition conditions.",
+      "requirement": "Score at least 70% on an unseen complete released International Linguistics Olympiad individual problem set under its published time and resource limits.",
+      "verification": "Independent qualified marker uses official scoring information; no dictionaries, solver or AI aid beyond official rules. Simulated result, not an olympiad award.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-media",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "Source evaluation",
+      "title": "Source of Truth",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "book",
+      "description": "Know how to distinguish a claim from its evidence.",
+      "requirement": "Trace five new factual claims to reliable primary evidence, identify an unsupported or misleading claim among them and document limitations.",
+      "verification": "Independent evaluator provides a frozen mixed claim set, checks provenance, accurate interpretation and uncertainty; all five addressed with no fabricated citations.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-map-inference",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Spatial inference",
+      "title": "Where in the World",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-countries"
+      ],
+      "icon": "compass",
+      "description": "Apply geography knowledge to unfamiliar visual clues rather than recognition drills.",
+      "requirement": "Locate ten independently chosen, previously unseen geolocated street or landscape images to the correct country and within 200 km on at least eight, explaining publicly visible clues.",
+      "verification": "Fixed international image set with verified coordinates and lawful access; no web search, moving viewpoint or map clue lookup beyond blank world map; observer checks distance and reasoning.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-fide1600",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Chess",
+      "title": "Tournament Tested",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-otb"
+      ],
+      "icon": "chess",
+      "description": "A real classical-rating milestone below expert level.",
+      "requirement": "Reach an official FIDE standard rating of at least 1600.",
+      "verification": "Published FIDE standard rating history; rapid, blitz and online ratings excluded.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-chess1800",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Chess",
+      "title": "Endgame Authority",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-chess1500"
+      ],
+      "icon": "chess",
+      "description": "A meaningful online progression milestone after 1500.",
+      "requirement": "Reach 1800 on the same approved online rapid rating scale as Tactician.",
+      "verification": "Public rating history, at least 75 rated rapid games, non-provisional and fair-play compliant; no engine assistance.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-scrabble",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Word strategy",
+      "title": "Wordsmith at the Board",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "book",
+      "description": "Develop strategic vocabulary through an actual match rather than a word-list streak.",
+      "requirement": "Complete a sanctioned rated Scrabble tournament and earn a published rating, playing at least six completed rated games.",
+      "verification": "Official event results and player rating record from recognized national association; use event wordlist/rules, no electronic aid.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-scrabble-expert",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Word strategy",
+      "title": "Lexicon Champion",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-scrabble"
+      ],
+      "icon": "crown",
+      "description": "Build competitive expertise beyond participation.",
+      "requirement": "Achieve a published rating of at least 1600 on WESPA English-language international rating scale, with at least 30 official rated games.",
+      "verification": "Official WESPA player rating history and game count; only the declared international rating scale counts; threshold is a catalogue benchmark, not a title.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-celestial",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Astronomy",
+      "title": "The Night Reader",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "telescope",
+      "description": "Use knowledge of the visible sky in an authentic observation.",
+      "requirement": "Identify 12 constellations and eight named stars in real sky observations over at least two nights, without a live-identification app.",
+      "verification": "Observer or dated annotated sky sketch/photo records; verify against a dated sky chart afterwards. Use lawful safe viewing and avoid dangerous sun observations.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "i-math-olympiad-hidden",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Competition",
+      "title": "Perfect Proof",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": true,
+      "links": [
+        "i-olympiad"
+      ],
+      "icon": "star",
+      "description": "A hidden exceptional proof accomplishment beyond the four-problem milestone.",
+      "requirement": "Obtain full marks on all six problems of a fresh released International Mathematical Olympiad paper under simulated official conditions.",
+      "verification": "Two 4.5-hour sessions; independent qualified marking against full solutions; 42/42, no electronics; not an official IMO medal.",
+      "origin": [
+        "overnight-proposal"
+      ],
+      "status": "draft",
+      "counts": true,
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "audit": [
+    {
+      "id": "m-pi100",
+      "action": "refine",
+      "reason": "Calibration Keep; distinguish decimal digits from integer digit."
+    },
+    {
+      "id": "m-pi1000",
+      "action": "refine",
+      "reason": "Calibration Keep; consistent counting and explicit no restart."
+    },
+    {
+      "id": "m-deck",
+      "action": "refine",
+      "reason": "Progressive memorisation has an objective protocol; distinguish memorisation from recall."
+    },
+    {
+      "id": "m-deck120",
+      "action": "refine",
+      "reason": "Calibration Keep; align deck procedures."
+    },
+    {
+      "id": "m-deck60",
+      "action": "refine",
+      "reason": "Repeat on fresh deck to distinguish mastery from lucky performance."
+    },
+    {
+      "id": "m-words",
+      "action": "refine",
+      "reason": "Recall should use reproducible corpus and word difficulty."
+    },
+    {
+      "id": "m-digits",
+      "action": "refine",
+      "reason": "Prevent favourable sequence selection."
+    },
+    {
+      "id": "m-binary",
+      "action": "refine",
+      "reason": "Binary coding is distinct from decimal mnemonic recall and retained with exact protocol."
+    },
+    {
+      "id": "m-calendar",
+      "action": "refine",
+      "reason": "Calibration Keep; uniform dates and leap-year coverage."
+    },
+    {
+      "id": "m-arithmetic",
+      "action": "refine",
+      "reason": "Specify operand range and exact correctness."
+    },
+    {
+      "id": "m-bigmath",
+      "action": "refine",
+      "reason": "Progression from 2-digit multiplication; prevent cherry-picking easy operand pairs."
+    },
+    {
+      "id": "m-spatial",
+      "action": "refine",
+      "reason": "Unfrozen test bank is a release blocker; make rubric explicit."
+    },
+    {
+      "id": "i-countries",
+      "action": "refine",
+      "reason": "Use reproducible UN scope and avoid political recognition claims."
+    },
+    {
+      "id": "i-flags",
+      "action": "refine",
+      "reason": "Calibration Keep; explicit geographic list."
+    },
+    {
+      "id": "i-capitals",
+      "action": "refine",
+      "reason": "Calibration Keep; account for official multiple capital cases."
+    },
+    {
+      "id": "i-subdivisions",
+      "action": "refine",
+      "reason": "Freeze representative sampling and map resolution rather than political assertion."
+    },
+    {
+      "id": "i-geography",
+      "action": "refine",
+      "reason": "Integrated transfer is harder but otherwise repeats three existing thresholds; distinguish mixed recall with time budget and association requirement."
+    },
+    {
+      "id": "i-periodic",
+      "action": "refine",
+      "reason": "Calibration Keep; official periodic table rather than mutable third-party list."
+    },
+    {
+      "id": "i-physics",
+      "action": "refine",
+      "reason": "Define measurable assessment conditions; do not claim a universal qualification."
+    },
+    {
+      "id": "i-science",
+      "action": "refine",
+      "reason": "Distinct original work; align safe fair-test and reproducibility standard."
+    },
+    {
+      "id": "i-math",
+      "action": "refine",
+      "reason": "Require independent transfer across four listed content areas."
+    },
+    {
+      "id": "i-calculus",
+      "action": "refine",
+      "reason": "University introductory standard must cover both techniques and applications."
+    },
+    {
+      "id": "i-proof",
+      "action": "refine",
+      "reason": "Proof check must not reward merely giving answers."
+    },
+    {
+      "id": "i-olympiad",
+      "action": "refine",
+      "reason": "Clarify actual IMO duration and marks without claiming official medal."
+    },
+    {
+      "id": "i-history",
+      "action": "refine",
+      "reason": "Global historical causation not trivia; use dated blueprint."
+    },
+    {
+      "id": "i-literacy",
+      "action": "refine",
+      "reason": "Require named evidence and complete comparison."
+    },
+    {
+      "id": "i-philosophy",
+      "action": "refine",
+      "reason": "Measure counterargument and revision not agreement with examiner."
+    },
+    {
+      "id": "i-economics",
+      "action": "refine",
+      "reason": "Require applied analysis in addition to vocabulary recall."
+    },
+    {
+      "id": "i-chess1000",
+      "action": "refine",
+      "reason": "Calibration Keep; distinguish platform-specific rating and fair play."
+    },
+    {
+      "id": "i-chess1500",
+      "action": "refine",
+      "reason": "Calibration Keep; consistent scale with prior achievement."
+    },
+    {
+      "id": "i-otb",
+      "action": "refine",
+      "reason": "Meaningful independent competition milestone; distinguish standard rating."
+    },
+    {
+      "id": "i-fide2000",
+      "action": "refine",
+      "reason": "Keep stated FIDE threshold; no online conversion."
+    },
+    {
+      "id": "i-gm",
+      "action": "refine",
+      "reason": "Official title independent of route or unofficial rating."
+    },
+    {
+      "id": "i-chessblind",
+      "action": "refine",
+      "reason": "25-move minimum reproducible and independent legal checks."
+    },
+    {
+      "id": "i-logic",
+      "action": "refine",
+      "reason": "Use fixed published challenge sets with fresh variants rather than arbitrary difficulty."
+    },
+    {
+      "id": "i-astronomy",
+      "action": "refine",
+      "reason": "IAU constellations are regions rather than an official stick-figure system; define supplied charts."
+    },
+    {
+      "id": "i-biology",
+      "action": "refine",
+      "reason": "Cover all five topics, documented standard and marking."
+    },
+    {
+      "id": "m-pi500",
+      "action": "add",
+      "reason": "A substantial bridge between a hundred digits and a thousand."
+    },
+    {
+      "id": "m-deck300",
+      "action": "add",
+      "reason": "Earn a tangible speed-memory milestone before the elite two-minute target."
+    },
+    {
+      "id": "m-names",
+      "action": "add",
+      "reason": "Remember people by associating names with unfamiliar faces."
+    },
+    {
+      "id": "m-delayed",
+      "action": "add",
+      "reason": "Recall survives beyond the immediate practice session."
+    },
+    {
+      "id": "m-calendar10",
+      "action": "add",
+      "reason": "An accessible yet useful first calendar-calculation win."
+    },
+    {
+      "id": "m-estimate",
+      "action": "add",
+      "reason": "Make reliable rough estimates before reaching for a calculator."
+    },
+    {
+      "id": "m-spatial-build",
+      "action": "add",
+      "reason": "Reconstruct a three-dimensional object from views."
+    },
+    {
+      "id": "m-digits60",
+      "action": "add",
+      "reason": "High-speed numeric encoding that transfers to fresh input."
+    },
+    {
+      "id": "m-deck30",
+      "action": "add",
+      "reason": "An optional hidden breakthrough in elite memorisation."
+    },
+    {
+      "id": "i-map50",
+      "action": "add",
+      "reason": "A useful first geography milestone before all countries."
+    },
+    {
+      "id": "i-flags50",
+      "action": "add",
+      "reason": "Recognise a meaningful set of flags before memorising every nation."
+    },
+    {
+      "id": "i-capitals50",
+      "action": "add",
+      "reason": "Build practical recall across multiple regions."
+    },
+    {
+      "id": "i-chemistry",
+      "action": "add",
+      "reason": "Knowing elemental names is not the same as understanding chemical change."
+    },
+    {
+      "id": "i-data",
+      "action": "add",
+      "reason": "Use data responsibly to answer a real question."
+    },
+    {
+      "id": "i-proof-found",
+      "action": "add",
+      "reason": "Construct proof rather than memorise formulas."
+    },
+    {
+      "id": "i-linguistic",
+      "action": "add",
+      "reason": "Decode unfamiliar writing and grammar through evidence, not prior fluency."
+    },
+    {
+      "id": "i-iol",
+      "action": "add",
+      "reason": "Apply reasoning to several unfamiliar language systems under competition conditions."
+    },
+    {
+      "id": "i-media",
+      "action": "add",
+      "reason": "Know how to distinguish a claim from its evidence."
+    },
+    {
+      "id": "i-map-inference",
+      "action": "add",
+      "reason": "Apply geography knowledge to unfamiliar visual clues rather than recognition drills."
+    },
+    {
+      "id": "i-fide1600",
+      "action": "add",
+      "reason": "A real classical-rating milestone below expert level."
+    },
+    {
+      "id": "i-chess1800",
+      "action": "add",
+      "reason": "A meaningful online progression milestone after 1500."
+    },
+    {
+      "id": "i-scrabble",
+      "action": "add",
+      "reason": "Develop strategic vocabulary through an actual match rather than a word-list streak."
+    },
+    {
+      "id": "i-scrabble-expert",
+      "action": "add",
+      "reason": "Build competitive expertise beyond participation."
+    },
+    {
+      "id": "i-celestial",
+      "action": "add",
+      "reason": "Use knowledge of the visible sky in an authentic observation."
+    },
+    {
+      "id": "i-math-olympiad-hidden",
+      "action": "add",
+      "reason": "A hidden exceptional proof accomplishment beyond the four-problem milestone."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.un.org/en/about-us/member-states",
+      "appliesTo": [
+        "i-countries",
+        "i-map50",
+        "i-flags",
+        "i-capitals",
+        "i-geography"
+      ],
+      "notes": "193 member-state list; combine with observer-state source to define a dated catalogue scope, not a political assertion."
+    },
+    {
+      "url": "https://www.un.org/en/about-us/non-member-states",
+      "appliesTo": [
+        "i-countries",
+        "i-flags",
+        "i-capitals",
+        "i-geography"
+      ],
+      "notes": "Permanent observer states Holy See and Palestine."
+    },
+    {
+      "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+      "appliesTo": [
+        "i-periodic",
+        "i-chemistry"
+      ],
+      "notes": "Official table basis for element names and symbols, not an official mastery rating."
+    },
+    {
+      "url": "https://www.imo-official.org/about/",
+      "appliesTo": [
+        "i-olympiad",
+        "i-math-olympiad-hidden"
+      ],
+      "notes": "Official contest format: six tasks, seven points per task, two 4.5-hour days. Simulations must not claim official awards."
+    },
+    {
+      "url": "https://www.imo-official.org/regulations/",
+      "appliesTo": [
+        "i-olympiad",
+        "i-math-olympiad-hidden"
+      ],
+      "notes": "Competition conditions including time and independent work."
+    },
+    {
+      "url": "https://handbook.fide.com/chapter/B022024",
+      "appliesTo": [
+        "i-otb",
+        "i-fide1600",
+        "i-fide2000"
+      ],
+      "notes": "Official rating definitions and rating period; catalogue cutoffs are proposed proficiency milestones."
+    },
+    {
+      "url": "https://handbook.fide.com/",
+      "appliesTo": [
+        "i-gm"
+      ],
+      "notes": "Use official title decision/profile rather than assuming rating confers title."
+    },
+    {
+      "url": "https://ioling.org/",
+      "appliesTo": [
+        "i-linguistic",
+        "i-iol"
+      ],
+      "notes": "Official past problems and olympiad context; catalogue simulated marks not official awards."
+    },
+    {
+      "url": "https://worldpuzzle.org/wp-content/uploads/2026/10/WPC2026_IB_Final.pdf",
+      "appliesTo": [
+        "i-logic",
+        "m-spatial",
+        "m-spatial-build"
+      ],
+      "notes": "Official competition booklet illustrates reproducible puzzle rules. Freeze chosen comparable sets separately."
+    },
+    {
+      "url": "https://www.iau.org/IAU/Astronomy-FAQs/Constellations.aspx",
+      "appliesTo": [
+        "i-astronomy",
+        "i-celestial"
+      ],
+      "notes": "88 official sky regions; catalogue charts must freeze region outlines and names; no official stick-figure standard."
+    },
+    {
+      "url": "https://wespa.org/",
+      "appliesTo": [
+        "i-scrabble",
+        "i-scrabble-expert"
+      ],
+      "notes": "International English-language Scrabble rating records and competition rules; proposed 1600 threshold not a formal title."
+    },
+    {
+      "url": "https://www.ioling.org/faq/",
+      "appliesTo": [
+        "i-linguistic",
+        "i-iol"
+      ],
+      "notes": "Official individual contest guidance and difference between answers and justified solutions; sample selection/scoring availability must be checked."
+    }
+  ]
+}

@@ -149,6 +149,10 @@
     return connecting;
   }
   async function initializeConnection(){
+    if(!window.ucAchievementRelease?.canConnect(window.location)){
+      show('Preview - offline','Review build: account connection and production sync are disabled outside the live site.');
+      return;
+    }
     if(client){await UC.session(client,user);return;}
     if(!loading)loading=new Promise((resolve,reject)=>{
       const script=document.createElement('script');
