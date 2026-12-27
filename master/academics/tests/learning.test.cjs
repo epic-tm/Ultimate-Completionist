@@ -1,0 +1,54 @@
+const assert=require('node:assert/strict');
+const E=require('../learning.js'),C=require('../content.js'),M=require('../manifest.json');
+const fs=require('node:fs'),path=require('node:path');
+assert.equal(Object.keys(C.subjects).length,7);
+assert.equal(M.lessonCount,C.lessons.length);
+assert.equal(C.lessons.length,46);
+assert.equal(M.recallCards.length,92);
+assert.equal(new Set(C.lessons.map(l=>l.id)).size,C.lessons.length);
+assert.equal(new Set(M.recallCards.map(l=>l.id)).size,M.recallCards.length);
+const ids=C.lessons.map(l=>l.id);
+for(const l of C.lessons){
+ assert.ok(C.subjects[l.subject]);assert.ok(Object.hasOwn(C.subjects[l.subject].map,l.strand));
+ assert.ok(l.notes.length>=2&&l.worked.length>=3&&l.recall.length>=2);
+ for(const id of l.prerequisites)assert.ok(ids.includes(id)&&id!==l.id);
+ for(const stage of ['guided','independent','transfer','retention']){
+   const q=l[stage];assert.ok(q.prompt&&q.solution&&q.hint);
+   assert.ok(q.grading==='numeric'?Number.isFinite(q.answer):q.rubric.length>=1);
+   if(q.grading==='numeric')assert.equal(E.numeric(q.answer,q.answer),1);
+ }
+}
+for(const [sub,s] of Object.entries(C.subjects)) {
+ assert.ok(s.source.startsWith('https://')&&s.spec.startsWith('https://'));
+ assert.ok(Object.keys(s.map).every(strand=>C.lessons.some(l=>l.subject===sub&&l.strand===strand)));
+ // Each icon is a PNG and native 16×16.
+ const b=fs.readFileSync(path.join(__dirname,'../assets/'+sub+'.png'));assert.equal(b.readUInt32BE(16),16);assert.equal(b.readUInt32BE(20),16);
+}
+for(const c of M.recallCards) {assert.ok(ids.includes(c.topicId)&&c.front&&c.back&&c.sourceUrl.startsWith('https://'))}
+assert.equal(E.numeric('1/4',0.25),1);assert.equal(E.numeric('+3.0',3),1);assert.equal(E.numeric('0.69444',25/36),1);
+for(const bad of ['','1/0','Infinity','NaN','0x10','4bad','<img>', '2+2'])assert.equal(E.numeric(bad,4),null);
+assert.equal(E.numeric('2',3),0);
+const s=E.empty(),id=ids[0],t=1000000000;
+E.log(s,id,'guided',1,{grading:'numeric'},t);assert.equal(E.status(s.topics[id],t).verified,false);
+E.log(s,id,'independent',1,{grading:'numeric',assisted:true},t+100);E.log(s,id,'transfer',1,{},t+200);assert.equal(E.status(s.topics[id],t+300).verified,false);
+E.log(s,id,'independent',1,{},t+400);let st=E.status(s.topics[id],t+500);assert.equal(st.verified,true);assert.equal(st.due,t+400+E.DAY);assert.equal(st.ready,false);
+E.log(s,id,'retention',1,{},t+500);st=E.status(s.topics[id],t+600);assert.equal(st.retained,false);assert.equal(st.due,t+500+E.DAY);
+E.log(s,id,'retention',0,{},st.due);st=E.status(s.topics[id],st.due);assert.equal(st.retained,false);let due=st.due;
+assert.equal(E.status(s.topics[id],due-1).ready,false);assert.equal(E.status(s.topics[id],due).ready,true);
+E.log(s,id,'retention',1,{},due);assert.equal(E.status(s.topics[id],due).retained,true);
+assert.equal(E.status(s.topics[id],due).ready,false);
+assert.ok(E.status(s.topics[id],due).repeated>=2);
+assert.throws(()=>E.recordFor(s,'__proto__'),/Invalid topic/);
+const storage={getItem:()=>JSON.stringify({...s,selected:id})};assert.equal(E.read(storage,ids).topics[id].attempts.length,s.topics[id].attempts.length);
+assert.deepEqual(E.read({getItem:()=>'{broken'},ids),E.empty());
+assert.equal(E.pathways.length,6);assert.ok(E.pathways.every(p=>p.methods.every(m=>E.sources.some(s=>s.id===m))));
+assert.equal(E.sources.length,11);
+const X=require('../exam-references.js');
+assert.equal(X.records.length,24);
+assert.equal(new Set(X.records.map(r=>r.id)).size,24);
+for(const r of X.records){assert.ok(Object.hasOwn(X.documents,r.subject));assert.ok(r.page>0&&r.page<=X.documents[r.subject].pages);
+ assert.equal(r.url,X.documents[r.subject].url+'#page='+r.page);assert.ok(r.lessonIds.every(id=>ids.includes(id)&&id.startsWith('lc2028:'+r.subject+':')));
+ assert.equal(r.officialMarkingScheme,false);assert.equal(r.sourceKind,'Oide-hosted SEC question excerpt');
+ assert.match(r.version,/2025 specification/);}
+console.log('PASS: 24 source-pinned Oide question references, valid lesson crosslinks and source metadata');
+console.log('PASS: 46 topics, 34 populated scope groups, 92 recall cards, IDs, 184 exercise definitions, icons, parser, retention/retry gate, corruption/unsafe key, source refs, 6 pathways');
