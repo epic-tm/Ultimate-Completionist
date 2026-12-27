@@ -88,13 +88,13 @@
 
 /* UC card: one renderer, one layout, one bevel, all three contexts.
    A stepped black rim and graphite inset on the original UC palette. */
-.ucCardFace,#detail{--card-title:#ffe052;--card-edge:#535354}
+.ucCardFace,#detail{--card-title:#ffe052;--card-edge:#656568}
 .ucCardFace[data-frame="goal"],#detail[data-frame="goal"]{--card-title:#77dfcb}
 .ucCardFace[data-frame="challenge"],#detail[data-frame="challenge"]{--card-title:#ef84ff}
 .ucCardFace.done,#detail.done{--card-title:#ffdc62;--card-edge:#b78a39}
 .node.expanded.ucCardFace,.ucTooltip,.listItem.ucCardFace{
  box-sizing:border-box;border:0;border-radius:0;background:#222;
- box-shadow:inset 0 0 0 3px #090909,inset 0 0 0 6px var(--card-edge),inset 0 0 0 8px #2c2c2e;
+ box-shadow:inset 0 0 0 3px #090909,inset 0 0 0 7px var(--card-edge),inset 0 0 0 9px #303033;
  color:#fff;text-shadow:none;display:grid;grid-template-columns:48px minmax(0,1fr);
  grid-template-rows:auto;gap:12px;padding:14px 16px;align-items:center;justify-items:stretch;text-align:left;
  clip-path:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 8px),calc(100% - 2px) calc(100% - 8px),calc(100% - 2px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 6px),0 calc(100% - 6px),0 6px,4px 6px,4px 2px,8px 2px);
@@ -102,7 +102,7 @@
 .node.expanded.ucCardFace{width:336px;min-height:80px;height:auto;overflow:visible;position:absolute;align-content:center;z-index:3}
 .ucCardFace .ucCardIcon{grid-column:1;grid-row:1;align-self:center;justify-self:center;display:grid;place-items:center;width:48px;height:48px;position:static;transform:none;padding:0;line-height:48px}
 .ucCardIcon .ucItemSprite,.ucCardIcon .secretIcon{width:48px!important;height:48px!important;image-rendering:pixelated;filter:none!important;grid-area:1/1;align-self:center;justify-self:center}
-.ucCardFace .ucCardCopy{grid-column:2;grid-row:1;display:grid;gap:3px;min-width:0;position:static;transform:none;white-space:normal;text-shadow:none}
+.ucCardFace .ucCardCopy{grid-column:2;grid-row:1;display:grid;gap:3px;min-width:0;width:100%;max-width:100%;position:static;transform:none;white-space:normal;text-shadow:none}
 .ucCardFace .nodeName,.ucCardFace .nodeDescription{
  position:static;transform:none;width:auto;max-width:100%;margin:0;padding:0;
  background:transparent;border:0;white-space:normal;overflow-wrap:anywhere;overflow:visible;display:block;
