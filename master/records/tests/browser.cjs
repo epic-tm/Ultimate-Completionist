@@ -49,8 +49,9 @@ const server=spawn('python3',['tools/serve-master-review.py','--port','8697'],{s
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   const suffix=viewport.width<500?'mobile':'desktop';
   const page=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500,acceptDownloads:true,reducedMotion:'reduce',bypassCSP:process.env.UC_RECORDS_AUDIT_BYPASS_CSP==='1'});
-  const errors=[],external=[],consoleErrors=[];
-  page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text())});
+  const errors=[],external=[],consoleErrors=[],failedResponses=[];
+  page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')consoleErrors.push({text:m.text(),location:m.location()})});
+  page.on('response',r=>{if(r.status()>=400)failedResponses.push({status:r.status(),url:r.url()})});
   page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:8697/')&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))external.push(r.url())});
   await page.addInitScript(seed=>{
    for(const [k,v] of Object.entries(seed))localStorage.setItem(k,v);
@@ -87,7 +88,7 @@ const server=spawn('python3',['tools/serve-master-review.py','--port','8697'],{s
   await page.evaluate(k=>window.__directSet(k,JSON.stringify({geography:[1]})),key('paths'));await page.locator('#apply').click();await page.getByText('Restore aborted before any confirmed changes.',{exact:false}).waitFor();assert.deepEqual(JSON.parse(await page.evaluate(k=>window.__raw(k),key('paths'))),{geography:[1]});
   const calls=await page.evaluate(()=>window.__storageCalls);assert.ok(calls.every(([,k])=>MODULES.some(m=>m.key===k)),JSON.stringify(calls.filter(([,k])=>!MODULES.some(m=>m.key===k))));
   for(const k of unrelated)assert.equal(await page.evaluate(k=>window.__raw(k),k),seed[k]);
-  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(consoleErrors,[]);await page.close();
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(failedResponses,[]);assert.deepEqual(consoleErrors,[]);await page.close();
  }
  console.log('PASS',engine,'desktop/mobile: seven-module local export, actual legacy and grouped Recall media/schedules merge, explicit preview/rollback/restore, malformed reject, quota rollback, stale preflight, allowlisted keys only; zero production/network/error traffic.');
  }finally{await browser?.close();server.kill()}
