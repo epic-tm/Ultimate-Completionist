@@ -189,3 +189,6 @@ input::placeholder,textarea::placeholder{color:#a6a6a6;opacity:1}
 .footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
 .uc-button{display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:380px){.card-picker{grid-template-columns:repeat(5,1fr)}}
+.marker-map{background:#172528}
+.marker-map svg{display:block}
+.marker-map svg text{text-shadow:none}

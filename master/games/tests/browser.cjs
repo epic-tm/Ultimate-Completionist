@@ -29,6 +29,7 @@ const listen=()=>new Promise(r=>server.listen(0,'127.0.0.1',r));
  async function setup(page,id,variant,{mode='daily',level='normal',mobile=false}={}){
   await page.goto(base+'?game='+id);await page.evaluate(()=>document.fonts.ready);
   if(mobile&&await page.locator('[data-game="'+id+'"]').isVisible())await page.locator('[data-game="'+id+'"]').click();
+  if(id==='knowledge'&&fs.existsSync(path.join(root,'master/knowledge/content.js')))await page.waitForFunction(()=>[...document.querySelectorAll('#variant option')].some(o=>o.value==='Article recall'));
   await page.locator('[data-mode="'+mode+'"]').click();
   await page.locator('#variant').selectOption(variant);
   if(level==='challenge')await page.locator('[data-level=challenge]').click();
@@ -44,6 +45,8 @@ const listen=()=>new Promise(r=>server.listen(0,'127.0.0.1',r));
    const q=id==='world'?E.worldQuestion(variant,rng,level,seen):id==='maths'?E.mathsQuestion(variant,rng,level):E.knowledgeQuestion(variant,rng,level,seen);
    if(q.id)seen.add(q.id);
    await expectText(page.locator('#question'),q.prompt);
+   if(q.visual?.type==='flag')assert.ok(await page.locator('.flag-wrap img').evaluate(async img=>{await img.decode();return img.complete&&img.naturalWidth>0}));
+   if(q.visual?.type==='map-marker')assert.equal(await page.locator('.map-wrap svg[data-marker=true]').count(),1);
    if(q.numeric){
     await page.locator('#numeric-answer').fill(q.answer);
     await click(page,'Submit');
@@ -62,7 +65,7 @@ const listen=()=>new Promise(r=>server.listen(0,'127.0.0.1',r));
  await p.locator('#sound-preference').click();assert.equal(await p.locator('#sound-preference').getAttribute('aria-pressed'),'true');await p.locator('#sound-preference').click();assert.equal(await p.locator('#sound-preference').getAttribute('aria-pressed'),'false');
  passes.push('Keyboard game selection retains focus; shared opt-in sound toggles');
  for(const [variant] of D.GAMES[0].variants){
-  await quiz(p,'world',variant,{capture:variant==='Flags'?'desktop-world-flags':variant==='Map'?'desktop-world-map':undefined});
+  await quiz(p,'world',variant,{capture:variant==='Flags'?'desktop-world-flags':variant==='Map'?'desktop-world-map':variant==='Location markers'?'desktop-world-markers':undefined});
   passes.push('World '+variant+' 10-question perfect run')
  }
  for(const [variant] of D.GAMES[2].variants){
@@ -143,6 +146,7 @@ const listen=()=>new Promise(r=>server.listen(0,'127.0.0.1',r));
  // Real mobile touch answer path and keyboard focus.
  await quiz(m,'world','Flags',{mobile:true,capture:'mobile-world-flags-final'});
  assert.equal(await m.locator('#result-score').innerText(),'100%');passes.push('Mobile World Explorer complete ten-question game');
+ await quiz(m,'world','Location markers',{mobile:true,capture:'mobile-world-markers'});passes.push('Mobile World Explorer small-state marker ten-question game');
  await click(m,'Personal records');await checkLayout(m,'Mobile records');await screenshot(m,'mobile-records');await click(m,'‹ Server list');assert.equal(await m.locator('.server-row').count(),6);
  passes.push('Mobile records history and return navigation');
  // Optional integration if the real Encyclopedia module is present.

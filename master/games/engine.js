@@ -2,6 +2,12 @@ import {GAMES,MODES,WORLD,SUBDIVISIONS,GEOGRAPHY,KNOWLEDGE,PASSAGES,PRECISION_PA
 import {ELEMENTS,MORSE,WEEKDAYS} from './extra-data.js';
 export const RECORD_KEY='uc.master.games.v1';
 export const SCORE_SCHEMA=1;
+export const WORLD_DATASET_VERSION='world-195-v2';
+export const LEGACY_WORLD_DATASET_VERSION='world-87-v1';
+export const WUP_CAPITAL_SOURCE='https://population.un.org/wup/downloads/?tab=Cities';
+export const FLAG_ROSTER_SOURCE='https://www.un.org/en/model-united-nations/un-glance';
+export function variantSlug(label){return String(label).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+export function variantFromSlug(gameId,slug){if(typeof slug!=='string'||!slug||slug.length>64)return null;return GAMES.find(g=>g.id===gameId)?.variants.find(v=>variantSlug(v[0])===slug)?.[0]||null}
 export const UTCday=(date=new Date())=>date.toISOString().slice(0,10);
 export function hashSeed(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 export function seeded(seed){let n=hashSeed(seed);return()=>{n=(n+0x6D2B79F5)|0;let t=n;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
@@ -10,19 +16,66 @@ export const choose=(rng,a)=>a[randint(rng,0,a.length-1)];
 export function shuffle(rng,a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=randint(rng,0,i);[b[i],b[j]]=[b[j],b[i]]}return b}
 export function choices(rng,correct,others,count=4){return shuffle(rng,[correct,...shuffle(rng,[...new Set(others)].filter(x=>x!==correct)).slice(0,count-1)])}
 export const randomSeed=()=>globalThis.crypto?.getRandomValues?Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-'):`${Date.now()}-${Math.random()}`;
-export function makeRng({id,variant,level,mode,date}){return seeded(mode==='daily'?`uc-games-v1/${date||UTCday()}/${id}/${variant}/${level}`:randomSeed())}
+export function makeRng({id,variant,level,mode,date}){return seeded(mode==='daily'?`uc-games-v1/${date||UTCday()}/${id}/${variant}/${level}${id==='world'?'/'+WORLD_DATASET_VERSION:''}`:randomSeed())}
 export const countriesByCode=new Map(WORLD.map(r=>[r.code,r]));
 export const CARDS=Array.from('♠♥♦♣').flatMap((s,si)=>Array.from({length:13},(_,i)=>({label:`${['A','2','3','4','5','6','7','8','9','10','J','Q','K'][i]}${s}`,code:`${i+1}${'SHDC'[si]}`,red:si===1||si===2})));
 export const ARROWS=['↑','→','↓','←'];
+// Standardised flag images may be visually almost identical. Never offer
+// such pairs as competing choices (especially when a 4:3 crop erases ratios).
+export const FLAG_CONFUSABLES=[['TD','RO'],['ID','MC'],['NL','LU']];
+const RELATED_CAPITAL_CLAIMS=['IL','PS'];
+// When a capital repeats the country name, test geographical recognition
+// rather than disclosing the answer in the question.
+const GEOGRAPHIC_CLUE_SOURCE='https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/';
+const GEOGRAPHIC_CLUES={
+ MX:'Which North American country borders the United States, Guatemala and Belize?',
+ GT:'Which Central American country borders Mexico, Belize, Honduras and El Salvador?',
+ PA:'Which country lies between Costa Rica and Colombia, joining North and South America?',
+ AD:'Which independent country lies in the Pyrenees between France and Spain?',
+ DJ:'Which country borders Eritrea, Ethiopia and Somalia at the Horn of Africa?',
+ KW:'Which Gulf country borders Iraq and Saudi Arabia?',
+ LU:'Which independent country borders Belgium, France and Germany?',
+ MC:'Which sovereign city-state borders France on the Mediterranean coast?',
+ SM:'Which independent country entirely surrounded by Italy is inland, to the east of the Apennines?'
+};
+
+function withoutAmbiguous(row,others,variant){
+ const excluded=new Set();
+ if(variant==='Flags')for(const group of FLAG_CONFUSABLES)if(group.includes(row.code))for(const code of group)if(code!==row.code)excluded.add(code);
+ if(['Capitals','Country clues','Map','Location markers'].includes(variant)&&RELATED_CAPITAL_CLAIMS.includes(row.code))for(const code of RELATED_CAPITAL_CLAIMS)if(code!==row.code)excluded.add(code);
+ return others.filter(x=>!excluded.has(x.code));
+}
+export function worldPool(variant){return variant==='Map'?WORLD.filter(r=>r.mapType==='polygon'&&r.map&&r.mapFrame):variant==='Location markers'?WORLD.filter(r=>r.mapType==='point'&&Array.isArray(r.mapPoint)):WORLD}
 export function worldQuestion(variant,rng,level='normal',excluded=new Set()){
  const n=level==='challenge'?6:4, distinct=(a,key)=>{const rest=a.filter(x=>!excluded.has(key(x)));return choose(rng,rest.length?rest:a)};
- if(variant==='Subdivisions'){const [sub,code]=distinct(SUBDIVISIONS,x=>x[0]);const row=countriesByCode.get(code);return {id:sub,prompt:`Which country contains ${sub}?`,answer:row.name,options:choices(rng,row.name,WORLD.map(x=>x.name),n),why:`${sub} is part of ${row.name}.`}}
+ if(variant==='Subdivisions'){
+  const sub=distinct(SUBDIVISIONS,x=>x.id),row=countriesByCode.get(sub.code);
+  const local=WORLD.filter(x=>x.region===row.region);
+  const others=level==='challenge'&&local.length>=n?local:WORLD;
+  return {id:sub.id,prompt:`Which sovereign state includes ${sub.name} (${sub.kind})?`,answer:row.name,options:choices(rng,row.name,others.map(x=>x.name),n),why:`${sub.name} is a ${sub.kind} in ${row.name}. ${sub.code==='IE'?'This refers to historic geographic counties, not current local authority areas.':sub.code==='GB'?'Constituent countries are not separate UN Member States.':''}`.trim(),source:sub.source}
+ }
  if(variant==='Geographic knowledge'){const [prompt,answer,wrong,why]=distinct(GEOGRAPHY,x=>x[0]);return{id:prompt,prompt,answer,options:choices(rng,answer,wrong),why}}
- const row=distinct(WORLD,x=>x.code),region=WORLD.filter(x=>x.region===row.region);
- const others=level==='challenge'&&region.length>=6?region:WORLD;
- if(variant==='Capitals')return{id:row.code,prompt:`What is the capital of ${row.name}?`,answer:row.capital,options:choices(rng,row.capital,others.map(x=>x.capital),n),why:`${row.capital} is the capital of ${row.name}.`};
- const prompt=variant==='Flags'?'Which country uses this flag?':variant==='Map'?'Which country is highlighted?':`Which country has its capital at ${row.capital} and a location in ${row.region}?`;
- return{id:row.code,prompt,answer:row.name,options:choices(rng,row.name,others.map(x=>x.name),n),visual:variant==='Flags'?{type:'flag',code:row.code}:variant==='Map'?{type:'map',path:row.map}:undefined,why:`${row.name} is in ${row.region}; its capital is ${row.capital}.`};
+ const pool=worldPool(variant),row=distinct(pool,x=>x.code);
+ const local=withoutAmbiguous(row,pool.filter(x=>x.region===row.region),variant);
+ const others=(level==='challenge'||variant==='Location markers')&&local.length>=n?local:withoutAmbiguous(row,pool,variant);
+ const capitalWhy=row.note||`${row.capital} is the capital of ${row.name}.`;
+ const areaWhy=`${row.name} is in ${row.region}.`;
+ if(variant==='Capitals')return{id:row.code,prompt:row.capitalQuestion||`What is the capital of ${row.name}?`,answer:row.capital,options:choices(rng,row.capital,others.map(x=>x.capital),n),why:capitalWhy,source:row.source||WUP_CAPITAL_SOURCE,relatedSource:row.relatedSource};
+ let prompt,visual,source,why=areaWhy+' '+capitalWhy,relatedSource=row.relatedSource;
+ if(variant==='Flags'){
+  prompt='Which of these entries uses this flag?';visual={type:'flag',code:row.code};source=FLAG_ROSTER_SOURCE;
+  const group=FLAG_CONFUSABLES.find(g=>g.includes(row.code));
+  if(group)why+=` The standardised 4:3 flag closely resembles ${group.filter(c=>c!==row.code).map(c=>countriesByCode.get(c).name).join(', ')}; those alternatives are deliberately excluded together.`;
+ }else if(variant==='Map'){
+  prompt='Which country or observer entry is highlighted?';visual={type:'map',path:row.map,frame:row.mapFrame};source='https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/';
+ }else if(variant==='Location markers'){
+  prompt=level==='challenge'?'Which country or observer entry is indicated by the marker?':`Which entry in ${row.region} is indicated by the marker?`;
+  visual={type:'map-marker',point:row.mapPoint,region:row.region};source='https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/';
+  why+=' The marker shows one representative mapped land location, not the capital or entire territory.';
+ }else{
+  prompt=GEOGRAPHIC_CLUES[row.code]||row.clueQuestion||`Which country has its capital at ${row.capital} and a location in ${row.region}?`;source=GEOGRAPHIC_CLUES[row.code]?GEOGRAPHIC_CLUE_SOURCE:row.source||WUP_CAPITAL_SOURCE;
+ }
+ return{id:row.code,prompt,answer:row.name,options:choices(rng,row.name,others.map(x=>x.name),n),visual,why,source,relatedSource};
 }
 export function mathsQuestion(variant,rng,level='normal'){
  if(variant==='Mixed')variant=choose(rng,['Arithmetic','Estimation','Algebra']);
@@ -106,7 +159,7 @@ export function typingScore(target,entered,seconds){
  return{correct,total,accuracy:total?Math.round(correct/total*1000)/10:0,wpm:seconds>0?Math.round((correct/5)/(seconds/60)*10)/10:0,complete:b.length===a.length,seconds};
 }
 export function median(values){if(!values.length)return null;const a=[...values].sort((a,b)=>a-b),i=Math.floor(a.length/2);return a.length%2?a[i]:(a[i-1]+a[i])/2}
-export function recordKey(result){return [result.id,result.variant,result.level,result.mode].join('|')}
+export function recordKey(result){const edition=result.id==='world'?(result.contentVersion||(result.schema?LEGACY_WORLD_DATASET_VERSION:WORLD_DATASET_VERSION)):'';return [result.id,result.variant,result.level,result.mode,edition].join('|')}
 export function loadRecords(storage){
  try{
  const raw=JSON.parse(storage.getItem(RECORD_KEY)||'[]');
@@ -114,7 +167,7 @@ export function loadRecords(storage){
  }catch{return[]}
 }
 export function validRecord(a){
- return !!a&&a.schema===SCORE_SCHEMA&&GAMES.some(g=>g.id===a.id&&(g.variants.some(v=>v[0]===a.variant)||(g.id==='knowledge'&&a.variant==='Article recall')))&&MODES.some(m=>m[0]===a.mode)&&['normal','challenge'].includes(a.level)&&Number.isFinite(a.value)&&a.value>=0&&typeof a.metric==='string'&&['score','ms','wpm','accuracy'].includes(a.metric)&&typeof a.date==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(a.date)&&typeof a.eligible==='boolean';
+ return !!a&&a.schema===SCORE_SCHEMA&&GAMES.some(g=>g.id===a.id&&(g.variants.some(v=>v[0]===a.variant)||(g.id==='knowledge'&&a.variant==='Article recall')))&&MODES.some(m=>m[0]===a.mode)&&['normal','challenge'].includes(a.level)&&Number.isFinite(a.value)&&a.value>=0&&typeof a.metric==='string'&&['score','ms','wpm','accuracy'].includes(a.metric)&&typeof a.date==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(a.date)&&typeof a.eligible==='boolean'&&(a.contentVersion===undefined||typeof a.contentVersion==='string'&&/^[a-z0-9.-]{1,64}$/.test(a.contentVersion));
 }
 export function bestRecord(records,settings){
  const key=recordKey(settings);

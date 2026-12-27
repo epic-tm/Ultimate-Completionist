@@ -30,7 +30,7 @@ const srv=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeU
   await p.goto(base);await scan(p,device+' server browser');
   if(mobile)await p.locator('[data-game=world]').click();
   await scan(p,device+' selected World lobby');
-  const games=[['world','Flags'],['world','Map'],['memory','Visual patterns'],['memory','Playing cards'],['maths','Arithmetic'],['maths','Calendar calculation'],['reflex','Reaction time'],['reflex','Accuracy'],['typing','Speed'],['knowledge','Mixed'],['knowledge','Periodic table'],['knowledge','Morse code']];
+  const games=[['world','Flags'],['world','Map'],['world','Location markers'],['memory','Visual patterns'],['memory','Playing cards'],['maths','Arithmetic'],['maths','Calendar calculation'],['reflex','Reaction time'],['reflex','Accuracy'],['typing','Speed'],['knowledge','Mixed'],['knowledge','Periodic table'],['knowledge','Morse code']];
   if(fs.existsSync(path.join(root,'master/knowledge/content.js')))games.push(['knowledge','Article recall']);
   for(const [id,variant] of games){
    await setup(p,id,variant,mobile);await start(p);
