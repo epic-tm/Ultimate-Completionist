@@ -27,7 +27,8 @@ assert.equal(p.canConnect({origin:'https://epic-tm.github.io',pathname:'/Ultimat
 assert.equal(p.canConnect({origin:'https://epic-tm.github.io',pathname:'/Ultimate-Completionist/index.html'}),true);
 assert.equal(p.flags.memberAccess,true);assert.equal(p.flags.memberEvidence,false);assert.equal(p.flags.hideLegacyArchive,true);assert.equal(p.flags.cataloguePublish,true);
 assert.equal(p.publishable({domain:'physical',item:'p-run1'},new Set(['p-run1']),{}),true);
-assert.equal(p.publishable({domain:'physical',item:'draft-unpublished'},new Set(['p-run1']),{}),false);
+assert.equal(p.publishable({domain:'physical',item:'draft-unpublished'},new Set(['p-run1']),{},unreleased),false);
+assert.equal(p.publishable({domain:'physical',item:'p-swim100'},new Set(['p-run1']),{}),true);
 assert.equal(p.publishable({domain:'physical',item:'old-node'},new Set(),{physical:[{id:'old-node'}]},unreleased),true);
 assert.equal(p.publishable({domain:'physical',item:'draft-unpublished'},new Set(),{},{cataloguePublish:true}),true);
 const published=[{name:'Physical',domain:'physical',nodes:[{id:'p-run1'},{id:'p-retired'}]},{name:'Mental',domain:'mental',nodes:[{id:'m-known'}]}];
