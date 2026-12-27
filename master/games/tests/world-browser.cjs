@@ -27,7 +27,7 @@ const srv=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeU
  await p.goto(base+'?game=world&variant=__proto__');assert.equal(await p.locator('#variant').inputValue(),'Flags');assert.equal(await href(p,'variant'),'flags');
  await p.locator('#variant').selectOption('Location markers');assert.equal(await href(p,'variant'),'location-markers');
  await p.goto(base+'?game=knowledge&variant=morse-code');
- if(fs.existsSync(path.join(root,'master/knowledge/content.js')))await p.waitForFunction(()=>[...document.querySelectorAll('#variant option')].some(o=>o.value==='Article recall'));
+ if(fs.existsSync(path.join(root,'master/knowledge/content.js')))await p.locator('#variant option[value="Article recall"]').waitFor({state:'attached'});
  assert.equal(await p.locator('#variant').inputValue(),'Morse code');assert.equal(await href(p,'variant'),'morse-code');
  await p.goto(base+'?game=typing&variant=endurance');assert.equal(await p.locator('#variant').inputValue(),'Endurance');passes.push('Validated deep links resolve and canonicalise; invalid inputs default safely');
  // Test the most challenging geographic frames via actual Daily gameplay.
@@ -61,7 +61,7 @@ const srv=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeU
  if(fs.existsSync(path.join(root,'master/knowledge/articles.js'))){
   const {articles}=await import('../../knowledge/articles.js'),a=articles.find(a=>a.recall?.length);
   await m.goto(base+'?game=knowledge&variant=morse-code&article='+encodeURIComponent(a.id));
-  await m.waitForFunction(()=>document.querySelector('#variant')?.value==='Article recall');
+  await m.locator('#variant option:checked').filter({hasText:'Article recall'}).waitFor({state:'attached'});
   assert.equal(await href(m,'variant'),'article-recall');assert.equal(await href(m,'article'),a.id);
   passes.push('Mobile article-specific links take precedence over a competing built-in challenge slug');
  }

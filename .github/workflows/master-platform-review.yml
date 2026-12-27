@@ -22,6 +22,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install jsonschema==4.23.0
       - run: |
           node tests/catalogue.test.cjs
           node tests/access-transition.test.cjs
@@ -35,6 +39,9 @@ jobs:
           node master/academics/tests/learning.test.cjs
           node tests/master-profile.test.cjs
           node tests/master-trails-content.test.mjs
+          npm --prefix master/assessments test
+          python master/assessments/tests/evidence-schema.test.py
+          python3 master/games/duel/tests/test_duel.py
   browser:
     runs-on: ubuntu-24.04
     steps:
@@ -80,6 +87,9 @@ jobs:
           node master/games/tests/accessibility.cjs
           node master/games/tests/world-browser.cjs
           UC_EAR_SHOTS="$PWD/test-output/ear" node tests/master-ear-lab.test.cjs
+          SCREENSHOT_DIR="$PWD/test-output/duel" node master/games/duel/tests/browser.cjs
+          node tests/master-duel-launch.test.cjs
+          UC_AXE_PATH="$UC_AXE_JS" UC_ASSESS_SCREENSHOTS="$PWD/test-output/assessments" node master/assessments/tests/browser.cjs
       - name: Learning Hall and profile
         run: |
           python3 -m http.server 8127 --bind 127.0.0.1 >/tmp/uc-ci-academics.log 2>&1 &
@@ -132,7 +142,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1 axe-core@4.14.1
       - run: npx playwright install --with-deps webkit
       - name: WebKit desktop and iPhone-emulation smoke
         env:
@@ -143,6 +153,16 @@ jobs:
           UC_EAR_BROWSER: webkit
           UC_EAR_SHOTS: test-output/webkit-ear
         run: node tests/master-ear-lab.test.cjs
+      - name: WebKit two-client server-owned duel
+        env:
+          UC_DUEL_BROWSER: webkit
+          SCREENSHOT_DIR: test-output/webkit-duel
+        run: AXE_CORE="$PWD/node_modules/axe-core/axe.min.js" node master/games/duel/tests/browser.cjs
+      - name: WebKit objective benchmark workbench
+        env:
+          UC_ASSESS_BROWSER: webkit
+          UC_ASSESS_SCREENSHOTS: test-output/webkit-assessments
+        run: UC_AXE_PATH="$PWD/node_modules/axe-core/axe.min.js" node master/assessments/tests/browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -150,3 +170,5 @@ jobs:
           path: |
             test-output/webkit
             test-output/webkit-ear
+            test-output/webkit-duel
+            test-output/webkit-assessments

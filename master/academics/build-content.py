@@ -17,6 +17,16 @@ subjects={
 lessons=[]
 # Existing IDs retain their history. Improve source pinpoints without rewriting requirements.
 base_alignment={
+ ('maths','linear-equations'):('4.2 · Solving equations',39),('maths','quadratics'):('4.2 · Solving quadratic equations',39),
+ ('maths','derivatives'):('5.2 · Calculus',43),('maths','probability'):('1.2 · Concepts of probability',17),
+ ('maths','trigonometry'):('2.3 · Trigonometry',25),('maths','compound-growth'):('3.3 · Arithmetic and financial maths',33),
+ ('maths','integration'):('5.2 · Integration',43),('maths','complex-numbers'):('3.1 · Number systems',29),
+ ('music','rhythm'):('2.2.1 · Composing requirements',10),('music','intervals'):('2.3.4 · Aural skills',14),
+ ('music','harmony'):('2.2.1 · Composing requirements',10),('music','listening-analysis'):('2.3.2 · Prescribed-work skills',13),
+ ('music','performing'):('2.1.2 · Performing requirements',9),('music','elective-plan'):('1.6 · Higher Level elective',7),
+ ('english','comprehension'):('4.1–4.2 · Comprehending information and argument',9),('english','composition'):('4.3.2 · Persuasive composing',12),
+ ('english','comparison'):('6.3 · Comparative study',19),('english','poetry'):('4.5.1 · Comprehending literature',14),
+ ('english','single-text'):('7.4 · English II in-depth study',21),
  ('physics','acceleration'):('1.1 · Straight-line motion',15),('physics','forces'):('1.2 · Force and Newton’s laws',16),
  ('physics','waves'):('2.2 · Travelling waves',20),('physics','circuits'):('3.3 · Electric circuits',24),
  ('physics','half-life'):('4.4 · Radioactivity',28),('physics','investigation'):('U2 · Investigating in science',13),
@@ -37,8 +47,9 @@ base_alignment={
 def Q(q,h,a,v=None):
  return {"prompt":q,"hint":h,"solution":a,**({"answer":v,"grading":"numeric"} if isinstance(v,(int,float)) else {"rubric":v or ["Includes the principal concept accurately","Gives a relevant example or reason","Uses clear subject language"],"grading":"self"})}
 def L(sub,key,strand,title,goal,notes,worked,guided,independent,transfer,retention,recall,article=None,prereq=(),warning=None,coverage=None):
- section,page=(coverage or base_alignment.get((sub,key)) or (strand,None))
- source=subjects[sub]["spec"]+(f"#page={page}" if page else "")
+ alignment=coverage or base_alignment.get((sub,key)) or (strand,None)
+ section,page=alignment[:2]
+ source=(alignment[2] if len(alignment)>2 else subjects[sub]["spec"])+(f"#page={page}" if page else "")
  tag=dict(section=section,pdfPage=page,url=source,scope="Partial concept coverage, not the complete curriculum outcome")
  d=dict(id=f"lc2028:{sub}:{key}",subject=sub,strand=strand,title=title,goal=goal,notes=notes,worked=worked,guided=guided,independent=independent,transfer=transfer,retention=retention,recall=[{"front":x,"back":y} for x,y in recall],article=article,prerequisites=[f"lc2028:{sub}:{p}" for p in prereq],warning=warning,curriculumAlignment=tag)
  lessons.append(d)
@@ -368,6 +379,8 @@ L("irish","literature","Litríocht (literature)","Prós agus filíocht · Litera
 
 from extension_lessons import add_lessons
 add_lessons(L,Q)
+from remaining_lessons import add_remaining_lessons, REMAINING_PITFALLS
+add_remaining_lessons(L,Q)
 # Distinct error checks for extension lessons. Specific, not generic study slogans.
 pitfalls={
  "constant-acceleration":"A negative value of a does not always mean slowing; start by establishing your positive direction. Do not mix km/h and m/s.",
@@ -409,6 +422,7 @@ pitfalls={
  "picture-narrative":"Describe visible events, not invented details or an unrelated memorised story.",
  "opinion-paragraph":"A string of impressive connectors is not an argument. Add a real opinion and reason."
 }
+pitfalls.update(REMAINING_PITFALLS)
 for l in lessons:
  l["pitfall"]=pitfalls.get(l["id"].split(":")[-1])
  if l["id"] in {"lc2028:business:break-even","lc2028:business:profit-margins","lc2028:business:consumer-comparison"}:

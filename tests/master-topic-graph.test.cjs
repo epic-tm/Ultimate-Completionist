@@ -7,7 +7,7 @@ const axe=process.env.UC_AXE_JS?fs.readFileSync(process.env.UC_AXE_JS,'utf8'):nu
   const p=await b.newPage({viewport:size,isMobile:size.width<500,hasTouch:size.width<500}),errors=[];
   p.on('pageerror',e=>errors.push(String(e)));await p.goto(base+'knowledge/graph.html?entry='+focus.id);await p.locator('#focus-node .graph-node').waitFor();
   assert.equal(await p.locator('#graph-title').innerText(),focus.title);assert.equal(await p.locator('#pre-nodes .graph-node').count(),ins.length);assert.equal(await p.locator('#next-nodes .graph-node').count(),outs.length);
-  await p.waitForFunction(n=>document.querySelectorAll('#map-lines path').length===n,ins.length+outs.length);
+  if(ins.length+outs.length)await p.locator('#map-lines path').first().waitFor({state:'attached'});assert.equal(await p.locator('#map-lines path').count(),ins.length+outs.length);
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await p.screenshot({path:'test-topic-graph-'+size.width+'.png',fullPage:true});
   if(axe){await p.evaluate(axe);const res=await p.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});return r.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))});assert.deepEqual(res,[])}
   if(ins.length){await p.locator('#pre-nodes .graph-node').first().click();assert.equal(new URL(p.url()).searchParams.get('entry'),ins[0]);assert.equal(await p.evaluate(()=>document.activeElement.id),'open-article');await p.locator('#previous-topic').click();assert.equal(await p.locator('#graph-title').innerText(),focus.title)}

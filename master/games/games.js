@@ -399,3 +399,11 @@ function renderRecords(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session&&!session.finished)session.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(screen==='play')leaveSession();else if(screen==='records')returnBrowser();else if($('browser').classList.contains('lobby-open')){$('browser').classList.remove('lobby-open');$('server-list').querySelector('[aria-pressed=true]')?.focus()}}});
 renderBrowser();if(params.has('game')||params.has('variant')||params.has('article')){routeGame();if(requested&&GAMES.some(g=>g.id===requested)&&matchMedia('(max-width:720px)').matches)$('browser').classList.add('lobby-open')}
+
+// The static file is deliberately unavailable by default. The opt-in local
+// launcher may verify a separate child server and return its exact loopback URL.
+fetch('../duel-status.json',{credentials:'omit',cache:'no-store'}).then(r=>r.ok?r.json():null).then(status=>{
+ if(!status?.available||typeof status.url!=='string')return;
+ try{const u=new URL(status.url);if(u.protocol!=='http:'||u.hostname!=='127.0.0.1'||!u.port||u.pathname!=='/master/games/duel/'||u.username||u.password||u.search||u.hash)return;
+ const a=$('private-duel-entry');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open local private duel';a.title='Genuine two-client local review service'}catch{}
+}).catch(()=>{});

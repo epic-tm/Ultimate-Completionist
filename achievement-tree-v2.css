@@ -304,3 +304,8 @@ button.uc-sector-title:focus-visible{outline:2px solid #ffe6a3;outline-offset:2p
 #detail #close.detailClose{position:absolute;top:4px;right:0;float:none;margin:0}
 .uc-list-more{display:block;width:min(640px,100%);min-height:44px;justify-self:center;padding:8px;background:#4a4a4e;color:#f5f5f5;border:2px solid #111;box-shadow:inset 2px 2px #888,inset -2px -2px #28282a;font:16px J,monospace}
 #detail .detailHeading{box-shadow:0 -18px 0 #232326}
+/* Only a validated review protocol receives this navigation link. Practice is
+   never verification and does not change the supplied achievement frames. */
+#detail .uc-benchmark{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;margin:9px 0;padding:7px 8px;font:16px/1.2 J,monospace;text-decoration:none;color:#eee;background:#484848;border:2px solid #111;box-shadow:inset 2px 2px #707070,inset -2px -2px #222}
+#detail .uc-benchmark:hover,#detail .uc-benchmark:focus-visible{outline:2px solid white;outline-offset:-2px;color:white}
+#detail .uc-benchmark[hidden]{display:none!important}

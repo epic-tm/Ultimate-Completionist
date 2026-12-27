@@ -29,7 +29,7 @@ const listen=()=>new Promise(r=>server.listen(0,'127.0.0.1',r));
  async function setup(page,id,variant,{mode='daily',level='normal',mobile=false}={}){
   await page.goto(base+'?game='+id);await page.evaluate(()=>document.fonts.ready);
   if(mobile&&await page.locator('[data-game="'+id+'"]').isVisible())await page.locator('[data-game="'+id+'"]').click();
-  if(id==='knowledge'&&fs.existsSync(path.join(root,'master/knowledge/content.js')))await page.waitForFunction(()=>[...document.querySelectorAll('#variant option')].some(o=>o.value==='Article recall'));
+  if(id==='knowledge'&&fs.existsSync(path.join(root,'master/knowledge/content.js')))await page.locator('#variant option[value="Article recall"]').waitFor({state:'attached'});
   await page.locator('[data-mode="'+mode+'"]').click();
   await page.locator('#variant').selectOption(variant);
   if(level==='challenge')await page.locator('[data-level=challenge]').click();
@@ -151,14 +151,14 @@ const listen=()=>new Promise(r=>server.listen(0,'127.0.0.1',r));
  passes.push('Mobile records history and return navigation');
  // Optional integration if the real Encyclopedia module is present.
  if(fs.existsSync(path.join(root,'master/knowledge/content.js'))||fs.existsSync(path.join(root,'master/knowledge/articles.js'))){
-  await p.goto(base+'?game=knowledge');await p.waitForFunction(()=>[...document.querySelectorAll('#variant option')].some(o=>o.value==='Article recall'),{timeout:10000});
+  await p.goto(base+'?game=knowledge');await p.locator('#variant option[value="Article recall"]').waitFor({state:'attached'});
   await p.locator('#variant').selectOption('Article recall');await play(p);
   await click(p,'Reveal answer');assert.ok((await p.locator('#feedback a').getAttribute('href')).includes('?article=knowledge.'));
   await click(p,'I recalled it');passes.push('Integrated Encyclopedia article recall reveals genuine article links');
   const real=await import('../../knowledge/articles.js');
   const sample=real.articles.find(a=>a.recall?.length);
   await p.goto(base+'?game=knowledge&article='+encodeURIComponent(sample.id));
-  await p.waitForFunction(()=>document.querySelector('#variant')?.value==='Article recall');
+  await p.locator('#variant option:checked').filter({hasText:'Article recall'}).waitFor({state:'attached'});
   await play(p);
   const question=await p.locator('#question').innerText();assert.ok(sample.recall.some(q=>q.question===question));
   await click(p,'Reveal answer');assert.equal(await p.locator('#feedback a').getAttribute('href'),'../knowledge/index.html?article='+encodeURIComponent(sample.id));

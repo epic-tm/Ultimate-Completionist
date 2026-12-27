@@ -4,6 +4,8 @@
  const ids=C.lessons.map(l=>l.id),byId=new Map(C.lessons.map(l=>[l.id,l]));
  let storage;try{storage=localStorage;}catch{storage={getItem(){return null},setItem(){throw Error('Storage unavailable')}}}let state=E.read(storage,ids),search='',view='lesson',stage='learn',path='problem',feedback=null,revealed=false,hint=false,submitted=false,mixed=false,browse=false,examFilter='all';
  const query=new URLSearchParams(location.search);
+ let audioContext=null,toneRound=null,toneScore=0,toneTotal=0,toneBusy=false;
+ const toneOptions=[[0,'Unison'],[3,'Minor third'],[4,'Major third'],[7,'Perfect fifth'],[12,'Octave']];
  let lesson=byId.get(query.get('topic'))||byId.get(state.selected)||byId.get('lc2028:physics:acceleration')||C.lessons[0],sub=lesson.subject;
  const stages=[['diagnose','Diagnose'],['learn','Learn'],['guided','Practise'],['independent','Correct'],['transfer','Verify'],['retention','Retain']];
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -66,6 +68,7 @@
    if(lesson.prerequisites.length)out+='<details class="ac-box ac-prereq"><summary>Prerequisites ('+lesson.prerequisites.length+')</summary>'+lesson.prerequisites.map(id=>topicButton(byId.get(id))).join('')+'</details>';
    out+='<section class="ac-box ac-reading"><h3>Worked example</h3><ol>'+lesson.worked.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></section>';
    if(lesson.warning)out+='<section class="ac-box ac-reading"><h3>Important</h3><p>'+esc(lesson.warning)+'</p></section>';
+   if(lesson.id==='lc2028:music:aural-intervals')out+=tonePanel();
    out+='<section class="ac-box"><h3>Recall from memory</h3>'+lesson.recall.map(c=>'<details class="ac-rec-card"><summary>'+esc(c.front)+'</summary><p>'+esc(c.back)+'</p></details>').join('')+'</section><div class="ac-actions"><button data-action="learned" class="primary">Start guided question ›</button><button data-stage="diagnose">Test yourself first</button></div>';
   } else if(stage==='retention'&&!status.ready){
    out+='<section class="ac-box ac-reading"><h3 id="ac-stage-title">Delayed retention</h3><p>'+ (status.retained?'Delayed practice check passed. Revisit with new questions in future; this is not independently verified mastery.':status.due?'This check unlocks on '+esc(fmtDate(status.due))+'. A delay tests whether you can still solve the task without notes.':'Complete an independent and transfer question unaided with full rubric or numeric success before scheduling a delayed check.') +'</p><p>Use Recall for spaced review; the academic retention checkpoint is a distinct 24-hour minimum practice check, not FSRS and not an official grade.</p></section><div class="ac-actions"><button data-view="revision">Open revision queue</button><button data-stage="independent">Independent question</button></div>';
@@ -75,7 +78,39 @@
    out+='<section class="ac-box ac-reading"><h3 id="ac-stage-title">'+promptTitle+'</h3><p class="ac-subhead">'+(stage==='guided'?'Use the hint when you need it.':stage==='diagnose'?'Try without reading the lesson.':'Attempt without looking at the worked example or answer. Repeat questions are practice, not evidence of general proficiency.')+'</p><p class="ac-prompt">'+esc(q.prompt)+'</p><form id="ac-answer" class="ac-answer" autocomplete="off"><label for="ac-entry">'+(q.grading==='numeric'?'Answer (number or fraction; use a decimal point)':'Your response (or think/speak it, then use rubric)')+'</label>'+(q.grading==='numeric'?'<input id="ac-entry" type="text" inputmode="decimal" maxlength="80" placeholder="Enter your answer" required>':'<textarea id="ac-entry" maxlength="2000" placeholder="Write your answer, or type a summary"></textarea>')+'<div class="ac-actions">'+(!submitted&&!revealed?'<button class="primary" type="submit">'+(q.grading==='numeric'?'Check answer':'Reveal answer & self-assess')+'</button>':'')+(stage==='guided'&&!submitted?'<button type="button" data-action="hint">Show hint</button>':'')+'</div></form>'+(hint?'<p class="ac-feedback">'+esc(q.hint)+'</p>':'')+'<div id="ac-result" aria-live="polite"></div></section>';
    if(submitted||revealed)out+='<div class="ac-actions"><button data-action="retry">Try again</button>'+nextBtn()+'</div>';
   }
-  const a=lesson.curriculumAlignment;out+=crosslinks()+(a?'<section class="ac-box ac-reading ac-alignment"><h3>Curriculum alignment</h3><div class="ac-meta">'+esc(s.version)+'</div><p>'+esc(a.section)+' • '+esc(a.scope)+'</p>'+link(a.url,a.pdfPage?'Official syllabus PDF · viewer page '+a.pdfPage:'Official curriculum source')+'</section>':'')+sources(s)+'</div>';return out;
+  const a=lesson.curriculumAlignment;out+=crosslinks()+(a?'<section class="ac-box ac-reading ac-alignment"><h3>Curriculum alignment</h3><div class="ac-meta">'+esc(s.version)+'</div><p>'+esc(a.section)+' • '+esc(a.scope)+'</p>'+link(a.url,a.pdfPage?'Official '+(s.prescribed&&a.url.startsWith(s.prescribed)?'prescribed material':'syllabus')+' PDF · viewer page '+a.pdfPage:'Official curriculum source')+'</section>':'')+sources(s)+'</div>';return out;
+ }
+ function tonePanel(){
+  return '<section class="ac-box ac-reading"><h3>Isolated pitch practice</h3><p>Hear two short pure tones. Set a comfortable low device volume before playing. This optional drill uses synthetic pitches, not repertoire or exam audio; the score lasts only for this session.</p><div class="ac-actions"><button data-action="tone-new" id="ac-tone-new" class="primary"'+(toneBusy?' disabled':'')+'>'+(toneBusy?'Playing…':'Play new pair')+'</button><button data-action="tone-replay" id="ac-tone-replay"'+(!toneRound||toneBusy?' disabled':'')+'>Replay pair</button></div><div class="ac-tone-choices">'+toneOptions.map(([n,label])=>'<button data-tone="'+n+'"'+(!toneRound||toneRound.answered||!toneRound.heard||toneBusy?' disabled':'')+'>'+label+'</button>').join('')+'</div><p id="ac-tone-status" role="status">'+(toneRound?.message||'Listen before choosing an interval.')+' Session: '+toneScore+'/'+toneTotal+'.</p></section>';
+ }
+ async function playTone(newRound){
+  if(toneBusy)return;
+  if(!newRound&&!toneRound)return;
+  if(newRound)toneRound={base:57+Math.floor(Math.random()*8),interval:toneOptions[Math.floor(Math.random()*toneOptions.length)][0],answered:false,heard:false,message:'Listen to the two tones.'};
+  const round=toneRound;
+  toneBusy=true;render();
+  try{
+   const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error('Audio unavailable');
+   audioContext=audioContext||new Audio();await audioContext.resume();
+   if(audioContext.state!=='running')throw Error('Audio unavailable');
+   const now=audioContext.currentTime+.06;
+   [round.base,round.base+round.interval].forEach((midi,i)=>{
+    const start=now+i*.46,end=start+.32,osc=audioContext.createOscillator(),gain=audioContext.createGain();
+    osc.type='sine';osc.frequency.value=440*2**((midi-69)/12);
+    gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(.035,start+.025);gain.gain.setValueAtTime(.035,end-.035);gain.gain.linearRampToValueAtTime(0,end);
+    osc.connect(gain);gain.connect(audioContext.destination);osc.start(start);osc.stop(end+.01);osc.onended=()=>{osc.disconnect();gain.disconnect()};
+   });
+   await new Promise(resolve=>setTimeout(resolve,930));
+   round.heard=true;round.message=round.answered?round.message:'Choose the interval you heard.';
+  }catch{round.heard=false;round.message='Audio could not play. Try a supported browser or use a partner.';}
+  finally{toneBusy=false;if(lesson.id==='lc2028:music:aural-intervals'&&view==='lesson'&&stage==='learn'){render();pulse('ac-tone-status')}}
+ }
+ function gradeTone(n){
+  if(toneBusy||!toneRound||!toneRound.heard||toneRound.answered)return;
+  toneRound.answered=true;toneTotal++;if(n===toneRound.interval)toneScore++;
+  const label=toneOptions.find(([value])=>value===toneRound.interval)[1];
+  toneRound.message=(n===toneRound.interval?'Correct: ':'Not yet: ')+label+'. Listen again or play a new pair.';
+  render();pulse('ac-tone-status');
  }
  function diagram(){
   if(lesson.id==='lc2028:physics:acceleration')return '<figure class="ac-diagram"><svg viewBox="0 0 300 160" role="img" aria-label="Velocity-time graph: velocity grows from 4 to 12 metres per second over four seconds"><path d="M37 18v116h238M33 95h8M33 33h8M267 130v8" stroke="#c3c6c7" fill="none" stroke-width="2"/><path d="M37 95L267 33" stroke="#91cc81" stroke-width="3"/><path d="M37 95H267V33" stroke="#e5ca73" fill="none" stroke-dasharray="4 4"/><g fill="#ddd" font-size="12"><text x="8" y="13">v (m/s)</text><text x="24" y="98">4</text><text x="20" y="37">12</text><text x="34" y="151">0</text><text x="262" y="151">4</text><text x="225" y="155">t(s)</text><text x="130" y="112">Δt = 4 s</text><text x="180" y="48">Δv = 8 m/s</text></g></svg><figcaption>Original diagram. Gradient = change in velocity ÷ time.</figcaption></figure>';
@@ -85,6 +120,9 @@
   if(lesson.id==='lc2028:physics:refraction')return '<figure class="ac-diagram"><svg viewBox="0 0 300 180" role="img" aria-label="Ray travels from lower-index medium to higher-index medium, bending toward the surface normal"><rect x="10" y="90" width="280" height="80" fill="#3c545a"/><path stroke="#bcbcbc" stroke-width="2" d="M10 90H290"/><path stroke="#ddd" stroke-dasharray="4 4" d="M150 14V169"/><path stroke="#e5ca73" stroke-width="3" fill="none" d="M69 22L150 90L179 160"/><path stroke="#e5ca73" d="M127 70l-10 0 4 -8 M170 141l-8 -6 10 0" fill="#e5ca73"/><path stroke="#91cc81" d="M150 56a34 34 0 0 0 -26 12M150 124a34 34 0 0 0 13 -2" fill="none" stroke-width="2"/><g fill="#f3f3f3" font-size="12"><text x="156" y="16">normal</text><text x="17" y="78">n₁ lower</text><text x="17" y="108">n₂ higher</text><text x="128" y="54">θ₁</text><text x="154" y="138">θ₂</text></g></svg><figcaption>Original ray sketch, not to scale. Angles are taken from the normal.</figcaption></figure>';
   if(lesson.id==='lc2028:chemistry:volumetric-analysis')return '<figure class="ac-diagram"><svg viewBox="0 0 300 175" role="img" aria-label="Illustrative strong acid strong base pH titration curve, pH rises sharply near equivalence"><path d="M35 14V146H286" stroke="#ddd" stroke-width="2" fill="none"/><path d="M37 134C93 132 137 130 150 118C159 109 155 94 160 80C164 57 164 37 177 29C204 21 245 20 279 17" stroke="#91cc81" stroke-width="3" fill="none"/><path d="M35 80H160V146" stroke="#e5ca73" stroke-dasharray="4 4" fill="none"/><g fill="#ddd" font-size="12"><text x="7" y="11">pH</text><text x="13" y="26">14</text><text x="20" y="84">7</text><text x="19" y="146">0</text><text x="145" y="164">volume</text><text x="168" y="75">equivalence</text></g></svg><figcaption>Original illustrative strong acid–strong base curve with base added; not measured data and not an SEC graph.</figcaption></figure>';
   if(lesson.id==='lc2028:chemistry:molecular-shapes')return '<figure class="ac-diagram"><svg viewBox="0 0 320 140" role="img" aria-label="Linear carbon dioxide with cancelling bond dipoles compared to bent water with noncancelling dipoles"><g stroke="#ddd" stroke-width="3"><path d="M35 55H125M35 62H125M205 40L178 100M205 40L232 100"/></g><g stroke="#111" stroke-width="2"><circle cx="35" cy="58" r="15" fill="#b78777"/><circle cx="80" cy="58" r="15" fill="#777"/><circle cx="125" cy="58" r="15" fill="#b78777"/><circle cx="205" cy="40" r="15" fill="#b78777"/><circle cx="178" cy="100" r="12" fill="#bbb"/><circle cx="232" cy="100" r="12" fill="#bbb"/></g><g fill="#fff" font-size="12" text-anchor="middle"><text x="35" y="62">O</text><text x="80" y="62">C</text><text x="125" y="62">O</text><text x="205" y="44">O</text><text x="178" y="104">H</text><text x="232" y="104">H</text><text x="80" y="98">linear</text><text x="205" y="128">bent</text></g><path d="M75 26H37l6 -4m-6 4 6 4 M85 26H123l-6 -4m6 4 -6 4 M205 85V55l-4 6m4 -6 4 6" stroke="#e5ca73" fill="none" stroke-width="2"/></svg><figcaption>Original schematic. Equal opposite C=O dipoles cancel; bent water has a net dipole.</figcaption></figure>';
+  if(lesson.id==='lc2028:maths:normal-distribution')return '<figure class="ac-diagram"><svg viewBox="0 0 300 145" role="img" aria-label="Symmetric bell curve with centre zero and marked z scores negative one and positive one"><path d="M12 112H290" stroke="#ddd" stroke-width="2"/><path d="M12 111C60 111 75 97 100 59S130 18 151 18S178 27 201 59S240 111 290 111" fill="none" stroke="#91cc81" stroke-width="3"/><path d="M100 112V59M151 112V18M201 112V59" stroke="#e5ca73" stroke-dasharray="4 4"/><g fill="#e5e5e5" font-size="12" text-anchor="middle"><text x="100" y="130">−1</text><text x="151" y="130">0</text><text x="201" y="130">+1</text><text x="285" y="130">z</text></g></svg><figcaption>Original idealised bell curve. Standardisation places the mean at z = 0.</figcaption></figure>';
+  if(lesson.id==='lc2028:music:staff-key-signatures')return '<figure class="ac-diagram"><svg viewBox="0 0 300 135" role="img" aria-label="Five staff lines with labelled isolated treble-clef line notes E G B D F, not a melody"><g stroke="#c7c7c7" stroke-width="2"><path d="M18 29H284M18 49H284M18 69H284M18 89H284M18 109H284"/></g><g fill="#e5ca73" stroke="#111" stroke-width="1"><ellipse cx="46" cy="109" rx="8" ry="5"/><ellipse cx="96" cy="89" rx="8" ry="5"/><ellipse cx="146" cy="69" rx="8" ry="5"/><ellipse cx="196" cy="49" rx="8" ry="5"/><ellipse cx="246" cy="29" rx="8" ry="5"/></g><g fill="#eee" font-size="13" text-anchor="middle"><text x="46" y="126">E</text><text x="96" y="126">G</text><text x="146" y="126">B</text><text x="196" y="126">D</text><text x="246" y="126">F</text></g></svg><figcaption>Treble-clef line-note positions from bottom to top. Isolated notation exercise, not a score.</figcaption></figure>';
+  if(lesson.id==='lc2028:english:comparative-genre')return '<figure class="ac-diagram"><svg viewBox="0 0 300 135" role="img" aria-label="Comparative reasoning joins evidence from text A and text B through a shared technique to a comparative judgment"><g fill="#404040" stroke="#aaa" stroke-width="2"><rect x="15" y="10" width="116" height="45"/><rect x="169" y="10" width="116" height="45"/><rect x="56" y="82" width="188" height="42" stroke="#91cc81"/></g><g fill="#eee" font-size="12" text-anchor="middle"><text x="73" y="28">Text A</text><text x="73" y="43">Technique/effect</text><text x="227" y="28">Text B</text><text x="227" y="43">Technique/effect</text><text x="150" y="100">Relationship</text><text x="150" y="115">Comparative judgment</text></g><path d="M73 55V68H150V82M227 55V68H150" stroke="#e5ca73" fill="none" stroke-width="2"/></svg><figcaption>Link evidence through a criterion; explain why the comparison matters.</figcaption></figure>';
   return '';
  }
  function nextBtn(){const next={diagnose:'learn',guided:'independent',independent:'transfer',transfer:'retention',retention:'learn'}[stage];return next?'<button class="primary" data-stage="'+next+'">Continue ›</button>':''}
@@ -130,7 +168,10 @@
  });
  document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.subject){browse=false;subjectTo(b.dataset.subject);}
+  if(b.dataset.action==='tone-new'){playTone(true);}
+  else if(b.dataset.action==='tone-replay'){playTone(false);}
+  else if(b.dataset.tone!==undefined){gradeTone(Number(b.dataset.tone));}
+  else if(b.dataset.subject){browse=false;subjectTo(b.dataset.subject);}
   else if(b.dataset.topic){search='';$('ac-search').value='';select(b.dataset.topic,b.dataset.targetStage||'learn',true);}
   else if(b.dataset.stage)stageTo(b.dataset.stage);
   else if(b.dataset.view){view=b.dataset.view;if(view==='exams')examFilter='all';resetAnswer();render();}

@@ -21,7 +21,7 @@ const srv=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeU
  async function setup(p,id,variant,mobile){
   await p.goto(base+'?game='+id);
   if(mobile&&await p.locator('[data-game="'+id+'"]').isVisible())await p.locator('[data-game="'+id+'"]').click();
-  if(id==='knowledge'&&fs.existsSync(path.join(root,'master/knowledge/content.js')))await p.waitForFunction(()=>[...document.querySelectorAll('#variant option')].some(o=>o.value==='Article recall'));
+  if(id==='knowledge'&&fs.existsSync(path.join(root,'master/knowledge/content.js')))await p.locator('#variant option[value="Article recall"]').waitFor({state:'attached'});
   await p.locator('#variant').selectOption(variant);
  }
  async function start(p){await p.locator('#join').click();await p.locator('#session-content').waitFor()}

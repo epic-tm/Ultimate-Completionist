@@ -62,7 +62,11 @@ const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
     {id:'lc2028:physics:circular-motion',title:'Uniform circular motion',number:'12',page:18,diagram:true},
     {id:'lc2028:chemistry:volumetric-analysis',title:'Titration stoichiometry',number:'0.2',page:31,diagram:true},
     {id:'lc2028:business:cash-flow',title:'Cash flow forecasting',number:'350',page:22,diagram:false},
-    {id:'lc2028:irish:future-plans',title:'An aimsir fháistineach',page:14,diagram:false}
+    {id:'lc2028:irish:future-plans',title:'An aimsir fháistineach',page:14,diagram:false},
+    {id:'lc2028:maths:binomial-model',title:'Binomial probability',number:'0.512',page:17,diagram:false},
+    {id:'lc2028:maths:normal-distribution',title:'Normal distribution and z-scores',number:'2',page:17,diagram:true},
+    {id:'lc2028:music:staff-key-signatures',title:'Staff reading and key signatures',number:'2',page:10,diagram:true},
+    {id:'lc2028:english:comparative-genre',title:'Literary genre: comparative technique',page:3,diagram:true}
   ]){
     await p.goto(url+'?topic='+encodeURIComponent(sample.id));
     await p.waitForSelector('h2:has-text("'+sample.title+'")');
@@ -79,6 +83,16 @@ const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
     else {await p.locator('#ac-entry').fill("Déanfaidh mé m'obair bhaile amárach");await p.getByRole('button',{name:'Reveal answer & self-assess'}).click();for(const box of await p.locator('.ac-rubric-item').all())await box.check();await p.getByRole('button',{name:'Record self-assessment'}).click();assert.match(await p.locator('#ac-result').innerText(),/all criteria met/)}
     assert.ok(p.url().includes(encodeURIComponent(sample.id)));
   }
+  await p.goto(url+'?topic='+encodeURIComponent('lc2028:music:aural-intervals'));
+  await p.locator('#ac-tone-new').waitFor();
+  assert.equal(await p.locator('[data-tone]:enabled').count(),0);
+  await p.locator('#ac-tone-new').click();
+  await p.locator('[data-tone]:enabled').first().waitFor({timeout:8000});
+  await p.locator('[data-tone]:enabled').first().click();
+  assert.match(await p.locator('#ac-tone-status').innerText(),/Session: [01]\/1/);
+  assert.equal(await p.locator('[data-tone]:enabled').count(),0);
+  await p.locator('#ac-tone-replay').scrollIntoViewIfNeeded();
+  await p.screenshot({path:path.join(shots,name+'-interval-drill.png'),fullPage:false});
   assert.deepEqual(errors,[]);
   await ctx.close();console.log(name+' browser passed');
  }

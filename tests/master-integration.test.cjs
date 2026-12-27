@@ -22,10 +22,13 @@ for(const size of [{width:1440,height:900},{width:390,height:844}]){
  // Achievement deep link chooses the requested existing ID and sends its View Guide to Handbook.
  await p.goto(base+'master/atlas.html?achievement=intellectual%2Fi-flags50');const f=p.frameLocator('#achievement-atlas');
  await f.locator('#milestoneTitle').waitFor({state:'visible'});assert.match(await f.locator('#milestoneTitle').innerText(),/Standard Bearer/i);assert.ok((await f.locator('#count').innerText()).includes(String(expectedCount)));
+ await f.locator('#benchmarkBtn').waitFor({state:'visible'});assert.match(await f.locator('#benchmarkBtn').innerText(),/unverified/i);await f.locator('#benchmarkBtn').click();await p.locator('#protocolTitle').filter({hasText:'Standard Bearer'}).waitFor();assert.match(await p.locator('#protocolTitle').innerText(),/Standard Bearer/i);
+ await p.goto(base+'master/atlas.html?achievement=physical%2Fp-reflex');await f.locator('#benchmarkBtn').waitFor({state:'visible'});assert.match(await f.locator('#benchmarkBtn').innerText(),/Observer protocol/i);
+ await p.goto(base+'master/atlas.html?achievement=intellectual%2Fi-flags50');await f.locator('#milestoneTitle').waitFor({state:'visible'});
  await f.locator('#guideBtn').click();await p.waitForURL(/knowledge\/index\.html/);assert.ok(p.url().includes('mode=handbook'));await p.locator('.cover-head h2').waitFor();assert.match(await p.locator('.cover-head h2').innerText(),/World geography/i);
  // Games entry opens true single-player lobby; Knowledge Arena can receive article.
  await p.goto(base+'master/games/index.html?game=world');await p.locator('#server-list').waitFor({state:'attached'});await p.locator('#lobby').waitFor({state:'visible'});assert.ok((await p.locator('#lobby').innerText()).includes('World Explorer'));
- await p.goto(base+'master/games/index.html?game=knowledge&article=knowledge.geography.coordinates');await p.waitForFunction(()=>document.querySelector('#variant')?.value==='Article recall');
+ await p.goto(base+'master/games/index.html?game=knowledge&article=knowledge.geography.coordinates');await p.locator('#variant option:checked').filter({hasText:'Article recall'}).waitFor({state:'attached'});
  // Verify dashboard launch routes preserve specific targets and never contact production.
  await p.goto(base+'index.html#dashboard');await p.waitForFunction(()=>typeof window.ucMasterOpen==='function');
  await p.evaluate(()=>window.ucMasterOpen('recall','lc2028:physics:acceleration'));await p.locator('.filter-note').waitFor();assert.ok(p.url().includes('topic=lc2028%3Aphysics%3Aacceleration'));

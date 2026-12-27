@@ -13,7 +13,7 @@ const srv=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeU
  for(const [name,viewport] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]]){
   const p=await browser.newPage({viewport,deviceScaleFactor:1});p.on('pageerror',e=>errors.push(e.message));
   await p.goto('http://127.0.0.1:'+srv.address().port+'/master/games/index.html?game=knowledge&article='+encodeURIComponent(a.id));
-  await p.waitForFunction(()=>document.querySelector('#variant')?.value==='Article recall');
+  await p.locator('#variant option:checked').filter({hasText:'Article recall'}).waitFor({state:'attached'});
   await p.locator('#join').click();const q=await p.locator('#question').innerText();assert.ok(a.recall.some(x=>x.question===q));
   await p.getByRole('button',{name:'Reveal answer',exact:true}).click();
   assert.equal(await p.locator('#feedback a').getAttribute('href'),'../knowledge/index.html?article='+encodeURIComponent(a.id));

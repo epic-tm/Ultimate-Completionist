@@ -390,6 +390,7 @@ function saveState(n,value){
  if(!achievementProgress.set(n.domain,n,value)){$('#trackingInfo').textContent='Storage unavailable. No changes saved.';return}
  const after=progress(n.domain,n).complete;if(before!==after)achievementMastery.completion(n.domain,n.id,after);render();show(n.id);notifySave(after&&!before?n:null);try{parent.updateProfile?.()}catch{}
 }
+let benchmarkRegistryPromise=null;
 function show(id){
  const n=ucById[id]&&Object.values(trees).flat().find(x=>x.id===id);if(!n)return;current=id;const result=progress(n.domain,n),done=result.complete;
  $('#milestoneBody').hidden=false;$('#guideBody').hidden=true;
@@ -398,6 +399,15 @@ function show(id){
  $('#milestoneTitle').textContent=n.name;$('#milestoneTitle').style.color='';$('#detail').dataset.frame=frameType(n);$('#detail').classList.toggle('done',done);$('#difficulty').textContent=(n.tier==='L'?'Legendary':'Tier '+n.tier)+' · '+n.skill;
  $('#requirement').textContent=n.desc;$('#verification').textContent=n.verification;
  $('#prerequisite').textContent=n.description;$('#related').replaceChildren();
+ const benchmark=$('#benchmarkBtn');benchmark.hidden=true;benchmark.removeAttribute('href');
+ if(ucMasterCataloguePreview&&(!n.hidden||done)&&n.kind!=='final'){
+  benchmarkRegistryPromise??=import('./master/assessments/protocols.js').catch(()=>null);
+  benchmarkRegistryPromise.then(registry=>{if(!registry||current!==id||!dlg.open)return;const protocol=registry.getProtocol(n.domain+'/'+n.id);if(!protocol)return;
+   const target=new URL('master/assessments/index.html',document.baseURI);target.searchParams.set('protocol',n.domain+'/'+n.id);
+   benchmark.href=target.href;benchmark.textContent=protocol.playable?'Benchmark practice · unverified':'Observer protocol · review';benchmark.hidden=false;
+  });
+ }
+
  const sources=$('#reviewSources');sources.replaceChildren();
  if(ucMasterCataloguePreview&&(n.status==='candidate'||n.reviewNote)){
   const note=document.createElement('small');note.textContent=n.status==='candidate'?'Proposed milestone, not yet published or verified.':n.reviewNote;sources.append(note);

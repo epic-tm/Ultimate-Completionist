@@ -1,0 +1,3282 @@
+{
+  "protocolVersion": "2026-12-28.1",
+  "generatorVersion": "uc-practice-v1",
+  "status": "Public review key snapshot; not yet approved as the official UC verification key. No learner answers or account data.",
+  "flagKey": {
+    "version": "flag-key-e85d7d84",
+    "rosterCount": 195,
+    "scope": "193 UN members + two observer entries; integrated reviewed game roster snapshot",
+    "rosterSource": [
+      "https://www.un.org/en/about-us/member-states",
+      "https://www.un.org/en/about-us/non-member-states",
+      "master/games/country-roster.tsv",
+      "master/games/WORLD-EXPLORER-DATA.md"
+    ],
+    "artworkSource": "flag-icons commit 800b69b1fdc022f14592d15ee4335d1db3b0f723; MIT license retained in master/games/assets/flags/LICENSE.txt",
+    "artworkLimitation": "Standardized four-by-three identification illustrations, not official aspect-ratio/colour reproductions. Formal assessment must specify a reviewed exact flag key and ambiguity conditions; near-identical flags explicitly require review.",
+    "aliasPolicy": "v1: case/spacing/diacritic/punctuation normalization; explicit common and official names; no fuzzy matching or bare Congo/Korea; colliding aliases removed.",
+    "rosterAndAliasSha256": "cc83d740d273ffd0c80b08ab63ab10cc81037e290a35c03c3c73c2faabb0a1e1",
+    "starter75": [
+      "IE",
+      "GB",
+      "FR",
+      "ES",
+      "PT",
+      "DE",
+      "IT",
+      "NO",
+      "SE",
+      "FI",
+      "DK",
+      "PL",
+      "CZ",
+      "AT",
+      "CH",
+      "GR",
+      "NL",
+      "JP",
+      "KR",
+      "CN",
+      "MN",
+      "IN",
+      "PK",
+      "BD",
+      "NP",
+      "TH",
+      "VN",
+      "PH",
+      "KH",
+      "LA",
+      "MM",
+      "BT",
+      "KZ",
+      "AE",
+      "EG",
+      "MA",
+      "DZ",
+      "TN",
+      "NG",
+      "GH",
+      "KE",
+      "ET",
+      "TZ",
+      "UG",
+      "RW",
+      "SN",
+      "NA",
+      "BW",
+      "ZM",
+      "CA",
+      "US",
+      "MX",
+      "GT",
+      "CU",
+      "JM",
+      "PA",
+      "CR",
+      "DO",
+      "HT",
+      "BR",
+      "AR",
+      "CL",
+      "PE",
+      "CO",
+      "EC",
+      "UY",
+      "PY",
+      "BO",
+      "VE",
+      "AU",
+      "NZ",
+      "PG",
+      "FJ",
+      "WS",
+      "TO"
+    ],
+    "starterStatus": "Author-proposed, six-region fixed 75 list; freeze after owner review, not final approved scope.",
+    "rows": [
+      {
+        "code": "AD",
+        "name": "Andorra",
+        "officialName": "Andorra",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "andorra"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ad.svg",
+        "sha256": "1914f0d751b810056fdde2fa27d5c255082b4eeaa5942f8ac27e48dca3a377ed"
+      },
+      {
+        "code": "AE",
+        "name": "United Arab Emirates",
+        "officialName": "United Arab Emirates",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "united arab emirates"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ae.svg",
+        "sha256": "cb1f0543c49ef1b0a1aead7ed1c4defe6214b6cad7f09831b429e9a685e0cd1c"
+      },
+      {
+        "code": "AF",
+        "name": "Afghanistan",
+        "officialName": "Afghanistan",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "afghanistan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/af.svg",
+        "sha256": "313a7dd89f3d4bdceae673908ede1bca4a2f1aa0ea3562d8e96fe430d3b4c690"
+      },
+      {
+        "code": "AG",
+        "name": "Antigua and Barbuda",
+        "officialName": "Antigua and Barbuda",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "antigua and barbuda"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ag.svg",
+        "sha256": "7d5235e29713f38c7021c893291eca1dcf1af56661cbba2b391cbe35336f3748"
+      },
+      {
+        "code": "AL",
+        "name": "Albania",
+        "officialName": "Albania",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "albania"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/al.svg",
+        "sha256": "4ae4d2950f6a08528639700e48d19930b964478a2548cb9bf41b898c2b757b11"
+      },
+      {
+        "code": "AM",
+        "name": "Armenia",
+        "officialName": "Armenia",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "armenia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/am.svg",
+        "sha256": "ebee6062fca00e867c7f6ebd05a08ca34c8c055f32ec8507bd46f678f89080e8"
+      },
+      {
+        "code": "AO",
+        "name": "Angola",
+        "officialName": "Angola",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "angola"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ao.svg",
+        "sha256": "2ae8008a19aa4d1a6d272cd608a2ec9f6bedb28a477b984d29cbc6db5c220913"
+      },
+      {
+        "code": "AR",
+        "name": "Argentina",
+        "officialName": "Argentina",
+        "region": "South America",
+        "membership": "member",
+        "accepted": [
+          "argentina"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ar.svg",
+        "sha256": "da39bfbe83fd35fae781f605c4a297b632f03ccf72d4cb0499e86dac8370663d"
+      },
+      {
+        "code": "AT",
+        "name": "Austria",
+        "officialName": "Austria",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "austria"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/at.svg",
+        "sha256": "a1e9a2df086eabe5fd6844838f37a004b6d4cf10b2dd80b2f8b7133e500b74d2"
+      },
+      {
+        "code": "AU",
+        "name": "Australia",
+        "officialName": "Australia",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "australia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/au.svg",
+        "sha256": "cc283bca048783fa28ce73bef2ce12144fcbfea5bfb79dd0c3b4044df7d20a4d"
+      },
+      {
+        "code": "AZ",
+        "name": "Azerbaijan",
+        "officialName": "Azerbaijan",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "azerbaijan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/az.svg",
+        "sha256": "6cff53dae60d5a66c4d82f9a3a251ceea7517e1475e79adf0a9960bbf61e7270"
+      },
+      {
+        "code": "BA",
+        "name": "Bosnia and Herzegovina",
+        "officialName": "Bosnia and Herzegovina",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "bosnia and herzegovina"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ba.svg",
+        "sha256": "2bcd35f5a6d63b53d9a8adcbb3b208b209cbba0f36dc1bd7790b9a5a86046be9"
+      },
+      {
+        "code": "BB",
+        "name": "Barbados",
+        "officialName": "Barbados",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "barbados"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bb.svg",
+        "sha256": "46cfd88ab5ea96e75627e044d008462586fbd04a346205dfd258984a46ffc27a"
+      },
+      {
+        "code": "BD",
+        "name": "Bangladesh",
+        "officialName": "Bangladesh",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "bangladesh"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bd.svg",
+        "sha256": "1aabb4a772651fb9a673660233d5bc6f3d78dfc71df09d567769bc97b9eb554f"
+      },
+      {
+        "code": "BE",
+        "name": "Belgium",
+        "officialName": "Belgium",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "belgium"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/be.svg",
+        "sha256": "8eeae9e608cbfcdf174b4189bd2a4482c74eb71f3d8adf5147ca361319486a22"
+      },
+      {
+        "code": "BF",
+        "name": "Burkina Faso",
+        "officialName": "Burkina Faso",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "burkina faso"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bf.svg",
+        "sha256": "9b5d13da276c66df3a9587fd067ba45415382e4ed2ed4f797e8d70e6192a8da4"
+      },
+      {
+        "code": "BG",
+        "name": "Bulgaria",
+        "officialName": "Bulgaria",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "bulgaria"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bg.svg",
+        "sha256": "d13ea4c2c3894dd537aa23d1a3c45d43a7b3b916eafdbad4428b21dd2f91cff3"
+      },
+      {
+        "code": "BH",
+        "name": "Bahrain",
+        "officialName": "Bahrain",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "bahrain"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bh.svg",
+        "sha256": "f44c5c2a9ccb8f7c094003953c9c203624f612b54ddc3c65544099e34dc7f043"
+      },
+      {
+        "code": "BI",
+        "name": "Burundi",
+        "officialName": "Burundi",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "burundi"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bi.svg",
+        "sha256": "bb9e09a4ec10f2b7d77c71ebbda0ae43be7faccecd2cdcd947669cbbbd5a3026"
+      },
+      {
+        "code": "BJ",
+        "name": "Benin",
+        "officialName": "Benin",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "benin"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bj.svg",
+        "sha256": "79ed42794a1dcbae9cf54d81218f6debd49b6820c9c75136b2acbbbda0f10e0a"
+      },
+      {
+        "code": "BN",
+        "name": "Brunei",
+        "officialName": "Brunei Darussalam",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "brunei",
+          "brunei darussalam"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bn.svg",
+        "sha256": "4fc01eb8e4b3d4776d179cd06dfca4f21ee7ca833751eb564e7943d3203b6851"
+      },
+      {
+        "code": "BO",
+        "name": "Bolivia",
+        "officialName": "Bolivia (Plurinational State of)",
+        "region": "South America",
+        "membership": "member",
+        "accepted": [
+          "bolivia",
+          "bolivia plurinational state of",
+          "plurinational state of bolivia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bo.svg",
+        "sha256": "cd78404a8b5afe2df9ffa86ef45cbf076f4c9b5fcb5a1603e5d3ac1db53065c1"
+      },
+      {
+        "code": "BR",
+        "name": "Brazil",
+        "officialName": "Brazil",
+        "region": "South America",
+        "membership": "member",
+        "accepted": [
+          "brazil"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/br.svg",
+        "sha256": "96657626b52d7171acd8a2bc5d479bdab3b26a36dffe9c82b2ca131131812904"
+      },
+      {
+        "code": "BS",
+        "name": "Bahamas",
+        "officialName": "Bahamas",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "bahamas",
+          "the bahamas"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bs.svg",
+        "sha256": "556960e79a20acb2c75c434bdd6bd21795bbb2017dd19d15f7eddbd4beba7b00"
+      },
+      {
+        "code": "BT",
+        "name": "Bhutan",
+        "officialName": "Bhutan",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "bhutan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bt.svg",
+        "sha256": "857d78235daa016bb142031d7db18f32bbd5b67ce16f814a506973a4b0d20168"
+      },
+      {
+        "code": "BW",
+        "name": "Botswana",
+        "officialName": "Botswana",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "botswana"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bw.svg",
+        "sha256": "c4353854684a3c8528abefe4abd72c34383762243f839728bfcc5ccc33073a38"
+      },
+      {
+        "code": "BY",
+        "name": "Belarus",
+        "officialName": "Belarus",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "belarus"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/by.svg",
+        "sha256": "497b541858319f75536f48ee935e07a49a34ac8c131dacd913cd37c27f5ad961"
+      },
+      {
+        "code": "BZ",
+        "name": "Belize",
+        "officialName": "Belize",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "belize"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/bz.svg",
+        "sha256": "56497d32d7d9ee151a248904a7af00be84ec77c3e05fe705580f221185ec5496"
+      },
+      {
+        "code": "CA",
+        "name": "Canada",
+        "officialName": "Canada",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "canada"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ca.svg",
+        "sha256": "85b8f57e377a029a84fb6f4284d56f5073352a42d645a9ac9ee18e27aff39aff"
+      },
+      {
+        "code": "CD",
+        "name": "Democratic Republic of the Congo",
+        "officialName": "Democratic Republic of the Congo",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "congo kinshasa",
+          "democratic republic of congo",
+          "democratic republic of the congo",
+          "dr congo",
+          "drc"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/cd.svg",
+        "sha256": "0d04f782bf1b87a4c1eb7ce49c7901200db6712678976fdde8b07430a9840b30"
+      },
+      {
+        "code": "CF",
+        "name": "Central African Republic",
+        "officialName": "Central African Republic",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "central african republic"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/cf.svg",
+        "sha256": "32d1710bbd411f9028d72261df5ccafefa9495a42c60929ccee45f59c57533d7"
+      },
+      {
+        "code": "CG",
+        "name": "Republic of the Congo",
+        "officialName": "Congo",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "congo brazzaville",
+          "republic of congo",
+          "republic of the congo"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/cg.svg",
+        "sha256": "6f980c270fb7ff310ae335c9b84a7c137ef30ca5cc2bc3728bda964f24fad00a"
+      },
+      {
+        "code": "CH",
+        "name": "Switzerland",
+        "officialName": "Switzerland",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "switzerland"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ch.svg",
+        "sha256": "ac676cd39d7032988598ef2dd73f6bebcd767738e3e469705d6a437835ac485c"
+      },
+      {
+        "code": "CI",
+        "name": "Côte d’Ivoire",
+        "officialName": "Côte d’Ivoire",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "cote d ivoire",
+          "ivory coast"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ci.svg",
+        "sha256": "90acd4b209f8bb5e392d4e0e10b27f331897b2054a08203086c61754866d53c2"
+      },
+      {
+        "code": "CL",
+        "name": "Chile",
+        "officialName": "Chile",
+        "region": "South America",
+        "membership": "member",
+        "accepted": [
+          "chile"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/cl.svg",
+        "sha256": "885fd0cb60c9648b0038364557f8a2b2657249e985ab8896a6cbce263e97a594"
+      },
+      {
+        "code": "CM",
+        "name": "Cameroon",
+        "officialName": "Cameroon",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "cameroon"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/cm.svg",
+        "sha256": "e9a90d65ace4fdbdf98016ceb92bfe880ab54db848e75a8e84b3c8755da52761"
+      },
+      {
+        "code": "CN",
+        "name": "China",
+        "officialName": "China",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "china"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/cn.svg",
+        "sha256": "ea5276044fc6f7f90109c761661aa912ec7fed7abfc046df37aa08065ff0af58"
+      },
+      {
+        "code": "CO",
+        "name": "Colombia",
+        "officialName": "Colombia",
+        "region": "South America",
+        "membership": "member",
+        "accepted": [
+          "colombia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/co.svg",
+        "sha256": "78c7f9ab5e00c4a9930f44b8c773724678821a1cbe02e14ef3fdfdc8e339f887"
+      },
+      {
+        "code": "CR",
+        "name": "Costa Rica",
+        "officialName": "Costa Rica",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "costa rica"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/cr.svg",
+        "sha256": "c9fddbf981dfad3c8108e777e73dbbf1213f5a70ef5e32291ebb364d47e8e4ad"
+      },
+      {
+        "code": "CU",
+        "name": "Cuba",
+        "officialName": "Cuba",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "cuba"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/cu.svg",
+        "sha256": "b67ae74663fcb46d3b85e72da983c80f31015600953542bdfd752e64a6998172"
+      },
+      {
+        "code": "CV",
+        "name": "Cabo Verde",
+        "officialName": "Cabo Verde",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "cabo verde",
+          "cape verde"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/cv.svg",
+        "sha256": "543a785315d7c7e19cbb0f8cfe670b925e88d8ac096ff0731a406f5c98dd5ff9"
+      },
+      {
+        "code": "CY",
+        "name": "Cyprus",
+        "officialName": "Cyprus",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "cyprus"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/cy.svg",
+        "sha256": "7395fe16342aaf16caa164a48b454511be489d56df3f82751e5772df84204837"
+      },
+      {
+        "code": "CZ",
+        "name": "Czechia",
+        "officialName": "Czechia",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "czech republic",
+          "czechia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/cz.svg",
+        "sha256": "353e50fdccca4ac6e6bce1a6a166d33c26b9face40ee2e2fb4835bddbcd1e1cc"
+      },
+      {
+        "code": "DE",
+        "name": "Germany",
+        "officialName": "Germany",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "germany"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/de.svg",
+        "sha256": "4452517b797ee06a3dadba55e5ee29f093ba794583d2261b3f21f416068d34e6"
+      },
+      {
+        "code": "DJ",
+        "name": "Djibouti",
+        "officialName": "Djibouti",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "djibouti"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/dj.svg",
+        "sha256": "874c56d58f451602113772fa1c9ac9daf64d167a0db5a67d7498f8d0de40e7de"
+      },
+      {
+        "code": "DK",
+        "name": "Denmark",
+        "officialName": "Denmark",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "denmark"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/dk.svg",
+        "sha256": "d2847c0bd7a1fb97977ee51f2f618c5ebc5898dd66ef9804f187613c27bdca1a"
+      },
+      {
+        "code": "DM",
+        "name": "Dominica",
+        "officialName": "Dominica",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "dominica"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/dm.svg",
+        "sha256": "f166b60d3d4232d341970d71486e9d5a24baa131573f4632cd35a3dc4003bf81"
+      },
+      {
+        "code": "DO",
+        "name": "Dominican Republic",
+        "officialName": "Dominican Republic",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "dominican republic"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/do.svg",
+        "sha256": "4a6ed0a4846878a97b59035c6d28a2994e1c09fff3b4864f06bc85bcb555dc62"
+      },
+      {
+        "code": "DZ",
+        "name": "Algeria",
+        "officialName": "Algeria",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "algeria"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/dz.svg",
+        "sha256": "5f8be8cf1b3acacf17a065d2638621aa4fc329de1731598bd6eba820338359e7"
+      },
+      {
+        "code": "EC",
+        "name": "Ecuador",
+        "officialName": "Ecuador",
+        "region": "South America",
+        "membership": "member",
+        "accepted": [
+          "ecuador"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ec.svg",
+        "sha256": "01cb59284a59b9698a169b68fac146e2ee04c2d68c420275b23c89ea9272d366"
+      },
+      {
+        "code": "EE",
+        "name": "Estonia",
+        "officialName": "Estonia",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "estonia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ee.svg",
+        "sha256": "14c1dfa83bb9d47725dc798dcea2f2689d0ff12bb9752d25d8c1be4da78d5f8d"
+      },
+      {
+        "code": "EG",
+        "name": "Egypt",
+        "officialName": "Egypt",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "egypt"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/eg.svg",
+        "sha256": "2f9eb26d91ef71906644cb7aef58cd6f670c1557252aa8d13de7255bb5620c66"
+      },
+      {
+        "code": "ER",
+        "name": "Eritrea",
+        "officialName": "Eritrea",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "eritrea"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/er.svg",
+        "sha256": "303eb551ff4c77a6b9606a3687ce4fdd90a97e8067ad78f392c498a2e8b83eea"
+      },
+      {
+        "code": "ES",
+        "name": "Spain",
+        "officialName": "Spain",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "spain"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/es.svg",
+        "sha256": "98b69843373abe0990aa308655dbb3b21207dc39110f218a3be9b11c7d8de936"
+      },
+      {
+        "code": "ET",
+        "name": "Ethiopia",
+        "officialName": "Ethiopia",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "ethiopia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/et.svg",
+        "sha256": "e910275b8efe2a8f7ac7ba802efa7d63af71a6fa7a3916ada05aa1d3edc3db0d"
+      },
+      {
+        "code": "FI",
+        "name": "Finland",
+        "officialName": "Finland",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "finland"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/fi.svg",
+        "sha256": "012edd984cf1879463c2855b7df02dea2f7de7f7a66b244fb1e22b4227f7aa65"
+      },
+      {
+        "code": "FJ",
+        "name": "Fiji",
+        "officialName": "Fiji",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "fiji"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/fj.svg",
+        "sha256": "3e6ea510810dae7c7d0289cd18e506ac084d1240facc4b8209695b7c0939a513"
+      },
+      {
+        "code": "FM",
+        "name": "Federated States of Micronesia",
+        "officialName": "Micronesia (Federated States of)",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "federated states of micronesia",
+          "micronesia",
+          "micronesia federated states of"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/fm.svg",
+        "sha256": "4c69b5695a8379dd11cb6b04e23044d6c599244a9b52e7c332461a4357a2a5dd"
+      },
+      {
+        "code": "FR",
+        "name": "France",
+        "officialName": "France",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "france"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/fr.svg",
+        "sha256": "423fc61d514309760d47c440679affa36d57b480147919b9cd88ebe1537792ef"
+      },
+      {
+        "code": "GA",
+        "name": "Gabon",
+        "officialName": "Gabon",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "gabon"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ga.svg",
+        "sha256": "bd84b1ac2d60efc1b2a19fee1f41922929509f50b841650088c16796736068c7"
+      },
+      {
+        "code": "GB",
+        "name": "United Kingdom",
+        "officialName": "United Kingdom of Great Britain and Northern Ireland",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "uk",
+          "united kingdom",
+          "united kingdom of great britain and northern ireland"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/gb.svg",
+        "sha256": "b00396451ed507f48a49d43bea036a3cc7f5ff176864b8d576d8c65ae4cc4e76"
+      },
+      {
+        "code": "GD",
+        "name": "Grenada",
+        "officialName": "Grenada",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "grenada"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/gd.svg",
+        "sha256": "9ecbfe4884f64b4eab7ccd8413b31abe29727e38df110cb6c7b8d9d00a41327c"
+      },
+      {
+        "code": "GE",
+        "name": "Georgia",
+        "officialName": "Georgia",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "georgia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ge.svg",
+        "sha256": "0e1418ed6a0444155d2b45c1f5b631a7b8b036801a12eb0a5e9aeae004838786"
+      },
+      {
+        "code": "GH",
+        "name": "Ghana",
+        "officialName": "Ghana",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "ghana"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/gh.svg",
+        "sha256": "53c55ca455293bceecfe6a5d6b12dc0bb670734c50bfd95cb21dc4ef12197405"
+      },
+      {
+        "code": "GM",
+        "name": "Gambia",
+        "officialName": "Gambia",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "gambia",
+          "the gambia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/gm.svg",
+        "sha256": "2e02e4290a0fb7441ec29002afdb982eb91f2f907d7818abb8b2a43a02ef55a8"
+      },
+      {
+        "code": "GN",
+        "name": "Guinea",
+        "officialName": "Guinea",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "guinea"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/gn.svg",
+        "sha256": "30955b92b21343e1298c770a680c0be09d9c44a5b3bcd2ee69556ad622c1c497"
+      },
+      {
+        "code": "GQ",
+        "name": "Equatorial Guinea",
+        "officialName": "Equatorial Guinea",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "equatorial guinea"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/gq.svg",
+        "sha256": "61ddf0a98d1d4bf93c6ec53eec080662efceabc37d1361eda4e7d291e10976d8"
+      },
+      {
+        "code": "GR",
+        "name": "Greece",
+        "officialName": "Greece",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "greece"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/gr.svg",
+        "sha256": "3f3f5bc11b61292dd3614a9839342183db3fe8dcd76521032f16a2468fd41d55"
+      },
+      {
+        "code": "GT",
+        "name": "Guatemala",
+        "officialName": "Guatemala",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "guatemala"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/gt.svg",
+        "sha256": "4bea68ff50d1217a02d64d79d6a1bb9917f137675d4887b104c6f544eac09684"
+      },
+      {
+        "code": "GW",
+        "name": "Guinea-Bissau",
+        "officialName": "Guinea-Bissau",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "guinea bissau"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/gw.svg",
+        "sha256": "e96e9ab558417a2676d3f690049ee6cb7b6d4b4028b78b00fad45a09cffa7342"
+      },
+      {
+        "code": "GY",
+        "name": "Guyana",
+        "officialName": "Guyana",
+        "region": "South America",
+        "membership": "member",
+        "accepted": [
+          "guyana"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/gy.svg",
+        "sha256": "3752aa7b3a796c167cae137025f92d973ce0403006946dfa8a06872cf9fcec06"
+      },
+      {
+        "code": "HN",
+        "name": "Honduras",
+        "officialName": "Honduras",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "honduras"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/hn.svg",
+        "sha256": "49d881a20db898029bf73d22f5a167aab0a75e257dc987970d272f25d055a884"
+      },
+      {
+        "code": "HR",
+        "name": "Croatia",
+        "officialName": "Croatia",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "croatia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/hr.svg",
+        "sha256": "f6db0eb906b48dc7b4d6da48e8a73ccedff47ee2f972d0cca16d231913880154"
+      },
+      {
+        "code": "HT",
+        "name": "Haiti",
+        "officialName": "Haiti",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "haiti"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ht.svg",
+        "sha256": "96c7c5f20413ae5a85861a3da69a728b77a4f528cff6e4dbc03d89c23ab49032"
+      },
+      {
+        "code": "HU",
+        "name": "Hungary",
+        "officialName": "Hungary",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "hungary"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/hu.svg",
+        "sha256": "0d726169748c0567f368dccc49d96cd7b594920994dd2b46023a4ff4a1e0133b"
+      },
+      {
+        "code": "ID",
+        "name": "Indonesia",
+        "officialName": "Indonesia",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "indonesia"
+        ],
+        "ambiguousWith": "MC",
+        "assetPath": "master/games/assets/flags/id.svg",
+        "sha256": "797ef5bcb15230b53ab97f79d29414c50560ceb9831f79e87dbf299ac2e50550"
+      },
+      {
+        "code": "IE",
+        "name": "Ireland",
+        "officialName": "Ireland",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "ireland"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ie.svg",
+        "sha256": "94c1e5b74a8c86f661e3a89008c4a1e059e8f4ff39dcaae157aed139e48bd4be"
+      },
+      {
+        "code": "IL",
+        "name": "Israel",
+        "officialName": "Israel",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "israel"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/il.svg",
+        "sha256": "4cb4e0d15b4eca79881c53fe148008e2eb821ce996f362e45bba2a8ef11d9fa5"
+      },
+      {
+        "code": "IN",
+        "name": "India",
+        "officialName": "India",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "india"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/in.svg",
+        "sha256": "a9d8de98258947650012da951adbf5d53ec583a7bea90734cc8324f06fc6f096"
+      },
+      {
+        "code": "IQ",
+        "name": "Iraq",
+        "officialName": "Iraq",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "iraq"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/iq.svg",
+        "sha256": "7ec69f9476a29d3033a6fb23c726c4bd0ce9f7467518af1bf9af71a147f972cf"
+      },
+      {
+        "code": "IR",
+        "name": "Iran",
+        "officialName": "Iran (Islamic Republic of)",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "iran",
+          "iran islamic republic of",
+          "islamic republic of iran"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ir.svg",
+        "sha256": "5276fb45fb712d7bc08950602ae0065e31062609c5d8e32735026d4c7f3bfaab"
+      },
+      {
+        "code": "IS",
+        "name": "Iceland",
+        "officialName": "Iceland",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "iceland"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/is.svg",
+        "sha256": "4ef2de6fb25ff5a16789e8ffc3b68894527e68c89dce3b4e1118f5bbcc0bb7ae"
+      },
+      {
+        "code": "IT",
+        "name": "Italy",
+        "officialName": "Italy",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "italy"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/it.svg",
+        "sha256": "9fa88118818d9b64838f578e2babcca3d0630aed21b5c33b34aff7ac5ce506bc"
+      },
+      {
+        "code": "JM",
+        "name": "Jamaica",
+        "officialName": "Jamaica",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "jamaica"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/jm.svg",
+        "sha256": "889afe3e8e2b0606d31d244cee8b471cc92c171df2ad2298c83d9028fe56a307"
+      },
+      {
+        "code": "JO",
+        "name": "Jordan",
+        "officialName": "Jordan",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "jordan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/jo.svg",
+        "sha256": "1949e881ac6789e858ca7da105475a119f0268bf6cc979e64d22a1c2a1c5835e"
+      },
+      {
+        "code": "JP",
+        "name": "Japan",
+        "officialName": "Japan",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "japan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/jp.svg",
+        "sha256": "ffc08a35d9c1f9a07ee58767ee2706851df4ad8f155d06233e59e1cf9d22b85b"
+      },
+      {
+        "code": "KE",
+        "name": "Kenya",
+        "officialName": "Kenya",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "kenya"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ke.svg",
+        "sha256": "699163d87382eb969d8a26d4ce1a99a00264e8b7b95276abf585476506f46e82"
+      },
+      {
+        "code": "KG",
+        "name": "Kyrgyzstan",
+        "officialName": "Kyrgyzstan",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "kyrgyzstan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/kg.svg",
+        "sha256": "b73234fef34e3edccedc14c4fcd1f0a2b42e4a025137b38860fe1add7f747b40"
+      },
+      {
+        "code": "KH",
+        "name": "Cambodia",
+        "officialName": "Cambodia",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "cambodia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/kh.svg",
+        "sha256": "21a9681682a2158cab294bd1826a2dda2e3edf17aff891d692c6c976c3d9c874"
+      },
+      {
+        "code": "KI",
+        "name": "Kiribati",
+        "officialName": "Kiribati",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "kiribati"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ki.svg",
+        "sha256": "37a330c0870699aa33526d4c315acfae8e0d647ab496c9d69cf9a611336fc7dc"
+      },
+      {
+        "code": "KM",
+        "name": "Comoros",
+        "officialName": "Comoros",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "comoros"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/km.svg",
+        "sha256": "52c9a106cfa53db331f64366690ed4a061eee9ddf1b2fcbcf6265ff3e6effe30"
+      },
+      {
+        "code": "KN",
+        "name": "Saint Kitts and Nevis",
+        "officialName": "Saint Kitts and Nevis",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "saint kitts and nevis",
+          "st kitts and nevis"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/kn.svg",
+        "sha256": "3ee00cc02a56fcd6109d5f62b36fc720a5ac5799a4d820bf5fb586d7a1605fe1"
+      },
+      {
+        "code": "KP",
+        "name": "North Korea",
+        "officialName": "Democratic People's Republic of Korea",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "democratic people s republic of korea",
+          "dprk",
+          "north korea"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/kp.svg",
+        "sha256": "18440e5a6557ddd7eaa14d98557ba0195a2269c28a8edd19fca5efa0829d08f7"
+      },
+      {
+        "code": "KR",
+        "name": "South Korea",
+        "officialName": "Republic of Korea",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "republic of korea",
+          "rok",
+          "south korea"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/kr.svg",
+        "sha256": "39c217eb3f69199af64bdd02f911ab09c09441efc254dec522a3730f01d2b76d"
+      },
+      {
+        "code": "KW",
+        "name": "Kuwait",
+        "officialName": "Kuwait",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "kuwait"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/kw.svg",
+        "sha256": "0a084e56e7650f412d3834e02dc7b159eeb520ad313498c19052528325357bd0"
+      },
+      {
+        "code": "KZ",
+        "name": "Kazakhstan",
+        "officialName": "Kazakhstan",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "kazakhstan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/kz.svg",
+        "sha256": "381b22e4c287b13e191c208bccfc2cfb9156cd657de248f033b920a0c713a1f3"
+      },
+      {
+        "code": "LA",
+        "name": "Laos",
+        "officialName": "Lao People's Democratic Republic",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "lao people s democratic republic",
+          "laos"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/la.svg",
+        "sha256": "71606b4e979f1689f3ed00a6c3e4af928dbcec6463c447e3ed0b0eec6f981e0d"
+      },
+      {
+        "code": "LB",
+        "name": "Lebanon",
+        "officialName": "Lebanon",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "lebanon"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/lb.svg",
+        "sha256": "d79889229926a9f033e666e4ddbdf7a2100c7cab7a75d63931e9a3d4751d5ae0"
+      },
+      {
+        "code": "LC",
+        "name": "Saint Lucia",
+        "officialName": "Saint Lucia",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "saint lucia",
+          "st lucia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/lc.svg",
+        "sha256": "99645e005699eba454a0c3bf052b84d161267b615d8be60c41acb41f9355e47d"
+      },
+      {
+        "code": "LI",
+        "name": "Liechtenstein",
+        "officialName": "Liechtenstein",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "liechtenstein"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/li.svg",
+        "sha256": "6c491fedb38ed718003b5e20e67f34d2bfe2cf6ab690acbb15b141418757cf98"
+      },
+      {
+        "code": "LK",
+        "name": "Sri Lanka",
+        "officialName": "Sri Lanka",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "sri lanka"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/lk.svg",
+        "sha256": "12ee33c8ff6a1bb556cbc0f7edd140f661145e9e82d51e8ed96bab72fd371c79"
+      },
+      {
+        "code": "LR",
+        "name": "Liberia",
+        "officialName": "Liberia",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "liberia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/lr.svg",
+        "sha256": "68c8fbb2d735e3df572b2141f927beb7758e225b0607936a9784fa28de0cee76"
+      },
+      {
+        "code": "LS",
+        "name": "Lesotho",
+        "officialName": "Lesotho",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "lesotho"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ls.svg",
+        "sha256": "83d2e4152ef06ed39f5792dd2d5b9aa9953e3cbfe645f0384449e87b73dc96fb"
+      },
+      {
+        "code": "LT",
+        "name": "Lithuania",
+        "officialName": "Lithuania",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "lithuania"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/lt.svg",
+        "sha256": "dc0401993f6e14b3a58fa496d874b95dfcb58614052a868b14492166782c1006"
+      },
+      {
+        "code": "LU",
+        "name": "Luxembourg",
+        "officialName": "Luxembourg",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "luxembourg"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/lu.svg",
+        "sha256": "1b67ec26ca7e7edac98abc10503af97673a3cfa03b753da1809ae696d0013f14"
+      },
+      {
+        "code": "LV",
+        "name": "Latvia",
+        "officialName": "Latvia",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "latvia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/lv.svg",
+        "sha256": "31336b7ad65cb3399ed5a3c771c2b89c5a9110a891c0f3abdcb18ac493d84613"
+      },
+      {
+        "code": "LY",
+        "name": "Libya",
+        "officialName": "Libya",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "libya"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ly.svg",
+        "sha256": "47d96b6e011cd540bdeb30155cbd7994f929cd2f5b84cffdd50936b876823f41"
+      },
+      {
+        "code": "MA",
+        "name": "Morocco",
+        "officialName": "Morocco",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "morocco"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ma.svg",
+        "sha256": "f40ebe787304bee4b500d497453e32baf510aee48eb27096d61337dbfc83bf2f"
+      },
+      {
+        "code": "MC",
+        "name": "Monaco",
+        "officialName": "Monaco",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "monaco"
+        ],
+        "ambiguousWith": "ID",
+        "assetPath": "master/games/assets/flags/mc.svg",
+        "sha256": "b7ff68fca4252d9208522d974eafa8a68be0bca7e306c418b06eb4ef7b40a9b1"
+      },
+      {
+        "code": "MD",
+        "name": "Moldova",
+        "officialName": "Republic of Moldova",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "moldova",
+          "republic of moldova"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/md.svg",
+        "sha256": "6b9cbfa90115dd638139bb3959c22e3ebcb423062b29d992d9bac72690a4b563"
+      },
+      {
+        "code": "ME",
+        "name": "Montenegro",
+        "officialName": "Montenegro",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "montenegro"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/me.svg",
+        "sha256": "d284332e23ef88ae4f1b957ce1c6d9b9f691f94e4726f15d1a4219840008387b"
+      },
+      {
+        "code": "MG",
+        "name": "Madagascar",
+        "officialName": "Madagascar",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "madagascar"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/mg.svg",
+        "sha256": "6152a613ee5e9ed19d863a6c3d2b3f81ac26ab97fda74feeabd21fd1143e622f"
+      },
+      {
+        "code": "MH",
+        "name": "Marshall Islands",
+        "officialName": "Marshall Islands",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "marshall islands"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/mh.svg",
+        "sha256": "14d63d3368862669596afd8052ae68727a505950502e08ce8674b63911fe34f9"
+      },
+      {
+        "code": "MK",
+        "name": "North Macedonia",
+        "officialName": "North Macedonia",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "north macedonia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/mk.svg",
+        "sha256": "fd99dc453180436f9a05a3d1e6820da18616228eadf34b97baa9d57898314b39"
+      },
+      {
+        "code": "ML",
+        "name": "Mali",
+        "officialName": "Mali",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "mali"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ml.svg",
+        "sha256": "1ab8af3db9419aed66f12cb6c1b634fb9f4c5ac3fdb191802ab3ea54ed051caf"
+      },
+      {
+        "code": "MM",
+        "name": "Myanmar",
+        "officialName": "Myanmar",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "burma",
+          "myanmar"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/mm.svg",
+        "sha256": "c0b2e23a7e202ff2ad69421ea1b528e58af4e541fc2f4b986479a9cdef7f18e0"
+      },
+      {
+        "code": "MN",
+        "name": "Mongolia",
+        "officialName": "Mongolia",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "mongolia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/mn.svg",
+        "sha256": "7f550ea15fc488508fbfc0578ea2f5b3623a66cc5d764ba1bae9c0e930ffdddb"
+      },
+      {
+        "code": "MR",
+        "name": "Mauritania",
+        "officialName": "Mauritania",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "mauritania"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/mr.svg",
+        "sha256": "03653b9524660cbee351390d135f4d9aaede51b856a03271dbe209ca6a729b89"
+      },
+      {
+        "code": "MT",
+        "name": "Malta",
+        "officialName": "Malta",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "malta"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/mt.svg",
+        "sha256": "3187cc1e00895fbe2e152e5e23808adde78d7b30029ecb848aece35441c6357f"
+      },
+      {
+        "code": "MU",
+        "name": "Mauritius",
+        "officialName": "Mauritius",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "mauritius"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/mu.svg",
+        "sha256": "14140d42c6c01a645dde1d4721c2b4e477eb96333cfa7002c3f457a177318a3a"
+      },
+      {
+        "code": "MV",
+        "name": "Maldives",
+        "officialName": "Maldives",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "maldives"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/mv.svg",
+        "sha256": "5546d527d669b3935bbff11e0344fb8522200cf5ea84eba730d8a7a0b1e86f15"
+      },
+      {
+        "code": "MW",
+        "name": "Malawi",
+        "officialName": "Malawi",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "malawi"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/mw.svg",
+        "sha256": "04b738b9d742a312ccdeb2b3d0768073f456a158564c4f40c13eb6938ce441ad"
+      },
+      {
+        "code": "MX",
+        "name": "Mexico",
+        "officialName": "Mexico",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "mexico"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/mx.svg",
+        "sha256": "a69c2cc882900cde5fdb04b6baa89bcb365580d33152d4d00d572c79ebdb535e"
+      },
+      {
+        "code": "MY",
+        "name": "Malaysia",
+        "officialName": "Malaysia",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "malaysia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/my.svg",
+        "sha256": "eff6c5c51f5ae7079ffec3e0f22ab8275ea8b2685220c576d7cbb722ffe3af7a"
+      },
+      {
+        "code": "MZ",
+        "name": "Mozambique",
+        "officialName": "Mozambique",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "mozambique"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/mz.svg",
+        "sha256": "65992072879070c8c580027e6927ecd91a62e086d2ddbab7672c49f8f3a59e8a"
+      },
+      {
+        "code": "NA",
+        "name": "Namibia",
+        "officialName": "Namibia",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "namibia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/na.svg",
+        "sha256": "4720c5bc873c61d579b26e3ec52e04e96a3deaf9a8b1b05fc2312e2156bdcebe"
+      },
+      {
+        "code": "NE",
+        "name": "Niger",
+        "officialName": "Niger",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "niger"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ne.svg",
+        "sha256": "4b91653d53f76ddaf492a61adad3c1be86528ee9f23d7a18a6044c4eed165cad"
+      },
+      {
+        "code": "NG",
+        "name": "Nigeria",
+        "officialName": "Nigeria",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "nigeria"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ng.svg",
+        "sha256": "b7a2a45a6499095efce41592428ff558ec5bd83d2751858dfe5fa4589334b66f"
+      },
+      {
+        "code": "NI",
+        "name": "Nicaragua",
+        "officialName": "Nicaragua",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "nicaragua"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ni.svg",
+        "sha256": "7bddc15b42cc2021b8c7d730b8e53e0e5fff4785ccc04c135111481b578e574c"
+      },
+      {
+        "code": "NL",
+        "name": "Netherlands",
+        "officialName": "Netherlands (Kingdom of the)",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "netherlands",
+          "netherlands kingdom of the"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/nl.svg",
+        "sha256": "7640cc4158156d9c09d4248c8a271fd6857dd98818ca20f4e481ec4bebcb3356"
+      },
+      {
+        "code": "NO",
+        "name": "Norway",
+        "officialName": "Norway",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "norway"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/no.svg",
+        "sha256": "e15687acb9338c969671c498668b5b1e657063f493d4b79b37469f42259002c0"
+      },
+      {
+        "code": "NP",
+        "name": "Nepal",
+        "officialName": "Nepal",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "nepal"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/np.svg",
+        "sha256": "75845391339e87219826925739c400ed4e5310cf7f646407b87445b3fa528f13"
+      },
+      {
+        "code": "NR",
+        "name": "Naoero (formerly Nauru)",
+        "officialName": "Naoero",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "naoero",
+          "naoero formerly nauru",
+          "nauru"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/nr.svg",
+        "sha256": "f1de4b06479d454bb0a23a1bfee221e97d68e0a128002bfef1a1b3ea4c88ad46"
+      },
+      {
+        "code": "NZ",
+        "name": "New Zealand",
+        "officialName": "New Zealand",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "new zealand"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/nz.svg",
+        "sha256": "421e3f53e86b232c78b02e57ed7973f49c29cead61a2b7413105ce2ea4c059b4"
+      },
+      {
+        "code": "OM",
+        "name": "Oman",
+        "officialName": "Oman",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "oman"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/om.svg",
+        "sha256": "9ef3103e095d6f533d88d7122742dc5919d51c9b9b1e81b3cd70b66a5232f65b"
+      },
+      {
+        "code": "PA",
+        "name": "Panama",
+        "officialName": "Panama",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "panama"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/pa.svg",
+        "sha256": "b766b025293ec580280a72f741db99e003e70fdae6e63c10b37a842bf6fd74f9"
+      },
+      {
+        "code": "PE",
+        "name": "Peru",
+        "officialName": "Peru",
+        "region": "South America",
+        "membership": "member",
+        "accepted": [
+          "peru"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/pe.svg",
+        "sha256": "dbcb666ecb50f85dc3b78f21e4778edce1c11031c753e53c2100e8fa98964419"
+      },
+      {
+        "code": "PG",
+        "name": "Papua New Guinea",
+        "officialName": "Papua New Guinea",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "papua new guinea"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/pg.svg",
+        "sha256": "714a71ca53809a94c66939d21d435fc30bd03458078d2626775fbc752587e05f"
+      },
+      {
+        "code": "PH",
+        "name": "Philippines",
+        "officialName": "Philippines",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "philippines"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ph.svg",
+        "sha256": "dfae1ba7e5ed1023fcbe525d9a9983d0e94d7e87115b5fd50247d72a3642ed21"
+      },
+      {
+        "code": "PK",
+        "name": "Pakistan",
+        "officialName": "Pakistan",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "pakistan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/pk.svg",
+        "sha256": "3791076d6044014fd88d06383c62d6d3aaf01c9d6bd6fa75f32e9becde753c01"
+      },
+      {
+        "code": "PL",
+        "name": "Poland",
+        "officialName": "Poland",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "poland"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/pl.svg",
+        "sha256": "5c3e6bebed4b984e2e50473961fffcd4d35c31b33c5ba732641a5010e103fa0e"
+      },
+      {
+        "code": "PS",
+        "name": "State of Palestine",
+        "officialName": "State of Palestine",
+        "region": "Asia",
+        "membership": "observer",
+        "accepted": [
+          "palestine",
+          "state of palestine"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ps.svg",
+        "sha256": "b5b0c8b92a0b3c266a01d54ac5eb2fa0738f756abdbafe69047f1c8d24b7c80d"
+      },
+      {
+        "code": "PT",
+        "name": "Portugal",
+        "officialName": "Portugal",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "portugal"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/pt.svg",
+        "sha256": "7dfff87d6aebc436c683ca97a496a8d5d9ec0d5f06e1ad82aee9645e34bed611"
+      },
+      {
+        "code": "PW",
+        "name": "Palau",
+        "officialName": "Palau",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "palau"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/pw.svg",
+        "sha256": "6ee2a79c4bfe82f9c52541d2174c0b93403952f58d0afd9ac31720d50b2cc222"
+      },
+      {
+        "code": "PY",
+        "name": "Paraguay",
+        "officialName": "Paraguay",
+        "region": "South America",
+        "membership": "member",
+        "accepted": [
+          "paraguay"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/py.svg",
+        "sha256": "9bbc5962e1f7e6d78e3243eea8fb97983fa6086a531d993dca2bcce33eacd0e2"
+      },
+      {
+        "code": "QA",
+        "name": "Qatar",
+        "officialName": "Qatar",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "qatar"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/qa.svg",
+        "sha256": "fb955ef352ff3ba1ea980090c31d5cf15257729d32949d04b18402651e93b986"
+      },
+      {
+        "code": "RO",
+        "name": "Romania",
+        "officialName": "Romania",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "romania"
+        ],
+        "ambiguousWith": "TD",
+        "assetPath": "master/games/assets/flags/ro.svg",
+        "sha256": "c04aefa55d5e45a1708f0df40925176b7a814684a7a5b77b2d41a422c013097b"
+      },
+      {
+        "code": "RS",
+        "name": "Serbia",
+        "officialName": "Serbia",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "serbia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/rs.svg",
+        "sha256": "b6e08e2eca1ec4c287e5d5d7c36d7d4ad9503ad030133b04cf315f95ab49961c"
+      },
+      {
+        "code": "RU",
+        "name": "Russia",
+        "officialName": "Russian Federation",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "russia",
+          "russian federation"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ru.svg",
+        "sha256": "e2722f9f1cc404fa8f215f56cb03de69c6952f54f02e5c5e8abd9cf461abfab2"
+      },
+      {
+        "code": "RW",
+        "name": "Rwanda",
+        "officialName": "Rwanda",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "rwanda"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/rw.svg",
+        "sha256": "9512100aa3e8079ed3780e8b3d6cd6a49639d0986ad78a709f81e9d0827b65b2"
+      },
+      {
+        "code": "SA",
+        "name": "Saudi Arabia",
+        "officialName": "Saudi Arabia",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "saudi arabia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sa.svg",
+        "sha256": "5738c8cfca5fea63587cbcf69237996c8ce6283f8016853150686f37311b620e"
+      },
+      {
+        "code": "SB",
+        "name": "Solomon Islands",
+        "officialName": "Solomon Islands",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "solomon islands"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sb.svg",
+        "sha256": "bb9e084784a418bf88f2641c862ecb0bdd4e6a07bbdc5534de074d29b1ffd97c"
+      },
+      {
+        "code": "SC",
+        "name": "Seychelles",
+        "officialName": "Seychelles",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "seychelles"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sc.svg",
+        "sha256": "30cdbe42a1aed2dab0b26cb7b510901813cad3289835ef58e07d5ff1b554ec61"
+      },
+      {
+        "code": "SD",
+        "name": "Sudan",
+        "officialName": "Sudan",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "sudan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sd.svg",
+        "sha256": "8eb548786029bfd81f30ac1773e2977e906b3679bd956fcf8db9ecf663c7d2c0"
+      },
+      {
+        "code": "SE",
+        "name": "Sweden",
+        "officialName": "Sweden",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "sweden"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/se.svg",
+        "sha256": "85c04670b0d7d26258a4f57bbba1bc12464add1d6be012c6aa03b319c5f17617"
+      },
+      {
+        "code": "SG",
+        "name": "Singapore",
+        "officialName": "Singapore",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "singapore"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sg.svg",
+        "sha256": "5e4819d5a6614d62f24a8aa5e058d47b70517a345a2b97b332846e9ddb3bc7fa"
+      },
+      {
+        "code": "SI",
+        "name": "Slovenia",
+        "officialName": "Slovenia",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "slovenia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/si.svg",
+        "sha256": "024e5e049e61166eeee89d92c55960e8b39f53f3f35f91ba9e01048b1328ae4d"
+      },
+      {
+        "code": "SK",
+        "name": "Slovakia",
+        "officialName": "Slovakia",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "slovakia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sk.svg",
+        "sha256": "52cd599ab68a0c0bb567b506c2ee43ce54d2913ec9135290cc4570f703e3dadc"
+      },
+      {
+        "code": "SL",
+        "name": "Sierra Leone",
+        "officialName": "Sierra Leone",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "sierra leone"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sl.svg",
+        "sha256": "f2fc7704e164a8ab1b57631b9521e6329d24e4cc71fe86f7e83bc661317b54a5"
+      },
+      {
+        "code": "SM",
+        "name": "San Marino",
+        "officialName": "San Marino",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "san marino"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sm.svg",
+        "sha256": "6ab4f44122403692f4ec689f7eb2ff86d40b743d82afcd04aa383d92d99e842e"
+      },
+      {
+        "code": "SN",
+        "name": "Senegal",
+        "officialName": "Senegal",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "senegal"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sn.svg",
+        "sha256": "a964a23de92450841ffe6d9dce7b5ef8566dbb3e0f0351366cf31636e3ff4724"
+      },
+      {
+        "code": "SO",
+        "name": "Somalia",
+        "officialName": "Somalia",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "somalia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/so.svg",
+        "sha256": "9acaf889ea7f30a38d8f2dca3654c3775f9ef9d8b51dfd942b00568c25d037e6"
+      },
+      {
+        "code": "SR",
+        "name": "Suriname",
+        "officialName": "Suriname",
+        "region": "South America",
+        "membership": "member",
+        "accepted": [
+          "suriname"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sr.svg",
+        "sha256": "353ba5b84e88579f675bb47ec656909ce966f9aee7b4b3e3ed134cb4210198e6"
+      },
+      {
+        "code": "SS",
+        "name": "South Sudan",
+        "officialName": "South Sudan",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "south sudan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ss.svg",
+        "sha256": "bbdc4714f32a5929cc1adbcddf4f5c10c8a67c0e60a8dfffa906b3acfc358478"
+      },
+      {
+        "code": "ST",
+        "name": "São Tomé and Príncipe",
+        "officialName": "Sao Tome and Principe",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "sao tome and principe"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/st.svg",
+        "sha256": "e538c14e1e868e6edce0df6c4c74500f5589ee2097b422bd00e9ca2e41f62ec2"
+      },
+      {
+        "code": "SV",
+        "name": "El Salvador",
+        "officialName": "El Salvador",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "el salvador"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sv.svg",
+        "sha256": "4c2b4e2b8bbb85d6cb97a5a35399f6fa9f269dc4b4c17591350441b61137041d"
+      },
+      {
+        "code": "SY",
+        "name": "Syria",
+        "officialName": "Syrian Arab Republic",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "syria",
+          "syrian arab republic"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sy.svg",
+        "sha256": "ab1007c70e90fbe3a1cd4e0fe625228535c46478b3a1a39b590daf7547176695"
+      },
+      {
+        "code": "SZ",
+        "name": "Eswatini",
+        "officialName": "Eswatini",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "eswatini",
+          "swaziland"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/sz.svg",
+        "sha256": "8ce2237b277b9a5645126f305a7c026b9073c05e8becabdb4c4b4cbf2774d63f"
+      },
+      {
+        "code": "TD",
+        "name": "Chad",
+        "officialName": "Chad",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "chad"
+        ],
+        "ambiguousWith": "RO",
+        "assetPath": "master/games/assets/flags/td.svg",
+        "sha256": "c0e5333a6160b2308abe46411b1fb0c5d7ba439d0ece9e16a9c48ffefd9a7be4"
+      },
+      {
+        "code": "TG",
+        "name": "Togo",
+        "officialName": "Togo",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "togo"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/tg.svg",
+        "sha256": "688db475bfdd94ae70a042cf1b0ab99b77bd2a11fff9ad1f2cdf91f9dd610abe"
+      },
+      {
+        "code": "TH",
+        "name": "Thailand",
+        "officialName": "Thailand",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "thailand"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/th.svg",
+        "sha256": "e3152829b43df1abc6cb8fceff842584013e3bb6b2d432c4cc0397f282e050b1"
+      },
+      {
+        "code": "TJ",
+        "name": "Tajikistan",
+        "officialName": "Tajikistan",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "tajikistan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/tj.svg",
+        "sha256": "9fe5fa7b7599922771b37125e342d47966ad2ddfe9b253343f51e6287c0161a0"
+      },
+      {
+        "code": "TL",
+        "name": "Timor-Leste",
+        "officialName": "Timor-Leste",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "east timor",
+          "timor leste"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/tl.svg",
+        "sha256": "448629012708916bb7c3d707f8a8f1245abf861dc5d01053987930cd12b310a8"
+      },
+      {
+        "code": "TM",
+        "name": "Turkmenistan",
+        "officialName": "Turkmenistan",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "turkmenistan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/tm.svg",
+        "sha256": "378178e3d5c91c62dafd0416b3f2b789f9505d26db0aef93dab8f5979ad60841"
+      },
+      {
+        "code": "TN",
+        "name": "Tunisia",
+        "officialName": "Tunisia",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "tunisia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/tn.svg",
+        "sha256": "8e0274e5762a4d5f783e64f1206dd69008454f750de21d3ba61439d0af3c577c"
+      },
+      {
+        "code": "TO",
+        "name": "Tonga",
+        "officialName": "Tonga",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "tonga"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/to.svg",
+        "sha256": "4f75cc2fe8a6abb1f4728b36dabca829432f1a5770fc1853c211d8d3fff0afff"
+      },
+      {
+        "code": "TR",
+        "name": "Türkiye",
+        "officialName": "Türkiye",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "turkey",
+          "turkiye"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/tr.svg",
+        "sha256": "050f4d6e68733fcd2ce1f11642214e7976f35579bf7af24529c99b3f6eb12c9d"
+      },
+      {
+        "code": "TT",
+        "name": "Trinidad and Tobago",
+        "officialName": "Trinidad and Tobago",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "trinidad and tobago"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/tt.svg",
+        "sha256": "7ed41dc16065392bb2c5c0f1427410749512501330ecf820a3614cebcb0c7539"
+      },
+      {
+        "code": "TV",
+        "name": "Tuvalu",
+        "officialName": "Tuvalu",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "tuvalu"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/tv.svg",
+        "sha256": "cf58f80e24bd8a12a7e22512132bc5eb668eda12b372bfc95cee94e00fdc6cfa"
+      },
+      {
+        "code": "TZ",
+        "name": "Tanzania",
+        "officialName": "United Republic of Tanzania",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "tanzania",
+          "united republic of tanzania"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/tz.svg",
+        "sha256": "faded97579374469b73ba6c581fb322687df4306a4c963a4af0612c4a4f22263"
+      },
+      {
+        "code": "UA",
+        "name": "Ukraine",
+        "officialName": "Ukraine",
+        "region": "Europe",
+        "membership": "member",
+        "accepted": [
+          "ukraine"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ua.svg",
+        "sha256": "1ba31147e9311a10e761114580b844967bc087143d2be01116b80439db1ad674"
+      },
+      {
+        "code": "UG",
+        "name": "Uganda",
+        "officialName": "Uganda",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "uganda"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ug.svg",
+        "sha256": "46688173366385a4555996538c430631133ecd281272f088088d26707ae07f8f"
+      },
+      {
+        "code": "US",
+        "name": "United States",
+        "officialName": "United States of America",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "united states",
+          "united states of america",
+          "usa"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/us.svg",
+        "sha256": "e7be4240cf57987926673708f09233be1ab6bdf35acc7b86bd32a263f197a2a7"
+      },
+      {
+        "code": "UY",
+        "name": "Uruguay",
+        "officialName": "Uruguay",
+        "region": "South America",
+        "membership": "member",
+        "accepted": [
+          "uruguay"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/uy.svg",
+        "sha256": "47656c0bf4961a1f7233841eb78756cd45d074e7d4061b8a1217bba7754a30fe"
+      },
+      {
+        "code": "UZ",
+        "name": "Uzbekistan",
+        "officialName": "Uzbekistan",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "uzbekistan"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/uz.svg",
+        "sha256": "62ce6f1073416e8d3d599639ec8b105f4de167c0730f036e47c650e686c4ff5d"
+      },
+      {
+        "code": "VA",
+        "name": "Holy See (Vatican City)",
+        "officialName": "Holy See",
+        "region": "Europe",
+        "membership": "observer",
+        "accepted": [
+          "holy see",
+          "holy see vatican city",
+          "vatican city",
+          "vatican city state"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/va.svg",
+        "sha256": "0aa180311005e4b29f524f097861409066ef086cfbd6e08b64035970dc92308d"
+      },
+      {
+        "code": "VC",
+        "name": "Saint Vincent and the Grenadines",
+        "officialName": "Saint Vincent and the Grenadines",
+        "region": "North America",
+        "membership": "member",
+        "accepted": [
+          "saint vincent and the grenadines",
+          "st vincent and the grenadines"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/vc.svg",
+        "sha256": "0583221a76a3c58175798b816fa5633fbc6f36fe1e7f5c1a0ac4908158c3a546"
+      },
+      {
+        "code": "VE",
+        "name": "Venezuela",
+        "officialName": "Venezuela (Bolivarian Republic of)",
+        "region": "South America",
+        "membership": "member",
+        "accepted": [
+          "bolivarian republic of venezuela",
+          "venezuela",
+          "venezuela bolivarian republic of"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ve.svg",
+        "sha256": "2ded75e2075fe2c09e61926d18b6f6372ea31263d25baea8014f387aec9b5c17"
+      },
+      {
+        "code": "VN",
+        "name": "Vietnam",
+        "officialName": "Viet Nam",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "viet nam",
+          "vietnam"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/vn.svg",
+        "sha256": "5120a9fbc4f21a7fdb3e922ec39322eca1485f80922bdf020f649194fadda038"
+      },
+      {
+        "code": "VU",
+        "name": "Vanuatu",
+        "officialName": "Vanuatu",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "vanuatu"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/vu.svg",
+        "sha256": "6c711900c98d0d79ec9676f921d4bc9f3a77f57bf8a78964176b45fed1923847"
+      },
+      {
+        "code": "WS",
+        "name": "Samoa",
+        "officialName": "Samoa",
+        "region": "Oceania",
+        "membership": "member",
+        "accepted": [
+          "samoa"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ws.svg",
+        "sha256": "11249d44b326e6f72d53c93826e8659e7dc7419f5e6a9ac288eb5e50fc8e3cd9"
+      },
+      {
+        "code": "YE",
+        "name": "Yemen",
+        "officialName": "Yemen",
+        "region": "Asia",
+        "membership": "member",
+        "accepted": [
+          "yemen"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/ye.svg",
+        "sha256": "ead644b90bc8cc74407d5f4680ada429bf0dc3d0dbd1e8a11fbfc7663a2d7fc2"
+      },
+      {
+        "code": "ZA",
+        "name": "South Africa",
+        "officialName": "South Africa",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "south africa"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/za.svg",
+        "sha256": "1241edfec2cdf9085209ef67098f4dba6006cd7bd5aabf830a0702ac5da01832"
+      },
+      {
+        "code": "ZM",
+        "name": "Zambia",
+        "officialName": "Zambia",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "zambia"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/zm.svg",
+        "sha256": "fe17f626b311c9f89d49ffad4a0b74337ecd580f84461a404f1ee9cf34d39b52"
+      },
+      {
+        "code": "ZW",
+        "name": "Zimbabwe",
+        "officialName": "Zimbabwe",
+        "region": "Africa",
+        "membership": "member",
+        "accepted": [
+          "zimbabwe"
+        ],
+        "ambiguousWith": null,
+        "assetPath": "master/games/assets/flags/zw.svg",
+        "sha256": "e77530405347aee1dc25aaccb77aab462352beb7dcc944c8a07ae3aaf76db477"
+      }
+    ]
+  },
+  "elementKey": {
+    "version": "element-key-63f7f2a5",
+    "source": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+    "scope": "118 atomic numbers, element names and case-sensitive symbols",
+    "sha256": "5d5c52977a0db7e2b746cd39b8833801037db54bb03ccf9723d04c670f9a937b",
+    "rows": [
+      {
+        "number": 1,
+        "symbol": "H",
+        "name": "Hydrogen"
+      },
+      {
+        "number": 2,
+        "symbol": "He",
+        "name": "Helium"
+      },
+      {
+        "number": 3,
+        "symbol": "Li",
+        "name": "Lithium"
+      },
+      {
+        "number": 4,
+        "symbol": "Be",
+        "name": "Beryllium"
+      },
+      {
+        "number": 5,
+        "symbol": "B",
+        "name": "Boron"
+      },
+      {
+        "number": 6,
+        "symbol": "C",
+        "name": "Carbon"
+      },
+      {
+        "number": 7,
+        "symbol": "N",
+        "name": "Nitrogen"
+      },
+      {
+        "number": 8,
+        "symbol": "O",
+        "name": "Oxygen"
+      },
+      {
+        "number": 9,
+        "symbol": "F",
+        "name": "Fluorine"
+      },
+      {
+        "number": 10,
+        "symbol": "Ne",
+        "name": "Neon"
+      },
+      {
+        "number": 11,
+        "symbol": "Na",
+        "name": "Sodium"
+      },
+      {
+        "number": 12,
+        "symbol": "Mg",
+        "name": "Magnesium"
+      },
+      {
+        "number": 13,
+        "symbol": "Al",
+        "name": "Aluminium"
+      },
+      {
+        "number": 14,
+        "symbol": "Si",
+        "name": "Silicon"
+      },
+      {
+        "number": 15,
+        "symbol": "P",
+        "name": "Phosphorus"
+      },
+      {
+        "number": 16,
+        "symbol": "S",
+        "name": "Sulfur"
+      },
+      {
+        "number": 17,
+        "symbol": "Cl",
+        "name": "Chlorine"
+      },
+      {
+        "number": 18,
+        "symbol": "Ar",
+        "name": "Argon"
+      },
+      {
+        "number": 19,
+        "symbol": "K",
+        "name": "Potassium"
+      },
+      {
+        "number": 20,
+        "symbol": "Ca",
+        "name": "Calcium"
+      },
+      {
+        "number": 21,
+        "symbol": "Sc",
+        "name": "Scandium"
+      },
+      {
+        "number": 22,
+        "symbol": "Ti",
+        "name": "Titanium"
+      },
+      {
+        "number": 23,
+        "symbol": "V",
+        "name": "Vanadium"
+      },
+      {
+        "number": 24,
+        "symbol": "Cr",
+        "name": "Chromium"
+      },
+      {
+        "number": 25,
+        "symbol": "Mn",
+        "name": "Manganese"
+      },
+      {
+        "number": 26,
+        "symbol": "Fe",
+        "name": "Iron"
+      },
+      {
+        "number": 27,
+        "symbol": "Co",
+        "name": "Cobalt"
+      },
+      {
+        "number": 28,
+        "symbol": "Ni",
+        "name": "Nickel"
+      },
+      {
+        "number": 29,
+        "symbol": "Cu",
+        "name": "Copper"
+      },
+      {
+        "number": 30,
+        "symbol": "Zn",
+        "name": "Zinc"
+      },
+      {
+        "number": 31,
+        "symbol": "Ga",
+        "name": "Gallium"
+      },
+      {
+        "number": 32,
+        "symbol": "Ge",
+        "name": "Germanium"
+      },
+      {
+        "number": 33,
+        "symbol": "As",
+        "name": "Arsenic"
+      },
+      {
+        "number": 34,
+        "symbol": "Se",
+        "name": "Selenium"
+      },
+      {
+        "number": 35,
+        "symbol": "Br",
+        "name": "Bromine"
+      },
+      {
+        "number": 36,
+        "symbol": "Kr",
+        "name": "Krypton"
+      },
+      {
+        "number": 37,
+        "symbol": "Rb",
+        "name": "Rubidium"
+      },
+      {
+        "number": 38,
+        "symbol": "Sr",
+        "name": "Strontium"
+      },
+      {
+        "number": 39,
+        "symbol": "Y",
+        "name": "Yttrium"
+      },
+      {
+        "number": 40,
+        "symbol": "Zr",
+        "name": "Zirconium"
+      },
+      {
+        "number": 41,
+        "symbol": "Nb",
+        "name": "Niobium"
+      },
+      {
+        "number": 42,
+        "symbol": "Mo",
+        "name": "Molybdenum"
+      },
+      {
+        "number": 43,
+        "symbol": "Tc",
+        "name": "Technetium"
+      },
+      {
+        "number": 44,
+        "symbol": "Ru",
+        "name": "Ruthenium"
+      },
+      {
+        "number": 45,
+        "symbol": "Rh",
+        "name": "Rhodium"
+      },
+      {
+        "number": 46,
+        "symbol": "Pd",
+        "name": "Palladium"
+      },
+      {
+        "number": 47,
+        "symbol": "Ag",
+        "name": "Silver"
+      },
+      {
+        "number": 48,
+        "symbol": "Cd",
+        "name": "Cadmium"
+      },
+      {
+        "number": 49,
+        "symbol": "In",
+        "name": "Indium"
+      },
+      {
+        "number": 50,
+        "symbol": "Sn",
+        "name": "Tin"
+      },
+      {
+        "number": 51,
+        "symbol": "Sb",
+        "name": "Antimony"
+      },
+      {
+        "number": 52,
+        "symbol": "Te",
+        "name": "Tellurium"
+      },
+      {
+        "number": 53,
+        "symbol": "I",
+        "name": "Iodine"
+      },
+      {
+        "number": 54,
+        "symbol": "Xe",
+        "name": "Xenon"
+      },
+      {
+        "number": 55,
+        "symbol": "Cs",
+        "name": "Caesium"
+      },
+      {
+        "number": 56,
+        "symbol": "Ba",
+        "name": "Barium"
+      },
+      {
+        "number": 57,
+        "symbol": "La",
+        "name": "Lanthanum"
+      },
+      {
+        "number": 58,
+        "symbol": "Ce",
+        "name": "Cerium"
+      },
+      {
+        "number": 59,
+        "symbol": "Pr",
+        "name": "Praseodymium"
+      },
+      {
+        "number": 60,
+        "symbol": "Nd",
+        "name": "Neodymium"
+      },
+      {
+        "number": 61,
+        "symbol": "Pm",
+        "name": "Promethium"
+      },
+      {
+        "number": 62,
+        "symbol": "Sm",
+        "name": "Samarium"
+      },
+      {
+        "number": 63,
+        "symbol": "Eu",
+        "name": "Europium"
+      },
+      {
+        "number": 64,
+        "symbol": "Gd",
+        "name": "Gadolinium"
+      },
+      {
+        "number": 65,
+        "symbol": "Tb",
+        "name": "Terbium"
+      },
+      {
+        "number": 66,
+        "symbol": "Dy",
+        "name": "Dysprosium"
+      },
+      {
+        "number": 67,
+        "symbol": "Ho",
+        "name": "Holmium"
+      },
+      {
+        "number": 68,
+        "symbol": "Er",
+        "name": "Erbium"
+      },
+      {
+        "number": 69,
+        "symbol": "Tm",
+        "name": "Thulium"
+      },
+      {
+        "number": 70,
+        "symbol": "Yb",
+        "name": "Ytterbium"
+      },
+      {
+        "number": 71,
+        "symbol": "Lu",
+        "name": "Lutetium"
+      },
+      {
+        "number": 72,
+        "symbol": "Hf",
+        "name": "Hafnium"
+      },
+      {
+        "number": 73,
+        "symbol": "Ta",
+        "name": "Tantalum"
+      },
+      {
+        "number": 74,
+        "symbol": "W",
+        "name": "Tungsten"
+      },
+      {
+        "number": 75,
+        "symbol": "Re",
+        "name": "Rhenium"
+      },
+      {
+        "number": 76,
+        "symbol": "Os",
+        "name": "Osmium"
+      },
+      {
+        "number": 77,
+        "symbol": "Ir",
+        "name": "Iridium"
+      },
+      {
+        "number": 78,
+        "symbol": "Pt",
+        "name": "Platinum"
+      },
+      {
+        "number": 79,
+        "symbol": "Au",
+        "name": "Gold"
+      },
+      {
+        "number": 80,
+        "symbol": "Hg",
+        "name": "Mercury"
+      },
+      {
+        "number": 81,
+        "symbol": "Tl",
+        "name": "Thallium"
+      },
+      {
+        "number": 82,
+        "symbol": "Pb",
+        "name": "Lead"
+      },
+      {
+        "number": 83,
+        "symbol": "Bi",
+        "name": "Bismuth"
+      },
+      {
+        "number": 84,
+        "symbol": "Po",
+        "name": "Polonium"
+      },
+      {
+        "number": 85,
+        "symbol": "At",
+        "name": "Astatine"
+      },
+      {
+        "number": 86,
+        "symbol": "Rn",
+        "name": "Radon"
+      },
+      {
+        "number": 87,
+        "symbol": "Fr",
+        "name": "Francium"
+      },
+      {
+        "number": 88,
+        "symbol": "Ra",
+        "name": "Radium"
+      },
+      {
+        "number": 89,
+        "symbol": "Ac",
+        "name": "Actinium"
+      },
+      {
+        "number": 90,
+        "symbol": "Th",
+        "name": "Thorium"
+      },
+      {
+        "number": 91,
+        "symbol": "Pa",
+        "name": "Protactinium"
+      },
+      {
+        "number": 92,
+        "symbol": "U",
+        "name": "Uranium"
+      },
+      {
+        "number": 93,
+        "symbol": "Np",
+        "name": "Neptunium"
+      },
+      {
+        "number": 94,
+        "symbol": "Pu",
+        "name": "Plutonium"
+      },
+      {
+        "number": 95,
+        "symbol": "Am",
+        "name": "Americium"
+      },
+      {
+        "number": 96,
+        "symbol": "Cm",
+        "name": "Curium"
+      },
+      {
+        "number": 97,
+        "symbol": "Bk",
+        "name": "Berkelium"
+      },
+      {
+        "number": 98,
+        "symbol": "Cf",
+        "name": "Californium"
+      },
+      {
+        "number": 99,
+        "symbol": "Es",
+        "name": "Einsteinium"
+      },
+      {
+        "number": 100,
+        "symbol": "Fm",
+        "name": "Fermium"
+      },
+      {
+        "number": 101,
+        "symbol": "Md",
+        "name": "Mendelevium"
+      },
+      {
+        "number": 102,
+        "symbol": "No",
+        "name": "Nobelium"
+      },
+      {
+        "number": 103,
+        "symbol": "Lr",
+        "name": "Lawrencium"
+      },
+      {
+        "number": 104,
+        "symbol": "Rf",
+        "name": "Rutherfordium"
+      },
+      {
+        "number": 105,
+        "symbol": "Db",
+        "name": "Dubnium"
+      },
+      {
+        "number": 106,
+        "symbol": "Sg",
+        "name": "Seaborgium"
+      },
+      {
+        "number": 107,
+        "symbol": "Bh",
+        "name": "Bohrium"
+      },
+      {
+        "number": 108,
+        "symbol": "Hs",
+        "name": "Hassium"
+      },
+      {
+        "number": 109,
+        "symbol": "Mt",
+        "name": "Meitnerium"
+      },
+      {
+        "number": 110,
+        "symbol": "Ds",
+        "name": "Darmstadtium"
+      },
+      {
+        "number": 111,
+        "symbol": "Rg",
+        "name": "Roentgenium"
+      },
+      {
+        "number": 112,
+        "symbol": "Cn",
+        "name": "Copernicium"
+      },
+      {
+        "number": 113,
+        "symbol": "Nh",
+        "name": "Nihonium"
+      },
+      {
+        "number": 114,
+        "symbol": "Fl",
+        "name": "Flerovium"
+      },
+      {
+        "number": 115,
+        "symbol": "Mc",
+        "name": "Moscovium"
+      },
+      {
+        "number": 116,
+        "symbol": "Lv",
+        "name": "Livermorium"
+      },
+      {
+        "number": 117,
+        "symbol": "Ts",
+        "name": "Tennessine"
+      },
+      {
+        "number": 118,
+        "symbol": "Og",
+        "name": "Oganesson"
+      }
+    ]
+  },
+  "note": "The browser displays a lightweight public data fingerprint for reproducing practice. SHA256 manifests record review snapshot bytes but are not authentic signatures or proof of independent administration."
+}

@@ -193,3 +193,4 @@ input::placeholder,textarea::placeholder{color:#a6a6a6;opacity:1}
 .marker-map svg{display:block}
 .marker-map svg text{text-shadow:none}
 .ear-history{display:grid;gap:4px;margin-top:8px}.ear-history p{margin:0;padding:8px;background:#1f1f1f;border:2px solid #111;box-shadow:inset 1px 1px #555;color:#ddd}.ear-history strong{color:var(--uc-gold)}
+@media(max-width:720px){.browser-footer #private-duel-entry{grid-column:1/-1}}

@@ -75,3 +75,33 @@ Linux headless WPE WebKit, desktop 1440×900 and Playwright iPhone 13 viewport (
 | Profile | [Open](screenshots/webkit/profile-desktop.webp) | [Open](screenshots/webkit/profile-mobile.webp) |
 | Topic graph | [Open](screenshots/webkit/topic-graph-desktop.webp) | [Open](screenshots/webkit/topic-graph-mobile.webp) |
 | Ear Lab actual Web Audio review | [Open](screenshots/webkit/ear-lab-desktop.webp) | [Open](screenshots/webkit/ear-lab-mobile.webp) |
+ 
+## Private two-client duel
+Actual two browser contexts, in disposable loopback-only rooms. Invitation codes shown are expired synthetic test codes, not user data. WebKit run also scored both real clients and tested actual timeout/disconnect.
+
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Two real players in lobby | [Open](screenshots/duel/chromium-two-player-lobby-desktop.webp) | [Open](screenshots/duel/chromium-two-player-lobby-mobile.webp) | [Open](screenshots/duel/webkit-two-player-lobby-desktop.webp) | [Open](screenshots/duel/webkit-two-player-lobby-mobile.webp) |
+| Server-owned round | [Open](screenshots/duel/chromium-round-desktop.webp) | [Open](screenshots/duel/chromium-round-mobile.webp) | [Open](screenshots/duel/webkit-round-desktop.webp) | [Open](screenshots/duel/webkit-round-mobile.webp) |
+| Actual 10:9 result | [Open](screenshots/duel/chromium-results-desktop.webp) | [Open](screenshots/duel/chromium-results-mobile.webp) | [Open](screenshots/duel/webkit-results-desktop.webp) | [Open](screenshots/duel/webkit-results-mobile.webp) |
+
+## Additional curriculum depth
+
+| View | Desktop | Mobile |
+|---|---|---|
+| Maths: normal distribution | [Open](screenshots/academics/normal-distribution-desktop.webp) | [Open](screenshots/academics/normal-distribution-mobile.webp) |
+| Music: staff and keys | [Open](screenshots/academics/staff-desktop.webp) | [Open](screenshots/academics/staff-mobile.webp) |
+| English: comparative genre | [Open](screenshots/academics/comparative-genre-desktop.webp) | [Open](screenshots/academics/comparative-genre-mobile.webp) |
+| Music: actual isolated-tone interval drill | [Open](screenshots/academics/aural-interval-desktop.webp) | [Open](screenshots/academics/aural-interval-mobile.webp) |
+
+## Objective benchmark practice
+Actual public seeded diagnostic workbench, not official results or automated attainment credit.
+
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Protocol and independent evidence | [Open](screenshots/assessments/chromium-intro-desktop.webp) | [Open](screenshots/assessments/chromium-intro-mobile.webp) | [Open](screenshots/assessments/webkit-intro-desktop.webp) | [Open](screenshots/assessments/webkit-intro-mobile.webp) |
+| Mental arithmetic practice | [Open](screenshots/assessments/chromium-arithmetic-desktop.webp) | [Open](screenshots/assessments/chromium-arithmetic-mobile.webp) | [Open](screenshots/assessments/webkit-arithmetic-desktop.webp) | [Open](screenshots/assessments/webkit-arithmetic-mobile.webp) |
+| Free-response flag practice | [Open](screenshots/assessments/chromium-flags-desktop.webp) | [Open](screenshots/assessments/chromium-flags-mobile.webp) | [Open](screenshots/assessments/webkit-flags-desktop.webp) | [Open](screenshots/assessments/webkit-flags-mobile.webp) |
+| Digit recall presentation | [Open](screenshots/assessments/chromium-memory-desktop.webp) | [Open](screenshots/assessments/chromium-memory-mobile.webp) | [Open](screenshots/assessments/webkit-memory-desktop.webp) | [Open](screenshots/assessments/webkit-memory-mobile.webp) |
+| Optics diagram question | [Open](screenshots/assessments/chromium-optics-diagram-desktop.webp) | [Open](screenshots/assessments/chromium-optics-diagram-mobile.webp) | [Open](screenshots/assessments/webkit-optics-diagram-desktop.webp) | [Open](screenshots/assessments/webkit-optics-diagram-mobile.webp) |
+| Observer-only evidence protocol | [Open](screenshots/assessments/chromium-observer-desktop.webp) | [Open](screenshots/assessments/chromium-observer-mobile.webp) | [Open](screenshots/assessments/webkit-observer-desktop.webp) | [Open](screenshots/assessments/webkit-observer-mobile.webp) |
