@@ -66,6 +66,12 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
    }
    const legend=document.createElement('div');legend.style.cssText='font-size:10px;display:grid;grid-template-columns:110px 52px 52px;gap:16px;text-align:center';for(const text of ['', 'Unfinished','Earned']){const label=document.createElement('span');label.textContent=text;legend.append(label)}gallery.prepend(legend);body.append(gallery);
   });
+  for(const [type,file] of [['task','standard-earned.png'],['goal','standard-earned.png'],['challenge','challenge-earned.png']]){
+   const frame=f.locator('#testFrameGallery .ucFrame.'+type+'.earned');
+   assert.ok((await frame.evaluate(e=>getComputedStyle(e).backgroundImage)).endsWith('/ui-frames/'+file+'")'));
+   await frame.evaluate(async e=>{const i=new Image();i.src=getComputedStyle(e).backgroundImage.slice(5,-2);await i.decode();if(i.naturalWidth!==52||i.naturalHeight!==52)throw Error('Incorrect earned frame dimensions')});
+   assert.equal(await frame.evaluate(e=>getComputedStyle(e,'::after').content),'none');
+  }
   await page.screenshot({path:'test-frames-'+viewport.width+'.png'});
   await f.locator('#testFrameGallery').evaluate(e=>e.remove());
   for(const d of catalogue.domains){await f.locator('#tab-'+d.id).click();assert.equal(await f.locator('.node[data-id]').count(),d.count+(d.id==='convergence'?1:0),d.id+' all nodes');await choose(f,'expandedView');assert.equal(await f.locator('.node.expanded[data-id]').count(),d.count+(d.id==='convergence'?1:0),d.id+' expanded');const allSprites=await f.locator('.node.expanded[data-id] img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth===16&&img.naturalHeight===16&&img.offsetWidth===48&&img.offsetHeight===48)});assert.ok(allSprites,d.id+' native sprites');

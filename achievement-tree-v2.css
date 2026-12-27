@@ -76,7 +76,8 @@
 }
 .ucFrame.challenge{background-image:url('ui-frames/challenge.png')}
 .ucFrame.goal::before{content:'';position:absolute;top:3px;right:3px;width:7px;height:7px;background:#67d8c3;border:2px solid #223c3a;z-index:2}
-.ucFrame.earned::after{content:'✓';position:absolute;right:0;bottom:0;width:17px;height:17px;display:grid;place-items:center;background:#ffdc62;color:#211a0d;border:2px solid #47310d;font:bold 12px/1 monospace;z-index:3}
+.ucFrame.earned{background-image:url('ui-frames/standard-earned.png')}
+.ucFrame.challenge.earned{background-image:url('ui-frames/challenge-earned.png')}
 .ucFrame .ucItemSprite,.ucFrame .secretIcon{width:32px!important;height:32px!important;image-rendering:pixelated;filter:none!important;grid-area:1/1;align-self:center;justify-self:center;line-height:32px;text-align:center}
 .node .ucFrame{position:relative;inset:auto;transform:none;width:52px;white-space:normal;line-height:1;text-shadow:none}
 .node.compact,.node.compact.done{
