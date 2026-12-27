@@ -17,3 +17,9 @@ main{max-width:1190px;padding:24px 20px;margin:auto}.path-intro p{margin:8px 0 1
 @media(min-width:701px){.path-inner{padding:12px}.path-intro p{margin-bottom:10px}.step-copy p{margin:4px 0}.step a{min-width:118px;font-size:19px}}
 @media(max-width:850px) and (min-width:701px){.step-actions{flex-direction:column;align-items:stretch;gap:3px}}
 @media(max-width:700px){.step{grid-template-columns:28px minmax(0,1fr);gap:7px}.step-actions{grid-column:2;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px}.step-actions a{grid-column:auto;min-width:0;font-size:18px}.step-actions label{font-size:17px}}
+/* Expanded learning recipe catalogue: desktop inventory scrolls; mobile uses a
+   native, full-width selector rather than pushing the active pathway offscreen. */
+.path-select{display:none}
+@media(min-width:701px){#path-list{max-height:calc(100dvh - 245px);overflow-y:auto;scrollbar-color:#636363 #1a1a1a}}
+@media(max-width:700px){#path-list{display:none}.path-select{display:grid;gap:4px;padding:8px}.path-select label{font-size:18px;color:#ccc}.path-select select{width:100%;min-height:44px}}
+@media(min-width:701px){.path-button{min-height:58px;padding:5px 10px}.path-button span{gap:2px}.path-button strong{font-size:18px}}

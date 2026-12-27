@@ -10,10 +10,10 @@ No actual member credentials should be entered in this build. Existing live main
 |---|---|---|
 | Hub | `master/index.html` | browser-local recent station list (safe relative routes only) |
 | Advancement | `master/atlas.html` | existing immutable domain/id pairs; candidate extensions review-only |
-| Knowledge | `master/knowledge/index.html?mode=encyclopedia&entry=...` | `knowledge.<subject>.<slug>` |
+| Knowledge | `master/knowledge/index.html?mode=encyclopedia&entry=...` or `master/knowledge/graph.html?entry=...` | `knowledge.<subject>.<slug>`; immediate real prerequisite edges |
 | Handbook | `master/knowledge/index.html?mode=handbook&entry=...` or `&achievement=domain/id` | `skill.<slug>`; published achievement IDs |
 | Recall | `master/recall/index.html?article=...` or `?guide=...` | stable card ID and article/guide ID |
-| Play | `master/games/index.html?game=...` | independent game IDs (world, memory, maths, reflex, typing, knowledge) |
+| Play | `master/games/index.html?game=...&variant=...` | independent game IDs (world, memory, maths, reflex, typing, knowledge, ear), validated kebab variant; Ear Lab local record history separate |
 | Academy | `master/academics/index.html?topic=...` | `lc2028:<subject>:<topic>`, not achievement completion |
 | Dailies / profile | existing legacy routes | preserve existing quest, account and progress IDs; new targets independent of streaks |
 

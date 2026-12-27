@@ -12,14 +12,35 @@ subjects={
 'business':dict(name="Business",level="HL",version="New 2025 specification · first exam 2027",source=base+"business/",spec="https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf",assessment="Written exam 60%; Business Alive Investigative Study 40%. Old unit-based papers are not the new specification. Confirm the 2028 SEC study brief with your teacher before choosing an investigation.",aac="https://www.curriculumonline.ie/getmedia/875b16f7-be29-4fc0-acec-42eefcb88f75/AAC_Guidelines_LCBusiness_November-2024_EN.pdf",map={"Investigating business":["Research questions, credible sources and interpretation; evidence-based recommendations"],"Exploring the business environment":["Stakeholders, legal business forms, policy, EU/global trade and digital developments"],"Understanding enterprise":["Entrepreneurship, innovation, opportunity, risk and business development"],"Leading in business":["Management, leadership, communication, people and organisational change"],"Making informed decisions":["Financial and business literacy, planning, marketing, responsible decisions"]}),
 'music':dict(name="Music",level="HL",version="Existing syllabus · examination to June 2028",source=base+"music/",spec="https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",assessment="Performing, composing and listening are core activities (25% each); HL elective adds 25% to a selected activity. New specification starts September 2027 for a later cohort; confirm current prescribed works and elective with teacher.",map={"Performing":["Solo/group performance, technique, musicianship and unprepared test"],"Composing":["Notation, rhythm, melody writing and harmony; compositional skills"],"Listening":["Prescribed works, Irish music, aural skills and musical context"],"Higher level elective":["Expanded performing, composing or listening according to chosen elective"]}),
 'english':dict(name="English",level="HL",version="Existing syllabus · examination to June 2028",source=base+"english/",spec="https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",prescribed="https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf",assessment="Paper I: language, comprehension and composition. Paper II: single text, comparative study and poetry (including unseen). June 2028 HL comparative modes: Literary Genre, Theme or Issue, Cultural Context. At least one selected text is a listed Shakespeare play. Use the prescribed list for 2028 and school-selected texts; new specification does not apply to this cohort.",map={"Comprehending":["Language of information, argument, persuasion, narration and aesthetics; unseen texts"],"Composing":["Plan, draft and edit purposeful writing; genre, audience, tone and structure"],"Single text":["Study prescribed text; character, theme, dramatic and literary technique"],"Comparative study":["Three texts, modes and contextual comparison"],"Poetry":["Prescribed poets, unseen poetry, close reading and personal response"]}),
-'irish':dict(name="Irish",level="OL",version="Current Irish syllabus · 2028 prescribed material",source=base+"gaeilge/",spec=base+"gaeilge/",prescribed="https://assets.gov.ie/static/documents/8e121b47/0041_26_Prescribed_Material_for_the_Leaving_Certificate_Irish_Examination_in_June_2027_and_June_2028_EV.pdf",assessment="Oral Irish 40%; listening, reading and written work assessed separately in June. Department Circular 0041/2026 confirms prescribed materials for June 2027 and June 2028; school text selections apply.",map={"Labhairt (speaking)":["Personal conversation, picture sequences and reading assigned material aloud"],"Éisteacht (listening)":["Identify gist, specific details and numbers; recognise common spoken vocabulary"],"Léamh (reading)":["Comprehension of unseen Irish texts; infer meaning from context"],"Scríobh (writing)":["Functional communication, grammar, vocabulary and accurate sentences"],"Litríocht (literature)":["Prescribed prose and poetry from the 2028 list"]})
+'irish':dict(name="Irish",level="OL",version="Current Irish syllabus · 2028 prescribed material",source=base+"gaeilge/",spec="https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf",prescribed="https://assets.gov.ie/static/documents/8e121b47/0041_26_Prescribed_Material_for_the_Leaving_Certificate_Irish_Examination_in_June_2027_and_June_2028_EV.pdf",assessment="Oral Irish 40%; listening, reading and written work assessed separately in June. Department Circular 0041/2026 confirms prescribed materials for June 2027 and June 2028; school text selections apply.",map={"Labhairt (speaking)":["Personal conversation, picture sequences and reading assigned material aloud"],"Éisteacht (listening)":["Identify gist, specific details and numbers; recognise common spoken vocabulary"],"Léamh (reading)":["Comprehension of unseen Irish texts; infer meaning from context"],"Scríobh (writing)":["Functional communication, grammar, vocabulary and accurate sentences"],"Litríocht (literature)":["Prescribed prose and poetry from the 2028 list"]})
 }
 lessons=[]
+# Existing IDs retain their history. Improve source pinpoints without rewriting requirements.
+base_alignment={
+ ('physics','acceleration'):('1.1 · Straight-line motion',15),('physics','forces'):('1.2 · Force and Newton’s laws',16),
+ ('physics','waves'):('2.2 · Travelling waves',20),('physics','circuits'):('3.3 · Electric circuits',24),
+ ('physics','half-life'):('4.4 · Radioactivity',28),('physics','investigation'):('U2 · Investigating in science',13),
+ ('physics','energy'):('1.4 · Work-energy model',17),
+ ('chemistry','moles'):('1.4 · Quantifying matter',19),('chemistry','atomic-structure'):('1.2 · Atomic structure',18),
+ ('chemistry','bonding'):('2.1 · Chemical bonding',21),('chemistry','stoichiometry'):('1.4 · Quantifying matter',19),
+ ('chemistry','acids'):('3.4 · Acid-base systems',28),('chemistry','rates'):('3.2 · Rates of reaction',26),
+ ('chemistry','materials'):('4.3 · Our chemical environment',34),('chemistry','investigation'):('U2 · Investigating in chemistry',15),
+ ('business','stakeholders'):('Strand 1, section 1 · Stakeholders',16),('business','enterprise'):('Strand 2, section 1 · Enterprise',20),
+ ('business','support'):('Strand 2, section 1 · Government support for enterprise',20),('business','leadership'):('Strand 3, section 1 · Management and leadership',24),
+ ('business','break-even'):('Strand 2, section 5 · Operations and finance',22),('business','investigating'):('U1 · Developing questions to research',14),
+ ('irish','oral-personal'):('Gnáthleibhéal · An Scoláire Féin agus a Thimpeallacht',18),
+ ('irish','past-tense'):('Gnáthleibhéal · Feidhmeanna; communication of past events',14),
+ ('irish','reading'):('Gnáthleibhéal · Cuspóirí Múinteoireachta',11),('irish','functional-writing'):('Gnáthleibhéal · Saothrú Feidhmiúil',17),
+ ('irish','listening'):('Gnáthleibhéal · Cuspóirí Múinteoireachta',11),('irish','literature'):('Gnáthleibhéal · Cuspóirí Múinteoireachta; use 2028 prescribed list separately',12)
+}
 # q cells: question, hint, model, number answer or checklist
 def Q(q,h,a,v=None):
  return {"prompt":q,"hint":h,"solution":a,**({"answer":v,"grading":"numeric"} if isinstance(v,(int,float)) else {"rubric":v or ["Includes the principal concept accurately","Gives a relevant example or reason","Uses clear subject language"],"grading":"self"})}
-def L(sub,key,strand,title,goal,notes,worked,guided,independent,transfer,retention,recall,article=None,prereq=(),warning=None):
- d=dict(id=f"lc2028:{sub}:{key}",subject=sub,strand=strand,title=title,goal=goal,notes=notes,worked=worked,guided=guided,independent=independent,transfer=transfer,retention=retention,recall=[{"front":x,"back":y} for x,y in recall],article=article,prerequisites=[f"lc2028:{sub}:{p}" for p in prereq],warning=warning)
+def L(sub,key,strand,title,goal,notes,worked,guided,independent,transfer,retention,recall,article=None,prereq=(),warning=None,coverage=None):
+ section,page=(coverage or base_alignment.get((sub,key)) or (strand,None))
+ source=subjects[sub]["spec"]+(f"#page={page}" if page else "")
+ tag=dict(section=section,pdfPage=page,url=source,scope="Partial concept coverage, not the complete curriculum outcome")
+ d=dict(id=f"lc2028:{sub}:{key}",subject=sub,strand=strand,title=title,goal=goal,notes=notes,worked=worked,guided=guided,independent=independent,transfer=transfer,retention=retention,recall=[{"front":x,"back":y} for x,y in recall],article=article,prerequisites=[f"lc2028:{sub}:{p}" for p in prereq],warning=warning,curriculumAlignment=tag)
  lessons.append(d)
 L("maths","linear-equations","Algebra","Linear equations","Solve linear equations by preserving equality.",["An equation balances two expressions. Apply the same reversible operation to each side.","Expand brackets and collect like terms carefully. Check the result by substitution."],
  ["Solve 3(x−2)=12.","Divide both sides by 3: x−2=4.","Add 2: x=6.","Check: 3(6−2)=12."],
@@ -345,9 +366,57 @@ L("irish","literature","Litríocht (literature)","Prós agus filíocht · Litera
  Q("Translate 'This shows friendship.'","Léiríonn sé seo…","Léiríonn sé seo cairdeas.",["Shows","Friendship"]),
  [("Cad is téama ann?","What is a theme?"),("Léiríonn sé seo…","This shows…")])
 
+from extension_lessons import add_lessons
+add_lessons(L,Q)
+# Distinct error checks for extension lessons. Specific, not generic study slogans.
+pitfalls={
+ "constant-acceleration":"A negative value of a does not always mean slowing; start by establishing your positive direction. Do not mix km/h and m/s.",
+ "momentum":"A collision can conserve momentum without conserving kinetic energy. When directions differ, add signed momenta.",
+ "elasticity":"A spring's extension is not its total length; F multiplied by final x overcounts energy when F rises linearly.",
+ "circular-motion":"Centripetal force is the inward resultant, not a second extra force. Constant speed is not constant velocity.",
+ "heat":"At a state change, a flat temperature curve does not mean heating stopped. Choose mL rather than mc∆T.",
+ "refraction":"The normal is the perpendicular to the surface. Calculate angles from it; a critical angle only occurs from higher to lower index.",
+ "doppler":"Check whether the source approaches or recedes; a plus/minus sign changes the physical prediction. Different moving-observer cases need different formulas.",
+ "charge-resistivity":"1 mm² is 10⁻⁶ m², not 10⁻³ m². Convert area and any time prefixes before substitution.",
+ "electric-fields":"Fields point in the direction a positive test charge is pushed; a negative charge experiences the opposite force.",
+ "induction":"A large constant flux cannot sustain an induced emf. The change in flux linkage is what matters.",
+ "photoelectric":"Increasing intensity at fixed below-threshold frequency does not enable ideal one-photon emission. Frequency sets photon energy.",
+ "electron-configuration":"Do not add electrons to a positive ion. Its atomic number does not change, but electron count does.",
+ "periodic-trends":"The usual trends are not monotonic in every neighbouring pair; explain subshell or pairing effects when appropriate.",
+ "concentration":"Use final total solution volume and divide mL by 1000 for mol/L. Dilution conserves amount, not concentration.",
+ "molecular-shapes":"A polar bond does not always mean a polar molecule: dipoles may cancel in a symmetric shape.",
+ "intermolecular-forces":"Boiling separates molecules; it does not normally break covalent bonds inside them.",
+ "ideal-gas":"Kelvin, not Celsius. Convert litres to m³ if using pressure in Pa and SI R.",
+ "thermochemistry":"Breaking bonds uses energy; forming bonds releases it. Activation energy and overall enthalpy are different.",
+ "equilibrium":"Equal reaction rates do not mean equal concentrations. A catalyst does not change K at fixed temperature.",
+ "redox":"The oxidising agent is itself reduced; assign oxidation states before naming agents.",
+ "volumetric-analysis":"Do not automatically use 1:1 ratios or assume equivalence pH is 7. Start with the balanced equation.",
+ "organic-naming":"Number the chain according to the principal group and locate it; similar molecular formula does not imply identical structure.",
+ "business-forms":"Limited liability is not unlimited immunity from financial or legal responsibilities.",
+ "economic-indicators":"Compute percentage change relative to the old value, and don't confuse one product price with inflation across a representative basket.",
+ "market-research":"Large response count is not enough if the sampled people do not represent the intended segment.",
+ "digital-models":"A marketplace, an advertiser and a subscription provider sell different kinds of value. Compare shared criteria, not unrelated definitions.",
+ "cash-flow":"Profit and cash balance are different. Include payment timing, not just expected sales.",
+ "profit-margins":"A bigger euro profit can mean a lower percentage margin. Divide by the correct revenue and use matching profit definitions.",
+ "employee-motivation":"More money alone may not fix workload, training or communication problems. Diagnose causes first.",
+ "consumer-comparison":"Larger pack size does not necessarily mean better value: use a consistent quantity and allow for waste.",
+ "risk-management":"Insurance covers specified losses, not every effect of a risk. Prevention and contingency planning remain relevant.",
+ "school-oral":"A memorised paragraph may miss the question asked. Listen to the question word first.",
+ "present-habit":"Tá is current state; bím often indicates habitual state. Use tense matching your time expression.",
+ "future-plans":"Do not reuse past forms such as chuaigh for tomorrow; use rachaidh.",
+ "yes-no":"Use the verb form appropriate to the question rather than English yes/no mechanically.",
+ "prepositional-pronouns":"Agam means at me in possession patterns; liom and orm serve different constructions. Learn each phrase as used.",
+ "picture-narrative":"Describe visible events, not invented details or an unrelated memorised story.",
+ "opinion-paragraph":"A string of impressive connectors is not an argument. Add a real opinion and reason."
+}
+for l in lessons:
+ l["pitfall"]=pitfalls.get(l["id"].split(":")[-1])
+ if l["id"] in {"lc2028:business:break-even","lc2028:business:profit-margins","lc2028:business:consumer-comparison"}:
+  l["curriculumAlignment"]["scope"]="Supplementary financial-literacy practice; not a claim that this exact calculation is prescribed."
+
 content=dict(schemaVersion=1,cohort=2028,verified="2026-12-27",examArchive=sec,subjects=subjects,lessons=lessons)
-cards=[dict(id=l["id"]+f":recall:{j+1}",front=c["front"],back=c["back"],topicId=l["id"],sourceUrl=subjects[l["subject"]]["spec"],tags=["LC 2028",subjects[l["subject"]]["name"],l["title"]]) for l in lessons for j,c in enumerate(l["recall"])]
-manifest=dict(schemaVersion=1,cohort=2028,lessonCount=len(lessons),lessons=[{k:l[k] for k in ("id","subject","title","goal","article","prerequisites")} for l in lessons],recallCards=cards)
+cards=[dict(id=l["id"]+f":recall:{j+1}",front=c["front"],back=c["back"],topicId=l["id"],sourceUrl=l["curriculumAlignment"]["url"],tags=["LC 2028",subjects[l["subject"]]["name"],l["title"]]) for l in lessons for j,c in enumerate(l["recall"])]
+manifest=dict(schemaVersion=1,cohort=2028,lessonCount=len(lessons),lessons=[{k:l[k] for k in ("id","subject","title","goal","article","prerequisites","curriculumAlignment")} for l in lessons],recallCards=cards)
 (out/"content.js").write_text("/* Original educational content. See SOURCE-NOTES.md. Generated via build-content.py. */\n(function(g){const data="+json.dumps(content,ensure_ascii=False,indent=2)+"; if(typeof module!=='undefined'&&module.exports)module.exports=data; else g.UCAcademicContent=data;})(globalThis);\n")
 (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n")
 print(len(lessons),"lessons,",len(cards),"recall cards")

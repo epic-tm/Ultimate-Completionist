@@ -163,7 +163,7 @@
       "level": "OL",
       "version": "Current Irish syllabus · 2028 prescribed material",
       "source": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
-      "spec": "https://www.curriculumonline.ie/senior-cycle/senior-cycle-subjects/gaeilge/",
+      "spec": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf",
       "prescribed": "https://assets.gov.ie/static/documents/8e121b47/0041_26_Prescribed_Material_for_the_Leaving_Certificate_Irish_Examination_in_June_2027_and_June_2028_EV.pdf",
       "assessment": "Oral Irish 40%; listening, reading and written work assessed separately in June. Department Circular 0041/2026 confirms prescribed materials for June 2027 and June 2028; school text selections apply.",
       "map": {
@@ -242,7 +242,14 @@
       ],
       "article": "knowledge.mathematics.linear-equations",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Algebra",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:maths:quadratics",
@@ -302,7 +309,14 @@
       "prerequisites": [
         "lc2028:maths:linear-equations"
       ],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Algebra",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:maths:derivatives",
@@ -362,7 +376,14 @@
       "prerequisites": [
         "lc2028:maths:linear-equations"
       ],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Functions",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:maths:probability",
@@ -420,7 +441,14 @@
       ],
       "article": "knowledge.mathematics.probability",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Statistics and probability",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:maths:trigonometry",
@@ -478,7 +506,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Geometry and trigonometry",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:maths:compound-growth",
@@ -536,7 +571,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Number",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:physics:acceleration",
@@ -594,7 +636,14 @@
       ],
       "article": "knowledge.physics.motion",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.1 · Straight-line motion",
+        "pdfPage": 15,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=15",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:physics:forces",
@@ -654,7 +703,14 @@
       "prerequisites": [
         "lc2028:physics:acceleration"
       ],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.2 · Force and Newton’s laws",
+        "pdfPage": 16,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=16",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:physics:waves",
@@ -712,7 +768,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2 · Travelling waves",
+        "pdfPage": 20,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:physics:circuits",
@@ -770,7 +833,14 @@
       ],
       "article": "knowledge.physics.circuits",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.3 · Electric circuits",
+        "pdfPage": 24,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:physics:half-life",
@@ -828,7 +898,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "4.4 · Radioactivity",
+        "pdfPage": 28,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=28",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:physics:investigation",
@@ -904,7 +981,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": "Generic planning practice only. This is not a 2028 SEC investigation brief or a submission. Do not use dangerous equipment without school supervision."
+      "warning": "Generic planning practice only. This is not a 2028 SEC investigation brief or a submission. Do not use dangerous equipment without school supervision.",
+      "curriculumAlignment": {
+        "section": "U2 · Investigating in science",
+        "pdfPage": 13,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=13",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:chemistry:moles",
@@ -962,7 +1046,14 @@
       ],
       "article": "knowledge.chemistry.moles",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.4 · Quantifying matter",
+        "pdfPage": 19,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=19",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:chemistry:atomic-structure",
@@ -1020,7 +1111,14 @@
       ],
       "article": "knowledge.chemistry.atoms",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.2 · Atomic structure",
+        "pdfPage": 18,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=18",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:chemistry:bonding",
@@ -1095,7 +1193,14 @@
       "prerequisites": [
         "lc2028:chemistry:atomic-structure"
       ],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.1 · Chemical bonding",
+        "pdfPage": 21,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:chemistry:stoichiometry",
@@ -1155,7 +1260,14 @@
       "prerequisites": [
         "lc2028:chemistry:moles"
       ],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.4 · Quantifying matter",
+        "pdfPage": 19,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=19",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:chemistry:acids",
@@ -1213,7 +1325,14 @@
       ],
       "article": "knowledge.chemistry.acids",
       "prerequisites": [],
-      "warning": "Paper calculations only. Never taste or handle unknown acids/bases without school lab supervision."
+      "warning": "Paper calculations only. Never taste or handle unknown acids/bases without school lab supervision.",
+      "curriculumAlignment": {
+        "section": "3.4 · Acid-base systems",
+        "pdfPage": 28,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=28",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:chemistry:rates",
@@ -1285,7 +1404,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.2 · Rates of reaction",
+        "pdfPage": 26,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=26",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:business:stakeholders",
@@ -1358,7 +1484,14 @@
       ],
       "article": "knowledge.economics.markets",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 1, section 1 · Stakeholders",
+        "pdfPage": 16,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=16",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:business:enterprise",
@@ -1431,7 +1564,14 @@
       ],
       "article": "knowledge.economics.markets",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 2, section 1 · Enterprise",
+        "pdfPage": 20,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:business:support",
@@ -1504,7 +1644,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": "Official programme information: https://www.localenterprise.ie/ and https://www.enterprise-ireland.com/. Eligibility is not inferred."
+      "warning": "Official programme information: https://www.localenterprise.ie/ and https://www.enterprise-ireland.com/. Eligibility is not inferred.",
+      "curriculumAlignment": {
+        "section": "Strand 2, section 1 · Government support for enterprise",
+        "pdfPage": 20,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:business:leadership",
@@ -1577,7 +1724,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 3, section 1 · Management and leadership",
+        "pdfPage": 24,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=24",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:business:break-even",
@@ -1635,7 +1789,14 @@
       ],
       "article": "knowledge.economics.scarcity",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 2, section 5 · Operations and finance",
+        "pdfPage": 22,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+        "scope": "Supplementary financial-literacy practice; not a claim that this exact calculation is prescribed."
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:business:investigating",
@@ -1709,7 +1870,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": "Original generic preparation. Not the SEC 2028 brief; no final submission or invented primary data."
+      "warning": "Original generic preparation. Not the SEC 2028 brief; no final submission or invented primary data.",
+      "curriculumAlignment": {
+        "section": "U1 · Developing questions to research",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:music:rhythm",
@@ -1767,7 +1935,14 @@
       ],
       "article": "knowledge.music.rhythm",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Composing",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:music:intervals",
@@ -1829,7 +2004,14 @@
       ],
       "article": "knowledge.music.intervals",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Listening",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:music:harmony",
@@ -1901,7 +2083,14 @@
       "prerequisites": [
         "lc2028:music:intervals"
       ],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Composing",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:music:listening-analysis",
@@ -1972,7 +2161,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Listening",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:english:comprehension",
@@ -2045,7 +2241,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Comprehending",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:english:composition",
@@ -2118,7 +2321,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Composing",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:english:comparison",
@@ -2190,7 +2400,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Comparative study",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:english:poetry",
@@ -2263,7 +2480,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Poetry",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:irish:oral-personal",
@@ -2338,7 +2562,14 @@
       ],
       "article": "knowledge.languages.proficiency",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · An Scoláire Féin agus a Thimpeallacht",
+        "pdfPage": 18,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=18",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:irish:past-tense",
@@ -2412,7 +2643,14 @@
       ],
       "article": "knowledge.languages.grammar",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Feidhmeanna; communication of past events",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:irish:reading",
@@ -2481,7 +2719,14 @@
       ],
       "article": "knowledge.languages.grammar",
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Cuspóirí Múinteoireachta",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:irish:functional-writing",
@@ -2557,7 +2802,14 @@
       "prerequisites": [
         "lc2028:irish:past-tense"
       ],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Saothrú Feidhmiúil",
+        "pdfPage": 17,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:maths:integration",
@@ -2617,7 +2869,14 @@
       "prerequisites": [
         "lc2028:maths:derivatives"
       ],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Functions",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:maths:complex-numbers",
@@ -2675,7 +2934,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Number",
+        "pdfPage": null,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:physics:energy",
@@ -2735,7 +3001,14 @@
       "prerequisites": [
         "lc2028:physics:forces"
       ],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.4 · Work-energy model",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:chemistry:materials",
@@ -2807,7 +3080,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "4.3 · Our chemical environment",
+        "pdfPage": 34,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=34",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:chemistry:investigation",
@@ -2879,7 +3159,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": "Generic investigation planning only; not the 2028 SEC brief. Any laboratory work requires teacher permission and appropriate supervision."
+      "warning": "Generic investigation planning only; not the 2028 SEC brief. Any laboratory work requires teacher permission and appropriate supervision.",
+      "curriculumAlignment": {
+        "section": "U2 · Investigating in chemistry",
+        "pdfPage": 15,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=15",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:music:performing",
@@ -2953,7 +3240,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": "No copyrighted score/audio reproduced. Use authorised material. Stop if playing or singing causes pain; get teacher guidance."
+      "warning": "No copyrighted score/audio reproduced. Use authorised material. Stop if playing or singing causes pain; get teacher guidance.",
+      "curriculumAlignment": {
+        "section": "Performing",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:music:elective-plan",
@@ -3022,7 +3316,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Higher level elective",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:english:single-text",
@@ -3096,7 +3397,14 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Single text",
+        "pdfPage": null,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:irish:listening",
@@ -3168,7 +3476,14 @@
       ],
       "article": "knowledge.languages.proficiency",
       "prerequisites": [],
-      "warning": "No bundled Irish audio or simulated speech grading; use an actual partner or authorised school recording."
+      "warning": "No bundled Irish audio or simulated speech grading; use an actual partner or authorised school recording.",
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Cuspóirí Múinteoireachta",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
     },
     {
       "id": "lc2028:irish:literature",
@@ -3239,7 +3554,2889 @@
       ],
       "article": null,
       "prerequisites": [],
-      "warning": null
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Cuspóirí Múinteoireachta; use 2028 prescribed list separately",
+        "pdfPage": 12,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=12",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": null
+    },
+    {
+      "id": "lc2028:physics:constant-acceleration",
+      "subject": "physics",
+      "strand": "Forces and motion",
+      "title": "Kinematics: choosing the equation",
+      "goal": "Solve straight-line constant-acceleration problems by identifying the missing quantity.",
+      "notes": [
+        "Choose a positive direction and preserve signs for u, v, a and displacement s.",
+        "For constant acceleration, v=u+at, s=ut+½at², v²=u²+2as, s=(u+v)t/2.",
+        "Select an equation containing the knowns and required unknown. Check if its assumptions apply; do not use SUVAT for varying acceleration without justification."
+      ],
+      "worked": [
+        "A trolley starts at 2 m/s and accelerates at 3 m/s² for 4 s. Find displacement.",
+        "Known u=2, a=3, t=4. Choose s=ut+½at² because v is not needed.",
+        "s=2×4+0.5×3×16=32 m. Average velocity is (2+14)/2=8 m/s, giving the same 32 m."
+      ],
+      "guided": {
+        "prompt": "From rest, a scooter accelerates at 2 m/s² for 5 s. Displacement in m?",
+        "hint": "Choose s=ut+½at².",
+        "solution": "s=0+0.5×2×25=25 m.",
+        "answer": 25,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A cyclist moving at 10 m/s decelerates constantly at −2 m/s². Stopping distance in m?",
+        "hint": "Use v²=u²+2as with v=0.",
+        "solution": "0=100−4s, so s=25 m.",
+        "answer": 25,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "An object is thrown vertically upward at 20 m/s. Neglect drag, g≈10 m/s². Maximum height above the launch point in m?",
+        "hint": "Upward positive; at maximum height vertical v=0.",
+        "solution": "0=400+2(−10)s; s=20 m.",
+        "answer": 20,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "A vehicle accelerates from 4 to 16 m/s in 6 s at a constant rate. Displacement in m?",
+        "hint": "Use average velocity × time.",
+        "solution": "(4+16)/2×6=60 m.",
+        "answer": 60,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "When are these SUVAT equations valid?",
+          "back": "Straight-line motion with constant acceleration."
+        },
+        {
+          "front": "At the top of a vertical throw, is acceleration zero?",
+          "back": "No; gravitational acceleration remains downward (ignoring other forces)."
+        }
+      ],
+      "article": "knowledge.physics.motion",
+      "prerequisites": [
+        "lc2028:physics:acceleration"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.1 · Straight-line motion",
+        "pdfPage": 15,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=15",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A negative value of a does not always mean slowing; start by establishing your positive direction. Do not mix km/h and m/s."
+    },
+    {
+      "id": "lc2028:physics:momentum",
+      "subject": "physics",
+      "strand": "Forces and motion",
+      "title": "Momentum and impulse",
+      "goal": "Use signed momentum and conservation in a one-dimensional closed collision model.",
+      "notes": [
+        "Momentum p=mv is a vector, measured in kg m/s. Impulse equals change in momentum, ∆p=F_avg ∆t.",
+        "Total momentum is conserved when net external impulse is negligible. Kinetic energy is conserved only in an elastic collision.",
+        "For objects joining together, use one shared final velocity and conserve total signed momentum."
+      ],
+      "worked": [
+        "A 2 kg trolley at +3 m/s collides with a stationary 1 kg trolley and they stick.",
+        "Initial total momentum=2×3+1×0=6 kg m/s.",
+        "Final total momentum=(2+1)v=6; v=+2 m/s."
+      ],
+      "guided": {
+        "prompt": "A net force of 8 N acts along motion for 0.5 s. Impulse in N s?",
+        "hint": "Impulse is force times interval.",
+        "solution": "8×0.5=4 N s.",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A 3 kg trolley at +4 m/s sticks to a stationary 1 kg trolley. Final velocity in m/s?",
+        "hint": "Use total momentum before and after.",
+        "solution": "12=4v; v=3 m/s.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A 0.2 kg ball changes velocity from +10 m/s to −5 m/s. Signed impulse in N s?",
+        "hint": "Subtract initial signed momentum.",
+        "solution": "0.2(−5−10)=−3 N s.",
+        "answer": -3,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Two 1 kg trolleys moving at +6 and −2 m/s stick. Final signed velocity?",
+        "hint": "Conserve signed p.",
+        "solution": "(6−2)/2=2 m/s.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "When is total momentum conserved?",
+          "back": "When net external impulse on the system is negligible."
+        },
+        {
+          "front": "Does an inelastic collision conserve total kinetic energy?",
+          "back": "Not generally; momentum can still be conserved."
+        }
+      ],
+      "article": "knowledge.physics.forces",
+      "prerequisites": [
+        "lc2028:physics:forces",
+        "lc2028:physics:constant-acceleration"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.2 · Force, momentum and Newton's laws",
+        "pdfPage": 16,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=16",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A collision can conserve momentum without conserving kinetic energy. When directions differ, add signed momenta."
+    },
+    {
+      "id": "lc2028:physics:elasticity",
+      "subject": "physics",
+      "strand": "Forces and motion",
+      "title": "Hooke's law and elastic energy",
+      "goal": "Use a force–extension model within the proportional range.",
+      "notes": [
+        "For an ideal spring in its linear range, restoring force magnitude F=kx; k has units N/m. Extension x is change in length, not total length.",
+        "The gradient of a force-versus-extension graph is k, and area under that graph gives stored elastic energy.",
+        "For linear loading from x=0, E=½kx². Beyond proportional range the linear equation is not guaranteed."
+      ],
+      "worked": [
+        "A spring extends by 0.04 m under a 12 N force.",
+        "k=F/x=12/0.04=300 N/m.",
+        "Stored energy=0.5×300×0.04²=0.24 J if linear."
+      ],
+      "guided": {
+        "prompt": "Force 6 N produces extension 0.03 m. Spring constant in N/m?",
+        "hint": "Divide force by extension.",
+        "solution": "6/0.03=200 N/m.",
+        "answer": 200,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A spring has k=80 N/m and extension 0.05 m. Force in N?",
+        "hint": "Use F=kx.",
+        "solution": "80×0.05=4 N.",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "An ideal spring has k=200 N/m. Energy stored at extension 0.10 m in J?",
+        "hint": "The force increases with x; use triangular area.",
+        "solution": "½×200×0.01=1 J.",
+        "answer": 1,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "A force increases linearly to 10 N by 0.08 m extension. Energy stored in J?",
+        "hint": "Area under F–x graph.",
+        "solution": "½×0.08×10=0.4 J.",
+        "answer": 0.4,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Spring constant from an F–x graph?",
+          "back": "Gradient in the proportional region."
+        },
+        {
+          "front": "Why not simply multiply endpoint F by x for spring energy?",
+          "back": "Force varies during loading; use the area, one-half Fx for a linear spring."
+        }
+      ],
+      "article": "knowledge.physics.forces",
+      "prerequisites": [
+        "lc2028:physics:forces",
+        "lc2028:physics:energy"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.3 · Stretching and compressing objects",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A spring's extension is not its total length; F multiplied by final x overcounts energy when F rises linearly."
+    },
+    {
+      "id": "lc2028:physics:circular-motion",
+      "subject": "physics",
+      "strand": "Forces and motion",
+      "title": "Uniform circular motion",
+      "goal": "Calculate centripetal acceleration and force; distinguish constant speed from velocity.",
+      "notes": [
+        "Even with constant speed, circular motion changes velocity direction and requires inward acceleration a=v²/r.",
+        "Resultant inward force F=mv²/r. Centripetal force is a role played by the net inward force (e.g. tension or gravity), not an extra force.",
+        "For period T, speed v=2πr/T. Use metres, seconds and kg."
+      ],
+      "worked": [
+        "An object of mass 0.5 kg travels in a circle of radius 2 m at speed 4 m/s.",
+        "a=v²/r=16/2=8 m/s² inward.",
+        "F=ma=0.5×8=4 N inward."
+      ],
+      "guided": {
+        "prompt": "At speed 6 m/s on radius 3 m, centripetal acceleration?",
+        "hint": "Square speed, divide by radius.",
+        "solution": "36/3=12 m/s².",
+        "answer": 12,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A 2 kg object moves at 3 m/s on radius 1.5 m. Net inward force in N?",
+        "hint": "Use mv²/r.",
+        "solution": "2×9/1.5=12 N.",
+        "answer": 12,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A satellite follows a circular orbit at constant speed. Explain why it accelerates and identify force source.",
+        "hint": "Velocity includes direction.",
+        "solution": "Its velocity direction continuously changes, so acceleration is inward; gravity provides the inward net force.",
+        "rubric": [
+          "Direction of velocity changes",
+          "Inward acceleration",
+          "Gravity provides net force"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "At speed 8 m/s and radius 4 m, inward acceleration?",
+        "hint": "Use v²/r.",
+        "solution": "64/4=16 m/s².",
+        "answer": 16,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Why is constant-speed circular motion not constant velocity?",
+          "back": "Direction changes."
+        },
+        {
+          "front": "Which direction does centripetal acceleration point?",
+          "back": "Toward the centre."
+        }
+      ],
+      "article": "knowledge.physics.motion",
+      "prerequisites": [
+        "lc2028:physics:forces",
+        "lc2028:physics:constant-acceleration"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.6 · Uniform circular motion",
+        "pdfPage": 18,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=18",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Centripetal force is the inward resultant, not a second extra force. Constant speed is not constant velocity."
+    },
+    {
+      "id": "lc2028:physics:heat",
+      "subject": "physics",
+      "strand": "Wave motion and energy transfer",
+      "title": "Heat, specific heat and latent heat",
+      "goal": "Calculate thermal energy changes and distinguish temperature increase from state change.",
+      "notes": [
+        "Temperature is related to thermal state; heating transfers energy due to temperature difference. Energy transfer is measured in joules.",
+        "For no phase change and approximately constant specific heat capacity c: Q=mc∆T. Use kg and consistent temperature differences.",
+        "For a phase change at constant temperature: Q=mL. A flat heating-curve segment does not mean no energy transfer."
+      ],
+      "worked": [
+        "Heat 0.5 kg water from 20°C to 30°C, c≈4200 J/(kg K).",
+        "∆T=10 K; Q=0.5×4200×10.",
+        "Q=21 000 J, neglecting losses."
+      ],
+      "guided": {
+        "prompt": "Heat 0.2 kg water by 5 K, c=4200 J/(kg K). Q in J?",
+        "hint": "Use mc∆T.",
+        "solution": "0.2×4200×5=4200 J.",
+        "answer": 4200,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A 0.4 kg substance receives 8000 J with c=1000 J/(kg K). Temperature rise in K?",
+        "hint": "Rearrange Q=mc∆T.",
+        "solution": "8000/400=20 K.",
+        "answer": 20,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Melt 0.1 kg ice at 0°C with latent heat 334 000 J/kg. Energy in J?",
+        "hint": "No temperature rise during ideal melting.",
+        "solution": "0.1×334000=33400 J.",
+        "answer": 33400,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "A 2 kg material with c=500 J/(kg K) warms 4 K. Energy in J?",
+        "hint": "Multiply the three factors.",
+        "solution": "4000 J.",
+        "answer": 4000,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "When use Q=mL rather than mc∆T?",
+          "back": "During a phase change."
+        },
+        {
+          "front": "What would a real calorimetry setup lose to surroundings?",
+          "back": "Some thermal energy; account for apparatus and environment."
+        }
+      ],
+      "article": "knowledge.physics.energy",
+      "prerequisites": [
+        "lc2028:physics:energy"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.1 · Transfer of heat energy",
+        "pdfPage": 19,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=19",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "At a state change, a flat temperature curve does not mean heating stopped. Choose mL rather than mc∆T."
+    },
+    {
+      "id": "lc2028:physics:refraction",
+      "subject": "physics",
+      "strand": "Wave motion and energy transfer",
+      "title": "Refraction and total internal reflection",
+      "goal": "Use refractive index and Snell's law, checking angle conventions.",
+      "notes": [
+        "Angles are measured from the normal, not from the surface.",
+        "Refractive index n=c/v in an optical medium. Snell's law n₁sinθ₁=n₂sinθ₂ applies at an interface.",
+        "Total internal reflection occurs going from higher to lower refractive index at incidence above the critical angle; sinθc=n₂/n₁."
+      ],
+      "worked": [
+        "Light goes from air (n≈1) into glass (n=1.5) at 30° incidence.",
+        "sinθ₂=(1/1.5)sin30°=1/3.",
+        "θ₂≈19.47°, bending toward normal."
+      ],
+      "guided": {
+        "prompt": "Light speed in material is 2.0×10⁸ m/s, c≈3.0×10⁸. Index n?",
+        "hint": "n=c/v.",
+        "solution": "1.5.",
+        "answer": 1.5,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Light from n=1.5 into air n=1: sin critical angle? Enter fraction or decimal.",
+        "hint": "sinθc=n₂/n₁.",
+        "solution": "2/3≈0.66667.",
+        "answer": 0.6666666666666666,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A fibre core has higher refractive index than cladding. Describe how it guides light.",
+        "hint": "Think incidence and interface.",
+        "solution": "Rays meeting the core–cladding boundary above the critical angle are totally internally reflected, helping confine light.",
+        "rubric": [
+          "Higher to lower index",
+          "Incidence above critical",
+          "Reflection confines light"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Incident ray from air with sinθ₁=0.6 into n=1.5: sinθ₂?",
+        "hint": "Use Snell's law.",
+        "solution": "0.6/1.5=0.4.",
+        "answer": 0.4,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "From what line are angles measured?",
+          "back": "The normal."
+        },
+        {
+          "front": "Conditions for total internal reflection?",
+          "back": "Higher-to-lower index and incidence above critical angle."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:waves"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2–2.3 · Wave modelling and refraction",
+        "pdfPage": 20,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "The normal is the perpendicular to the surface. Calculate angles from it; a critical angle only occurs from higher to lower index."
+    },
+    {
+      "id": "lc2028:physics:doppler",
+      "subject": "physics",
+      "strand": "Wave motion and energy transfer",
+      "title": "Doppler effect: moving sources",
+      "goal": "Predict observed frequency shifts and handle a stationary-observer source model.",
+      "notes": [
+        "Doppler effect is a change in observed frequency due to relative motion along the line of sight.",
+        "For sound in a still medium, stationary observer and source speed u<c, approaching f_obs=f c/(c−u); receding f_obs=f c/(c+u). Different conditions require different formulas.",
+        "The sound speed in the unchanged medium is not the source speed. Explain sign and direction before calculating."
+      ],
+      "worked": [
+        "A source emits 500 Hz and approaches a stationary observer at 20 m/s; sound speed 340 m/s.",
+        "Use approaching denominator 340−20=320.",
+        "f_obs=500×340/320=531.25 Hz, higher than emitted frequency."
+      ],
+      "guided": {
+        "prompt": "Source 340 Hz approaches at 40 m/s, sound speed 340 m/s. Observed frequency in Hz?",
+        "hint": "Denominator 300.",
+        "solution": "340×340/300≈385.333 Hz.",
+        "answer": 385.3333333333333,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Source emits 600 Hz and recedes at 60 m/s; c=300 m/s. Observed frequency?",
+        "hint": "Use c+u.",
+        "solution": "600×300/360=500 Hz.",
+        "answer": 500,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A rotating loudspeaker moves periodically toward and away from a stationary microphone. Predict the pattern in observed frequency.",
+        "hint": "Consider radial direction, not just unchanged speed.",
+        "solution": "It is above the emitted frequency while approaching, below while receding, and momentarily near emitted frequency when radial velocity is zero.",
+        "rubric": [
+          "Higher approaching",
+          "Lower receding",
+          "Near original when radial motion zero"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Source 400 Hz approaches at 20 m/s, c=320 m/s. Frequency?",
+        "hint": "f c/(c−u).",
+        "solution": "400×320/300≈426.667 Hz.",
+        "answer": 426.6666666666667,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Approaching source: observed frequency higher or lower?",
+          "back": "Higher, for the specified stationary observer model."
+        },
+        {
+          "front": "Why use the radial component in circular motion?",
+          "back": "Only motion toward or away from the observer changes the rate at which wavefronts arrive in this model."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:waves",
+        "lc2028:physics:circular-motion"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.7 · Wave effects",
+        "pdfPage": 22,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Check whether the source approaches or recedes; a plus/minus sign changes the physical prediction. Different moving-observer cases need different formulas."
+    },
+    {
+      "id": "lc2028:physics:charge-resistivity",
+      "subject": "physics",
+      "strand": "Electric and magnetic fields and their interactions",
+      "title": "Charge, current and resistivity",
+      "goal": "Use charge transport and material-dependent resistance in circuits.",
+      "notes": [
+        "Electric charge Q is measured in coulombs; average current I=Q/t. Number of elementary charges N=|Q|/e, where e≈1.602×10⁻¹⁹ C.",
+        "Resistance of a uniform conductor R=ρL/A; resistivity ρ is a material property dependent on temperature.",
+        "Convert mm² to m² using 1 mm²=10⁻⁶ m². A longer conductor has greater resistance all else equal; greater area lowers resistance."
+      ],
+      "worked": [
+        "A steady current 2 A runs for 3 s. A wire has ρ=2×10⁻⁸ Ωm, L=10 m, A=1×10⁻⁶ m².",
+        "Charge Q=It=6 C.",
+        "Resistance R=2×10⁻⁸×10/(10⁻⁶)=0.2 Ω."
+      ],
+      "guided": {
+        "prompt": "Current 0.5 A for 8 s. Charge in C?",
+        "hint": "Q=It.",
+        "solution": "4 C.",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A 5 m wire has ρ=4×10⁻⁸ Ωm and area 2×10⁻⁶ m². Resistance in Ω?",
+        "hint": "R=ρL/A.",
+        "solution": "4×10⁻⁸×5/(2×10⁻⁶)=0.1 Ω.",
+        "answer": 0.1,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Two wires of same material, temperature and length have areas 1 mm² and 4 mm². How many times larger is the thinner wire's resistance?",
+        "hint": "R is inversely proportional to A.",
+        "solution": "Four times.",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Current 3 A flows for 2 minutes. Charge in C?",
+        "hint": "Convert minutes to seconds.",
+        "solution": "3×120=360 C.",
+        "answer": 360,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What is the unit of resistivity?",
+          "back": "Ω m."
+        },
+        {
+          "front": "Why square the conversion factor when converting mm²?",
+          "back": "Area has two length dimensions; (10⁻³ m)²=10⁻⁶ m²."
+        }
+      ],
+      "article": "knowledge.physics.circuits",
+      "prerequisites": [
+        "lc2028:physics:circuits"
+      ],
+      "warning": "Paper calculations only. No mains, high-current or improvised electrical experiments.",
+      "curriculumAlignment": {
+        "section": "3.3 · Electric circuits",
+        "pdfPage": 24,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "1 mm² is 10⁻⁶ m², not 10⁻³ m². Convert area and any time prefixes before substitution."
+    },
+    {
+      "id": "lc2028:physics:electric-fields",
+      "subject": "physics",
+      "strand": "Electric and magnetic fields and their interactions",
+      "title": "Electrostatic forces and fields",
+      "goal": "Use Coulomb's law and electric field strength with correct directions.",
+      "notes": [
+        "Coulomb's law for ideal stationary point charges: magnitude F=k|q₁q₂|/r², k≈9.0×10⁹ N m²/C². Like charges repel and unlike charges attract.",
+        "Electric field E=F/q for a small positive test charge; around a point charge E=k|Q|/r² with direction outward for positive Q, inward for negative.",
+        "For a negative test charge, force is opposite the direction of the field. Convert μC to 10⁻⁶ C."
+      ],
+      "worked": [
+        "Two +1 μC charges separated by 0.3 m.",
+        "F≈9×10⁹×(10⁻⁶)²/0.09=0.1 N.",
+        "Like charges repel."
+      ],
+      "guided": {
+        "prompt": "A +2 μC charge experiences a force 0.004 N. Electric field strength in N/C?",
+        "hint": "E=F/q.",
+        "solution": "0.004/(2×10⁻⁶)=2000 N/C.",
+        "answer": 2000,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Separation of two point charges doubles with magnitudes unchanged. New force as a fraction of old?",
+        "hint": "Inverse-square law.",
+        "solution": "1/4.",
+        "answer": 0.25,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A negative charge is placed in a field pointing to the right. Direction of force? Explain.",
+        "hint": "E is defined for positive test charge.",
+        "solution": "Force points left because q is negative in F=qE.",
+        "rubric": [
+          "Left",
+          "Negative charge reverses force direction"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "A +3 μC charge experiences force 0.006 N. E in N/C?",
+        "hint": "Convert μC, divide.",
+        "solution": "2000 N/C.",
+        "answer": 2000,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What defines the direction of E?",
+          "back": "Force direction on a positive test charge."
+        },
+        {
+          "front": "If distance triples, what happens to force magnitude?",
+          "back": "It becomes 1/9 for fixed point charges."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:forces",
+        "lc2028:physics:charge-resistivity"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.1–3.2 · Charge interaction and electric fields",
+        "pdfPage": 23,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=23",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Fields point in the direction a positive test charge is pushed; a negative charge experiences the opposite force."
+    },
+    {
+      "id": "lc2028:physics:induction",
+      "subject": "physics",
+      "strand": "Electric and magnetic fields and their interactions",
+      "title": "Electromagnetic induction",
+      "goal": "Connect changing magnetic flux with induced emf and transformer ratios.",
+      "notes": [
+        "Magnetic flux through a flat area in a uniform field is Φ=BAcosθ, where θ is between field and area normal.",
+        "Faraday's law gives induced emf magnitude N|∆Φ/∆t| for average change per turn. Lenz's law specifies opposition to the change in flux (not opposition to flux itself).",
+        "An ideal transformer with AC has Vs/Vp=Ns/Np; DC does not continuously produce changing flux in a static ideal transformer."
+      ],
+      "worked": [
+        "A 100-turn coil has flux change of 0.004 Wb per turn over 0.2 s.",
+        "Average induced emf magnitude=100×0.004/0.2.",
+        "2 V; polarity depends on direction of flux change."
+      ],
+      "guided": {
+        "prompt": "A 50-turn coil changes flux by 0.002 Wb per turn in 0.1 s. Emf magnitude?",
+        "hint": "N times change divided by time.",
+        "solution": "1 V.",
+        "answer": 1,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Ideal transformer, primary 100 turns and 6 V AC, secondary 200 turns. Secondary voltage?",
+        "hint": "Double turns, double voltage.",
+        "solution": "12 V.",
+        "answer": 12,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Explain why a stationary permanent magnet near a stationary coil does not continuously induce emf.",
+        "hint": "Think changing flux, not merely magnetic field.",
+        "solution": "Flux is unchanged, so there is no sustained induced emf.",
+        "rubric": [
+          "Flux not changing",
+          "No sustained emf"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "A 200-turn coil gets flux change of 0.003 Wb per turn in 0.3 s. Emf magnitude?",
+        "hint": "Use N∆Φ/∆t.",
+        "solution": "2 V.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What causes induced emf?",
+          "back": "Changing magnetic flux linkage."
+        },
+        {
+          "front": "What does Lenz's law describe?",
+          "back": "Induced effects oppose the change in flux linkage."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:circuits",
+        "lc2028:physics:electric-fields"
+      ],
+      "warning": "Paper-only examples. Do not construct or connect transformers to mains.",
+      "curriculumAlignment": {
+        "section": "3.6 · Induced potential difference and generator",
+        "pdfPage": 26,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=26",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A large constant flux cannot sustain an induced emf. The change in flux linkage is what matters."
+    },
+    {
+      "id": "lc2028:physics:photoelectric",
+      "subject": "physics",
+      "strand": "Modern physics",
+      "title": "Photoelectric effect",
+      "goal": "Relate photon energy, work function and emitted electron energy.",
+      "notes": [
+        "A photon of frequency f has energy E=hf. A metal surface has work function Φ, the minimum energy to remove an electron.",
+        "For photoemission in the idealised model, K_max=hf−Φ if hf≥Φ; threshold frequency f₀=Φ/h.",
+        "At fixed super-threshold frequency, greater intensity can raise photon arrival and electron emission rates, but not maximum electron kinetic energy. Photon energy depends on frequency."
+      ],
+      "worked": [
+        "Use h≈6.63×10⁻³⁴ J s, f=8×10¹⁴ Hz, Φ=3.0×10⁻¹⁹ J.",
+        "Photon energy=5.304×10⁻¹⁹ J.",
+        "K_max≈2.304×10⁻¹⁹ J."
+      ],
+      "guided": {
+        "prompt": "Photon energy 5 eV, work function 2 eV. Maximum electron energy in eV?",
+        "hint": "Use energy balance.",
+        "solution": "3 eV.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Photon energy 2 eV, work function 3 eV. Can electrons be emitted by the ideal one-photon process? Explain.",
+        "hint": "Compare the energies.",
+        "solution": "No; photon energy is below work function.",
+        "rubric": [
+          "No",
+          "Photon energy insufficient"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Increase intensity at fixed frequency above threshold. Explain expected change in emission rate and max kinetic energy.",
+        "hint": "Frequency sets photon energy.",
+        "solution": "More photons can increase emitted electron rate, but maximum kinetic energy is unchanged.",
+        "rubric": [
+          "Rate may increase",
+          "Maximum energy unchanged",
+          "Frequency unchanged"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Photon energy 6 eV and work function 2.5 eV. K_max in eV?",
+        "hint": "Subtract work function.",
+        "solution": "3.5 eV.",
+        "answer": 3.5,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What is threshold frequency?",
+          "back": "Minimum frequency for ideal one-photon emission from a given material."
+        },
+        {
+          "front": "What sets individual photon energy?",
+          "back": "Frequency, E=hf."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:energy"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "4.2 · Photoelectric effect",
+        "pdfPage": 28,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=28",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Increasing intensity at fixed below-threshold frequency does not enable ideal one-photon emission. Frequency sets photon energy."
+    },
+    {
+      "id": "lc2028:chemistry:electron-configuration",
+      "subject": "chemistry",
+      "strand": "Nature of matter",
+      "title": "Electron configuration and ions",
+      "goal": "Write simple configurations using shell/subshell occupancy and ion electron counts.",
+      "notes": [
+        "Subshell capacities: s=2, p=6. In the first 20 elements, fill 1s, 2s, 2p, 3s, 3p, then 4s for neutral ground-state examples.",
+        "Count electrons from atomic number, adjusting for ionic charge. A cation has fewer electrons than the neutral atom.",
+        "Chemical behaviour is strongly influenced by valence electrons. Do not equate group number with electron count for every element."
+      ],
+      "worked": [
+        "Chlorine, Z=17, has 1s² 2s² 2p⁶ 3s² 3p⁵.",
+        "Chloride Cl⁻ has one more electron: 18 in total.",
+        "1s² 2s² 2p⁶ 3s² 3p⁶. Its outer shell is filled under this model."
+      ],
+      "guided": {
+        "prompt": "Neutral sodium has Z=11. Write its configuration.",
+        "hint": "Fill 1s, 2s, 2p, then 3s.",
+        "solution": "1s² 2s² 2p⁶ 3s¹.",
+        "rubric": [
+          "1s² 2s² 2p⁶",
+          "3s¹",
+          "Total 11 electrons"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "How many electrons does Al³⁺ (Z=13) have?",
+        "hint": "Subtract 3 for positive charge.",
+        "solution": "10.",
+        "answer": 10,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Explain why Na⁺ and Mg²⁺ have the same electron count but are different species.",
+        "hint": "Count electrons and protons separately.",
+        "solution": "Both have 10 electrons, but Na⁺ has 11 protons and +1 charge while Mg²⁺ has 12 protons and +2 charge.",
+        "rubric": [
+          "Both 10 electrons",
+          "Different proton count",
+          "Different ionic charge"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Write configuration of neutral oxygen (Z=8).",
+        "hint": "Fill 1s and 2s before 2p.",
+        "solution": "1s² 2s² 2p⁴.",
+        "rubric": [
+          "1s²",
+          "2s²",
+          "2p⁴"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Maximum electrons in an s subshell?",
+          "back": "2."
+        },
+        {
+          "front": "What must change when an ion forms?",
+          "back": "The electron count; proton count is unchanged for the chemical process."
+        }
+      ],
+      "article": "knowledge.chemistry.atoms",
+      "prerequisites": [
+        "lc2028:chemistry:atomic-structure"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.2 · Atomic structure",
+        "pdfPage": 18,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=18",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not add electrons to a positive ion. Its atomic number does not change, but electron count does."
+    },
+    {
+      "id": "lc2028:chemistry:periodic-trends",
+      "subject": "chemistry",
+      "strand": "Nature of matter",
+      "title": "Periodic trends",
+      "goal": "Explain general trends using nuclear charge, shielding and distance.",
+      "notes": [
+        "Across a period, atomic radius generally decreases because effective nuclear attraction increases while electrons occupy the same principal shell.",
+        "Down a group, extra shells and shielding generally increase radius and reduce attraction to the outermost electron.",
+        "First ionisation energy is energy required to remove one electron from a gaseous atom in its ground state; trends have exceptions linked to electronic structure."
+      ],
+      "worked": [
+        "Compare sodium and chlorine in Period 3.",
+        "Both add valence electrons to the third shell, while proton number rises.",
+        "Chlorine generally has smaller atomic radius and greater first ionisation energy because effective nuclear attraction is stronger."
+      ],
+      "guided": {
+        "prompt": "Why is potassium generally larger than sodium?",
+        "hint": "Both in Group 1; potassium has an extra occupied shell.",
+        "solution": "An additional shell increases distance and shielding, increasing radius.",
+        "rubric": [
+          "Extra occupied shell",
+          "Distance or shielding",
+          "Larger radius"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Explain typical atomic radius change across Period 2.",
+        "hint": "Nuclear charge increases without a new principal shell.",
+        "solution": "Radius generally decreases as effective nuclear attraction increases.",
+        "rubric": [
+          "Increasing proton/effective nuclear charge",
+          "Same principal shell",
+          "Decreasing radius"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "A student says first ionisation energy always rises monotonically across every period. Evaluate.",
+        "hint": "Consider subshell and electron-pair effects.",
+        "solution": "The general trend is upward but exceptions occur, e.g. changes in occupied subshell and electron pairing affect removal energy.",
+        "rubric": [
+          "General trend upward",
+          "Exceptions exist",
+          "Electronic-structure explanation"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why does first ionisation energy generally decrease down Group 1?",
+        "hint": "Distance and shielding.",
+        "solution": "The outer electron is farther from the nucleus and more shielded, requiring less energy to remove despite increased nuclear charge.",
+        "rubric": [
+          "Distance",
+          "Shielding",
+          "Less required energy"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is first ionisation energy?",
+          "back": "Energy for removal of one electron from a gaseous atom (ground state)."
+        },
+        {
+          "front": "Why are periodic trends not exceptionless laws?",
+          "back": "Subshell structure and electron pairing matter."
+        }
+      ],
+      "article": "knowledge.chemistry.atoms",
+      "prerequisites": [
+        "lc2028:chemistry:electron-configuration"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.3 · Periodic table",
+        "pdfPage": 18,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=18",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "The usual trends are not monotonic in every neighbouring pair; explain subshell or pairing effects when appropriate."
+    },
+    {
+      "id": "lc2028:chemistry:concentration",
+      "subject": "chemistry",
+      "strand": "Nature of matter",
+      "title": "Molar concentration and dilution",
+      "goal": "Convert between amount, concentration and solution volume.",
+      "notes": [
+        "Molar concentration c=n/V, with n in mol and V in litres (dm³) for mol/L.",
+        "Convert cm³ or mL to L by dividing by 1000. Dilution conserves solute amount if no solute is lost or reacted, so c₁V₁=c₂V₂.",
+        "When preparing solutions, use final solution volume, not initial solvent volume. Distinguish concentration in g/L from mol/L."
+      ],
+      "worked": [
+        "0.25 mol solute in 500 mL final solution.",
+        "V=0.500 L.",
+        "c=0.25/0.5=0.50 mol/L."
+      ],
+      "guided": {
+        "prompt": "0.12 mol in 300 mL final solution. Concentration in mol/L?",
+        "hint": "Convert volume to 0.3 L.",
+        "solution": "0.12/0.3=0.4 mol/L.",
+        "answer": 0.4,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Find amount of solute in 250 mL of 0.2 mol/L solution.",
+        "hint": "n=cV; V=0.25 L.",
+        "solution": "0.2×0.25=0.05 mol.",
+        "answer": 0.05,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "20 mL of a 1.0 mol/L solution is diluted to a final 200 mL. Final concentration?",
+        "hint": "Same amount, tenfold volume.",
+        "solution": "0.1 mol/L.",
+        "answer": 0.1,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "0.3 mol solute in 600 mL final solution. Concentration?",
+        "hint": "0.600 L.",
+        "solution": "0.5 mol/L.",
+        "answer": 0.5,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "How many mL are in one litre?",
+          "back": "1000."
+        },
+        {
+          "front": "What is conserved in ideal dilution of a non-reacting solute?",
+          "back": "Amount of solute, not concentration."
+        }
+      ],
+      "article": "knowledge.chemistry.moles",
+      "prerequisites": [
+        "lc2028:chemistry:moles"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.4 · Quantifying matter",
+        "pdfPage": 19,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=19",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Use final total solution volume and divide mL by 1000 for mol/L. Dilution conserves amount, not concentration."
+    },
+    {
+      "id": "lc2028:chemistry:molecular-shapes",
+      "subject": "chemistry",
+      "strand": "Behaviour of matter",
+      "title": "Molecular shape and polarity",
+      "goal": "Use electron-domain repulsion and molecular geometry to reason about polarity.",
+      "notes": [
+        "Electron domains around a central atom arrange to reduce repulsion. Four electron domains have tetrahedral electron-domain geometry; lone pairs influence observed molecular shape.",
+        "A bond can be polar from unequal electron sharing. Molecular polarity depends on the vector combination of bond dipoles and geometry.",
+        "CO₂ has polar C=O bonds but linear symmetry cancels them; H₂O is bent so dipoles do not cancel."
+      ],
+      "worked": [
+        "Water has two bonds and two lone pairs on oxygen.",
+        "Four domains arrange approximately tetrahedrally, but the atom positions are bent.",
+        "Its bond dipoles do not cancel: molecule is polar."
+      ],
+      "guided": {
+        "prompt": "Methane CH₄ has four identical bonds and no lone pair on carbon. What shape and polarity?",
+        "hint": "Four equivalent domains are tetrahedral.",
+        "solution": "Tetrahedral, non-polar overall due to symmetry.",
+        "rubric": [
+          "Tetrahedral",
+          "Non-polar overall",
+          "Dipole cancellation/symmetry"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why is CO₂ non-polar even though its bonds are polar?",
+        "hint": "Consider opposite equal dipoles.",
+        "solution": "Linear geometry makes equal opposite bond dipoles cancel.",
+        "rubric": [
+          "Linear geometry",
+          "Dipole cancellation"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Compare ammonia NH₃ and methane CH₄ in terms of electron domains and shape.",
+        "hint": "Ammonia has one lone pair; methane has four bonds.",
+        "solution": "Both have four electron domains. NH₃ is trigonal pyramidal with one lone pair; CH₄ tetrahedral with no lone pair.",
+        "rubric": [
+          "Four domains each",
+          "NH₃ pyramidal/lone pair",
+          "CH₄ tetrahedral"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Explain why molecular polarity cannot be determined just by identifying any polar bond.",
+        "hint": "Geometry matters.",
+        "solution": "Bond dipoles can cancel in a symmetric molecule; molecular shape determines vector sum.",
+        "rubric": [
+          "Dipole cancellation",
+          "Shape/vector sum"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Bond polarity and molecular polarity: difference?",
+          "back": "Unequal sharing in a bond versus overall molecular dipole."
+        },
+        {
+          "front": "What is water's molecular shape?",
+          "back": "Bent."
+        }
+      ],
+      "article": "knowledge.chemistry.bonding",
+      "prerequisites": [
+        "lc2028:chemistry:bonding",
+        "lc2028:chemistry:electron-configuration"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2 · Intermolecular forces and molecular shapes",
+        "pdfPage": 22,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A polar bond does not always mean a polar molecule: dipoles may cancel in a symmetric shape."
+    },
+    {
+      "id": "lc2028:chemistry:intermolecular-forces",
+      "subject": "chemistry",
+      "strand": "Behaviour of matter",
+      "title": "Intermolecular interactions and properties",
+      "goal": "Explain differences in molecular boiling and solubility using appropriate interactions.",
+      "notes": [
+        "Intermolecular attractions act between molecules or particles; they are not the same as covalent bonds within molecules.",
+        "London dispersion exists in all molecular substances and generally strengthens with polarizability. Polar molecules may show dipole–dipole interactions.",
+        "Hydrogen bonding is especially relevant with hydrogen bound to N, O or F and appropriate lone-pair acceptors. Boiling normally overcomes intermolecular attractions, not covalent molecular bonds."
+      ],
+      "worked": [
+        "Compare ethanol with a similar-size nonpolar hydrocarbon.",
+        "Ethanol has an O–H group capable of hydrogen bonding.",
+        "Stronger intermolecular attractions can raise boiling temperature; molecular size and structure also matter."
+      ],
+      "guided": {
+        "prompt": "Why can water have a comparatively high boiling point for its small molecules?",
+        "hint": "Consider O–H interactions.",
+        "solution": "Hydrogen bonding between molecules requires greater energy to disrupt than many ordinary small-molecule attractions.",
+        "rubric": [
+          "Hydrogen bonding between molecules",
+          "Energy to overcome attractions"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why does boiling ethanol not normally break its C–C covalent bonds?",
+        "hint": "Boiling is physical separation.",
+        "solution": "Boiling separates molecules from each other by overcoming intermolecular attractions, not ordinarily breaking internal covalent bonds.",
+        "rubric": [
+          "Physical process",
+          "Intermolecular attractions",
+          "Covalent bonds remain"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Explain why table salt dissolves readily in water using interactions.",
+        "hint": "Water is polar and ions are charged.",
+        "solution": "Ion–dipole attractions hydrate ions, which can overcome enough lattice interactions; dissolution depends on total energetics, not polarity alone.",
+        "rubric": [
+          "Polar water",
+          "Ion–dipole interaction/hydration",
+          "Lattice interactions"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Are dispersion forces absent in polar molecules? Explain.",
+        "hint": "Dispersion originates from fluctuating electron distributions.",
+        "solution": "No. Dispersion occurs in all molecules, alongside other intermolecular interactions as applicable.",
+        "rubric": [
+          "No",
+          "Dispersion in all molecules"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What attraction does water exhibit strongly?",
+          "back": "Hydrogen bonding among molecules."
+        },
+        {
+          "front": "Does solubility depend only on whether two substances are polar?",
+          "back": "No; compare interactions and total energetic/entropic factors."
+        }
+      ],
+      "article": "knowledge.chemistry.bonding",
+      "prerequisites": [
+        "lc2028:chemistry:molecular-shapes"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2 · Intermolecular forces and molecular shapes",
+        "pdfPage": 22,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Boiling separates molecules; it does not normally break covalent bonds inside them."
+    },
+    {
+      "id": "lc2028:chemistry:ideal-gas",
+      "subject": "chemistry",
+      "strand": "Behaviour of matter",
+      "title": "Ideal gas equation and unit analysis",
+      "goal": "Use PV=nRT to calculate amounts and predict pressure/volume relationships.",
+      "notes": [
+        "Ideal gas law PV=nRT relates pressure P (Pa), volume V (m³), amount n (mol) and absolute temperature T (K) with R≈8.314 J/(mol K).",
+        "T in kelvin equals °C+273.15; 1 L=10⁻³ m³. Use a consistent unit system.",
+        "The ideal model is approximate for real gases and is less reliable at high pressures or near condensation."
+      ],
+      "worked": [
+        "1 mol ideal gas at 300 K and 100 kPa. Find volume.",
+        "V=nRT/P=1×8.314×300/100000.",
+        "V≈0.02494 m³=24.94 L."
+      ],
+      "guided": {
+        "prompt": "2 mol ideal gas at fixed temperature doubles its volume from 5 to 10 L. New pressure as fraction of original?",
+        "hint": "Boyle-type proportionality at fixed n and T.",
+        "solution": "1/2.",
+        "answer": 0.5,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "At constant volume and amount, temperature rises 300 K to 450 K. Pressure multiplier?",
+        "hint": "P proportional to absolute T.",
+        "solution": "450/300=1.5.",
+        "answer": 1.5,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Find amount of ideal gas at P=100000 Pa, V=0.0024942 m³, T=300 K, R=8.314. Answer mol.",
+        "hint": "n=PV/RT.",
+        "solution": "100000×0.0024942/(8.314×300)=0.1 mol.",
+        "answer": 0.1,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Convert 27°C to Kelvin using 273.15. Enter exact sum.",
+        "hint": "Add 273.15.",
+        "solution": "300.15 K.",
+        "answer": 300.15,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Why use kelvin rather than Celsius in PV=nRT?",
+          "back": "It is an absolute temperature scale."
+        },
+        {
+          "front": "What is 1 L in cubic metres?",
+          "back": "0.001 m³."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:moles",
+        "lc2028:chemistry:concentration"
+      ],
+      "warning": "This is a mathematical model; do not pressurise improvised containers.",
+      "curriculumAlignment": {
+        "section": "2.3 · Behaviour of gases",
+        "pdfPage": 23,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=23",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Kelvin, not Celsius. Convert litres to m³ if using pressure in Pa and SI R."
+    },
+    {
+      "id": "lc2028:chemistry:thermochemistry",
+      "subject": "chemistry",
+      "strand": "Interactions of matter",
+      "title": "Enthalpy changes and bond energies",
+      "goal": "Use exothermic/endothermic signs and approximate bond-energy accounting.",
+      "notes": [
+        "At constant pressure, reaction enthalpy change relates to heat transferred for the stated reaction. Exothermic ∆H<0; endothermic ∆H>0.",
+        "Breaking a bond requires energy; forming a bond releases energy. Estimate ∆H≈Σ(bonds broken)−Σ(bonds formed) from average bond energies, respecting stoichiometry.",
+        "Bond-energy estimates depend on molecular environment; a measured standard enthalpy can differ."
+      ],
+      "worked": [
+        "For an illustrative reaction, breaking requires 600 kJ/mol and forming releases 800 kJ/mol.",
+        "∆H≈600−800=−200 kJ/mol.",
+        "Negative enthalpy corresponds to exothermic change."
+      ],
+      "guided": {
+        "prompt": "Total bond-breaking energies 500 and bond-forming energies 650 kJ/mol. Estimate ∆H.",
+        "hint": "Broken minus formed.",
+        "solution": "−150 kJ/mol.",
+        "answer": -150,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Total energies to break bonds 420 kJ/mol and to form 360 kJ/mol. Estimate ∆H.",
+        "hint": "Subtract formed from broken.",
+        "solution": "+60 kJ/mol.",
+        "answer": 60,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Explain whether a reaction that releases energy necessarily has no activation barrier.",
+        "hint": "Separate enthalpy and rate.",
+        "solution": "No. A negative net enthalpy says products have lower enthalpy, but a reaction may still require an activation barrier to be crossed.",
+        "rubric": [
+          "No",
+          "Net enthalpy separate from activation energy",
+          "Barrier may exist"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Breaking 300 kJ/mol, forming 500 kJ/mol. ∆H?",
+        "hint": "300−500.",
+        "solution": "−200 kJ/mol.",
+        "answer": -200,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Energy sign for bond breaking?",
+          "back": "Positive input."
+        },
+        {
+          "front": "Sign of exothermic reaction enthalpy?",
+          "back": "Negative."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:bonding",
+        "lc2028:chemistry:stoichiometry"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.1 · Thermochemistry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Breaking bonds uses energy; forming bonds releases it. Activation energy and overall enthalpy are different."
+    },
+    {
+      "id": "lc2028:chemistry:equilibrium",
+      "subject": "chemistry",
+      "strand": "Interactions of matter",
+      "title": "Dynamic equilibrium",
+      "goal": "Interpret concentration changes and compare reaction quotient with an equilibrium constant.",
+      "notes": [
+        "Dynamic equilibrium in a closed reversible system has equal forward and reverse rates, with stable macroscopic concentrations; concentrations need not be equal.",
+        "For aA+bB ⇌ cC+dD, introductory concentration model Kc=[C]^c[D]^d/([A]^a[B]^b) for participating solution/gas species (pure solids/liquids omitted). At fixed temperature K is constant for the stated equilibrium.",
+        "Disturbing concentrations can shift composition toward re-established equilibrium. A catalyst speeds the approach but does not change K or equilibrium composition."
+      ],
+      "worked": [
+        "For A ⇌ B at equilibrium, [A]=0.2 mol/L and [B]=0.6 mol/L.",
+        "Kc=[B]/[A]=0.6/0.2=3.",
+        "If fresh mixture has ratio [B]/[A]=1<3 at same T, net forward reaction tends to increase B until equilibrium."
+      ],
+      "guided": {
+        "prompt": "A ⇌ B, equilibrium [A]=0.4 and [B]=0.8 mol/L. Kc?",
+        "hint": "Products / reactants.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A ⇌ 2B, equilibrium [A]=0.25, [B]=0.5 mol/L. Numerical Kc value?",
+        "hint": "Coefficient B becomes exponent 2.",
+        "solution": "0.5²/0.25=1.",
+        "answer": 1,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A catalyst is added at equilibrium. Explain effect on the forward and reverse processes and equilibrium composition.",
+        "hint": "A catalyst changes pathway not equilibrium thermodynamics.",
+        "solution": "Both directions can proceed faster, but equilibrium composition and K remain unchanged at fixed T.",
+        "rubric": [
+          "Rates can increase",
+          "No shift in equilibrium composition",
+          "K unchanged"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "A ⇌ B, [A]=0.15 and [B]=0.45 mol/L at equilibrium. Kc?",
+        "hint": "0.45/0.15.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "At dynamic equilibrium, are reactant and product concentrations necessarily equal?",
+          "back": "No. Forward and reverse reaction rates are equal."
+        },
+        {
+          "front": "Does catalyst change K?",
+          "back": "No, at constant temperature."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:rates",
+        "lc2028:chemistry:concentration",
+        "lc2028:chemistry:thermochemistry"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.3 · Chemical equilibrium",
+        "pdfPage": 27,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=27",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Equal reaction rates do not mean equal concentrations. A catalyst does not change K at fixed temperature."
+    },
+    {
+      "id": "lc2028:chemistry:redox",
+      "subject": "chemistry",
+      "strand": "Interactions of matter",
+      "title": "Oxidation, reduction and electron transfer",
+      "goal": "Identify oxidation-state changes and electron bookkeeping.",
+      "notes": [
+        "Oxidation is loss of electrons or increase in oxidation number; reduction is gain or decrease.",
+        "An oxidising agent accepts electrons and is itself reduced; a reducing agent donates electrons and is oxidised.",
+        "In balancing half-equations, conserve atoms and total charge. In aqueous systems, treatment of H₂O/H⁺/OH⁻ depends on conditions."
+      ],
+      "worked": [
+        "Zn + Cu²⁺ → Zn²⁺ + Cu.",
+        "Zn goes from 0 to +2: Zn → Zn²⁺ + 2e⁻, oxidation.",
+        "Cu²⁺ gains 2e⁻ to become Cu: reduction. Zn is reducing agent."
+      ],
+      "guided": {
+        "prompt": "Fe²⁺ → Fe³⁺ + e⁻. Oxidation or reduction?",
+        "hint": "Electron appears on product side.",
+        "solution": "Oxidation; oxidation number increases.",
+        "rubric": [
+          "Oxidation",
+          "Loses electron/increase"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "In Cu²⁺ + 2e⁻ → Cu, how many electrons gained per copper ion?",
+        "hint": "Coefficient of e⁻.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "In Mg + 2Ag⁺ → Mg²⁺ + 2Ag, identify oxidation, reduction and oxidising agent.",
+        "hint": "Track electron movement and species.",
+        "solution": "Mg is oxidised; Ag⁺ is reduced and acts as oxidising agent.",
+        "rubric": [
+          "Mg oxidised",
+          "Ag⁺ reduced",
+          "Ag⁺ oxidising agent"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Oxidation state of Cl in neutral Cl₂?",
+        "hint": "Elemental form.",
+        "solution": "0.",
+        "answer": 0,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Oxidation means loss or gain of electrons?",
+          "back": "Loss."
+        },
+        {
+          "front": "What happens to the oxidising agent?",
+          "back": "It is reduced."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:electron-configuration",
+        "lc2028:chemistry:stoichiometry"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.5 · Electrochemistry",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "The oxidising agent is itself reduced; assign oxidation states before naming agents."
+    },
+    {
+      "id": "lc2028:chemistry:volumetric-analysis",
+      "subject": "chemistry",
+      "strand": "Matter in our world",
+      "title": "Titration stoichiometry",
+      "goal": "Use titration data, balanced equations and authentic endpoint observations in calculations.",
+      "notes": [
+        "Equivalence point is the stoichiometric point in the model; endpoint is the observed signal and should be near equivalence.",
+        "Use n=cV with V in litres, then the balanced mole ratio. Average only compatible valid titres using the procedure specified by the teacher/assessment materials.",
+        "A suitable indicator transitions in the steep pH change near equivalence. Do not assume one indicator suits every acid–base system."
+      ],
+      "worked": [
+        "20.0 mL of acid with unknown concentration reacts 1:1 with 25.0 mL of 0.10 mol/L base.",
+        "n(base)=0.025×0.10=0.0025 mol, so n(acid)=0.0025 mol.",
+        "c(acid)=0.0025/0.020=0.125 mol/L."
+      ],
+      "guided": {
+        "prompt": "10.0 mL unknown solution reacts 1:1 with 20.0 mL of 0.10 mol/L titrant. Unknown concentration?",
+        "hint": "n(titrant)=0.002 mol.",
+        "solution": "0.002/0.010=0.20 mol/L.",
+        "answer": 0.2,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "25.0 mL of 0.10 mol/L monobasic acid reacts 1:1 with 12.5 mL base. Base concentration?",
+        "hint": "Equal reacting amounts; volume 0.0125 L.",
+        "solution": "0.0025/0.0125=0.20 mol/L.",
+        "answer": 0.2,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A diprotic acid reacts with twice as many moles of a monobasic hydroxide. 20 mL acid consumes 30 mL of 0.2 mol/L base. Acid concentration?",
+        "hint": "First get base moles then halve.",
+        "solution": "0.030×0.2=0.006 mol base; 0.003 mol acid/0.020 L=0.15 mol/L.",
+        "answer": 0.15,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Describe difference between an equivalence point and indicator endpoint.",
+        "hint": "Distinguish model and observation.",
+        "solution": "Equivalence is stoichiometric completion under the model, while endpoint is observed indicator colour or instrument signal near equivalence.",
+        "rubric": [
+          "Stoichiometric point",
+          "Observed signal",
+          "Need closeness"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Why use a balanced equation in titration calculations?",
+          "back": "It supplies mole ratio between reacting species."
+        },
+        {
+          "front": "Does equivalence always occur at pH 7?",
+          "back": "No; depends on strengths and reaction system."
+        }
+      ],
+      "article": "knowledge.chemistry.acids",
+      "prerequisites": [
+        "lc2028:chemistry:concentration",
+        "lc2028:chemistry:stoichiometry",
+        "lc2028:chemistry:acids"
+      ],
+      "warning": "Use school-supervised practicals and approved reagents; this module teaches calculations only.",
+      "curriculumAlignment": {
+        "section": "4.1 · Volumetric analysis",
+        "pdfPage": 31,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=31",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not automatically use 1:1 ratios or assume equivalence pH is 7. Start with the balanced equation."
+    },
+    {
+      "id": "lc2028:chemistry:organic-naming",
+      "subject": "chemistry",
+      "strand": "Matter in our world",
+      "title": "Organic functional groups and naming",
+      "goal": "Identify common carbon-chain functional groups and interpret simple structural formulae.",
+      "notes": [
+        "Find the longest appropriate parent chain containing the principal functional group, number it using priority/locant rules, and identify substituents.",
+        "Examples: C–C only (alkanes), C=C (alkenes), –OH (alcohol), –COOH (carboxylic acid) and –CHO (aldehyde). Carbonyl C=O within a chain is a ketone.",
+        "Primary, secondary and tertiary alcohols classify the OH-bearing carbon by how many other carbons are attached; boiling, solubility and reactivity depend on group and structure."
+      ],
+      "worked": [
+        "CH₃CH₂CH₂OH.",
+        "Three-carbon chain; –OH on carbon 1.",
+        "Propan-1-ol, primary alcohol (OH-bearing carbon attached to one other carbon)."
+      ],
+      "guided": {
+        "prompt": "Name CH₃CH(OH)CH₃ and classify its alcohol type.",
+        "hint": "Three carbons; OH on 2.",
+        "solution": "Propan-2-ol, secondary alcohol.",
+        "rubric": [
+          "Propan-2-ol",
+          "Secondary"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Identify functional group in CH₃COOH.",
+        "hint": "Recognise –COOH.",
+        "solution": "Carboxylic acid.",
+        "rubric": [
+          "Carboxylic acid"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Explain why CH₃CH₂OH and CH₃OCH₃ have the same molecular formula but different properties.",
+        "hint": "Atoms connect differently.",
+        "solution": "They are structural isomers, with C₂H₆O; ethanol is an alcohol and dimethyl ether an ether. Different functionality changes interactions and reactivity.",
+        "rubric": [
+          "Same molecular formula",
+          "Different connectivity",
+          "Different functional groups/interactions"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Name CH₃CH₂CH₂CH₃.",
+        "hint": "Four carbons and only single bonds.",
+        "solution": "Butane.",
+        "rubric": [
+          "Butane"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What functional group defines alcohols?",
+          "back": "Hydroxyl (–OH) attached to the appropriate saturated carbon in these examples."
+        },
+        {
+          "front": "What distinguishes structural isomers?",
+          "back": "Same molecular formula, different atom connectivity."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:bonding",
+        "lc2028:chemistry:molecular-shapes"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "4.2 · Reactivity of organic compounds",
+        "pdfPage": 32,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=32",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Number the chain according to the principal group and locate it; similar molecular formula does not imply identical structure."
+    },
+    {
+      "id": "lc2028:business:business-forms",
+      "subject": "business",
+      "strand": "Exploring the business environment",
+      "title": "Business structures and liability",
+      "goal": "Compare sole trading and limited-company structures using responsibility, control and risk.",
+      "notes": [
+        "A sole trader runs a business personally; business and proprietor are not separate legal persons in the usual model. Personal liability is therefore an important consideration.",
+        "A registered limited company is a separate legal person. Shareholder liability is generally limited under the relevant company form, but personal guarantees, directors' duties and other legal obligations matter.",
+        "Choice depends on control, financing, administration, risk and growth. A company format does not automatically make a business profitable or eliminate all personal risk."
+      ],
+      "worked": [
+        "A small local tailor works independently and plans modest growth.",
+        "Sole trading may offer direct control and simpler operation, while personal exposure to business debts is a concern.",
+        "A limited-company form may separate legal identity and support additional shareholders but entails administration; check official registration and professional advice before a real decision."
+      ],
+      "guided": {
+        "prompt": "Why might a founder choose a limited company as the business grows?",
+        "hint": "Consider legal identity and investors.",
+        "solution": "Separate legal identity and possible access to additional shareholders may suit growth; administration and obligations also increase.",
+        "rubric": [
+          "Separate identity or investment",
+          "Growth rationale",
+          "Acknowledges obligations"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Explain why limited liability does not mean no personal risk.",
+        "hint": "Think guarantees and duties.",
+        "solution": "A shareholder's liability is generally limited, but personal guarantees, misconduct or personal/director obligations can create exposure.",
+        "rubric": [
+          "General liability limitation",
+          "Exception or caveat"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Compare a sole trader and limited company for a small enterprise using control and administration.",
+        "hint": "Use matching criteria for each structure.",
+        "solution": "Sole trader usually has direct personal control and simpler setup; company control depends on ownership/governance and formal obligations, potentially enabling growth.",
+        "rubric": [
+          "Both forms",
+          "Control comparison",
+          "Administration comparison",
+          "Context"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why is a company's name not proof it is profitable?",
+        "hint": "Separate legal structure and operating performance.",
+        "solution": "A legal form says how an organisation is structured, not its revenue, costs or financial performance.",
+        "rubric": [
+          "Structure vs performance",
+          "Mentions actual revenue/costs or profit"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Separate legal identity in these examples?",
+          "back": "A registered limited company generally has separate legal identity."
+        },
+        {
+          "front": "What must a decision about a real structure consider?",
+          "back": "Control, administration, risk, funding, legal obligations and advice."
+        }
+      ],
+      "article": null,
+      "prerequisites": [],
+      "warning": "Educational comparison, not legal or business-formation advice; check https://cro.ie/ for current Irish rules.",
+      "curriculumAlignment": {
+        "section": "Strand 1, section 2 · Business forms",
+        "pdfPage": 17,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Limited liability is not unlimited immunity from financial or legal responsibilities."
+    },
+    {
+      "id": "lc2028:business:economic-indicators",
+      "subject": "business",
+      "strand": "Exploring the business environment",
+      "title": "Inflation and economic indicators",
+      "goal": "Interpret price-index change and explain why it affects households and firms differently.",
+      "notes": [
+        "An index measures change relative to a base. Percentage change=(new−old)/old×100.",
+        "Consumer price inflation measures change in a representative basket over time; an individual item or household can experience different changes.",
+        "Higher input prices may reduce profit margins or prompt price rises. Nominal wage increases can differ from real purchasing-power change."
+      ],
+      "worked": [
+        "A price index moves from 100 to 104.",
+        "Percentage change=(104−100)/100×100=4%.",
+        "This indicates average basket price change, not identical changes for each product."
+      ],
+      "guided": {
+        "prompt": "A price index rises from 120 to 126. Percentage increase?",
+        "hint": "Change 6, divide by initial 120.",
+        "solution": "5%.",
+        "answer": 5,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Price index rises from 80 to 84. Percentage increase?",
+        "hint": "Use initial index as denominator.",
+        "solution": "4/80×100=5%.",
+        "answer": 5,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A café faces rising food costs but customers are price-sensitive. Explain two effects.",
+        "hint": "Consider both cost and demand.",
+        "solution": "Higher ingredient costs squeeze margin if price unchanged. Raising menu prices may reduce demand or change product choices; business could seek efficiency without compromising quality.",
+        "rubric": [
+          "Cost/margin effect",
+          "Demand/customer effect",
+          "Contextual reasoning"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why does one expensive product not establish economy-wide inflation?",
+        "hint": "Inflation concerns a representative basket.",
+        "solution": "One item can rise for product-specific reasons; use a broad price index and appropriate comparison period.",
+        "rubric": [
+          "Representative basket",
+          "Product-specific effects or comparison period"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Percentage change formula?",
+          "back": "(New−old)/old×100."
+        },
+        {
+          "front": "Can a person's experienced price change differ from headline CPI?",
+          "back": "Yes, their consumption basket may differ."
+        }
+      ],
+      "article": "knowledge.economics.markets",
+      "prerequisites": [],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 1, section 3 · Business and the economy",
+        "pdfPage": 17,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Compute percentage change relative to the old value, and don't confuse one product price with inflation across a representative basket."
+    },
+    {
+      "id": "lc2028:business:market-research",
+      "subject": "business",
+      "strand": "Understanding enterprise",
+      "title": "Target markets and research",
+      "goal": "Identify target-market needs and select credible primary/secondary evidence.",
+      "notes": [
+        "A target market is a defined group of potential customers. Segment by relevant characteristics such as needs, usage, location or buying behaviour, not stereotypes.",
+        "Primary research collects new evidence (surveys/interviews/observations); secondary research uses existing data.",
+        "Check sampling method, sample size, bias and cost. A useful decision combines evidence about demand, competition and feasibility."
+      ],
+      "worked": [
+        "A student business wants to sell reusable lunch bags.",
+        "Define a plausible target group, such as students carrying lunch daily; survey a varied group and compare alternatives and costs.",
+        "Use evidence on willingness to pay and preferred features; avoid taking friends' enthusiasm as proof of demand."
+      ],
+      "guided": {
+        "prompt": "Is a customer questionnaire completed for a new product primary or secondary research? Explain.",
+        "hint": "Was the data collected for this inquiry?",
+        "solution": "Primary, because the firm collects new responses for the question.",
+        "rubric": [
+          "Primary",
+          "Newly collected data"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "A survey of a shop's existing regular customers shows good satisfaction. Explain one limitation.",
+        "hint": "Who is missing?",
+        "solution": "The sample may omit dissatisfied former/noncustomers, so it may overestimate satisfaction for the wider target market.",
+        "rubric": [
+          "Sampling bias",
+          "Missing customer group",
+          "Effect on conclusion"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Design a brief research plan for a low-cost school study planner.",
+        "hint": "Consider target segment, primary and secondary information.",
+        "solution": "Identify students' study organisation needs; survey a representative mix; compare existing planners and costs; decide using price preferences and features.",
+        "rubric": [
+          "Target segment",
+          "Primary evidence",
+          "Secondary or competitor evidence",
+          "Decision criterion"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Explain why target market selection matters to promotion.",
+        "hint": "Audience-specific needs and media.",
+        "solution": "It helps tailor the message and channel to likely customers, reducing irrelevant promotion.",
+        "rubric": [
+          "Relevant audience",
+          "Promotion message/channel"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Primary market research means what?",
+          "back": "New information collected specifically for the inquiry."
+        },
+        {
+          "front": "Why might survey sampling bias alter a marketing plan?",
+          "back": "Responses may not represent the intended customer group."
+        }
+      ],
+      "article": "knowledge.economics.markets",
+      "prerequisites": [
+        "lc2028:business:enterprise",
+        "lc2028:business:investigating"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 2, section 4 · Target market",
+        "pdfPage": 21,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Large response count is not enough if the sampled people do not represent the intended segment."
+    },
+    {
+      "id": "lc2028:business:digital-models",
+      "subject": "business",
+      "strand": "Understanding enterprise",
+      "title": "Technology-driven business models",
+      "goal": "Compare subscription, advertising-supported, marketplace and crowdfunding mechanisms.",
+      "notes": [
+        "Subscription generates recurring payments for access or value over time; retention, pricing and cancellation affect revenue.",
+        "Advertising-supported services earn money from advertising access to audiences. A marketplace facilitates transactions between parties, often via fees; it may not own every item sold.",
+        "Crowdfunding raises contributions from many supporters using a platform; reward, donation, debt or equity models differ. Do not equate any contribution with a guaranteed profitable investment."
+      ],
+      "worked": [
+        "A learning app chooses between free access with adverts and monthly subscription.",
+        "Advertising can reduce direct price barrier but relies on audience and advertiser demand; subscription can provide recurring revenue but requires continued perceived value.",
+        "Compare reach, revenue stability, experience, costs, privacy and market fit before choosing."
+      ],
+      "guided": {
+        "prompt": "Describe one feature of subscription as a business model.",
+        "hint": "Think recurring access.",
+        "solution": "Customers pay repeatedly for continuing access, so retention matters.",
+        "rubric": [
+          "Recurring payment",
+          "Continuing access or retention"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "How might an online marketplace make revenue without owning stock?",
+        "hint": "Platform facilitates exchanges.",
+        "solution": "It may charge transaction fees, listing fees or other service fees to users.",
+        "rubric": [
+          "Facilitation",
+          "Plausible fee-based revenue"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Compare advertising and subscription models using access and revenue stability.",
+        "hint": "Use the same criteria for both models.",
+        "solution": "Advertising may permit free consumer access with audience-dependent revenue; subscriptions require payment for access and can generate recurring income, subject to churn.",
+        "rubric": [
+          "Both access models",
+          "Both revenue models",
+          "Limitations"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Explain what crowdfunding is and one uncertainty for a firm using it.",
+        "hint": "Many supporters, uncertain campaign.",
+        "solution": "It pools contributions via a platform; the campaign may not reach its target or may impose fulfilment obligations.",
+        "rubric": [
+          "Many contributors",
+          "Platform/collective funding",
+          "Uncertainty"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Why is retention important to subscriptions?",
+          "back": "Recurring revenue depends on customers continuing to subscribe."
+        },
+        {
+          "front": "What does an advertising-supported platform sell commercially?",
+          "back": "Access to or placement before audiences, under applicable rules."
+        }
+      ],
+      "article": "knowledge.economics.markets",
+      "prerequisites": [
+        "lc2028:business:enterprise",
+        "lc2028:business:market-research"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 2, section 3 · Business planning and digital models",
+        "pdfPage": 21,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A marketplace, an advertiser and a subscription provider sell different kinds of value. Compare shared criteria, not unrelated definitions."
+    },
+    {
+      "id": "lc2028:business:cash-flow",
+      "subject": "business",
+      "strand": "Understanding enterprise",
+      "title": "Cash flow forecasting",
+      "goal": "Calculate closing cash balances and distinguish cash from profit.",
+      "notes": [
+        "A cash-flow forecast estimates receipts and payments by time period; closing balance = opening balance + receipts − payments.",
+        "A profitable business can still run out of cash if invoices are unpaid or expenditure is timed earlier than receipts.",
+        "A forecast is conditional, not a guarantee; track actual figures and forecast variances. Financing, cost changes or timing changes have trade-offs."
+      ],
+      "worked": [
+        "Opening balance €800; expected receipts €1,200; payments €1,600.",
+        "Net cash flow=1200−1600=−€400.",
+        "Closing cash=800−400=€400."
+      ],
+      "guided": {
+        "prompt": "Opening €300, receipts €900, payments €850. Closing cash?",
+        "hint": "Open+in−out.",
+        "solution": "€350.",
+        "answer": 350,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Opening €200, receipts €500, payments €900. Closing balance? Enter signed euro amount.",
+        "hint": "Calculate net and opening.",
+        "solution": "200+500−900=−€200, showing a potential shortfall.",
+        "answer": -200,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Explain why a business whose sales exceed costs could have insufficient cash.",
+        "hint": "Consider credit sales and payment timing.",
+        "solution": "Profit may be earned on invoices not yet paid, while staff/supplier expenses require current cash. Forecast timings and follow-up.",
+        "rubric": [
+          "Profit vs cash distinction",
+          "Payment timing example",
+          "Management response"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Opening €650, receipts €450, payments €700. Closing cash?",
+        "hint": "650+450−700.",
+        "solution": "€400.",
+        "answer": 400,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Closing cash formula?",
+          "back": "Opening balance + cash receipts − cash payments."
+        },
+        {
+          "front": "Does profit always mean cash on hand?",
+          "back": "No; timing and non-cash accounting matter."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:enterprise"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 2, section 5 · Operations and finance",
+        "pdfPage": 22,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Profit and cash balance are different. Include payment timing, not just expected sales."
+    },
+    {
+      "id": "lc2028:business:profit-margins",
+      "subject": "business",
+      "strand": "Understanding enterprise",
+      "title": "Profit, margin and financial comparison",
+      "goal": "Compute gross/net-style margins in simplified scenarios and interpret changes.",
+      "notes": [
+        "Revenue represents sales earned in the model. Gross profit = revenue − cost of sales. Further operating expenses reduce the simplified operating profit.",
+        "Profit margin = specified profit / sales revenue ×100. Name which profit measure is used and use consistent definitions.",
+        "Margin is a relative measure, so a rise in absolute profit does not guarantee a rise in percentage margin."
+      ],
+      "worked": [
+        "Sales €10,000, cost of sales €6,000, other operating expenses €2,000.",
+        "Gross profit €4,000; simplified operating profit €2,000.",
+        "Gross margin 40%; operating margin 20%."
+      ],
+      "guided": {
+        "prompt": "Revenue €2,000 and cost of sales €1,500. Gross profit margin percent?",
+        "hint": "Gross profit 500; divide by sales.",
+        "solution": "500/2000×100=25%.",
+        "answer": 25,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Simplified operating profit €300 from revenue €5,000. Operating margin percent?",
+        "hint": "Profit/revenue ×100.",
+        "solution": "6%.",
+        "answer": 6,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Firm A: €400 profit on €2,000 sales. Firm B: €600 profit on €4,000 sales. Which has larger margin and why?",
+        "hint": "Calculate percentages; don't compare euro profit only.",
+        "solution": "A: 20%; B: 15%. A has greater margin despite B's higher absolute profit.",
+        "rubric": [
+          "A 20%",
+          "B 15%",
+          "A higher relative margin"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Gross profit €700 on revenue €3,500. Gross margin percent?",
+        "hint": "700/3500×100.",
+        "solution": "20%.",
+        "answer": 20,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Why use the same profit definition when comparing margins?",
+          "back": "Otherwise different costs may be included and the comparison is invalid."
+        },
+        {
+          "front": "Gross profit formula?",
+          "back": "Sales revenue minus cost of sales."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:break-even",
+        "lc2028:business:cash-flow"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 2, section 5 · Operations and finance",
+        "pdfPage": 22,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+        "scope": "Supplementary financial-literacy practice; not a claim that this exact calculation is prescribed."
+      },
+      "pitfall": "A bigger euro profit can mean a lower percentage margin. Divide by the correct revenue and use matching profit definitions."
+    },
+    {
+      "id": "lc2028:business:employee-motivation",
+      "subject": "business",
+      "strand": "Leading in business",
+      "title": "Employee motivation and development",
+      "goal": "Connect management choices to employee engagement, performance and retention.",
+      "notes": [
+        "Financial rewards can matter, but workload, recognition, autonomy, meaningful work, fair treatment and development also shape motivation.",
+        "Training and feedback should match identified skill gaps. Avoid assuming one motivation technique works for every person.",
+        "Evaluate interventions with context and measures such as turnover, quality, attendance, satisfaction and wellbeing while respecting privacy."
+      ],
+      "worked": [
+        "A retail team has frequent errors on a new stock system.",
+        "Training and clear job expectations target capability; feedback and recognition may reinforce reliable work.",
+        "Compare error rates and employee experience before/after, accounting for seasonal workload."
+      ],
+      "guided": {
+        "prompt": "Give a non-financial motivation approach and explain possible benefit.",
+        "hint": "Think development or recognition.",
+        "solution": "Useful training or increased responsibility may build confidence and skills; clear feedback can improve performance.",
+        "rubric": [
+          "Non-financial approach",
+          "Plausible mechanism"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why might paying bonuses only for sales volume have an unintended effect?",
+        "hint": "What can employees neglect?",
+        "solution": "It can encourage pressure selling or focus on quantity at expense of service and quality.",
+        "rubric": [
+          "Incentive trade-off",
+          "Specific unintended consequence"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Staff turnover is rising. Propose a plan to diagnose and improve it.",
+        "hint": "Gather respectful feedback and identify causes first.",
+        "solution": "Collect voluntary feedback, inspect workload/scheduling and training data, choose targeted change, review turnover and satisfaction over time.",
+        "rubric": [
+          "Diagnosis",
+          "Targeted improvement",
+          "Measurement",
+          "Respect privacy"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "What distinguishes training from a generic motivation slogan?",
+        "hint": "Training targets actual skill development.",
+        "solution": "Training gives practice and feedback to improve job skills; a slogan alone may not change capability.",
+        "rubric": [
+          "Skill practice or feedback",
+          "Contrast with slogan"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Does increased pay automatically solve all motivation issues?",
+          "back": "No; context and other conditions matter."
+        },
+        {
+          "front": "What is one way to evaluate a training intervention?",
+          "back": "Compare relevant skill/task performance and feedback before and after."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:leadership"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 3, section 2 · Leading and managing people",
+        "pdfPage": 25,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "More money alone may not fix workload, training or communication problems. Diagnose causes first."
+    },
+    {
+      "id": "lc2028:business:consumer-comparison",
+      "subject": "business",
+      "strand": "Making informed decisions",
+      "title": "Consumer price and value comparisons",
+      "goal": "Compare like-for-like offers using unit cost and total ownership cost.",
+      "notes": [
+        "Unit price=price/standard quantity, e.g. €/kg or €/L. Convert quantities before comparing.",
+        "Consider total cost and quality, durability, fees, delivery, warranty/service, needs and budget. A lower unit price is not useful if excess is wasted.",
+        "Claims about rights or discounts require current official information (e.g. CCPC); a comparison alone is not financial or legal advice."
+      ],
+      "worked": [
+        "Pack A: 400 g at €3.20; Pack B: 1 kg at €7.50.",
+        "A costs €3.20/0.4=€8/kg; B costs €7.50/kg.",
+        "B is lower unit price, but only useful if the quantity is needed."
+      ],
+      "guided": {
+        "prompt": "750 mL costs €3.00. Unit price €/L?",
+        "hint": "0.75 L.",
+        "solution": "3/0.75=€4/L.",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Product price €25, delivery €5, service fee €2. Total cost in euro?",
+        "hint": "Add all fees.",
+        "solution": "€32.",
+        "answer": 32,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A larger perishable pack is cheaper per kg but much will be unused. Explain why smaller may be better value.",
+        "hint": "Total useful consumption matters.",
+        "solution": "Wasted excess raises effective cost per quantity used; compare needs, shelf life and total spend.",
+        "rubric": [
+          "Waste/effective cost",
+          "Need/shelf life",
+          "Total price"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "500 g costs €2.50. Unit price €/kg?",
+        "hint": "Half a kilogram.",
+        "solution": "€5/kg.",
+        "answer": 5,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Why standardise units?",
+          "back": "So different sizes can be compared consistently."
+        },
+        {
+          "front": "Where check current Irish consumer guidance?",
+          "back": "CCPC official information."
+        }
+      ],
+      "article": "knowledge.economics.scarcity",
+      "prerequisites": [],
+      "warning": "Educational comparison only; current consumer-rights guidance at https://www.ccpc.ie/consumers/.",
+      "curriculumAlignment": {
+        "section": "Strand 4, section 1 · Consumer decisions",
+        "pdfPage": 28,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=28",
+        "scope": "Supplementary financial-literacy practice; not a claim that this exact calculation is prescribed."
+      },
+      "pitfall": "Larger pack size does not necessarily mean better value: use a consistent quantity and allow for waste."
+    },
+    {
+      "id": "lc2028:business:risk-management",
+      "subject": "business",
+      "strand": "Understanding enterprise",
+      "title": "Risk identification and contingency planning",
+      "goal": "Identify business risks, their possible effects and reasonable controls.",
+      "notes": [
+        "Risk concerns uncertainty affecting objectives; assess likelihood and impact separately.",
+        "Avoid, reduce, transfer where suitable or accept risks deliberately. Insurance can transfer some financial losses but has conditions, exclusions and premiums.",
+        "A contingency plan identifies triggers, actions, responsibilities and alternatives; monitor whether controls work."
+      ],
+      "worked": [
+        "A school enterprise relies entirely on one supplier.",
+        "Supply interruption may delay orders and harm customer trust. Identify lead times and alternative suppliers.",
+        "Choose a backup option and keep a realistic buffer while reviewing costs and demand."
+      ],
+      "guided": {
+        "prompt": "A firm keeps duplicate records securely. Which risk is reduced?",
+        "hint": "Think loss of records.",
+        "solution": "Risk of unrecoverable data loss and business disruption.",
+        "rubric": [
+          "Data loss",
+          "Disruption or recovery"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why does insurance not make every business risk disappear?",
+        "hint": "Policies cover specified losses and conditions.",
+        "solution": "It can transfer specified financial losses, but exclusions, premiums and disruption remain; prevention is still useful.",
+        "rubric": [
+          "Specified financial cover",
+          "Limits/exclusions",
+          "Prevention"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Prepare a contingency response to a delayed delivery.",
+        "hint": "Set a trigger and backup.",
+        "solution": "If supply is delayed beyond an agreed threshold, contact approved backup supplier, inform affected customers and monitor cost/quality.",
+        "rubric": [
+          "Trigger",
+          "Alternative",
+          "Communication/responsibilities",
+          "Monitoring"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Distinguish likelihood and impact in risk assessment.",
+        "hint": "Probability vs severity.",
+        "solution": "Likelihood is chance of event; impact is seriousness of its consequence.",
+        "rubric": [
+          "Chance",
+          "Severity/consequence"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Name one useful element of a contingency plan.",
+          "back": "Trigger, responsible person, alternative action or communication plan."
+        },
+        {
+          "front": "Why review risks periodically?",
+          "back": "Conditions, likelihood and impact can change."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:enterprise",
+        "lc2028:business:cash-flow"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 2, section 7 · Managing risk",
+        "pdfPage": 23,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=23",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Insurance covers specified losses, not every effect of a risk. Prevention and contingency planning remain relevant."
+    },
+    {
+      "id": "lc2028:irish:school-oral",
+      "subject": "irish",
+      "strand": "Labhairt (speaking)",
+      "title": "Mo scoil · School conversation",
+      "goal": "Answer unpredictable questions about school with concise, relevant Irish.",
+      "notes": [
+        "Focus on question words: Cén t-ábhar? (Which subject?), Cén fáth? (Why?), Cad a dhéanann tú? (What do you do?).",
+        "Useful starters: Is maith liom…; Bíonn… (usually is); Tá… agam (I have); Tá sé suimiúil/deacair (It is interesting/difficult).",
+        "Give a truthful answer, one reason and a concrete detail. A short meaningful reply is better than reciting an unrelated paragraph."
+      ],
+      "worked": [
+        "Cén t-ábhar is fearr leat?",
+        "Is í an mhatamaitic an t-ábhar is fearr liom. Tá sí suimiúil.",
+        "Listen for follow-up: Cén fáth? Give your own reason, e.g. Is maith liom fadhbanna a réiteach."
+      ],
+      "guided": {
+        "prompt": "Answer aloud: Cad a dhéanann tú ag am lóin ar scoil?",
+        "hint": "Use Ithim… / Labhraím…",
+        "solution": "Ithim mo lón agus labhraím le mo chairde.",
+        "rubric": [
+          "Relevant response aloud",
+          "Clear Irish sentence",
+          "Specific detail"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Explain why you like one subject: Cén fáth a dtaitníonn an t-ábhar sin leat?",
+        "hint": "Use mar…",
+        "solution": "Taitníonn sé liom mar tá sé suimiúil.",
+        "rubric": [
+          "Answers why",
+          "Relevant reason",
+          "Understandable Irish"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Ask a partner to give an unseen question about a school rule or favourite class. Answer without notes.",
+        "hint": "Listen to exact topic before answering.",
+        "solution": "Example method: repeat a key noun if useful, give a direct answer, then one reason. Partner checks relevance and intelligibility.",
+        "rubric": [
+          "Actual unseen question",
+          "Direct relevant response",
+          "Reason or detail",
+          "No read-aloud script"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Translate 'I do my homework after school.'",
+        "hint": "Use Déanaim… tar éis na scoile.",
+        "solution": "Déanaim m'obair bhaile tar éis na scoile.",
+        "rubric": [
+          "Déanaim",
+          "m'obair bhaile",
+          "tar éis na scoile"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Cén t-ábhar?",
+          "back": "Which subject?"
+        },
+        {
+          "front": "Cén fáth?",
+          "back": "Why?"
+        }
+      ],
+      "article": "knowledge.languages.proficiency",
+      "prerequisites": [
+        "lc2028:irish:oral-personal"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Cúrsaí Scoile agus Oibre",
+        "pdfPage": 22,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A memorised paragraph may miss the question asked. Listen to the question word first."
+    },
+    {
+      "id": "lc2028:irish:present-habit",
+      "subject": "irish",
+      "strand": "Scríobh (writing)",
+      "title": "An aimsir láithreach · Habits",
+      "goal": "Use common present-tense forms for routine and habitual actions.",
+      "notes": [
+        "Learn high-frequency present verbs as usable sentence patterns: téim (I go), ithim (I eat), déanaim (I do/make), imrím (I play), bím (I am habitually).",
+        "Tá describes current state: Tá mé sa bhaile anois. Bím describes habit: Bím sa bhaile sa tráthnóna de ghnáth.",
+        "Useful time phrases: gach lá, ar maidin, tar éis na scoile, de ghnáth. Match verb and time expression."
+      ],
+      "worked": [
+        "Translate: Usually I study after school.",
+        "Déanaim staidéar tar éis na scoile de ghnáth.",
+        "The verb is a habitual present form, not a future or past form."
+      ],
+      "guided": {
+        "prompt": "Translate 'I go to school every day.'",
+        "hint": "Téim… gach lá.",
+        "solution": "Téim ar scoil gach lá.",
+        "rubric": [
+          "Téim",
+          "ar scoil",
+          "gach lá"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Translate 'I usually play football in the evening.'",
+        "hint": "Imrím… sa tráthnóna de ghnáth.",
+        "solution": "Imrím peil sa tráthnóna de ghnáth.",
+        "rubric": [
+          "Imrím peil",
+          "sa tráthnóna",
+          "de ghnáth or equivalent habitual meaning"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Write three truthful daily routine sentences. Use three distinct verb patterns.",
+        "hint": "Téim, déanaim, ithim, bím.",
+        "solution": "Example: Téim ar scoil. Ithim mo lón ag a haon a chlog. Déanaim staidéar sa tráthnóna.",
+        "rubric": [
+          "Three distinct present verbs",
+          "Relevant routine",
+          "Accurate time context"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Translate 'I am usually tired in the evening.'",
+        "hint": "Use bím for habit.",
+        "solution": "Bím tuirseach sa tráthnóna de ghnáth.",
+        "rubric": [
+          "Bím",
+          "tuirseach",
+          "Evening/habit"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is téim?",
+          "back": "I go."
+        },
+        {
+          "front": "Difference between Tá mé and Bím?",
+          "back": "Current state versus habitual state, respectively."
+        }
+      ],
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:oral-personal"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · An Scoláire Féin agus a Thimpeallacht",
+        "pdfPage": 18,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=18",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Tá is current state; bím often indicates habitual state. Use tense matching your time expression."
+    },
+    {
+      "id": "lc2028:irish:future-plans",
+      "subject": "irish",
+      "strand": "Scríobh (writing)",
+      "title": "An aimsir fháistineach · Plans",
+      "goal": "Use high-frequency future verb forms and relevant time expressions.",
+      "notes": [
+        "Beidh mé (I will be), rachaidh mé (I will go), déanfaidh mé (I will do/make), imreoidh mé (I will play). Learn irregulars as useful forms.",
+        "Amárach means tomorrow; an deireadh seachtaine seo chugainn means next weekend; an bhliain seo chugainn means next year.",
+        "Place the future verb before the subject. Keep the tense aligned with future time."
+      ],
+      "worked": [
+        "Translate: I will go to the library tomorrow.",
+        "Rachaidh mé go dtí an leabharlann amárach.",
+        "Future verb rachaidh + subject mé + destination + time."
+      ],
+      "guided": {
+        "prompt": "Translate 'I will do my homework tomorrow.'",
+        "hint": "Déanfaidh mé… amárach.",
+        "solution": "Déanfaidh mé m'obair bhaile amárach.",
+        "rubric": [
+          "Déanfaidh mé",
+          "m'obair bhaile",
+          "amárach"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Translate 'I will be at home next weekend.'",
+        "hint": "Beidh mé… an deireadh seachtaine seo chugainn.",
+        "solution": "Beidh mé sa bhaile an deireadh seachtaine seo chugainn.",
+        "rubric": [
+          "Beidh mé",
+          "sa bhaile",
+          "Next weekend"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Write three sentences about your plans for tomorrow using three different future verbs.",
+        "hint": "Use beidh, rachaidh, déanfaidh or imreoidh.",
+        "solution": "Example: Beidh mé ar scoil. Rachaidh mé abhaile tráthnóna. Déanfaidh mé staidéar.",
+        "rubric": [
+          "Three future forms",
+          "Relevant plans",
+          "Clear Irish"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Translate 'I will play football tomorrow.'",
+        "hint": "Imreoidh mé…",
+        "solution": "Imreoidh mé peil amárach.",
+        "rubric": [
+          "Imreoidh mé",
+          "peil",
+          "amárach"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Future form of téigh (go)?",
+          "back": "Rachaidh."
+        },
+        {
+          "front": "What does amárach mean?",
+          "back": "Tomorrow."
+        }
+      ],
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:present-habit"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Feidhmeanna; exchanging information about future activities",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not reuse past forms such as chuaigh for tomorrow; use rachaidh."
+    },
+    {
+      "id": "lc2028:irish:yes-no",
+      "subject": "irish",
+      "strand": "Labhairt (speaking)",
+      "title": "Ceisteanna · Yes/no responses",
+      "goal": "Answer common yes/no questions by reusing the appropriate verb rather than translating English yes/no mechanically.",
+      "notes": [
+        "Irish commonly answers yes/no with the verb: An bhfuil…? Tá / Níl; An raibh…? Bhí / Ní raibh.",
+        "An dtéann tú…? Téim / Ní théim; An ndeachaigh tú…? Chuaigh / Ní dheachaigh.",
+        "An rachaidh tú…? Rachaidh / Ní rachaidh. For conversation, add one relevant detail. Listen for tense before responding."
+      ],
+      "worked": [
+        "An raibh tú ar scoil inné? (Were you at school yesterday?)",
+        "Bhí, bhí mé ar scoil inné. Or: Ní raibh, bhí mé sa bhaile.",
+        "The answer uses the appropriate past-tense form, not Tá."
+      ],
+      "guided": {
+        "prompt": "Answer affirmatively: An bhfuil tú sásta?",
+        "hint": "Present of bí.",
+        "solution": "Tá, tá mé sásta.",
+        "rubric": [
+          "Tá",
+          "Relevant meaning"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Answer negatively: An ndeachaigh tú chuig an siopa inné?",
+        "hint": "Past negative of téigh.",
+        "solution": "Ní dheachaigh mé chuig an siopa inné.",
+        "rubric": [
+          "Ní dheachaigh",
+          "Relevant destination/time"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Partner asks three unfamiliar questions, one present, one past and one future. Respond aloud without notes.",
+        "hint": "Identify tense from the opening verb.",
+        "solution": "Possible answer forms include Téim/Ní théim, Chuaigh/Ní dheachaigh, Rachaidh/Ní rachaidh depending on question.",
+        "rubric": [
+          "Three actual questions",
+          "Appropriate tense forms",
+          "Intelligible unaided responses"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Answer affirmatively: An rachaidh tú ar scoil amárach?",
+        "hint": "Future of téigh.",
+        "solution": "Rachaidh, rachaidh mé ar scoil amárach.",
+        "rubric": [
+          "Rachaidh",
+          "Relevant answer"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Answer forms for An bhfuil…?",
+          "back": "Tá / Níl."
+        },
+        {
+          "front": "Answer forms for An raibh…?",
+          "back": "Bhí / Ní raibh."
+        }
+      ],
+      "article": "knowledge.languages.proficiency",
+      "prerequisites": [
+        "lc2028:irish:present-habit",
+        "lc2028:irish:past-tense",
+        "lc2028:irish:future-plans"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Feidhmeanna (asking and exchanging information)",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Use the verb form appropriate to the question rather than English yes/no mechanically."
+    },
+    {
+      "id": "lc2028:irish:prepositional-pronouns",
+      "subject": "irish",
+      "strand": "Scríobh (writing)",
+      "title": "Forainmneacha réamhfhoclacha · Common pronouns",
+      "goal": "Use common ag, le and ar pronouns in frequent real-life sentence patterns.",
+      "notes": [
+        "Ag forms: agam, agat, aige, aici, againn, agaibh, acu. Tá leabhar agam means I have a book; Irish uses this pattern for possession.",
+        "Le forms include liom, leat, leis, léi, linn, libh, leo. Is maith liom an ceol means I like music.",
+        "Ar forms include orm, ort, air, uirthi, orainn, oraibh, orthu. Tá ocras orm means I am hungry; Tá brón uirthi means she is sad."
+      ],
+      "worked": [
+        "Translate: She has a bicycle.",
+        "Tá rothar aici.",
+        "The form aici combines ag with third-person feminine singular in the possession construction."
+      ],
+      "guided": {
+        "prompt": "Translate 'I have a dog.'",
+        "hint": "Use Tá … agam.",
+        "solution": "Tá madra agam.",
+        "rubric": [
+          "Tá madra",
+          "agam"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Translate 'He likes music.'",
+        "hint": "Is maith leis…",
+        "solution": "Is maith leis an ceol.",
+        "rubric": [
+          "Is maith leis",
+          "an ceol"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Translate these three: We have a book; she is hungry; they like football.",
+        "hint": "Choose againn, uirthi, leo.",
+        "solution": "Tá leabhar againn. Tá ocras uirthi. Is maith leo an pheil.",
+        "rubric": [
+          "Tá leabhar againn",
+          "Tá ocras uirthi",
+          "Is maith leo an pheil"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Translate 'I am sorry' using the common expression.",
+        "hint": "Use brón and orm.",
+        "solution": "Tá brón orm.",
+        "rubric": [
+          "Tá brón",
+          "orm"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Ag + mé?",
+          "back": "Agam."
+        },
+        {
+          "front": "Is maith ___ (he likes)?",
+          "back": "Leis."
+        }
+      ],
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:present-habit"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · An Fheasacht Teanga (language awareness) and communicative functions",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Agam means at me in possession patterns; liom and orm serve different constructions. Learn each phrase as used."
+    },
+    {
+      "id": "lc2028:irish:picture-narrative",
+      "subject": "irish",
+      "strand": "Labhairt (speaking)",
+      "title": "Scéal ó phictiúir · Sequence narration",
+      "goal": "Narrate a short visible sequence in Irish using connected events, not a memorised script.",
+      "notes": [
+        "Use simple connectors: Ar dtús (first), ansin (then), ina dhiaidh sin (after that), faoi dheireadh (finally).",
+        "Describe what is actually visible. Use a consistent tense for narration; name people/actions, place or emotion only when supported.",
+        "Practise responding to questions about a particular scene instead of memorising a complete story for an unrelated picture."
+      ],
+      "worked": [
+        "Original fictional sequence: girl wakes, gets breakfast, catches bus.",
+        "Ar dtús, d'éirigh an cailín. Ansin, d'ith sí a bricfeasta. Faoi dheireadh, fuair sí an bus.",
+        "Three connected actions; the story describes the visible sequence rather than inventing unrelated details."
+      ],
+      "guided": {
+        "prompt": "Describe two fictional frames: a boy studies; afterward he goes home.",
+        "hint": "Use Ar dtús / Ansin.",
+        "solution": "Ar dtús, rinne an buachaill staidéar. Ansin, chuaigh sé abhaile.",
+        "rubric": [
+          "Both events",
+          "Past tense",
+          "Connector"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Answer about an original frame showing two friends talking: Cad atá ar siúl?",
+        "hint": "Use Tá… ag caint.",
+        "solution": "Tá beirt chairde ag caint le chéile.",
+        "rubric": [
+          "Two friends or people",
+          "Talking",
+          "Understandable Irish"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "With a teacher-approved or original sequence of 3–4 images, narrate visible events aloud and answer a new question about one frame.",
+        "hint": "Use connectors, consistent tense and no invented detail.",
+        "solution": "Partner checks visible event coverage, intelligibility, and a spontaneous answer.",
+        "rubric": [
+          "Actual image sequence",
+          "Sequence of at least three events",
+          "Connectors",
+          "Unaided follow-up"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Translate 'First, she went home. Then, she did her homework.'",
+        "hint": "Ar dtús… Ansin…",
+        "solution": "Ar dtús, chuaigh sí abhaile. Ansin, rinne sí a hobair bhaile.",
+        "rubric": [
+          "First action",
+          "Then action",
+          "Past forms"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Ar dtús?",
+          "back": "At first/first."
+        },
+        {
+          "front": "Ina dhiaidh sin?",
+          "back": "After that."
+        }
+      ],
+      "article": "knowledge.languages.proficiency",
+      "prerequisites": [
+        "lc2028:irish:past-tense",
+        "lc2028:irish:yes-no"
+      ],
+      "warning": "Original illustrative sequence, not a prescribed 2028 SEC sraith pictiúr. Use your teacher's verified prescribed material for assessment preparation.",
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Cuspóirí Múinteoireachta; connected oral description",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Describe visible events, not invented details or an unrelated memorised story."
+    },
+    {
+      "id": "lc2028:irish:opinion-paragraph",
+      "subject": "irish",
+      "strand": "Scríobh (writing)",
+      "title": "Mo thuairim · Short opinion paragraph",
+      "goal": "Write a clear short opinion with a reason, example and conclusion.",
+      "notes": [
+        "Useful opinion starters: Dar liom… (in my view), I mo thuairim… (in my opinion), Is maith liom… (I like…).",
+        "Connect: Ar an gcéad dul síos (firstly), mar (because), mar shampla (for example), ach (but), mar fhocal scoir (in conclusion).",
+        "Prefer short correct connected sentences to memorised phrases that do not answer the question. Confirm the exact task format with teacher."
+      ],
+      "worked": [
+        "Topic: exercise.",
+        "Dar liom, tá an aclaíocht tábhachtach. Mar shampla, téim ag siúl gach lá. Mothaím níos fearr ina dhiaidh sin.",
+        "Opinion → example → reason/benefit; simple and coherent."
+      ],
+      "guided": {
+        "prompt": "Write two sentences giving an opinion about reading.",
+        "hint": "Dar liom… Is maith liom… mar…",
+        "solution": "Dar liom, tá an léitheoireacht tábhachtach. Is maith liom leabhair mar tá siad suimiúil.",
+        "rubric": [
+          "Opinion",
+          "Reason or example",
+          "Clear Irish"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Translate 'I like sport, but I don't like running.'",
+        "hint": "Use ach (but).",
+        "solution": "Is maith liom an spórt, ach ní maith liom a bheith ag rith.",
+        "rubric": [
+          "Positive preference",
+          "Contrast ach",
+          "Negative preference"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Write a four-sentence paragraph about one advantage and one drawback of mobile phones.",
+        "hint": "Dar liom, mar shampla, ach…",
+        "solution": "Example: Dar liom, tá fón póca úsáideach. Is féidir liom labhairt le mo chairde. Ach caithim an iomarca ama ar an bhfón uaireanta. Caithfidh mé a bheith cúramach.",
+        "rubric": [
+          "Relevant opinion",
+          "Concrete advantage",
+          "Concrete drawback",
+          "Connected intelligible Irish"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Write a simple opinion and reason about your favourite hobby.",
+        "hint": "Is maith liom… mar…",
+        "solution": "Possible answer: Is maith liom an ceol mar cuireann sé áthas orm.",
+        "rubric": [
+          "Opinion",
+          "Reason",
+          "Relevant Irish"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Dar liom?",
+          "back": "In my opinion."
+        },
+        {
+          "front": "Ach?",
+          "back": "But."
+        }
+      ],
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:present-habit",
+        "lc2028:irish:prepositional-pronouns"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Saol an Duine Óig and expressing opinions",
+        "pdfPage": 29,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A string of impressive connectors is not an argument. Add a real opinion and reason."
     }
   ]
 }; if(typeof module!=='undefined'&&module.exports)module.exports=data; else g.UCAcademicContent=data;})(globalThis);

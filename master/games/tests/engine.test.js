@@ -3,11 +3,59 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {GAMES,WORLD,WORLD_MAP,SUBDIVISIONS,GEOGRAPHY,KNOWLEDGE} from '../game-data.js';
 import {ELEMENTS,MORSE,WEEKDAYS} from '../extra-data.js';
-import {seeded,makeRng,shuffle,worldQuestion,mathsQuestion,knowledgeQuestion,numericAnswer,memoryChallenge,memoryScore,typingTarget,typingScore,median,validRecord,loadRecords,saveRecord,bestRecord,RECORD_KEY,CARDS} from '../engine.js';
-test('87 countries have unique codes, capitals, vector maps and local flags',()=>{
-  assert.equal(WORLD.length,87);assert.equal(new Set(WORLD.map(r=>r.code)).size,87);
-  for(const r of WORLD){assert.ok(r.name&&r.capital&&r.region&&r.map.startsWith('M'));assert.ok(fs.existsSync(new URL('../assets/flags/'+r.code.toLowerCase()+'.svg',import.meta.url)))}
-  assert.ok(WORLD_MAP.length>10000);assert.equal(SUBDIVISIONS.length,43);assert.equal(GEOGRAPHY.length,15);
+import {seeded,makeRng,shuffle,worldQuestion,worldPool,mathsQuestion,knowledgeQuestion,numericAnswer,memoryChallenge,memoryScore,typingTarget,typingScore,median,validRecord,loadRecords,saveRecord,bestRecord,RECORD_KEY,CARDS,WORLD_DATASET_VERSION,LEGACY_WORLD_DATASET_VERSION,FLAG_CONFUSABLES,variantSlug,variantFromSlug} from '../engine.js';
+test('authoritative 195-entry roster, 195 capitals and flags, 165 shape maps plus 30 mapped locations',()=>{
+  const roster=fs.readFileSync(new URL('../country-roster.tsv',import.meta.url),'utf8').trim().split('\n').map(l=>l.split('|'));
+  const capitalRows=fs.readFileSync(new URL('../capital-source.tsv',import.meta.url),'utf8').trim().split('\n').map(l=>l.split('|'));
+  assert.equal(roster.length,195);assert.equal(new Set(roster.map(x=>x[0])).size,195);assert.equal(roster.filter(x=>x[5]==='member').length,193);assert.deepEqual(roster.filter(x=>x[5]==='observer').map(x=>x[0]).sort(),['PS','VA']);
+  assert.equal(capitalRows.length,210);assert.equal(new Set(capitalRows.map(x=>x[0])).size,195);
+  assert.equal(WORLD.length,195);assert.deepEqual(WORLD.map(r=>r.code).sort(),roster.map(r=>r[0]).sort());
+  const legacy=["IE", "GB", "FR", "ES", "PT", "DE", "IT", "NO", "SE", "FI", "DK", "PL", "CZ", "AT", "CH", "GR", "NL", "BE", "HU", "RO", "UA", "HR", "RS", "IS", "EE", "LV", "LT", "CA", "US", "MX", "GT", "CU", "JM", "PA", "CR", "BR", "AR", "CL", "PE", "CO", "EC", "UY", "PY", "JP", "KR", "CN", "MN", "IN", "PK", "BD", "NP", "TH", "VN", "PH", "KH", "LA", "MM", "BT", "KZ", "UZ", "KG", "SA", "OM", "AE", "JO", "IQ", "IR", "EG", "MA", "DZ", "TN", "NG", "GH", "KE", "ET", "TZ", "UG", "RW", "SN", "NA", "BW", "ZM", "ZW", "MG", "AU", "NZ", "PG"];
+  assert.equal(legacy.length,87);assert.ok(legacy.every(c=>WORLD.some(r=>r.code===c)));
+  assert.equal(new Set(WORLD.map(r=>r.capital)).size,195);assert.equal(new Set(WORLD.map(r=>r.name)).size,195);
+  for(const r of WORLD){
+   assert.ok(r.name&&r.capital&&r.region&&r.m49&&r.iso3);assert.ok(fs.existsSync(new URL('../assets/flags/'+r.code.toLowerCase()+'.svg',import.meta.url)));
+   if(r.mapType==='polygon'){assert.ok(r.map.startsWith('M'));assert.equal(r.mapFrame.length,4);assert.ok(r.mapFrame.every(Number.isFinite));assert.ok(r.mapFrame[2]>0&&r.mapFrame[3]>0)}
+   else{assert.equal(r.mapType,'point');assert.equal(r.mapPoint.length,2);assert.ok(r.mapPoint.every(Number.isFinite));assert.ok(r.mapPoint[0]>=0&&r.mapPoint[0]<=720&&r.mapPoint[1]>=0&&r.mapPoint[1]<=360);assert.equal(r.map,'')}
+  }
+  assert.equal(worldPool('Map').length,165);assert.equal(worldPool('Location markers').length,30);assert.ok(WORLD_MAP.length>10000);assert.equal(SUBDIVISIONS.length,238);assert.equal(GEOGRAPHY.length,15);
+});
+test('all flag illustrations exist; near-identical alternatives never compete; qualified capital claims cannot collide',()=>{
+ for(const level of ['normal','challenge'])for(const variant of ['Flags','Capitals','Country clues','Map','Location markers']){
+  const seen=new Set(),pool=worldPool(variant),rng=seeded('all-'+variant+level);
+  for(let i=0;i<pool.length;i++){
+   const q=worldQuestion(variant,rng,level,seen);assert.ok(!seen.has(q.id));seen.add(q.id);assert.equal(q.options.length,level==='challenge'?6:4);assert.equal(new Set(q.options).size,q.options.length);assert.ok(q.options.includes(q.answer));
+   const row=WORLD.find(r=>r.code===q.id);assert.ok(row);
+   if(variant==='Flags')for(const group of FLAG_CONFUSABLES)if(group.includes(q.id))for(const other of WORLD.filter(r=>group.includes(r.code)&&r.code!==q.id))assert.ok(!q.options.includes(other.name));
+   if(['IL','PS'].includes(q.id)&&variant!=='Flags'){const other=WORLD.find(r=>['IL','PS'].includes(r.code)&&r.code!==q.id);assert.ok(!q.options.includes(variant==='Capitals'?other.capital:other.name))}
+   if(variant==='Country clues')assert.ok(!q.prompt.toLowerCase().includes(q.answer.toLowerCase()),q.id+' answer leaked');
+   if(variant==='Map')assert.ok(q.visual.path&&q.visual.frame.length===4);
+   if(variant==='Location markers')assert.ok(q.visual.type==='map-marker'&&q.visual.point.every(Number.isFinite));
+  }
+  assert.equal(seen.size,pool.length);
+ }
+});
+test('capital role/update cases: 2026 Equatorial Guinea and Naoero, observer distinctions and multi-capital states',()=>{
+ const by=Object.fromEntries(WORLD.map(r=>[r.code,r]));
+ const expected={GQ:'Ciudad de la Paz',NR:'Yaren district',BI:'Gitega',PW:'Ngerulmud',KI:'South Tarawa',LK:'Sri Jayawardenepura Kotte',BO:'Sucre',ZA:'Pretoria',CH:'Bern',NL:'Amsterdam',PS:'East Jerusalem',IL:'Jerusalem',VA:'Vatican City',ID:'Jakarta',SZ:'Mbabane',ME:'Podgorica',YE:"Sana'a"};
+ for(const [code,answer] of Object.entries(expected)){assert.equal(by[code].capital,answer);assert.ok(by[code].capitalQuestion&&by[code].note&&by[code].source)}
+ assert.match(by.NR.name,/Naoero/);assert.match(by.NR.note,/26 June 2026/);assert.match(by.GQ.capitalQuestion,/January 2026/);
+ assert.equal(by.ME.iso3,'MNE');assert.equal(by.RS.iso3,'SRB');assert.equal(by.VA.membership,'observer');assert.equal(by.PS.membership,'observer');
+});
+test('all 238 named subdivisions have unique ids, valid parent codes, explicit kinds and sourced complete sets',()=>{
+ assert.equal(new Set(SUBDIVISIONS.map(x=>x.id)).size,238);assert.ok(SUBDIVISIONS.every(x=>WORLD.some(r=>r.code===x.code)&&x.kind&&x.source.startsWith('https://')));
+ const counts={US:51,CA:13,DE:16,JP:47,IE:26,GB:4,FR:18,PH:20,AU:12,ZA:9};
+ for(const [code,n] of Object.entries(counts))assert.equal(SUBDIVISIONS.filter(x=>x.code===code).length,n);
+ const rng=seeded('all-subdivisions'),seen=new Set();for(let i=0;i<238;i++){const q=worldQuestion('Subdivisions',rng,'challenge',seen);assert.ok(!seen.has(q.id));seen.add(q.id);assert.ok(q.options.includes(q.answer))}
+ assert.equal(seen.size,238);
+});
+test('variant deep links only resolve canonical known labels, not arbitrary URL input',()=>{
+ assert.equal(variantSlug('Morse code'),'morse-code');assert.equal(variantSlug('Computing & mathematics'),'computing-and-mathematics');
+ assert.equal(variantFromSlug('world','flags'),'Flags');assert.equal(variantFromSlug('world','location-markers'),'Location markers');
+ assert.equal(variantFromSlug('knowledge','morse-code'),'Morse code');
+ assert.equal(variantFromSlug('typing','accuracy'),'Accuracy');
+ for(const bad of ['__proto__','<img>','javascript:alert(1)','flags\u0000','FLAGS','article-recall','x'.repeat(65)])assert.equal(variantFromSlug('world',bad),null);
+ assert.equal(variantFromSlug('world','morse-code'),null);
 });
 test('daily seed repeatability, changes by date/mode/variant, valid deterministic shuffle',()=>{
   const config={id:'world',variant:'Flags',level:'normal',mode:'daily',date:'2026-12-27'};
@@ -97,4 +145,14 @@ test('median and isolated local records: malformed ignored, mode-specific best, 
  assert.equal(bestRecord([...records,{...base,value:1,eligible:false}],base).value,111);
  assert.equal(saveRecord({setItem(){throw Error('quota')}},records,base).persisted,false);
  assert.equal(store.size,1);
+});
+
+test('old 87-entry record history is preserved and current 195-entry personal bests are edition-separated',()=>{
+ const legacy={schema:1,id:'world',variant:'Flags',mode:'daily',level:'normal',metric:'accuracy',value:100,date:'2026-12-27T12:00:00Z',eligible:true};
+ const current={...legacy,value:90,contentVersion:WORLD_DATASET_VERSION};
+ assert.ok(validRecord(legacy));assert.ok(validRecord(current));assert.ok(!validRecord({...current,contentVersion:'<script>'}));
+ const storage={getItem:()=>JSON.stringify([legacy,current])};
+ const records=loadRecords(storage);assert.equal(records.length,2);assert.equal(records[0].value,100);
+ const setting={id:'world',variant:'Flags',mode:'daily',level:'normal'};
+ assert.equal(bestRecord(records,setting).value,90);assert.equal(bestRecord(records,{...setting,contentVersion:LEGACY_WORLD_DATASET_VERSION}).value,100);
 });

@@ -8,7 +8,7 @@
     handbook:'master/knowledge/index.html?mode=handbook', recall:'master/recall/index.html',
     minigames:'master/games/index.html', academics:'master/academics/index.html', trails:'master/trails.html', achievements:'master/atlas.html'
   });
-  const games=new Set(['world','memory','maths','reflex','typing','knowledge']);
+  const games=new Set(['world','memory','maths','reflex','typing','knowledge','ear']);
   window.ucMasterOpen=(name,value)=>{
     if(!Object.hasOwn(routes,name))return false;
     const url=new URL(routes[name],document.baseURI);

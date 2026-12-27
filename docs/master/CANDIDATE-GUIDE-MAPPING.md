@@ -1,58 +1,40 @@
 # Candidate achievement–Handbook coverage review
 
-Reviewed actual content of the 59 Handbook pathways and 46 Encyclopedia articles exported by knowledge `content.js` version `2026-12-28.1`, not only titles or related baseline achievement IDs.
+Initial audit of 59 guides / 46 articles identified **2 direct-core, 16 partial, and 11 missing** pathways for 29 candidate achievements. The follow-up added 26 dedicated practical guides and 15 deeper articles. The current review library contains 85 guides / 61 articles. All 29 candidates now have a dedicated **direct-core** guide; this means instruction exists, not that the assessment, safety requirements or achievement criteria are independently verified or approved. Published identifiers and catalogue remain unchanged.
 
-**29 candidate achievements: 2 direct-core, 16 partial, 11 missing.** A direct-core guide gives real instruction for the skill and may be linked as its current practice pathway. Neither is yet a complete candidate-specific verification guide. Partial and missing entries have no primary guide assignment. Related material may be offered under “Foundations/related reading”, never as a complete guide.
+Current matching is compiled from [knowledge-candidate-upgrades.json](knowledge-candidate-upgrades.json) with `tools/build-candidate-guide-map.mjs`, preserving all existing candidate IDs. The historical initial mapping remains in Git history.
 
-The count of 59 existing Handbook guides and the published 263 achievements remains unchanged. This mapping extends review navigation only, not production catalogue or verification.
+| Candidate | Dedicated guide | Remaining verification gap |
+|---|---|---|
+| Find Your Stroke (p-row2k) | `skill.indoor-rowing` | Qualified technique observer, calibrated result and independent evidence remain required; no speed standard implied. |
+| Long Pull (p-row10k) | `skill.indoor-rowing` | Coach-approved preparation and independent continuous machine result still required. |
+| Against the Current (p-rowhalf) | `skill.indoor-rowing` | Age/health eligibility, coach-approved long-distance preparation and independent machine result required. |
+| Four Currents (p-medley400) | `skill.individual-medley` | Current World Aquatics stroke/turn legality and readiness need qualified instructor or competition sign-off. |
+| Listen Closely (m-spoken30) | `skill.auditory-memory` | Freeze independently generated audio pacing and exact sequence scoring before using a graded assessment. |
+| Echo Chamber (m-spoken60) | `skill.auditory-memory` | Generate two separate unbiased audio sequences; independent timing/recall controls and assessment review remain required. |
+| Pattern Keeper (m-pattern) | `skill.pattern-memory` | Freeze balanced density/generation, presentation exposure and exact ordered-grid scoring with independent assessor. |
+| Running Total (m-signedsum) | `skill.running-total` | Freeze generator bounds, negative distribution, three-second timing and independent answers; assessment not yet certified. |
+| Where Water Goes (i-watersheds) | `skill.watershed-mapping` | Author and independently check 12 contour-map exercises, acceptable boundary tolerances and solution rubric. |
+| The Endpoint (i-titration) | `skill.titration` | Qualified teacher must provide approved low-risk laboratory protocol, apparatus instruction, concordance/uncertainty criteria and sign-off. |
+| Bending Light (i-optics) | `skill.optics-practice` | Independent 10-item optics assessment with varied question structures, exact marking rubric and separate practice items is still required. |
+| Against the Odds (i-probability) | `skill.probability-practice` | Frozen bank with 10 distinct unseen tasks and calculator/reasoning rubric is still required. |
+| Imprint (c-print) | `skill.printmaking` | Independent review of real physical matrix/proofs/edition and safe material/tool supervision needed. |
+| Panel by Panel (c-comic) | `skill.comics` | Two independent readers and completed original eight-panel work with evaluation still required. |
+| Set in Type (c-editorial) | `skill.editorial-design` | Completed export/source, asset/font rights and two independent reader usability tests required. |
+| New Voice (c-arrange) | `skill.arrangement` | Actual original/eligible source and full new arrangement performance/render require independent musical review. |
+| Parallel Paths (t-version) | `skill.version-control` | Independent disposable repo verification and reproducible behavior/recovery checks still required. |
+| Trust but Verify (t-test) | `skill.regression-testing` | Independent original-program review and observed fault-injection branch/logs still required. |
+| Layers of the Land (t-gis) | `skill.gis` | Independent rerun using lawful real datasets and local CRS justification still required. |
+| Cells at Work (t-spreadsheet) | `skill.spreadsheet-models` | Independent spreadsheet review and recalculation across at least three input/error tests still required. |
+| Road Ready (r-carcare) | `skill.vehicle-check` | Owner or qualified assessor and exact vehicle manual must verify stationary permitted checks; no certification implied. |
+| Stop the Leak (r-waterstop) | `skill.water-isolation` | Approved disconnected fixture and supervised practical isolation/control checks still required. |
+| Keys to the Kingdom (r-accountcare) | `skill.account-care` | Independent observed disposable-account workflow without exposing any credentials or real accounts still required. |
+| Cold Chain (r-foodcontrol) | `skill.food-controls` | Recognised assessed course or qualified instructor-equivalent simulation and supervised probe/log assessment remain required. |
+| Mend the Bridge (k-mediation) | `skill.mediation` | Independent supervisor must review a non-sensitive voluntary roleplay and rubric; not professional mediation qualification. |
+| Cut to the Point (k-briefing) | `skill.briefing` | Independent lawful source/question selection and three-minute coverage/caveat/question rubric still required. |
+| Better Together (k-feedback) | `skill.peer-feedback` | Two distinct consenting learner artefacts and independent before/after review still required. |
+| Field Guide (x-fieldguide) | `skill.field-guide` | Competent species verification and two independent frozen 10-example reader tests remain required. |
+| The Archivist (x-oralarchive) | `skill.oral-history` | Private consent/rights review, transcript checking, preservation manifest and clean restore independently required. |
 
-| Candidate | Coverage | Primary guide (if genuine) | Specific gap |
-|---|---|---|---|
-| Find Your Stroke (`p-row2k`) | missing | None | Erg setup, coached leg–body–arm sequencing, safe technique, pace and 2,000 m benchmark. |
-| Long Pull (`p-row10k`) | missing | None | Progressive erg distance, technique under fatigue, pacing and hydration; safe continuous 10,000 m. |
-| Against the Current (`p-rowhalf`) | missing | None | Long-distance preparation, pacing, safe hydration, event/ergometer verification and stop conditions. |
-| Four Currents (`p-medley400`) | partial | None | No full medley stroke order, transition legality, 100 m per stroke or 400 m assessment progression. |
-| Listen Closely (`m-spoken30`) | partial | None | No one-pass auditory presentation, paced one digit per second, or auditory-to-mnemonic encoding progression. |
-| Echo Chamber (`m-spoken60`) | partial | None | Need graduated auditory length and two new independently generated timed attempts; no replay or notes. |
-| Pattern Keeper (`m-pattern`) | partial | None | No sequential 5×5 binary grid encoding method, balanced pattern generator or ordered exact-grid scoring. |
-| Running Total (`m-signedsum`) | partial | None | No spoken/paced eight-item signed running totals with negative-number handling and exact score protocol. |
-| Where Water Goes (`i-watersheds`) | missing | None | Contour interpretation, drainage divides, downstream flow and basin-boundary marking are absent. |
-| The Endpoint (`i-titration`) | partial | None | No specific titration apparatus, endpoint/concordance explanation, concentration worked examples or teacher-assessed safe technique. |
-| Bending Light (`i-optics`) | missing | None | Geometric rays, image formation, wave diffraction/interference, varied worked problems and marking criteria. |
-| Against the Odds (`i-probability`) | partial | None | Combinations, expected value and a progressively varied probability assessment are not covered by the guide. |
-| Imprint (`c-print`) | missing | None | Positive/negative matrix design, reversed image planning, safe soft-cut technique, inking/proofs and consistent edition. |
-| Panel by Panel (`c-comic`) | partial | None | Sequential panels, panel transitions, staging, character continuity and reader test are absent. |
-| Set in Type (`c-editorial`) | partial | None | Multi-page editorial grids, typographic styles, captions, running elements and print/export quality checks. |
-| New Voice (`c-arrange`) | direct-core | `skill.composition` | A dedicated instrumentation-transfer worked example and independent score/render comparison would strengthen the candidate-specific assessment. |
-| Parallel Paths (`t-version`) | partial | None | No hands-on branch divergence, merge conflict, independent behaviour checks or recovery exercise. |
-| Trust but Verify (`t-test`) | direct-core | `skill.programming` | The proposed milestone’s deliberately injected three-fault exercise and structured failure-path grading remain missing. |
-| Layers of the Land (`t-gis`) | missing | None | Layer loading, coordinate-reference-system choice, spatial query, reproducible processing and labelled map export. |
-| Cells at Work (`t-spreadsheet`) | partial | None | Spreadsheet-specific cells, formulas, validation, erroneous paste detection, reconciliation checks and testing input variants. |
-| Road Ready (`r-carcare`) | missing | None | Owner manual interpretation, safe stationary tyres/lights/visibility/fluid/warning checks and professional escalation. |
-| Stop the Leak (`r-waterstop`) | missing | None | Identify correct water isolation control on a disconnected/safe fixture, contain simulated water and refer unsafe issues. |
-| Keys to the Kingdom (`r-accountcare`) | partial | None | No demo account credential-manager workflow, MFA/passkey enrolment, independent recovery route or simulated lockout. |
-| Cold Chain (`r-foodcontrol`) | partial | None | No assessed course/provider route or simulated calibrated temperature-log assessment; this guide cannot award certification. |
-| Mend the Bridge (`k-mediation`) | partial | None | Neutral third-party role boundaries, confidentiality, voluntary outcome and structured independent observation need a distinct supervised mediation roleplay. |
-| Cut to the Point (`k-briefing`) | partial | None | No timed unfamiliar 700–1,200-word source preparation, three-minute synthesis or unsupported-claim scoring. |
-| Better Together (`k-feedback`) | partial | None | No specific artifact-feedback protocol, actionable revision and independent before/after improvement criteria on two independent consenting learners. |
-| Field Guide (`x-fieldguide`) | missing | None | Species selection and identification, safe observation, diagnostic illustration, reference cross-check and independent user field-guide test. |
-| The Archivist (`x-oralarchive`) | missing | None | Consent scope, interview rights, accurate summaries/transcripts, descriptive metadata, preservation copies, fixity and searchable finding aid. |
-
-## Machine-readable integration contract
-
-`master/knowledge/candidate-guide-map.js` exports `candidateGuideCoverage` and `getCandidateGuideCoverage(id)`. The lookup accepts a bare catalogue ID or `domain/id`. Full metadata and totals are in `docs/master/candidate-guide-mapping.json`. All 29 candidates have explicit coverage; no unresolved guide/article IDs were invented.
-
-Use `guideId` for direct-core links only and show its candidate-specific gap. For `partial` or `missing`, respond with an honest “Guide not written yet” / “Foundation material available” state, plus explicitly labelled related guides/articles. Proposed future guide IDs in `next` are backlog suggestions, not actual links.
-
-Achievement backlink: `../atlas.html?achievement=` + `encodeURIComponent(domain + "/" + id)` from the knowledge directory. Direct route from atlas to knowledge: `master/knowledge/index.html?mode=handbook&achievement=domain%2Fid` (parent review fixture router handles navigation).
-
-## Prioritized expansion
-
-1. **High-reuse guides:** indoor rowing across all three new distances, auditory/visual sequence and signed-sum training, medley swimming, Git branch/conflict/recovery, analytical chemistry and spreadsheet modelling. These fill concrete learning gaps and support related released criteria.
-2. **Targeted assessment extensions:** independent software-test fault fixtures, original musical arrangement, conditional/combinatorial/expected-value probability, source briefing and constructive peer feedback.
-3. **New skill-specific pathways:** physical geography/contours/watersheds and GIS, optics, relief printmaking, sequential art, editorial publishing, vehicle safety checks, safe mock-up water isolation, privacy-safe digital account care, food-safety course preparation and supervised mediation.
-4. **Authentic integrated project manuals:** field-guide construction and consented oral archive. Preserve safe field practice, licensing, confidentiality, metadata and accessibility, rather than assigning a generic project template as complete instruction.
-
-Verify links using `node tests/candidate-guide-map.test.mjs /path/to/knowledge/content.js` in the separate achievement checkout, or without arguments after integration. The checker validates exact candidate ID coverage, schema parity, status semantics and real guide/article IDs.
-
-No guide content, data migration, production credentials or account state was changed in this mapping pass.
+## Release gate
+Independent subject/coach/provider review, calibrated tests and frozen evidence protocols where necessary; catalogue approval and versioned publication before achievements can be verified. No local practice guide or checklist awards candidate completion in production. Safety and professional qualification constraints in each guide are not substitutes for professional instruction.

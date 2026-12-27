@@ -31,3 +31,7 @@ Limitations: flag/map, pattern/name-face memory and reflex practice are inherent
 ## Reproduce
 
 From repository root: node master/games/tests/accessibility.cjs. Use AXE_CORE for a local axe.min.js (or install axe-core so require.resolve succeeds), PLAYWRIGHT_MODULE if needed, CHROMIUM for executable path, and SCREENSHOT_DIR for output. Test writes detailed axe-results.json and compact screenshot outside the repository. Browser regression: node master/games/tests/browser.cjs.
+
+## Expanded World Explorer follow-up
+
+After expanding the geography dataset and adding the distinct location-marker mode, repeated the same axe suite with this mode on desktop and mobile. **41 view scans, zero violations, 10 keyboard/touch checks passed.** Marker maps expose a text alternative explaining that the task is visual and direct text-only alternatives to Country clues or Capitals; captions clarify point semantics and geographic grid limitations. Automated incomplete contrast checks remain subject to the same previous manual shadow/texture caveats. Full gameplay regression: 42 checks, zero page errors; targeted geography test also verifies no horizontal overflow. Actual screenshot inspection at 390px confirmed that grid coordinates, highlighted marker and four answer controls remain legible; shortened expanded lobby copy and re-rendered to keep the Play button above the fold.

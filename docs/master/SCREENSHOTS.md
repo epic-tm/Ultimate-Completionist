@@ -36,10 +36,42 @@ Actual Chromium captures, 1440×900 desktop and 390×844 mobile emulation unless
 | Encyclopedia library | [Open](screenshots/knowledge/encyclopedia-library-desktop.webp) | [Open](screenshots/knowledge/encyclopedia-library-mobile.webp) |
 | Encyclopedia article | [Open](screenshots/knowledge/encyclopedia-article-desktop.webp) | [Open](screenshots/knowledge/encyclopedia-article-mobile.webp) |
 | Handbook pathway | [Open](screenshots/knowledge/handbook-pathway-desktop.webp) | [Open](screenshots/knowledge/handbook-pathway-mobile.webp) |
-| Candidate pathway gap | [Open](screenshots/knowledge/candidate-pathway-gap-desktop.webp) | — |
+| Historical first-pass candidate gap (before extension) | [Open](screenshots/knowledge/candidate-pathway-gap-desktop.webp) | — |
+| Dedicated candidate pathways (rowing / GIS examples) | [Open](screenshots/knowledge/candidate-pathway-desktop.webp) | [Open](screenshots/knowledge/candidate-pathway-mobile.webp) |
+| Advanced Encyclopedia article | [Open](screenshots/knowledge/advanced-article-desktop.webp) | [Open](screenshots/knowledge/advanced-article-mobile.webp) |
+| Connected topic graph | [Open](screenshots/knowledge/topic-graph-desktop.webp) | [Open](screenshots/knowledge/topic-graph-mobile.webp) |
+| Expanded LC Physics: circular motion | [Open](screenshots/academics/extension-circular-motion-desktop.webp) | [Open](screenshots/academics/extension-circular-motion-mobile.webp) |
+| Expanded LC Chemistry: volumetric analysis | [Open](screenshots/academics/extension-volumetric-analysis-desktop.webp) | [Open](screenshots/academics/extension-volumetric-analysis-mobile.webp) |
 | Verified sample exam references | [Open](screenshots/academics/verified-sample-exam-references-desktop.webp) | [Open](screenshots/academics/verified-sample-exam-references-mobile.webp) |
 | Article recall challenge | [Open](screenshots/games/article-recall-challenge-desktop.webp) | [Open](screenshots/games/article-recall-challenge-mobile.webp) |
 | Morse drill | [Open](screenshots/games/morse-drill-desktop.webp) | [Open](screenshots/games/morse-drill-mobile.webp) |
 | Periodic table drill | [Open](screenshots/games/periodic-table-drill-desktop.webp) | [Open](screenshots/games/periodic-table-drill-mobile.webp) |
 | Calendar drill | [Open](screenshots/games/calendar-drill-desktop.webp) | [Open](screenshots/games/calendar-drill-mobile.webp) |
 | Local personal records | [Open](screenshots/games/local-personal-records-desktop.webp) | [Open](screenshots/games/local-personal-records-mobile.webp) |
+| Expanded World Explorer (195 entries) | [Open](screenshots/games/expanded-world-lobby-desktop.webp) | [Open](screenshots/games/expanded-world-lobby-mobile.webp) |
+| Tiny-state location marker map | [Open](screenshots/games/location-markers-desktop.webp) | [Open](screenshots/games/location-markers-mobile.webp) |
+| Expanded highlighted country map | [Open](screenshots/games/expanded-map-desktop.webp) | — |
+| Ear Lab training lobby | [Open](screenshots/ear/lobby-desktop.webp) | [Open](screenshots/ear/lobby-mobile.webp) |
+| Ear Lab real-tone answer and correction | [Open](screenshots/ear/answer-desktop.webp) | [Open](screenshots/ear/answer-mobile.webp) |
+| Ear Lab local result | [Open](screenshots/ear/result-desktop.webp) | [Open](screenshots/ear/result-mobile.webp) |
+| Ear Lab personal history | [Open](screenshots/ear/records-desktop.webp) | [Open](screenshots/ear/records-mobile.webp) |
+
+## Actual WebKit engine
+
+Linux headless WPE WebKit, desktop 1440×900 and Playwright iPhone 13 viewport (390×664, touch/mobile UA). Not physical iPhone Safari. Inspected and refined the cramped atlas header and Recall rating/clear controls, then re-rendered.
+
+| Interface | WebKit desktop | WebKit mobile |
+|---|---|---|
+| Learning world | [Open](screenshots/webkit/hub-desktop.webp) | [Open](screenshots/webkit/hub-mobile.webp) |
+| Learning paths | [Open](screenshots/webkit/paths-desktop.webp) | [Open](screenshots/webkit/paths-mobile.webp) |
+| Encyclopedia | [Open](screenshots/webkit/encyclopedia-desktop.webp) | [Open](screenshots/webkit/encyclopedia-mobile.webp) |
+| Handbook | [Open](screenshots/webkit/handbook-desktop.webp) | [Open](screenshots/webkit/handbook-mobile.webp) |
+| Recall revealed/rating | [Open](screenshots/webkit/recall-desktop.webp) | [Open](screenshots/webkit/recall-mobile.webp) |
+| Academics | [Open](screenshots/webkit/academics-desktop.webp) | [Open](screenshots/webkit/academics-mobile.webp) |
+| Minigames lobby | [Open](screenshots/webkit/minigames-desktop.webp) | [Open](screenshots/webkit/minigames-mobile.webp) |
+| World Explorer play | [Open](screenshots/webkit/world-game-desktop.webp) | [Open](screenshots/webkit/world-game-mobile.webp) |
+| Atlas detail | [Open](screenshots/webkit/atlas-detail-desktop.webp) | [Open](screenshots/webkit/atlas-detail-mobile.webp) |
+| Dailies | [Open](screenshots/webkit/dailies-desktop.webp) | [Open](screenshots/webkit/dailies-mobile.webp) |
+| Profile | [Open](screenshots/webkit/profile-desktop.webp) | [Open](screenshots/webkit/profile-mobile.webp) |
+| Topic graph | [Open](screenshots/webkit/topic-graph-desktop.webp) | [Open](screenshots/webkit/topic-graph-mobile.webp) |
+| Ear Lab actual Web Audio review | [Open](screenshots/webkit/ear-lab-desktop.webp) | [Open](screenshots/webkit/ear-lab-mobile.webp) |

@@ -1,6 +1,7 @@
 import {GAMES,MODES,WORLD_MAP,FACES,KNOWLEDGE} from './game-data.js';
 import {ACHIEVEMENT_LINKS} from './achievement-links.js';
-import {RECORD_KEY,SCORE_SCHEMA,UTCday,makeRng,shuffle,choose,randint,CARDS,ARROWS,worldQuestion,mathsQuestion,knowledgeQuestion,numericAnswer,memoryChallenge,memoryScore,typingTarget,typingScore,median,loadRecords,saveRecord,bestRecord,bestGame,formatResult} from './engine.js';
+import {readRecords as readEarRecords,personalBest as earBest,dayKey as earDay} from './ear-lab/engine.mjs';
+import {RECORD_KEY,SCORE_SCHEMA,WORLD_DATASET_VERSION,LEGACY_WORLD_DATASET_VERSION,variantSlug,variantFromSlug,UTCday,makeRng,shuffle,choose,randint,CARDS,ARROWS,worldQuestion,mathsQuestion,knowledgeQuestion,numericAnswer,memoryChallenge,memoryScore,typingTarget,typingScore,median,loadRecords,saveRecord,bestRecord,bestGame,formatResult} from './engine.js';
 
 const $=id=>document.getElementById(id);
 const h=(tag,attrs={},...children)=>{
@@ -18,12 +19,13 @@ const clear=el=>el.replaceChildren();
 const btn=(label,fn,attrs={})=>h('button',{type:'button',onClick:fn,...attrs},label);
 const par=(s,cls='')=>h('p',{class:cls},s);
 const storage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)};
-const aliases={'world-explorer':'world','memory-arena':'memory','maths-rush':'maths','reflex-lab':'reflex','type-battle':'typing','knowledge-arena':'knowledge'};
+const aliases={'world-explorer':'world','memory-arena':'memory','maths-rush':'maths','reflex-lab':'reflex','type-battle':'typing','knowledge-arena':'knowledge','ear-lab':'ear'};
 const params=new URLSearchParams(location.search);
 const requested=aliases[params.get('game')]||params.get('game');
-let requestedArticle=params.get('article');
+let requestedArticle=/^knowledge\.[a-z0-9._-]{1,110}$/i.test(params.get('article')||'')?params.get('article'):null;
+let pendingVariantSlug=params.get('variant')||null;
 let game=GAMES.find(g=>g.id===requested)||GAMES[0];
-let settings={id:game.id,variant:game.variants[0][0],mode:'practice',level:'normal'};
+let settings={id:game.id,variant:variantFromSlug(game.id,pendingVariantSlug)||game.variants[0][0],mode:'practice',level:'normal'};
 let records=loadRecords(storage),session=null,screen='browser',articleQuestions=[],linkedArticles=[],linkedGuides=[];
 let timers=new Set();
 let importPromise=null;
@@ -37,8 +39,10 @@ function loadKnowledge(){
    if(!k.variants.some(v=>v[0]==='Article recall'))k.variants.push(['Article recall','Free-response recall from Encyclopedia articles']);
   }
   if(screen==='browser'&&game.id==='knowledge'){
-   if(requestedArticle&&articleQuestions.some(q=>q.article===requestedArticle)){settings.variant='Article recall';if(matchMedia('(max-width:720px)').matches)$('browser').classList.add('lobby-open')}
-   renderLobby()
+   const articleFound=requestedArticle&&articleQuestions.some(q=>q.article===requestedArticle);
+   if(requestedArticle&&!articleFound)requestedArticle=null;
+   if(articleFound||(pendingVariantSlug==='article-recall'&&articleQuestions.length)){settings.variant='Article recall';if(matchMedia('(max-width:720px)').matches)$('browser').classList.add('lobby-open')}
+   pendingVariantSlug=null;routeGame();renderLobby()
   }
  }).catch(()=>{});
  return importPromise;
@@ -50,19 +54,19 @@ function later(fn,ms){const id=setTimeout(()=>{timers.delete(id);fn()},ms);timer
 function repeat(fn,ms){const id=setInterval(fn,ms);timers.add(id);return id}
 function stopTimer(id){clearTimeout(id);clearInterval(id);timers.delete(id)}
 function stopAll(){for(const id of timers){clearTimeout(id);clearInterval(id)}timers.clear()}
-function routeGame(){const url=new URL(location.href);url.searchParams.set('game',game.id);if(game.id!=='knowledge'||!requestedArticle)url.searchParams.delete('article');history.replaceState(null,'',url)}
-function sprite(id){return h('span',{class:'server-icon','aria-hidden':'true'},h('img',{src:'assets/'+id+'.png',alt:'',width:64,height:64}))}
+function routeGame(){const url=new URL(location.href);url.searchParams.set('game',game.id);url.searchParams.set('variant',variantSlug(settings.variant));if(game.id!=='knowledge'||!requestedArticle)url.searchParams.delete('article');history.replaceState(null,'',url)}
+function sprite(id){return h('span',{class:'server-icon','aria-hidden':'true'},h('img',{src:id==='ear'?'ear-lab/ear.png':'assets/'+id+'.png',alt:'',width:64,height:64}))}
 function showPage(which){
  screen=which;$('browser-page').hidden=which!=='browser';$('play-page').hidden=which!=='play';$('record-page').hidden=which!=='records';
  window.scrollTo({top:0,behavior:'auto'});
 }
-function selectGame(g,open=false){if(game.id!==g.id){game=g;settings={id:g.id,variant:g.variants[0][0],mode:'practice',level:'normal'};requestedArticle=null;}renderBrowser();routeGame();if(open){$('browser').classList.add('lobby-open');$('lobby').querySelector('.mobile-back')?.focus();window.scrollTo(0,0)}else $('server-list').querySelector('[aria-pressed=true]')?.focus()}
+function selectGame(g,open=false){if(game.id!==g.id){game=g;settings={id:g.id,variant:g.variants[0][0],mode:'practice',level:'normal'};requestedArticle=null;pendingVariantSlug=null;}renderBrowser();routeGame();if(open){$('browser').classList.add('lobby-open');$('lobby').querySelector('.mobile-back')?.focus();window.scrollTo(0,0)}else $('server-list').querySelector('[aria-pressed=true]')?.focus()}
 function renderBrowser(){
  const list=$('server-list');clear(list);
  for(const g of GAMES){
-  const current=g.id===game.id,last=bestGame(records,g.id);
+  const current=g.id===game.id,last=g.id==='ear'?readEarRecords(storage)[0]:bestGame(records,g.id);
   const title=h('span',{class:'server-info'},h('span',{class:'server-title'},g.name),h('span',{class:'server-desc'},g.description));
-  const meta=h('span',{class:'server-meta'},h('span',{class:'offline-label'},last?'Last session':'Solo'),h('span',{class:'server-record'},last?formatResult(last):'Unplayed'));
+  const meta=h('span',{class:'server-meta'},h('span',{class:'offline-label'},last?'Last session':'Solo'),h('span',{class:'server-record'},last?(g.id==='ear'?last.correct+'/'+last.count+' correct':formatResult(last)):'Unplayed'));
   const row=btn('',()=>selectGame(g,matchMedia('(max-width:720px)').matches),{class:'server-row','aria-pressed':String(current),'data-game':g.id});
   row.replaceChildren(sprite(g.id),title,meta);list.append(h('li',{},row))
  }
@@ -76,12 +80,12 @@ function renderLobby(){
  lobby.append(h('h3',{},'Game mode'));
  const modes=h('div',{class:'mode-options',role:'group','aria-label':'Game mode'});
  for(const [id,label,desc] of MODES)modes.append(btn(label,()=>{settings.mode=id;renderLobby();lobby.querySelector('[data-mode="'+id+'"]')?.focus()},{'aria-pressed':String(settings.mode===id),'data-mode':id}));
- lobby.append(modes,par(MODES.find(m=>m[0]===settings.mode)[2]+(settings.mode==='daily'?' · UTC date '+UTCday() : ''),'mode-caption'));
+ lobby.append(modes,par(MODES.find(m=>m[0]===settings.mode)[2]+(settings.mode==='daily'?' · '+(game.id==='ear'?'local date '+earDay():'UTC date '+UTCday()) : ''),'mode-caption'));
  if(game.id==='reflex'&&settings.mode==='daily')lobby.append(par('Reaction waits remain unpredictable even in a daily challenge.','variant-caption'));
  lobby.append(h('h3',{},'Challenge'));
- const selector=h('select',{id:'variant',class:'variant-select','aria-label':'Challenge',onChange:e=>{settings.variant=e.target.value;renderLobby();$('variant').focus()}},game.variants.map(([id])=>h('option',{value:id,selected:id===settings.variant},id)));
+ const selector=h('select',{id:'variant',class:'variant-select','aria-label':'Challenge',onChange:e=>{const selected=game.variants.find(v=>v[0]===e.target.value)?.[0];if(!selected)return;settings.variant=selected;pendingVariantSlug=null;if(selected!=='Article recall')requestedArticle=null;routeGame();renderLobby();$('variant').focus()}},game.variants.map(([id])=>h('option',{value:id,selected:id===settings.variant},id)));
  lobby.append(selector,par(game.variants.find(v=>v[0]===settings.variant)?.[1]||'','variant-caption'));
- if(game.id==='world'&&['Flags','Map'].includes(settings.variant))lobby.append(par('Visual challenge. For text-only practice, choose Country clues or Capitals.','variant-caption'));
+ if(game.id==='world'&&['Flags','Map','Location markers'].includes(settings.variant))lobby.append(par('Visual challenge. For text-only practice, choose Country clues or Capitals.','variant-caption'));
  if(game.id==='memory'&&['Names & faces','Visual patterns'].includes(settings.variant))lobby.append(par('Visual challenge. For nonvisual practice, choose Digits or Sequence recall.','variant-caption'));
  if(game.id==='knowledge'&&settings.variant==='Article recall'&&requestedArticle){const article=linkedArticles.find(a=>a.id===requestedArticle);if(article)lobby.append(par('From article: '+article.title,'variant-caption'),btn('Use all articles',()=>{requestedArticle=null;routeGame();renderLobby()}))}
  if(game.id==='typing'&&settings.variant==='Custom text'){
@@ -93,8 +97,9 @@ function renderLobby(){
   for(const [id,label] of [['normal','Normal'],['challenge','Challenge']])difficulty.append(btn(label,()=>{settings.level=id;renderLobby();lobby.querySelector('[data-level="'+id+'"]')?.focus()},{'aria-pressed':String(settings.level===id),'data-level':id}));
   lobby.append(difficulty);
  }
- const best=bestRecord(records,settings);
- lobby.append(h('div',{class:'best-row'},h('span',{},'Personal best'),h('strong',{},formatResult(best))));
+ const best=game.id==='ear'?earBest(readEarRecords(storage),variantSlug(settings.variant),settings.level==='challenge'?'challenge':'foundation',settings.mode):bestRecord(records,settings);
+ lobby.append(h('div',{class:'best-row'},h('span',{},'Personal best'),h('strong',{},game.id==='ear'?(settings.mode==='unlimited'?'Practice history':best===null?'Unplayed':best+'/10 correct'):formatResult(best))));
+ if(game.id==='world'&&records.some(r=>r.id==='world'&&(!r.contentVersion||r.contentVersion===LEGACY_WORLD_DATASET_VERSION)))lobby.append(par('Expanded edition: older 87-entry results remain in history, separate from new personal bests.','variant-caption'));
  const multiplayerNote=par('Multiplayer modes are not available in this local preview.','no-multiplayer');
  if(game.id==='knowledge')lobby.append(par(articleQuestions.length?`${articleQuestions.length} linked Encyclopedia recall prompts loaded.`:'Standalone sourced question bank; article recall appears when Encyclopedia content is present.','variant-caption'));
  const error=h('div',{id:'lobby-error',role:'status',class:'uc-muted'});
@@ -105,6 +110,7 @@ $('show-records').addEventListener('click',renderRecords);
 function leaveSession(){if(session&&!session.finished&&!confirm('Leave this session? The unfinished result will not be recorded.'))return;returnBrowser()}
 function returnBrowser(){stopAll();session=null;showPage('browser');$('browser').classList.remove('lobby-open');renderBrowser();$('server-list').querySelector('[aria-pressed=true]')?.focus()}
 function start(){
+ if(settings.id==='ear'){const target=new URL('ear-lab/index.html',location.href);target.searchParams.set('variant',variantSlug(settings.variant));target.searchParams.set('mode',settings.mode);target.searchParams.set('level',settings.level==='challenge'?'challenge':'foundation');target.searchParams.set('start','1');location.assign(target.href);return}
  if(settings.id==='typing'&&settings.variant==='Custom text'&&String(settings.custom||'').trim().length<20){$('lobby-error').textContent='Enter at least 20 characters for a useful timing session.';$('custom-text')?.focus();return}
  stopAll();
  session={...settings,game,started:performance.now(),rng:makeRng(settings),finished:false,hidden:false,questions:0,correct:0,seen:new Set(),limit:settings.mode==='unlimited'?Infinity:(settings.level==='challenge'?12:10)};
@@ -142,7 +148,7 @@ function result({value,metric,detail,eligible=true,extra=null,note=''}){
  stopAll();if(!session||session.finished)return;
  session.finished=true;const c=content();clear(c);
  eligible=eligible&&!session.hidden;
- const rec={schema:SCORE_SCHEMA,id:session.id,variant:session.variant,mode:session.mode,level:session.level,metric,value:Number(value.toFixed?value.toFixed(1):value),eligible,date:new Date().toISOString()};
+ const rec={schema:SCORE_SCHEMA,id:session.id,variant:session.variant,mode:session.mode,level:session.level,metric,value:Number(value.toFixed?value.toFixed(1):value),eligible,date:new Date().toISOString(),contentVersion:session.id==='world'?WORLD_DATASET_VERSION:undefined};
  const previous=bestRecord(records,session);
  const newPB=eligible&&(!previous||(metric==='ms'?rec.value<previous.value:rec.value>previous.value));
  const saved=saveRecord(storage,records,rec);records=saved.records;
@@ -159,16 +165,55 @@ function finishQuiz(){
  const val=Math.round(1000*session.correct/session.questions)/10;
  result({value:val,metric:'accuracy',detail:`${session.correct} of ${session.questions} correct`,eligible:session.questions>=10&&session.variant!=='Article recall',note:session.variant==='Article recall'?'Self-marked retrieval practice is not a verified test.':session.questions<10?'Play at least ten questions for a comparable personal record.':'Multiple-choice and generated problems are practice, not comprehensive certification.'})
 }
-function mapVisual(path){
- const box=h('div',{class:'map-wrap'});
+function mapVisual(visual){
+ const marker=visual.type==='map-marker',box=h('div',{class:'map-wrap'+(marker?' marker-map':'')});
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
- let coords=[...path.matchAll(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g)].map(m=>[+m[1],+m[2]]);
- let x=Math.min(...coords.map(p=>p[0])),y=Math.min(...coords.map(p=>p[1])),w=Math.max(...coords.map(p=>p[0]))-x,ht=Math.max(...coords.map(p=>p[1]))-y;
- const span=Math.max(w,ht,12),width=Math.min(720,span*2.7),height=Math.min(360,span*1.7);
- x=Math.max(0,Math.min(720-width,x+w/2-width/2));y=Math.max(0,Math.min(360-height,y+ht/2-height/2));
- svg.setAttribute('viewBox',`${x} ${y} ${width} ${height}`);svg.setAttribute('role','img');svg.setAttribute('aria-label','A simplified regional map with the target country highlighted in gold');
- for(const [d,fill,stroke] of [[WORLD_MAP,'#78837c','#34433f'],[path,'#e3bf64','#fff0ad']]){
-  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('fill',fill);p.setAttribute('stroke',stroke);p.setAttribute('stroke-width','.65');p.setAttribute('vector-effect','non-scaling-stroke');svg.append(p)
+ const node=(name,attrs)=>{const el=document.createElementNS('http://www.w3.org/2000/svg',name);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el};
+ let x,y,width,height;
+ if(marker){
+  const [px,py]=visual.point;
+  const wide=visual.region==='Oceania'?120:visual.region==='Africa'?80:visual.region==='Europe'?42:56;
+  width=wide;height=wide*.61;x=px-width/2;y=Math.max(0,Math.min(360-height,py-height/2));
+ }else{
+  const [left,top,w,ht]=visual.frame;
+  const span=Math.max(w,ht,12);width=Math.min(720,span*2.7);height=Math.min(360,span*1.7);
+  x=left+w/2-width/2;y=Math.max(0,Math.min(360-height,top+ht/2-height/2));
+  if(width>=720)x=0;
+ }
+ svg.setAttribute('viewBox',`${x} ${y} ${width} ${height}`);svg.setAttribute('role','img');
+ svg.setAttribute('aria-label',marker?'A simplified regional map with a visible gold location marker and coordinate grid':'A simplified regional map with the target country shape highlighted in gold');
+ const drawPath=(d,fill,stroke,offset=0)=>{
+  if(!d)return;const p=node('path',{d,fill,stroke,'stroke-width':'.65','vector-effect':'non-scaling-stroke'});
+  if(offset)p.setAttribute('transform','translate('+offset+' 0)');svg.append(p)
+ };
+ // Repeat the world at the edges so Pacific island maps can straddle the
+ // antimeridian instead of placing the target off screen or clipping the region.
+ const offsets=[0];if(x<0)offsets.push(-720);if(x+width>720)offsets.push(720);
+ for(const offset of offsets)drawPath(WORLD_MAP,'#78837c','#34433f',offset);
+ if(!marker){
+  for(const offset of offsets)drawPath(visual.path,'#e3bf64','#fff0ad',offset);
+ }else{
+  const [px,py]=visual.point;
+  // A sparse graticule gives island locations meaningful geographic context.
+  const grid=node('g',{'aria-hidden':'true','stroke':'#a0b2aa','stroke-width':'.45','stroke-dasharray':'3 4','vector-effect':'non-scaling-stroke','opacity':'.45'});
+  const step=width>90?20:10;
+  for(let lon=Math.ceil(x/step)*step;lon<x+width;lon+=step)grid.append(node('line',{x1:lon,y1:y,x2:lon,y2:y+height,'vector-effect':'non-scaling-stroke'}));
+  for(let lat=Math.ceil(y/step)*step;lat<y+height;lat+=step)grid.append(node('line',{x1:x,y1:lat,x2:x+width,y2:lat,'vector-effect':'non-scaling-stroke'}));
+  svg.append(grid);
+  const font=width*.024;
+  const labels=node('g',{'aria-hidden':'true',fill:'#e5e9e7','font-size':font,'font-family':'monospace','paint-order':'stroke',stroke:'#182528','stroke-width':font*.21,'stroke-linejoin':'round'});
+  for(let lon=Math.ceil(x/step)*step;lon<x+width-width*.07;lon+=step){
+   let deg=((lon/2-180+540)%360)-180;const t=node('text',{x:lon+width*.005,y:y+font*1.25});t.textContent=Math.abs(Math.round(deg))+'°'+(deg<0?'W':deg>0?'E':'');labels.append(t)
+  }
+  for(let lat=Math.ceil(y/step)*step;lat<y+height-font;lat+=step){
+   let deg=90-lat/2;const t=node('text',{x:x+width*.01,y:lat-font*.22});t.textContent=Math.abs(Math.round(deg))+'°'+(deg<0?'S':deg>0?'N':'');labels.append(t)
+  }
+  svg.append(labels);
+  const radius=width*.022,stroke=width*.0045;
+  svg.append(node('circle',{cx:px,cy:py,r:radius*1.2,fill:'#202523','fill-opacity':'.65',stroke:'#151515','stroke-width':stroke*1.7}));
+  svg.append(node('circle',{cx:px,cy:py,r:radius,fill:'none',stroke:'#f4d16e','stroke-width':stroke}));
+  svg.append(node('circle',{cx:px,cy:py,r:radius*.2,fill:'#fff0ad'}));
+  svg.setAttribute('data-marker','true');
  }
  box.append(svg);return box
 }
@@ -183,8 +228,9 @@ function nextQuiz(){
  hud(`Question ${n}${Number.isFinite(s.limit)?' / '+s.limit:''}`,`Correct: ${s.correct}`,Number.isFinite(s.limit)?100*s.questions/s.limit:null);
  if(q.topic)c.append(par(q.topic,'session-instruction'));
  c.append(h('p',{class:'question',id:'question',tabindex:'-1'},q.prompt));
- if(q.visual?.type==='flag')c.append(h('div',{class:'flag-wrap'},h('img',{src:`assets/flags/${q.visual.code.toLowerCase()}.svg`,alt:'National flag to identify'})));
- if(q.visual?.type==='map')c.append(mapVisual(q.visual.path),par('Simplified Natural Earth map · boundaries are de facto, not a political statement.','map-note'));
+ if(q.visual?.type==='flag')c.append(h('div',{class:'flag-wrap'},h('img',{src:`assets/flags/${q.visual.code.toLowerCase()}.svg`,alt:'Flag illustration to identify'})));
+ if(q.visual?.type==='map')c.append(mapVisual(q.visual),par('Simplified Natural Earth map · boundaries are de facto, not a political statement.','map-note'));
+ if(q.visual?.type==='map-marker')c.append(mapVisual(q.visual),par('Gold marker = representative mapped land location, not the capital or entire territory. Grid shows approximate coordinates.','map-note'));
  if(q.visual?.type==='morse')c.append(h('div',{class:'morse-display',role:'img','aria-label':q.visual.code.split(' ').map(x=>x==='.'?'dot':'dash').join(' ')},q.visual.code));
  const feedback=h('div',{id:'feedback',role:'status'});let answered=false;
  const controls=h('div',{class:'session-actions'});
@@ -198,6 +244,7 @@ function nextQuiz(){
   const input=$('numeric-answer');if(input)input.disabled=true;
   feedback.className='feedback '+(correct?'good':'bad');feedback.append(h('strong',{},correct?'Correct!':'Not quite. Correct answer: '+q.answer),h('span',{},q.why||''));
   if(q.source)feedback.append(h('br'),h('a',{href:q.source,target:'_blank',rel:'noopener'},'Read reference ›'));
+  if(q.relatedSource)feedback.append(h('br'),h('a',{href:q.relatedSource,target:'_blank',rel:'noopener'},'Additional context ›'));
   clear(controls);controls.append(btn(s.questions>=s.limit?'View result':'Next question',nextQuiz,{class:'join',style:'width:auto'}));
   if(s.mode==='unlimited')controls.append(btn('Finish session',finishQuiz));controls.firstChild.focus()
  };
@@ -342,12 +389,13 @@ function renderRecords(){
  stopAll();session=null;showPage('records');const page=$('record-page');clear(page);
  const wrap=h('div',{class:'records-wrap uc-panel',style:'padding:16px'});
  page.append(h('div',{class:'session-heading'},h('h2',{id:'record-heading',class:'session-title'},'Personal records'),btn('‹ Server list',returnBrowser)),wrap);
- wrap.append(par('Most recent completed sessions on this browser. Records are separate by game, mode, variant and difficulty; no global or verified ranking.','uc-muted'));
- if(!records.length){wrap.append(par('No results yet. Play any game to begin.','empty'));return}
+ wrap.append(par('Most recent completed sessions on this browser. Records are separate by game, mode, variant, difficulty and World Explorer dataset edition; no global or verified ranking.','uc-muted'));
+ const earRecords=readEarRecords(storage);if(!records.length&&!earRecords.length){wrap.append(par('No results yet. Play any game to begin.','empty'));return}
  const table=h('table',{class:'records-table'},h('thead',{},h('tr',{},h('th',{},'Game'),h('th',{},'Mode'),h('th',{},'Result'))));
- const body=h('tbody',{},[...records].reverse().map(r=>h('tr',{},h('td',{},GAMES.find(g=>g.id===r.id)?.name||r.id,h('small',{},r.variant)),h('td',{},r.mode,h('small',{},r.date.slice(0,10)+' · '+r.level)),h('td',{},formatResult(r),h('small',{},r.eligible?'Local record eligible':'Practice only')))));
- table.append(body);wrap.append(table);
+ const body=h('tbody',{},[...records].reverse().map(r=>h('tr',{},h('td',{},GAMES.find(g=>g.id===r.id)?.name||r.id,h('small',{},r.variant),r.id==='world'?h('small',{},r.contentVersion===WORLD_DATASET_VERSION?'195-entry edition':(!r.contentVersion||r.contentVersion===LEGACY_WORLD_DATASET_VERSION?'87-entry edition (historical)':'Earlier geography edition')):null),h('td',{},r.mode,h('small',{},r.date.slice(0,10)+' · '+r.level)),h('td',{},formatResult(r),h('small',{},r.eligible?'Local record eligible':'Practice only')))));
+ if(records.length){table.append(body);wrap.append(table)}
+ if(earRecords.length){wrap.append(h('h3',{},'Ear Lab records'),h('div',{class:'ear-history'},earRecords.slice(0,20).map(r=>h('p',{},h('strong',{},r.correct+'/'+r.count+' correct'), ' · '+r.variant.replaceAll('-',' ')+' · '+r.level+' · '+r.mode+' · '+r.date))))}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session&&!session.finished)session.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(screen==='play')leaveSession();else if(screen==='records')returnBrowser();else if($('browser').classList.contains('lobby-open')){$('browser').classList.remove('lobby-open');$('server-list').querySelector('[aria-pressed=true]')?.focus()}}});
-renderBrowser();if(requested&&GAMES.some(g=>g.id===requested)){routeGame();if(matchMedia('(max-width:720px)').matches)$('browser').classList.add('lobby-open')}
+renderBrowser();if(params.has('game')||params.has('variant')||params.has('article')){routeGame();if(requested&&GAMES.some(g=>g.id===requested)&&matchMedia('(max-width:720px)').matches)$('browser').classList.add('lobby-open')}

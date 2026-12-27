@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),http=require('node:http'),path=requir
 let pw;try{pw=require(process.env.PLAYWRIGHT_MODULE||'playwright')}catch{pw=require('/opt/codex/cua_node/lib/node_modules/playwright')}
 let AXE=process.env.AXE_CORE; if(!AXE){try{AXE=require.resolve('axe-core/axe.min.js')}catch{AXE='/tmp/uc-recall-axe/package/axe.min.js'}};
 const root=path.resolve(__dirname,'../../..'),output=process.env.SCREENSHOT_DIR||'/tmp/uc-games-final';
-const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.ttf':'font/ttf','.txt':'text/plain','.md':'text/plain'};
+const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.ttf':'font/ttf','.txt':'text/plain','.md':'text/plain'};
 const srv=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return}try{const bytes=fs.readFileSync(file);res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});res.end(bytes)}catch{res.writeHead(404);res.end()}});
 (async()=>{
  assert.ok(fs.existsSync(AXE),'Set AXE_CORE to a local axe.min.js from axe-core');
@@ -30,7 +30,7 @@ const srv=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeU
   await p.goto(base);await scan(p,device+' server browser');
   if(mobile)await p.locator('[data-game=world]').click();
   await scan(p,device+' selected World lobby');
-  const games=[['world','Flags'],['world','Map'],['memory','Visual patterns'],['memory','Playing cards'],['maths','Arithmetic'],['maths','Calendar calculation'],['reflex','Reaction time'],['reflex','Accuracy'],['typing','Speed'],['knowledge','Mixed'],['knowledge','Periodic table'],['knowledge','Morse code']];
+  const games=[['world','Flags'],['world','Map'],['world','Location markers'],['memory','Visual patterns'],['memory','Playing cards'],['maths','Arithmetic'],['maths','Calendar calculation'],['reflex','Reaction time'],['reflex','Accuracy'],['typing','Speed'],['knowledge','Mixed'],['knowledge','Periodic table'],['knowledge','Morse code']];
   if(fs.existsSync(path.join(root,'master/knowledge/content.js')))games.push(['knowledge','Article recall']);
   for(const [id,variant] of games){
    await setup(p,id,variant,mobile);await start(p);

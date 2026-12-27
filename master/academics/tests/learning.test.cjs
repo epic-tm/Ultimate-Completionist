@@ -3,14 +3,23 @@ const E=require('../learning.js'),C=require('../content.js'),M=require('../manif
 const fs=require('node:fs'),path=require('node:path');
 assert.equal(Object.keys(C.subjects).length,7);
 assert.equal(M.lessonCount,C.lessons.length);
-assert.equal(C.lessons.length,46);
-assert.equal(M.recallCards.length,92);
+const baseline=require('./baseline-content-ids.json');
+assert.ok(C.lessons.length>baseline.lessonIds.length);
+assert.equal(M.recallCards.length,C.lessons.reduce((n,l)=>n+l.recall.length,0));
+for(const id of baseline.lessonIds)assert.ok(C.lessons.some(l=>l.id===id),'Preserve existing lesson '+id);
+for(const id of baseline.cardIds)assert.ok(M.recallCards.some(c=>c.id===id),'Preserve existing recall card '+id);
 assert.equal(new Set(C.lessons.map(l=>l.id)).size,C.lessons.length);
 assert.equal(new Set(M.recallCards.map(l=>l.id)).size,M.recallCards.length);
 const ids=C.lessons.map(l=>l.id);
 for(const l of C.lessons){
  assert.ok(C.subjects[l.subject]);assert.ok(Object.hasOwn(C.subjects[l.subject].map,l.strand));
  assert.ok(l.notes.length>=2&&l.worked.length>=3&&l.recall.length>=2);
+ const a=l.curriculumAlignment;assert.ok(a.section&&a.url.startsWith(C.subjects[l.subject].spec)&&typeof a.scope==='string');
+ if(a.pdfPage!==null)assert.ok(Number.isInteger(a.pdfPage)&&a.pdfPage>0&&a.url.endsWith('#page='+a.pdfPage));
+ const m=M.lessons.find(x=>x.id===l.id);assert.deepEqual(m.curriculumAlignment,a);
+ assert.equal(new Set(['guided','independent','transfer','retention'].map(k=>l[k].prompt)).size,4);
+ if(!baseline.lessonIds.includes(l.id))assert.ok(l.pitfall&&a.pdfPage!==null);
+ 
  for(const id of l.prerequisites)assert.ok(ids.includes(id)&&id!==l.id);
  for(const stage of ['guided','independent','transfer','retention']){
    const q=l[stage];assert.ok(q.prompt&&q.solution&&q.hint);
@@ -24,6 +33,10 @@ for(const [sub,s] of Object.entries(C.subjects)) {
  // Each icon is a PNG and native 16×16.
  const b=fs.readFileSync(path.join(__dirname,'../assets/'+sub+'.png'));assert.equal(b.readUInt32BE(16),16);assert.equal(b.readUInt32BE(20),16);
 }
+// Reject cycles in the learning prerequisite graph and preserve every mapped link.
+const byId=new Map(C.lessons.map(l=>[l.id,l])),visited=new Set(),pending=new Set();
+function checkPath(id){assert.ok(!pending.has(id),'Prerequisite cycle '+id);if(visited.has(id))return;pending.add(id);for(const pre of byId.get(id).prerequisites)checkPath(pre);pending.delete(id);visited.add(id)}
+for(const id of ids)checkPath(id);
 for(const c of M.recallCards) {assert.ok(ids.includes(c.topicId)&&c.front&&c.back&&c.sourceUrl.startsWith('https://'))}
 assert.equal(E.numeric('1/4',0.25),1);assert.equal(E.numeric('+3.0',3),1);assert.equal(E.numeric('0.69444',25/36),1);
 for(const bad of ['','1/0','Infinity','NaN','0x10','4bad','<img>', '2+2'])assert.equal(E.numeric(bad,4),null);
@@ -44,11 +57,11 @@ assert.deepEqual(E.read({getItem:()=>'{broken'},ids),E.empty());
 assert.equal(E.pathways.length,6);assert.ok(E.pathways.every(p=>p.methods.every(m=>E.sources.some(s=>s.id===m))));
 assert.equal(E.sources.length,11);
 const X=require('../exam-references.js');
-assert.equal(X.records.length,24);
-assert.equal(new Set(X.records.map(r=>r.id)).size,24);
+assert.ok(X.records.length>=24);
+assert.equal(new Set(X.records.map(r=>r.id)).size,X.records.length);
 for(const r of X.records){assert.ok(Object.hasOwn(X.documents,r.subject));assert.ok(r.page>0&&r.page<=X.documents[r.subject].pages);
  assert.equal(r.url,X.documents[r.subject].url+'#page='+r.page);assert.ok(r.lessonIds.every(id=>ids.includes(id)&&id.startsWith('lc2028:'+r.subject+':')));
  assert.equal(r.officialMarkingScheme,false);assert.equal(r.sourceKind,'Oide-hosted SEC question excerpt');
  assert.match(r.version,/2025 specification/);}
-console.log('PASS: 24 source-pinned Oide question references, valid lesson crosslinks and source metadata');
-console.log('PASS: 46 topics, 34 populated scope groups, 92 recall cards, IDs, 184 exercise definitions, icons, parser, retention/retry gate, corruption/unsafe key, source refs, 6 pathways');
+console.log('PASS: '+X.records.length+' source-pinned Oide question references, valid lesson crosslinks and source metadata');
+console.log('PASS: '+C.lessons.length+' topics, '+Object.values(C.subjects).reduce((n,s)=>n+Object.keys(s.map).length,0)+' populated scope groups, '+M.recallCards.length+' recall cards, '+(C.lessons.length*4)+' exercise definitions, '+C.lessons.filter(l=>l.curriculumAlignment.pdfPage).length+' verified PDF page anchors, prerequisite DAG, baseline IDs, icons, parser, retention/retry gate, corruption/unsafe key, 6 pathways');
