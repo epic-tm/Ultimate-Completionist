@@ -2,10 +2,11 @@
 import {articles as baselineArticles,subjects,references as baselineReferences} from './articles.js';
 import {guides as baselineGuides} from './guides.js';
 import {advancedArticles,extensionReferences} from './advanced-articles.js';
+import {depthArticles,depthReferences} from './depth-articles.js';
 import {candidateGuides} from './candidate-guides.js';
-export const articles=[...baselineArticles,...advancedArticles],guides=[...baselineGuides,...candidateGuides],references={...baselineReferences,...extensionReferences};
-export {subjects,baselineArticles,baselineGuides,advancedArticles,candidateGuides};
-export const contentVersion='2026-12-28.2';
+export const articles=[...baselineArticles,...advancedArticles,...depthArticles],guides=[...baselineGuides,...candidateGuides],references={...baselineReferences,...extensionReferences,...depthReferences};
+export {subjects,baselineArticles,baselineGuides,advancedArticles,candidateGuides,depthArticles};
+export const contentVersion='2026-12-28.3';
 export const allEntries=[...articles,...guides];
 const entries=new Map(allEntries.map(e=>[e.id,e]));
 export const getEntry=id=>entries.get(id)||null;
@@ -24,7 +25,7 @@ export function getLinkedEntries(id){
 export function searchEntries(q,mode='encyclopedia',category='',difficulty='',prerequisite=''){
   const query=String(q||'').trim().toLowerCase().split(/\s+/).filter(Boolean),pool=mode==='handbook'?guides:articles;
   return pool.filter(entry=>{
-    const hay=[entry.title,entry.intro,entry.subject,entry.domain,entry.level,entry.id,entry.deeper,entry.example,entry.application,entry.misconception,entry.technique,entry.entry,entry.practice,entry.advanced,...(entry.concepts||[]),...(entry.exercises||[]),...(entry.corrections||[]),...(entry.equipment||[]),...(entry.milestones||[]),...entry.recall.flatMap(x=>[x.question,x.answer]),...entry.achievementIds,...(entry.candidateAchievementIds||[])].filter(Boolean).join(' ').toLowerCase();
+    const hay=[entry.title,entry.intro,entry.subject,entry.domain,entry.level,entry.id,entry.deeper,entry.example,...(entry.extraExamples||[]).flat(),entry.application,entry.misconception,entry.technique,entry.entry,entry.practice,entry.advanced,...(entry.concepts||[]),...(entry.exercises||[]),...(entry.corrections||[]),...(entry.equipment||[]),...(entry.milestones||[]),...entry.recall.flatMap(x=>[x.question,x.answer]),...entry.achievementIds,...(entry.candidateAchievementIds||[])].filter(Boolean).join(' ').toLowerCase();
     return (!category||(entry.subject||entry.domain)===category)&&(!difficulty||entry.level===difficulty)&&(!prerequisite||entry.prerequisites.includes(prerequisite))&&query.every(word=>hay.includes(word));
   });
 }
