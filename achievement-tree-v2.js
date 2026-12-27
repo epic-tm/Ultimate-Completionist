@@ -7,9 +7,9 @@ let selected='overview',activeSkill='',sound=true;
 try{sound=localStorage.getItem(soundKey)!=='off'}catch{}
 const {key:storageKey,rank,summary,progress}=achievementProgress;
 const loadProgress=()=>achievementProgress.reconcile();
-const data=()=>trees[selected]||[];
+const data=()=>selected==='overview'?Object.values(trees).flat():trees[selected]||[];
 const byId=id=>data().find(n=>n.id===id);
-const status=n=>progress(selected,n).complete?'done':'ready';
+const status=n=>progress(n.domain,n).complete?'done':'ready';
 const iconFor=n=>pixelIcon(n.symbol,n.color);
 // Original UC artwork: tier I–II task, III–V goal, Legendary/core challenge.
 const frameType=n=>n.tier==='L'||n.kind==='convergence'||n.kind==='final'?'challenge': ['III','IV','V'].includes(n.tier)?'goal':'task';
@@ -64,19 +64,12 @@ const domInfo=id=>ucCatalogue.domains.find(d=>d.id===id);
 // A stable chapter map, not a radial scatter plot. Every skill has a band,
 // every discipline has a lane, and every difficulty has its own column.
 // New nodes automatically reserve space instead of overlapping old ones.
-const tierOrder=['I','II','III','IV','V','L'];
-const overviewItems=()=>ucAllCategories.map(d=>({...d,id:d.id,label:d.name}));
-function layout(){
+const tierOrder=['I','II','III','IV','V','L']; // Detail classifications remain in the catalogue.
+const navigationCategories=()=>ucAllCategories.filter(d=>d.id!=='convergence');
+function layoutDomain(nodes,d,compact,showSkillHeaders=true,measuredOverride=null){
  const positions=new Map(),hubs=new Map(),bands=[],lanes=[],columns=[];
- if(selected==='overview'){
-  const mobile=viewport.clientWidth<600,cols=mobile?2:4,cellW=mobile?164:202,cellH=mobile?126:154;
-  const items=overviewItems(),width=cols*cellW+36,height=Math.ceil(items.length/cols)*cellH+36;
-  items.forEach((n,i)=>positions.set(n.id,{x:18+cellW*(i%cols+.5),y:18+cellH*(Math.floor(i/cols)+.5)}));
-  return {positions,hubs,bands,lanes,columns,width,height,origin:{x:width/2,y:height/2}};
- }
- const all=data(),nodes=typeof activeSkill!=='undefined'&&activeSkill?all.filter(n=>n.skill===activeSkill):all,d=domInfo(selected),compact=mode==='compact';
- const cardW=compact?52:336,cardH=compact?52:80,gapX=compact?Math.max(52,Math.min(120,Math.round(((viewport.clientWidth||390)-100)/6-52))):56,gapY=compact?24:32;
- const measured=compact?null:typeof measureExpanded==='function'?measureExpanded(nodes):null;
+ const cardW=compact?52:336,cardH=compact?52:80,gapX=compact?28:40,gapY=compact?15:24;
+ const measured=measuredOverride||(compact?null:typeof measureExpanded==='function'?measureExpanded(nodes):null);
  const nodeH=n=>compact?52:Math.max(cardH,measured?.get(n.id)??(32+22*Math.ceil((n.title||n.name||'').length/26)+22*Math.ceil((n.desc||n.requirement||'').length/26)));
  const pad=26,labelW=0,stepX=cardW+gapX,stepY=cardH+gapY;
  const skillNames=[...new Set([...(d.skills||[]).map(s=>s.name),...nodes.map(n=>n.skill)])];
@@ -87,23 +80,101 @@ function layout(){
   // Links are suggested progression, not unlock prerequisites. Only the layout uses them.
   function depth(n){if(depths.has(n.id))return depths.get(n.id);if(visiting.has(n.id))return 0;visiting.add(n.id);const parents=(n.links||[]).map(id=>byId.get(id)).filter(Boolean);const value=parents.length?1+Math.max(...parents.map(depth)):0;visiting.delete(n.id);depths.set(n.id,value);return value}
   group.forEach(depth);const max=Math.max(...depths.values());maxDepth=Math.max(maxDepth,max);
-  const bandStart=y;hubs.set(skill,{x:pad,y:y+14});y+=typeof activeSkill!=='undefined'&&activeSkill?4:40;
+  const bandStart=y;hubs.set(skill,{x:pad,y:y+14});y+=showSkillHeaders?32:4;
   for(const discipline of [...new Set(group.map(n=>n.discipline||'General'))]){
    const list=group.filter(n=>(n.discipline||'General')===discipline),buckets=Array.from({length:max+1},(_,i)=>list.filter(n=>depths.get(n.id)===i));
    const laneTop=y,rows=Math.max(...buckets.map(b=>b.length),1);
    const rowHeights=Array.from({length:rows},(_,row)=>Math.max(cardH,...buckets.map(b=>b[row]?nodeH(b[row]):0)));
-   let offset=30;const centres=rowHeights.map(h=>{const cy=offset+h/2;offset+=h+gapY;return cy});
+   let offset=26;const centres=rowHeights.map(h=>{const cy=offset+h/2;offset+=h+gapY;return cy});
    const lane={skill,discipline,top:laneTop,height:offset,mid:laneTop+centres[0]};lanes.push(lane);
    for(let c=0;c<buckets.length;c++) for(let row=0;row<buckets[c].length;row++){
     const n=buckets[c][row],p={x:pad+cardW/2+c*stepX,y:laneTop+centres[row],h:nodeH(n),rowH:rowHeights[row],lane,c,row};positions.set(n.id,p);if(!first)first=p;
    }
-   y+=offset+12;
+   y+=offset+6;
   }
-  bands.push({skill,top:bandStart,height:y-bandStart,count:group.length});y+=20;
+  bands.push({skill,top:bandStart,height:y-bandStart,count:group.length});y+=12;
  }
  const width=pad*2+cardW+maxDepth*stepX;
  const origin=first?{x:first.x,y:first.y}:{x:width/2,y:32};
  return {positions,hubs,bands,lanes,columns,width,height:y+pad,origin,cardW,cardH,labelW,pad,stepX,stepY};
+}
+// A full, pannable atlas: skill trees are packed into seven independent
+// sectors arranged around the convergence core. Cards remain upright.
+function layout(){
+ const compact=mode==='compact',all=data();
+ if(selected!=='overview'){
+  const scoped=typeof activeSkill!=='undefined'&&activeSkill;
+  return layoutDomain(scoped?all.filter(n=>n.skill===scoped):all,domInfo(selected),compact,!scoped);
+ }
+ const cardW=compact?52:336,cardH=compact?52:80;
+ const measured=compact?null:typeof measureExpanded==='function'?measureExpanded(all):null;
+ // In Overview compress each skill into a small tree: no discipline rows or
+ // duplicated labels. Depth is still determined by actual progression links.
+ function overviewSkill(list,skill){
+  const pos=new Map(),lookup=new Map(list.map(n=>[n.id,n])),depths=new Map(),visiting=new Set();
+  function depth(n){if(depths.has(n.id))return depths.get(n.id);if(visiting.has(n.id))return 0;visiting.add(n.id);const parents=(n.links||[]).map(id=>lookup.get(id)).filter(Boolean);const v=parents.length?1+Math.max(...parents.map(depth)):0;visiting.delete(n.id);depths.set(n.id,v);return v}
+  list.forEach(depth);const max=Math.max(0,...depths.values()),buckets=Array.from({length:max+1},(_,i)=>list.filter(n=>depths.get(n.id)===i));
+  const gx=compact?24:40,gy=compact?16:24,pad=14;
+  const heightOf=n=>compact?52:Math.max(80,measured?.get(n.id)??(32+22*Math.ceil((n.title||n.name||'').length/26)+22*Math.ceil((n.desc||n.requirement||'').length/26)));
+  const rows=Math.max(...buckets.map(b=>b.length),1),heights=Array.from({length:rows},(_,i)=>Math.max(cardH,...buckets.map(b=>b[i]?heightOf(b[i]):0)));
+  let oy=28;const centres=heights.map(h=>{const y=oy+h/2;oy+=h+gy;return y});const lane={skill,discipline:'Overview'};
+  for(let c=0;c<buckets.length;c++)for(let row=0;row<buckets[c].length;row++){const n=buckets[c][row];pos.set(n.id,{x:pad+cardW/2+c*(cardW+gx),y:centres[row],h:heightOf(n),rowH:heights[row],lane,c,row})}
+  return {positions:pos,width:pad*2+cardW+max*(cardW+gx),height:oy+4};
+ }
+ const positions=new Map(),sectors=[],hubs=new Map(),bands=[],lanes=[],columns=[];
+ const categories=[...navigationCategories(),...ucAllCategories.filter(d=>d.id==='convergence')];
+ for(const d of categories){
+  const nodes=all.filter(n=>n.domain===d.id),skills=[...new Set(nodes.map(n=>n.skill))];
+  if(d.id==='convergence'){
+   // The final title sits at the centre, surrounded by the actual convergence
+   // achievements. Their evidence links remain available in the details panel.
+   const rest=nodes.filter(n=>n.kind!=='final'),final=nodes.find(n=>n.kind==='final');
+   const cols=5,rows=Math.max(3,Math.ceil(nodes.length/cols)|1),w=cardW+(compact?24:40);
+   const maxH=compact?52:Math.max(80,...nodes.map(n=>measured?.get(n.id)??(32+22*Math.ceil((n.title||n.name||'').length/26)+22*Math.ceil((n.desc||n.requirement||'').length/26))));
+   const h=maxH+(compact?22:34),centerCol=Math.floor(cols/2),centerRow=Math.floor(rows/2);
+   const layout={positions:new Map(),width:cols*w+24,height:rows*h+24};
+   const slots=[];for(let row=0;row<rows;row++)for(let c=0;c<cols;c++)if(c!==centerCol||row!==centerRow)slots.push({c,row});
+   slots.sort((a,b)=>Math.hypot(a.c-centerCol,a.row-centerRow)-Math.hypot(b.c-centerCol,b.row-centerRow));
+   const put=(n,c,row)=>layout.positions.set(n.id,{x:12+(c+.5)*w,y:12+(row+.5)*h,h:compact?52:Math.max(80,measured?.get(n.id)??maxH),rowH:maxH,lane:{skill:n.skill,discipline:n.discipline},c,row});
+   rest.forEach((n,i)=>put(n,slots[i].c,slots[i].row));if(final)put(final,centerCol,centerRow);
+   sectors.push({id:d.id,name:d.name||d.label,blocks:[{skill:'',layout,x:0,y:44}],width:layout.width+24,height:layout.height+88,x:0,y:0});continue;
+  }
+  const blocks=skills.map(skill=>{
+   const list=nodes.filter(n=>n.skill===skill);
+   return {skill,layout:overviewSkill(list,skill)};
+  });
+  const area=blocks.reduce((sum,b)=>sum+b.layout.width*b.layout.height,0);
+  const target=Math.max(Math.sqrt(area*1.35),...blocks.map(b=>b.layout.width));
+  let x=0,y=44,rowH=0,w=0;
+  for(const b of blocks){
+   const l=b.layout;
+   if(x&&x+l.width>target){x=0;y+=rowH+8;rowH=0}
+   b.x=x;b.y=y;rowH=Math.max(rowH,l.height);w=Math.max(w,x+l.width);x+=l.width+12;
+  }
+  sectors.push({id:d.id,name:d.name||d.label,blocks,width:w+24,height:y+rowH+20,x:0,y:0});
+ }
+ const core=sectors.find(d=>d.id==='convergence'),outer=sectors.filter(d=>d!==core);
+ // Increase ring radius only as needed to prevent sectors overlapping. The
+ // seven sectors have independent sizes; nobody is forced into equal counts.
+ const gap=compact?42:90;
+ const overlaps=(a,b)=>Math.abs(a.x-b.x)<(a.width+b.width)/2+gap&&Math.abs(a.y-b.y)<(a.height+b.height)/2+gap;
+ let radius=200;
+ for(let attempt=0;attempt<400;attempt++,radius+=40){
+  outer.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI*2/outer.length;s.x=Math.round(radius*Math.cos(a));s.y=Math.round(radius*Math.sin(a))});
+  if(!sectors.some((a,i)=>sectors.slice(i+1).some(b=>overlaps(a,b))))break;
+ }
+ // Translate all positions to positive canvas coordinates.
+ const left=Math.min(...sectors.map(s=>s.x-s.width/2))-35,top=Math.min(...sectors.map(s=>s.y-s.height/2))-35;
+ const width=Math.ceil(Math.max(...sectors.map(s=>s.x+s.width/2))-left+35),height=Math.ceil(Math.max(...sectors.map(s=>s.y+s.height/2))-top+35);
+ for(const sector of sectors){
+  sector.x-=left;sector.y-=top;sector.left=sector.x-sector.width/2;sector.top=sector.y-sector.height/2;
+  for(const block of sector.blocks){
+   const dx=sector.left+12+block.x,dy=sector.top+block.y;
+   block.label={x:dx+12,y:dy};
+   for(const [id,p] of block.layout.positions)positions.set(id,{...p,x:p.x+dx,y:p.y+dy,sector:sector.id,block});
+  }
+ }
+ return {positions,hubs,bands,lanes,columns,sectors,width,height,origin:{x:-left,y:-top},cardW,cardH,pad:26};
 }
 let graph=layout(),view={x:0,y:0,scale:1},scheduled=0,needsFit=true;
 const MIN=.48,MAX=1.75;
@@ -116,7 +187,7 @@ function bounds(){
 function apply(){
  scheduled=0;world.style.transform='translate3d('+view.x+'px,'+view.y+'px,0) scale('+view.scale+')';
  $('#zoom').textContent=Math.round(view.scale*100)+'%';positionTooltip();
- $('#minus').disabled=selected==='overview'||view.scale<=MIN+.001;$('#plus').disabled=selected==='overview'||view.scale>=MAX-.001;
+ $('#minus').disabled=view.scale<=minimumZoom()+.001;$('#plus').disabled=view.scale>=MAX-.001;
 }
 function update(){bounds();if(!scheduled)scheduled=requestAnimationFrame(apply)}
 function focusPoint(p){if(!p)return;const c=center();view.x=c.x-p.x*view.scale;view.y=c.y-p.y*view.scale;update()}
@@ -132,8 +203,9 @@ function fit(){
   view.x=mobile?Math.min(12,w/2-graph.origin.x):12;view.y=12;update()}
  needsFit=false;
 }
+function minimumZoom(){return selected==='overview'?Math.min(MIN,viewport.clientWidth/graph.width,Math.max(1,viewport.clientHeight-58)/graph.height):MIN}
 function zoomTo(value,from,to=from){
- if(selected==='overview')return; const next=clamp(value,MIN,MAX),ratio=next/view.scale;
+ const next=clamp(value,minimumZoom(),MAX),ratio=next/view.scale;
  view.x=to.x-(from.x-view.x)*ratio;view.y=to.y-(from.y-view.y)*ratio;view.scale=next;update();
 }
 function center(){return{x:viewport.clientWidth/2,y:(viewport.clientHeight-48)/2}}
@@ -185,11 +257,6 @@ function renderSkillNavigation(){
  }
  jump.value=activeSkill;
 }
-function renderKey(){
- const key=$('#difficultyKey');key.hidden=selected==='overview'||listMode;key.replaceChildren();
- const label=document.createElement('span');label.textContent='Key';key.append(label);
- for(const tier of tierOrder){const chip=document.createElement('span');chip.className='tierKey';chip.textContent=tier;chip.title=tier==='L'?'Legendary':'Tier '+tier;chip.style.setProperty('--tier',ucCatalogue.tiers[tier].color);key.append(chip)}
-}
 function render(){
  hideTooltip();graph=layout();world.style.width=graph.width+'px';world.style.height=graph.height+'px';wires.setAttribute('viewBox','0 0 '+graph.width+' '+graph.height);wires.replaceChildren();nodesEl.replaceChildren();
  const total=totals(),domain=selected==='overview'?total:summary(selected);
@@ -198,33 +265,42 @@ function render(){
  $('#domainTitle').textContent=selected==='overview'?'Achievement Atlas':activeSkill||domInfo(selected).label;
  $('#domainCount').textContent=shown.n+' / '+shown.total+' earned';
  $('.domainProgress').setAttribute('aria-valuenow',Math.floor(shown.n/Math.max(1,shown.total)*100));$('.domainProgress i').style.width=(shown.n/Math.max(1,shown.total)*100)+'%';
- renderSkillNavigation();renderKey();
+ renderSkillNavigation();$('#fit small').textContent=selected==='overview'?'Fit':'Start';
  if(selected==='overview'){
-  for(const n of overviewItems()){
-   const p=graph.positions.get(n.id);
-   const b=document.createElement('button');b.type='button';b.className='node constellation '+(n.id==='convergence'?'core':'');b.dataset.domain=n.id;b.innerHTML=pixelIcon(n.symbol,n.color)+'<span></span>';b.querySelector('span').textContent=n.label;const info=summary(n.id);const c=document.createElement('small');c.className='overviewCount';c.textContent=info.n+' / '+info.total+' earned';b.append(c);b.onclick=()=>select(n.id);placed(b,p);
+  // Labels sit above each sector and skill block; domain navigation remains
+  // available in the left/top tabs. Only real progression links join cards.
+  for(const sector of graph.sectors){
+   const label=panel('uc-sector-title',{left:sector.x+'px',top:sector.top+'px'},sector.name);label.dataset.sector=sector.id;
+   for(const block of sector.blocks)if(block.skill)panel('uc-overview-skill',{left:block.label.x+'px',top:block.label.y+'px'},block.skill);
+  }
+  // An ordinary orthogonal family-tree backbone joins the core to the seven
+  // domain branches. These are navigation structure, not achievement prerequisites.
+  const core=graph.sectors.find(s=>s.id==='convergence');
+  for(const sector of graph.sectors.filter(s=>s!==core)){
+   const dx=sector.x-core.x,dy=sector.y-core.y,vertical=Math.abs(dy)>Math.abs(dx);
+   const a=vertical?{x:core.x,y:core.y+Math.sign(dy)*core.height/2}:{x:core.x+Math.sign(dx)*core.width/2,y:core.y};
+   const b=vertical?{x:sector.x,y:sector.y-Math.sign(dy)*sector.height/2}:{x:sector.x-Math.sign(dx)*sector.width/2,y:sector.y};
+   const path=document.createElementNS(ns,'path'),mid=vertical?(a.y+b.y)/2:(a.x+b.x)/2;
+   path.setAttribute('d',vertical?`M${a.x} ${a.y} V${mid} H${b.x} V${b.y}`:`M${a.x} ${a.y} H${mid} V${b.y} H${b.x}`);path.setAttribute('class','uc-edge normal');wires.append(path)
   }
  }else{
-  const d=domInfo(selected);
-  // Branch labels remain free of large enclosing rectangles and tier columns.
   for(const band of graph.bands){
    if(activeSkill)continue;
-   const info=data().filter(n=>n.skill===band.skill&&n.kind!=='final'),earned=info.filter(n=>progress(selected,n).complete).length;
+   const info=data().filter(n=>n.skill===band.skill&&n.kind!=='final'),earned=info.filter(n=>progress(n.domain,n).complete).length;
    panel('uc-skill-title',{left:graph.pad+'px',top:(band.top+4)+'px'},band.skill+' · '+earned+'/'+info.length);
   }
-  for(const lane of graph.lanes){
-   panel('uc-lane-label',{left:graph.pad+'px',top:(lane.top+10)+'px'},lane.discipline);
-  }
+  for(const lane of graph.lanes)panel('uc-lane-label',{left:graph.pad+'px',top:(lane.top+10)+'px'},lane.discipline);
+ }
   const linkSet=new Set();
   for(const n of data()){
    const p=graph.positions.get(n.id);if(!p)continue;
    for(const id of n.links){
-    const target=graph.positions.get(id);if(!target||target.lane.skill!==p.lane.skill)continue;
-    const key=[id,n.id].sort().join(':');if(linkSet.has(key))continue;linkSet.add(key);edge(target,p,target.lane!==p.lane||n.kind==='convergence'?'converge':'normal');
+    const target=graph.positions.get(id);if(!target||target.lane.skill!==p.lane.skill||target.sector!==p.sector)continue;
+    const key=[id,n.id].sort().join(':');if(linkSet.has(key))continue;linkSet.add(key);edge(target,p);
    }
-   const b=document.createElement('button');b.type='button';b.className='node '+status(n)+' '+mode+(n.kind==='convergence'?' convergent':'')+(n.kind==='final'?' ultimate':'');b.dataset.id=n.id;b.style.setProperty('--tier',n.color);
-   const done=progress(selected,n).complete,name=visibleName(n,done);
-   b.dataset.frame=frameType(n);b.dataset.tier=n.tier;
+   const b=document.createElement('button');b.type='button';b.className='node '+status(n)+' '+mode+(n.kind==='convergence'?' convergent':'')+(n.kind==='final'?' ultimate':'');b.dataset.id=n.id;
+   const done=progress(n.domain,n).complete,name=visibleName(n,done);
+   b.dataset.frame=frameType(n);b.dataset.domain=n.domain;
    b.setAttribute('aria-label',name+', '+(n.tier==='L'?'Legendary':'Tier '+n.tier)+(done?', earned':''));
    if(mode==='compact'){b.innerHTML=frameFor(n,done)}else fillCard(b,n,done);
    if(mode==='expanded'){b.classList.add('ucCardFace');b.style.height=p.h+'px'}
@@ -234,12 +310,11 @@ function render(){
    b.addEventListener('blur',hideTooltip);
    b.onclick=()=>{hideTooltip();playClick();show(n.id)};placed(b,p);
   }
- }
  renderList();if(needsFit)fit();else update();
 }
 function tabs(){
  tablist.replaceChildren();
- for(const cat of [{id:'overview',name:'Overview',symbol:'star'},...ucAllCategories]){
+ for(const cat of [{id:'overview',name:'Overview',symbol:'star'},...navigationCategories()]){
   const b=document.createElement('button');b.type='button';b.dataset.domain=cat.id;b.id='tab-'+cat.id;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');b.innerHTML=pixelIcon(cat.id==='convergence'?'cube':cat.symbol,'#ddd')+'<span></span>';b.querySelector('span').textContent=cat.name;b.setAttribute('aria-label',cat.name);b.title=cat.name;b.onclick=()=>select(cat.id);tablist.append(b)
  }updateTabs()
 }
@@ -247,11 +322,12 @@ function updateTabs(){for(const b of tablist.querySelectorAll('button')){b.setAt
  const active=$('#tab-'+selected);if(active){const r=active.getBoundingClientRect(),t=tablist.getBoundingClientRect();if(r.left<t.left)tablist.scrollLeft-=t.left-r.left+6;if(r.right>t.right)tablist.scrollLeft+=r.right-t.right+6}}
 
 function select(id){
+ if(id==='convergence')id='overview';
  if(id!=='overview'&&!Object.hasOwn(trees,id))return;
  if(dlg.open)dlg.close();current=null;selected=id;activeSkill='';query='';$('#findAchievement').value='';setSearch(false);closeOptions();needsFit=true;switchView(false);updateTabs();render()
 }
 tablist.addEventListener('keydown',e=>{
- const cats=[{id:'overview'},...ucAllCategories],current=cats.findIndex(d=>d.id===selected);
+ const cats=[{id:'overview'},...navigationCategories()],current=cats.findIndex(d=>d.id===selected);
  let next;
  if(e.key==='ArrowRight'||e.key==='ArrowDown')next=(current+1)%cats.length;
  else if(e.key==='ArrowLeft'||e.key==='ArrowUp')next=(current+cats.length-1)%cats.length;
@@ -265,13 +341,13 @@ function renderList(){
  const all=(selected==='overview'?Object.values(trees).flat():data()).filter(n=>!query||[n.hidden&&!progress(n.domain,n).complete?'Hidden achievement':n.name,n.skill,n.discipline,n.domain].join(' ').toLowerCase().includes(query));
  for(const n of all){
   const done=progress(n.domain,n).complete,b=document.createElement('button');b.className='listItem ucCardFace '+(done?'done':'ready');b.type='button';b.dataset.frame=frameType(n);fillCard(b,n,done);b.setAttribute('aria-label',visibleName(n,done)+', '+(n.tier==='L'?'Legendary':'Tier '+n.tier)+(done?', earned':''));
-  b.onclick=()=>{if(n.domain!==selected)select(n.domain);show(n.id)};list.append(b)
+  b.onclick=()=>{if(selected!=='overview'&&n.domain!==selected)select(n.domain);show(n.id)};list.append(b)
  }
 }
 function switchView(list){
  hideTooltip();listMode=list;$('#viewLabel').textContent=list?'Catalogue':mode==='expanded'?'Expanded':'Compact';$('#milestoneList').hidden=!list;viewport.hidden=list;$('#controls').hidden=list;
  $('#treeView').setAttribute('aria-pressed',String(!list&&mode==='compact'));$('#expandedView').setAttribute('aria-pressed',String(!list&&mode==='expanded'));$('#listView').setAttribute('aria-pressed',String(list));
- renderKey();if(list)renderList();else update()
+ if(list)renderList();else update()
 }
 function modeTo(m){const previous=mode;mode=m;try{localStorage.setItem('uc-tree-view-v2',m)}catch{}switchView(false);if(previous!==m){needsFit=true;render()}}
 const options=$('#viewOptions'),searchPanel=$('#searchPanel'),searchToggle=$('#searchToggle');
@@ -293,11 +369,11 @@ $('#skillJump').onchange=e=>selectSkill(e.target.value);
 let saveTimer;
 function notifySave(){const el=$('#save');el.textContent='Progress saved';el.classList.add('visible');clearTimeout(saveTimer);saveTimer=setTimeout(()=>{el.classList.remove('visible');el.textContent=''},2600)}
 function saveState(n,value){
- if(!achievementProgress.set(selected,n,value)){$('#trackingInfo').textContent='Storage unavailable. No changes saved.';return}
+ if(!achievementProgress.set(n.domain,n,value)){$('#trackingInfo').textContent='Storage unavailable. No changes saved.';return}
  render();show(n.id);notifySave();try{parent.updateProfile?.()}catch{}
 }
 function show(id){
- const n=byId(id);if(!n)return;current=id;const result=progress(selected,n),done=result.complete;
+ const n=byId(id);if(!n)return;current=id;const result=progress(n.domain,n),done=result.complete;
  $('#milestoneBody').hidden=false;$('#guideBody').hidden=true;
  $('#detailIcon').className=done?'done':'ready';$('#detailIcon').innerHTML=frameFor(n,done);
  $('#status').textContent=done?'Achievement earned':n.kind==='final'?'Ultimate title':n.kind==='convergence'?'Convergence achievement':'Achievement';$('#status').className=done?'done':'ready';
@@ -320,7 +396,7 @@ function show(id){
   b.textContent=prefix?prefix+' · '+displayName:displayName;
   b.setAttribute('aria-label','Open '+b.textContent);
   b.onclick=()=>{
-   if(target.domain!==selected)select(target.domain);
+   if(selected!=='overview'&&target.domain!==selected)select(target.domain);
    else if(activeSkill&&target.skill!==activeSkill)selectSkill(target.skill);
    focusPoint(graph.positions.get(target.id));show(target.id)
   };
@@ -330,7 +406,7 @@ function show(id){
  $('#trackingInfo').textContent=n.kind==='final'?'Automatically earned when all '+totals().total+' counted achievements are completed.':'Self-tracked completion; submit evidence separately for verification.';$('#completionDate').textContent=result.date?'Earned '+result.date:'';
  $('#allTiers').hidden=true;$('#counterForm').hidden=true;
  const action=$('#action');action.hidden=n.kind==='final';action.textContent=done?'Undo completion':'Mark complete';action.onclick=()=>saveState(n,Number(!done));
- const link=$('#guideBtn');link.href='index.html#handbook/'+selected+'/'+n.id;link.onclick=e=>{if(parent.openHandbook&&!e.ctrlKey&&!e.metaKey){e.preventDefault();parent.openHandbook(selected,n.id)}};
+ const link=$('#guideBtn');link.href='index.html#handbook/'+n.domain+'/'+n.id;link.onclick=e=>{if(parent.openHandbook&&!e.ctrlKey&&!e.metaKey){e.preventDefault();parent.openHandbook(n.domain,n.id)}};
  if(!dlg.open){if(matchMedia('(min-width:1000px)').matches)dlg.show();else dlg.showModal();dlg.scrollTop=0}
 }
 $('#close').onclick=()=>dlg.close();
@@ -407,13 +483,13 @@ nodesEl.addEventListener('focusin',e=>{
  if(r.bottom>maxY)view.y-=r.bottom-maxY;
  update();
 });
-$('#plus').onclick=()=>zoomTo(view.scale*1.25,center());
+$('#plus').onclick=()=>zoomTo(view.scale*(selected==='overview'&&view.scale<.4?1.6:1.25),center());
 $('#minus').onclick=()=>zoomTo(view.scale/1.25,center());
 $('#fit').onclick=fit;
 let previousSize='';
 const observer=new ResizeObserver(()=>{
  const size=viewport.clientWidth+'x'+viewport.clientHeight;
- if(size!==previousSize){previousSize=size;if(selected==='overview'){const isMobile=viewport.clientWidth<600,wasMobile=graph.width<500;if(isMobile!==wasMobile){needsFit=true;render();return}}if(needsFit||selected==='overview')fit();else update()}
+ if(size!==previousSize){previousSize=size;if(needsFit)fit();else update()}
 });
 observer.observe(viewport);
 
@@ -445,7 +521,7 @@ const desktopTabs=matchMedia('(min-width:1000px)');
 function orientTabs(){tablist.setAttribute('aria-orientation',desktopTabs.matches?'vertical':'horizontal')}
 desktopTabs.addEventListener('change',orientTabs);orientTabs();
 tabs();label();render();switchView(false);
-document.fonts?.ready.then(()=>{if(mode==='expanded'&&selected!=='overview'){needsFit=true;render()}});
+document.fonts?.ready.then(()=>{if(mode==='expanded'){needsFit=true;render()}});
 window.addEventListener('achievementcatalog',()=>{loadProgress();render();if(dlg.open&&current!==null){if(byId(current))show(current);else dlg.close()}});
 achievementCatalog.refresh();
 

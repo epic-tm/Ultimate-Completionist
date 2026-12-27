@@ -3,7 +3,7 @@
 #domains{grid-template-columns:repeat(9,minmax(0,1fr))}
 #domains button{min-width:0;font-size:clamp(11px,1vw,17px)}
 #domains button .ucItemSprite{width:24px;height:24px;flex:none}
-#skillBar{display:flex;align-items:center;gap:8px;padding:8px;background:#1a1a1d;border-bottom:1px solid #444;font:14px J,system-ui}
+#skillBar{display:flex;align-items:center;gap:8px;padding:8px;background:#1a1a1d;border-bottom:1px solid #444;font:14px J,monospace}
 #skillBar input,#skillBar select{min-width:0;background:#111;color:#ddd;border:1px solid #777;padding:7px;font:inherit}
 #skillBar input{flex:1}
 #skillBar a{color:#d8d8d8;white-space:nowrap;margin-left:auto}
@@ -15,8 +15,7 @@
 .node.ultimate{outline:2px solid #cba96a}
 .uc-edge{stroke:#888;stroke-width:2;fill:none;stroke-opacity:.75}
 .uc-edge.branch{stroke:#777;stroke-width:2}
-.uc-edge.converge{stroke:#d9bd80;stroke-width:2.5;stroke-dasharray:6 5}
-.uc-root,.uc-skill{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;background:#242428;border:1px solid #777;padding:6px 9px;font:12px J,system-ui;color:white;text-shadow:1px 1px #000;z-index:1}
+.uc-root,.uc-skill{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;background:#242428;border:1px solid #777;padding:6px 9px;font:12px J,monospace;color:white;text-shadow:1px 1px #000;z-index:1}
 .uc-root{display:flex;flex-direction:column;align-items:center;border:2px solid #aaa;padding:8px}
 .uc-root img{width:36px;height:36px}
 #detailIcon .ucItemSprite{width:48px;height:48px}
@@ -37,34 +36,33 @@
 #skillBar select{min-height:36px;max-width:210px}
 #skillBar input{min-height:36px}
 #skillBar a{color:#c6c6c8}
-#viewport #world{font-family:J,system-ui}
+#viewport #world{font-family:J,monospace}
 .uc-column,.uc-skill-title,.uc-lane-label,.uc-band,.uc-lane-rule{position:absolute;pointer-events:none}
-.uc-column{transform:translate(-50%,-50%);background:#33363a;border:2px solid #090b0e;border-bottom:3px solid var(--tier);padding:7px 12px;color:var(--tier);font:14px J,system-ui;white-space:nowrap;box-shadow:inset 1px 1px #ffffff25,0 3px #0007}
+.uc-column{transform:translate(-50%,-50%);background:#33363a;border:2px solid #090b0e;border-bottom:3px solid var(--tier);padding:7px 12px;color:var(--tier);font:14px J,monospace;white-space:nowrap;box-shadow:inset 1px 1px #ffffff25,0 3px #0007}
 .uc-band{border:2px solid #50545a;border-top-color:#777a7d;border-left-color:#777a7d;box-shadow:inset 0 0 0 1px #111,3px 4px #0007}
-.uc-skill-title{font:18px J,system-ui;color:#eee;background:#26292d;border:1px solid #64696f;box-shadow:inset 2px 2px #ffffff20,inset -2px -2px #141619;padding:5px 9px;white-space:nowrap;z-index:1}
+.uc-skill-title{font:18px J,monospace;color:#eee;background:#26292d;border:1px solid #64696f;box-shadow:inset 2px 2px #ffffff20,inset -2px -2px #141619;padding:5px 9px;white-space:nowrap;z-index:1}
 .uc-lane-rule{border-top:1px dashed #73767b66}
-.uc-lane-label{transform:translateY(-50%);font:14px/1.25 J,system-ui;color:#ccd0d1;background:#202327;border:1px solid #4a4e53;border-left:3px solid #aeb3b7;box-shadow:inset 1px 1px #ffffff14;padding:8px;white-space:normal;overflow-wrap:anywhere;z-index:2}
+.uc-lane-label{transform:translateY(-50%);font:14px/1.25 J,monospace;color:#ccd0d1;background:#202327;border:1px solid #4a4e53;border-left:3px solid #aeb3b7;box-shadow:inset 1px 1px #ffffff14;padding:8px;white-space:normal;overflow-wrap:anywhere;z-index:2}
 .uc-edge{stroke:#b7b9ba;stroke-width:2.5;stroke-opacity:.75;stroke-linecap:square;stroke-linejoin:round}
-.uc-edge.converge{stroke:#e9c379}
-.nodeTier{position:absolute;right:4px;top:3px;font:10px/1 J,system-ui;color:var(--tier);background:#15171a;padding:3px 4px;pointer-events:none}
+.nodeTier{position:absolute;right:4px;top:3px;font:10px/1 J,monospace;color:var(--tier);background:#15171a;padding:3px 4px;pointer-events:none}
 .node.done{background:#423316;border-color:#f8cb68;box-shadow:inset 2px 2px #ffdc7f60,inset -3px -3px #251800,0 3px #030404}
-.node .secretIcon{font:28px/1 J,system-ui;color:#bac0c7;font-style:normal}
+.node .secretIcon{font:28px/1 J,monospace;color:#bac0c7;font-style:normal}
 .node.ultimate{outline:2px solid #cba96a;outline-offset:3px}
 .node.constellation{width:150px;height:100px;background:#30343a;border:2px solid #9fa4ac;box-shadow:inset 3px 3px #ffffff22,inset -4px -4px #13171b,0 4px #050608;gap:3px;z-index:3}
 .node.constellation .ucItemSprite{width:36px;height:36px}
-.node.constellation span{font:14px/1.15 J,system-ui;color:#f3f4f4}
-.node.constellation .overviewCount{font:11px/1.1 J,system-ui;color:#aeb3be}
+.node.constellation span{font:14px/1.15 J,monospace;color:#f3f4f4}
+.node.constellation .overviewCount{font:11px/1.1 J,monospace;color:#aeb3be}
 .node.constellation.core{background:#40351e;border-color:#e0bb68}
 #controls{background:#17191bd4;padding:3px;border:1px solid #7778}
 #controls button{min-height:42px;min-width:42px}
-#detail .detailSection p{font:15px/1.55 system-ui;text-shadow:none;color:#eceeef}
-#detail small{font-family:system-ui;text-shadow:none}
+#detail .detailSection p{font:17px/1.45 J,monospace;text-shadow:none;color:#eceeef}
+#detail small{font-family:J,monospace;text-shadow:none}
 #detail .detailHeading h2{line-height:1.2}
 #detail .detailSection h3{margin-top:8px}
 .uc-related{max-width:100%;overflow-wrap:anywhere}
 @media(min-width:851px) and (max-width:1150px){#domains button{font-size:12px;flex-direction:column;gap:2px}}
 @media(max-width:850px){#skillBar select{max-width:170px}#domains button{min-width:100px}}
-@media(max-width:430px){#domainHeader .viewSwitch button{min-height:42px}.node.constellation{width:144px;height:100px}#skillBar select{max-width:142px}.viewSwitch{margin-left:0}#detail .detailSection p{font-size:14px}}
+@media(max-width:430px){#domainHeader .viewSwitch button{min-height:42px}.node.constellation{width:144px;height:100px}#skillBar select{max-width:142px}.viewSwitch{margin-left:0}#detail .detailSection p{font-size:16px}}
 
 
 /* Uploaded frame artwork is rendered directly at its native 52x52 dimensions.
@@ -75,7 +73,6 @@
  image-rendering:pixelated;
 }
 .ucFrame.challenge{background-image:url('ui-frames/challenge.png')}
-.ucFrame.goal::before{content:'';position:absolute;top:3px;right:3px;width:7px;height:7px;background:#67d8c3;border:2px solid #223c3a;z-index:2}
 .ucFrame.earned{background-image:url('ui-frames/standard-earned.png')}
 .ucFrame.challenge.earned{background-image:url('ui-frames/challenge-earned.png')}
 .ucFrame .ucItemSprite,.ucFrame .secretIcon{width:32px!important;height:32px!important;image-rendering:pixelated;filter:none!important;grid-area:1/1;align-self:center;justify-self:center;line-height:32px;text-align:center}
@@ -216,14 +213,10 @@ main#panel{margin:0 max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-ins
 #skillButtons button:focus-visible{outline:2px solid #fff;outline-offset:1px}
 #treeToolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 #skillJump{min-width:0;max-width:100%;height:44px;background:#555559;border:2px solid #292929;color:#fff;padding:6px;font:14px J,monospace}
-#skillJump[hidden],#difficultyKey[hidden],#sidebarSkills[hidden]{display:none}
-#difficultyKey{display:flex;align-items:center;gap:4px;color:#444;font:12px J,monospace;white-space:nowrap}
-.tierKey{display:grid;place-items:center;min-width:24px;height:24px;padding:0 3px;background:var(--tier);color:#171717;border:2px solid #333;box-shadow:inset 1px 1px #fff7;font:14px J,monospace;text-shadow:none}
+#skillJump[hidden],#sidebarSkills[hidden]{display:none}
 .domainProgress{max-width:none}
 .uc-skill-title{font:19px J,monospace;background:transparent;border:0;box-shadow:none;padding:2px 0;color:#e8e8e8}
 .uc-lane-label{width:auto;max-width:260px;padding:4px 8px;border:1px solid #6c6c70;background:#202023;font:13px J,monospace;box-shadow:none}
-.node.compact[data-tier]::after{content:'';display:block;position:absolute;left:calc(50% - 7px);right:auto;bottom:-6px;width:14px;height:3px;background:var(--tier);border:0;box-shadow:none}
-.uc-edge.converge{stroke:#c7ae70;stroke-opacity:.55;stroke-width:1.5;stroke-dasharray:6 4}
 #detail .detailHeading{padding-right:48px}
 #detail #close.detailClose{position:absolute;top:8px;right:8px;width:44px;min-width:44px;min-height:44px;padding:4px;font:26px/1 J,monospace;z-index:2}
 @media(min-width:1000px){
@@ -254,9 +247,23 @@ main#panel{margin:0 max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-ins
  #domainHeader .domainProgress{grid-row:2;grid-column:1/-1;max-width:none}
  #viewOptions{grid-row:1;grid-column:2}
  #treeToolbar{grid-row:3;grid-column:1/-1}
- #skillJump{flex:1;min-width:110px;max-width:55%}
- #difficultyKey{gap:3px}
- .tierKey{min-width:20px;height:22px;padding:0 2px;font-size:12px}
+ #skillJump{flex:1;min-width:110px;max-width:100%}
  dialog#detail[open]{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:82dvh;padding:18px 16px max(16px,env(safe-area-inset-bottom));border-top:3px solid #929292;background:#252528}
 }
-@media(max-width:350px){#difficultyKey>span:first-child{display:none}#skillJump{min-width:90px}}
+/* Final typography: local UC pixel font throughout. The original font is
+   retained rather than bundling an unlicensed Minecraft Ten font. */
+body,button,input,select,dialog{font-family:J,monospace}
+.atlasHeader h1,#domainTitle,#sidebarDomain,.ucCardFace .nodeName,#detail h2,.uc-sector-title{font-family:J,monospace;font-weight:700}
+.atlasHeader h1{letter-spacing:1.5px;text-shadow:1px 2px #999}
+#detail .detailSection p,#detail small{font-family:J,monospace;color:#e3e3e3;text-shadow:1px 1px #111}
+#detail small{line-height:1.45}
+#detail .detailSection p{font-size:17px;line-height:1.45}
+#detail .detailHeading #difficulty{color:#bbb}
+#detail #prerequisite{color:#ffdb91}
+#detail .detailSection h3{font-weight:400}
+.uc-sector-title,.uc-overview-skill{position:absolute;pointer-events:none;white-space:nowrap;color:#e8e8e8;text-shadow:1px 2px #000;background:#202023;border:1px solid #6c6c70;padding:4px 8px;z-index:2}
+.uc-sector-title{transform:translateX(-50%);font-size:25px;border:2px solid #8a8a8a;padding:5px 12px}
+.uc-sector-title[data-sector=convergence]{color:#ffdf86;border-color:#ac8b4b}
+.uc-overview-skill{font:15px/1.2 J,monospace}
+#treeToolbar:has(#skillJump[hidden]){display:none}
+@media(max-width:600px){.atlasHeader h1{letter-spacing:.5px}#detail .detailSection p{font-size:16px}}

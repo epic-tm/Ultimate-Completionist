@@ -7,7 +7,7 @@ const start=js.indexOf('const tierOrder='),end=js.indexOf('let graph=layout()',s
 assert(start>=0&&end>start,'Atlas layout implementation available');
 const layoutCode=js.slice(start,end);
 function calc(selected,mode,width,items){
- const context={selected,mode,viewport:{clientWidth:width},domInfo:id=>catalogue.domains.find(d=>d.id===id),data:()=>items??catalogue.achievements.filter(n=>n.domain===selected),ucAllCategories:catalogue.domains.map(d=>({...d,name:d.label}))};
+ const context={selected,mode,viewport:{clientWidth:width},domInfo:id=>catalogue.domains.find(d=>d.id===id),data:()=>items??catalogue.achievements.filter(n=>selected==='overview'||n.domain===selected),ucAllCategories:catalogue.domains.map(d=>({...d,name:d.label}))};
  vm.createContext(context);
  return vm.runInContext(layoutCode+'\nlayout()',context);
 }
@@ -34,8 +34,18 @@ for(const d of catalogue.domains)for(const mode of ['compact','expanded'])for(co
  }
  const expectedW=mode==='compact'?52:336;assert.equal(l.cardW,expectedW);assert.equal(l.cardH,mode==='compact'?52:80);
 }
-for(const width of [390,1440]){
- const r=calc('overview','compact',width);assert.equal(r.positions.size,catalogue.domains.length);
- const points=[...r.positions.values()];assert.equal(new Set(points.map(p=>p.x)).size,width<600?2:4);
+for(const width of [390,1440])for(const mode of ['compact','expanded']){
+ const r=calc('overview',mode,width),nodes=catalogue.achievements;
+ assert.equal(r.positions.size,nodes.length);assert.equal(r.sectors.length,8);
+ const core=r.sectors.find(s=>s.id==='convergence');
+ assert.equal(core.x,r.origin.x);assert.equal(core.y,r.origin.y);
+ const pts=[...r.positions.values()];
+ for(let i=0;i<pts.length;i++){
+  const p=pts[i];assert(p.x-r.cardW/2>=0&&p.x+r.cardW/2<=r.width&&p.y-p.h/2>=0&&p.y+p.h/2<=r.height);
+  for(let j=i+1;j<pts.length;j++){const q=pts[j];assert(Math.abs(p.x-q.x)>=r.cardW||Math.abs(p.y-q.y)>=(p.h+q.h)/2,'Overview cards do not overlap')}
+ }
+ for(const n of nodes)assert.equal(r.positions.get(n.id).sector,n.domain);
+ for(const a of r.sectors)for(const b of r.sectors)if(a!==b)assert(Math.abs(a.x-b.x)>=(a.width+b.width)/2||Math.abs(a.y-b.y)>=(a.height+b.height)/2,'Separate sectors');
+ console.log('Overview',mode,width,r.width,r.height);
 }
-console.log('PASS:',tested,'domain/mode/viewport layouts, progression link and skill grouping, no node overlaps, expanded synthetic catalogue sizing, responsive overview');
+console.log('PASS:',tested,'domain/mode/viewport layouts + four full atlas layouts, no overlaps, expandable catalogue');

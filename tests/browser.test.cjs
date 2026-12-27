@@ -33,7 +33,7 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   await f.locator('#viewToggle').click();assert.equal(await f.locator('#sound').isVisible(),true);assert.equal(await f.locator('#skillJump').isVisible(),viewport.width<1000);await page.screenshot({path:'test-options-'+viewport.width+'.png'});await f.locator('#viewToggle').press('Escape');assert.equal(await f.locator('#sound').isVisible(),false);
   await f.locator('#searchToggle').click();assert.equal(await f.locator('#findAchievement').isVisible(),true);await f.locator('#searchClose').click();assert.equal(await f.locator('#findAchievement').isVisible(),false);
   assert.equal(await f.locator('#sidebarSkills').isVisible(),viewport.width>=1000);
-  assert.equal(await f.locator('#difficultyKey .tierKey').count(),6);
+  assert.equal(await f.locator('#difficultyKey,.tierKey,.node[data-tier],.uc-edge.converge').count(),0);
   assert.equal(await f.locator('.uc-column').count(),0);
   if(viewport.width>=1000)await f.locator('#skillButtons button[data-skill="Endurance"]').click();
   else await f.locator('#skillJump').selectOption('Endurance');
@@ -44,6 +44,7 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   await f.locator('.node[data-id="p-run1"]').click();
   assert.equal(await f.locator('#detail').isVisible(),true);
   assert.equal(await f.locator('#milestoneTitle').innerText(),'First Steps');
+  assert.ok(await f.locator('#detail p,#detail small,#milestoneTitle,.atlasHeader h1').evaluateAll(ns=>ns.every(n=>getComputedStyle(n).fontFamily.startsWith('J,'))));
   const detail=await f.locator('#detail').boundingBox();
   const close=await f.locator('#close').boundingBox(),title=await f.locator('#milestoneTitle').boundingBox();assert.ok(close.width<=46&&title.x+title.width<=close.x+1);
   assert.ok(viewport.width>=1000?detail.x>viewport.width/2:detail.y+detail.height>=viewport.height-3);
@@ -93,13 +94,13 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   }
   await page.screenshot({path:'test-frames-'+viewport.width+'.png'});
   await f.locator('#testFrameGallery').evaluate(e=>e.remove());
-  for(const d of catalogue.domains){await f.locator('#tab-'+d.id).click();assert.equal(await f.locator('.node[data-id]').count(),d.count+(d.id==='convergence'?1:0),d.id+' all nodes');await choose(f,'expandedView');assert.equal(await f.locator('.node.expanded[data-id]').count(),d.count+(d.id==='convergence'?1:0),d.id+' expanded');const allSprites=await f.locator('.node.expanded[data-id] img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth===16&&img.naturalHeight===16&&img.offsetWidth===48&&img.offsetHeight===48)});assert.ok(allSprites,d.id+' native sprites');
+  for(const d of catalogue.domains.filter(d=>d.id!=='convergence')){await f.locator('#tab-'+d.id).click();assert.equal(await f.locator('.node[data-id]').count(),d.count+(d.id==='convergence'?1:0),d.id+' all nodes');await choose(f,'expandedView');assert.equal(await f.locator('.node.expanded[data-id]').count(),d.count+(d.id==='convergence'?1:0),d.id+' expanded');const allSprites=await f.locator('.node.expanded[data-id] img').evaluateAll(async imgs=>{await Promise.all(imgs.map(img=>img.decode()));return imgs.every(img=>img.naturalWidth===16&&img.naturalHeight===16&&img.offsetWidth===48&&img.offsetHeight===48)});assert.ok(allSprites,d.id+' native sprites');
    const fullCards=await f.locator('.node.expanded[data-id]').evaluateAll(nodes=>nodes.every(e=>{const title=e.querySelector('.nodeName'),desc=e.querySelector('.nodeDescription'),a=e.getBoundingClientRect(),b=desc.getBoundingClientRect();return e.querySelector('.ucCardIcon')&&!e.querySelector('.ucFrame')&&getComputedStyle(title).backgroundColor==='rgba(0, 0, 0, 0)'&&b.bottom<=a.bottom+1}));
    assert.ok(fullCards,d.id+' untruncated descriptions, unframed sprite, plain title');await choose(f,'treeView')}
-  await f.locator('#tab-convergence').click();await choose(f,'listView');await search(f,'Game Developer');await f.locator('.listItem').first().click();
-  await f.getByRole('button',{name:'Open Technical · Hello World'}).click();assert.equal(await f.locator('#milestoneTitle').innerText(),'Hello World');assert.equal(await f.locator('#tab-technical').getAttribute('aria-selected'),'true');await f.locator('#close').click();
-  await f.locator('#tab-convergence').click();await choose(f,'listView');await search(f,'The One Who Remained Human');await f.locator('.listItem').first().click();assert.equal(await f.locator('#milestoneTitle').innerText(),'The One Who Remained Human');assert.equal(await f.locator('#action').isVisible(),false);await f.locator('#close').click();
-  await f.locator('#tab-overview').click();assert.equal(await f.locator('.node.constellation').count(),8);assert.deepEqual(errors,[]);assert.deepEqual(productionRequests,[]);await page.screenshot({path:'test-'+viewport.width+'.png'});await page.close();
+  await f.locator('#tab-overview').click();await choose(f,'listView');await search(f,'Game Developer');await f.locator('.listItem').first().click();
+  await f.getByRole('button',{name:'Open Technical · Hello World'}).click();assert.equal(await f.locator('#milestoneTitle').innerText(),'Hello World');assert.equal(await f.locator('#tab-overview').getAttribute('aria-selected'),'true');await f.locator('#close').click();
+  await f.locator('#tab-overview').click();await choose(f,'listView');await search(f,'The One Who Remained Human');await f.locator('.listItem').first().click();assert.equal(await f.locator('#milestoneTitle').innerText(),'The One Who Remained Human');assert.equal(await f.locator('#action').isVisible(),false);await f.locator('#close').click();
+  await f.locator('#tab-overview').click();assert.equal(await f.locator('.node[data-id]').count(),catalogue.achievements.length);assert.equal(await f.locator('.uc-sector-title').count(),8);assert.equal(await f.locator('#tab-convergence').count(),0);assert.equal(await f.locator('.uc-edge.converge,.node[data-tier]').count(),0);await choose(f,'treeView');await f.locator('#fit').click();await page.waitForTimeout(100);await page.screenshot({path:'test-overview-'+viewport.width+'.png'});const oldZoom=await f.locator('#zoom').innerText();await f.locator('#plus').click();await page.waitForTimeout(100);assert.notEqual(await f.locator('#zoom').innerText(),oldZoom);await f.locator('#fit').click();assert.deepEqual(errors,[]);assert.deepEqual(productionRequests,[]);await page.screenshot({path:'test-'+viewport.width+'.png'});await page.close();
   const memberPage=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
   const memberRequests=[];memberPage.on('request',req=>{if(req.url().includes('supabase.co'))memberRequests.push(req.url())});
   await memberPage.goto('http://127.0.0.1:8765/tests/harness.html?member=1');const m=memberPage.frameLocator('iframe');
