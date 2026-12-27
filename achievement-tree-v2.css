@@ -309,3 +309,9 @@ button.uc-sector-title:focus-visible{outline:2px solid #ffe6a3;outline-offset:2p
 #detail .uc-benchmark{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;margin:9px 0;padding:7px 8px;font:16px/1.2 J,monospace;text-decoration:none;color:#eee;background:#484848;border:2px solid #111;box-shadow:inset 2px 2px #707070,inset -2px -2px #222}
 #detail .uc-benchmark:hover,#detail .uc-benchmark:focus-visible{outline:2px solid white;outline-offset:-2px;color:white}
 #detail .uc-benchmark[hidden]{display:none!important}
+
+/* Review iframe has no live gateway behind it. Use an opaque charcoal canvas
+   so transparent layers cannot inherit a browser white default. */
+html.uc-master-review,html.uc-master-review body{background:#151515}
+html.uc-master-review #stage{background:#151515}
+html.uc-master-review .secretIcon{color:#45484a;text-shadow:1px 1px #e4e4e4;font-style:normal}

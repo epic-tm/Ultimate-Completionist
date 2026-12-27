@@ -29,6 +29,10 @@ for(const size of [{width:1440,height:900},{width:390,height:844}]){
  // Games entry opens true single-player lobby; Knowledge Arena can receive article.
  await p.goto(base+'master/games/index.html?game=world');await p.locator('#server-list').waitFor({state:'attached'});await p.locator('#lobby').waitFor({state:'visible'});assert.ok((await p.locator('#lobby').innerText()).includes('World Explorer'));
  await p.goto(base+'master/games/index.html?game=knowledge&article=knowledge.geography.coordinates');await p.locator('#variant option:checked').filter({hasText:'Article recall'}).waitFor({state:'attached'});
+ // A newly linked real Strategy Arena game is discoverable via the chess guide and path.
+ await p.goto(base+'master/knowledge/index.html?mode=handbook&entry=skill.chess');await p.locator('.cover-head h2').filter({hasText:'Chess'}).waitFor();await p.getByRole('link',{name:'Strategy Arena',exact:true}).click();await p.locator('#lobby h2').filter({hasText:'Strategy Arena'}).waitFor();await p.getByRole('button',{name:'Play Strategy Arena'}).click();await p.locator('#question').waitFor();assert.ok(p.url().includes('games/strategy/index.html'));
+ await p.goto(base+'master/trails.html?path=chess');await p.getByRole('link',{name:'Open chess practice'}).click();await p.locator('#lobby h2').filter({hasText:'Strategy Arena'}).waitFor();assert.match(await p.locator('#variant option:checked').innerText(),/Mate in one/i);
+ await p.goto(base+'master/index.html');await p.getByRole('link',{name:/Back up learning records/}).click();await p.locator('h1').filter({hasText:'Learning Records'}).waitFor();
  // Verify dashboard launch routes preserve specific targets and never contact production.
  await p.goto(base+'index.html#dashboard');await p.waitForFunction(()=>typeof window.ucMasterOpen==='function');
  await p.evaluate(()=>window.ucMasterOpen('recall','lc2028:physics:acceleration'));await p.locator('.filter-note').waitFor();assert.ok(p.url().includes('topic=lc2028%3Aphysics%3Aacceleration'));

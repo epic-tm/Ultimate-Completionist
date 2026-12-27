@@ -1,4 +1,4 @@
-export const TYPES=Object.freeze({achievement:'Achievement',article:'Encyclopedia',guide:'Handbook',lesson:'Academics',game:'Minigame',path:'Learning path'});
+export const TYPES=Object.freeze({achievement:'Achievement',benchmark:'Benchmark',article:'Encyclopedia',guide:'Handbook',lesson:'Academics',practice:'Exam practice',game:'Minigame',path:'Learning path'});
 const normalize=v=>String(v||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 export const prepare=rows=>rows.filter(r=>Object.hasOwn(TYPES,r.type)).map(r=>({...r,nt:normalize(r.title),ns:normalize(r.summary),nk:normalize(r.topic+' '+r.keywords+' '+TYPES[r.type])}));
 export function search(rows,query,category='all'){

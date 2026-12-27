@@ -2,8 +2,8 @@
 (() => {
   'use strict';
   const base = new URL('../', document.currentScript.src);
-  const routes = new Set(['knowledge/index.html','knowledge/graph.html','recall/index.html','games/index.html','games/ear-lab/index.html','academics/index.html','atlas.html','trails.html','index.html']);
-  const allowedParams = new Set(['mode','entry','achievement','article','guide','game','variant','level','topic','path']);
+  const routes = new Set(['knowledge/index.html','knowledge/graph.html','recall/index.html','games/index.html','games/ear-lab/index.html','games/strategy/index.html','academics/index.html','atlas.html','trails.html','index.html']);
+  const allowedParams = new Set(['mode','entry','achievement','article','guide','game','variant','level','topic','practice','path']);
   const key = 'uc.master.resume.v1';
   function safeRoute(input) {
     try {

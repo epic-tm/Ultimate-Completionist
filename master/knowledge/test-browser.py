@@ -16,7 +16,7 @@ with sync_playwright() as p:
  errors=[]
  desktop=browser.new_page(viewport={'width':1440,'height':900},device_scale_factor=1)
  desktop.on('pageerror',lambda e: errors.append(str(e)))
- desktop.goto(base);desktop.wait_for_selector('.book-row');desktop.wait_for_function('document.fonts.status === "loaded"');assert desktop.locator('.book-row').count()==61
+ desktop.goto(base);desktop.wait_for_selector('.book-row');desktop.wait_for_function('document.fonts.status === "loaded"');assert desktop.locator('.book-row').count()==100
  desktop.screenshot(path=str(OUT/'desktop-library.png'))
  assert desktop.get_by_role('button',name='Encyclopedia').get_attribute('aria-pressed')=='true'
  desktop.locator('#search').fill('force');assert desktop.locator('.book-row').count()>=1
@@ -35,7 +35,7 @@ with sync_playwright() as p:
  desktop.goto(base+'?mode=encyclopedia&paths=1');assert desktop.locator('.path-group').count()==16
  desktop.goto(base+'?mode=encyclopedia&saved=1');assert desktop.locator('.book-row').count()==1
  assert desktop.locator('.book-row strong').inner_text()=='Forces and Newton’s laws'
- desktop.goto(base);desktop.locator('#categorySelect').count();desktop.locator('.category').filter(has_text='Mathematics').click();desktop.locator('#level').select_option('Advanced');assert desktop.locator('.book-row').count()==2
+ desktop.goto(base);desktop.locator('#categorySelect').count();desktop.locator('.category').filter(has_text='Mathematics').click();desktop.locator('#level').select_option('Advanced');assert desktop.locator('.book-row').count()==6
  assert desktop.evaluate('document.documentElement.scrollWidth <= innerWidth')
  # Verify keyboard focus and every interactive item has a perceivable label on review screen.
  desktop.locator('#search').focus();desktop.keyboard.press('Tab');assert desktop.evaluate('document.activeElement?.id')=='level'
@@ -46,17 +46,21 @@ with sync_playwright() as p:
  assert desktop.locator('.achievement-entry a[href*="physical%2Fp-row2k"]').count()==1
  desktop.goto(base+'?mode=handbook&achievement=creative%2Fc-arrange');desktop.wait_for_selector('[data-candidate-coverage="direct-core"]');assert desktop.locator('.cover-head h2').inner_text()=='Original musical arrangement and texture'
  desktop.goto(base+'?article=knowledge.mathematics.combinatorics');assert 'Advanced' in desktop.locator('.cover-head p').inner_text();desktop.screenshot(path=str(OUT/'desktop-advanced-article.png'))
+ desktop.goto(base+'?article=knowledge.mathematics.distributions');desktop.wait_for_selector('.diagram svg');assert desktop.locator('.diagram svg clipPath').count()==1;desktop.screenshot(path=str(OUT/'desktop-depth-distributions.png'));desktop.locator('.diagram').scroll_into_view_if_needed();desktop.screenshot(path=str(OUT/'desktop-depth-diagram.png'))
+ desktop.goto(base+'?article=knowledge.music.intervals');assert desktop.get_by_role('link',name='Ear Lab').get_attribute('href').endswith('game=ear');desktop.goto(base+'?guide=skill.chess');assert desktop.get_by_role('link',name='Strategy Arena').get_attribute('href').endswith('game=strategy');desktop.goto(base.replace('index.html','graph.html')+'?entry=knowledge.mathematics.inference');desktop.wait_for_selector('#pre-nodes [data-id="knowledge.mathematics.distributions"]');assert desktop.locator('#next-nodes [data-id="knowledge.mathematics.hypothesis-tests"]').count()==1;desktop.screenshot(path=str(OUT/'desktop-depth-graph.png'))
  desktop.close()
  mobile=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1,is_mobile=True,has_touch=True)
  mobile.on('pageerror',lambda e: errors.append(str(e)))
  mobile.goto(base);mobile.wait_for_selector('.book-row');mobile.wait_for_function('document.fonts.status === "loaded"');assert mobile.locator('#browser').is_visible();assert not mobile.locator('#content').is_visible();mobile.screenshot(path=str(OUT/'mobile-library.png'))
- mobile.locator('#categorySelect').select_option('physics');assert mobile.locator('.book-row').count()==6
+ mobile.locator('#categorySelect').select_option('physics');assert mobile.locator('.book-row').count()==10
  mobile.locator('.book-row').filter(has_text='Electric current, voltage and resistance').tap();assert mobile.locator('#content').is_visible();assert not mobile.locator('#browser').is_visible();assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');mobile.screenshot(path=str(OUT/'mobile-article.png'))
  mobile.get_by_role('button',name='< Books').tap();assert mobile.locator('#browser').is_visible()
  mobile.get_by_role('button',name='Handbook').tap();mobile.locator('#search').fill('juggling');mobile.locator('.book-row').filter(has_text='Juggling cascade').tap();assert mobile.locator('.cover-head h2').inner_text()=='Juggling cascade';assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');mobile.screenshot(path=str(OUT/'mobile-guide.png'))
  mobile.locator('.check-item input').first.check();mobile.reload();assert mobile.locator('.check-item input').first.is_checked()
  mobile.goto(base+'?achievement=technical%2Ft-gis');mobile.wait_for_selector('[data-candidate-coverage="direct-core"]');assert 'Reproducible GIS analysis'==mobile.locator('.cover-head h2').inner_text();assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');mobile.screenshot(path=str(OUT/'mobile-candidate-gis.png'))
  mobile.goto(base+'?article=knowledge.chemistry.titration');assert 'Advanced' in mobile.locator('.cover-head p').inner_text();assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');mobile.screenshot(path=str(OUT/'mobile-advanced-article.png'))
+ mobile.goto(base+'?article=knowledge.physics.thermodynamics');mobile.wait_for_selector('.diagram svg');assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');mobile.screenshot(path=str(OUT/'mobile-depth-thermodynamics.png'));mobile.locator('.diagram').scroll_into_view_if_needed();mobile.screenshot(path=str(OUT/'mobile-depth-diagram.png'))
+ mobile.goto(base.replace('index.html','graph.html')+'?entry=knowledge.mathematics.inference');mobile.wait_for_selector('#pre-nodes [data-id="knowledge.mathematics.distributions"]');assert mobile.evaluate('document.documentElement.scrollWidth <= innerWidth');mobile.screenshot(path=str(OUT/'mobile-depth-graph.png'))
  assert not errors,errors
  browser.close()
 http.shutdown();print('Desktop/mobile functional flows, direct links, filters, search, prerequisites, bookmarks, milestone persistence, and no overflow passed. Screenshots:',OUT)

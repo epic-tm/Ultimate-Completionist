@@ -9,7 +9,7 @@ const server=spawn('python3',['-m','http.server','8788','--bind','127.0.0.1','--
    const errors=[],external=[];page.on('pageerror',err=>errors.push(String(err)));
    await page.route('**/*',route=>{if(route.request().url().startsWith(base)||route.request().url().startsWith('data:'))return route.continue();external.push(route.request().url());return route.abort()});
    await page.goto(base+'master/');await page.evaluate(()=>document.fonts.ready);
-   assert.equal(await page.locator('.station').count(),8);assert.ok(await page.locator('.station').evaluateAll(el=>el.every(x=>x.offsetHeight>=44)));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   assert.equal(await page.locator('.station').count(),8);assert.ok(await page.getByRole('link',{name:/Back up learning records/}).isVisible());assert.ok(await page.locator('.station').evaluateAll(el=>el.every(x=>x.offsetHeight>=44)));assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    assert.deepEqual(await page.locator('.station img').evaluateAll(el=>el.map(x=>[x.naturalWidth,x.naturalHeight,getComputedStyle(x).imageRendering])),Array(8).fill([16,16,'pixelated']));
    assert.ok(await page.evaluate(()=>document.fonts.check('20px UC Text')&&document.fonts.check('20px UC Pixel')));
    await page.screenshot({path:'test-master-hub-'+size.width+'.png',fullPage:true});

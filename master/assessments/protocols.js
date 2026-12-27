@@ -63,7 +63,7 @@ const flags=(id,title,count,starter)=>define(id,'intellectual',title,{
 });
 const spoken=(id,title,count,attempts)=>define(id,'mental',title,{
  category:'Memory',kind:'protocol-only',catalogue:'Candidate',playable:false,length:count,alphabet:'digits',requiredAttempts:attempts,
- criterion:`${count} independently random decimal digits heard once at one per second; exact sequential recall ${count===30?'within three minutes':'within five minutes on each of two new independently generated sequences'}.`,
+ criterion:`${count} independently random decimal digits heard once at one per second; exact sequential recall ${count===30?'within three minutes':'strictly under five minutes on each of two new independently generated sequences'}.`,
  conditions:'Qualified independent proctor reads or plays a timing-validated one-digit-per-second recording once; no visual display, replay, notes or writing during presentation. Record source sequence, timing and submitted recall.',
  scoring:'Exact order and length; timing and no-aid requirements assessed independently.',
  limitations:'Browser speech synthesis voices, scheduling and audio latency vary. This review supplies testable sequence generation and protocol, not a calibrated auditory practice player.',

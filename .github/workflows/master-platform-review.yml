@@ -25,17 +25,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install jsonschema==4.23.0
+      - run: python -m pip install jsonschema==4.23.0 chess==1.11.2
       - run: |
           node tests/catalogue.test.cjs
           node tests/access-transition.test.cjs
           node tests/layout.test.cjs
           node tests/master-achievement.test.cjs
+          node tests/candidate-quality-review.test.cjs
           node tests/candidate-guide-map.test.mjs "$PWD/master/knowledge/content.js"
           node master/knowledge/test-content.mjs
-          node --test master/recall/tests/core.test.mjs
+          node --test master/recall/tests/core.test.mjs master/recall/tests/exchange.test.mjs
+          node --test master/records/tests/core.test.mjs
           node --test master/games/tests/engine.test.js
           node --test master/games/ear-lab/engine.test.mjs
+          python master/games/strategy/tests/verify-puzzles.py /tmp/uc-strategy-attack-oracle.json
+          STRATEGY_ATTACK_ORACLE=/tmp/uc-strategy-attack-oracle.json node --test master/games/strategy/tests/engine.test.mjs
           node master/academics/tests/learning.test.cjs
           node tests/master-profile.test.cjs
           node tests/master-trails-content.test.mjs
@@ -79,17 +83,22 @@ jobs:
           node tests/master-trails.test.cjs
           node tests/browser.test.cjs
           node tests/master-achievement.browser.cjs
+          node tests/master-search-all-achievements.cjs
+          UC_ICON_SCREENSHOT_DIR="$PWD/test-output/icon-review" node tests/master-icon-review.browser.cjs
       - name: Library, Recall and play
         run: |
           python master/knowledge/test-browser.py
           python master/knowledge/test-accessibility.py
           python master/knowledge/test-all-routes.py
           python master/recall/tests/browser_test.py
+          UC_EXCHANGE_SHOTS="$PWD/test-output/recall-exchange" python master/recall/tests/exchange_browser_test.py
+          UC_RECORDS_SCREENSHOTS="$PWD/test-output/records" AXE_SOURCE="$UC_AXE_JS" node master/records/tests/browser.cjs
           node master/games/tests/browser.cjs
           node master/games/tests/integration.cjs
           node master/games/tests/accessibility.cjs
           node master/games/tests/world-browser.cjs
           UC_EAR_SHOTS="$PWD/test-output/ear" node tests/master-ear-lab.test.cjs
+          SCREENSHOT_DIR="$PWD/test-output/strategy" AXE_CORE="$UC_AXE_JS" node master/games/strategy/tests/browser.cjs
           SCREENSHOT_DIR="$PWD/test-output/duel" node master/games/duel/tests/browser.cjs
           node tests/master-duel-launch.test.cjs
           UC_AXE_PATH="$UC_AXE_JS" UC_ASSESS_SCREENSHOTS="$PWD/test-output/assessments" node master/assessments/tests/browser.cjs
@@ -146,7 +155,11 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --no-save --ignore-scripts playwright@1.51.1 axe-core@4.14.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: npx playwright install --with-deps webkit
+      - run: python -m pip install playwright==1.51.0
       - name: WebKit desktop and iPhone-emulation smoke
         env:
           UC_WEBKIT_SHOTS: test-output/webkit
@@ -156,11 +169,26 @@ jobs:
           UC_SEARCH_BROWSER: webkit
           UC_SEARCH_SHOTS: test-output/webkit-search
         run: UC_AXE_JS="$PWD/node_modules/axe-core/axe.min.js" node tests/master-search.browser.cjs
+      - name: WebKit private learning backup under strict CSP
+        env:
+          UC_RECORDS_BROWSER: webkit
+          UC_RECORDS_NO_SCREENSHOTS: 1
+        run: node master/records/tests/browser.cjs
+      - name: WebKit grouped Recall and portable media exchange
+        env:
+          UC_ENGINE: webkit
+          UC_EXCHANGE_SHOTS: test-output/webkit-recall-exchange
+        run: UC_AXE_JS="$PWD/node_modules/axe-core/axe.min.js" python master/recall/tests/exchange_browser_test.py
       - name: WebKit genuine Ear Lab audio and interaction
         env:
           UC_EAR_BROWSER: webkit
           UC_EAR_SHOTS: test-output/webkit-ear
         run: node tests/master-ear-lab.test.cjs
+      - name: WebKit Strategy Arena actual chess play
+        env:
+          UC_STRATEGY_BROWSER: webkit
+          SCREENSHOT_DIR: test-output/webkit-strategy
+        run: AXE_CORE="$PWD/node_modules/axe-core/axe.min.js" node master/games/strategy/tests/browser.cjs
       - name: WebKit two-client server-owned duel
         env:
           UC_DUEL_BROWSER: webkit
@@ -181,3 +209,5 @@ jobs:
             test-output/webkit-duel
             test-output/webkit-assessments
             test-output/webkit-search
+            test-output/webkit-recall-exchange
+            test-output/webkit-strategy

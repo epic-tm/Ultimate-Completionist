@@ -93,6 +93,55 @@ const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
   assert.equal(await p.locator('[data-tone]:enabled').count(),0);
   await p.locator('#ac-tone-replay').scrollIntoViewIfNeeded();
   await p.screenshot({path:path.join(shots,name+'-interval-drill.png'),fullPage:false});
+  // Original multi-part sets remain entirely separate from topic progress and official questions.
+  const packs=[['maths','binomial-model','data-uncertainty'],['english','poetry','poetry-unseen'],['music','harmony','harmony-practice'],['irish','reading','reading-place']];
+  for(const [sub,topic,key] of packs){
+   await p.goto(url+'?topic='+encodeURIComponent('lc2028:'+sub+':'+topic));
+   await p.getByRole('button',{name:'Exam refs',exact:true}).click();
+   await p.locator('.ac-pack-grid').waitFor();
+   await p.locator('#ac-exam-filter').selectOption('lc2028:'+sub+':'+topic);
+   assert.ok(await p.locator('.ac-pack').count()>=1);
+   await p.locator('#ac-exam-filter').selectOption('all');
+   assert.ok(await p.locator('.ac-guidance-list details').count()>=2);
+   await p.screenshot({path:path.join(shots,name+'-practice-library-'+sub+'.png'),fullPage:false});
+   const before=await p.evaluate(()=>localStorage.getItem('uc-master-academics-v1'));
+   await p.locator('[data-pack="'+sub+':'+key+'"]').click();
+   assert.equal(new URL(p.url()).searchParams.get('practice'),sub+':'+key);
+   assert.equal(new URL(p.url()).searchParams.has('topic'),false);
+   assert.match(await p.locator('#ac-body').innerText(),/Original mixed practice/);
+   assert.equal(await p.locator('#ac-practice-feedback .ac-practice-criteria').count(),0);
+   for(let j=0;j<4;j++){
+    assert.match(await p.locator('.ac-meta').first().innerText(),new RegExp('Task '+(j+1)+' of 4'));
+    await p.locator('#ac-practice-entry').fill('An original test answer');
+    await p.getByRole('button',{name:'Reveal model and assess'}).click();
+    assert.equal(await p.locator('#ac-practice-entry').getAttribute('readonly'),'');
+    const boxes=await p.locator('.ac-practice-criteria').all();
+    await boxes[0].check();
+    if(j===0)await p.screenshot({path:path.join(shots,name+'-practice-task-'+sub+'.png'),fullPage:false});
+    await p.getByRole('button',{name:'Record criteria and continue ›'}).click();
+   }
+   assert.match(await p.locator('#ac-body').innerText(),/Practice set complete/);
+   assert.match(await p.locator('.ac-practice-result').innerText(),/^4 \/ [0-9]+ self-assessed criteria$/);
+   assert.equal(await p.evaluate(()=>localStorage.getItem('uc-master-academics-v1')),before);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   await p.getByRole('button',{name:'‹ Return to examination references'}).click();
+   await p.locator('.ac-pack-grid').waitFor();
+  }
+  await p.goto(url+'?topic='+encodeURIComponent('lc2028:maths:binomial-model')+'&practice='+encodeURIComponent('__proto__'));
+  await p.waitForSelector('h2:has-text("Binomial probability")');
+  assert.equal(new URL(p.url()).searchParams.has('practice'),false);
+  await p.getByRole('button',{name:'Exam refs',exact:true}).click();
+  const before=await p.evaluate(()=>localStorage.getItem('uc-master-academics-v1'));
+  await p.locator('[data-pack="maths:data-uncertainty"]').click();
+  await p.locator('#ac-practice-entry').fill('Never persisted raw response');
+  await p.goBack();await p.locator('.ac-pack-grid').waitFor();
+  assert.equal(new URL(p.url()).searchParams.get('topic'),'lc2028:maths:binomial-model');
+  await p.goForward();await p.locator('#ac-practice-entry').waitFor();
+  assert.equal(await p.locator('#ac-practice-entry').inputValue(),'');
+  assert.equal(await p.evaluate(()=>localStorage.getItem('uc-master-academics-v1')),before);
+  await p.getByRole('button',{name:'Lesson',exact:true}).click();
+  assert.equal(new URL(p.url()).searchParams.has('practice'),false);
+  assert.match(await p.locator('#ac-body').innerText(),/Worked example/);
   assert.deepEqual(errors,[]);
   await ctx.close();console.log(name+' browser passed');
  }

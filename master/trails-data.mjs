@@ -41,7 +41,7 @@ export const paths=[
  {id:'chess',name:'Strategic chess',tag:'Intellectual',icon:'atlas',summary:'Practise tactical recognition and independent game analysis. The platform does not simulate a chess game or award online Elo.',steps:[
  ['Diagnose','Play a normal rapid chess game on your own board or account. Note recurring tactical errors; begin with the guide.',guide('skill.chess'),'Open guide'],
  ['Learn','Understand valid reasoning and the role of deliberate practice; connect this to candidate moves.',article('knowledge.philosophy.logic'),'Read article'],
- ['Practise','Solve new tactical positions, then apply the same ideas in a real chess game outside this platform.',guide('skill.chess'),'Practice plan'],
+ ['Practise','Solve original legal tactical positions in Strategy Arena, then apply the same ideas in a real chess game outside this platform.',game('strategy','mate-in-one'),'Open chess practice'],
  ['Correct','Analyse the game without an engine first, then compare errors and improve your next decision.',article('knowledge.psychology.practice'),'Review method'],
  ['Verify','The Strategist: reach 1,000 online rapid rating on an approved platform scale; a local checklist does not count.',atlas('intellectual/i-chess1000'),'View standard'],
  ['Retain','Use the linked guide prompts and revisit unfamiliar positions without seeing solutions.',recall('skill.chess'),'Review cards']

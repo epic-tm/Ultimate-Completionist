@@ -1,9 +1,15 @@
 'use strict';
+if(ucMasterCataloguePreview)document.documentElement.classList.add('uc-master-review');
 const $=s=>document.querySelector(s);
 const viewport=$('#viewport'),world=$('#world'),nodesEl=$('#nodes'),wires=$('#connections');
 const tablist=$('#domains'),dlg=$('#detail');
 const legacyKey='uc-intellectual-v1',domainKey='uc-active-domain-v1',soundKey='uc-audio';
-let selected='overview',activeSkill='',sound=true;
+// Resolve a valid deep link before the initial layout. Opening a domain node
+// does not need to construct and discard the complete overview first.
+const deepRequest=new URLSearchParams(location.search).get('achievement');
+const [deepDomain,deepId,...deepExtra]=(deepRequest||'').split('/');
+const deepNode=!deepExtra.length&&deepId&&ucById[deepId]?.domain===deepDomain?ucById[deepId]:null;
+let selected=deepNode&&deepDomain!=='convergence'&&Object.hasOwn(trees,deepDomain)?deepDomain:'overview',activeSkill='',sound=true;
 try{sound=localStorage.getItem(soundKey)!=='off'}catch{}
 const {key:storageKey,rank,summary:rawSummary,progress:rawProgress}=achievementProgress;
 let snapshot=null;
@@ -416,7 +422,10 @@ function show(id){
  // The map draws same-lane routes only. Both incoming and outgoing
  // cross-lane/domain progression links remain explicit and directly navigable.
  const relatedIds=new Set([...(n.links||[]),...ucCatalogue.achievements.filter(a=>a.links?.includes(n.id)).map(a=>a.id)]);
- const related=[...relatedIds].map(id=>ucById[id]).filter(Boolean);
+ // Resolve actual active nodes, which carry tracking metadata. Raw catalogue
+ // records do not and would throw when checking a hidden related achievement.
+ const activeById=new Map(Object.values(trees).flat().map(item=>[item.id,item]));
+ const related=[...relatedIds].map(id=>activeById.get(id)).filter(Boolean);
  if(related.length){
   const heading=document.createElement('h3');heading.textContent='Related achievements';$('#related').append(heading);
   const local=document.createElement('small');local.textContent='Suggested progression, not prerequisites.';$('#related').append(local)
@@ -563,10 +572,7 @@ function orientTabs(){tablist.setAttribute('aria-orientation',desktopTabs.matche
 desktopTabs.addEventListener('change',orientTabs);orientTabs();
 tabs();label();render();switchView(false);
  // Read-only deep links from the learning hub, validation precedes any navigation.
- const requested=new URLSearchParams(location.search).get('achievement');
- if(requested){const [domain,id,...extra]=requested.split('/'),node=ucById[id];
-  if(!extra.length&&node&&node.domain===domain){select(domain);requestAnimationFrame(()=>{view.scale=1;focusPoint(graph.positions.get(id));show(id)})}
- }
+ if(deepNode)requestAnimationFrame(()=>{view.scale=1;focusPoint(graph.positions.get(deepId));show(deepId)});
 document.fonts?.ready.then(()=>{cardMeasureCache.clear();if(mode==='expanded'){needsFit=true;render()}});
 window.addEventListener('achievementcatalog',()=>{loadProgress();render();if(dlg.open&&current!==null){if(byId(current))show(current);else dlg.close()}});
 achievementCatalog.refresh();

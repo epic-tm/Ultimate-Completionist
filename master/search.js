@@ -1,6 +1,6 @@
 import {prepare,search,TYPES} from './search-core.mjs';
 const $=id=>document.getElementById(id),query=$('query'),category=$('category'),results=$('results'),summary=$('summary'),more=$('more');
-const icons={achievement:'atlas',article:'encyclopedia',guide:'handbook',lesson:'academics',game:'games',path:'encyclopedia'};
+const icons={achievement:'atlas',benchmark:'atlas',article:'encyclopedia',guide:'handbook',lesson:'academics',practice:'academics',game:'games',path:'encyclopedia'};
 let data=[],limit=20,ready=false;
 const create=(name,text,cls)=>{const node=document.createElement(name);if(text)node.textContent=text;if(cls)node.className=cls;return node};
 function render(){if(!ready)return;const hits=search(data,query.value,category.value);results.replaceChildren();summary.textContent=`${hits.length} ${hits.length===1?'destination':'destinations'}${hits.length?` · showing ${Math.min(hits.length,limit)}`:''}`;more.hidden=hits.length<=limit;

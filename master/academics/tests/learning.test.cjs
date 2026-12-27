@@ -67,3 +67,16 @@ for(const r of X.records){assert.ok(Object.hasOwn(X.documents,r.subject));assert
  assert.match(r.version,/2025 specification/);}
 console.log('PASS: '+X.records.length+' source-pinned Oide question references, valid lesson crosslinks and source metadata');
 console.log('PASS: '+C.lessons.length+' topics, '+Object.values(C.subjects).reduce((n,s)=>n+Object.keys(s.map).length,0)+' populated scope groups, '+M.recallCards.length+' recall cards, '+(C.lessons.length*4)+' exercise definitions, '+C.lessons.filter(l=>l.curriculumAlignment.pdfPage).length+' verified PDF page anchors, prerequisite DAG, baseline IDs, icons, parser, retention/retry gate, corruption/unsafe key, 6 pathways');
+
+const P=require('../practice-sets.js');
+assert.equal(new Set(P.sets.map(p=>p.id)).size,P.sets.length);
+for(const p of P.sets){assert.ok(C.subjects[p.subject]&&p.topicIds.length>=3&&p.items.length>=3&&p.minutes>0);
+ assert.ok(p.sourceUrl.endsWith('#page='+p.page)&&p.sourceUrl.startsWith('https://'));
+ assert.ok(p.topicIds.every(id=>ids.includes(id)&&id.startsWith('lc2028:'+p.subject+':')));
+ for(const i of p.items)assert.ok(i.prompt&&i.model&&i.criteria.length>=1);
+}
+for(const r of P.official){assert.ok(C.subjects[r.subject]&&r.level===C.subjects[r.subject].level&&r.url.endsWith('#page='+r.page)&&r.scope);
+ assert.ok(r.url.startsWith('https://'))}
+assert.equal(P.sets.reduce((n,p)=>n+p.items.length,0),48);
+assert.deepEqual([...new Set(P.sets.map(p=>p.subject))].sort(),['english','irish','maths','music']);
+console.log('PASS: '+P.sets.length+' original practice sets, '+P.sets.reduce((n,p)=>n+p.items.length,0)+' multi-part tasks, '+P.official.length+' official guidance page links; distinct scope and existing topic references');

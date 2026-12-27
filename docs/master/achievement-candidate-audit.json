@@ -64,8 +64,8 @@
       "links": [],
       "icon": "rower",
       "description": "The standard indoor rowing race distance is an independent endurance discipline.",
-      "requirement": "Complete 2,000 m continuously on a calibrated indoor rowing ergometer using controlled, safe technique.",
-      "verification": "Record a 2 km machine result with date and independent observation or continuous video. Do not prescribe a universal time standard; learn safe technique before increasing intensity.",
+      "requirement": "Complete 2,000 m in one continuous distance piece on an indoor rowing ergometer with a reliable distance monitor, using controlled safe technique.",
+      "verification": "Independent observation or an organised continuous 2,000 m result, plus dated monitor/log showing the single completed piece and total elapsed time. Interval totals do not qualify. Stop when unsafe; do not restart a failed attempt to stitch distances together. Redact athlete identifiers where appropriate.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -83,7 +83,9 @@
       },
       "sources": [
         "https://worldrowing.com/2023/02/22/how-to-get-an-indoor-rowing-record/",
-        "https://worldrowing.com/2017/05/01/why-race-2000m-the-history-behind-the-distance/"
+        "https://worldrowing.com/2017/05/01/why-race-2000m-the-history-behind-the-distance/",
+        "https://www.concept2.com/blog/using-the-online-ranking-as-a-training-tool",
+        "https://www.concept2.com/records/individual-requirements"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -101,8 +103,8 @@
       ],
       "icon": "rower",
       "description": "Intermediate rowing endurance beyond the 2 km benchmark.",
-      "requirement": "Complete 10,000 m continuously on an indoor rowing ergometer.",
-      "verification": "Save a machine-recorded distance and elapsed time. Independently validate the unbroken row; trained technique and suitable recovery are more important than racing the clock.",
+      "requirement": "Complete 10,000 m in one continuous distance piece on an indoor rowing ergometer with a reliable distance monitor, using controlled safe technique.",
+      "verification": "Independent observation or an organised continuous 10,000 m result, plus dated monitor/log showing the single completed piece and total elapsed time. Interval totals do not qualify. Stop when unsafe; do not restart a failed attempt to stitch distances together. Redact athlete identifiers where appropriate.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -120,7 +122,9 @@
       },
       "sources": [
         "https://worldrowing.com/2023/02/22/how-to-get-an-indoor-rowing-record/",
-        "https://worldrowing.com/2019/05/03/warm-weather-sees-slower-times-erg-marathon/"
+        "https://worldrowing.com/2019/05/03/warm-weather-sees-slower-times-erg-marathon/",
+        "https://www.concept2.com/blog/using-the-online-ranking-as-a-training-tool",
+        "https://www.concept2.com/records/individual-requirements"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -138,8 +142,8 @@
       ],
       "icon": "oar",
       "description": "A genuine long-distance rowing accomplishment, not another running badge.",
-      "requirement": "Complete 21,097 m continuously on an indoor rowing ergometer.",
-      "verification": "Machine log for the full distance, optionally independently verified competition result; use safe hydration and stop if unwell. A stopped attempt is not a continuous finish and may be repeated later.",
+      "requirement": "Complete 21,097 m in one continuous distance piece on an indoor rowing ergometer with a reliable distance monitor, using controlled safe technique.",
+      "verification": "Independent observation or an organised continuous 21,097 m result, plus dated monitor/log showing the single completed piece and total elapsed time. Interval totals do not qualify. Stop when unsafe; do not restart a failed attempt to stitch distances together. Redact athlete identifiers where appropriate.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -157,7 +161,9 @@
       },
       "sources": [
         "https://worldrowing.com/2023/02/22/how-to-get-an-indoor-rowing-record/",
-        "https://worldrowing.com/2019/05/03/warm-weather-sees-slower-times-erg-marathon/"
+        "https://worldrowing.com/2019/05/03/warm-weather-sees-slower-times-erg-marathon/",
+        "https://www.concept2.com/blog/using-the-online-ranking-as-a-training-tool",
+        "https://www.concept2.com/records/individual-requirements"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -177,7 +183,7 @@
       "icon": "swimmer",
       "description": "Integrates four distinct stroke techniques, transitions and sustained endurance.",
       "requirement": "Complete a legal 400 m individual medley in a supervised pool: 100 m butterfly, backstroke, breaststroke and freestyle in that order.",
-      "verification": "Obtain a competition result or qualified swim instructor observation including legal stroke, turn and finish checks. No forced breath holding or unsupervised water practice.",
+      "verification": "Official eligible 400 m IM result or qualified coach observation under a named World Aquatics rule edition. Verify each 100 m stroke, medley-specific freestyle restriction, turns and finishes. A safe pool start may be accepted for the observed path; document it. Not a competition record if the event rules were not met.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -194,7 +200,9 @@
         ]
       },
       "sources": [
-        "https://www.worldaquatics.com/news/1980866/swimming-history-and-presentation"
+        "https://www.worldaquatics.com/news/1980866/swimming-history-and-presentation",
+        "https://www.worldaquatics.com/rules/competition-regulations",
+        "https://www.worldaquatics.com/swimming/rules"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -213,7 +221,7 @@
       "icon": "headphone",
       "description": "Auditory encoding differs from reading a static digit list.",
       "requirement": "Hear 30 independently random decimal digits once at one digit per second, then recall all 30 in order without writing during presentation.",
-      "verification": "Assessor-controlled recording with unbiased random sequence, no pauses or replay, exact unaided recall within three minutes; preserve presented and submitted strings.",
+      "verification": "Independent assessor plays or reads a timing-validated unbiased random string once at one digit per second, with repetitions allowed and zero as a valid first digit. No visual transcript, notes or replay. Start the three-minute recall clock at end of presentation; accept only the complete exact sequence in order. Preserve source, response and observation privately.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -250,7 +258,7 @@
       "icon": "headphone",
       "description": "A sustained auditory-memory milestone rather than arbitrary repetition.",
       "requirement": "Hear 60 independently random decimal digits once at one per second, then recall all in order.",
-      "verification": "Same controlled protocol as Listen Closely, with two independently generated sequences; exact recall in under five minutes after each recording.",
+      "verification": "Two independent, novel unbiased 60-digit recordings, one digit per second, each once; no visual transcript, notes or replay. After each recording, reproduce all 60 digits in order in strictly less than five minutes. Preserve both source and response sequences and timing privately.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -286,7 +294,7 @@
       "icon": "pattern",
       "description": "Visual-spatial encoding and recall independent of verbal mnemonic lists.",
       "requirement": "Memorise 12 randomly generated 5×5 binary patterns for a total of two minutes and reconstruct at least 11 of them exactly, in order.",
-      "verification": "Assessor-generated patterns balanced for marked cells, shuffled order, no photographs or notes; compare reconstructed grids cell by cell. Freeze generation and scoring before publication.",
+      "verification": "Present twelve distinct assessor-generated 5×5 grids for ten seconds each with 12 or 13 marked cells per grid. No photographs, notes, replay or aids. Reconstruct in presented order; a point requires exact 25-cell match. At least 11 points. Freeze the recall-time rule independently before verified release; current workbench is self-paced practice only.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -322,7 +330,7 @@
       "icon": "abacus",
       "description": "Working arithmetic memory differs from the existing static multiplication tests.",
       "requirement": "Correctly find the final sum in 8 of 10 fresh sequences of eight signed two-digit integers, each presented one at a time every three seconds, without writing working.",
-      "verification": "Use assessor-generated sequences with at least two negatives each, one timed presentation per question, and exact answers. Repeat with new sequences if retested.",
+      "verification": "Independent assessor generates ten novel sequences of eight integers of magnitude 10–99, each containing at least two negatives; present one at a time every three seconds. No calculator, written workings or replay. Exact final integer earns one point; at least eight points. Freeze answer window before verified release (15 seconds is a proposed practice setting).",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -355,8 +363,8 @@
       ],
       "icon": "watershed",
       "description": "Deepens geography beyond political borders, flags and capitals.",
-      "requirement": "On an unseen set of 12 contour-map exercises, correctly identify drainage boundaries and downstream flow for at least 10; explain how a watershed differs from a political border.",
-      "verification": "Frozen maps with unambiguous flow directions and solutions; include varied regional contexts, and score boundary interpretation and explanations using a disclosed rubric.",
+      "requirement": "On an unseen set of 12 contour-map exercises, correctly identify surface drainage divides and downstream flow toward a specified outlet for at least 10; explain how a natural divide differs from a political border.",
+      "verification": "Supply maps with contour elevations, specified outlets, licensed access and unambiguous topography. Each exercise earns one point only if the divide and flow direction are both correct under the pre-disclosed map-marking tolerance. Explain the limitation that subsurface drainage can differ. Independently validate the answer set.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -392,7 +400,7 @@
       "icon": "burette",
       "description": "Demonstrates quantitative laboratory competence distinct from a written chemistry exam.",
       "requirement": "In a supervised educational lab, perform a suitable low-risk quantitative acid-base analysis and calculate unknown concentration within the agreed measurement uncertainty.",
-      "verification": "Qualified teacher signs off safe method, calibration, repeat concordant readings, calculations and uncertainty. Use approved chemicals and protocols only; do not perform at home without supervision.",
+      "verification": "Qualified teacher predeclares the independently known/reference concentration, concordance tolerance, acceptable uncertainty and approved safe laboratory task before assessment. Teacher observes safe conduct, calibration checks, measured readings and justified calculation with units and uncertainty; all rubric requirements must pass. Paper practice alone is insufficient.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -409,7 +417,9 @@
         ]
       },
       "sources": [
-        "https://openstax.org/books/chemistry-2e/pages/4-5-quantitative-chemical-analysis"
+        "https://openstax.org/books/chemistry-2e/pages/4-5-quantitative-chemical-analysis",
+        "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty",
+        "https://www.nist.gov/mml/csd/primary-focus-areas/chemical-metrology"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -428,7 +438,7 @@
       "icon": "lens",
       "description": "Tests physical understanding and transfer in a specific major subfield.",
       "requirement": "Correctly solve at least 8 of 10 new optics problems including ray diagrams, image formation and wave interference, and explain two real applications.",
-      "verification": "Frozen or independently authored unseen tasks, with unit, reasoning and diagram marking scheme. No access to solutions or practice-matched questions.",
+      "verification": "Use ten independently authored unseen tasks spanning ray diagrams, image formation and wave interference; freeze unit conventions, permitted aids and reasoning rubric. At least eight correct problems plus two independently satisfactory real application explanations are required. Public automatic marks alone cannot qualify.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -465,7 +475,7 @@
       "icon": "dice",
       "description": "Probability reasoning is useful outside the existing data analysis project.",
       "requirement": "Solve eight of ten unseen probability tasks spanning conditional probability, independence, combinations and expected values, including one case where intuition is misleading.",
-      "verification": "Independent problem bank and correct reasoning rubric; sample distinct problem structures rather than repeated numbers. Calculator rules frozen in advance.",
+      "verification": "Before assessment freeze calculator policy, answer format and reasoning rubric; use ten distinct unseen problem structures covering every named topic. Each item must have correct reasoning and final answer for one point. At least eight points; a numerical answer without demonstrated reasoning is insufficient.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -502,7 +512,7 @@
       "icon": "print",
       "description": "A subtractive graphic art technique with a repeatable physical process.",
       "requirement": "Design and produce a small edition of at least five consistent original relief prints from one hand-made matrix, with intentional use of positive and negative space.",
-      "verification": "Submit original sketch, matrix, proofs, five finished prints and reflective explanation. Use soft-cut or other age-appropriate material with safe tools or qualified supervision.",
+      "verification": "Submit original sketch, matrix, proofs and five complete impressions from that same matrix. Independent reviewer checks intentional positive/negative space, legible repeatability, controlled inking and a revision or justified process change; use approved safe material/tool supervision. Small deliberate variation is allowed; five accidental failed impressions do not qualify.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -519,7 +529,8 @@
         ]
       },
       "sources": [
-        "https://www.nga.gov/educational-resources/printmaking-basics"
+        "https://www.nga.gov/educational-resources/printmaking-basics",
+        "https://www.nationalartsstandards.org/content/reflect-refine-continue"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -539,7 +550,7 @@
       "icon": "comic",
       "description": "Sequential storytelling is distinct from a single finished illustration.",
       "requirement": "Create an original completed comic of at least eight panels that conveys a clear original narrative without relying on an explanatory caption outside the comic.",
-      "verification": "Keep thumbnails and revisions; assess readability of panel sequence, staging, character continuity and narrative clarity through two independent readers.",
+      "verification": "Provide thumbnails and revisions. Two independent readers, without explanatory captions outside the comic, each identify its main events in sequence and central narrative outcome using prewritten prompts. Reviewer checks coherent staging, readable panels and original visual contribution.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -556,7 +567,8 @@
         ]
       },
       "sources": [
-        "https://guides.loc.gov/science-through-pop-culture/comics"
+        "https://guides.loc.gov/science-through-pop-culture/comics",
+        "https://www.nationalartsstandards.org/content/reflect-refine-continue"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -574,8 +586,8 @@
       ],
       "icon": "typeblock",
       "description": "Practical typographic craft differs from brand marks and colour systems.",
-      "requirement": "Design an original readable multi-page publication of at least eight pages with consistent typography, grid, hierarchy, image captions, running elements and usable final export.",
-      "verification": "Supply source file, exported document, revision history and two reader usability checks; use only original or lawfully provided text/images and fonts.",
+      "requirement": "Design an original readable multi-page publication with at least eight substantive pages (not blank padding), consistent typography, grid, hierarchy, captions where needed and usable final export.",
+      "verification": "Supply editable source, export and revisions; two independent readers locate preselected information in the intended medium and report no blocking readability/layout issue. Reviewer checks hierarchy, consistency, export integrity and lawful text, images and fonts.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -592,7 +604,8 @@
         ]
       },
       "sources": [
-        "https://www.nationalartsstandards.org/content/visual-arts-introduction"
+        "https://www.nationalartsstandards.org/content/visual-arts-introduction",
+        "https://www.nationalartsstandards.org/content/reflect-refine-continue"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -612,7 +625,7 @@
       "icon": "pianokeys",
       "description": "Arrangement requires orchestration and musical transformation, not merely writing a melody.",
       "requirement": "Create and perform or render an original arrangement of a complete original melody for a different instrumentation, retaining its intended musical identity while transforming texture, harmony or rhythm.",
-      "verification": "Provide your original melody, newly created score or editable project, and arrangement recording or rendered output. Use only your own musical material or a clearly public-domain score; do not recreate protected melodies.",
+      "verification": "Provide your own original melody with dated draft, new editable score/project and complete performance or render. Independent music reviewer confirms a different instrumentation, recognizable intended melody identity and substantive deliberate changes to texture, harmony or rhythm beyond transposition alone. No protected melodies or borrowed recordings.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -629,7 +642,8 @@
         ]
       },
       "sources": [
-        "https://www.nationalartsstandards.org/content/creating-music"
+        "https://www.nationalartsstandards.org/content/creating-music",
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -648,7 +662,7 @@
       "icon": "gitbranch",
       "description": "Independent collaboration and history management before larger software projects.",
       "requirement": "Use version control to create two independent changes to a realistic disposable project, resolve a deliberately created merge conflict, preserve both intended behaviours, and recover a prior working revision.",
-      "verification": "Submit a clean repository history, documented conflict resolution, automated or manual before/after checks and reproducible restore steps. Use a disposable project, never a production branch.",
+      "verification": "Supply disposable repository history with two independently authored changes, a real conflict and resolution; run separately defined checks demonstrating both intended behaviors in the merged revision. Recover the earlier working revision without losing the merged work and show its expected behavior. No production branch.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -685,7 +699,7 @@
       "icon": "testcheck",
       "description": "Test design is a substantive skill, not merely using a framework.",
       "requirement": "Create a reproducible automated regression suite for an original nontrivial program covering normal, boundary, invalid-input and failure cases; demonstrate that at least three deliberately introduced faults are caught.",
-      "verification": "Submit source, tests, fault-injection branch or controlled fixture, failing and passing output. Avoid production faults; assess meaningful behavioural coverage rather than test count.",
+      "verification": "Submit a reproducible clean-run command, tests covering all four named behavioral case types, original source, and three independently chosen distinct behavioral fault fixtures. Demonstrate each causes a failing test and all pass when the original code is restored. Review test assertions against stated behavior; no production faults.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -721,8 +735,8 @@
       ],
       "icon": "maproute",
       "description": "A distinct engineering/data skill involving spatial rather than tabular analysis.",
-      "requirement": "Create a reproducible geospatial analysis using at least two lawful non-sensitive geographic data layers, an appropriate coordinate reference system, a real spatial question, documented methods and a readable map.",
-      "verification": "Share data sources/licences, processing steps, coordinate system justification, output map with legend/scale and independently reproducible result. Do not publish private locations.",
+      "requirement": "Create a reproducible geospatial analysis using at least two lawful non-sensitive geographic data layers, an appropriate coordinate reference system, a real spatial question, at least one justified spatial operation, documented methods and a readable map.",
+      "verification": "Share licensed source/version/date, coordinate reference system and why it fits the question, spatial operation and parameters, map with legend/scale and uncertainty or data limitations, and independently reproduced measurable result. Do not publish private locations.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -740,7 +754,9 @@
       },
       "sources": [
         "https://docs.qgis.org/3.10/en/docs/gentle_gis_introduction/coordinate_reference_systems.html",
-        "https://documentation.qgis.org/testing/en/docs/user_manual/print_layout/create_output.html"
+        "https://documentation.qgis.org/testing/en/docs/user_manual/print_layout/create_output.html",
+        "https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/map_production.html",
+        "https://docs.qgis.org/testing/en/docs/gentle_gis_introduction/coordinate_reference_systems.html"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -759,7 +775,7 @@
       "icon": "grid",
       "description": "Spreadsheet literacy is a practical tool distinct from programming a statistical analysis.",
       "requirement": "Build a working spreadsheet model for a realistic budget or inventory scenario with formulas, data validation, reconciliation checks, a summary and documented input assumptions.",
-      "verification": "Use synthetic data; test at least three changed input and error scenarios by independent recalculation, verify formulas remain correct and explain results.",
+      "verification": "Use synthetic data; independently recalculate a changed valid input and at least two distinct invalid/error scenarios, including pasted/imported invalid values when supported. Confirm changed totals reconcile and erroneous values trigger a visible warning or check. Test formulas, not merely appearance.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -795,7 +811,7 @@
       "icon": "car",
       "description": "Routine vehicle ownership competence beyond obtaining a driving licence.",
       "requirement": "Perform a manufacturer-guided basic vehicle safety inspection under suitable adult or qualified supervision: tyre condition, lights, visibility, warning indicators and accessible fluid checks; explain when to stop driving and seek professional help.",
-      "verification": "Motor vehicle owner or qualified assessor confirms safe parked inspection using the vehicle manual. No lifting, electrical work, dangerous repairs or driving without licence.",
+      "verification": "Competent owner/instructor checks the manufacturer-guided low-risk stationary inspection with engine off, using a predeclared rubric for tyres, lights, visibility, warning indicators and only safe accessible checks (or simulation where necessary). Identify a simulated stop-driving defect and escalation route. No hot/pressurised systems, traction battery, lifting, repairs, or roadworthiness certification.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -812,7 +828,8 @@
         ]
       },
       "sources": [
-        "https://www.rsa.ie/news-events/news/details/2025/10/14/rsa-marks-25-years-of-the-nct-with-winter-safety-warning-to-motorists"
+        "https://www.rsa.ie/news-events/news/details/2025/10/14/rsa-marks-25-years-of-the-nct-with-winter-safety-warning-to-motorists",
+        "https://www.rsa.ie/docs/default-source/services/s1.9-learner-driver-faqs/ldt_syllabus.pdf"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -832,7 +849,7 @@
       "icon": "tap",
       "description": "An independent practical response skill for everyday household emergencies.",
       "requirement": "On a supervised safe training fixture or disconnected mock-up, identify a simulated leak, locate and operate the correct isolation control, contain escaped water and explain when to call a plumber.",
-      "verification": "Demonstrate on a low-risk fixture with an assessor; include recovery and documentation. Do not manipulate mains water, gas, electrical equipment or pressurised systems without authority and competence.",
+      "verification": "On a disconnected, low-risk training fixture, independently demonstrate all four named actions including identifying correct isolation control and explaining restoration/escalation. Simulate rather than operate real mains, gas, electrical or pressurised systems. Fail if unsafe or wrong control is chosen; retry on new mock scenario after instruction.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -869,7 +886,7 @@
       "icon": "lock",
       "description": "Practical secure account management differs from remediating lab application vulnerabilities.",
       "requirement": "Configure a disposable demonstration account set with unique credentials managed safely, multifactor authentication or passkeys where supported, an independent recovery route and a simulated lockout recovery.",
-      "verification": "Assessor reviews a demo account workflow and recovery outcome without seeing secrets, codes, real account details or backup keys. Do not expose credentials in evidence.",
+      "verification": "Reviewer observes two distinct disposable account configurations, safe unique credential management, strong authentication where available, a separately available supported recovery route, and recovery from a simulated unavailable authenticator. Confirm restored access without seeing or recording secret material, private accounts, passwords, codes or backup keys.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -886,7 +903,8 @@
         ]
       },
       "sources": [
-        "https://www.nist.gov/cybersecurity-and-privacy/how-do-i-create-good-password"
+        "https://www.nist.gov/cybersecurity-and-privacy/how-do-i-create-good-password",
+        "https://pages.nist.gov/800-63-4-Implementation-Resources/account-recovery/index.html"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -906,7 +924,7 @@
       "icon": "thermometer",
       "description": "A deeper safety competency beyond preparing one packed meal safely.",
       "requirement": "Complete a recognised assessed food safety course covering personal hygiene, allergens, contamination prevention and safe time/temperature control, or an instructor-assessed equivalent practical simulation.",
-      "verification": "Evidence of named provider, syllabus coverage, passed assessment and supervised practical checks including simulated temperature logging. Do not represent a nonaccredited course as regulatory certification.",
+      "verification": "Record provider, assessment date, syllabus and passed assessment OR qualified instructor-assessed equivalent. Confirm practical checks cover hygiene, allergens, cross-contamination and time/temperature control with a pre-agreed local rubric and simulated logging. Any critical safety error fails; certificate attendance alone is insufficient. Not a claim of regulator-issued qualification.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -923,7 +941,8 @@
         ]
       },
       "sources": [
-        "https://www.fsai.ie/business-advice/running-a-food-business/caterers/temperature-control"
+        "https://www.fsai.ie/business-advice/running-a-food-business/caterers/temperature-control",
+        "https://www.fsai.ie/business-advice/starting-a-food-business/training-and-online-learning"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -943,7 +962,7 @@
       "icon": "handshake",
       "description": "Third-party facilitation differs from negotiating for one’s own side.",
       "requirement": "In a supervised non-sensitive role-play, act as a neutral mediator between two parties, identify interests, facilitate a voluntary resolution attempt and preserve each participant’s right to decline.",
-      "verification": "Independent assessor scores impartiality, listening, confidentiality boundaries, reframing and process fairness. Agreement is not mandatory; do not present this as professional mediator qualification or adjudicate real high-risk disputes.",
+      "verification": "Use fictional low-risk role-play with consenting parties and a disclosed process rubric. Independently confirm impartiality, active listening, accurate reframing, fair participation, confidentiality boundaries and respect for each party’s freely chosen outcome. Coercion or misrepresentation fails regardless of agreement; no real sensitive conflicts or professional claims.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -980,7 +999,7 @@
       "icon": "podium",
       "description": "A transferable concise synthesis skill, not another memorised speech.",
       "requirement": "Read an unfamiliar factual source of 700–1,200 words with ten minutes preparation, give a three-minute accurate briefing including the key caveat, then answer three questions without introducing unsupported claims.",
-      "verification": "Assessor supplies source and question rubric; score coverage, accuracy, prioritisation and limits. Use source material with lawful access and no private information.",
+      "verification": "Before the assessment choose a lawful unseen 700–1,200 word factual source with a meaningful caveat; freeze essential points and three source-based questions. Check the preparation and briefing limits, accurate priority points, caveat and all three supported responses; unsupported claims or a missing key caveat fail. No personal data.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -997,7 +1016,8 @@
         ]
       },
       "sources": [
-        "https://www.coe.int/en/web/common-european-framework-reference-languages/mediation"
+        "https://www.coe.int/en/web/common-european-framework-reference-languages/mediation",
+        "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -1017,7 +1037,7 @@
       "icon": "dialogue",
       "description": "Constructive coaching requires diagnosis and dialogue beyond presenting information.",
       "requirement": "Provide specific, actionable feedback on two different consenting learners’ original low-stakes work, check their understanding, and help each produce a meaningful independently reviewed revision.",
-      "verification": "Record agreed objective, original and revised artefacts with consent, feedback and recipient understanding. Independent assessor confirms actionable specificity and improvement; do not publish personal critiques.",
+      "verification": "Agree objective and consent first. For each of two consenting learners, independently compare original and revised work against that objective: specific task-focused feedback, learner explains next step in own words, and learner independently makes a meaningful revision. A reviewer-written revision fails. Keep critiques and identities private.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -1034,7 +1054,8 @@
         ]
       },
       "sources": [
-        "https://educationendowmentfoundation.org.uk/16-19/developing-independent-learners/feedback"
+        "https://educationendowmentfoundation.org.uk/16-19/developing-independent-learners/feedback",
+        "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/Feedback"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -1055,7 +1076,7 @@
       "icon": "fieldbook",
       "description": "Combines scientific observation, visual communication and independently tested practical usefulness.",
       "requirement": "Create an original locally applicable field guide to at least twenty common plant or animal species, with accurate diagnostic features, habitat notes, original diagrams or lawfully sourced images, and a safe practical identification workflow.",
-      "verification": "Names and features cross-checked against reputable identification references and independent competent reviewer; at least two unfamiliar users correctly identify ten frozen safe examples using the guide. Do not disclose sensitive wildlife locations, handle wild animals, or recommend tasting plants.",
+      "verification": "A competent independent reviewer checks all twenty species identities, diagnostic features, habitat notes, lawful image/source credits and warnings against reliable identification references. Each of two unfamiliar users independently identifies all ten preselected safe, unambiguous examples using the guide. Never disclose sensitive locations, handle animals or taste plants.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -1073,7 +1094,9 @@
       },
       "sources": [
         "https://www.nationalartsstandards.org/content/visual-arts-introduction",
-        "https://biodiversityireland.ie/projects/citizen-science/"
+        "https://biodiversityireland.ie/projects/citizen-science/",
+        "https://biodiversityireland.ie/faq/need-help-with-identification/",
+        "https://biodiversityireland.ie/faq/"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     },
@@ -1093,8 +1116,8 @@
       ],
       "icon": "archivebox",
       "description": "Preserves genuine local history through research, communication and technical stewardship.",
-      "requirement": "Create a small lawful oral-history archive of three substantive consenting interviews on a shared topic, with accurate summaries or transcripts, rights/consent records, descriptive metadata, preservation copies and searchable finding aid.",
-      "verification": "Independent reviewer checks coherence, consent scope, transcription and metadata against originals, verifies file-integrity manifest and recovery in a clean location. Keep materials private unless every participant separately permits publication.",
+      "requirement": "Create a small lawful oral-history archive of three substantive consenting interviews on a shared topic, with accurate summaries or transcripts, documented interview/preservation/access permissions, descriptive metadata, preservation copies and searchable finding aid.",
+      "verification": "Obtain informed consent before each interview and allow narrator review/approval of the intended archive use. Independent reviewer checks coherence, accuracy against approved originals, consent scope, metadata and finding aid, file-integrity manifest and recovery in a clean location. Keep materials private or access-restricted unless participants separately and explicitly approve release; document withdrawal/access requests.",
       "origin": [
         "master-review-2026-12-28"
       ],
@@ -1113,7 +1136,9 @@
       "sources": [
         "https://www.loc.gov/programs/digital-collections-management/digital-formats/bit-level-preservation-and-long-term-usability/",
         "https://www.loc.gov/preservation/resources/rfs/",
-        "https://www.loc.gov/programs/veterans-history-project/how-to-participate/transcribing-interviews/"
+        "https://www.loc.gov/programs/veterans-history-project/how-to-participate/transcribing-interviews/",
+        "https://oralhistory.org/best-practices/",
+        "https://oralhistory.org/archives-principles-and-best-practices-complete-manual/"
       ],
       "standard": "UC-proposed milestone; cited source informs domain method or event, not an endorsement of this tier."
     }

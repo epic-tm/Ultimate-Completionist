@@ -112,3 +112,68 @@ Actual filtered public search results and direct navigation, no private records 
 | View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
 |---|---|---|---|---|
 | Learning world search | [Open](screenshots/search/chromium-desktop.webp) | [Open](screenshots/search/chromium-mobile.webp) | [Open](screenshots/search/webkit-desktop.webp) | [Open](screenshots/search/webkit-mobile.webp) |
+
+## Original mixed examination practice
+Original contextual multi-part tasks and transparent self-assessment criteria, not SEC questions or official marks.
+
+| View | Desktop | Mobile |
+|---|---|---|
+| Maths practice library | [Open](screenshots/academics/practice-library-maths-desktop.webp) | [Open](screenshots/academics/practice-library-maths-mobile.webp) |
+| Maths practice task | [Open](screenshots/academics/practice-task-maths-desktop.webp) | [Open](screenshots/academics/practice-task-maths-mobile.webp) |
+| English practice library | [Open](screenshots/academics/practice-library-english-desktop.webp) | [Open](screenshots/academics/practice-library-english-mobile.webp) |
+| English practice task | [Open](screenshots/academics/practice-task-english-desktop.webp) | [Open](screenshots/academics/practice-task-english-mobile.webp) |
+| Music practice library | [Open](screenshots/academics/practice-library-music-desktop.webp) | [Open](screenshots/academics/practice-library-music-mobile.webp) |
+| Music practice task | [Open](screenshots/academics/practice-task-music-desktop.webp) | [Open](screenshots/academics/practice-task-music-mobile.webp) |
+| Irish practice library | [Open](screenshots/academics/practice-library-irish-desktop.webp) | [Open](screenshots/academics/practice-library-irish-mobile.webp) |
+| Irish practice task | [Open](screenshots/academics/practice-task-irish-desktop.webp) | [Open](screenshots/academics/practice-task-irish-mobile.webp) |
+
+[Fixed hidden-related detail and opaque charcoal canvas](screenshots/atlas/hidden-related-detail-fixed-desktop.webp): the actual previously crashing detail now opens, masked progress links remain anonymous.
+
+## Original sprite refinement
+284 publicly visible artworks audited, nine hidden nodes stay masked. Selected contact-sheet comparisons (not UI mockups).
+
+| Domain | Before | After |
+|---|---|---|
+| Physical | [Open](screenshots/atlas/icons-physical-before.webp) | [Open](screenshots/atlas/icons-physical-after.webp) |
+| Technical | [Open](screenshots/atlas/icons-technical-before.webp) | [Open](screenshots/atlas/icons-technical-after.webp) |
+| Communication | [Open](screenshots/atlas/icons-communication-before.webp) | [Open](screenshots/atlas/icons-communication-after.webp) |
+
+## Encyclopedia depth extension
+| View | Desktop | Mobile |
+|---|---|---|
+| New referenced topic | [Open](screenshots/knowledge/depth-article-desktop.webp) | [Open](screenshots/knowledge/depth-article-mobile.webp) |
+| Original explanatory diagram | [Open](screenshots/knowledge/depth-diagram-desktop.webp) | [Open](screenshots/knowledge/depth-diagram-mobile.webp) |
+| Expanded prerequisite graph | [Open](screenshots/knowledge/depth-graph-desktop.webp) | [Open](screenshots/knowledge/depth-graph-mobile.webp) |
+
+## Recall portable media and grouped masks
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Group rectangle editor | [Open](screenshots/recall/exchange-chromium-multi-controls-desktop.webp) | [Open](screenshots/recall/exchange-chromium-multi-controls-mobile.webp) | [Open](screenshots/recall/exchange-webkit-multi-controls-desktop.webp) | [Open](screenshots/recall/exchange-webkit-multi-controls-mobile.webp) |
+| Grouped question | [Open](screenshots/recall/exchange-chromium-multi-question-desktop.webp) | [Open](screenshots/recall/exchange-chromium-multi-question-mobile.webp) | [Open](screenshots/recall/exchange-webkit-multi-question-desktop.webp) | [Open](screenshots/recall/exchange-webkit-multi-question-mobile.webp) |
+| One target revealed, other label masked | [Open](screenshots/recall/exchange-chromium-multi-answer-desktop.webp) | [Open](screenshots/recall/exchange-chromium-multi-answer-mobile.webp) | [Open](screenshots/recall/exchange-webkit-multi-answer-desktop.webp) | [Open](screenshots/recall/exchange-webkit-multi-answer-mobile.webp) |
+| Inspect import before confirmation | [Open](screenshots/recall/exchange-chromium-import-preview-desktop.webp) | [Open](screenshots/recall/exchange-chromium-import-preview-mobile.webp) | [Open](screenshots/recall/exchange-webkit-import-preview-desktop.webp) | [Open](screenshots/recall/exchange-webkit-import-preview-mobile.webp) |
+| Exact local media restore | [Open](screenshots/recall/exchange-chromium-media-restore-desktop.webp) | [Open](screenshots/recall/exchange-chromium-media-restore-mobile.webp) | [Open](screenshots/recall/exchange-webkit-media-restore-desktop.webp) | [Open](screenshots/recall/exchange-webkit-media-restore-mobile.webp) |
+
+## Strategy Arena: original chess exercises
+Actual legal board play, no online rating or certified achievement.
+
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Coordinate vision | [Open](screenshots/strategy/chromium-desktop-coordinates.webp) | [Open](screenshots/strategy/chromium-mobile-coordinates.webp) | [Open](screenshots/strategy/webkit-desktop-coordinates.webp) | [Open](screenshots/strategy/webkit-mobile-coordinates.webp) |
+| Square colours | [Open](screenshots/strategy/chromium-desktop-square-colours.webp) | [Open](screenshots/strategy/chromium-mobile-square-colours.webp) | [Open](screenshots/strategy/webkit-desktop-square-colours.webp) | [Open](screenshots/strategy/webkit-mobile-square-colours.webp) |
+| Geometric attack map | [Open](screenshots/strategy/chromium-desktop-attack-map.webp) | [Open](screenshots/strategy/chromium-mobile-attack-map.webp) | [Open](screenshots/strategy/webkit-desktop-attack-map.webp) | [Open](screenshots/strategy/webkit-mobile-attack-map.webp) |
+| Mate in one | [Open](screenshots/strategy/chromium-desktop-mate-in-one.webp) | [Open](screenshots/strategy/chromium-mobile-mate-in-one.webp) | [Open](screenshots/strategy/webkit-desktop-mate-in-one.webp) | [Open](screenshots/strategy/webkit-mobile-mate-in-one.webp) |
+| Mate in two | [Open](screenshots/strategy/chromium-desktop-mate-in-two.webp) | [Open](screenshots/strategy/chromium-mobile-mate-in-two.webp) | [Open](screenshots/strategy/webkit-desktop-mate-in-two.webp) | [Open](screenshots/strategy/webkit-mobile-mate-in-two.webp) |
+| Local history | [Open](screenshots/strategy/chromium-desktop-strategy-records.webp) | — | [Open](screenshots/strategy/webkit-desktop-strategy-records.webp) | — |
+| Eight-game server list | [Open](screenshots/strategy/chromium-desktop-integrated-server-browser.webp) | — | [Open](screenshots/strategy/webkit-desktop-integrated-server-browser.webp) | — |
+
+## Private Learning Records backup
+Actual seven-module export, inspect and recovery controls, all records synthetic.
+
+| View | Desktop Chromium | Mobile Chromium | Desktop WebKit | Mobile WebKit |
+|---|---|---|---|---|
+| Select learning modules | [Open](screenshots/records/chromium-export-desktop.webp) | [Open](screenshots/records/chromium-export-mobile.webp) | — | — |
+| Inspect incoming data | [Open](screenshots/records/chromium-preview-desktop.webp) | [Open](screenshots/records/chromium-preview-mobile.webp) | — | — |
+| Explicit restore plan | [Open](screenshots/records/chromium-plan-desktop.webp) | [Open](screenshots/records/chromium-plan-mobile.webp) | — | — |
+| Rollback confirmation | [Open](screenshots/records/chromium-confirmation-desktop.webp) | [Open](screenshots/records/chromium-confirmation-mobile.webp) | — | — |
+| Verified restore | [Open](screenshots/records/chromium-restored-desktop.webp) | [Open](screenshots/records/chromium-restored-mobile.webp) | — | — |

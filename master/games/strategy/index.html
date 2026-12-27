@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Strategy Arena · Ultimate Completionist</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="../../shared/design.css"><link rel="stylesheet" href="strategy.css"><script defer src="../../shared/audio.js"></script><script defer src="../../shared/route.js"></script><script type="module" src="strategy.mjs"></script></head><body>
+<a class="skip" href="#main">Skip to strategy practice</a>
+<header><a class="uc-button" href="../index.html?game=strategy">‹ Minigames</a><div class="brand"><img class="uc-pixel" src="strategy.png" width="48" height="48" alt=""><div><p class="uc-kicker">ULTIMATE COMPLETIONIST</p><h1>Strategy Arena</h1></div></div><span class="local">LOCAL PLAY</span></header>
+<main id="main" tabindex="-1"><div class="layout"><aside class="uc-panel" id="lobby">
+<div class="strip">Training lobby</div><div class="inside"><h2>Read the position.</h2><p>Train board vision, geometric attacks and forced checkmate. All puzzle positions are original legal sequences.</p>
+<label for="variant">Challenge</label><select id="variant"></select><p id="variant-description" class="caption"></p>
+<label for="mode">Mode</label><select id="mode"><option value="practice">Practice · 10 questions</option><option value="daily">Daily challenge · UTC seed</option><option value="unlimited">Unlimited · finish when ready</option></select>
+<label for="level">Difficulty</label><select id="level"><option value="foundation">Foundation</option><option value="challenge">Challenge</option></select><p id="level-description" class="caption"></p>
+<p id="best-record" class="best-line"></p><button id="start" type="button" class="play">Start Strategy Arena</button><button id="record-toggle" type="button">Personal records</button>
+<div class="linked"><a class="uc-button" href="../../knowledge/index.html?guide=skill.chess">Chess learning path</a><a class="uc-button" href="../../knowledge/index.html?article=knowledge.psychology.practice">Practice and feedback</a><a class="uc-button" href="../../atlas.html?achievement=intellectual%2Fi-chess1000">Chess rating standard ↗</a></div>
+<p class="smallprint">These drills are practice, not a chess rating, competitive proof or automatic achievement award.</p></div></aside>
+<section class="uc-panel arena" id="arena" aria-labelledby="arena-title"><div class="strip"><span id="arena-title">Board & tactics</span><span id="counter">Not started</span></div><div class="inside" id="screen"></div></section></div>
+<footer>Original chess positions · Browser-local practice records · No multiplayer or fabricated rankings · <a href="SOURCES.md">Sources and limitations</a></footer>
+</main><div id="announce" class="sr-only" aria-live="polite"></div></body></html>
