@@ -17,9 +17,9 @@ function assertGeometry(nodes,layout){
  const pts=[...layout.positions.values()];
  for(let i=0;i<pts.length;i++){
   const p=pts[i];
-  assert(p.x-layout.cardW/2>=0&&p.x+layout.cardW/2<=layout.width&&p.y-layout.cardH/2>=0&&p.y+layout.cardH/2<=layout.height,'Card inside canvas');
+  assert(p.x-layout.cardW/2>=0&&p.x+layout.cardW/2<=layout.width&&p.y-p.h/2>=0&&p.y+p.h/2<=layout.height,'Card inside canvas');
   for(let j=i+1;j<pts.length;j++){
-   const q=pts[j];assert(Math.abs(p.x-q.x)>=layout.cardW||Math.abs(p.y-q.y)>=layout.cardH,'No card overlap');
+   const q=pts[j];assert(Math.abs(p.x-q.x)>=layout.cardW||Math.abs(p.y-q.y)>=(p.h+q.h)/2,'No card overlap');
   }
  }
  for(const n of nodes){const p=layout.positions.get(n.id);assert.equal(p.lane.skill,n.skill);assert.equal(p.lane.discipline,n.discipline||'General');assert.equal(layout.columns[p.c].tier,n.tier)}
@@ -32,7 +32,7 @@ for(const d of catalogue.domains)for(const mode of ['compact','expanded'])for(co
   const larger=nodes.concat(Array.from({length:24},(_,i)=>({...nodes[0],id:'test-extra-'+i})));
   const grown=calc(d.id,mode,width,larger);assertGeometry(larger,grown);assert(grown.height>l.height,'New nodes reserve more space');
  }
- const expectedW=mode==='compact'?52:304;assert.equal(l.cardW,expectedW);assert.equal(l.cardH,mode==='compact'?52:96);
+ const expectedW=mode==='compact'?52:304;assert.equal(l.cardW,expectedW);assert.equal(l.cardH,mode==='compact'?52:64);
 }
 for(const width of [390,1440]){
  const r=calc('overview','compact',width);assert.equal(r.positions.size,catalogue.domains.length);

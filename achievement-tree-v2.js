@@ -16,6 +16,22 @@ const frameType=n=>n.tier==='L'||n.kind==='convergence'||n.kind==='final'?'chall
 const frameFor=(n,done)=>'<span class="ucFrame '+frameType(n)+(done?' earned':'')+'" aria-hidden="true">'+(n.hidden&&!done?'<i class="secretIcon">?</i>':iconFor(n))+'</span>';
 const visibleName=(n,done)=>n.hidden&&!done?'Hidden achievement':n.name;
 const visibleDescription=(n,done)=>n.hidden&&!done?'Discover this challenge':n.desc;
+const cardIconFor=(n,done)=>'<span class="ucCardIcon" aria-hidden="true">'+(n.hidden&&!done?'<i class="secretIcon">?</i>':iconFor(n))+'</span>';
+function cardContent(n,done){return cardIconFor(n,done)+'<span class="nodeName"></span><small class="nodeDescription"></small>'}
+function fillCard(el,n,done){
+ el.innerHTML=cardContent(n,done);
+ el.querySelector('.nodeName').textContent=visibleName(n,done);
+ el.querySelector('.nodeDescription').textContent=visibleDescription(n,done);
+}
+// Measure the real card in the same CSS before laying out variable-height rows.
+// Batching writes and reads avoids measuring each card in a separate layout pass.
+function measureExpanded(nodes){
+ const probe=document.createElement('div');probe.style.cssText='position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none';
+ const cards=nodes.map(n=>{const b=document.createElement('button');b.className='node expanded ucCardFace';b.dataset.frame=frameType(n);b.style.cssText='position:static;transform:none';fillCard(b,n,progress(n.domain,n).complete);probe.append(b);return b});
+ document.body.append(probe);
+ const heights=new Map(nodes.map((n,i)=>[n.id,Math.ceil(cards[i].offsetHeight/2)*2]));probe.remove();return heights;
+}
+
 const tooltip=document.createElement('div');tooltip.id='ucNodeTooltip';tooltip.className='ucCardFace ucTooltip';tooltip.hidden=true;tooltip.setAttribute('role','tooltip');
 document.body.append(tooltip);
 let tooltipAnchor=null;
@@ -38,9 +54,7 @@ function showTooltip(anchor,n){
  if(mode!=='compact'||listMode||dlg.open)return;
  hideTooltip();const done=progress(n.domain,n).complete;
  tooltip.dataset.frame=frameType(n);tooltip.classList.toggle('done',done);
- tooltip.innerHTML=frameFor(n,done)+'<span class="nodeName"></span><small class="nodeDescription"></small>';
- tooltip.querySelector('.nodeName').textContent=visibleName(n,done);
- tooltip.querySelector('.nodeDescription').textContent=visibleDescription(n,done);
+ fillCard(tooltip,n,done);
  tooltipAnchor=anchor;anchor.setAttribute('aria-describedby',tooltip.id);tooltip.hidden=false;positionTooltip();
 }
 
@@ -61,7 +75,9 @@ function layout(){
   return {positions,hubs,bands,lanes,columns,width,height,origin:{x:width/2,y:height/2}};
  }
  const nodes=data(),d=domInfo(selected),compact=mode==='compact';
- const cardW=compact?52:304,cardH=compact?52:96,gapX=compact?42:40,gapY=compact?32:32;
+ const cardW=compact?52:304,cardH=compact?52:64,gapX=compact?42:40,gapY=32;
+ const measured=compact?null:typeof measureExpanded==='function'?measureExpanded(nodes):null;
+ const nodeH=n=>compact?52:Math.max(cardH,measured?.get(n.id)??(26+18*Math.ceil((n.name||n.title||'').length/28)+16*Math.ceil((n.desc||n.requirement||'').length/28)));
  const labelW=compact?156:196,pad=26,stepX=cardW+gapX,stepY=cardH+gapY;
  const skillNames=[...new Set([...(d.skills||[]).map(s=>s.name),...nodes.map(n=>n.skill)])];
  const width=pad+labelW+tierOrder.length*stepX+pad;
@@ -75,10 +91,12 @@ function layout(){
   for(const discipline of disciplineNames){
    const list=group.filter(n=>(n.discipline||'General')===discipline),buckets=tierOrder.map(tier=>list.filter(n=>n.tier===tier));
    const laneTop=y,rows=Math.max(...buckets.map(b=>b.length),1);
-   const laneHeight=rows*stepY;
-   const lane={skill,discipline,top:laneTop,height:laneHeight,mid:laneTop+cardH/2+12};lanes.push(lane);
+   const rowHeights=Array.from({length:rows},(_,row)=>Math.max(cardH,...buckets.map(b=>b[row]?nodeH(b[row]):0)));
+   let offset=0;const centres=rowHeights.map(h=>{const position=offset+h/2+12;offset+=h+gapY;return position});
+   const laneHeight=offset;
+   const lane={skill,discipline,top:laneTop,height:laneHeight,mid:laneTop+centres[0]};lanes.push(lane);
    for(let c=0;c<buckets.length;c++)for(let row=0;row<buckets[c].length;row++){
-    const n=buckets[c][row],p={x:columns[c].x,y:laneTop+cardH/2+12+row*stepY,lane,c,row};positions.set(n.id,p);if(!first)first=p;
+    const n=buckets[c][row],p={x:columns[c].x,y:laneTop+centres[row],h:nodeH(n),rowH:rowHeights[row],lane,c,row};positions.set(n.id,p);if(!first)first=p;
    }
    y+=laneHeight+5;
   }
@@ -129,15 +147,15 @@ function edge(a,b,kind='normal'){
  else{
   // Endpoints at card edges; horizontal segments run through the gutter,
   // never along the middle of intermediate cards.
-  const half=graph.cardW/2,h=graph.cardH/2;
+  const half=graph.cardW/2,ah=a.h/2,bh=b.h/2;
   if(a.lane===b.lane&&a.row===b.row&&Math.abs(a.c-b.c)===1){
    const dir=Math.sign(b.x-a.x);route='M'+(a.x+dir*half)+' '+a.y+' H'+(b.x-dir*half);
   }else if(a.c===b.c&&a.lane===b.lane&&Math.abs(a.row-b.row)===1){
-   const dir=Math.sign(b.y-a.y);route='M'+a.x+' '+(a.y+dir*h)+' V'+(b.y-dir*h);
+   const dir=Math.sign(b.y-a.y);route='M'+a.x+' '+(a.y+dir*ah)+' V'+(b.y-dir*bh);
   }else{
    const dir=b.x>=a.x?1:-1,ax=a.x+dir*half,bx=b.x-dir*half;
    const gutter=ax+dir*10,endGutter=bx-dir*10;
-   const bridge=Math.min(a.y,b.y)-h-9;
+   const bridge=Math.min(a.y-a.rowH/2,b.y-b.rowH/2)-9;
    route='M'+ax+' '+a.y+' H'+gutter+' V'+bridge+' H'+endGutter+' V'+b.y+' H'+bx;
   }
  }
@@ -190,9 +208,9 @@ function render(){
    const done=progress(selected,n).complete,name=visibleName(n,done);
    b.dataset.frame=frameType(n);
    b.setAttribute('aria-label',name+', '+(n.tier==='L'?'Legendary':'Tier '+n.tier)+(done?', earned':''));
-   b.innerHTML=frameFor(n,done)+'<span class="nodeName"></span><small class="nodeDescription"></small>';
+   b.innerHTML=(mode==='compact'?frameFor(n,done):cardIconFor(n,done))+'<span class="nodeName"></span><small class="nodeDescription"></small>';
    b.querySelector('.nodeName').textContent=name;b.querySelector('.nodeDescription').textContent=visibleDescription(n,done);
-   if(mode==='expanded')b.classList.add('ucCardFace');
+   if(mode==='expanded'){b.classList.add('ucCardFace');b.style.height=p.h+'px'}
    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showTooltip(b,n)});
    b.addEventListener('pointerleave',hideTooltip);
    b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))showTooltip(b,n)});
@@ -227,7 +245,7 @@ function renderList(){
  const list=$('#milestoneList');list.replaceChildren();
  const all=(selected==='overview'?Object.values(trees).flat():data()).filter(n=>!query||[n.hidden&&!progress(n.domain,n).complete?'Hidden achievement':n.name,n.skill,n.discipline,n.domain].join(' ').toLowerCase().includes(query));
  for(const n of all){
-  const done=progress(n.domain,n).complete,b=document.createElement('button');b.className='listItem ucCardFace '+(done?'done':'ready');b.type='button';b.dataset.frame=frameType(n);b.innerHTML=frameFor(n,done)+'<span class="listText"><strong class="nodeName"></strong><small class="nodeDescription"></small></span><span class="listValue"></span>';
+  const done=progress(n.domain,n).complete,b=document.createElement('button');b.className='listItem ucCardFace '+(done?'done':'ready');b.type='button';b.dataset.frame=frameType(n);b.innerHTML=cardIconFor(n,done)+'<span class="listText"><strong class="nodeName"></strong><small class="nodeDescription"></small></span><span class="listValue"></span>';
   b.querySelector('strong').textContent=n.hidden&&!done?'Hidden achievement':n.name;b.style.setProperty('--tier',n.color);b.querySelector('small').textContent=n.hidden&&!done?'Tap to discover':n.desc;b.querySelector('.listValue').textContent=done?'Earned':n.tier==='L'?'Legendary':'Tier '+n.tier;
   b.onclick=()=>{if(n.domain!==selected)select(n.domain);show(n.id)};list.append(b)
  }
@@ -390,35 +408,30 @@ document.addEventListener('click',e=>{
 },true);
 try{$('#legacyArchive').hidden=parent.ucLegacyArchiveVisible?.()===false}catch{}
 tabs();label();render();switchView(false);
+document.fonts?.ready.then(()=>{if(mode==='expanded'&&selected!=='overview'){needsFit=true;render()}});
 window.addEventListener('achievementcatalog',()=>{loadProgress();render();if(dlg.open&&current!==null){if(byId(current))show(current);else dlg.close()}});
 achievementCatalog.refresh();
 
-// Original 16-pixel block patterns for each domain.
+// Seamless, original rough stone. The quantised multi-scale grain creates
+// irregular mineral patches instead of mortar seams or brick rectangles.
 function paintBlocks(domain){
- const stage=$('#stage');if(stage.dataset.block===domain)return;
- stage.dataset.block=domain;
- const tile=document.createElement('canvas');tile.width=tile.height=64;
- const ctx=tile.getContext('2d');
- let seed=2983;
+ const stage=$('#stage');if(stage.dataset.block==='stone')return;
+ stage.dataset.block='stone';
+ const tile=document.createElement('canvas');tile.width=tile.height=32;
+ const ctx=tile.getContext('2d');let seed=68291;
  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
- const tint=({physical:[110,110,107],mental:[104,119,124],intellectual:[104,116,132],creative:[119,106,124],technical:[103,120,112],practical:[124,113,96],communication:[112,113,124],convergence:[128,113,87]})[domain]||[98,99,104];
- function rect(x,y,w,h,light){
-  ctx.fillStyle='rgb('+tint.map(c=>Math.round(c*light)).join(',')+')';ctx.fillRect(x,y,w,h);
+ const field=n=>Array.from({length:n*n},rand);
+ const coarse=field(8),medium=field(16),fine=field(32);
+ function sample(f,n,x,y){
+  const u=x*n/32,v=y*n/32,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j;
+  const at=(i,j)=>f[((j+n)%n)*n+(i+n)%n];
+  return (at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)+(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b;
  }
- rect(0,0,64,64,.1);
- for(let y=0;y<64;y+=16)for(let x=0;x<64;x+=16){
-  rect(x,y,15,15,.24+rand()*.1);
-  for(let i=0;i<42;i++)rect(x+Math.floor(rand()*13),y+Math.floor(rand()*15),1+Math.floor(rand()*3),1,.2+rand()*.2);
-  if(domain==='physical'||domain==='practical'){
-   for(let j=0;j<15;j+=5){rect(x,y+j,15,1,.14);rect(x+(j===5?4:10),y+j,1,5,.14)}
-  }else if(domain==='technical'){
-   for(let j=0;j<15;j+=5){rect(x,y+j,15,1,.14);rect(x+1,y+j+1,13,1,.42)}
-  }else if(domain==='mental'){
-   rect(x,y,7,7,.42);rect(x+8,y+8,7,7,.42)
-  }else{
-   for(let i=0;i<4;i++){const u=x+1+Math.floor(rand()*11),v=y+2+Math.floor(rand()*10);rect(u,v,2,2,.52);rect(u+1,v-1,2,2,.77)}
-  }
+ const colours=[57,64,70,77,83,90,97];
+ for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+  const n=.62*sample(coarse,8,x,y)+.28*sample(medium,16,x,y)+.1*fine[y*32+x];
+  const v=colours[Math.max(0,Math.min(6,Math.floor((n-.13)*9)))];
+  ctx.fillStyle='rgb('+v+','+v+','+v+')';ctx.fillRect(x,y,1,1);
  }
  stage.style.setProperty('--blocks','url('+tile.toDataURL()+')');
 }
-
