@@ -3,7 +3,9 @@ const E=require('../learning.js'),C=require('../content.js'),M=require('../manif
 const fs=require('node:fs'),path=require('node:path');
 assert.equal(Object.keys(C.subjects).length,7);
 assert.equal(M.lessonCount,C.lessons.length);
-const baseline=require('./baseline-content-ids.json');
+const baseline=require('./baseline-content-ids.json'),previous=require('./baseline-84-ids.json');
+for(const id of previous.lessonIds)assert.ok(C.lessons.some(l=>l.id===id),'Preserve 84-slice lesson '+id);
+for(const id of previous.cardIds)assert.ok(M.recallCards.some(c=>c.id===id),'Preserve 84-slice card '+id);
 assert.ok(C.lessons.length>baseline.lessonIds.length);
 assert.equal(M.recallCards.length,C.lessons.reduce((n,l)=>n+l.recall.length,0));
 for(const id of baseline.lessonIds)assert.ok(C.lessons.some(l=>l.id===id),'Preserve existing lesson '+id);
@@ -14,7 +16,7 @@ const ids=C.lessons.map(l=>l.id);
 for(const l of C.lessons){
  assert.ok(C.subjects[l.subject]);assert.ok(Object.hasOwn(C.subjects[l.subject].map,l.strand));
  assert.ok(l.notes.length>=2&&l.worked.length>=3&&l.recall.length>=2);
- const a=l.curriculumAlignment;assert.ok(a.section&&a.url.startsWith(C.subjects[l.subject].spec)&&typeof a.scope==='string');
+ const a=l.curriculumAlignment;assert.ok(a.section&&[C.subjects[l.subject].spec,C.subjects[l.subject].prescribed].filter(Boolean).some(u=>a.url.startsWith(u))&&typeof a.scope==='string');
  if(a.pdfPage!==null)assert.ok(Number.isInteger(a.pdfPage)&&a.pdfPage>0&&a.url.endsWith('#page='+a.pdfPage));
  const m=M.lessons.find(x=>x.id===l.id);assert.deepEqual(m.curriculumAlignment,a);
  assert.equal(new Set(['guided','independent','transfer','retention'].map(k=>l[k].prompt)).size,4);

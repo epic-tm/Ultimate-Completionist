@@ -244,9 +244,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Algebra",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "4.2 · Solving equations",
+        "pdfPage": 39,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -311,9 +311,9 @@
       ],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Algebra",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "4.2 · Solving quadratic equations",
+        "pdfPage": 39,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -378,9 +378,9 @@
       ],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Functions",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "5.2 · Calculus",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -443,9 +443,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Statistics and probability",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "1.2 · Concepts of probability",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -508,9 +508,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Geometry and trigonometry",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "2.3 · Trigonometry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -573,9 +573,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Number",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "3.3 · Arithmetic and financial maths",
+        "pdfPage": 33,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=33",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -1937,9 +1937,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Composing",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "section": "2.2.1 · Composing requirements",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -2006,9 +2006,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Listening",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "section": "2.3.4 · Aural skills",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -2085,9 +2085,9 @@
       ],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Composing",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "section": "2.2.1 · Composing requirements",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -2163,9 +2163,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Listening",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "section": "2.3.2 · Prescribed-work skills",
+        "pdfPage": 13,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=13",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -2243,9 +2243,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Comprehending",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "section": "4.1–4.2 · Comprehending information and argument",
+        "pdfPage": 9,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=9",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -2323,9 +2323,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Composing",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "section": "4.3.2 · Persuasive composing",
+        "pdfPage": 12,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=12",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -2402,9 +2402,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Comparative study",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "section": "6.3 · Comparative study",
+        "pdfPage": 19,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=19",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -2482,9 +2482,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Poetry",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "section": "4.5.1 · Comprehending literature",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=14",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -2871,9 +2871,9 @@
       ],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Functions",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "5.2 · Integration",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -2936,9 +2936,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Number",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "3.1 · Number systems",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -3242,9 +3242,9 @@
       "prerequisites": [],
       "warning": "No copyrighted score/audio reproduced. Use authorised material. Stop if playing or singing causes pain; get teacher guidance.",
       "curriculumAlignment": {
-        "section": "Performing",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "section": "2.1.2 · Performing requirements",
+        "pdfPage": 9,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=9",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -3318,9 +3318,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Higher level elective",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "section": "1.6 · Higher Level elective",
+        "pdfPage": 7,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=7",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -3399,9 +3399,9 @@
       "prerequisites": [],
       "warning": null,
       "curriculumAlignment": {
-        "section": "Single text",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "section": "7.4 · English II in-depth study",
+        "pdfPage": 21,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=21",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": null
@@ -4255,7 +4255,7 @@
         "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=26",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
-      "pitfall": "A large constant flux cannot sustain an induced emf. The change in flux linkage is what matters."
+      "pitfall": "Showing P(k+1) is true for one particular k is not the induction step. Prove the implication for an arbitrary k."
     },
     {
       "id": "lc2028:physics:photoelectric",
@@ -6437,6 +6437,3801 @@
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": "A string of impressive connectors is not an argument. Add a real opinion and reason."
+    },
+    {
+      "id": "lc2028:maths:counting",
+      "subject": "maths",
+      "strand": "Statistics and probability",
+      "title": "Counting, permutations and combinations",
+      "goal": "Distinguish arrangements from selections and use factorials and binomial coefficients.",
+      "notes": [
+        "The multiplication principle applies sequential choices; n! counts arrangements of n distinct items.",
+        "Permutations nPr=n!/(n−r)! count ordered choices without replacement. Combinations nCr=n!/[r!(n−r)!] count unordered selections.",
+        "If order changes the outcome, use an arrangement count; if the same members form the same selection regardless of order, use a combination."
+      ],
+      "worked": [
+        "Eight students can fill three distinct office roles or form a three-person group.",
+        "Distinct offices: 8×7×6=336.",
+        "Group: divide by 3!=6, giving C(8,3)=56."
+      ],
+      "guided": {
+        "prompt": "From 5 distinct books choose 2 without caring about order. Number of choices?",
+        "hint": "5C2=5×4/2.",
+        "solution": "10.",
+        "answer": 10,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "From 7 finalists award first, second, third place. Number of outcomes?",
+        "hint": "Order matters; 7P3.",
+        "solution": "7×6×5=210.",
+        "answer": 210,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A code consists of 3 distinct letters drawn from A–H, and order identifies the code. How many codes?",
+        "hint": "Use arrangements without replacement.",
+        "solution": "8×7×6=336.",
+        "answer": 336,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Number of 4-person committees from 9 people?",
+        "hint": "C(9,4).",
+        "solution": "126.",
+        "answer": 126,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "When divide permutations by r!?",
+          "back": "When each unordered selection has r! equivalent orders."
+        },
+        {
+          "front": "What does 0! equal?",
+          "back": "1."
+        }
+      ],
+      "article": null,
+      "prerequisites": [],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.1 · Counting",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not apply nCr simply because a question says choose. Positions and order may make otherwise identical selections distinct."
+    },
+    {
+      "id": "lc2028:maths:conditional-probability",
+      "subject": "maths",
+      "strand": "Statistics and probability",
+      "title": "Conditional probability",
+      "goal": "Use conditional probability and the general multiplication rule in dependent cases.",
+      "notes": [
+        "P(A|B) means probability of A given B, equal to P(A∩B)/P(B) when P(B)>0.",
+        "P(A∩B)=P(B)P(A|B). Independence is the special case where conditioning does not change probability.",
+        "Sampling without replacement usually changes later probabilities. Addition rule: P(A∪B)=P(A)+P(B)−P(A∩B)."
+      ],
+      "worked": [
+        "Bag has 3 blue and 2 red counters. Draw two without replacement.",
+        "P(first blue)=3/5; P(second blue|first blue)=2/4.",
+        "Both blue=3/5×2/4=3/10."
+      ],
+      "guided": {
+        "prompt": "Bag: 4 red and 2 blue. First draw red, no replacement. Probability second red?",
+        "hint": "Remaining red=3; total=5.",
+        "solution": "3/5=0.6.",
+        "answer": 0.6,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "P(A∩B)=0.12, P(B)=0.4. Find P(A|B).",
+        "hint": "Divide intersection by conditioning probability.",
+        "solution": "0.3.",
+        "answer": 0.3,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A class has P(studies music)=0.4, P(studies art)=0.5, P(both)=0.2. Find P(music or art).",
+        "hint": "Subtract intersection to avoid double counting.",
+        "solution": "0.4+0.5−0.2=0.7.",
+        "answer": 0.7,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Bag: 2 green, 3 yellow. Probability draw both green without replacement?",
+        "hint": "2/5×1/4.",
+        "solution": "0.1.",
+        "answer": 0.1,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Definition of conditional probability?",
+          "back": "P(A|B)=P(A∩B)/P(B), for P(B)>0."
+        },
+        {
+          "front": "Are P(A|B) and P(B|A) generally equal?",
+          "back": "No."
+        }
+      ],
+      "article": "knowledge.mathematics.probability",
+      "prerequisites": [
+        "lc2028:maths:probability"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.2 · Concepts of probability",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not multiply unconditioned probabilities in dependent sampling. Keep the event after the vertical bar as the restricted denominator."
+    },
+    {
+      "id": "lc2028:maths:binomial-model",
+      "subject": "maths",
+      "strand": "Statistics and probability",
+      "title": "Binomial probability",
+      "goal": "Calculate exact and cumulative probabilities under Bernoulli assumptions.",
+      "notes": [
+        "A binomial random variable X counts successes in fixed n independent trials with constant success probability p.",
+        "P(X=k)=C(n,k)p^k(1−p)^(n−k). C(n,k) counts success-position arrangements.",
+        "For at least one success, use 1−P(X=0). If probabilities change or trials depend, this model may not fit."
+      ],
+      "worked": [
+        "A fair coin is tossed 4 times. Probability exactly 2 heads.",
+        "C(4,2)=6; p=0.5.",
+        "6×0.5²×0.5²=6/16=0.375."
+      ],
+      "guided": {
+        "prompt": "Three independent trials each succeed with p=0.2. Probability no successes?",
+        "hint": "(1−p)^3.",
+        "solution": "0.8³=0.512.",
+        "answer": 0.512,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Five fair coin tosses. Probability exactly four heads?",
+        "hint": "5C4×(0.5)^5.",
+        "solution": "5/32=0.15625.",
+        "answer": 0.15625,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A device independently rejects 10% of items. Probability at least one rejected among 3 items?",
+        "hint": "Complement of all accepted.",
+        "solution": "1−0.9³=0.271.",
+        "answer": 0.271,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Four trials p=0.5. Probability exactly one success?",
+        "hint": "4C1×0.5^4.",
+        "solution": "4/16=0.25.",
+        "answer": 0.25,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Binomial assumptions?",
+          "back": "Fixed number of independent trials, same success probability, count successes."
+        },
+        {
+          "front": "Why include nCr?",
+          "back": "To count all distinct arrangements of the required success positions."
+        }
+      ],
+      "article": "knowledge.mathematics.probability",
+      "prerequisites": [
+        "lc2028:maths:counting",
+        "lc2028:maths:conditional-probability"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.3 · Outcomes of random processes",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Exactly two and at least two are different events. Do not use a fixed-p binomial model for changing probabilities without justification."
+    },
+    {
+      "id": "lc2028:maths:descriptive-statistics",
+      "subject": "maths",
+      "strand": "Statistics and probability",
+      "title": "Centre, spread and outliers",
+      "goal": "Calculate and interpret mean, median and variability; recognise how outliers affect summaries.",
+      "notes": [
+        "Mean = data total / number of observations. Median is middle value in sorted data (mean of middle two for even n).",
+        "Range=max−min. Interquartile range Q3−Q1 measures middle-half spread. Use stated quartile convention because software and textbooks can vary.",
+        "Standard deviation describes spread around mean in original units. Outliers affect mean/range/SD more than median or IQR."
+      ],
+      "worked": [
+        "Data 2, 4, 5, 6, 8, 10. Use median-of-halves quartiles.",
+        "Mean=35/6≈5.833; median=(5+6)/2=5.5.",
+        "Lower half 2,4,5 gives Q1=4; upper half 6,8,10 Q3=8; IQR=4."
+      ],
+      "guided": {
+        "prompt": "Data 1,3,3,5,8. Median?",
+        "hint": "Sorted data, third position.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Data 2,4,6,8,10,12. Median-of-halves IQR?",
+        "hint": "Q1=4, Q3=10.",
+        "solution": "6.",
+        "answer": 6,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Four students take 10, 11, 12, 100 minutes. Why might median better represent typical time?",
+        "hint": "One extreme value pulls mean.",
+        "solution": "Median 11.5 min reflects centre more robustly; mean 33.25 min is strongly pulled by 100. Investigate extreme observation rather than automatically deleting it.",
+        "rubric": [
+          "Identifies extreme outlier",
+          "Mean pulled",
+          "Median robust/11.5"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Data 4,5,8,11. Mean?",
+        "hint": "Sum 28, divide by 4.",
+        "solution": "7.",
+        "answer": 7,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What does IQR measure?",
+          "back": "Spread of the middle half, Q3−Q1."
+        },
+        {
+          "front": "Does an outlier automatically imply an error?",
+          "back": "No; check data origin and context."
+        }
+      ],
+      "article": "knowledge.mathematics.statistics",
+      "prerequisites": [],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.6 · Graphical and numerical data",
+        "pdfPage": 19,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=19",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Always sort before finding median or quartiles. Mean can be a poor typical value when observations are heavily skewed."
+    },
+    {
+      "id": "lc2028:maths:normal-distribution",
+      "subject": "maths",
+      "strand": "Statistics and probability",
+      "title": "Normal distribution and z-scores",
+      "goal": "Standardise values and read lower-tail probabilities from a supplied model/table.",
+      "notes": [
+        "If X follows a normal model with mean μ and positive SD σ, z=(x−μ)/σ. Standard normal mean 0, SD 1.",
+        "A lower-tail table gives P(Z≤z); check the actual table's convention before use. P(Z>z)=1−P(Z≤z). Use symmetry for negative values.",
+        "Approximately 68% of a normal model falls within one SD and 95% within two SDs. These are model-based approximations, not true of every dataset."
+      ],
+      "worked": [
+        "Normal model μ=50, σ=10. Find P(X≤60).",
+        "z=(60−50)/10=1.",
+        "With supplied lower-tail F(1)=0.8413, probability 0.8413."
+      ],
+      "guided": {
+        "prompt": "Mean 100, SD 15, observed value 130. z-score?",
+        "hint": "Difference divided by SD.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "If P(Z≤1.5)=0.9332, find P(Z>1.5).",
+        "hint": "Complement.",
+        "solution": "0.0668.",
+        "answer": 0.0668,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Scores follow a normal model μ=80, σ=5. Approximately what fraction score between 70 and 90?",
+        "hint": "Bounds are μ±2σ.",
+        "solution": "About 0.95.",
+        "answer": 0.95,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Mean 40, SD 8, value 24. z-score?",
+        "hint": "(24−40)/8.",
+        "solution": "−2.",
+        "answer": -2,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What is a z-score?",
+          "back": "Number of standard deviations from the mean, with sign."
+        },
+        {
+          "front": "If a table gives lower tail, how get upper tail?",
+          "back": "One minus the lower-tail probability."
+        }
+      ],
+      "article": "knowledge.mathematics.statistics",
+      "prerequisites": [
+        "lc2028:maths:descriptive-statistics"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.3 · Outcomes of random processes",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A z-score is not itself a probability. Identify whether the table returns area left of z, right of z or another convention."
+    },
+    {
+      "id": "lc2028:maths:confidence-intervals",
+      "subject": "maths",
+      "strand": "Statistics and probability",
+      "title": "Confidence intervals",
+      "goal": "Interpret and calculate a simple large-sample 95% interval using a standard error.",
+      "notes": [
+        "For a suitable large independent sample, CI for a mean can be approximated as x̄ ± 1.96×SE. For known population SD σ, SE=σ/√n (estimated SD may be used in appropriate large-sample contexts).",
+        "Confidence describes long-run coverage of the repeated procedure, not a 95% probability attached to a fixed unknown parameter after observing one sample.",
+        "Larger n generally reduces standard error; higher desired confidence increases critical value and interval width, all else equal."
+      ],
+      "worked": [
+        "Sample mean 50, known σ=10, n=100.",
+        "SE=10/√100=1, margin=1.96.",
+        "Approximate CI: [48.04,51.96]."
+      ],
+      "guided": {
+        "prompt": "Known σ=12, n=36. Standard error?",
+        "hint": "12 divided by √36.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Mean 20, SE=1.5, z*=1.96. Upper endpoint?",
+        "hint": "20+1.96×1.5.",
+        "solution": "22.94.",
+        "answer": 22.94,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Two similar studies increase n from 100 to 400 at same σ. By what factor does SE change?",
+        "hint": "SE proportional to 1/√n.",
+        "solution": "It halves: factor 0.5.",
+        "answer": 0.5,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Mean 30, SE=2, z*=1.96. Lower endpoint?",
+        "hint": "30−3.92.",
+        "solution": "26.08.",
+        "answer": 26.08,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What does higher confidence usually do to width?",
+          "back": "Increases it, all else equal."
+        },
+        {
+          "front": "Does one CI assign a probability to the fixed parameter?",
+          "back": "Not in the frequentist interpretation; coverage refers to repeated intervals."
+        }
+      ],
+      "article": "knowledge.mathematics.statistics",
+      "prerequisites": [
+        "lc2028:maths:normal-distribution"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.7 · Analysing and drawing inferences",
+        "pdfPage": 21,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not substitute SD directly for SE. Do not claim a specific realised interval has 95% probability of containing a fixed parameter."
+    },
+    {
+      "id": "lc2028:maths:hypothesis-test",
+      "subject": "maths",
+      "strand": "Statistics and probability",
+      "title": "Two-tailed z-test of a mean",
+      "goal": "Use a supplied standard error and p-value to decide about a statistical null hypothesis.",
+      "notes": [
+        "For a large-sample mean test, specify H₀: μ=μ₀ and two-tailed H₁: μ≠μ₀. Under stated assumptions z=(x̄−μ₀)/SE.",
+        "The p-value is probability under H₀ of a result at least as extreme as observed, in both tails for a two-tailed test.",
+        "If p<α reject H₀; otherwise fail to reject. Failing to reject does not prove H₀ or rule out a practically important difference."
+      ],
+      "worked": [
+        "A study tests μ₀=50, observed mean 54, SE=2.",
+        "z=(54−50)/2=2.",
+        "Given two-tailed p≈0.0455 and α=0.05, reject H₀; describe evidence in context, not certainty."
+      ],
+      "guided": {
+        "prompt": "H₀: μ=100, observed mean 106, SE=3. z statistic?",
+        "hint": "Difference/SE.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Given p=0.12 and α=0.05, reject or fail to reject? Explain.",
+        "hint": "Compare p to threshold.",
+        "solution": "Fail to reject H₀; data are not sufficiently inconsistent with H₀ at this level.",
+        "rubric": [
+          "Fail to reject",
+          "p>α"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "An apparently significant study has substantial selection bias. Does p<0.05 resolve this?",
+        "hint": "Test assumptions and sampling quality matter.",
+        "solution": "No; p-value depends on the model/design and cannot repair unrepresentative sampling. Evaluate bias before generalising.",
+        "rubric": [
+          "No",
+          "Model/sampling assumptions",
+          "Bias not corrected"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "H₀ mean 40, observed 35, SE=2.5. z statistic?",
+        "hint": "(35−40)/2.5.",
+        "solution": "−2.",
+        "answer": -2,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What does a p-value condition on?",
+          "back": "The null model being true."
+        },
+        {
+          "front": "Does fail-to-reject prove the null?",
+          "back": "No."
+        }
+      ],
+      "article": "knowledge.mathematics.statistics",
+      "prerequisites": [
+        "lc2028:maths:confidence-intervals"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.7 · Large-sample tests and p-values",
+        "pdfPage": 21,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Never interpret p as the probability H₀ is true. Statistical significance does not establish practical importance or eliminate study bias."
+    },
+    {
+      "id": "lc2028:maths:coordinate-geometry",
+      "subject": "maths",
+      "strand": "Geometry and trigonometry",
+      "title": "Coordinate geometry: lines and distance",
+      "goal": "Calculate slope and use parallel/perpendicular conditions and point-to-line distance.",
+      "notes": [
+        "For nonvertical line through (x₁,y₁),(x₂,y₂), slope m=(y₂−y₁)/(x₂−x₁). Parallel lines have same slope where defined.",
+        "Nonvertical perpendicular slopes multiply to −1; vertical and horizontal lines are also perpendicular, separately.",
+        "Distance from point (x₀,y₀) to ax+by+c=0 is |ax₀+by₀+c|/√(a²+b²). Use positive distance."
+      ],
+      "worked": [
+        "Line through (1,2) and (3,6): m=4/2=2.",
+        "Equation y−2=2(x−1), so y=2x.",
+        "Perpendicular nonvertical line has slope −1/2."
+      ],
+      "guided": {
+        "prompt": "Slope of line through (−2,1) and (2,9)?",
+        "hint": "(9−1)/(2−(−2)).",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Line slope is 4. Perpendicular slope?",
+        "hint": "Negative reciprocal.",
+        "solution": "−1/4.",
+        "answer": -0.25,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Distance from origin to 3x+4y−10=0?",
+        "hint": "Absolute numerator 10; denominator 5.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Slope of line joining (1,5),(4,−1)?",
+        "hint": "(−1−5)/(4−1).",
+        "solution": "−2.",
+        "answer": -2,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Why isn't a vertical line's slope zero?",
+          "back": "Division by zero; slope undefined."
+        },
+        {
+          "front": "Why absolute value in point-to-line distance?",
+          "back": "Distance is nonnegative."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:linear-equations"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2 · Coordinate geometry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Perpendicular slope is the negative reciprocal, not simply negative. For vertical/horizontal cases use the geometric relation."
+    },
+    {
+      "id": "lc2028:maths:circles",
+      "subject": "maths",
+      "strand": "Geometry and trigonometry",
+      "title": "Circle equations and intersections",
+      "goal": "Read centres and radii, complete the square and distinguish secant/tangent/no-intersection.",
+      "notes": [
+        "Standard equation (x−h)²+(y−k)²=r²: centre (h,k), radius r≥0.",
+        "General form x²+y²+2gx+2fy+c=0 has centre (−g,−f), r²=g²+f²−c; a positive-radius real circle requires r²>0.",
+        "Substitute a line into the circle equation and solve. Two distinct real solutions imply secant; one repeated root tangent; none no intersection."
+      ],
+      "worked": [
+        "x²+y²−4x+6y−12=0.",
+        "Complete squares: (x−2)²+(y+3)²=25.",
+        "Centre (2,−3), radius 5."
+      ],
+      "guided": {
+        "prompt": "Radius of (x−4)²+(y+1)²=36?",
+        "hint": "Square root of 36.",
+        "solution": "6.",
+        "answer": 6,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Find radius of x²+y²−6x−8y=0.",
+        "hint": "Centre (3,4), r²=9+16.",
+        "solution": "5.",
+        "answer": 5,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Circle x²+y²=25 and line y=3. Find positive x-coordinate of intersection.",
+        "hint": "x²=25−9.",
+        "solution": "x=4 (other intersection x=−4).",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Radius of x²+y²+2x−4y−4=0?",
+        "hint": "Complete to centre (−1,2), r²=1+4+4.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Centre of (x−2)²+(y+3)²=25?",
+          "back": "(2,−3)."
+        },
+        {
+          "front": "What does a repeated root on line substitution signify?",
+          "back": "A tangent intersection."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:coordinate-geometry",
+        "lc2028:maths:quadratics"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2 · Coordinate geometry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Centre signs in the standard form are opposite the signs inside the brackets. Radius is the square root of the right-hand side."
+    },
+    {
+      "id": "lc2028:maths:sine-cosine-rules",
+      "subject": "maths",
+      "strand": "Geometry and trigonometry",
+      "title": "Non-right triangles",
+      "goal": "Choose sine rule, cosine rule or area formula for a general triangle.",
+      "notes": [
+        "Opposite sides a,b,c correspond to angles A,B,C. Sine rule a/sin A=b/sin B; cosine rule c²=a²+b²−2ab cos C.",
+        "For two sides enclosing angle C, area=½ab sin C. Cosine rule fits two sides and included angle or three known sides.",
+        "Sine rule may yield an ambiguous pair of triangles in SSA configurations. Check feasible angles and given context."
+      ],
+      "worked": [
+        "Sides a=6, b=8 meet at angle C=60°.",
+        "c²=36+64−2×6×8×0.5=52.",
+        "c=√52≈7.211."
+      ],
+      "guided": {
+        "prompt": "Two sides 8 and 5 enclose angle 30°. Area?",
+        "hint": "½×8×5×sin 30°.",
+        "solution": "10.",
+        "answer": 10,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Sides 3 and 4 enclose 90°. Opposite side?",
+        "hint": "cos 90°=0.",
+        "solution": "√(9+16)=5.",
+        "answer": 5,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "In a triangle a=5 opposite A=30°, B=90°. Find b.",
+        "hint": "a/sin A=b/sin B.",
+        "solution": "b=5×1/0.5=10.",
+        "answer": 10,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Two sides 7 and 6 enclose 30°. Area?",
+        "hint": "½×7×6×0.5.",
+        "solution": "10.5.",
+        "answer": 10.5,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Which rule with known two sides and included angle?",
+          "back": "Cosine rule for third side; area formula for area."
+        },
+        {
+          "front": "What must you check in ambiguous sine-rule cases?",
+          "back": "A second possible angle and triangle feasibility."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:trigonometry"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.3 · Trigonometry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "The angle in the cosine rule and area formula must be included between the stated sides. In sine rule match each side to its opposite angle."
+    },
+    {
+      "id": "lc2028:maths:radians-trig",
+      "subject": "maths",
+      "strand": "Geometry and trigonometry",
+      "title": "Radians and trigonometric equations",
+      "goal": "Convert between degrees and radians, use arc length and solve periodic angle equations.",
+      "notes": [
+        "360°=2π radians; 180°=π. For θ in radians, arc length s=rθ and sector area A=½r²θ.",
+        "sin and cos are periodic with period 2π; identify quadrant and all roots in the requested interval.",
+        "For equations such as sin(nθ)=0, set u=nθ and solve over the enlarged u-interval before converting back."
+      ],
+      "worked": [
+        "Find arc length for radius 6, angle 60°.",
+        "Convert 60°=π/3.",
+        "s=6×π/3=2π."
+      ],
+      "guided": {
+        "prompt": "Convert 90° to multiples of π; enter coefficient (π not included).",
+        "hint": "90/180.",
+        "solution": "0.5.",
+        "answer": 0.5,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Sector radius 4, angle 1.5 radians. Area?",
+        "hint": "½ r²θ.",
+        "solution": "12.",
+        "answer": 12,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Solve cos θ=0.5 on 0≤θ<2π. State both roots.",
+        "hint": "Cos positive in first and fourth quadrants.",
+        "solution": "π/3 and 5π/3.",
+        "rubric": [
+          "π/3",
+          "5π/3",
+          "Both within range"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "How many solutions sin(2θ)=0 on 0≤θ<2π?",
+        "hint": "Solve 2θ=kπ; θ=kπ/2 for k=0,1,2,3.",
+        "solution": "4.",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "How many radians in a full turn?",
+          "back": "2π."
+        },
+        {
+          "front": "Why check every quadrant?",
+          "back": "Trig functions are periodic and generally have multiple solutions."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:trigonometry"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.3 · Radian measure and trigonometric equations",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not substitute degree values into s=rθ. A calculator inverse trig result may supply only one of several valid roots."
+    },
+    {
+      "id": "lc2028:maths:geometric-series",
+      "subject": "maths",
+      "strand": "Number",
+      "title": "Sequences and series",
+      "goal": "Identify arithmetic/geometric sequences and calculate finite and infinite sums where valid.",
+      "notes": [
+        "Arithmetic sequence has common difference d: uₙ=a+(n−1)d, finite sum Sₙ=n/2(2a+(n−1)d).",
+        "Geometric sequence has common ratio r: uₙ=arⁿ⁻¹, finite sum Sₙ=a(1−rⁿ)/(1−r) for r≠1; for r=1, Sₙ=na.",
+        "Infinite geometric sum is a/(1−r) only when |r|<1."
+      ],
+      "worked": [
+        "Find sum of 3+6+12+24.",
+        "a=3, r=2, n=4.",
+        "S₄=3(1−16)/(1−2)=45."
+      ],
+      "guided": {
+        "prompt": "Arithmetic sequence 5,8,11,… Find sixth term.",
+        "hint": "a=5, d=3, n=6.",
+        "solution": "5+5×3=20.",
+        "answer": 20,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Geometric sum 4+2+1+… to infinity?",
+        "hint": "r=0.5, |r|<1.",
+        "solution": "4/(1−0.5)=8.",
+        "answer": 8,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A ball travels 12 m then half as far on each successive leg of an ideal model. Total distance of infinite sequence?",
+        "hint": "a=12, r=0.5.",
+        "solution": "24 m.",
+        "answer": 24,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Arithmetic sum first 5 terms, a=2, d=3?",
+        "hint": "5/2(4+12).",
+        "solution": "40.",
+        "answer": 40,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Condition for geometric series sum to infinity?",
+          "back": "|r|<1, except trivial zero series."
+        },
+        {
+          "front": "Difference sequence and series?",
+          "back": "Sequence lists terms; series sums terms."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:compound-growth"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.1 · Patterns and series",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "The n-th term and sum of n terms are not interchangeable. An infinite sum formula does not apply to a geometric ratio of magnitude at least 1."
+    },
+    {
+      "id": "lc2028:maths:induction",
+      "subject": "maths",
+      "strand": "Number",
+      "title": "Mathematical induction",
+      "goal": "Structure a simple proof using base case, hypothesis and induction step.",
+      "notes": [
+        "For a statement P(n) over consecutive positive integers, prove a base P(1) (or appropriate starting n).",
+        "Assume P(k) for an arbitrary k in range, then use that assumption to establish P(k+1). Do not assume the desired conclusion.",
+        "Induction proves all subsequent integer cases once base and implication hold, not merely several numerical examples."
+      ],
+      "worked": [
+        "Claim 1+2+…+n=n(n+1)/2.",
+        "Base n=1 gives 1 both sides. Assume Sₖ=k(k+1)/2.",
+        "Sₖ₊₁=Sₖ+k+1=k(k+1)/2+(k+1)=(k+1)(k+2)/2. Therefore inductive step holds."
+      ],
+      "guided": {
+        "prompt": "For claim sum first n odd integers=n², verify n=1 and state next added term at k+1.",
+        "hint": "Odd terms 1,3,5,….",
+        "solution": "At n=1, 1=1². Next term after k odds is 2k+1.",
+        "rubric": [
+          "Base case true",
+          "Next odd number 2k+1"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Complete inductive algebra for sum odds assuming Sₖ=k².",
+        "hint": "Add 2k+1.",
+        "solution": "Sₖ₊₁=k²+2k+1=(k+1)².",
+        "rubric": [
+          "Uses hypothesis",
+          "Adds correct next term",
+          "Obtains square"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Prove using induction that 3 divides 4ⁿ−1 for positive n.",
+        "hint": "Base 4−1=3; write 4^(k+1)−1=4(4^k−1)+3.",
+        "solution": "Base divisible; assume 4^k−1=3m; then 4^(k+1)−1=12m+3=3(4m+1). Thus all positive integers.",
+        "rubric": [
+          "Base case",
+          "Inductive assumption",
+          "Algebra separates multiple of 3",
+          "Conclusion"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why isn't checking n=1,2,3 enough to prove a statement for all n?",
+        "hint": "Finite tested set versus an implication covering arbitrary k.",
+        "solution": "Many statements hold for initial examples yet fail later. Need general step or another valid proof.",
+        "rubric": [
+          "Finite examples insufficient",
+          "General implication"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Three parts of induction?",
+          "back": "Base, induction hypothesis, induction step."
+        },
+        {
+          "front": "Can you assume P(k+1) to prove P(k+1)?",
+          "back": "No; that is circular reasoning."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:geometric-series",
+        "lc2028:maths:linear-equations"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.1 · Proof by induction",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Showing P(k+1) is true for one particular k is not the induction step. Prove the implication for an arbitrary k."
+    },
+    {
+      "id": "lc2028:maths:logarithms",
+      "subject": "maths",
+      "strand": "Number",
+      "title": "Indices and logarithms",
+      "goal": "Apply exponent laws, logarithm laws and solve simple exponential equations.",
+      "notes": [
+        "For positive a≠1, logₐx=y iff aʸ=x, with x>0.",
+        "logₐ(xy)=logₐx+logₐy; logₐ(x/y)=logₐx−logₐy; logₐ(x^q)=q logₐx for positive arguments where defined.",
+        "Change of base: logₐx=ln x/ln a. Check real-domain restrictions before solving."
+      ],
+      "worked": [
+        "Solve 2ˣ=20.",
+        "Take ln of both sides: x ln 2=ln20.",
+        "x=ln20/ln2≈4.3219."
+      ],
+      "guided": {
+        "prompt": "Find log₂32.",
+        "hint": "2 raised to which power?",
+        "solution": "5.",
+        "answer": 5,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Solve 3ˣ=81.",
+        "hint": "81=3⁴.",
+        "solution": "4.",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A quantity doubles every 3 years. Model Q(t)=Q₀2^(t/3). Time for quantity to grow by factor 8?",
+        "hint": "8=2³; t/3=3.",
+        "solution": "9 years.",
+        "answer": 9,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Evaluate log₁₀0.01.",
+        "hint": "0.01=10⁻².",
+        "solution": "−2.",
+        "answer": -2,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Can logₐ(x+y) be split into logₐx+logₐy?",
+          "back": "No."
+        },
+        {
+          "front": "Domain for real logₐx?",
+          "back": "x>0, with a>0 and a≠1."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:compound-growth"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.2 · Indices and logarithms",
+        "pdfPage": 31,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=31",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Logarithms turn multiplication into addition, not addition into addition. Check that each logarithm argument remains positive."
+    },
+    {
+      "id": "lc2028:maths:rational-algebra",
+      "subject": "maths",
+      "strand": "Algebra",
+      "title": "Rational expressions and excluded values",
+      "goal": "Simplify and solve rational expressions while preserving restrictions.",
+      "notes": [
+        "A rational algebraic expression is undefined where its original denominator is zero.",
+        "Factor numerator and denominator to cancel common nonzero factors; never cancel terms joined by addition unless they are factors.",
+        "When solving by multiplying by denominators, carry original excluded values and check answers against the original equation."
+      ],
+      "worked": [
+        "Simplify (x²−9)/(x−3).",
+        "Factor numerator (x−3)(x+3).",
+        "For x≠3, expression equals x+3; original x=3 remains excluded."
+      ],
+      "guided": {
+        "prompt": "Evaluate simplified (x²−4)/(x−2) at x=5.",
+        "hint": "Factor, x≠2.",
+        "solution": "x+2=7.",
+        "answer": 7,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Solve 6/(x−1)=3.",
+        "hint": "x≠1; 6=3(x−1).",
+        "solution": "x=3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A sensor model is (t²−1)/(t−1); someone claims t=1 is now allowed since simplification gives t+1. Explain.",
+        "hint": "Domain belongs to original formula.",
+        "solution": "Incorrect: original denominator is zero at t=1, so simplification agrees only for t≠1. A separate extended function could fill the hole.",
+        "rubric": [
+          "Original denominator zero",
+          "t=1 excluded",
+          "Extension distinction"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Solve 8/(x+2)=2.",
+        "hint": "x≠−2; x+2=4.",
+        "solution": "x=2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What values must be excluded?",
+          "back": "Zeros of original denominators."
+        },
+        {
+          "front": "Can cancel x in (x+2)/x leaving 2?",
+          "back": "No; numerator is a sum, not a common factor."
+        }
+      ],
+      "article": "knowledge.mathematics.linear-equations",
+      "prerequisites": [
+        "lc2028:maths:linear-equations",
+        "lc2028:maths:quadratics"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "4.1–4.2 · Rational algebra",
+        "pdfPage": 37,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=37",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Cancel factors, not addends. A value excluded by the original denominator is not reinstated merely by simplification."
+    },
+    {
+      "id": "lc2028:maths:factor-theorem",
+      "subject": "maths",
+      "strand": "Algebra",
+      "title": "Factor theorem and cubic roots",
+      "goal": "Use a known polynomial root to factor a polynomial and find remaining roots.",
+      "notes": [
+        "For polynomial f, (x−a) is a factor iff f(a)=0. The remainder on division by x−a equals f(a).",
+        "After finding an integer root, divide out its linear factor to obtain a lower-degree polynomial.",
+        "For a cubic factored into linear and quadratic factors, solve the remaining quadratic, counting repeated roots appropriately."
+      ],
+      "worked": [
+        "f(x)=x³−6x²+11x−6.",
+        "f(1)=1−6+11−6=0 so x−1 is a factor.",
+        "Divide to x²−5x+6=(x−2)(x−3), roots 1,2,3."
+      ],
+      "guided": {
+        "prompt": "For f(x)=x³−4x, determine f(2).",
+        "hint": "8−8.",
+        "solution": "0.",
+        "answer": 0,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "If (x−3) is a factor of f(x)=x²+kx−9, find k.",
+        "hint": "Put x=3: 9+3k−9=0.",
+        "solution": "k=0.",
+        "answer": 0,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Solve x³−4x²+x+6=0 given x=2 is a root. Find all real roots.",
+        "hint": "Divide by x−2.",
+        "solution": "Quotient x²−2x−3=(x−3)(x+1); roots −1,2,3.",
+        "rubric": [
+          "−1",
+          "2",
+          "3",
+          "Valid factorisation reasoning"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Find remainder when f(x)=2x³+x−1 divided by x−2.",
+        "hint": "Remainder=f(2).",
+        "solution": "16+2−1=17.",
+        "answer": 17,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Factor theorem condition?",
+          "back": "f(a)=0 iff x−a divides f(x)."
+        },
+        {
+          "front": "Remainder after division by x−a?",
+          "back": "f(a)."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:quadratics"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "4.2 · Factor theorem and polynomial equations",
+        "pdfPage": 39,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A root a corresponds to the factor x−a. Finding one cubic root is not the complete solution if further real roots remain."
+    },
+    {
+      "id": "lc2028:maths:functions-inverses",
+      "subject": "maths",
+      "strand": "Functions",
+      "title": "Function composition and inverse",
+      "goal": "Evaluate composed functions and find inverses for bijective functions on stated domains.",
+      "notes": [
+        "A function assigns exactly one output per input. In f∘g, first apply g, then f.",
+        "A bijection is both one-to-one (injective) and onto its codomain (surjective). Its inverse reverses the input/output mapping.",
+        "For an inverse formula, write y=f(x), solve for x in terms of y and rename. Domain and range swap; not all functions are invertible on unrestricted domains."
+      ],
+      "worked": [
+        "f(x)=2x+3, g(x)=x².",
+        "(f∘g)(2)=f(4)=11; (g∘f)(2)=g(7)=49.",
+        "f inverse: y=2x+3 → x=(y−3)/2."
+      ],
+      "guided": {
+        "prompt": "f(x)=x+4, g(x)=3x. Find (f∘g)(2).",
+        "hint": "Apply g first.",
+        "solution": "3×2+4=10.",
+        "answer": 10,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "f(x)=5x−1. Find f⁻¹(14).",
+        "hint": "Solve 5x−1=14.",
+        "solution": "x=3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Why does f(x)=x² fail to have inverse as a function over all reals? What restriction could help?",
+        "hint": "Different inputs ±x produce same output.",
+        "solution": "Not injective over R; restrict x≥0 with range ≥0 to obtain inverse √x.",
+        "rubric": [
+          "Not injective",
+          "± same value",
+          "Valid restricted domain"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "f(x)=x−2, g(x)=x². Evaluate (g∘f)(5).",
+        "hint": "Apply f=3, square.",
+        "solution": "9.",
+        "answer": 9,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Order of f∘g?",
+          "back": "g first, f second."
+        },
+        {
+          "front": "What property permits an inverse on the full codomain?",
+          "back": "Bijection."
+        }
+      ],
+      "article": "knowledge.mathematics.functions",
+      "prerequisites": [
+        "lc2028:maths:linear-equations",
+        "lc2028:maths:quadratics"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "5.1 · Functions",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Function composition is usually not commutative. An inverse is not a reciprocal, and domain restrictions matter."
+    },
+    {
+      "id": "lc2028:maths:chain-product",
+      "subject": "maths",
+      "strand": "Functions",
+      "title": "Differentiation: chain and product rules",
+      "goal": "Differentiate compositions and products without confusing their derivative laws.",
+      "notes": [
+        "Chain rule for y=f(g(x)): dy/dx=f′(g(x))g′(x). Differentiate outer structure then multiply by inner derivative.",
+        "For u(x)v(x), derivative u′v+uv′, not u′v′. For quotient u/v, use (u′v−uv′)/v² where v≠0.",
+        "Simplify carefully without losing domain restrictions; verify by evaluating or using an equivalent expanded function where possible."
+      ],
+      "worked": [
+        "Differentiate y=(2x+1)³.",
+        "Outer derivative 3(2x+1)²; inner derivative 2.",
+        "y′=6(2x+1)²."
+      ],
+      "guided": {
+        "prompt": "Gradient of y=(x+2)² at x=3?",
+        "hint": "Derivative 2(x+2).",
+        "solution": "10.",
+        "answer": 10,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "For y=x(x²+1), find derivative at x=2.",
+        "hint": "Expand x³+x or product rule.",
+        "solution": "3x²+1=13 at x=2.",
+        "answer": 13,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "An area model A(x)=(3x+2)². Find rate of change at x=2.",
+        "hint": "Use chain rule.",
+        "solution": "A′=6(3x+2)=48 at x=2.",
+        "answer": 48,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Gradient of y=(4x−1)² at x=1?",
+        "hint": "2(4x−1)×4.",
+        "solution": "24.",
+        "answer": 24,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Chain rule?",
+          "back": "Outer derivative at inner times inner derivative."
+        },
+        {
+          "front": "Product rule?",
+          "back": "u′v+uv′."
+        }
+      ],
+      "article": "knowledge.mathematics.derivatives",
+      "prerequisites": [
+        "lc2028:maths:derivatives",
+        "lc2028:maths:functions-inverses"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "5.2 · Differentiation rules",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not omit the inner derivative in the chain rule, and do not multiply both derivatives together as a product rule."
+    },
+    {
+      "id": "lc2028:maths:optimisation",
+      "subject": "maths",
+      "strand": "Functions",
+      "title": "Stationary points and optimisation",
+      "goal": "Identify candidates for extrema using derivatives and check feasible domains.",
+      "notes": [
+        "Stationary points satisfy f′(x)=0 where differentiable. Derivative sign-change can distinguish maxima/minima; f″<0 or >0 gives local max/min in suitable cases.",
+        "A global constrained optimum may occur at endpoints or nondifferentiable points. Evaluate feasible candidates rather than assuming any stationary point wins.",
+        "Translate a word problem into one variable and state physical domain; interpret optimised quantity and units."
+      ],
+      "worked": [
+        "Rectangle perimeter 20 m, side x and 10−x.",
+        "Area A=10x−x² for 0≤x≤10. A′=10−2x=0 at x=5.",
+        "Second derivative −2; endpoints area 0. Max area 25 m²."
+      ],
+      "guided": {
+        "prompt": "Find x of stationary point for f(x)=x²−6x+1.",
+        "hint": "Derivative 2x−6.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "f(x)=−x²+8x on 0≤x≤8. Maximum value?",
+        "hint": "f′=8−2x=0 at 4.",
+        "solution": "−16+32=16.",
+        "answer": 16,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A rectangle perimeter 40 m has sides x and 20−x. Maximum area in m²?",
+        "hint": "A=20x−x², largest at x=10.",
+        "solution": "100 m².",
+        "answer": 100,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Find x minimising f(x)=x²−4x+9.",
+        "hint": "Derivative=2x−4.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What should be checked as well as stationary points on a closed interval?",
+          "back": "Endpoints and any nondifferentiable points."
+        },
+        {
+          "front": "Does f′(x)=0 always indicate local max or min?",
+          "back": "No; e.g. x³ at zero."
+        }
+      ],
+      "article": "knowledge.mathematics.derivatives",
+      "prerequisites": [
+        "lc2028:maths:derivatives",
+        "lc2028:maths:chain-product"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "5.2 · Maxima/minima and applications",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "The derivative tells gradient, not function value. A stationary point is a candidate; compare endpoints and domain feasibility."
+    },
+    {
+      "id": "lc2028:maths:integration-average",
+      "subject": "maths",
+      "strand": "Functions",
+      "title": "Areas and average values",
+      "goal": "Use definite integration for signed/unsigned area and average value over an interval.",
+      "notes": [
+        "For continuous f, ∫ from a to b f(x) dx computes signed area. Geometric area between two curves is integral of top minus bottom, split where order changes.",
+        "Average value over [a,b] is 1/(b−a) times definite integral, for b>a.",
+        "Differentiate your antiderivative to check it. For area from a negative integrand, use sign or appropriate absolute-value splitting."
+      ],
+      "worked": [
+        "Average of f(x)=2x on [1,3].",
+        "Definite integral [x²]₁³=9−1=8.",
+        "Divide by interval length 2: average value 4."
+      ],
+      "guided": {
+        "prompt": "Find area under y=x on interval [0,4].",
+        "hint": "Antiderivative x²/2.",
+        "solution": "8.",
+        "answer": 8,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Find average value of f(x)=3x² on [0,3].",
+        "hint": "Integral=27, divide by 3.",
+        "solution": "9.",
+        "answer": 9,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A velocity v(t)=2t−4 m/s from t=0 to 4. Total distance in m?",
+        "hint": "Split at velocity zero, t=2; geometric distance is two triangle areas.",
+        "solution": "Each triangle 1/2×2×4=4; total 8 m. Net displacement 0.",
+        "answer": 8,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Average value of f(x)=4x on [0,2]?",
+        "hint": "Integral [2x²]₀²=8, divide by 2.",
+        "solution": "4.",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Average value formula?",
+          "back": "Definite integral divided by interval length."
+        },
+        {
+          "front": "Can signed area cancel across x-axis?",
+          "back": "Yes; geometric area must account for both sides positively."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:integration",
+        "lc2028:maths:functions-inverses"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "5.2 · Integration, region area and average value",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not equate signed integral with total geometric area or total travelled distance when function changes sign."
+    },
+    {
+      "id": "lc2028:maths:binomial-theorem",
+      "subject": "maths",
+      "strand": "Algebra",
+      "title": "Binomial expansions",
+      "goal": "Find coefficients in powers of a two-term expression without multiplying the entire expression.",
+      "notes": [
+        "For nonnegative integer n, (a+b)^n=Σ from k=0 to n C(n,k)a^(n−k)b^k.",
+        "The k-th power of b corresponds to a^(n−k); term ordering normally begins k=0. Track any coefficient or minus sign inside b.",
+        "To find a particular power of x, identify its k before computing the coefficient."
+      ],
+      "worked": [
+        "Find coefficient of x² in (1+2x)^4.",
+        "Choose k=2, C(4,2)=6.",
+        "Coefficient=6×2²=24."
+      ],
+      "guided": {
+        "prompt": "Coefficient of x in (1+x)^5?",
+        "hint": "k=1.",
+        "solution": "5.",
+        "answer": 5,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Coefficient of x² in (2+x)^4?",
+        "hint": "C(4,2)×2².",
+        "solution": "24.",
+        "answer": 24,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Find coefficient of x³ in (1−2x)^5.",
+        "hint": "k=3; sign from (−2)^3.",
+        "solution": "10×(−8)=−80.",
+        "answer": -80,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Coefficient of x² in (1+3x)^3?",
+        "hint": "C(3,2)×3².",
+        "solution": "27.",
+        "answer": 27,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What chooses coefficient of a^(n−k)b^k?",
+          "back": "C(n,k)."
+        },
+        {
+          "front": "Why keep minus signs in b?",
+          "back": "Odd powers retain negative sign."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:counting",
+        "lc2028:maths:factor-theorem"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "4.1 · Binomial theorem",
+        "pdfPage": 37,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=37",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "The power index starts at k=0; do not confuse the third term with k=3. Apply binomial coefficient and every internal constant or sign."
+    },
+    {
+      "id": "lc2028:maths:complex-polar",
+      "subject": "maths",
+      "strand": "Algebra",
+      "title": "Polar complex numbers and De Moivre",
+      "goal": "Use modulus and argument to multiply and raise complex numbers to integer powers.",
+      "notes": [
+        "A nonzero complex number z=a+bi can be written r(cosθ+i sinθ), r=√(a²+b²)>0. θ is an argument; possible arguments differ by multiples of 2π.",
+        "Multiplication multiplies moduli and adds arguments. Division divides moduli and subtracts arguments.",
+        "For positive integer n, De Moivre gives zⁿ=rⁿ(cos nθ+i sin nθ). Check argument quadrant from real and imaginary signs."
+      ],
+      "worked": [
+        "z=√3+i.",
+        "r=√(3+1)=2, θ=π/6.",
+        "z³=8(cos π/2+i sin π/2)=8i."
+      ],
+      "guided": {
+        "prompt": "Modulus of 6+8i?",
+        "hint": "√(36+64).",
+        "solution": "10.",
+        "answer": 10,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "z=2(cos π/3+i sin π/3). What is modulus of z³?",
+        "hint": "Raise r to third power.",
+        "solution": "8.",
+        "answer": 8,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "w has modulus 3 and argument π/4. Express w² in rectangular form.",
+        "hint": "Modulus 9 and angle π/2.",
+        "solution": "9i.",
+        "rubric": [
+          "Modulus squared 9",
+          "Angle π/2",
+          "Rectangular answer 9i"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Argument of −1+i in multiples of π on [0,2π)? Enter coefficient.",
+        "hint": "Quadrant II; 135°.",
+        "solution": "3/4.",
+        "answer": 0.75,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What happens to moduli under multiplication?",
+          "back": "They multiply."
+        },
+        {
+          "front": "Why check quadrant for argument?",
+          "back": "Tangent ratio alone does not distinguish every quadrant."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:complex-numbers",
+        "lc2028:maths:radians-trig"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "4.4 · Complex numbers in polar form",
+        "pdfPage": 39,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not raise cosθ and sinθ separately to a power. Use De Moivre: multiply the angle by n and raise the modulus to n."
+    },
+    {
+      "id": "lc2028:maths:first-principles",
+      "subject": "maths",
+      "strand": "Functions",
+      "title": "Differentiation from first principles",
+      "goal": "Use the difference quotient and a limit to derive linear and quadratic derivatives.",
+      "notes": [
+        "Derivative at x is f′(x)=lim as h→0 of [f(x+h)−f(x)]/h when the limit exists.",
+        "The variable h is nonzero while simplifying the quotient; never substitute h=0 into an unsimplified denominator.",
+        "Expand f(x+h), subtract f(x) with brackets, cancel h legitimately, then take the limit."
+      ],
+      "worked": [
+        "f(x)=x². Construct [ (x+h)²−x² ]/h.",
+        "Expand: (2xh+h²)/h=2x+h for h≠0.",
+        "Limit h→0 gives f′(x)=2x."
+      ],
+      "guided": {
+        "prompt": "For f(x)=3x+2, simplify difference quotient for nonzero h.",
+        "hint": "[3(x+h)+2−(3x+2)]/h.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "For f(x)=2x², find derivative at x=3 using first-principles result.",
+        "hint": "[(2(x+h)²−2x²)/h]=4x+2h; limit 4x.",
+        "solution": "12.",
+        "answer": 12,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Derive derivative of f(x)=x²+2x from first principles.",
+        "hint": "Expand f(x+h), subtract carefully.",
+        "solution": "Quotient=(2xh+h²+2h)/h=2x+h+2. Limit gives 2x+2.",
+        "rubric": [
+          "Correct difference quotient",
+          "Expansion and cancellation",
+          "Limit gives 2x+2"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "For linear f(x)=7x−4, derivative from difference quotient?",
+        "hint": "Subtract, divide by h.",
+        "solution": "7.",
+        "answer": 7,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Why is h nonzero initially?",
+          "back": "Difference quotient divides by h; only take the limit after cancellation."
+        },
+        {
+          "front": "Derivative of x² from first principles?",
+          "back": "2x."
+        }
+      ],
+      "article": "knowledge.mathematics.derivatives",
+      "prerequisites": [
+        "lc2028:maths:derivatives"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "5.2 · Differentiate from first principles",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not dismiss the numerator as zero by substituting h=0 before simplifying. The quotient is considered for h≠0."
+    },
+    {
+      "id": "lc2028:maths:present-value",
+      "subject": "maths",
+      "strand": "Number",
+      "title": "Present value and idealised repayment models",
+      "goal": "Compute discounted value of future sums using a fixed-period mathematical model.",
+      "notes": [
+        "A future payment F in n periods at constant annual/period interest rate r has present value F/(1+r)^n in the simplified model.",
+        "Repeated equal end-of-period payments form a geometric series of discounted terms. Present value is the sum of those terms.",
+        "Match rate with period and payment timing. This is a textbook model, not an actual loan quotation; fees, variable rates and contractual terms change real outcomes."
+      ],
+      "worked": [
+        "€121 received in two years at 10% annual discount rate.",
+        "PV=121/(1.1²).",
+        "PV=€100."
+      ],
+      "guided": {
+        "prompt": "€110 due after 1 year at rate 10%. Present value in euro?",
+        "hint": "Divide by 1.1.",
+        "solution": "100.",
+        "answer": 100,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "€242 after two years at 10% rate. Present value?",
+        "hint": "Divide by 1.21.",
+        "solution": "200.",
+        "answer": 200,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Two equal end-of-year payments €110 each, discount rate 10%. Total present value rounded to cents?",
+        "hint": "PV=110/1.1+110/1.21.",
+        "solution": "100+90.909…=€190.91.",
+        "answer": 190.9090909090909,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "€400 after two years at zero discount rate. Present value?",
+        "hint": "No growth/discount.",
+        "solution": "400.",
+        "answer": 400,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Present value formula for one future payment?",
+          "back": "F/(1+r)^n under fixed period assumptions."
+        },
+        {
+          "front": "Why specify payment timing?",
+          "back": "Different times have different discount factors."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:compound-growth",
+        "lc2028:maths:geometric-series"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.3 · Arithmetic and present value",
+        "pdfPage": 33,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=33",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not use the annual rate as a monthly rate or ignore payment timing. Formula exercises are not advice on actual credit or investments."
+    },
+    {
+      "id": "lc2028:maths:geometry-proof",
+      "subject": "maths",
+      "strand": "Geometry and trigonometry",
+      "title": "Synthetic geometry and similarity proofs",
+      "goal": "Build a short deduction using angle relationships, similarity and justified proportions.",
+      "notes": [
+        "Parallel lines imply equal corresponding/alternate angles where the appropriate transversal conditions hold.",
+        "Two triangles with two equal corresponding angles (AA) are similar; their corresponding side ratios are equal.",
+        "A proof should identify assumptions, reference known theorem/reason at each step and keep correspondence consistent. A diagram that looks right is not proof."
+      ],
+      "worked": [
+        "Triangle ABC has D on AB and E on AC, with DE parallel to BC.",
+        "Angles ADE and ABC correspond; AED and ACB correspond, so triangles ADE and ABC are similar by AA.",
+        "Therefore AD/AB=AE/AC=DE/BC."
+      ],
+      "guided": {
+        "prompt": "In similar triangles ADE and ABC, AD=3, AB=6, AC=10. Find AE.",
+        "hint": "Corresponding scale 1/2.",
+        "solution": "5.",
+        "answer": 5,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Why can one conclude similarity from equal corresponding angle pairs?",
+        "hint": "Name the known criterion.",
+        "solution": "AA similarity; triangle angle sums fix the third angle.",
+        "rubric": [
+          "AA similarity",
+          "Corresponding angles"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Parallel segment DE divides sides AB and AC of triangle ABC. Show DE/BC=AD/AB.",
+        "hint": "Derive angle equalities then correspond sides.",
+        "solution": "Parallel lines give corresponding equal angles; by AA, triangles ADE and ABC are similar. Corresponding sides have equal ratios.",
+        "rubric": [
+          "Correct angle relation",
+          "AA similarity",
+          "Correspondence and ratio"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "A triangle scaled by factor 3 has original area 4 cm². New area?",
+        "hint": "Area scale factor is square of length factor.",
+        "solution": "36 cm².",
+        "answer": 36,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What is AA similarity?",
+          "back": "Two equal corresponding angles establish triangle similarity."
+        },
+        {
+          "front": "How does area scale relative to lengths?",
+          "back": "By the square of the length scale factor."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:trigonometry",
+        "lc2028:maths:sine-cosine-rules"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.1 · Synthetic geometry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not infer equality or parallelism merely from a diagram's appearance. Cite the given condition or a valid theorem."
+    },
+    {
+      "id": "lc2028:music:staff-key-signatures",
+      "subject": "music",
+      "strand": "Composing",
+      "title": "Staff reading and key signatures",
+      "goal": "Read staff positions in treble and bass clefs and identify common major/minor signatures.",
+      "notes": [
+        "Treble clef places G on second line from bottom; bass clef places F on fourth line from bottom. Staff positions move by letter name, one step between adjacent line and space.",
+        "Order of sharps: F C G D A E B; order of flats: B E A D G C F. A key signature establishes default alterations for relevant notes unless changed.",
+        "Relative major/minor can share a signature, e.g. C major/A minor. Determine actual tonal centre from musical context, not signature alone. The applicable HL composing syllabus supports keys up to four sharps/flats."
+      ],
+      "worked": [
+        "G major signature contains one sharp (F♯).",
+        "E minor is relative minor with the same signature.",
+        "A raised leading tone in E harmonic minor, D♯, is an additional accidental, not part of this key signature."
+      ],
+      "guided": {
+        "prompt": "What line (counted from bottom) does treble clef identify as G?",
+        "hint": "Line two.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "How many sharps in D major?",
+        "hint": "G major one; D major adds C♯.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A score has two flats in the key signature. Name relative major and minor, then explain why tonal centre still needs checking.",
+        "hint": "Flats B♭, E♭; major B♭.",
+        "solution": "B♭ major and G minor share the signature. Cadences, melody, harmony and final resting tones help determine tonal centre.",
+        "rubric": [
+          "B♭ major",
+          "G minor",
+          "Context required"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "How many sharps in E major?",
+        "hint": "Order F,C,G,D.",
+        "solution": "4.",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Treble clef second line?",
+          "back": "G."
+        },
+        {
+          "front": "Order of first four flats?",
+          "back": "B♭, E♭, A♭, D♭."
+        }
+      ],
+      "article": null,
+      "prerequisites": [],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2.1 · Notation and composing requirements",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "The key signature does not uniquely determine major versus relative minor. Clef and accidentals matter when reading pitches."
+    },
+    {
+      "id": "lc2028:music:minor-keys",
+      "subject": "music",
+      "strand": "Composing",
+      "title": "Natural and harmonic minor",
+      "goal": "Recognise minor-scale alterations and the leading note's role in tonal harmony.",
+      "notes": [
+        "Natural minor uses the interval pattern whole–half–whole–whole–half–whole–whole from the tonic.",
+        "Harmonic minor raises scale degree 7 by one semitone relative to natural minor, forming a leading note below tonic.",
+        "In minor harmony, dominant chord V can be major because the raised seventh becomes the chord third. The altered leading tone is often written as an accidental."
+      ],
+      "worked": [
+        "A natural minor: A B C D E F G A.",
+        "A harmonic minor raises G to G♯.",
+        "V triad is E G♯ B, producing a stronger leading-tone resolution toward A."
+      ],
+      "guided": {
+        "prompt": "In D harmonic minor, which note is raised compared with D natural minor?",
+        "hint": "D natural minor seventh is C.",
+        "solution": "C♯.",
+        "rubric": [
+          "C♯"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "How many semitones from a leading note to the tonic above?",
+        "hint": "Leading note is directly below tonic by one semitone.",
+        "solution": "1.",
+        "answer": 1,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Explain why E major chord can be dominant in A minor despite G natural in its signature.",
+        "hint": "Leading tone alteration.",
+        "solution": "Raise G to G♯ in the harmonic-minor context; E–G♯–B is V and G♯ resolves toward A.",
+        "rubric": [
+          "G♯",
+          "V chord E major",
+          "Leading-tone resolution"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Name relative minor of C major.",
+        "hint": "Tonic a minor third below C.",
+        "solution": "A minor.",
+        "rubric": [
+          "A minor"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Which scale degree does harmonic minor raise?",
+          "back": "Seventh."
+        },
+        {
+          "front": "V chord in A harmonic minor?",
+          "back": "E major (E G♯ B)."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:staff-key-signatures",
+        "lc2028:music:intervals"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2.1 · Major/minor keys and chords",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not permanently add the harmonic-minor raised seventh to the natural minor key signature. Check accidentals and context."
+    },
+    {
+      "id": "lc2028:music:compound-subdivision",
+      "subject": "music",
+      "strand": "Listening",
+      "title": "Compound metre and semiquaver subdivision",
+      "goal": "Differentiate simple and compound duple and count semiquaver subdivisions.",
+      "notes": [
+        "In typical 6/8 compound duple, six quavers are grouped as two dotted-crotchet beats; each divides into three quavers or six semiquavers.",
+        "In simple 2/4, two crotchet beats divide into two quavers each (four semiquavers per beat). A time signature communicates grouping, not a fixed tempo.",
+        "Tap the main pulse then clap subdivisions; use a partner's original rhythm to test actual listening, not just written recognition."
+      ],
+      "worked": [
+        "Count one 6/8 bar.",
+        "Main beats: ONE-two-three FOUR-five-six (six equal quavers).",
+        "At semiquaver subdivision, there are six small units inside each dotted-crotchet beat, twelve per bar."
+      ],
+      "guided": {
+        "prompt": "How many semiquavers fill a 6/8 bar?",
+        "hint": "A quaver equals two semiquavers.",
+        "solution": "12.",
+        "answer": 12,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "How many main dotted-crotchet beats occur in typical compound duple 6/8?",
+        "hint": "Group six quavers into threes.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Ask a partner to clap either two groups of three quavers or two groups of two. Identify compound or simple duple by listening, then imitate.",
+        "hint": "Listen for subdivision groups, not overall speed.",
+        "solution": "Two groups of three = compound duple; two groups of two = simple duple. Partner verifies actual heard pattern.",
+        "rubric": [
+          "Actually listened",
+          "Correct grouping identified",
+          "Imitated accurately"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "How many semiquavers fill a 2/4 bar?",
+        "hint": "Two beats × four semiquavers.",
+        "solution": "8.",
+        "answer": 8,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Typical beat in 6/8?",
+          "back": "Dotted crotchet."
+        },
+        {
+          "front": "Difference between simple and compound subdivision?",
+          "back": "Main beat divides into two versus three, respectively."
+        }
+      ],
+      "article": "knowledge.music.rhythm",
+      "prerequisites": [
+        "lc2028:music:rhythm"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.3.4 · Higher Level aural skills",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "The top number six in 6/8 does not automatically mean six main beats. Hear or infer the grouping from context."
+    },
+    {
+      "id": "lc2028:music:aural-intervals",
+      "subject": "music",
+      "strand": "Listening",
+      "title": "Aural intervals: hear, identify, check",
+      "goal": "Identify basic isolated intervals by listening before seeing their pitch distance.",
+      "notes": [
+        "An interval has number (letter-name distance) and quality (e.g. major/minor/perfect). The ear can learn recurring pitch distances using isolated tones.",
+        "Start with unison, minor third (3 semitones), major third (4), perfect fifth (7) and octave (12). Compare ascending pitches in a comfortable register.",
+        "Use the optional original isolated-tone drill here, or ask a partner to play two notes. Record accuracy before seeing the answer; reading a written interval is theory, not aural evidence."
+      ],
+      "worked": [
+        "An educator plays two isolated pitches four semitones apart, spelled as a third.",
+        "The distance corresponds to a major third in equal temperament.",
+        "Listen again to compare its quality to a three-semitone minor third; do not identify by absolute pitch."
+      ],
+      "guided": {
+        "prompt": "Written theory check: how many semitones in a perfect fifth?",
+        "hint": "Seven semitones.",
+        "solution": "7.",
+        "answer": 7,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A partner plays an isolated ascending minor or major third. Identify by ear before reveal.",
+        "hint": "Compare three vs four semitones mentally.",
+        "solution": "Partner confirms minor third (3) or major third (4); self-assess only actual listening.",
+        "rubric": [
+          "Actual tone pair heard",
+          "Answer before reveal",
+          "Correct interval"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Ask for four unfamiliar tone pairs from unison, thirds, fifth or octave in different registers. Identify without hints.",
+        "hint": "Do not rely on fixed starting note.",
+        "solution": "Compare each result; log actual correct out of 4 and review mismatched intervals.",
+        "rubric": [
+          "Four actual tone pairs",
+          "Unprompted identification",
+          "Correctness checked"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "After a day, listen to a fresh pair. Distinguish octave from perfect fifth.",
+        "hint": "Octave doubles frequency; fifth approximate ratio 3:2.",
+        "solution": "Check with the answer key or partner; mark only what was genuinely heard.",
+        "rubric": [
+          "New tone pair",
+          "No visual answer prior",
+          "Correct identification"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Minor third pitch distance?",
+          "back": "3 semitones."
+        },
+        {
+          "front": "Major third pitch distance?",
+          "back": "4 semitones."
+        }
+      ],
+      "article": "knowledge.music.intervals",
+      "prerequisites": [
+        "lc2028:music:intervals"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.3.4 · Aural skills and 2.2.1 notation",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not count a written answer or a recognised starting pitch as aural identification. Listen before seeing interval information."
+    },
+    {
+      "id": "lc2028:music:diatonic-triads",
+      "subject": "music",
+      "strand": "Composing",
+      "title": "Diatonic triads and chord functions",
+      "goal": "Build major/minor-key diatonic triads and use tonic, predominant and dominant functions.",
+      "notes": [
+        "Build a triad by taking root, scale third and scale fifth with correct spelling. Major triad = major third + minor third; minor triad reverses these intervals.",
+        "In major keys, I is tonic, ii and IV often serve predominant functions, V dominant, vi submediant; the applicable syllabus includes these.",
+        "Minor key uses i, iv, VI and a normally major V in harmonic minor. Chord function depends on contextual progression."
+      ],
+      "worked": [
+        "D major scale: D E F♯ G A B C♯.",
+        "I D F♯ A; ii E G B; IV G B D; V A C♯ E; vi B D F♯.",
+        "ii–V–I illustrates preparation, tension and resolution using primary tonal functions."
+      ],
+      "guided": {
+        "prompt": "Spell ii in C major.",
+        "hint": "Scale degree 2 root D.",
+        "solution": "D F A.",
+        "rubric": [
+          "D",
+          "F",
+          "A"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Spell vi in G major.",
+        "hint": "Relative minor tonic E.",
+        "solution": "E G B.",
+        "rubric": [
+          "E",
+          "G",
+          "B"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Name and spell i, iv and V in A minor using harmonic-minor dominant.",
+        "hint": "Tonic A, subdominant D, dominant E with G♯.",
+        "solution": "i A C E; iv D F A; V E G♯ B.",
+        "rubric": [
+          "i A C E",
+          "iv D F A",
+          "V E G♯ B"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Which scale degree roots a predominant ii chord?",
+        "hint": "Roman numeral ii.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "What is ii in C major?",
+          "back": "D minor."
+        },
+        {
+          "front": "What is the common dominant quality in harmonic minor?",
+          "back": "Major, owing to raised seventh."
+        }
+      ],
+      "article": "knowledge.music.intervals",
+      "prerequisites": [
+        "lc2028:music:harmony",
+        "lc2028:music:minor-keys"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2.1 · Chord progressions",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Roman numeral identifies scale degree and chord quality, not bass note or inversion. Keep key signature and minor leading note in view."
+    },
+    {
+      "id": "lc2028:music:cadences",
+      "subject": "music",
+      "strand": "Listening",
+      "title": "Perfect, imperfect, plagal and interrupted cadences",
+      "goal": "Recognise common tonal closing or unfinished gestures from chord functions.",
+      "notes": [
+        "In the basic LC tonal vocabulary, perfect cadence uses V–I (or V–i in minor); imperfect cadence ends on V.",
+        "Plagal cadence IV–I; interrupted cadence V–vi in a major key (often V–VI in minor). Context clarifies whether a progression is at a phrase ending.",
+        "Aural recognition needs actual listening, not just visual chord labels. Compare isolated educational cadence pairs in a key on a keyboard with a partner."
+      ],
+      "worked": [
+        "In C major, isolated root-position chords G–B–D then C–E–G.",
+        "These function as V then I.",
+        "At a phrase ending, the progression is a perfect cadence."
+      ],
+      "guided": {
+        "prompt": "What type of cadence is IV–I at phrase end in a major key?",
+        "hint": "Subdominant to tonic.",
+        "solution": "Plagal.",
+        "rubric": [
+          "Plagal"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "What common cadence is V–vi in major?",
+        "hint": "Expected tonic closure is interrupted.",
+        "solution": "Interrupted.",
+        "rubric": [
+          "Interrupted"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Partner plays one of four closing chord pairs in a key. Identify it by ear before viewing labels, and explain its perceived resolution.",
+        "hint": "Listen to dominant and tonic function.",
+        "solution": "Partner reveals actual pair; compare with perfect, imperfect, plagal, interrupted definitions.",
+        "rubric": [
+          "Actual listening",
+          "Correct category",
+          "Reason linked to ending"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "A phrase ends on V. Which broad cadence type usually describes it?",
+        "hint": "It is not a tonic closure.",
+        "solution": "Imperfect.",
+        "rubric": [
+          "Imperfect"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Perfect cadence chord functions?",
+          "back": "V–I, or V–i in minor."
+        },
+        {
+          "front": "Which common cadence ends on dominant?",
+          "back": "Imperfect."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:diatonic-triads"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.3.4 · Higher Level cadence recognition",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A V–I within a progression is not necessarily a structural cadence; aural recognition depends on phrase context, not only chord names."
+    },
+    {
+      "id": "lc2028:music:inversions-v7",
+      "subject": "music",
+      "strand": "Composing",
+      "title": "Chord inversions, V7 and cadential six-four",
+      "goal": "Read inversion by bass note and explain common dominant-seventh resolution.",
+      "notes": [
+        "A first-inversion triad has its third in the bass; common LC symbol suffix b (e.g. Ib). Second inversion places fifth in bass (6/4 position).",
+        "V7 has root, third, fifth and seventh. In C major: G B D F. In typical tonal resolution B tends toward C and F downward toward E.",
+        "Cadential 6/4 has tonic-triad pitches over dominant bass, often resolving to dominant before tonic. Use it as a dominant-function embellishment in appropriate stock phrases."
+      ],
+      "worked": [
+        "C major first-inversion tonic has notes C E G but E in bass.",
+        "Label Ib. It is not a chord rooted on E.",
+        "For root position V7 G B D F, typical resolution tendency B→C and F→E."
+      ],
+      "guided": {
+        "prompt": "Which note is bass for Ib in D major?",
+        "hint": "Tonic triad D F♯ A, third is F♯.",
+        "solution": "F♯.",
+        "rubric": [
+          "F♯"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Name notes in G dominant seventh in C major.",
+        "hint": "Stack root, thirds to seventh.",
+        "solution": "G, B, D, F.",
+        "rubric": [
+          "G",
+          "B",
+          "D",
+          "F"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "In C major, explain why a cadential 6/4 with G in bass and C/E above normally leads to V.",
+        "hint": "Recognise dominant bass and resolution of upper notes.",
+        "solution": "The tonic-shaped pitches over dominant bass act as accented dominant embellishments; upper sixth and fourth can resolve to fifth and third before tonic closure.",
+        "rubric": [
+          "G dominant bass",
+          "Not stand-alone final tonic",
+          "Upper-note resolution toward V"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "If chord C E G has G as lowest note, which inversion?",
+        "hint": "Fifth in bass.",
+        "solution": "Second inversion.",
+        "rubric": [
+          "Second inversion"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "First inversion bass note?",
+          "back": "Third of chord."
+        },
+        {
+          "front": "V7 notes in C major?",
+          "back": "G B D F."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:diatonic-triads",
+        "lc2028:music:cadences"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2.1 · First inversions, V7 and cadential 6/4",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not name a chord from its lowest pitch alone. Identify root versus bass and reason about context for cadential six-four."
+    },
+    {
+      "id": "lc2028:music:non-chord-and-modulation",
+      "subject": "music",
+      "strand": "Composing",
+      "title": "Passing notes and modulation",
+      "goal": "Identify selected non-chord notes and plan a short tonal move to the dominant.",
+      "notes": [
+        "A chord tone belongs to the underlying harmony; non-chord tones may connect or decorate them without changing every chord.",
+        "Passing notes typically move stepwise between two chord tones; neighbouring notes typically leave and return to the same tone by step. Rhythm and placement influence analysis.",
+        "A modulation establishes a new tonal centre; in C major, moving to G major may involve F♯, D-major dominant and a convincing cadence in G. One accidental alone is not proof of modulation."
+      ],
+      "worked": [
+        "Over C major chord C E G, an illustrative stepwise motion C–D–E makes D a possible passing note.",
+        "D is not a C triad tone; it connects chord tones by step.",
+        "If the harmony changes under D, reassess instead of assigning the label mechanically."
+      ],
+      "guided": {
+        "prompt": "Over a C-major chord, note D moves between C and E by step. How may D be classified?",
+        "hint": "Chord notes C, E, G; D connects them.",
+        "solution": "Passing note in this illustrative context.",
+        "rubric": [
+          "Passing note",
+          "Stepwise connection"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Over a C-major chord, E–F–E is played by step. What is F likely doing?",
+        "hint": "Leaves and returns to same tone.",
+        "solution": "Upper neighbour note.",
+        "rubric": [
+          "Upper neighbouring note"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "How could you convincingly establish the dominant key of C major in a melody/harmony exercise?",
+        "hint": "Dominant key G; consider F♯ and cadence.",
+        "solution": "Introduce material consistent with G major; use a functional cadence such as its dominant to tonic, and establish G as a new centre, rather than only adding F♯.",
+        "rubric": [
+          "G major",
+          "Relevant tonal alteration/harmony",
+          "Cadence establishing new centre"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why does one accidental not prove a modulation?",
+        "hint": "It could be chromatic decoration within same key.",
+        "solution": "A tonal centre requires harmonic/melodic context; accidental may have local function.",
+        "rubric": [
+          "Context",
+          "Accidental could be local"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is a passing note?",
+          "back": "A note connecting tones by step in the relevant harmonic context."
+        },
+        {
+          "front": "Dominant key of C major?",
+          "back": "G major."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:inversions-v7",
+        "lc2028:music:staff-key-signatures"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2.1 · Modulations and non-chord notes",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Distinguish a non-chord melodic decoration from a real harmonic change. Confirm modulation through tonal evidence and phrase cadence."
+    },
+    {
+      "id": "lc2028:music:melody-writing-plan",
+      "subject": "music",
+      "strand": "Composing",
+      "title": "Sixteen-bar melody writing",
+      "goal": "Plan and evaluate an original melodic continuation matched to a given stimulus and metre.",
+      "notes": [
+        "The applicable syllabus requires a 16-bar HL melody-writing exercise in one of the specified forms: continuation of an opening, text setting, or given dance/rhythm/metre/form.",
+        "Analyse the opening's metre, motives, range, tonal centre and phrase direction. Plan musical question/answer structures, controlled repetition and variation; choose cadences intentionally.",
+        "Check bar durations, accidental consistency, playable/singable range and final phrase shape. Do not copy a familiar song or import a melody as original work."
+      ],
+      "worked": [
+        "An original task brief specifies four 4-bar phrases in D major and 3/4.",
+        "Plan bars 1–4 establish motif and question; 5–8 vary and answer; 9–12 contrast; 13–16 bring recognisable material to a close.",
+        "Check that each bar contains three crotchet-equivalent beats and the final phrase supports the chosen cadence. This is a strategy, not an official answer."
+      ],
+      "guided": {
+        "prompt": "In a 3/4 composition, each complete bar has how many crotchet-equivalent beats?",
+        "hint": "Check metre.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Why use motivic variation instead of unrelated material in every bar?",
+        "hint": "Consider recognisability and coherence.",
+        "solution": "The listener can recognise a musical idea while rhythmic or intervallic variation creates development and interest.",
+        "rubric": [
+          "Continuity",
+          "Variation/development"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "On your own manuscript paper, write an original short phrase responding to a generic 4/4 opening you create yourself. Review it against a rubric.",
+        "hint": "No supplied copyrighted melody; check metre, range, direction, rhythm and cadence.",
+        "solution": "Teacher or musician reviews the actual phrase. Distinct from a complete 16-bar HL response.",
+        "rubric": [
+          "Original notation",
+          "Correct metre",
+          "Coherent motivic link",
+          "Clear phrase direction"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "What is one useful final check when composing a melody in 6/8?",
+        "hint": "Count each complete bar and grouping.",
+        "solution": "Each complete bar should contain six quaver-equivalents arranged to convey compound duple where appropriate.",
+        "rubric": [
+          "Correct bar duration",
+          "Compound grouping"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "HL melody-writing length in existing syllabus?",
+          "back": "16 bars."
+        },
+        {
+          "front": "What makes motivic development coherent?",
+          "back": "Retains recognisable features while varying some musical parameters."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:rhythm",
+        "lc2028:music:staff-key-signatures",
+        "lc2028:music:cadences",
+        "lc2028:music:non-chord-and-modulation"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2.2 · Composing exercises",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not produce 16 unrelated bars or count only noteheads while forgetting durations. Match the brief, metre and phrase plan."
+    },
+    {
+      "id": "lc2028:music:listening-form",
+      "subject": "music",
+      "strand": "Listening",
+      "title": "Musical form, texture and timbre",
+      "goal": "Connect audible repetition/change and layering to form labels and instrument descriptions.",
+      "notes": [
+        "Binary form has two main sections (AB); ternary has return (ABA); rondo features recurring A material between contrasting episodes; theme-and-variations retains a theme under changes.",
+        "Monophonic texture features one melodic line; homophony commonly has melody plus harmonic support; polyphony has independent melodic lines.",
+        "Timbre is tone colour, not pitch or loudness. Use actual audible cues and compare what changes, repeats or enters."
+      ],
+      "worked": [
+        "Imagine an original sequence of sections A–B–A–C–A.",
+        "Recurring A alternates with contrasting episodes B and C.",
+        "This suggests rondo-like form; detailed music listening should confirm the structural relationship."
+      ],
+      "guided": {
+        "prompt": "Identify broad form represented by ABA.",
+        "hint": "The first section returns.",
+        "solution": "Ternary.",
+        "rubric": [
+          "Ternary"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "A solo flute plays while a piano supplies block chords. Likely texture?",
+        "hint": "Melody plus chord support.",
+        "solution": "Melody-dominated homophony.",
+        "rubric": [
+          "Melody and chordal accompaniment",
+          "Homophony"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Use a teacher-authorised recording. Identify two audible timbral cues and one recurrence/contrast, giving timestamps.",
+        "hint": "Actual listening is required; do not invent particular notes or excerpts.",
+        "solution": "Choose valid instrument/voice descriptors supported by sound, then mark the time of return or contrast. A teacher checks the actual recording.",
+        "rubric": [
+          "Actual audio",
+          "Two evidence-based timbral observations",
+          "One structural observation with timestamp"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Identify common form A–B–A–C–A.",
+        "hint": "Recurring refrain with episodes.",
+        "solution": "Rondo-like.",
+        "rubric": [
+          "Rondo"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is timbre?",
+          "back": "Distinctive sound quality or tone colour."
+        },
+        {
+          "front": "How does ternary differ from binary?",
+          "back": "A returns in ABA; binary has two main sections."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:listening-analysis"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.3.4 · Aural structure and texture",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not infer a form from the title or number of sections alone. Identify actual repeated and contrasting musical material."
+    },
+    {
+      "id": "lc2028:music:irish-traditional-listening",
+      "subject": "music",
+      "strand": "Listening",
+      "title": "Irish music: metre, idiom and context",
+      "goal": "Recognise common dance-metre conventions and substantiate observations from actual Irish music listening.",
+      "notes": [
+        "A reel is often notated in simple duple/common time with a flowing quaver pulse; a double jig is commonly 6/8; slip jig often 9/8; hornpipe often simple metre with a characteristic rhythmic feel.",
+        "Actual performances vary: metre, tempo, emphasis, swing, articulation and ornamentation are more useful together than a single clue.",
+        "Irish traditional music includes different instruments and vocal/instrumental traditions, and Irish musical influence abroad. Study authentic teacher-approved recordings and avoid treating all Irish music as one style."
+      ],
+      "worked": [
+        "An unfamiliar dance excerpt groups equal short notes in twos or threes.",
+        "Two main beats subdividing into threes can suggest a double jig in 6/8; listen to accents and idiom to confirm.",
+        "A written time signature is evidence, but an aural claim should be grounded in heard musical features."
+      ],
+      "guided": {
+        "prompt": "Typical double jig time signature?",
+        "hint": "Compound duple.",
+        "solution": "6/8.",
+        "rubric": [
+          "6/8"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Typical slip jig time signature?",
+        "hint": "Three groups of three quavers.",
+        "solution": "9/8.",
+        "rubric": [
+          "9/8"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Listen to an authorised traditional recording selected by a teacher. Describe metre, one performing style feature and evidence.",
+        "hint": "Count subdivisions; note actual ornaments, articulation or instrumental colour.",
+        "solution": "Make observed evidence specific and avoid unsupported certainty about tune type.",
+        "rubric": [
+          "Actual listening",
+          "Metre/subdivision evidence",
+          "Specific performance observation",
+          "No invented evidence"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why should tempo alone not be used to identify an Irish dance type?",
+        "hint": "Performers vary tempo; metre and style matter.",
+        "solution": "Tempo may vary among performances; use grouping, rhythm, accent and characteristic idiom as corroborating evidence.",
+        "rubric": [
+          "Tempo varies",
+          "Other rhythmic/idiomatic evidence"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Usual metre of double jig?",
+          "back": "6/8 compound duple."
+        },
+        {
+          "front": "Usual metre of slip jig?",
+          "back": "9/8 compound triple."
+        }
+      ],
+      "article": "knowledge.music.rhythm",
+      "prerequisites": [
+        "lc2028:music:compound-subdivision",
+        "lc2028:music:listening-form"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.3.3 · Irish music",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Don't identify every quick melody as a reel or rely exclusively on a written metre. Demonstrate pulse grouping and relevant audible stylistic evidence."
+    },
+    {
+      "id": "lc2028:music:prescribed-work-study",
+      "subject": "music",
+      "strand": "Listening",
+      "title": "Prescribed works: evidence and comparison",
+      "goal": "Study school-confirmed prescribed works in detail without copying protected scores or recordings.",
+      "notes": [
+        "The applicable existing syllabus requires four works from the relevant Group A or Group B list. Appendix F provides the lists; verify the exact June 2028 set and any current scope changes with your teacher and SEC.",
+        "For each assigned work, record legal access, formal structure, musical features, historical context and evidence of repetition/change. Cite a section, movement and timestamp/score location from the authorised material.",
+        "Higher Level additionally expects comparative musical judgment and evaluation of interpretation/performance, not just recall of composer names."
+      ],
+      "worked": [
+        "Using one assigned authorised work, choose a short section and label its function.",
+        "Record a precise observation about form/texture/timbre with evidence and source reference.",
+        "Explain how interpretation or a performance choice affects the musical result. The content depends on actual heard material."
+      ],
+      "guided": {
+        "prompt": "How many prescribed works does the existing syllabus require in the appropriate list?",
+        "hint": "Check 2.3.2 and Appendix F.",
+        "solution": "4.",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Why is a list of composer biographies insufficient for the listening paper?",
+        "hint": "It assesses real musical features.",
+        "solution": "Historical context matters, but candidates must also identify, describe and compare musical features with specific evidence.",
+        "rubric": [
+          "Actual musical analysis",
+          "Specific evidence",
+          "Context not sufficient"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Choose two legal recordings of the same school-confirmed work and compare one passage.",
+        "hint": "Use matching location and criteria.",
+        "solution": "Compare tempo, dynamics, phrasing, timbre or articulation at the same passage; explain how interpretation changes the musical effect, noting evidence.",
+        "rubric": [
+          "Two actual authorised versions",
+          "Same passage",
+          "Concrete musical difference",
+          "Reasoned judgment"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "What evidence should accompany a claim that a passage repeats with variation?",
+        "hint": "Show what is retained and altered.",
+        "solution": "Indicate corresponding locations and describe retained material plus specific altered feature.",
+        "rubric": [
+          "Two locations",
+          "Retained feature",
+          "Changed feature"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "How many works in one prescribed group?",
+          "back": "Four."
+        },
+        {
+          "front": "What extra HL skills are required for works?",
+          "back": "Comparative judgment and evaluation of interpretation/performance."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:listening-analysis",
+        "lc2028:music:listening-form",
+        "lc2028:music:cadences"
+      ],
+      "warning": "No authoritative current SEC document confirming exact 2028 movement/exclusion scope was accessible in this review. Use Appendix F and your teacher's current instructions; do not assume future 2029–2031 material applies. No copyrighted scores, tunes or recorded excerpts are supplied.",
+      "curriculumAlignment": {
+        "section": "2.3.2 · Prescribed works",
+        "pdfPage": 13,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=13",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not memorise unrelated biographical detail as if it were aural analysis. Anchor each feature in a real authorised score or listening timestamp."
+    },
+    {
+      "id": "lc2028:music:unprepared-performance",
+      "subject": "music",
+      "strand": "Performing",
+      "title": "Unprepared performance pathway",
+      "goal": "Understand and practise one appropriate unprepared performance option safely.",
+      "notes": [
+        "The existing HL syllabus core normally requires three songs or pieces plus one unprepared test (sight reading, aural memory or improvisation), or the specified two-OL-activity alternative with suitable HL test.",
+        "For sight reading, scan clef, signature, metre and rhythmic challenges before performing. For aural memory, attend to pulse, contour and phrase chunks; use teacher-played unfamiliar material.",
+        "Record an actual first attempt against rhythm/pitch/continuity rubric; practising a memorised passage does not count as an unprepared test."
+      ],
+      "worked": [
+        "Teacher selects original or authorised unseen material appropriate to the student's activity.",
+        "Learner checks metre/clef/key and spots rhythmic patterns (or listens to a brief aural cue if memory test).",
+        "Learner performs one initial uninterrupted attempt; feedback targets a concrete error."
+      ],
+      "guided": {
+        "prompt": "Number of prepared pieces for the usual HL core performing route?",
+        "hint": "Existing syllabus 2.1.2.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Name two valid unprepared test options.",
+        "hint": "Existing syllabus offers sight reading, aural memory and improvisation.",
+        "solution": "Any two: sight reading, aural memory, unprepared improvisation.",
+        "rubric": [
+          "First valid option",
+          "Second valid option"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Ask teacher/partner for one appropriate unseen test. Perform safely without beforehand memorisation, then log the attempt.",
+        "hint": "Choose the option that matches the actual activity.",
+        "solution": "Evaluate actual pitch/rhythm/continuity, then practise a specific difficulty separately.",
+        "rubric": [
+          "Actual unseen test",
+          "Initial uninterrupted effort",
+          "Specific feedback",
+          "Safe comfortable technique"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why should a memorised piece not be recorded as sight-reading performance?",
+        "hint": "Sight reading tests unprepared ability.",
+        "solution": "Prior familiarity invalidates the intended test condition; use unseen material.",
+        "rubric": [
+          "Unseen condition",
+          "Familiarity invalidates evidence"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Common HL performing requirement?",
+          "back": "Three pieces and one appropriate unprepared test, with defined alternative route."
+        },
+        {
+          "front": "What should be checked when sight reading?",
+          "back": "Clef, metre, key signature and rhythmic patterns."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:performing",
+        "lc2028:music:staff-key-signatures",
+        "lc2028:music:compound-subdivision"
+      ],
+      "warning": "Confirm exact activity/elective practical requirements with the teacher and current SEC instructions. Never strain voice or body.",
+      "curriculumAlignment": {
+        "section": "2.1.2 · Performing requirements",
+        "pdfPage": 9,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=9",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Practise the unprepared skill using genuine unseen or unheard material, not solely repertoire rehearsed repeatedly."
+    },
+    {
+      "id": "lc2028:english:information-synthesis",
+      "subject": "english",
+      "strand": "Comprehending",
+      "title": "Information and synthesis",
+      "goal": "Extract a central point, reconcile details and distinguish reported evidence from inference.",
+      "notes": [
+        "Identify the question's scope before selecting information. Separate the author's claim, supporting detail and your inference.",
+        "Synthesise related details rather than copying a list. A useful answer explains their relationship and preserves qualifications.",
+        "Consider who produced the evidence, how it was gathered and whether it answers the claim."
+      ],
+      "worked": [
+        "Original passage: 'The library counted 300 visits in March and 430 in April after Saturday opening began. April also hosted a local festival.'",
+        "Attendance rose by 130, but opening hours and a festival both changed.",
+        "The evidence supports a rise in visits, not proof that Saturday opening alone caused it."
+      ],
+      "guided": {
+        "prompt": "From the passage, what changed by 130?",
+        "hint": "Subtract 300 from 430.",
+        "solution": "Monthly visits increased by 130.",
+        "answer": 130,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Original report: 'A survey of 28 volunteers found 24 preferred digital notes.' What qualification matters?",
+        "hint": "Who was surveyed?",
+        "solution": "Small self-selected sample; cannot directly generalise to every student.",
+        "rubric": [
+          "Small/self-selected sample",
+          "Avoid universal generalisation"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Original report A: after a cycle lane opened, daily recorded bicycles rose from 80 to 120. Report B: weather was unusually dry that month. Synthesise both.",
+        "hint": "Give the change and a qualified conclusion.",
+        "solution": "Counts increased by 40, coinciding with the lane opening; dry weather may also have contributed.",
+        "rubric": [
+          "Increase by 40",
+          "Coinciding change",
+          "Weather/alternative explanation"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why is correlation not proof of causation?",
+        "hint": "Other explanations may exist.",
+        "solution": "Associated changes can result from other influences.",
+        "rubric": [
+          "Alternative causes"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is synthesis?",
+          "back": "Combining relevant details into a coherent conclusion."
+        },
+        {
+          "front": "What is an inference?",
+          "back": "A reasonable conclusion beyond what is directly stated."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:comprehension"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Language of information · comprehension",
+        "pdfPage": 9,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=9",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Don't silently turn a suggestive observation into a definite causal conclusion."
+    },
+    {
+      "id": "lc2028:english:argument-evidence",
+      "subject": "english",
+      "strand": "Comprehending",
+      "title": "Argument and reasoning",
+      "goal": "Evaluate how a writer supports a claim and recognise gaps in reasoning.",
+      "notes": [
+        "Separate claim from evidence and the reasoning linking them. Evidence needs relevance and adequate support.",
+        "Notice assumptions, counterarguments and limitations. Acknowledging a strong counterargument can make the final argument more credible.",
+        "Explain the effect of a persuasive choice on the audience rather than merely naming a technique."
+      ],
+      "worked": [
+        "Original argument: 'Open the gym at lunch; a trial drew 42 students, and a supervised rota already exists.'",
+        "Claim: extend access. Evidence: trial attendance. Rota answers a practical objection.",
+        "Assess whether 42 students and the rota adequately support access and staffing; identify missing cost information."
+      ],
+      "guided": {
+        "prompt": "Original claim: 'Everyone learns better with tablets because my two friends prefer them.' Identify a weakness.",
+        "hint": "Consider sample and the distinction between preference and learning.",
+        "solution": "Two friends are insufficient; preference is not measured learning.",
+        "rubric": [
+          "Tiny sample",
+          "Preference not learning"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why might a writer acknowledge that an idea has a cost?",
+        "hint": "Consider credibility and response.",
+        "solution": "Acknowledgment can demonstrate balanced judgment and let the writer explain why benefits justify costs.",
+        "rubric": [
+          "Balanced judgment",
+          "Trade-off reasoning"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Original proposal: 'The school should add water fountains because disposable bottles filled three bins yesterday.' Write a short evaluation.",
+        "hint": "Separate issue, evidence, possible limitation and next evidence needed.",
+        "solution": "The bin count suggests waste but one day's mixed waste may not establish typical demand. Observe bottle waste over several days and expected maintenance.",
+        "rubric": [
+          "Claim and evidence",
+          "Limitation",
+          "Useful additional evidence"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "What connects a claim and evidence?",
+        "hint": "Explain why the fact supports the conclusion.",
+        "solution": "Reasoning/warrant.",
+        "rubric": [
+          "Reasoning"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is a counterargument?",
+          "back": "A relevant objection or competing explanation."
+        },
+        {
+          "front": "What makes evidence relevant?",
+          "back": "It bears directly on the claim being made."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:information-synthesis"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Language of argument · comprehension",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Calling a writer biased is not evaluation; identify the source, assumption or missing evidence and explain its consequence."
+    },
+    {
+      "id": "lc2028:english:persuasion-style",
+      "subject": "english",
+      "strand": "Comprehending",
+      "title": "Persuasion: audience and language",
+      "goal": "Explain how particular language choices seek to influence a specific reader.",
+      "notes": [
+        "Distinguish practical reasons and credibility from emotional appeals; assess how they operate in context.",
+        "Inclusive pronouns, direct address, contrasts, repetition and carefully chosen imagery can shape the reader relationship.",
+        "A technique has no guaranteed effect. Use exact original text details and a plausible effect for its intended audience."
+      ],
+      "worked": [
+        "Original poster: 'Our courtyard is crowded at noon. Let us turn the unused corner into a quiet reading place.'",
+        "'Our' and 'us' create shared ownership; the contrast between crowded and quiet supplies a concrete benefit.",
+        "The request sounds collaborative rather than accusatory."
+      ],
+      "guided": {
+        "prompt": "In the original sentence 'Will we leave the hall empty again?', what could the question do?",
+        "hint": "Consider who is being addressed.",
+        "solution": "Invites shared reflection and implies inaction is a choice.",
+        "rubric": [
+          "Shared reflection",
+          "Implied accountability"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Rewrite 'The school is noisy' into a persuasive but respectful sentence for school leadership.",
+        "hint": "Mention an actionable benefit.",
+        "solution": "Example: A quiet study room would give students a calmer place to concentrate.",
+        "rubric": [
+          "Respectful register",
+          "Concrete proposal/benefit"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Original appeal: 'One shelf, one hour a week, one chance for every reader.' Analyse two choices and intended impact.",
+        "hint": "Explain repetition/parallelism and the specific audience effect.",
+        "solution": "Repeated 'one' makes the proposal feel manageable while the final phrase widens its social appeal.",
+        "rubric": [
+          "Two specific choices",
+          "Contextual effects"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why is 'it makes the reader want to read on' weak analysis?",
+        "hint": "What kind of effect, on whom, and why?",
+        "solution": "Generic claim without textual or audience-specific reasoning.",
+        "rubric": [
+          "Generic",
+          "No contextual evidence"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is register?",
+          "back": "Style and formality appropriate to context and audience."
+        },
+        {
+          "front": "Why quote briefly?",
+          "back": "A targeted detail supports analysis without replacing explanation."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:argument-evidence",
+        "lc2028:english:composition"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Language of persuasion",
+        "pdfPage": 12,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=12",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Don't assume every rhetorical question 'creates tension'; explain its actual function in the passage."
+    },
+    {
+      "id": "lc2028:english:narrative-voice",
+      "subject": "english",
+      "strand": "Comprehending",
+      "title": "Narrative viewpoint and voice",
+      "goal": "Distinguish narrator, character and author; explain how viewpoint limits what readers know.",
+      "notes": [
+        "First-person narration presents a character's perspective; third-person narration can restrict or broaden access to thoughts.",
+        "Narrative voice arises from diction, tone and patterns of observation. A narrator's account may be incomplete or mistaken.",
+        "Structure can withhold information, move in time, juxtapose events or alter expectations."
+      ],
+      "worked": [
+        "Original micro-passage: 'I knew the door was locked. I had watched Dara turn the key. Yet the handle was warm.'",
+        "Restricted first-person perspective creates apparent certainty then an ambiguous sensory clue.",
+        "The reader may question the narrator's interpretation without knowing what actually happened."
+      ],
+      "guided": {
+        "prompt": "Who knows the door's handle is warm?",
+        "hint": "Identify viewpoint, not author.",
+        "solution": "The first-person narrator.",
+        "rubric": [
+          "Narrator"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Rewrite 'I guessed Mae was angry' as a third-person sentence confined to Mae's own thoughts.",
+        "hint": "Change available knowledge.",
+        "solution": "Mae tried to hide her irritation.",
+        "rubric": [
+          "Third person",
+          "Access to Mae's state"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Original opening: 'Tom folded the invitation twice and left it beneath his plate. Across the table, his sister kept talking.' Explain one effect of detail and one unanswered question.",
+        "hint": "Use the action and available information.",
+        "solution": "Folding and hiding the invitation may imply avoidance; the reader does not yet know why Tom hides it or whether his sister knows.",
+        "rubric": [
+          "Specific detail",
+          "Plausible inference",
+          "Uncertainty preserved"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why not equate narrator with author?",
+        "hint": "A crafted voice is part of the text.",
+        "solution": "A narrator is a constructed perspective and may differ from the writer's beliefs.",
+        "rubric": [
+          "Constructed perspective"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is limited viewpoint?",
+          "back": "Narration restricted to selected knowledge or consciousness."
+        },
+        {
+          "front": "What is narrative voice?",
+          "back": "The distinctive way a narrative tells and interprets events."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:comprehension"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Language of narration",
+        "pdfPage": 13,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=13",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not state unsupported motives as fact. Make the distinction between what the text confirms and what it suggests."
+    },
+    {
+      "id": "lc2028:english:discursive-composition",
+      "subject": "english",
+      "strand": "Composing",
+      "title": "Discursive composition and development",
+      "goal": "Build a coherent argument of your own using examples, nuance and a structured response.",
+      "notes": [
+        "Read the actual task and choose an appropriate genre, audience and register rather than imposing a memorised essay.",
+        "Plan a provisional thesis; arrange paragraphs around distinct claims, examples and reasoning. Address a real objection where appropriate.",
+        "An ending should synthesize what your development has established, not introduce an unrelated argument."
+      ],
+      "worked": [
+        "Original prompt: Discuss whether students should sometimes study without technology.",
+        "Thesis: deliberate offline study can support concentration, while digital tools remain valuable for access and feedback.",
+        "Sequence: distraction and purpose, digital advantages, suitable balance; conclusion recommends matching tool to task."
+      ],
+      "guided": {
+        "prompt": "What is wrong with planning five paragraphs all saying technology causes distraction?",
+        "hint": "Each paragraph must develop the argument.",
+        "solution": "Redundant points; no development or alternative perspective.",
+        "rubric": [
+          "Redundancy",
+          "Lack of development"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Write a thesis for the original topic 'Is competition necessary for improvement?'",
+        "hint": "Take a position with a qualification.",
+        "solution": "Example: Competition can motivate and benchmark progress, but supportive feedback and private practice can also drive improvement.",
+        "rubric": [
+          "Clear position",
+          "Qualification"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Plan and write 180–250 words on the original prompt 'What makes a public space welcoming?'.",
+        "hint": "Choose audience and develop distinct ideas with examples.",
+        "solution": "A coherent response could discuss physical accessibility, social atmosphere and shared ownership, with actual or plausible examples and a considered ending.",
+        "rubric": [
+          "Answers prompt",
+          "Distinct developed points",
+          "Specific examples",
+          "Logical conclusion"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why should the conclusion not introduce a major brand-new argument?",
+        "hint": "Consider coherence.",
+        "solution": "It should integrate what the body established rather than begin unsupported development.",
+        "rubric": [
+          "Synthesis",
+          "No unsupported new claim"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is a thesis?",
+          "back": "A central position or controlling idea."
+        },
+        {
+          "front": "What makes a paragraph developed?",
+          "back": "A focused claim, relevant evidence/example and reasoning."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:composition",
+        "lc2028:english:argument-evidence"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Language of argument · composition",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Avoid generic openings or memorised claims that cannot be adapted to this particular prompt."
+    },
+    {
+      "id": "lc2028:english:editing-revision",
+      "subject": "english",
+      "strand": "Composing",
+      "title": "Editing for clarity and style",
+      "goal": "Revise structure, clarity and sentence-level choices without making the writing sound unnatural.",
+      "notes": [
+        "Revise macro-level purpose and organisation before sentence corrections. Check that each paragraph contributes.",
+        "Check ambiguous pronouns, unnecessary repetition, tense shifts, punctuation and transitions; vary sentence length when it serves meaning.",
+        "Read aloud quietly or silently to catch awkward rhythm. Keep original meaning and voice."
+      ],
+      "worked": [
+        "Draft: 'The club started a new practice schedule and it was difficult because it was new and some people missed it.'",
+        "Clarify references, avoid repeated 'it' and separate causes.",
+        "Revision: 'Some members missed sessions because they had not yet adjusted to the club's new schedule.'"
+      ],
+      "guided": {
+        "prompt": "Revise: 'The reason why the room was crowded was because two clubs met together.'",
+        "hint": "Remove redundant framing.",
+        "solution": "The room was crowded because two clubs met at the same time.",
+        "rubric": [
+          "Clear cause",
+          "Concise wording"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Which should be addressed first: missing conclusion or comma error?",
+        "hint": "Consider revision order.",
+        "solution": "Missing conclusion/structure first; then punctuation.",
+        "rubric": [
+          "Structure first"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Original draft: 'My friend and I went to a debate. It was good and it had things people disagreed with. We liked it because it was interesting.' Revise with concrete detail while keeping the meaning.",
+        "hint": "Do not invent a named event or claim.",
+        "solution": "Example: My friend and I enjoyed the debate because speakers disagreed openly and responded to each other's arguments.",
+        "rubric": [
+          "Preserves core meaning",
+          "Specific description",
+          "Clear sentences"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why shouldn't every short sentence be replaced with a long one?",
+        "hint": "Effect depends on meaning.",
+        "solution": "Short sentences can provide clarity, emphasis and rhythm.",
+        "rubric": [
+          "Clarity/emphasis/rhythm"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is structural revision?",
+          "back": "Improving organisation, purpose and argument."
+        },
+        {
+          "front": "What is proofreading?",
+          "back": "Checking local correctness after substantive revision."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:composition",
+        "lc2028:english:discursive-composition"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Composition · purposeful language",
+        "pdfPage": 6,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=6",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Unusual vocabulary does not automatically improve style; precise familiar language often works better."
+    },
+    {
+      "id": "lc2028:english:comparative-genre",
+      "subject": "english",
+      "strand": "Comparative study",
+      "title": "Literary genre: comparative technique",
+      "goal": "Use the June 2028 HL Literary Genre mode to analyse how storytelling techniques shape experience.",
+      "notes": [
+        "The official 2028 modes include Literary Genre. Compare the effects of techniques within the actual school-selected texts.",
+        "Suitable criteria may include narrative viewpoint, dramatic staging, structure, symbolism, flashback or audience positioning; choose relevant technique rather than imposing one checklist.",
+        "Support each comparison with accurate moments from both texts. Use third-text links where the actual task requires."
+      ],
+      "worked": [
+        "Original text concepts: a diary keeps information private; a play presents a family argument in front of an audience.",
+        "Both show conflict, but diary access is interior and the staged dialogue is publicly observable.",
+        "Compare how each mode changes our knowledge of motives and expectations."
+      ],
+      "guided": {
+        "prompt": "In this example, which technique differs?",
+        "hint": "How is information presented?",
+        "solution": "Narrative viewpoint versus staged dialogue.",
+        "rubric": [
+          "Narrative viewpoint",
+          "Staged dialogue"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why is 'the film uses cameras' too general?",
+        "hint": "Describe actual technique and effect.",
+        "solution": "It names the medium but not a specific visual choice or how it shapes understanding.",
+        "rubric": [
+          "Specific choice",
+          "Effect missing"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Select two actual prescribed texts. Compare how one technique builds or withholds knowledge.",
+        "hint": "Use verified moments, not fabricated lines.",
+        "solution": "Give a comparative claim, accurate scene/detail from each, effect and explicit relationship. Teacher verifies text evidence.",
+        "rubric": [
+          "Comparative claim",
+          "Two accurate moments",
+          "Technique and effect",
+          "Significant relationship"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "What distinguishes Literary Genre comparison from two plot summaries?",
+        "hint": "Compare how texts are constructed.",
+        "solution": "Explains the relationship between techniques and reader/audience experience.",
+        "rubric": [
+          "Techniques",
+          "Effects/relationships"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Name one 2028 mode.",
+          "back": "Literary Genre, Theme or Issue, or Cultural Context."
+        },
+        {
+          "front": "What matters in Literary Genre?",
+          "back": "How literary/narrative techniques shape audience experience."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:comparison",
+        "lc2028:english:narrative-voice"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2028 circular · Higher Level comparative modes",
+        "pdfPage": 3,
+        "url": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A film's camera and a novel's narration are not equivalent merely because both are techniques. Compare their actual effects."
+    },
+    {
+      "id": "lc2028:english:comparative-theme",
+      "subject": "english",
+      "strand": "Comparative study",
+      "title": "Theme or Issue: comparative argument",
+      "goal": "Trace a focused issue across texts and develop a comparative judgment.",
+      "notes": [
+        "Define a precise issue (e.g. whether responsibility is freely chosen) rather than a broad label such as 'society'.",
+        "Track significant changes, choices and consequences in each text. Similar themes may receive different treatment.",
+        "Explain how each text shapes a perspective rather than judging characters in isolation."
+      ],
+      "worked": [
+        "Original premise A: a team captain admits a mistake and loses a title but retains trust. Premise B: a student hides a mistake and keeps a prize.",
+        "Both examine responsibility; one associates it with long-term trust and sacrifice, the other exposes temptation and concealed consequences.",
+        "Comparison focuses on the different treatment of responsibility."
+      ],
+      "guided": {
+        "prompt": "Identify a precise issue shared by A and B.",
+        "hint": "Focus on choice and outcome.",
+        "solution": "How accountability conflicts with personal reward.",
+        "rubric": [
+          "Accountability/responsibility",
+          "Reward"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why is a shared theme label insufficient?",
+        "hint": "What must be compared?",
+        "solution": "Treatment, development and significance may differ.",
+        "rubric": [
+          "Different treatment/development"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Using two prescribed texts, build a three-part comparison of one precise issue (beginning, turning point, outcome).",
+        "hint": "Use real text moments.",
+        "solution": "A focused issue, accurate evidence for each text at useful stages, explicit similarities/differences and a conclusion about treatment.",
+        "rubric": [
+          "Focused issue",
+          "Accurate evidence in both",
+          "Development over text",
+          "Comparative judgment"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Should a theme paragraph repeat the entire plot of each text?",
+        "hint": "Select evidence.",
+        "solution": "No; choose relevant moments and explain their significance for the issue.",
+        "rubric": [
+          "Selective evidence",
+          "Significance"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is the focus of Theme or Issue?",
+          "back": "How texts develop and treat a common concern."
+        },
+        {
+          "front": "What makes comparison significant?",
+          "back": "An explicit relationship that advances an interpretation."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:comparison",
+        "lc2028:english:single-text"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2028 circular · Higher Level comparative modes",
+        "pdfPage": 3,
+        "url": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not assume texts with the same issue necessarily endorse the same message."
+    },
+    {
+      "id": "lc2028:english:comparative-context",
+      "subject": "english",
+      "strand": "Comparative study",
+      "title": "Cultural Context: values and social world",
+      "goal": "Compare how the depicted social worlds shape choices, values and opportunities.",
+      "notes": [
+        "Cultural context examines the values, attitudes, social structures and ways of life represented in the texts.",
+        "Select a focused criterion such as authority, class, gender expectations, community or family. These are possible lenses, not a required set.",
+        "Distinguish the world depicted and its attitudes from the author's personal beliefs and the historical period of production."
+      ],
+      "worked": [
+        "Original settings: a village where family occupation is inherited; a city where entrance to training depends on expensive fees.",
+        "Both constrain opportunity; inherited expectation operates socially, while fees restrict access economically.",
+        "Compare the mechanisms, characters' responses and consequences."
+      ],
+      "guided": {
+        "prompt": "What similar issue exists across these original settings?",
+        "hint": "Consider access to opportunities.",
+        "solution": "Social/economic barriers to choosing a future.",
+        "rubric": [
+          "Barrier",
+          "Opportunity"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why should cultural context not be a history lesson detached from plot and character?",
+        "hint": "How does context affect the text?",
+        "solution": "Show how represented norms shape actual choices and relationships.",
+        "rubric": [
+          "Norms",
+          "Choices/relationships"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Compare authority in two actual prescribed texts using two specific scenes.",
+        "hint": "Identify who holds authority, how it operates, responses and effects.",
+        "solution": "Use accurate details, compare the mechanics and consequences, and tie back to the question.",
+        "rubric": [
+          "Accurate scenes",
+          "Authority structure",
+          "Consequences",
+          "Explicit comparison"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Can you assume an oppressive norm in a novel is endorsed by its author?",
+        "hint": "Distinguish depiction and endorsement.",
+        "solution": "No; examine textual evaluation and evidence.",
+        "rubric": [
+          "Depiction not endorsement"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is Cultural Context?",
+          "back": "The represented social world and its values/structures."
+        },
+        {
+          "front": "How support a context claim?",
+          "back": "Use specific moments showing a norm and its effect."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:comparison",
+        "lc2028:english:single-text"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2028 circular · Higher Level comparative modes",
+        "pdfPage": 3,
+        "url": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Avoid unsupported sweeping statements about an entire country or culture. Stay anchored to the represented textual world."
+    },
+    {
+      "id": "lc2028:english:single-text-thesis",
+      "subject": "english",
+      "strand": "Single text",
+      "title": "Single text: thesis and evidence bank",
+      "goal": "Develop adaptable analysis of assigned texts rather than memorising one essay.",
+      "notes": [
+        "Confirm the school-selected 2028 single text and verify that the HL selected programme includes one listed Shakespeare play.",
+        "Build a small evidence bank arranged by turning points, patterns, relationships and techniques. Record actual act/scene/page and use only accurate short quotations as appropriate.",
+        "For each essay question tailor a thesis and evidence selection to its specific wording. The evidence bank should support reasoning rather than become a quotation dump."
+      ],
+      "worked": [
+        "Original premise: a councillor promises fairness, favours an ally, then publicly acknowledges the error.",
+        "A strong thesis: the narrative portrays integrity as an active decision to accept consequences, not simply a stated principle.",
+        "Select the promise, the favour and the acknowledgment as real evidence from the original micro-premise."
+      ],
+      "guided": {
+        "prompt": "Which original moment best tests the councillor's integrity?",
+        "hint": "A choice has real consequences.",
+        "solution": "The favour and eventual acknowledgment, rather than only the promise.",
+        "rubric": [
+          "Actual choice",
+          "Consequence"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why record page/scene details in an evidence bank?",
+        "hint": "Consider accuracy and rechecking.",
+        "solution": "Enables reliable verification and use in context.",
+        "rubric": [
+          "Verification",
+          "Context"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Using your school-confirmed single text, answer an original question about one character's changing values. Write a thesis and outline three pieces of actual evidence.",
+        "hint": "Use your legal copy and teacher notes.",
+        "solution": "A clear argument about change or continuity, three accurate textual moments and interpretation of their significance.",
+        "rubric": [
+          "Focused thesis",
+          "Three verified moments",
+          "Analysis instead of narration"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Does the 2028 circular require Shakespeare as the single text in every HL programme?",
+        "hint": "Read the prescribed-material requirements.",
+        "solution": "No; a listed Shakespeare play must be included among selected texts, not necessarily as single text.",
+        "rubric": [
+          "Included among selected texts",
+          "Not necessarily single text"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is an evidence bank?",
+          "back": "A verified, organised set of useful textual moments."
+        },
+        {
+          "front": "What should decide evidence choice?",
+          "back": "The exact question and argument."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:single-text",
+        "lc2028:english:argument-evidence"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2028 circular · Single text and Shakespeare requirement",
+        "pdfPage": 2,
+        "url": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=2",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not fabricate lines from assigned works or substitute a memorised character essay for the question asked."
+    },
+    {
+      "id": "lc2028:english:poetry-sound-structure",
+      "subject": "english",
+      "strand": "Poetry",
+      "title": "Poetry: sound, structure and shifts",
+      "goal": "Interpret how sound and structure interact with image and tone in original examples.",
+      "notes": [
+        "Read literally first; identify speaker, situation and changes. Sound patterns, rhythm, rhyme and line breaks may contribute to atmosphere or emphasis.",
+        "Enjambment continues syntax beyond a line boundary, while a caesura is a significant pause within a line.",
+        "A shift in image, tone or perspective can reframe earlier lines; support interpretation with precise language."
+      ],
+      "worked": [
+        "Original two-line example: 'The last bus left. / The window held a square of dawn.'",
+        "The abrupt first sentence marks departure; the quiet image of dawn introduces a possible new beginning.",
+        "Contrast absence with light; explain that interpretation rather than just identifying imagery."
+      ],
+      "guided": {
+        "prompt": "What does the sentence ending after 'left' potentially emphasise?",
+        "hint": "Consider rhythm/closure.",
+        "solution": "Abruptness or finality of departure.",
+        "rubric": [
+          "Abruptness/finality"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Original lines: 'I carried the silence / into the crowded room.' Explain effect of the line break.",
+        "hint": "The sentence continues across it.",
+        "solution": "Enjambment links the silence with a contrasting crowded room, potentially emphasising inner isolation.",
+        "rubric": [
+          "Enjambment",
+          "Contrast",
+          "Plausible effect"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Original lines: 'Rain stitched the road with silver. / Then all the clouds were gone.' Analyse one image and one shift.",
+        "hint": "Explain the effect using original details.",
+        "solution": "The stitching metaphor suggests joined reflective rain traces; shift from rain to clear sky may suggest temporary beauty or change.",
+        "rubric": [
+          "Specific image",
+          "Shift",
+          "Supported interpretation"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why not say every rhyme creates a happy mood?",
+        "hint": "Context matters.",
+        "solution": "Rhyme can create diverse effects depending on sound, subject and context.",
+        "rubric": [
+          "Context-dependent effect"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is enjambment?",
+          "back": "Syntax continuing beyond a line end."
+        },
+        {
+          "front": "What is a caesura?",
+          "back": "A significant pause within a line."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:poetry"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Literary appreciation and aesthetics",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Technique identification is only a starting point. Explain how actual wording, placement and contrast contribute to meaning."
+    },
+    {
+      "id": "lc2028:english:prescribed-poetry-study",
+      "subject": "english",
+      "strand": "Poetry",
+      "title": "Prescribed poetry: study route",
+      "goal": "Create a verified poetry study plan for the actual June 2028 school programme.",
+      "notes": [
+        "Use the official 2028 circular's prescribed poetry pages; check which poets and poems your teacher has selected.",
+        "The circular expects at least six poems by each poet studied. Do not equate the official list of available poets with a requirement to study all poets.",
+        "For each authorised poem, note themes, poetic choices, development, comparison points and genuine short textual evidence; practise adapting arguments to new questions."
+      ],
+      "worked": [
+        "Choose one teacher-assigned poem and use your legal text.",
+        "Record a relevant image, a shift and how the poem ends; identify a supported interpretation.",
+        "Connect with another assigned poem by the same poet using an actual similarity or contrast; never invent quotations."
+      ],
+      "guided": {
+        "prompt": "Minimum poems expected by each poet studied according to the circular?",
+        "hint": "Official prescribed poetry section.",
+        "solution": "6.",
+        "answer": 6,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Where should you confirm which poems are prescribed?",
+        "hint": "Use the cohort's official circular and school plan.",
+        "solution": "2028 prescribed poetry list and teacher-confirmed selections.",
+        "rubric": [
+          "2028 official list",
+          "Teacher selection"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Select two actual assigned poems by one poet. Compare how a particular feature develops a concern.",
+        "hint": "Use verified textual details and explain meaning.",
+        "solution": "Clear comparative focus, two accurate examples and supported interpretation. The answer depends on the assigned poems.",
+        "rubric": [
+          "Two actual assigned poems",
+          "Accurate text evidence",
+          "Feature and effect",
+          "Comparative insight"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why is reading biographies alone insufficient poetry preparation?",
+        "hint": "The question asks about the poetry.",
+        "solution": "Textual analysis and interpretation need evidence from actual poems.",
+        "rubric": [
+          "Textual evidence",
+          "Interpretation"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What source establishes 2028 prescribed poetry?",
+          "back": "Official June 2028 prescribed-material circular."
+        },
+        {
+          "front": "How many poems per poet studied?",
+          "back": "At least six."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:poetry",
+        "lc2028:english:poetry-sound-structure"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2028 circular · Prescribed poetry",
+        "pdfPage": 6,
+        "url": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=6",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not assume a poet's sample essay or biography is a substitute for reading and precisely analysing the assigned poems."
+    },
+    {
+      "id": "lc2028:english:exam-practice-plan",
+      "subject": "english",
+      "strand": "Composing",
+      "title": "Paper I and II: authentic practice plan",
+      "goal": "Build a realistic HL examination practice routine without falsely labelling original questions official.",
+      "notes": [
+        "The existing English syllabus distinguishes Paper I language/comprehension/composition from Paper II prescribed literary studies and poetry.",
+        "Use the actual SEC paper and marking scheme for the chosen year. Past papers may reflect different prescribed materials or modes; verify against June 2028.",
+        "Build stamina through original timed section practice, then real paper tasks, teacher feedback and revisions. Marking requires contextual judgment rather than simple auto-scoring."
+      ],
+      "worked": [
+        "Plan one short session using an actual past-paper section your teacher confirms is applicable.",
+        "Identify task, required response, available time and criteria from that actual paper; write without notes.",
+        "Review response against official scheme and feedback; log one content, one structure and one expression improvement."
+      ],
+      "guided": {
+        "prompt": "Which paper includes language and composition?",
+        "hint": "Existing syllabus assessment outline.",
+        "solution": "Paper I.",
+        "rubric": [
+          "Paper I"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why confirm historical comparative questions before using them?",
+        "hint": "Modes and assigned works may vary by cohort.",
+        "solution": "Past questions may use different modes or prescribed materials; check 2028 applicability.",
+        "rubric": [
+          "Changed modes/materials",
+          "2028 check"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Complete a teacher-confirmed applicable past-paper task and compare with its actual official marking scheme.",
+        "hint": "Use SEC source and record year/paper/question; no generic AI mark.",
+        "solution": "Log source/question, independent attempt, rubric-based feedback and one targeted revision; teacher judgment is preferable.",
+        "rubric": [
+          "Verified paper and scheme",
+          "Independent response",
+          "Specific feedback",
+          "Revision"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Should an original practice prompt be described as a real SEC question?",
+        "hint": "Maintain provenance.",
+        "solution": "No; label original practice explicitly.",
+        "rubric": [
+          "Clearly original"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What belongs to Paper II?",
+          "back": "Single text, comparative study and poetry."
+        },
+        {
+          "front": "Where get official exam tasks?",
+          "back": "SEC issued examination papers, with actual marking schemes."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:discursive-composition",
+        "lc2028:english:editing-revision",
+        "lc2028:english:single-text-thesis",
+        "lc2028:english:comparative-genre",
+        "lc2028:english:poetry-sound-structure"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Assessment · Paper I and II",
+        "pdfPage": 20,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not assign a grade from a generic checklist. Use actual marking criteria, teacher feedback and repeated evidence."
     }
   ]
 }; if(typeof module!=='undefined'&&module.exports)module.exports=data; else g.UCAcademicContent=data;})(globalThis);

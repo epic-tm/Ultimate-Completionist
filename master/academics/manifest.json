@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "cohort": 2028,
-  "lessonCount": 84,
+  "lessonCount": 135,
   "lessons": [
     {
       "id": "lc2028:maths:linear-equations",
@@ -11,9 +11,9 @@
       "article": "knowledge.mathematics.linear-equations",
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Algebra",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "4.2 · Solving equations",
+        "pdfPage": 39,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -27,9 +27,9 @@
         "lc2028:maths:linear-equations"
       ],
       "curriculumAlignment": {
-        "section": "Algebra",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "4.2 · Solving quadratic equations",
+        "pdfPage": 39,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -43,9 +43,9 @@
         "lc2028:maths:linear-equations"
       ],
       "curriculumAlignment": {
-        "section": "Functions",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "5.2 · Calculus",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -57,9 +57,9 @@
       "article": "knowledge.mathematics.probability",
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Statistics and probability",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "1.2 · Concepts of probability",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -71,9 +71,9 @@
       "article": null,
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Geometry and trigonometry",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "2.3 · Trigonometry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -85,9 +85,9 @@
       "article": null,
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Number",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "3.3 · Arithmetic and financial maths",
+        "pdfPage": 33,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=33",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -357,9 +357,9 @@
       "article": "knowledge.music.rhythm",
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Composing",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "section": "2.2.1 · Composing requirements",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -371,9 +371,9 @@
       "article": "knowledge.music.intervals",
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Listening",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "section": "2.3.4 · Aural skills",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -387,9 +387,9 @@
         "lc2028:music:intervals"
       ],
       "curriculumAlignment": {
-        "section": "Composing",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "section": "2.2.1 · Composing requirements",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -401,9 +401,9 @@
       "article": null,
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Listening",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "section": "2.3.2 · Prescribed-work skills",
+        "pdfPage": 13,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=13",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -415,9 +415,9 @@
       "article": null,
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Comprehending",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "section": "4.1–4.2 · Comprehending information and argument",
+        "pdfPage": 9,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=9",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -429,9 +429,9 @@
       "article": null,
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Composing",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "section": "4.3.2 · Persuasive composing",
+        "pdfPage": 12,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=12",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -443,9 +443,9 @@
       "article": null,
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Comparative study",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "section": "6.3 · Comparative study",
+        "pdfPage": 19,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=19",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -457,9 +457,9 @@
       "article": null,
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Poetry",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "section": "4.5.1 · Comprehending literature",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=14",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -531,9 +531,9 @@
         "lc2028:maths:derivatives"
       ],
       "curriculumAlignment": {
-        "section": "Functions",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "5.2 · Integration",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -545,9 +545,9 @@
       "article": null,
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Number",
-        "pdfPage": null,
-        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+        "section": "3.1 · Number systems",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -603,9 +603,9 @@
       "article": null,
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Performing",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "section": "2.1.2 · Performing requirements",
+        "pdfPage": 9,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=9",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -617,9 +617,9 @@
       "article": null,
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Higher level elective",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+        "section": "1.6 · Higher Level elective",
+        "pdfPage": 7,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=7",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -631,9 +631,9 @@
       "article": null,
       "prerequisites": [],
       "curriculumAlignment": {
-        "section": "Single text",
-        "pdfPage": null,
-        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+        "section": "7.4 · English II in-depth study",
+        "pdfPage": 21,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=21",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     },
@@ -1289,6 +1289,852 @@
         "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=29",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
+    },
+    {
+      "id": "lc2028:maths:counting",
+      "subject": "maths",
+      "title": "Counting, permutations and combinations",
+      "goal": "Distinguish arrangements from selections and use factorials and binomial coefficients.",
+      "article": null,
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "1.1 · Counting",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:conditional-probability",
+      "subject": "maths",
+      "title": "Conditional probability",
+      "goal": "Use conditional probability and the general multiplication rule in dependent cases.",
+      "article": "knowledge.mathematics.probability",
+      "prerequisites": [
+        "lc2028:maths:probability"
+      ],
+      "curriculumAlignment": {
+        "section": "1.2 · Concepts of probability",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:binomial-model",
+      "subject": "maths",
+      "title": "Binomial probability",
+      "goal": "Calculate exact and cumulative probabilities under Bernoulli assumptions.",
+      "article": "knowledge.mathematics.probability",
+      "prerequisites": [
+        "lc2028:maths:counting",
+        "lc2028:maths:conditional-probability"
+      ],
+      "curriculumAlignment": {
+        "section": "1.3 · Outcomes of random processes",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:descriptive-statistics",
+      "subject": "maths",
+      "title": "Centre, spread and outliers",
+      "goal": "Calculate and interpret mean, median and variability; recognise how outliers affect summaries.",
+      "article": "knowledge.mathematics.statistics",
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "1.6 · Graphical and numerical data",
+        "pdfPage": 19,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=19",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:normal-distribution",
+      "subject": "maths",
+      "title": "Normal distribution and z-scores",
+      "goal": "Standardise values and read lower-tail probabilities from a supplied model/table.",
+      "article": "knowledge.mathematics.statistics",
+      "prerequisites": [
+        "lc2028:maths:descriptive-statistics"
+      ],
+      "curriculumAlignment": {
+        "section": "1.3 · Outcomes of random processes",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:confidence-intervals",
+      "subject": "maths",
+      "title": "Confidence intervals",
+      "goal": "Interpret and calculate a simple large-sample 95% interval using a standard error.",
+      "article": "knowledge.mathematics.statistics",
+      "prerequisites": [
+        "lc2028:maths:normal-distribution"
+      ],
+      "curriculumAlignment": {
+        "section": "1.7 · Analysing and drawing inferences",
+        "pdfPage": 21,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:hypothesis-test",
+      "subject": "maths",
+      "title": "Two-tailed z-test of a mean",
+      "goal": "Use a supplied standard error and p-value to decide about a statistical null hypothesis.",
+      "article": "knowledge.mathematics.statistics",
+      "prerequisites": [
+        "lc2028:maths:confidence-intervals"
+      ],
+      "curriculumAlignment": {
+        "section": "1.7 · Large-sample tests and p-values",
+        "pdfPage": 21,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:coordinate-geometry",
+      "subject": "maths",
+      "title": "Coordinate geometry: lines and distance",
+      "goal": "Calculate slope and use parallel/perpendicular conditions and point-to-line distance.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:linear-equations"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2 · Coordinate geometry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:circles",
+      "subject": "maths",
+      "title": "Circle equations and intersections",
+      "goal": "Read centres and radii, complete the square and distinguish secant/tangent/no-intersection.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:coordinate-geometry",
+        "lc2028:maths:quadratics"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2 · Coordinate geometry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:sine-cosine-rules",
+      "subject": "maths",
+      "title": "Non-right triangles",
+      "goal": "Choose sine rule, cosine rule or area formula for a general triangle.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:trigonometry"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3 · Trigonometry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:radians-trig",
+      "subject": "maths",
+      "title": "Radians and trigonometric equations",
+      "goal": "Convert between degrees and radians, use arc length and solve periodic angle equations.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:trigonometry"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3 · Radian measure and trigonometric equations",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:geometric-series",
+      "subject": "maths",
+      "title": "Sequences and series",
+      "goal": "Identify arithmetic/geometric sequences and calculate finite and infinite sums where valid.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:compound-growth"
+      ],
+      "curriculumAlignment": {
+        "section": "3.1 · Patterns and series",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:induction",
+      "subject": "maths",
+      "title": "Mathematical induction",
+      "goal": "Structure a simple proof using base case, hypothesis and induction step.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:geometric-series",
+        "lc2028:maths:linear-equations"
+      ],
+      "curriculumAlignment": {
+        "section": "3.1 · Proof by induction",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:logarithms",
+      "subject": "maths",
+      "title": "Indices and logarithms",
+      "goal": "Apply exponent laws, logarithm laws and solve simple exponential equations.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:compound-growth"
+      ],
+      "curriculumAlignment": {
+        "section": "3.2 · Indices and logarithms",
+        "pdfPage": 31,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=31",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:rational-algebra",
+      "subject": "maths",
+      "title": "Rational expressions and excluded values",
+      "goal": "Simplify and solve rational expressions while preserving restrictions.",
+      "article": "knowledge.mathematics.linear-equations",
+      "prerequisites": [
+        "lc2028:maths:linear-equations",
+        "lc2028:maths:quadratics"
+      ],
+      "curriculumAlignment": {
+        "section": "4.1–4.2 · Rational algebra",
+        "pdfPage": 37,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=37",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:factor-theorem",
+      "subject": "maths",
+      "title": "Factor theorem and cubic roots",
+      "goal": "Use a known polynomial root to factor a polynomial and find remaining roots.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:quadratics"
+      ],
+      "curriculumAlignment": {
+        "section": "4.2 · Factor theorem and polynomial equations",
+        "pdfPage": 39,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:functions-inverses",
+      "subject": "maths",
+      "title": "Function composition and inverse",
+      "goal": "Evaluate composed functions and find inverses for bijective functions on stated domains.",
+      "article": "knowledge.mathematics.functions",
+      "prerequisites": [
+        "lc2028:maths:linear-equations",
+        "lc2028:maths:quadratics"
+      ],
+      "curriculumAlignment": {
+        "section": "5.1 · Functions",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:chain-product",
+      "subject": "maths",
+      "title": "Differentiation: chain and product rules",
+      "goal": "Differentiate compositions and products without confusing their derivative laws.",
+      "article": "knowledge.mathematics.derivatives",
+      "prerequisites": [
+        "lc2028:maths:derivatives",
+        "lc2028:maths:functions-inverses"
+      ],
+      "curriculumAlignment": {
+        "section": "5.2 · Differentiation rules",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:optimisation",
+      "subject": "maths",
+      "title": "Stationary points and optimisation",
+      "goal": "Identify candidates for extrema using derivatives and check feasible domains.",
+      "article": "knowledge.mathematics.derivatives",
+      "prerequisites": [
+        "lc2028:maths:derivatives",
+        "lc2028:maths:chain-product"
+      ],
+      "curriculumAlignment": {
+        "section": "5.2 · Maxima/minima and applications",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:integration-average",
+      "subject": "maths",
+      "title": "Areas and average values",
+      "goal": "Use definite integration for signed/unsigned area and average value over an interval.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:integration",
+        "lc2028:maths:functions-inverses"
+      ],
+      "curriculumAlignment": {
+        "section": "5.2 · Integration, region area and average value",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:binomial-theorem",
+      "subject": "maths",
+      "title": "Binomial expansions",
+      "goal": "Find coefficients in powers of a two-term expression without multiplying the entire expression.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:counting",
+        "lc2028:maths:factor-theorem"
+      ],
+      "curriculumAlignment": {
+        "section": "4.1 · Binomial theorem",
+        "pdfPage": 37,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=37",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:complex-polar",
+      "subject": "maths",
+      "title": "Polar complex numbers and De Moivre",
+      "goal": "Use modulus and argument to multiply and raise complex numbers to integer powers.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:complex-numbers",
+        "lc2028:maths:radians-trig"
+      ],
+      "curriculumAlignment": {
+        "section": "4.4 · Complex numbers in polar form",
+        "pdfPage": 39,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:first-principles",
+      "subject": "maths",
+      "title": "Differentiation from first principles",
+      "goal": "Use the difference quotient and a limit to derive linear and quadratic derivatives.",
+      "article": "knowledge.mathematics.derivatives",
+      "prerequisites": [
+        "lc2028:maths:derivatives"
+      ],
+      "curriculumAlignment": {
+        "section": "5.2 · Differentiate from first principles",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:present-value",
+      "subject": "maths",
+      "title": "Present value and idealised repayment models",
+      "goal": "Compute discounted value of future sums using a fixed-period mathematical model.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:compound-growth",
+        "lc2028:maths:geometric-series"
+      ],
+      "curriculumAlignment": {
+        "section": "3.3 · Arithmetic and present value",
+        "pdfPage": 33,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=33",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:geometry-proof",
+      "subject": "maths",
+      "title": "Synthetic geometry and similarity proofs",
+      "goal": "Build a short deduction using angle relationships, similarity and justified proportions.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:trigonometry",
+        "lc2028:maths:sine-cosine-rules"
+      ],
+      "curriculumAlignment": {
+        "section": "2.1 · Synthetic geometry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:staff-key-signatures",
+      "subject": "music",
+      "title": "Staff reading and key signatures",
+      "goal": "Read staff positions in treble and bass clefs and identify common major/minor signatures.",
+      "article": null,
+      "prerequisites": [],
+      "curriculumAlignment": {
+        "section": "2.2.1 · Notation and composing requirements",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:minor-keys",
+      "subject": "music",
+      "title": "Natural and harmonic minor",
+      "goal": "Recognise minor-scale alterations and the leading note's role in tonal harmony.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:staff-key-signatures",
+        "lc2028:music:intervals"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2.1 · Major/minor keys and chords",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:compound-subdivision",
+      "subject": "music",
+      "title": "Compound metre and semiquaver subdivision",
+      "goal": "Differentiate simple and compound duple and count semiquaver subdivisions.",
+      "article": "knowledge.music.rhythm",
+      "prerequisites": [
+        "lc2028:music:rhythm"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3.4 · Higher Level aural skills",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:aural-intervals",
+      "subject": "music",
+      "title": "Aural intervals: hear, identify, check",
+      "goal": "Identify basic isolated intervals by listening before seeing their pitch distance.",
+      "article": "knowledge.music.intervals",
+      "prerequisites": [
+        "lc2028:music:intervals"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3.4 · Aural skills and 2.2.1 notation",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:diatonic-triads",
+      "subject": "music",
+      "title": "Diatonic triads and chord functions",
+      "goal": "Build major/minor-key diatonic triads and use tonic, predominant and dominant functions.",
+      "article": "knowledge.music.intervals",
+      "prerequisites": [
+        "lc2028:music:harmony",
+        "lc2028:music:minor-keys"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2.1 · Chord progressions",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:cadences",
+      "subject": "music",
+      "title": "Perfect, imperfect, plagal and interrupted cadences",
+      "goal": "Recognise common tonal closing or unfinished gestures from chord functions.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:diatonic-triads"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3.4 · Higher Level cadence recognition",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:inversions-v7",
+      "subject": "music",
+      "title": "Chord inversions, V7 and cadential six-four",
+      "goal": "Read inversion by bass note and explain common dominant-seventh resolution.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:diatonic-triads",
+        "lc2028:music:cadences"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2.1 · First inversions, V7 and cadential 6/4",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:non-chord-and-modulation",
+      "subject": "music",
+      "title": "Passing notes and modulation",
+      "goal": "Identify selected non-chord notes and plan a short tonal move to the dominant.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:inversions-v7",
+        "lc2028:music:staff-key-signatures"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2.1 · Modulations and non-chord notes",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:melody-writing-plan",
+      "subject": "music",
+      "title": "Sixteen-bar melody writing",
+      "goal": "Plan and evaluate an original melodic continuation matched to a given stimulus and metre.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:rhythm",
+        "lc2028:music:staff-key-signatures",
+        "lc2028:music:cadences",
+        "lc2028:music:non-chord-and-modulation"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2.2 · Composing exercises",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:listening-form",
+      "subject": "music",
+      "title": "Musical form, texture and timbre",
+      "goal": "Connect audible repetition/change and layering to form labels and instrument descriptions.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:listening-analysis"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3.4 · Aural structure and texture",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:irish-traditional-listening",
+      "subject": "music",
+      "title": "Irish music: metre, idiom and context",
+      "goal": "Recognise common dance-metre conventions and substantiate observations from actual Irish music listening.",
+      "article": "knowledge.music.rhythm",
+      "prerequisites": [
+        "lc2028:music:compound-subdivision",
+        "lc2028:music:listening-form"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3.3 · Irish music",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:prescribed-work-study",
+      "subject": "music",
+      "title": "Prescribed works: evidence and comparison",
+      "goal": "Study school-confirmed prescribed works in detail without copying protected scores or recordings.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:listening-analysis",
+        "lc2028:music:listening-form",
+        "lc2028:music:cadences"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3.2 · Prescribed works",
+        "pdfPage": 13,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=13",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:unprepared-performance",
+      "subject": "music",
+      "title": "Unprepared performance pathway",
+      "goal": "Understand and practise one appropriate unprepared performance option safely.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:performing",
+        "lc2028:music:staff-key-signatures",
+        "lc2028:music:compound-subdivision"
+      ],
+      "curriculumAlignment": {
+        "section": "2.1.2 · Performing requirements",
+        "pdfPage": 9,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=9",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:information-synthesis",
+      "subject": "english",
+      "title": "Information and synthesis",
+      "goal": "Extract a central point, reconcile details and distinguish reported evidence from inference.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:comprehension"
+      ],
+      "curriculumAlignment": {
+        "section": "Language of information · comprehension",
+        "pdfPage": 9,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=9",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:argument-evidence",
+      "subject": "english",
+      "title": "Argument and reasoning",
+      "goal": "Evaluate how a writer supports a claim and recognise gaps in reasoning.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:information-synthesis"
+      ],
+      "curriculumAlignment": {
+        "section": "Language of argument · comprehension",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:persuasion-style",
+      "subject": "english",
+      "title": "Persuasion: audience and language",
+      "goal": "Explain how particular language choices seek to influence a specific reader.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:argument-evidence",
+        "lc2028:english:composition"
+      ],
+      "curriculumAlignment": {
+        "section": "Language of persuasion",
+        "pdfPage": 12,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=12",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:narrative-voice",
+      "subject": "english",
+      "title": "Narrative viewpoint and voice",
+      "goal": "Distinguish narrator, character and author; explain how viewpoint limits what readers know.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:comprehension"
+      ],
+      "curriculumAlignment": {
+        "section": "Language of narration",
+        "pdfPage": 13,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=13",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:discursive-composition",
+      "subject": "english",
+      "title": "Discursive composition and development",
+      "goal": "Build a coherent argument of your own using examples, nuance and a structured response.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:composition",
+        "lc2028:english:argument-evidence"
+      ],
+      "curriculumAlignment": {
+        "section": "Language of argument · composition",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:editing-revision",
+      "subject": "english",
+      "title": "Editing for clarity and style",
+      "goal": "Revise structure, clarity and sentence-level choices without making the writing sound unnatural.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:composition",
+        "lc2028:english:discursive-composition"
+      ],
+      "curriculumAlignment": {
+        "section": "Composition · purposeful language",
+        "pdfPage": 6,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=6",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:comparative-genre",
+      "subject": "english",
+      "title": "Literary genre: comparative technique",
+      "goal": "Use the June 2028 HL Literary Genre mode to analyse how storytelling techniques shape experience.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:comparison",
+        "lc2028:english:narrative-voice"
+      ],
+      "curriculumAlignment": {
+        "section": "2028 circular · Higher Level comparative modes",
+        "pdfPage": 3,
+        "url": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:comparative-theme",
+      "subject": "english",
+      "title": "Theme or Issue: comparative argument",
+      "goal": "Trace a focused issue across texts and develop a comparative judgment.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:comparison",
+        "lc2028:english:single-text"
+      ],
+      "curriculumAlignment": {
+        "section": "2028 circular · Higher Level comparative modes",
+        "pdfPage": 3,
+        "url": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:comparative-context",
+      "subject": "english",
+      "title": "Cultural Context: values and social world",
+      "goal": "Compare how the depicted social worlds shape choices, values and opportunities.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:comparison",
+        "lc2028:english:single-text"
+      ],
+      "curriculumAlignment": {
+        "section": "2028 circular · Higher Level comparative modes",
+        "pdfPage": 3,
+        "url": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:single-text-thesis",
+      "subject": "english",
+      "title": "Single text: thesis and evidence bank",
+      "goal": "Develop adaptable analysis of assigned texts rather than memorising one essay.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:single-text",
+        "lc2028:english:argument-evidence"
+      ],
+      "curriculumAlignment": {
+        "section": "2028 circular · Single text and Shakespeare requirement",
+        "pdfPage": 2,
+        "url": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=2",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:poetry-sound-structure",
+      "subject": "english",
+      "title": "Poetry: sound, structure and shifts",
+      "goal": "Interpret how sound and structure interact with image and tone in original examples.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:poetry"
+      ],
+      "curriculumAlignment": {
+        "section": "Literary appreciation and aesthetics",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:prescribed-poetry-study",
+      "subject": "english",
+      "title": "Prescribed poetry: study route",
+      "goal": "Create a verified poetry study plan for the actual June 2028 school programme.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:poetry",
+        "lc2028:english:poetry-sound-structure"
+      ],
+      "curriculumAlignment": {
+        "section": "2028 circular · Prescribed poetry",
+        "pdfPage": 6,
+        "url": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=6",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:exam-practice-plan",
+      "subject": "english",
+      "title": "Paper I and II: authentic practice plan",
+      "goal": "Build a realistic HL examination practice routine without falsely labelling original questions official.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:discursive-composition",
+        "lc2028:english:editing-revision",
+        "lc2028:english:single-text-thesis",
+        "lc2028:english:comparative-genre",
+        "lc2028:english:poetry-sound-structure"
+      ],
+      "curriculumAlignment": {
+        "section": "Assessment · Paper I and II",
+        "pdfPage": 20,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
     }
   ],
   "recallCards": [
@@ -1297,7 +2143,7 @@
       "front": "What must you do to both sides of an equation?",
       "back": "Apply the same valid operation.",
       "topicId": "lc2028:maths:linear-equations",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -1309,7 +2155,7 @@
       "front": "How do you check a solution?",
       "back": "Substitute it into the original equation.",
       "topicId": "lc2028:maths:linear-equations",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -1321,7 +2167,7 @@
       "front": "What is the zero-product rule?",
       "back": "If ab=0 over the reals, a=0 or b=0.",
       "topicId": "lc2028:maths:quadratics",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -1333,7 +2179,7 @@
       "front": "Why reject a negative length?",
       "back": "The original context requires positive dimensions.",
       "topicId": "lc2028:maths:quadratics",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -1345,7 +2191,7 @@
       "front": "Derivative of x⁵?",
       "back": "5x⁴.",
       "topicId": "lc2028:maths:derivatives",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -1357,7 +2203,7 @@
       "front": "What does a derivative represent on a graph?",
       "back": "The tangent slope or instantaneous rate of change.",
       "topicId": "lc2028:maths:derivatives",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -1369,7 +2215,7 @@
       "front": "What does independent mean?",
       "back": "Knowing one outcome does not change the probability of another.",
       "topicId": "lc2028:maths:probability",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -1381,7 +2227,7 @@
       "front": "Probability of a complement?",
       "back": "1−P(event).",
       "topicId": "lc2028:maths:probability",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -1393,7 +2239,7 @@
       "front": "What ratio uses opposite and adjacent?",
       "back": "Tangent.",
       "topicId": "lc2028:maths:trigonometry",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -1405,7 +2251,7 @@
       "front": "Which side is the hypotenuse?",
       "back": "Opposite the right angle.",
       "topicId": "lc2028:maths:trigonometry",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -1417,7 +2263,7 @@
       "front": "Multiplier for 8% reduction?",
       "back": "0.92.",
       "topicId": "lc2028:maths:compound-growth",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=33",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -1429,7 +2275,7 @@
       "front": "Why are successive percentages multiplicative?",
       "back": "Each change is based on the updated amount.",
       "topicId": "lc2028:maths:compound-growth",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=33",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -1873,7 +2719,7 @@
       "front": "What does a dot do to a note value?",
       "back": "Adds half its original duration.",
       "topicId": "lc2028:music:rhythm",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
       "tags": [
         "LC 2028",
         "Music",
@@ -1885,7 +2731,7 @@
       "front": "Typical beat grouping in 6/8?",
       "back": "Two groups of three quavers.",
       "topicId": "lc2028:music:rhythm",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
       "tags": [
         "LC 2028",
         "Music",
@@ -1897,7 +2743,7 @@
       "front": "Major third semitones?",
       "back": "4.",
       "topicId": "lc2028:music:intervals",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
       "tags": [
         "LC 2028",
         "Music",
@@ -1909,7 +2755,7 @@
       "front": "Why count note letters before naming an interval?",
       "back": "To identify its interval number independent of enharmonic spelling.",
       "topicId": "lc2028:music:intervals",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
       "tags": [
         "LC 2028",
         "Music",
@@ -1921,7 +2767,7 @@
       "front": "Notes of C major tonic triad?",
       "back": "C, E, G.",
       "topicId": "lc2028:music:harmony",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
       "tags": [
         "LC 2028",
         "Music",
@@ -1933,7 +2779,7 @@
       "front": "What does V–I generally imply?",
       "back": "Dominant to tonic resolution.",
       "topicId": "lc2028:music:harmony",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
       "tags": [
         "LC 2028",
         "Music",
@@ -1945,7 +2791,7 @@
       "front": "Texture with one melodic line and chord accompaniment?",
       "back": "Melody-dominated homophony.",
       "topicId": "lc2028:music:listening-analysis",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=13",
       "tags": [
         "LC 2028",
         "Music",
@@ -1957,7 +2803,7 @@
       "front": "What is timbre?",
       "back": "Tone colour/quality of a sound.",
       "topicId": "lc2028:music:listening-analysis",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=13",
       "tags": [
         "LC 2028",
         "Music",
@@ -1969,7 +2815,7 @@
       "front": "What follows a quotation in analysis?",
       "back": "A reasoned explanation tied to the question.",
       "topicId": "lc2028:english:comprehension",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=9",
       "tags": [
         "LC 2028",
         "English",
@@ -1981,7 +2827,7 @@
       "front": "Why use short quotation fragments?",
       "back": "Precision and relevance rather than copying whole sections.",
       "topicId": "lc2028:english:comprehension",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=9",
       "tags": [
         "LC 2028",
         "English",
@@ -1993,7 +2839,7 @@
       "front": "Name three planning decisions before writing.",
       "back": "Audience, purpose, genre/structure.",
       "topicId": "lc2028:english:composition",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=12",
       "tags": [
         "LC 2028",
         "English",
@@ -2005,7 +2851,7 @@
       "front": "What is a counterargument?",
       "back": "A plausible objection acknowledged and addressed with reasoning.",
       "topicId": "lc2028:english:composition",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=12",
       "tags": [
         "LC 2028",
         "English",
@@ -2017,7 +2863,7 @@
       "front": "What distinguishes comparison from summary?",
       "back": "Explains a relationship and its significance.",
       "topicId": "lc2028:english:comparison",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=19",
       "tags": [
         "LC 2028",
         "English",
@@ -2029,7 +2875,7 @@
       "front": "What governs your comparative mode?",
       "back": "The actual prescribed mode and question; verify with the teacher/list.",
       "topicId": "lc2028:english:comparison",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=19",
       "tags": [
         "LC 2028",
         "English",
@@ -2041,7 +2887,7 @@
       "front": "What supports a good interpretation?",
       "back": "Relevant textual evidence and explanation.",
       "topicId": "lc2028:english:poetry",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=14",
       "tags": [
         "LC 2028",
         "English",
@@ -2053,7 +2899,7 @@
       "front": "What is a tonal shift?",
       "back": "A change in the speaker's attitude or mood communicated through the text.",
       "topicId": "lc2028:english:poetry",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=14",
       "tags": [
         "LC 2028",
         "English",
@@ -2161,7 +3007,7 @@
       "front": "Derivative of antiderivative?",
       "back": "Original function.",
       "topicId": "lc2028:maths:integration",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -2173,7 +3019,7 @@
       "front": "Why can a definite integral be negative?",
       "back": "It measures signed area.",
       "topicId": "lc2028:maths:integration",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -2185,7 +3031,7 @@
       "front": "What is i²?",
       "back": "−1.",
       "topicId": "lc2028:maths:complex-numbers",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -2197,7 +3043,7 @@
       "front": "Conjugate of a+bi?",
       "back": "a−bi.",
       "topicId": "lc2028:maths:complex-numbers",
-      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
       "tags": [
         "LC 2028",
         "Mathematics",
@@ -2281,7 +3127,7 @@
       "front": "What does a metronome measure or provide?",
       "back": "Steady beat/tempo reference.",
       "topicId": "lc2028:music:performing",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=9",
       "tags": [
         "LC 2028",
         "Music",
@@ -2293,7 +3139,7 @@
       "front": "Why practise complete phrases after a small segment?",
       "back": "To test transitions and contextual control.",
       "topicId": "lc2028:music:performing",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=9",
       "tags": [
         "LC 2028",
         "Music",
@@ -2305,7 +3151,7 @@
       "front": "How much extra weighting is the HL elective?",
       "back": "25%.",
       "topicId": "lc2028:music:elective-plan",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=7",
       "tags": [
         "LC 2028",
         "Music",
@@ -2317,7 +3163,7 @@
       "front": "Where are exact elective requirements found?",
       "back": "The applicable official syllabus and teacher/SEC guidance.",
       "topicId": "lc2028:music:elective-plan",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=7",
       "tags": [
         "LC 2028",
         "Music",
@@ -2329,7 +3175,7 @@
       "front": "What is a useful basis for a claim about a literary character?",
       "back": "Accurate textual evidence of action, dialogue or presentation.",
       "topicId": "lc2028:english:single-text",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=21",
       "tags": [
         "LC 2028",
         "English",
@@ -2341,7 +3187,7 @@
       "front": "Why is a prepared essay risky?",
       "back": "It may not respond to the specific question.",
       "topicId": "lc2028:english:single-text",
-      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=21",
       "tags": [
         "LC 2028",
         "English",
@@ -3306,6 +4152,1230 @@
         "LC 2028",
         "Irish",
         "Mo thuairim · Short opinion paragraph"
+      ]
+    },
+    {
+      "id": "lc2028:maths:counting:recall:1",
+      "front": "When divide permutations by r!?",
+      "back": "When each unordered selection has r! equivalent orders.",
+      "topicId": "lc2028:maths:counting",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Counting, permutations and combinations"
+      ]
+    },
+    {
+      "id": "lc2028:maths:counting:recall:2",
+      "front": "What does 0! equal?",
+      "back": "1.",
+      "topicId": "lc2028:maths:counting",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Counting, permutations and combinations"
+      ]
+    },
+    {
+      "id": "lc2028:maths:conditional-probability:recall:1",
+      "front": "Definition of conditional probability?",
+      "back": "P(A|B)=P(A∩B)/P(B), for P(B)>0.",
+      "topicId": "lc2028:maths:conditional-probability",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Conditional probability"
+      ]
+    },
+    {
+      "id": "lc2028:maths:conditional-probability:recall:2",
+      "front": "Are P(A|B) and P(B|A) generally equal?",
+      "back": "No.",
+      "topicId": "lc2028:maths:conditional-probability",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Conditional probability"
+      ]
+    },
+    {
+      "id": "lc2028:maths:binomial-model:recall:1",
+      "front": "Binomial assumptions?",
+      "back": "Fixed number of independent trials, same success probability, count successes.",
+      "topicId": "lc2028:maths:binomial-model",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Binomial probability"
+      ]
+    },
+    {
+      "id": "lc2028:maths:binomial-model:recall:2",
+      "front": "Why include nCr?",
+      "back": "To count all distinct arrangements of the required success positions.",
+      "topicId": "lc2028:maths:binomial-model",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Binomial probability"
+      ]
+    },
+    {
+      "id": "lc2028:maths:descriptive-statistics:recall:1",
+      "front": "What does IQR measure?",
+      "back": "Spread of the middle half, Q3−Q1.",
+      "topicId": "lc2028:maths:descriptive-statistics",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=19",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Centre, spread and outliers"
+      ]
+    },
+    {
+      "id": "lc2028:maths:descriptive-statistics:recall:2",
+      "front": "Does an outlier automatically imply an error?",
+      "back": "No; check data origin and context.",
+      "topicId": "lc2028:maths:descriptive-statistics",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=19",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Centre, spread and outliers"
+      ]
+    },
+    {
+      "id": "lc2028:maths:normal-distribution:recall:1",
+      "front": "What is a z-score?",
+      "back": "Number of standard deviations from the mean, with sign.",
+      "topicId": "lc2028:maths:normal-distribution",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Normal distribution and z-scores"
+      ]
+    },
+    {
+      "id": "lc2028:maths:normal-distribution:recall:2",
+      "front": "If a table gives lower tail, how get upper tail?",
+      "back": "One minus the lower-tail probability.",
+      "topicId": "lc2028:maths:normal-distribution",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Normal distribution and z-scores"
+      ]
+    },
+    {
+      "id": "lc2028:maths:confidence-intervals:recall:1",
+      "front": "What does higher confidence usually do to width?",
+      "back": "Increases it, all else equal.",
+      "topicId": "lc2028:maths:confidence-intervals",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Confidence intervals"
+      ]
+    },
+    {
+      "id": "lc2028:maths:confidence-intervals:recall:2",
+      "front": "Does one CI assign a probability to the fixed parameter?",
+      "back": "Not in the frequentist interpretation; coverage refers to repeated intervals.",
+      "topicId": "lc2028:maths:confidence-intervals",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Confidence intervals"
+      ]
+    },
+    {
+      "id": "lc2028:maths:hypothesis-test:recall:1",
+      "front": "What does a p-value condition on?",
+      "back": "The null model being true.",
+      "topicId": "lc2028:maths:hypothesis-test",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Two-tailed z-test of a mean"
+      ]
+    },
+    {
+      "id": "lc2028:maths:hypothesis-test:recall:2",
+      "front": "Does fail-to-reject prove the null?",
+      "back": "No.",
+      "topicId": "lc2028:maths:hypothesis-test",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Two-tailed z-test of a mean"
+      ]
+    },
+    {
+      "id": "lc2028:maths:coordinate-geometry:recall:1",
+      "front": "Why isn't a vertical line's slope zero?",
+      "back": "Division by zero; slope undefined.",
+      "topicId": "lc2028:maths:coordinate-geometry",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Coordinate geometry: lines and distance"
+      ]
+    },
+    {
+      "id": "lc2028:maths:coordinate-geometry:recall:2",
+      "front": "Why absolute value in point-to-line distance?",
+      "back": "Distance is nonnegative.",
+      "topicId": "lc2028:maths:coordinate-geometry",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Coordinate geometry: lines and distance"
+      ]
+    },
+    {
+      "id": "lc2028:maths:circles:recall:1",
+      "front": "Centre of (x−2)²+(y+3)²=25?",
+      "back": "(2,−3).",
+      "topicId": "lc2028:maths:circles",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Circle equations and intersections"
+      ]
+    },
+    {
+      "id": "lc2028:maths:circles:recall:2",
+      "front": "What does a repeated root on line substitution signify?",
+      "back": "A tangent intersection.",
+      "topicId": "lc2028:maths:circles",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Circle equations and intersections"
+      ]
+    },
+    {
+      "id": "lc2028:maths:sine-cosine-rules:recall:1",
+      "front": "Which rule with known two sides and included angle?",
+      "back": "Cosine rule for third side; area formula for area.",
+      "topicId": "lc2028:maths:sine-cosine-rules",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Non-right triangles"
+      ]
+    },
+    {
+      "id": "lc2028:maths:sine-cosine-rules:recall:2",
+      "front": "What must you check in ambiguous sine-rule cases?",
+      "back": "A second possible angle and triangle feasibility.",
+      "topicId": "lc2028:maths:sine-cosine-rules",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Non-right triangles"
+      ]
+    },
+    {
+      "id": "lc2028:maths:radians-trig:recall:1",
+      "front": "How many radians in a full turn?",
+      "back": "2π.",
+      "topicId": "lc2028:maths:radians-trig",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Radians and trigonometric equations"
+      ]
+    },
+    {
+      "id": "lc2028:maths:radians-trig:recall:2",
+      "front": "Why check every quadrant?",
+      "back": "Trig functions are periodic and generally have multiple solutions.",
+      "topicId": "lc2028:maths:radians-trig",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Radians and trigonometric equations"
+      ]
+    },
+    {
+      "id": "lc2028:maths:geometric-series:recall:1",
+      "front": "Condition for geometric series sum to infinity?",
+      "back": "|r|<1, except trivial zero series.",
+      "topicId": "lc2028:maths:geometric-series",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Sequences and series"
+      ]
+    },
+    {
+      "id": "lc2028:maths:geometric-series:recall:2",
+      "front": "Difference sequence and series?",
+      "back": "Sequence lists terms; series sums terms.",
+      "topicId": "lc2028:maths:geometric-series",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Sequences and series"
+      ]
+    },
+    {
+      "id": "lc2028:maths:induction:recall:1",
+      "front": "Three parts of induction?",
+      "back": "Base, induction hypothesis, induction step.",
+      "topicId": "lc2028:maths:induction",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Mathematical induction"
+      ]
+    },
+    {
+      "id": "lc2028:maths:induction:recall:2",
+      "front": "Can you assume P(k+1) to prove P(k+1)?",
+      "back": "No; that is circular reasoning.",
+      "topicId": "lc2028:maths:induction",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Mathematical induction"
+      ]
+    },
+    {
+      "id": "lc2028:maths:logarithms:recall:1",
+      "front": "Can logₐ(x+y) be split into logₐx+logₐy?",
+      "back": "No.",
+      "topicId": "lc2028:maths:logarithms",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=31",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Indices and logarithms"
+      ]
+    },
+    {
+      "id": "lc2028:maths:logarithms:recall:2",
+      "front": "Domain for real logₐx?",
+      "back": "x>0, with a>0 and a≠1.",
+      "topicId": "lc2028:maths:logarithms",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=31",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Indices and logarithms"
+      ]
+    },
+    {
+      "id": "lc2028:maths:rational-algebra:recall:1",
+      "front": "What values must be excluded?",
+      "back": "Zeros of original denominators.",
+      "topicId": "lc2028:maths:rational-algebra",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=37",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Rational expressions and excluded values"
+      ]
+    },
+    {
+      "id": "lc2028:maths:rational-algebra:recall:2",
+      "front": "Can cancel x in (x+2)/x leaving 2?",
+      "back": "No; numerator is a sum, not a common factor.",
+      "topicId": "lc2028:maths:rational-algebra",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=37",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Rational expressions and excluded values"
+      ]
+    },
+    {
+      "id": "lc2028:maths:factor-theorem:recall:1",
+      "front": "Factor theorem condition?",
+      "back": "f(a)=0 iff x−a divides f(x).",
+      "topicId": "lc2028:maths:factor-theorem",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Factor theorem and cubic roots"
+      ]
+    },
+    {
+      "id": "lc2028:maths:factor-theorem:recall:2",
+      "front": "Remainder after division by x−a?",
+      "back": "f(a).",
+      "topicId": "lc2028:maths:factor-theorem",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Factor theorem and cubic roots"
+      ]
+    },
+    {
+      "id": "lc2028:maths:functions-inverses:recall:1",
+      "front": "Order of f∘g?",
+      "back": "g first, f second.",
+      "topicId": "lc2028:maths:functions-inverses",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Function composition and inverse"
+      ]
+    },
+    {
+      "id": "lc2028:maths:functions-inverses:recall:2",
+      "front": "What property permits an inverse on the full codomain?",
+      "back": "Bijection.",
+      "topicId": "lc2028:maths:functions-inverses",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Function composition and inverse"
+      ]
+    },
+    {
+      "id": "lc2028:maths:chain-product:recall:1",
+      "front": "Chain rule?",
+      "back": "Outer derivative at inner times inner derivative.",
+      "topicId": "lc2028:maths:chain-product",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Differentiation: chain and product rules"
+      ]
+    },
+    {
+      "id": "lc2028:maths:chain-product:recall:2",
+      "front": "Product rule?",
+      "back": "u′v+uv′.",
+      "topicId": "lc2028:maths:chain-product",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Differentiation: chain and product rules"
+      ]
+    },
+    {
+      "id": "lc2028:maths:optimisation:recall:1",
+      "front": "What should be checked as well as stationary points on a closed interval?",
+      "back": "Endpoints and any nondifferentiable points.",
+      "topicId": "lc2028:maths:optimisation",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Stationary points and optimisation"
+      ]
+    },
+    {
+      "id": "lc2028:maths:optimisation:recall:2",
+      "front": "Does f′(x)=0 always indicate local max or min?",
+      "back": "No; e.g. x³ at zero.",
+      "topicId": "lc2028:maths:optimisation",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Stationary points and optimisation"
+      ]
+    },
+    {
+      "id": "lc2028:maths:integration-average:recall:1",
+      "front": "Average value formula?",
+      "back": "Definite integral divided by interval length.",
+      "topicId": "lc2028:maths:integration-average",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Areas and average values"
+      ]
+    },
+    {
+      "id": "lc2028:maths:integration-average:recall:2",
+      "front": "Can signed area cancel across x-axis?",
+      "back": "Yes; geometric area must account for both sides positively.",
+      "topicId": "lc2028:maths:integration-average",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Areas and average values"
+      ]
+    },
+    {
+      "id": "lc2028:maths:binomial-theorem:recall:1",
+      "front": "What chooses coefficient of a^(n−k)b^k?",
+      "back": "C(n,k).",
+      "topicId": "lc2028:maths:binomial-theorem",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=37",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Binomial expansions"
+      ]
+    },
+    {
+      "id": "lc2028:maths:binomial-theorem:recall:2",
+      "front": "Why keep minus signs in b?",
+      "back": "Odd powers retain negative sign.",
+      "topicId": "lc2028:maths:binomial-theorem",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=37",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Binomial expansions"
+      ]
+    },
+    {
+      "id": "lc2028:maths:complex-polar:recall:1",
+      "front": "What happens to moduli under multiplication?",
+      "back": "They multiply.",
+      "topicId": "lc2028:maths:complex-polar",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Polar complex numbers and De Moivre"
+      ]
+    },
+    {
+      "id": "lc2028:maths:complex-polar:recall:2",
+      "front": "Why check quadrant for argument?",
+      "back": "Tangent ratio alone does not distinguish every quadrant.",
+      "topicId": "lc2028:maths:complex-polar",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Polar complex numbers and De Moivre"
+      ]
+    },
+    {
+      "id": "lc2028:maths:first-principles:recall:1",
+      "front": "Why is h nonzero initially?",
+      "back": "Difference quotient divides by h; only take the limit after cancellation.",
+      "topicId": "lc2028:maths:first-principles",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Differentiation from first principles"
+      ]
+    },
+    {
+      "id": "lc2028:maths:first-principles:recall:2",
+      "front": "Derivative of x² from first principles?",
+      "back": "2x.",
+      "topicId": "lc2028:maths:first-principles",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Differentiation from first principles"
+      ]
+    },
+    {
+      "id": "lc2028:maths:present-value:recall:1",
+      "front": "Present value formula for one future payment?",
+      "back": "F/(1+r)^n under fixed period assumptions.",
+      "topicId": "lc2028:maths:present-value",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=33",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Present value and idealised repayment models"
+      ]
+    },
+    {
+      "id": "lc2028:maths:present-value:recall:2",
+      "front": "Why specify payment timing?",
+      "back": "Different times have different discount factors.",
+      "topicId": "lc2028:maths:present-value",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=33",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Present value and idealised repayment models"
+      ]
+    },
+    {
+      "id": "lc2028:maths:geometry-proof:recall:1",
+      "front": "What is AA similarity?",
+      "back": "Two equal corresponding angles establish triangle similarity.",
+      "topicId": "lc2028:maths:geometry-proof",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Synthetic geometry and similarity proofs"
+      ]
+    },
+    {
+      "id": "lc2028:maths:geometry-proof:recall:2",
+      "front": "How does area scale relative to lengths?",
+      "back": "By the square of the length scale factor.",
+      "topicId": "lc2028:maths:geometry-proof",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Synthetic geometry and similarity proofs"
+      ]
+    },
+    {
+      "id": "lc2028:music:staff-key-signatures:recall:1",
+      "front": "Treble clef second line?",
+      "back": "G.",
+      "topicId": "lc2028:music:staff-key-signatures",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Staff reading and key signatures"
+      ]
+    },
+    {
+      "id": "lc2028:music:staff-key-signatures:recall:2",
+      "front": "Order of first four flats?",
+      "back": "B♭, E♭, A♭, D♭.",
+      "topicId": "lc2028:music:staff-key-signatures",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Staff reading and key signatures"
+      ]
+    },
+    {
+      "id": "lc2028:music:minor-keys:recall:1",
+      "front": "Which scale degree does harmonic minor raise?",
+      "back": "Seventh.",
+      "topicId": "lc2028:music:minor-keys",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Natural and harmonic minor"
+      ]
+    },
+    {
+      "id": "lc2028:music:minor-keys:recall:2",
+      "front": "V chord in A harmonic minor?",
+      "back": "E major (E G♯ B).",
+      "topicId": "lc2028:music:minor-keys",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Natural and harmonic minor"
+      ]
+    },
+    {
+      "id": "lc2028:music:compound-subdivision:recall:1",
+      "front": "Typical beat in 6/8?",
+      "back": "Dotted crotchet.",
+      "topicId": "lc2028:music:compound-subdivision",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Compound metre and semiquaver subdivision"
+      ]
+    },
+    {
+      "id": "lc2028:music:compound-subdivision:recall:2",
+      "front": "Difference between simple and compound subdivision?",
+      "back": "Main beat divides into two versus three, respectively.",
+      "topicId": "lc2028:music:compound-subdivision",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Compound metre and semiquaver subdivision"
+      ]
+    },
+    {
+      "id": "lc2028:music:aural-intervals:recall:1",
+      "front": "Minor third pitch distance?",
+      "back": "3 semitones.",
+      "topicId": "lc2028:music:aural-intervals",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Aural intervals: hear, identify, check"
+      ]
+    },
+    {
+      "id": "lc2028:music:aural-intervals:recall:2",
+      "front": "Major third pitch distance?",
+      "back": "4 semitones.",
+      "topicId": "lc2028:music:aural-intervals",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Aural intervals: hear, identify, check"
+      ]
+    },
+    {
+      "id": "lc2028:music:diatonic-triads:recall:1",
+      "front": "What is ii in C major?",
+      "back": "D minor.",
+      "topicId": "lc2028:music:diatonic-triads",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Diatonic triads and chord functions"
+      ]
+    },
+    {
+      "id": "lc2028:music:diatonic-triads:recall:2",
+      "front": "What is the common dominant quality in harmonic minor?",
+      "back": "Major, owing to raised seventh.",
+      "topicId": "lc2028:music:diatonic-triads",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Diatonic triads and chord functions"
+      ]
+    },
+    {
+      "id": "lc2028:music:cadences:recall:1",
+      "front": "Perfect cadence chord functions?",
+      "back": "V–I, or V–i in minor.",
+      "topicId": "lc2028:music:cadences",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Perfect, imperfect, plagal and interrupted cadences"
+      ]
+    },
+    {
+      "id": "lc2028:music:cadences:recall:2",
+      "front": "Which common cadence ends on dominant?",
+      "back": "Imperfect.",
+      "topicId": "lc2028:music:cadences",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Perfect, imperfect, plagal and interrupted cadences"
+      ]
+    },
+    {
+      "id": "lc2028:music:inversions-v7:recall:1",
+      "front": "First inversion bass note?",
+      "back": "Third of chord.",
+      "topicId": "lc2028:music:inversions-v7",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Chord inversions, V7 and cadential six-four"
+      ]
+    },
+    {
+      "id": "lc2028:music:inversions-v7:recall:2",
+      "front": "V7 notes in C major?",
+      "back": "G B D F.",
+      "topicId": "lc2028:music:inversions-v7",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Chord inversions, V7 and cadential six-four"
+      ]
+    },
+    {
+      "id": "lc2028:music:non-chord-and-modulation:recall:1",
+      "front": "What is a passing note?",
+      "back": "A note connecting tones by step in the relevant harmonic context.",
+      "topicId": "lc2028:music:non-chord-and-modulation",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=11",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Passing notes and modulation"
+      ]
+    },
+    {
+      "id": "lc2028:music:non-chord-and-modulation:recall:2",
+      "front": "Dominant key of C major?",
+      "back": "G major.",
+      "topicId": "lc2028:music:non-chord-and-modulation",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=11",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Passing notes and modulation"
+      ]
+    },
+    {
+      "id": "lc2028:music:melody-writing-plan:recall:1",
+      "front": "HL melody-writing length in existing syllabus?",
+      "back": "16 bars.",
+      "topicId": "lc2028:music:melody-writing-plan",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=11",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Sixteen-bar melody writing"
+      ]
+    },
+    {
+      "id": "lc2028:music:melody-writing-plan:recall:2",
+      "front": "What makes motivic development coherent?",
+      "back": "Retains recognisable features while varying some musical parameters.",
+      "topicId": "lc2028:music:melody-writing-plan",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=11",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Sixteen-bar melody writing"
+      ]
+    },
+    {
+      "id": "lc2028:music:listening-form:recall:1",
+      "front": "What is timbre?",
+      "back": "Distinctive sound quality or tone colour.",
+      "topicId": "lc2028:music:listening-form",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Musical form, texture and timbre"
+      ]
+    },
+    {
+      "id": "lc2028:music:listening-form:recall:2",
+      "front": "How does ternary differ from binary?",
+      "back": "A returns in ABA; binary has two main sections.",
+      "topicId": "lc2028:music:listening-form",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Musical form, texture and timbre"
+      ]
+    },
+    {
+      "id": "lc2028:music:irish-traditional-listening:recall:1",
+      "front": "Usual metre of double jig?",
+      "back": "6/8 compound duple.",
+      "topicId": "lc2028:music:irish-traditional-listening",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Irish music: metre, idiom and context"
+      ]
+    },
+    {
+      "id": "lc2028:music:irish-traditional-listening:recall:2",
+      "front": "Usual metre of slip jig?",
+      "back": "9/8 compound triple.",
+      "topicId": "lc2028:music:irish-traditional-listening",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Irish music: metre, idiom and context"
+      ]
+    },
+    {
+      "id": "lc2028:music:prescribed-work-study:recall:1",
+      "front": "How many works in one prescribed group?",
+      "back": "Four.",
+      "topicId": "lc2028:music:prescribed-work-study",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=13",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Prescribed works: evidence and comparison"
+      ]
+    },
+    {
+      "id": "lc2028:music:prescribed-work-study:recall:2",
+      "front": "What extra HL skills are required for works?",
+      "back": "Comparative judgment and evaluation of interpretation/performance.",
+      "topicId": "lc2028:music:prescribed-work-study",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=13",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Prescribed works: evidence and comparison"
+      ]
+    },
+    {
+      "id": "lc2028:music:unprepared-performance:recall:1",
+      "front": "Common HL performing requirement?",
+      "back": "Three pieces and one appropriate unprepared test, with defined alternative route.",
+      "topicId": "lc2028:music:unprepared-performance",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=9",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Unprepared performance pathway"
+      ]
+    },
+    {
+      "id": "lc2028:music:unprepared-performance:recall:2",
+      "front": "What should be checked when sight reading?",
+      "back": "Clef, metre, key signature and rhythmic patterns.",
+      "topicId": "lc2028:music:unprepared-performance",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=9",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Unprepared performance pathway"
+      ]
+    },
+    {
+      "id": "lc2028:english:information-synthesis:recall:1",
+      "front": "What is synthesis?",
+      "back": "Combining relevant details into a coherent conclusion.",
+      "topicId": "lc2028:english:information-synthesis",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=9",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Information and synthesis"
+      ]
+    },
+    {
+      "id": "lc2028:english:information-synthesis:recall:2",
+      "front": "What is an inference?",
+      "back": "A reasonable conclusion beyond what is directly stated.",
+      "topicId": "lc2028:english:information-synthesis",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=9",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Information and synthesis"
+      ]
+    },
+    {
+      "id": "lc2028:english:argument-evidence:recall:1",
+      "front": "What is a counterargument?",
+      "back": "A relevant objection or competing explanation.",
+      "topicId": "lc2028:english:argument-evidence",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Argument and reasoning"
+      ]
+    },
+    {
+      "id": "lc2028:english:argument-evidence:recall:2",
+      "front": "What makes evidence relevant?",
+      "back": "It bears directly on the claim being made.",
+      "topicId": "lc2028:english:argument-evidence",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Argument and reasoning"
+      ]
+    },
+    {
+      "id": "lc2028:english:persuasion-style:recall:1",
+      "front": "What is register?",
+      "back": "Style and formality appropriate to context and audience.",
+      "topicId": "lc2028:english:persuasion-style",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=12",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Persuasion: audience and language"
+      ]
+    },
+    {
+      "id": "lc2028:english:persuasion-style:recall:2",
+      "front": "Why quote briefly?",
+      "back": "A targeted detail supports analysis without replacing explanation.",
+      "topicId": "lc2028:english:persuasion-style",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=12",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Persuasion: audience and language"
+      ]
+    },
+    {
+      "id": "lc2028:english:narrative-voice:recall:1",
+      "front": "What is limited viewpoint?",
+      "back": "Narration restricted to selected knowledge or consciousness.",
+      "topicId": "lc2028:english:narrative-voice",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=13",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Narrative viewpoint and voice"
+      ]
+    },
+    {
+      "id": "lc2028:english:narrative-voice:recall:2",
+      "front": "What is narrative voice?",
+      "back": "The distinctive way a narrative tells and interprets events.",
+      "topicId": "lc2028:english:narrative-voice",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=13",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Narrative viewpoint and voice"
+      ]
+    },
+    {
+      "id": "lc2028:english:discursive-composition:recall:1",
+      "front": "What is a thesis?",
+      "back": "A central position or controlling idea.",
+      "topicId": "lc2028:english:discursive-composition",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=11",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Discursive composition and development"
+      ]
+    },
+    {
+      "id": "lc2028:english:discursive-composition:recall:2",
+      "front": "What makes a paragraph developed?",
+      "back": "A focused claim, relevant evidence/example and reasoning.",
+      "topicId": "lc2028:english:discursive-composition",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=11",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Discursive composition and development"
+      ]
+    },
+    {
+      "id": "lc2028:english:editing-revision:recall:1",
+      "front": "What is structural revision?",
+      "back": "Improving organisation, purpose and argument.",
+      "topicId": "lc2028:english:editing-revision",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=6",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Editing for clarity and style"
+      ]
+    },
+    {
+      "id": "lc2028:english:editing-revision:recall:2",
+      "front": "What is proofreading?",
+      "back": "Checking local correctness after substantive revision.",
+      "topicId": "lc2028:english:editing-revision",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=6",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Editing for clarity and style"
+      ]
+    },
+    {
+      "id": "lc2028:english:comparative-genre:recall:1",
+      "front": "Name one 2028 mode.",
+      "back": "Literary Genre, Theme or Issue, or Cultural Context.",
+      "topicId": "lc2028:english:comparative-genre",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Literary genre: comparative technique"
+      ]
+    },
+    {
+      "id": "lc2028:english:comparative-genre:recall:2",
+      "front": "What matters in Literary Genre?",
+      "back": "How literary/narrative techniques shape audience experience.",
+      "topicId": "lc2028:english:comparative-genre",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Literary genre: comparative technique"
+      ]
+    },
+    {
+      "id": "lc2028:english:comparative-theme:recall:1",
+      "front": "What is the focus of Theme or Issue?",
+      "back": "How texts develop and treat a common concern.",
+      "topicId": "lc2028:english:comparative-theme",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Theme or Issue: comparative argument"
+      ]
+    },
+    {
+      "id": "lc2028:english:comparative-theme:recall:2",
+      "front": "What makes comparison significant?",
+      "back": "An explicit relationship that advances an interpretation.",
+      "topicId": "lc2028:english:comparative-theme",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Theme or Issue: comparative argument"
+      ]
+    },
+    {
+      "id": "lc2028:english:comparative-context:recall:1",
+      "front": "What is Cultural Context?",
+      "back": "The represented social world and its values/structures.",
+      "topicId": "lc2028:english:comparative-context",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Cultural Context: values and social world"
+      ]
+    },
+    {
+      "id": "lc2028:english:comparative-context:recall:2",
+      "front": "How support a context claim?",
+      "back": "Use specific moments showing a norm and its effect.",
+      "topicId": "lc2028:english:comparative-context",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Cultural Context: values and social world"
+      ]
+    },
+    {
+      "id": "lc2028:english:single-text-thesis:recall:1",
+      "front": "What is an evidence bank?",
+      "back": "A verified, organised set of useful textual moments.",
+      "topicId": "lc2028:english:single-text-thesis",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=2",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Single text: thesis and evidence bank"
+      ]
+    },
+    {
+      "id": "lc2028:english:single-text-thesis:recall:2",
+      "front": "What should decide evidence choice?",
+      "back": "The exact question and argument.",
+      "topicId": "lc2028:english:single-text-thesis",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=2",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Single text: thesis and evidence bank"
+      ]
+    },
+    {
+      "id": "lc2028:english:poetry-sound-structure:recall:1",
+      "front": "What is enjambment?",
+      "back": "Syntax continuing beyond a line end.",
+      "topicId": "lc2028:english:poetry-sound-structure",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Poetry: sound, structure and shifts"
+      ]
+    },
+    {
+      "id": "lc2028:english:poetry-sound-structure:recall:2",
+      "front": "What is a caesura?",
+      "back": "A significant pause within a line.",
+      "topicId": "lc2028:english:poetry-sound-structure",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Poetry: sound, structure and shifts"
+      ]
+    },
+    {
+      "id": "lc2028:english:prescribed-poetry-study:recall:1",
+      "front": "What source establishes 2028 prescribed poetry?",
+      "back": "Official June 2028 prescribed-material circular.",
+      "topicId": "lc2028:english:prescribed-poetry-study",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=6",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Prescribed poetry: study route"
+      ]
+    },
+    {
+      "id": "lc2028:english:prescribed-poetry-study:recall:2",
+      "front": "How many poems per poet studied?",
+      "back": "At least six.",
+      "topicId": "lc2028:english:prescribed-poetry-study",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=6",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Prescribed poetry: study route"
+      ]
+    },
+    {
+      "id": "lc2028:english:exam-practice-plan:recall:1",
+      "front": "What belongs to Paper II?",
+      "back": "Single text, comparative study and poetry.",
+      "topicId": "lc2028:english:exam-practice-plan",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=20",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Paper I and II: authentic practice plan"
+      ]
+    },
+    {
+      "id": "lc2028:english:exam-practice-plan:recall:2",
+      "front": "Where get official exam tasks?",
+      "back": "SEC issued examination papers, with actual marking schemes.",
+      "topicId": "lc2028:english:exam-practice-plan",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=20",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Paper I and II: authentic practice plan"
       ]
     }
   ]
