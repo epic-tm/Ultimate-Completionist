@@ -28,7 +28,7 @@ function layout(){
   return {positions,hubs,bands,lanes,columns,width,height,origin:{x:width/2,y:height/2}};
  }
  const nodes=data(),d=domInfo(selected),compact=mode==='compact';
- const cardW=compact?118:234,cardH=compact?82:118,gapX=compact?30:40,gapY=compact?38:44;
+ const cardW=compact?112:304,cardH=compact?72:76,gapX=compact?30:40,gapY=compact?32:32;
  const labelW=compact?156:196,pad=26,stepX=cardW+gapX,stepY=cardH+gapY;
  const skillNames=[...new Set([...(d.skills||[]).map(s=>s.name),...nodes.map(n=>n.skill)])];
  const width=pad+labelW+tierOrder.length*stepX+pad;
@@ -156,8 +156,8 @@ function render(){
    const b=document.createElement('button');b.type='button';b.className='node '+status(n)+' '+mode+(n.kind==='convergence'?' convergent':'')+(n.kind==='final'?' ultimate':'');b.dataset.id=n.id;b.style.setProperty('--tier',n.color);
    const name=n.hidden&&!progress(selected,n).complete?'Hidden achievement':n.name;
    b.setAttribute('aria-label',name+', '+(n.tier==='L'?'Legendary':'Tier '+n.tier));b.title=name+' — '+(n.hidden&&!progress(selected,n).complete?'Tap to discover':n.desc);
-   b.innerHTML=(n.hidden&&!progress(selected,n).complete?'<i class="secretIcon">?</i>':iconFor(n))+'<span class="nodeName"></span><small class="nodeDescription"></small><small class="nodeTier"></small>';
-   b.querySelector('.nodeName').textContent=name;b.querySelector('.nodeTier').textContent=n.tier==='L'?'★':n.tier;b.querySelector('.nodeDescription').textContent=n.hidden&&!progress(selected,n).complete?'Discover this challenge':n.desc;
+   b.innerHTML=(n.hidden&&!progress(selected,n).complete?'<i class="secretIcon">?</i>':iconFor(n))+'<span class="nodeName"></span><small class="nodeDescription"></small>';
+   b.querySelector('.nodeName').textContent=name;b.querySelector('.nodeDescription').textContent=n.hidden&&!progress(selected,n).complete?'Discover this challenge':n.desc;
    b.onclick=()=>{playClick();show(n.id)};placed(b,p);
   }
  }
@@ -189,7 +189,7 @@ function renderList(){
  const all=(selected==='overview'?Object.values(trees).flat():data()).filter(n=>!query||[n.hidden&&!progress(n.domain,n).complete?'Hidden achievement':n.name,n.skill,n.discipline,n.domain].join(' ').toLowerCase().includes(query));
  for(const n of all){
   const done=progress(n.domain,n).complete,b=document.createElement('button');b.className='listItem '+(done?'done':'ready');b.type='button';b.innerHTML='<span class="listIcon">'+(n.hidden&&!done?'<i class="secretIcon">?</i>':iconFor(n))+'</span><span class="listText"><strong></strong><small></small></span><span class="listValue"></span>';
-  b.querySelector('strong').textContent=n.hidden&&!done?'Hidden achievement':n.name;b.querySelector('strong').style.color=n.color;b.querySelector('small').textContent=n.hidden&&!done?'Tap to discover':n.desc;b.querySelector('.listValue').textContent=done?'Earned':n.tier==='L'?'Legendary':'Tier '+n.tier;
+  b.querySelector('strong').textContent=n.hidden&&!done?'Hidden achievement':n.name;b.style.setProperty('--tier',n.color);b.querySelector('small').textContent=n.hidden&&!done?'Tap to discover':n.desc;b.querySelector('.listValue').textContent=done?'Earned':n.tier==='L'?'Legendary':'Tier '+n.tier;
   b.onclick=()=>{if(n.domain!==selected)select(n.domain);show(n.id)};list.append(b)
  }
 }

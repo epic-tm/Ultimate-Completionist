@@ -32,7 +32,7 @@ for(const d of catalogue.domains)for(const mode of ['compact','expanded'])for(co
   const larger=nodes.concat(Array.from({length:24},(_,i)=>({...nodes[0],id:'test-extra-'+i})));
   const grown=calc(d.id,mode,width,larger);assertGeometry(larger,grown);assert(grown.height>l.height,'New nodes reserve more space');
  }
- const expectedW=mode==='compact'?118:234;assert.equal(l.cardW,expectedW);
+ const expectedW=mode==='compact'?112:304;assert.equal(l.cardW,expectedW);assert.equal(l.cardH,mode==='compact'?72:76);
 }
 for(const width of [390,1440]){
  const r=calc('overview','compact',width);assert.equal(r.positions.size,catalogue.domains.length);
