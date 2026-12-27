@@ -25,3 +25,7 @@ All results route toward matching stable achievement IDs and, when loaded, relev
 ## Security / release
 
 No Supabase or production API imports, database changes, account migrations, fake multiplayer/rankings, unverified credential handling or production deploy. uc.master.games.v1 is an isolated browser-local result history capped at 180. No custom text, typed recall answer or identity data persisted. Static text is rendered through text nodes; even malicious custom typing text stays literal. Browser scores remain user-editable and are unsuitable for competitive verification. See SOURCES.md for data scope, device limits and license details.
+
+## Accessibility follow-up
+
+See A11Y-REPORT.md. Final combined-code run against actual Encyclopedia/Handbook modules: 40 browser checks, zero page errors. The accessibility follow-up completed 39 axe scans with zero reported violations and 10 keyboard/touch checks. Fixed the native list role, button names, live reaction guidance, skip navigation, placeholder contrast and compact-width card targets. Automated incomplete findings due to the visual texture/shadows/punctuation were manually reviewed; assistive technology on physical devices remains untested.

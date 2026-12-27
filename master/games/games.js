@@ -63,8 +63,8 @@ function renderBrowser(){
   const current=g.id===game.id,last=bestGame(records,g.id);
   const title=h('span',{class:'server-info'},h('span',{class:'server-title'},g.name),h('span',{class:'server-desc'},g.description));
   const meta=h('span',{class:'server-meta'},h('span',{class:'offline-label'},last?'Last session':'Solo'),h('span',{class:'server-record'},last?formatResult(last):'Unplayed'));
-  const row=btn('',()=>selectGame(g,matchMedia('(max-width:720px)').matches),{class:'server-row','aria-pressed':String(current),'data-game':g.id,'aria-label':g.name+', '+g.description});
-  row.replaceChildren(sprite(g.id),title,meta);list.append(h('div',{role:'listitem'},row))
+  const row=btn('',()=>selectGame(g,matchMedia('(max-width:720px)').matches),{class:'server-row','aria-pressed':String(current),'data-game':g.id});
+  row.replaceChildren(sprite(g.id),title,meta);list.append(h('li',{},row))
  }
  renderLobby();
  $('configure').textContent='Choose '+game.name+' mode ›'
@@ -81,6 +81,8 @@ function renderLobby(){
  lobby.append(h('h3',{},'Challenge'));
  const selector=h('select',{id:'variant',class:'variant-select','aria-label':'Challenge',onChange:e=>{settings.variant=e.target.value;renderLobby();$('variant').focus()}},game.variants.map(([id])=>h('option',{value:id,selected:id===settings.variant},id)));
  lobby.append(selector,par(game.variants.find(v=>v[0]===settings.variant)?.[1]||'','variant-caption'));
+ if(game.id==='world'&&['Flags','Map'].includes(settings.variant))lobby.append(par('Visual challenge. For text-only practice, choose Country clues or Capitals.','variant-caption'));
+ if(game.id==='memory'&&['Names & faces','Visual patterns'].includes(settings.variant))lobby.append(par('Visual challenge. For nonvisual practice, choose Digits or Sequence recall.','variant-caption'));
  if(game.id==='knowledge'&&settings.variant==='Article recall'&&requestedArticle){const article=linkedArticles.find(a=>a.id===requestedArticle);if(article)lobby.append(par('From article: '+article.title,'variant-caption'),btn('Use all articles',()=>{requestedArticle=null;routeGame();renderLobby()}))}
  if(game.id==='typing'&&settings.variant==='Custom text'){
   lobby.append(h('label',{for:'custom-text',class:'uc-kicker'},'Your private practice text'),h('textarea',{id:'custom-text',maxlength:1200,rows:4,placeholder:'Enter at least 20 characters…',onInput:e=>settings.custom=e.target.value},settings.custom||''));
@@ -183,7 +185,7 @@ function nextQuiz(){
  c.append(h('p',{class:'question',id:'question',tabindex:'-1'},q.prompt));
  if(q.visual?.type==='flag')c.append(h('div',{class:'flag-wrap'},h('img',{src:`assets/flags/${q.visual.code.toLowerCase()}.svg`,alt:'National flag to identify'})));
  if(q.visual?.type==='map')c.append(mapVisual(q.visual.path),par('Simplified Natural Earth map · boundaries are de facto, not a political statement.','map-note'));
- if(q.visual?.type==='morse')c.append(h('div',{class:'morse-display','aria-label':q.visual.code.split(' ').map(x=>x==='.'?'dot':'dash').join(' ')},q.visual.code));
+ if(q.visual?.type==='morse')c.append(h('div',{class:'morse-display',role:'img','aria-label':q.visual.code.split(' ').map(x=>x==='.'?'dot':'dash').join(' ')},q.visual.code));
  const feedback=h('div',{id:'feedback',role:'status'});let answered=false;
  const controls=h('div',{class:'session-actions'});
  const answer=(value,selected)=>{
@@ -208,7 +210,7 @@ function nextQuiz(){
   const form=h('form',{class:'numeric-form',onSubmit:e=>{e.preventDefault();const inp=$('numeric-answer');if(!inp.value.trim()||!/^[+-]?\d+(?:\.\d+)?$/.test(inp.value.trim())){inp.setCustomValidity('Enter a number.');inp.reportValidity();return}answer(inp.value);form.querySelector('button').disabled=true}},h('input',{id:'numeric-answer',type:'text',inputmode:'decimal',autocomplete:'off',spellcheck:'false','aria-label':'Your numerical answer',placeholder:'Enter your answer',required:true,onInput:e=>e.target.setCustomValidity('')}),h('button',{type:'submit'},'Submit'));
   c.append(form,feedback,controls);
  }else{
-  c.append(h('div',{class:'choices'},q.options.map((o,i)=>btn(o,e=>answer(o,e.currentTarget),{class:'answer'+(q.topic==='International Morse'&&/^[.-](?: [.-])*$/.test(o)?' morse-answer':''),'data-option':o,'data-index':i+1}))),feedback,controls);
+  c.append(h('div',{class:'choices'},q.options.map((o,i)=>btn(o,e=>answer(o,e.currentTarget),{class:'answer'+(q.topic==='International Morse'&&/^[.-](?: [.-])*$/.test(o)?' morse-answer':''),'aria-label':q.topic==='International Morse'&&/^[.-](?: [.-])*$/.test(o)?o+' ('+o.split(' ').map(x=>x==='.'?'dot':'dash').join(' ')+')':null,'data-option':o,'data-index':i+1}))),feedback,controls);
  }
  if(s.mode==='unlimited'&&s.questions>0)controls.append(btn('Finish session',finishQuiz));
  if(q.numeric)c.querySelector('#numeric-answer')?.focus({preventScroll:true});else c.querySelector('#question').focus({preventScroll:true});
@@ -281,13 +283,13 @@ function reactionGame(){
  const total=5;
  hud('Reaction test','0 / '+total);
  const progress=c.querySelector('.hud span:last-child');
- const target=btn('Start trial',()=>advance(),{class:'reaction-target idle','aria-label':'Reaction target'});
- const status=par('A green signal will appear after an unpredictable delay. Click only when you see “Go!”.','session-instruction');
- c.append(target,status,par('Device display refresh, browser timing precision, input hardware and touch latency affect results. Use the same device and conditions; this is not a medical or certified reaction test.','map-note'));
+ const target=btn('Start trial',()=>advance(),{class:'reaction-target idle','aria-describedby':'reaction-guidance reaction-limitations'});
+ const status=par('A green signal will appear after an unpredictable delay. Click only when you see “Go!”.','session-instruction');status.id='reaction-guidance';status.setAttribute('role','status');
+ const limits=par('Device display refresh, browser timing precision, input hardware and touch latency affect results. This is a visual task; screen-reader or auditory timing is not comparable. Use the same device and conditions, not as a medical or certified test.','map-note');limits.id='reaction-limitations';c.append(target,status,limits);
  const advance=()=>{
   if(phase==='idle'){
    phase='waiting';target.className='reaction-target';target.textContent='Wait…';status.textContent='Do not click until the green signal.';
-   waitId=later(()=>{if(phase!=='waiting')return;phase='ready';target.className='reaction-target ready';target.textContent='GO!';signalStart=performance.now()},randint(Math.random,1100,3800));
+   waitId=later(()=>{if(phase!=='waiting')return;phase='ready';target.className='reaction-target ready';target.textContent='GO!';signalStart=performance.now();status.textContent='Green signal: click now.'},randint(Math.random,1100,3800));
   }else if(phase==='waiting'){
    stopTimer(waitId);falseStarts++;phase='idle';target.className='reaction-target idle';target.textContent='Too early · Try again';status.textContent='False start. This attempt is not included in reaction time.';
   }else if(phase==='ready'){
@@ -312,7 +314,7 @@ function targetGame(){
  const begin=btn('Start challenge',()=>{begin.disabled=true;roundStart=performance.now();next();if(tracking)timer=repeat(()=>{if(ended)return;attempts++;update();if(attempts>=limit)finish();else next()},800)},{class:'join'});
  const status=par('Ready when you are.','session-instruction');c.append(begin,status);
  const update=()=>{stat.textContent=`${attempts} / ${limit} · ${hits} hits`};
- const next=()=>{previous=target;target=coordination?(previous===0?1:0):choose(s.rng,Array.from({length:cells.length},(_,i)=>i).filter(i=>i!==previous));cells.forEach((b,i)=>{b.classList.toggle('target',i===target);b.textContent=i===target?'×':'';b.setAttribute('aria-pressed',String(i===target))});status.textContent='Find the marked tile.'};
+ const next=()=>{previous=target;target=coordination?(previous===0?1:0):choose(s.rng,Array.from({length:cells.length},(_,i)=>i).filter(i=>i!==previous));cells.forEach((b,i)=>{b.classList.toggle('target',i===target);b.textContent=i===target?'×':'';b.setAttribute('aria-pressed',String(i===target));b.setAttribute('aria-label',(coordination?(i===0?'Left target':'Right target'):`Target tile ${i+1}`)+(i===target?' × marked target':''))});status.textContent='Find the marked tile.'};
  const finish=()=>{ended=true;stopTimer(timer);const val=Math.round(100*hits/limit);result({value:val,metric:'accuracy',detail:`${hits} / ${limit} target hits · ${((performance.now()-roundStart)/1000).toFixed(1)} seconds`,note:'Input and screen size affect precision; use this as a training metric, not a device-independent rating.'})};
  const hit=i=>{if(target<0||ended||begin.disabled===false)return;if(i===target)hits++;attempts++;update();if(attempts>=limit)finish();else{next();if(tracking){stopTimer(timer);timer=repeat(()=>{if(ended)return;attempts++;update();if(attempts>=limit)finish();else next()},800)}}};
 }

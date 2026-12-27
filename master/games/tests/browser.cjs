@@ -92,8 +92,8 @@ const listen=()=>new Promise(r=>server.listen(0,'127.0.0.1',r));
  }
  // Reaction trial timing and false starts.
  await setup(p,'reflex','Reaction time');await play(p);await screenshot(p,'desktop-reflex');
- await click(p,'Reaction target');await click(p,'Reaction target');await expectText(p.locator('.reaction-target'),'Too early');
- for(let i=0;i<5;i++){await click(p,'Reaction target');await p.locator('.reaction-target.ready').waitFor({timeout:5000});await p.waitForTimeout(120);await click(p,'Reaction target')}
+ await p.locator('.reaction-target').click();await p.locator('.reaction-target').click();await expectText(p.locator('.reaction-target'),'Too early');
+ for(let i=0;i<5;i++){await p.locator('.reaction-target').click();await p.locator('.reaction-target.ready').waitFor({timeout:5000});await p.waitForTimeout(120);await p.locator('.reaction-target').click()}
  assert.match(await p.locator('#result-score').innerText(),/\d+ ms/);await expectText(p.locator('.score-board'),'NOT A RECORD');
  passes.push('Reaction: false start rejected as best, five measured valid trials and median')
  for(const variant of ['Accuracy','Visual tracking','Coordination']){

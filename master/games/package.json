@@ -1,1 +1,1 @@
-{"private":true,"type":"module","scripts":{"test":"node --test tests/engine.test.js","test:browser":"node tests/browser.cjs","test:integration":"node tests/integration.cjs"}}
+{"private":true,"type":"module","scripts":{"test":"node --test tests/engine.test.js","test:browser":"node tests/browser.cjs","test:integration":"node tests/integration.cjs","test:accessibility":"node tests/accessibility.cjs"}}

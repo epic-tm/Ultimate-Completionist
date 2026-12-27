@@ -181,3 +181,11 @@ body{display:flex;flex-direction:column;background:#161616}
 .morse-display{display:grid;place-items:center;min-height:90px;padding:12px;background:#141414;border:2px solid #494949;text-align:center;margin:10px 0}
 .choices:has(button:nth-child(7):last-child)>button:last-child{grid-column:1/-1}
 button.join:disabled{background:#343434;border-color:#171717;color:#aaa;box-shadow:inset 2px 2px #ffffff16,inset -2px -2px #111}
+.server-list{list-style:none;margin:0}
+.skip-main{position:absolute;z-index:10;left:8px;top:8px;transform:translateY(-160%);background:#222;border:2px solid #fff;color:#fff;padding:9px 14px;text-decoration:none}
+.skip-main:focus{transform:translateY(0)}
+input::placeholder,textarea::placeholder{color:#a6a6a6;opacity:1}
+.footer{align-items:center}
+.footer a{display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
+.uc-button{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:380px){.card-picker{grid-template-columns:repeat(5,1fr)}}

@@ -6,15 +6,16 @@
 <link rel="stylesheet" href="../shared/design.css"><link rel="stylesheet" href="games.css">
 </head>
 <body>
+<a class="skip-main" href="#main">Skip to minigames</a>
 <header class="stone header">
   <div class="topbar"><a class="uc-button back-link" href="../index.html">‹ Learning hub</a><div class="brand">ULTIMATE COMPLETIONIST</div><button id="sound-preference" type="button" aria-pressed="false" title="Toggle original menu clicks">Sound: Off</button></div>
   <h1>Play Minigames</h1><p class="subtitle">Real skills. Your own progress.</p>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
  <div id="browser-page">
   <div class="list-top"><span>SELECT GAME</span><span class="local-status">● LOCAL PLAY</span></div>
   <div class="server-browser" id="browser">
-   <section aria-label="Game list" id="server-list" class="server-list" role="list"></section>
+   <ul aria-label="Game list" id="server-list" class="server-list" role="list"></ul>
    <section id="lobby" class="uc-panel lobby" aria-label="Selected game options"></section>
   </div>
   <div class="browser-footer"><button id="show-records">Personal records</button><a class="uc-button" href="../atlas.html">Achievements</a><button type="button" class="mobile-configure" id="configure">Choose mode ›</button></div>
