@@ -427,11 +427,15 @@ function paintBlocks(domain){
   const at=(i,j)=>f[((j+n)%n)*n+(i+n)%n];
   return (at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)+(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b;
  }
- const colours=[57,64,70,77,83,90,97];
+ const colours=[62,67,72,78,83,89,94];
  for(let y=0;y<32;y++)for(let x=0;x<32;x++){
-  const n=.62*sample(coarse,8,x,y)+.28*sample(medium,16,x,y)+.1*fine[y*32+x];
+  const dx=sample(medium,16,x,y)>.55?1:0;
+  const n=.49*sample(coarse,8,x+dx,y)+.38*sample(medium,16,x,y)+.13*fine[y*32+x];
   const v=colours[Math.max(0,Math.min(6,Math.floor((n-.13)*9)))];
   ctx.fillStyle='rgb('+v+','+v+','+v+')';ctx.fillRect(x,y,1,1);
  }
- stage.style.setProperty('--blocks','url('+tile.toDataURL()+')');
+ // Pre-scale into a 128px PNG, so CSS background interpolation cannot blur it.
+ const scaled=document.createElement('canvas');scaled.width=scaled.height=128;
+ const pixelCtx=scaled.getContext('2d');pixelCtx.imageSmoothingEnabled=false;pixelCtx.drawImage(tile,0,0,128,128);
+ stage.style.setProperty('--blocks','url('+scaled.toDataURL()+')');
 }
