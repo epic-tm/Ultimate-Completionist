@@ -79,6 +79,16 @@ for(const p of P.sets){assert.ok(C.subjects[p.subject]&&p.topicIds.length>=3&&p.
 }
 for(const r of P.official){assert.ok(C.subjects[r.subject]&&r.level===C.subjects[r.subject].level&&r.url.endsWith('#page='+r.page)&&r.scope);
  assert.ok(r.url.startsWith('https://'))}
-assert.equal(P.sets.reduce((n,p)=>n+p.items.length,0),48);
-assert.deepEqual([...new Set(P.sets.map(p=>p.subject))].sort(),['english','irish','maths','music']);
+assert.equal(P.sets.reduce((n,p)=>n+p.items.length,0),96);
+assert.deepEqual([...new Set(P.sets.map(p=>p.subject))].sort(),Object.keys(C.subjects).sort());
+const originalPackIds=['maths:algebra-model','maths:calculus-area','maths:data-uncertainty','maths:geometry-navigation','english:reading-pair','english:poetry-unseen','english:comparative-argument','music:harmony-practice','music:aural-perform','irish:reading-place','irish:diary-letter','irish:literature-evidence'];
+assert.deepEqual(P.sets.slice(0,12).map(p=>p.id),originalPackIds);
+for(const subject of ['physics','chemistry','business']){
+ const packs=P.sets.filter(p=>p.subject===subject);assert.equal(packs.length,4);
+ for(const pack of packs){assert.ok(pack.topicIds.some(id=>byId.get(id).curriculumAlignment.url===pack.sourceUrl)||C.lessons.some(l=>l.subject===subject&&l.curriculumAlignment.url===pack.sourceUrl));
+ assert.ok(pack.items.every(item=>item.criteria.length>=3));}
+ for(const r of P.official.filter(r=>r.subject===subject))assert.ok(C.lessons.some(l=>l.subject===subject&&l.curriculumAlignment.url===r.url),r.url);
+}
+const prompts=[...C.lessons.flatMap(l=>['guided','independent','transfer','retention'].map(k=>l[k].prompt)),...P.sets.flatMap(p=>p.items.map(i=>i.prompt))];
+assert.equal(new Set(prompts).size,prompts.length,'No duplicate prompts between lessons and packs');
 console.log('PASS: '+P.sets.length+' original practice sets, '+P.sets.reduce((n,p)=>n+p.items.length,0)+' multi-part tasks, '+P.official.length+' official guidance page links; distinct scope and existing topic references');

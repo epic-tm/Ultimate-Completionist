@@ -33,3 +33,8 @@ Static raster image pre-decode guards implemented and actual Chromium/WebKit tes
 
 ## 00:30 quality checkpoint
 Seventh integrated GitHub CI green all four jobs. Restored all 18 frozen verification overlays exactly after independent calibration audit; six further gap proposals and one held threshold are owner-review-only, no automatic catalogue change or retirement. WAV pre-decode resource guard and explicit compressed-audio activation/metadata limit tested both engines (compressed codec safety still open). Optional licensed atlas font comparison and original opt-in review sound tested all 293 expanded cards at both desktop/mobile in Chromium and WebKit; baseline/default approved visuals and main untouched. Exact baseline asset inventory documents unknown licensing and inert placeholders.
+
+## 01:28 quality checkpoint
+Self-contained synthetic audio fixtures remove the missing ffmpeg CI dependency, actual both-engine audio resource tests pass. Maths Rush adds Proportions (42 built-ins), with 500 independent arithmetic checks and actual Chromium/WebKit desktop/mobile play. Six source-backed learning-only gap pathways: 106 articles, 109 guides, 908 Recall prompts (all old 860 IDs/schedules/logs preserved in actual browser growth test), 776 search destinations. All 908 cards and media passed explicit private learning backup/restore. No catalogue count change; no awards or production data.
+
+Science/business original mixed-practice review integrated: 24 sets/96 multi-part tasks/30 official curriculum guidance anchors across all seven subjects; 178 lessons/712 exercises/356 academic Recall unchanged. 404 actual routes and 96 complete task workflows checked; search 788 public destinations. No official-question reproduction or exam-grade claims.

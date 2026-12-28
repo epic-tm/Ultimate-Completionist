@@ -1,5 +1,5 @@
 # Browser screenshot gallery
-Actual Chromium captures, 1440×900 desktop and 390×844 mobile emulation unless explicitly stated. No mockups or real member data. The screenshots display a review build and synthetic fixture data where relevant; multiplayer is not live. WebP conversions are lossless. Native iPhone Safari remains untested.
+Actual Chromium captures, 1440×900 desktop and 390×844 mobile emulation unless explicitly stated. No mockups or real member data. The screenshots display a review build and synthetic fixture data where relevant; no public multiplayer is deployed; private duel captures are genuine two-client loopback tests. WebP conversions are lossless. Native iPhone Safari remains untested.
 
 | Interface | Desktop | Mobile |
 |---|---|---|
@@ -258,3 +258,26 @@ Original exact fraction, recipe scaling, unit-rate and percentage-change questio
 | Question | [Open](screenshots/games/proportions-chromium-desktop-question.webp) | [Open](screenshots/games/proportions-chromium-mobile-question.webp) | [Open](screenshots/games/proportions-webkit-desktop-question.webp) | [Open](screenshots/games/proportions-webkit-mobile-question.webp) |
 | Correction | [Open](screenshots/games/proportions-chromium-desktop-correction.webp) | [Open](screenshots/games/proportions-chromium-mobile-correction.webp) | [Open](screenshots/games/proportions-webkit-desktop-correction.webp) | [Open](screenshots/games/proportions-webkit-mobile-correction.webp) |
 | Result | [Open](screenshots/games/proportions-chromium-desktop-result.webp) | [Open](screenshots/games/proportions-chromium-mobile-result.webp) | [Open](screenshots/games/proportions-webkit-desktop-result.webp) | [Open](screenshots/games/proportions-webkit-mobile-result.webp) |
+
+## Additional learning-only catalogue gap pathways
+See the [actual desktop/mobile gallery](GAP-LEARNING-PATHWAYS.md#screenshot-gallery--actual-chromium-at-1440--900-and-390--844) for original proportion, weather, choreography and isolated network lab diagrams, plus guide and exercise views. These are learning-only and confer no award.
+
+## Revised Physics, Chemistry and Business mixed practice
+Original exam-style learning tasks, not official questions or marks. Real browser prompt, model feedback, and reordered practice shelf. Checked criteria represent synthetic QA only.
+
+| View | Desktop Chromium | Mobile Chromium |
+|---|---|---|
+| Chemistry library | [Open](screenshots/academics/science-practice/desktop-practice-library-chemistry.png) | [Open](screenshots/academics/science-practice/mobile-practice-library-chemistry.png) |
+| Physics prompt | [Open](screenshots/academics/science-practice/desktop-scientific-prompt-physics.png) | [Open](screenshots/academics/science-practice/mobile-scientific-prompt-physics.png) |
+| Physics feedback | [Open](screenshots/academics/science-practice/desktop-scientific-feedback-physics.png) | [Open](screenshots/academics/science-practice/mobile-scientific-feedback-physics.png) |
+| Chemistry feedback | [Open](screenshots/academics/science-practice/desktop-scientific-feedback-chemistry.png) | [Open](screenshots/academics/science-practice/mobile-scientific-feedback-chemistry.png) |
+| Business feedback | [Open](screenshots/academics/science-practice/desktop-scientific-feedback-business.png) | [Open](screenshots/academics/science-practice/mobile-scientific-feedback-business.png) |
+
+Actual WebKit desktop and mobile engine captures after full practice completion tests:
+
+| View | Desktop WebKit | Mobile WebKit |
+|---|---|---|
+| Physics prompt | [Open](screenshots/academics/science-practice/webkit-desktop-scientific-prompt-physics.webp) | [Open](screenshots/academics/science-practice/webkit-mobile-scientific-prompt-physics.webp) |
+| Physics feedback | [Open](screenshots/academics/science-practice/webkit-desktop-scientific-feedback-physics.webp) | [Open](screenshots/academics/science-practice/webkit-mobile-scientific-feedback-physics.webp) |
+| Chemistry feedback | [Open](screenshots/academics/science-practice/webkit-desktop-scientific-feedback-chemistry.webp) | [Open](screenshots/academics/science-practice/webkit-mobile-scientific-feedback-chemistry.webp) |
+| Business feedback | [Open](screenshots/academics/science-practice/webkit-desktop-scientific-feedback-business.webp) | [Open](screenshots/academics/science-practice/webkit-mobile-scientific-feedback-business.webp) |

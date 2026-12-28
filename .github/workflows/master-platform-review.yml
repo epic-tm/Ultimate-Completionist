@@ -96,6 +96,7 @@ jobs:
           python master/knowledge/test-browser.py
           python master/knowledge/test-accessibility.py
           python master/knowledge/test-all-routes.py
+          UC_GAP_SCREENSHOTS="$PWD/test-output/gap-learning" python master/knowledge/test-gap-learning.py
           python master/recall/tests/browser_test.py
           UC_EXCHANGE_SHOTS="$PWD/test-output/recall-exchange" python master/recall/tests/exchange_browser_test.py
           UC_IMAGE_SAFETY_SHOTS="$PWD/test-output/recall-image-safety" python master/recall/tests/image-budget-browser.py
@@ -121,6 +122,7 @@ jobs:
           sleep 1
           node master/academics/tests/browser.test.cjs
           node master/academics/tests/render-all.test.cjs
+          AXE_SCRIPT="$UC_AXE_JS" AC_SCREENSHOTS="$PWD/test-output/science-practice" node master/academics/tests/science-practice.test.cjs
           node tests/master-profile-browser.test.cjs
       - name: Full crosslink and accessibility checks
         run: |
@@ -222,6 +224,13 @@ jobs:
           UC_PROPORTION_BROWSER: webkit
           UC_PROPORTION_SHOTS: test-output/webkit-proportions
         run: node master/games/tests/proportions-browser.cjs
+      - name: WebKit revised science and business mixed practice
+        run: |
+          python3 -m http.server 8127 --bind 127.0.0.1 >/tmp/uc-ci-webkit-academics.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          sleep 1
+          AC_ENGINE=webkit AC_SCREENSHOTS="$PWD/test-output/webkit-science-practice" node master/academics/tests/science-practice.test.cjs
       - name: WebKit genuine Ear Lab audio and interaction
         env:
           UC_EAR_BROWSER: webkit
@@ -265,3 +274,4 @@ jobs:
             test-output/webkit-licensed-assets
             test-output/webkit-strategy
             test-output/webkit-proportions
+            test-output/webkit-science-practice
