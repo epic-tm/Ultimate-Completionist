@@ -30,8 +30,10 @@
     const name=label.slice(0,-7);
     return [...published,...legacy].some(g=>g.name===name&&completedVersion([g],isComplete));
   };
-  const policy=Object.freeze({flags,confirmed,founder,achievements,evidence,review,archive,canConnect,publishable,completedVersion,historicalTitle});
+  const browse=()=>true; // Published achievement catalogue is public; tracking remains member-only.
+  const policy=Object.freeze({flags,confirmed,founder,achievements,browse,evidence,review,archive,canConnect,publishable,completedVersion,historicalTitle});
   root.ucAchievementRelease=policy;
-  root.ucAchievementAccess=()=>achievements(root.UC);
+  root.ucAchievementAccess=browse;
+  root.ucAchievementCanTrack=()=>achievements(root.UC);
   root.ucLegacyArchiveVisible=()=>archive(root.UC);
 })(typeof window==='undefined'?globalThis:window);
