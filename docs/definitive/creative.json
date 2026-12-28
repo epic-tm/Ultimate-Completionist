@@ -1,0 +1,2816 @@
+{
+  "domain": "creative",
+  "additions": [
+    {
+      "id": "c-perspective",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Perspective drawing",
+      "title": "Vanishing Point",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-art"
+      ],
+      "icon": "perspective-room",
+      "description": "Draw an original interior with at least two connected spaces and consistent linear perspective.",
+      "requirement": "Draw an original interior with at least two connected spaces and consistent linear perspective.",
+      "verification": "Present the drawing and construction overlay. Reviewer checks a consistent horizon, convergence of at least two orthogonal sets, proportional openings and visible depth; all must pass.",
+      "counts": true,
+      "sources": [
+        "https://www.nga.gov/educational-resources/process-and-product",
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards"
+      ],
+      "guide": {
+        "title": "Perspective drawing: Vanishing Point",
+        "equipment": [
+          "Paper",
+          "pencil",
+          "ruler"
+        ],
+        "entry": "Draw a box at eye level.",
+        "technique": "Use horizon and vanishing points to construct walls before furniture.",
+        "exercises": [
+          "Draw boxes above and below horizon",
+          "construct a doorway in the same projection",
+          "add objects to two rooms"
+        ],
+        "mistakes": [
+          "Parallel receding lines → converge consistently",
+          "furniture floats → establish contact points."
+        ],
+        "milestones": [
+          "Box study",
+          "connected room sketch",
+          "final interior"
+        ],
+        "test": "Present the drawing and construction overlay. Reviewer checks a consistent horizon, convergence of at least two orthogonal sets, proportional openings and visible depth; all must pass.",
+        "safety": "Use a comfortable posture.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nga.gov/educational-resources/process-and-product",
+          "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards"
+        ]
+      },
+      "sprite": {
+        "concept": "perspective room",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-ink",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Pen and ink",
+      "title": "In Black and White",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-art"
+      ],
+      "icon": "ink-hatch",
+      "description": "Finish an original monochrome ink illustration using contour, cross-hatching and three distinguishable tonal regions without washes.",
+      "requirement": "Finish an original monochrome ink illustration using contour, cross-hatching and three distinguishable tonal regions without washes.",
+      "verification": "Reviewer confirms the original pencil study and ink artwork, intentional contour variation and light/midtone/dark hatching distinguishable in a grayscale scan.",
+      "counts": true,
+      "sources": [
+        "https://www.nga.gov/educational-resources/process-and-product",
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards"
+      ],
+      "guide": {
+        "title": "Pen and ink: In Black and White",
+        "equipment": [
+          "Pen",
+          "paper",
+          "pencil"
+        ],
+        "entry": "Make a small tonal ladder.",
+        "technique": "Change hatching density rather than pressing harder.",
+        "exercises": [
+          "Hatch five value swatches",
+          "shade a sphere",
+          "ink a composed subject"
+        ],
+        "mistakes": [
+          "Uniform scratches → vary spacing",
+          "lost highlights → reserve white paper."
+        ],
+        "milestones": [
+          "Value ladder",
+          "volume study",
+          "finished image"
+        ],
+        "test": "Reviewer confirms the original pencil study and ink artwork, intentional contour variation and light/midtone/dark hatching distinguishable in a grayscale scan.",
+        "safety": "Use non-toxic ink and ventilate.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nga.gov/educational-resources/process-and-product",
+          "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards"
+        ]
+      },
+      "sprite": {
+        "concept": "ink hatch",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-collage",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Collage",
+      "title": "Cut From a Different Cloth",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-paint"
+      ],
+      "icon": "paper-collage",
+      "description": "Create an original layered collage conveying a specific scene or idea using hand-cut or digital self-made or licensed fragments.",
+      "requirement": "Create an original layered collage conveying a specific scene or idea using hand-cut or digital self-made or licensed fragments.",
+      "verification": "Submit material provenance, arrangement drafts and finished image. Reviewer checks transformed composition, deliberate layering and focal contrast; two viewers independently identify intended central idea.",
+      "counts": true,
+      "sources": [
+        "https://www.nga.gov/stories/articles/drawing-scissors-romare-bearden",
+        "https://www.nga.gov/educational-resources/process-and-product"
+      ],
+      "guide": {
+        "title": "Collage: Cut From a Different Cloth",
+        "equipment": [
+          "Paper scraps or raster editor",
+          "adhesive"
+        ],
+        "entry": "Arrange three shapes to establish a focal point.",
+        "technique": "Vary scale, overlap and negative space before fixing fragments.",
+        "exercises": [
+          "Make contrasting thumbnails",
+          "establish a foreground",
+          "revise an ambiguous silhouette"
+        ],
+        "mistakes": [
+          "Random scraps → define hierarchy",
+          "loose edges → secure material."
+        ],
+        "milestones": [
+          "Thumbnail",
+          "coherent composition",
+          "finished collage"
+        ],
+        "test": "Submit material provenance, arrangement drafts and finished image. Reviewer checks transformed composition, deliberate layering and focal contrast; two viewers independently identify intended central idea.",
+        "safety": "Use safe scissors and lawful material.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nga.gov/stories/articles/drawing-scissors-romare-bearden",
+          "https://www.nga.gov/educational-resources/process-and-product"
+        ]
+      },
+      "sprite": {
+        "concept": "paper collage",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-watercolour",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Watercolour",
+      "title": "Let It Flow",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-paint"
+      ],
+      "icon": "watercolor-pan",
+      "description": "Produce an original transparent watercolour painting using controlled wet-on-wet, wet-on-dry and reserved-paper highlights.",
+      "requirement": "Produce an original transparent watercolour painting using controlled wet-on-wet, wet-on-dry and reserved-paper highlights.",
+      "verification": "Submit dated process photos and final painting. Reviewer identifies all techniques, intentional edges and preserved highlights, with no opaque overpainting substituted for reserved paper.",
+      "counts": true,
+      "sources": [
+        "https://www.nga.gov/educational-resources/lesson-painting-community-portraits"
+      ],
+      "guide": {
+        "title": "Watercolour: Let It Flow",
+        "equipment": [
+          "Watercolour",
+          "brush",
+          "water",
+          "paper"
+        ],
+        "entry": "Test pigment on dry and damp paper.",
+        "technique": "Plan light areas first and adjust paper moisture to control edges.",
+        "exercises": [
+          "Paint edge samples",
+          "practise a graded wash",
+          "combine washes in a study"
+        ],
+        "mistakes": [
+          "Muddy colour → dry layers before glazing",
+          "blossoms → manage moisture."
+        ],
+        "milestones": [
+          "Dry/wet samples",
+          "tonal study",
+          "finished painting"
+        ],
+        "test": "Submit dated process photos and final painting. Reviewer identifies all techniques, intentional edges and preserved highlights, with no opaque overpainting substituted for reserved paper.",
+        "safety": "Use non-toxic pigments.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nga.gov/educational-resources/lesson-painting-community-portraits"
+        ]
+      },
+      "sprite": {
+        "concept": "watercolor pan",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-pixel",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Pixel art",
+      "title": "A Bit of Art",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-art"
+      ],
+      "icon": "pixel-sprite",
+      "description": "A coherent 16×16 resource pack.",
+      "requirement": "Design a cohesive original 16×16 resource pack of 12 distinct objects, including at least three categories, readable at native size.",
+      "verification": "Submit lossless sources and contact sheet. Independent reviewer matches at least 11 of 12 sprites to shuffled object labels at native resolution, checks consistent palette/lighting, no interpolation and original silhouettes.",
+      "counts": true,
+      "sources": [
+        "https://www.nga.gov/educational-resources/process-and-product",
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards"
+      ],
+      "guide": {
+        "title": "Pixel art: A Bit of Art",
+        "equipment": [
+          "Pixel editor",
+          "limited palette"
+        ],
+        "entry": "Draw one object in 16×16 with a strong silhouette.",
+        "technique": "Block silhouette then establish dark outline, midtone and selective highlight.",
+        "exercises": [
+          "Draw six silhouettes in one colour",
+          "test recognition",
+          "revise at native size"
+        ],
+        "mistakes": [
+          "Tiny text → use shape",
+          "noisy shading → cluster pixels."
+        ],
+        "milestones": [
+          "One readable sprite",
+          "four coherent sprites",
+          "native 12-pack"
+        ],
+        "test": "Submit lossless sources and contact sheet. Independent reviewer matches at least 11 of 12 sprites to shuffled object labels at native resolution, checks consistent palette/lighting, no interpolation and original silhouettes.",
+        "safety": "Draw original rather than tracing copyrighted game assets.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nga.gov/educational-resources/process-and-product",
+          "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards"
+        ]
+      },
+      "sprite": {
+        "concept": "pixel sprite",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-mosaic",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Mosaic",
+      "title": "Piece by Piece",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-collage"
+      ],
+      "icon": "mosaic-tile",
+      "description": "Complete an original durable mosaic panel with a recognisable motif shaped from individually arranged tesserae or equivalent craft tiles.",
+      "requirement": "Complete an original durable mosaic panel with a recognisable motif shaped from individually arranged tesserae or equivalent craft tiles.",
+      "verification": "Submit layout draft and finished panel. Independent reviewer checks piece placement, intentional colour-value boundaries, secure edges and stable finish; photograph detail and whole.",
+      "counts": true,
+      "sources": [
+        "https://nationalartsstandards.org/content/visual-arts-introduction",
+        "https://www.nga.gov/educational-resources/process-and-product"
+      ],
+      "guide": {
+        "title": "Mosaic: Piece by Piece",
+        "equipment": [
+          "Card",
+          "safe craft tiles",
+          "suitable adhesive"
+        ],
+        "entry": "Build a pattern from paper squares.",
+        "technique": "Use tile orientation, boundary shapes and colour contrast to define regions.",
+        "exercises": [
+          "Make a small curve from tiles",
+          "compare colour palettes",
+          "dry-fit final panel"
+        ],
+        "mistakes": [
+          "Unplanned gaps → dry-fit",
+          "distracting grout → test colours."
+        ],
+        "milestones": [
+          "Motif sample",
+          "dry layout",
+          "finished panel"
+        ],
+        "test": "Submit layout draft and finished panel. Independent reviewer checks piece placement, intentional colour-value boundaries, secure edges and stable finish; photograph detail and whole.",
+        "safety": "Use blunt craft materials and avoid cutting glass.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://nationalartsstandards.org/content/visual-arts-introduction",
+          "https://www.nga.gov/educational-resources/process-and-product"
+        ]
+      },
+      "sprite": {
+        "concept": "mosaic tile",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-anatomy",
+      "domain": "creative",
+      "skill": "Visual Art",
+      "discipline": "Figure drawing",
+      "title": "Under the Skin",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-portrait"
+      ],
+      "icon": "figure-mannequin",
+      "description": "Create an original study sheet of six different full-body human poses from consenting or licensed references, accurately representing gesture and joint structure.",
+      "requirement": "Create an original study sheet of six different full-body human poses from consenting or licensed references, accurately representing gesture and joint structure.",
+      "verification": "Reviewer checks all six poses against source, with gesture line, weight distribution, joint articulation and proportional landmark overlay; at least five must meet every condition.",
+      "counts": true,
+      "sources": [
+        "https://www.nga.gov/educational-resources/process-and-product",
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards"
+      ],
+      "guide": {
+        "title": "Figure drawing: Under the Skin",
+        "equipment": [
+          "Pencil",
+          "reference poses",
+          "paper"
+        ],
+        "entry": "Sketch gestures in 30–60 seconds.",
+        "technique": "Block rib cage and pelvis in perspective before limbs.",
+        "exercises": [
+          "Draw gesture lines",
+          "indicate joints and support leg",
+          "finish six contrasting poses"
+        ],
+        "mistakes": [
+          "Contour copying → locate structure",
+          "stiff limbs → draw action first."
+        ],
+        "milestones": [
+          "Gesture",
+          "constructed figure",
+          "complete pose sheet"
+        ],
+        "test": "Reviewer checks all six poses against source, with gesture line, weight distribution, joint articulation and proportional landmark overlay; at least five must meet every condition.",
+        "safety": "Use appropriate consent and lawful references.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nga.gov/educational-resources/process-and-product",
+          "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards"
+        ]
+      },
+      "sprite": {
+        "concept": "figure mannequin",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-choreograph",
+      "domain": "creative",
+      "skill": "Performance",
+      "discipline": "Choreography",
+      "title": "Make Your Move",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-acting"
+      ],
+      "icon": "choreography-steps",
+      "description": "Compose an original dance, not just learn one.",
+      "requirement": "Create, not merely perform, an original 90–180 second dance piece with a recurring motif, spatial development and at least two deliberate transitions.",
+      "verification": "Submit movement notation or dated rehearsal plan and full consented recording. Reviewer checks original motif development, transitions and coherent spatial/temporal structure; performer may be the creator or a consenting collaborator.",
+      "counts": true,
+      "sources": [
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+        "https://www.nationalartsstandards.org/customize-handbook?discipline=Dance%2CMedia+Arts%2CMusic%2CMusic+%28PK-8%29%2CTheatre%2CVisual+Arts&grade_level=6+-+8%2C7th&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting"
+      ],
+      "guide": {
+        "title": "Choreography: Make Your Move",
+        "equipment": [
+          "Clear practice area",
+          "notebook",
+          "metronome"
+        ],
+        "entry": "Develop four movements into a phrase.",
+        "technique": "Repeat, vary direction and timing, then connect phrases with transitions.",
+        "exercises": [
+          "Create one motif",
+          "vary its levels and rhythm",
+          "rehearse phrase transitions"
+        ],
+        "mistakes": [
+          "Movement copied wholesale → develop own motif",
+          "unsafe landings → change movement."
+        ],
+        "milestones": [
+          "Motif",
+          "linked phrases",
+          "complete choreography"
+        ],
+        "test": "Submit movement notation or dated rehearsal plan and full consented recording. Reviewer checks original motif development, transitions and coherent spatial/temporal structure; performer may be the creator or a consenting collaborator.",
+        "safety": "Use suitable warm-up, clear floor, stop if painful. Original music, public-domain or securely licensed accompaniment only.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+          "https://www.nationalartsstandards.org/customize-handbook?discipline=Dance%2CMedia+Arts%2CMusic%2CMusic+%28PK-8%29%2CTheatre%2CVisual+Arts&grade_level=6+-+8%2C7th&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting"
+        ]
+      },
+      "sprite": {
+        "concept": "choreography steps",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-pantomime",
+      "domain": "creative",
+      "skill": "Performance",
+      "discipline": "Mime",
+      "title": "Actions Speak Louder",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-acting"
+      ],
+      "icon": "mime-glove",
+      "description": "Perform an original silent scene of at least two minutes conveying a character's goal, obstacle and resolution using movement alone.",
+      "requirement": "Perform an original silent scene of at least two minutes conveying a character's goal, obstacle and resolution using movement alone.",
+      "verification": "Two viewers without synopsis independently identify goal, obstacle and outcome; performance reviewer confirms consistent imaginary-object placement and deliberate gesture timing.",
+      "counts": true,
+      "sources": [
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+        "https://www.nationalartsstandards.org/customize-handbook?discipline=Media+Arts%2CTheatre%2CVisual+Arts&grade_level=12th%2CHS+Novice%2CHS+Intermediate%2CHS+Proficient%2CHS+Accomplished%2CHS+Advanced&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting"
+      ],
+      "guide": {
+        "title": "Mime: Actions Speak Louder",
+        "equipment": [
+          "Open safe space",
+          "camera or observers"
+        ],
+        "entry": "Make an imaginary object feel fixed.",
+        "technique": "Define physical scale, focus, resistance and repeated contact points.",
+        "exercises": [
+          "Mime opening a door",
+          "establish invisible object weight",
+          "connect three narrative beats"
+        ],
+        "mistakes": [
+          "Inconsistent object → mark spatial anchor",
+          "rushed actions → pause for comprehension."
+        ],
+        "milestones": [
+          "Object exercise",
+          "silent beat",
+          "complete scene"
+        ],
+        "test": "Two viewers without synopsis independently identify goal, obstacle and outcome; performance reviewer confirms consistent imaginary-object placement and deliberate gesture timing.",
+        "safety": "Avoid unsafe stunts; obtain recording consent.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+          "https://www.nationalartsstandards.org/customize-handbook?discipline=Media+Arts%2CTheatre%2CVisual+Arts&grade_level=12th%2CHS+Novice%2CHS+Intermediate%2CHS+Proficient%2CHS+Accomplished%2CHS+Advanced&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting"
+        ]
+      },
+      "sprite": {
+        "concept": "mime glove",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-theatre-improv",
+      "domain": "creative",
+      "skill": "Performance",
+      "discipline": "Improvised theatre",
+      "title": "Off Script",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-acting"
+      ],
+      "icon": "improv-masks",
+      "description": "Perform two distinct unprepared improvised scenes with a partner, each 3–5 minutes, from independently supplied benign prompts.",
+      "requirement": "Perform two distinct unprepared improvised scenes with a partner, each 3–5 minutes, from independently supplied benign prompts.",
+      "verification": "Assessor reveals each prompt only at start, observes full scenes and confirms acceptance of partner offers, clear evolving character objective, continuity and coherent endings in both scenes.",
+      "counts": true,
+      "sources": [
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+        "https://www.nationalartsstandards.org/customize-handbook?discipline=Media+Arts%2CTheatre%2CVisual+Arts&grade_level=12th%2CHS+Novice%2CHS+Intermediate%2CHS+Proficient%2CHS+Accomplished%2CHS+Advanced&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting"
+      ],
+      "guide": {
+        "title": "Improvised theatre: Off Script",
+        "equipment": [
+          "Consenting partner",
+          "assessor",
+          "safe space"
+        ],
+        "entry": "Play a one-minute scene accepting each offer.",
+        "technique": "Listen, build on established facts and advance the conflict without planning lines.",
+        "exercises": [
+          "Practise offer-and-build",
+          "establish status shifts",
+          "improvise new prompts"
+        ],
+        "mistakes": [
+          "Blocking → accept scene facts",
+          "random escalation → develop existing objective."
+        ],
+        "milestones": [
+          "Coherent minute",
+          "sustained scene",
+          "two blind scenes"
+        ],
+        "test": "Assessor reveals each prompt only at start, observes full scenes and confirms acceptance of partner offers, clear evolving character objective, continuity and coherent endings in both scenes.",
+        "safety": "Agree on boundaries, avoid humiliating content.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+          "https://www.nationalartsstandards.org/customize-handbook?discipline=Media+Arts%2CTheatre%2CVisual+Arts&grade_level=12th%2CHS+Novice%2CHS+Intermediate%2CHS+Proficient%2CHS+Accomplished%2CHS+Advanced&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting"
+        ]
+      },
+      "sprite": {
+        "concept": "improv masks",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-puppet",
+      "domain": "creative",
+      "skill": "Performance",
+      "discipline": "Puppetry",
+      "title": "Pulling the Strings",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-pantomime"
+      ],
+      "icon": "puppet-head",
+      "description": "Perform an original 3–5 minute puppet scene with two distinct puppet characters whose focus, movement and dialogue or action convey a complete story.",
+      "requirement": "Perform an original 3–5 minute puppet scene with two distinct puppet characters whose focus, movement and dialogue or action convey a complete story.",
+      "verification": "Submit full performance, storyboard and rehearsal notes. Reviewer checks consistent puppet focus, movement synchronisation, character differentiation and intelligible ending; viewers identify narrative arc.",
+      "counts": true,
+      "sources": [
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+        "https://www.nationalartsstandards.org/customize-handbook?discipline=Media+Arts%2CTheatre%2CVisual+Arts&grade_level=12th%2CHS+Novice%2CHS+Intermediate%2CHS+Proficient%2CHS+Accomplished%2CHS+Advanced&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting"
+      ],
+      "guide": {
+        "title": "Puppetry: Pulling the Strings",
+        "equipment": [
+          "Simple handmade or owned puppets",
+          "rehearsal space"
+        ],
+        "entry": "Make a puppet look towards an object.",
+        "technique": "Use focus, breath-like pauses and deliberate entrances, keeping movements economical.",
+        "exercises": [
+          "Rehearse eyeline",
+          "practise alternating focus",
+          "stage a conflict and resolution"
+        ],
+        "mistakes": [
+          "Constant motion → hold poses",
+          "unclear speaker → orient active puppet."
+        ],
+        "milestones": [
+          "Focus exercise",
+          "two-character exchange",
+          "final scene"
+        ],
+        "test": "Submit full performance, storyboard and rehearsal notes. Reviewer checks consistent puppet focus, movement synchronisation, character differentiation and intelligible ending; viewers identify narrative arc.",
+        "safety": "Avoid neck/wrist strain and secure props.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+          "https://www.nationalartsstandards.org/customize-handbook?discipline=Media+Arts%2CTheatre%2CVisual+Arts&grade_level=12th%2CHS+Novice%2CHS+Intermediate%2CHS+Proficient%2CHS+Accomplished%2CHS+Advanced&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting"
+        ]
+      },
+      "sprite": {
+        "concept": "puppet head",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-direct",
+      "domain": "creative",
+      "skill": "Performance",
+      "discipline": "Theatre directing",
+      "title": "Places, Please",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-acting"
+      ],
+      "icon": "director-chair",
+      "description": "Direct a complete 10–20 minute scripted or devised stage performance with at least two performers, communicating staging, character and pacing choices through rehearsal.",
+      "requirement": "Direct a complete 10–20 minute scripted or devised stage performance with at least two performers, communicating staging, character and pacing choices through rehearsal.",
+      "verification": "Submit annotated scenes, rehearsal plan, consented performance, and documented revisions. Independent theatre reviewer confirms coherent blocking, playable objectives, scene transitions, coordinated ensemble and actual directing contribution.",
+      "counts": true,
+      "sources": [
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+        "https://www.nationalartsstandards.org/customize-handbook?discipline=Media+Arts%2CTheatre%2CVisual+Arts&grade_level=12th%2CHS+Novice%2CHS+Intermediate%2CHS+Proficient%2CHS+Accomplished%2CHS+Advanced&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting"
+      ],
+      "guide": {
+        "title": "Theatre directing: Places, Please",
+        "equipment": [
+          "Consenting performers",
+          "licensed text or own script",
+          "safe space"
+        ],
+        "entry": "Stage a short scene with a clear objective.",
+        "technique": "Break action into beats, then guide performers with playable intentions rather than prescribed emotion.",
+        "exercises": [
+          "Block one scene",
+          "rehearse entrances and focus",
+          "adjust pacing from feedback"
+        ],
+        "mistakes": [
+          "Micromanaging → offer objectives",
+          "sightline problems → change positions."
+        ],
+        "milestones": [
+          "Blocked scene",
+          "connected run",
+          "complete production"
+        ],
+        "test": "Submit annotated scenes, rehearsal plan, consented performance, and documented revisions. Independent theatre reviewer confirms coherent blocking, playable objectives, scene transitions, coordinated ensemble and actual directing contribution.",
+        "safety": "Agree on boundaries and consent; no dangerous stage effects.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+          "https://www.nationalartsstandards.org/customize-handbook?discipline=Media+Arts%2CTheatre%2CVisual+Arts&grade_level=12th%2CHS+Novice%2CHS+Intermediate%2CHS+Proficient%2CHS+Accomplished%2CHS+Advanced&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting"
+        ]
+      },
+      "sprite": {
+        "concept": "director chair",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-stage-design",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Scenography",
+      "title": "Set the Scene",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-design"
+      ],
+      "icon": "stage-model",
+      "description": "Design a feasible stage environment for a specific original or lawfully provided dramatic scene, including scaled plan, lighting concept and physical or digital model.",
+      "requirement": "Design a feasible stage environment for a specific original or lawfully provided dramatic scene, including scaled plan, lighting concept and physical or digital model.",
+      "verification": "Reviewer checks scale correspondence, clear entrance/exit paths, sightlines, narrative relevance and practical scene change; verify materials and lighting remain concept-only unless supervised.",
+      "counts": true,
+      "sources": [
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+        "https://www.nationalartsstandards.org/customize-handbook?discipline=Media+Arts%2CTheatre%2CVisual+Arts&grade_level=12th%2CHS+Novice%2CHS+Intermediate%2CHS+Proficient%2CHS+Accomplished%2CHS+Advanced&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting"
+      ],
+      "guide": {
+        "title": "Scenography: Set the Scene",
+        "equipment": [
+          "Paper",
+          "scale ruler",
+          "card or modeling tool"
+        ],
+        "entry": "Map the acting area.",
+        "technique": "Use plan view and sightlines before styling surfaces.",
+        "exercises": [
+          "Block entrances",
+          "compare two set concepts",
+          "build scale model"
+        ],
+        "mistakes": [
+          "Decorative overcrowding → protect acting space",
+          "wrong model scale → check dimensions."
+        ],
+        "milestones": [
+          "Plan",
+          "rough model",
+          "complete design"
+        ],
+        "test": "Reviewer checks scale correspondence, clear entrance/exit paths, sightlines, narrative relevance and practical scene change; verify materials and lighting remain concept-only unless supervised.",
+        "safety": "No rigging, electrical work or unsafe construction.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+          "https://www.nationalartsstandards.org/customize-handbook?discipline=Media+Arts%2CTheatre%2CVisual+Arts&grade_level=12th%2CHS+Novice%2CHS+Intermediate%2CHS+Proficient%2CHS+Accomplished%2CHS+Advanced&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting"
+        ]
+      },
+      "sprite": {
+        "concept": "stage model",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-memoir",
+      "domain": "creative",
+      "skill": "Writing",
+      "discipline": "Creative nonfiction",
+      "title": "Stranger Than Fiction",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-writing"
+      ],
+      "icon": "memoir-journal",
+      "description": "Complete and substantively revise an original memoir essay of at least 1,500 words centred on a real event, distinguishing remembered detail from verified fact.",
+      "requirement": "Complete and substantively revise an original memoir essay of at least 1,500 words centred on a real event, distinguishing remembered detail from verified fact.",
+      "verification": "Submit draft, revision and fact/uncertainty note. Independent reader verifies a coherent scene sequence, central reflection, purposeful sensory detail and no invented factual claim presented as certain.",
+      "counts": true,
+      "sources": [
+        "https://guides.loc.gov/folklife-creative-writing/autobiography-and-memoir"
+      ],
+      "guide": {
+        "title": "Creative nonfiction: Stranger Than Fiction",
+        "equipment": [
+          "Notebook or editor"
+        ],
+        "entry": "Describe a remembered scene privately.",
+        "technique": "Alternate concrete scene and reflective interpretation; flag uncertain memories.",
+        "exercises": [
+          "Map event sequence",
+          "draft one vivid scene",
+          "revise with factual checks"
+        ],
+        "mistakes": [
+          "Invented facts → acknowledge uncertainty",
+          "exposition only → dramatise actual details."
+        ],
+        "milestones": [
+          "Scene",
+          "coherent essay draft",
+          "revision"
+        ],
+        "test": "Submit draft, revision and fact/uncertainty note. Independent reader verifies a coherent scene sequence, central reflection, purposeful sensory detail and no invented factual claim presented as certain.",
+        "safety": "Do not disclose trauma, identifying details or third-party secrets.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://guides.loc.gov/folklife-creative-writing/autobiography-and-memoir"
+        ]
+      },
+      "sprite": {
+        "concept": "memoir journal",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-interactive",
+      "domain": "creative",
+      "skill": "Writing",
+      "discipline": "Interactive fiction",
+      "title": "Choose Your Own Way",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-writing"
+      ],
+      "icon": "branch-book",
+      "description": "Write an original playable branching narrative with at least three materially different endings and choices that alter later narrative consequences.",
+      "requirement": "Write an original playable branching narrative with at least three materially different endings and choices that alter later narrative consequences.",
+      "verification": "Submit branch map and interactive document or paper prototype. Independent reader traverses all reachable paths, verifies no dead links, coherent state, differentiated endings and at least one choice with delayed consequence.",
+      "counts": true,
+      "sources": [
+        "https://www.nationalartsstandards.org/content/creating-media-arts",
+        "https://www.nationalartsstandards.org/content/construct"
+      ],
+      "guide": {
+        "title": "Interactive fiction: Choose Your Own Way",
+        "equipment": [
+          "Paper cards or free interactive fiction editor"
+        ],
+        "entry": "Write one decision with two consequences.",
+        "technique": "Track story flags and distinguish meaningful choices from cosmetic alternatives.",
+        "exercises": [
+          "Map two branches",
+          "write converging scene with conditional wording",
+          "test endings"
+        ],
+        "mistakes": [
+          "False choices → visible consequences",
+          "contradictory state → maintain flag table."
+        ],
+        "milestones": [
+          "Two paths",
+          "consistent state",
+          "complete three-ending work"
+        ],
+        "test": "Submit branch map and interactive document or paper prototype. Independent reader traverses all reachable paths, verifies no dead links, coherent state, differentiated endings and at least one choice with delayed consequence.",
+        "safety": "Avoid collecting player data.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nationalartsstandards.org/content/creating-media-arts",
+          "https://www.nationalartsstandards.org/content/construct"
+        ]
+      },
+      "sprite": {
+        "concept": "branch book",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-critical",
+      "domain": "creative",
+      "skill": "Writing",
+      "discipline": "Arts criticism",
+      "title": "Between the Lines",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-writing"
+      ],
+      "icon": "review-quill",
+      "description": "Write and revise a comparative critical essay on two lawfully accessed creative works, supporting an original interpretive claim with analysis of specific formal choices.",
+      "requirement": "Write and revise a comparative critical essay on two lawfully accessed creative works, supporting an original interpretive claim with analysis of specific formal choices.",
+      "verification": "Submit at least 1,200 words with references and revisions. Reviewer checks original arguable thesis, analysis of at least three distinct formal choices, evidence from both works, counter-reading and accurate attribution.",
+      "counts": true,
+      "sources": [
+        "https://www.nga.gov/educational-resources/process-and-product",
+        "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards"
+      ],
+      "guide": {
+        "title": "Arts criticism: Between the Lines",
+        "equipment": [
+          "Access to works",
+          "notebook",
+          "editor"
+        ],
+        "entry": "Describe one detail before interpreting it.",
+        "technique": "Tie evidence and formal technique to a reasoned central claim.",
+        "exercises": [
+          "Compare scenes or motifs",
+          "write a counterargument",
+          "revise weak evidence"
+        ],
+        "mistakes": [
+          "Plot summary → analyse form",
+          "unsupported praise → give concrete evidence."
+        ],
+        "milestones": [
+          "Annotated comparison",
+          "argument draft",
+          "final essay"
+        ],
+        "test": "Submit at least 1,200 words with references and revisions. Reviewer checks original arguable thesis, analysis of at least three distinct formal choices, evidence from both works, counter-reading and accurate attribution.",
+        "safety": "Paraphrase works; quote only lawfully.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nga.gov/educational-resources/process-and-product",
+          "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards"
+        ]
+      },
+      "sprite": {
+        "concept": "review quill",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-ekphrasis",
+      "domain": "creative",
+      "skill": "Writing",
+      "discipline": "Ekphrastic writing",
+      "title": "A Picture Worth More",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-poem"
+      ],
+      "icon": "poem-paint",
+      "description": "Write a revised original ekphrastic sequence responding to three distinct artworks, interpreting their form rather than merely describing them.",
+      "requirement": "Write a revised original ekphrastic sequence responding to three distinct artworks, interpreting their form rather than merely describing them.",
+      "verification": "Submit three poems with licensed links or self-made art, draft/revision notes. Reviewer verifies a specific formal detail shapes each poem's language and at least one interpretive shift in each.",
+      "counts": true,
+      "sources": [
+        "https://www.poetryfoundation.org/education/glossary/ekphrasis"
+      ],
+      "guide": {
+        "title": "Ekphrastic writing: A Picture Worth More",
+        "equipment": [
+          "Art references",
+          "paper or editor"
+        ],
+        "entry": "Note one visual detail and its effect.",
+        "technique": "Translate composition, texture or space into metaphor, rhythm and viewpoint.",
+        "exercises": [
+          "Describe art without adjectives",
+          "write from an implied viewpoint",
+          "revise metaphor to fit detail"
+        ],
+        "mistakes": [
+          "Caption-like poem → introduce interpretation",
+          "unrelated imagery → anchor to work."
+        ],
+        "milestones": [
+          "Detail study",
+          "one poem",
+          "three revised works"
+        ],
+        "test": "Submit three poems with licensed links or self-made art, draft/revision notes. Reviewer verifies a specific formal detail shapes each poem's language and at least one interpretive shift in each.",
+        "safety": "Use original writing; respect artwork rights.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.poetryfoundation.org/education/glossary/ekphrasis"
+        ]
+      },
+      "sprite": {
+        "concept": "poem paint",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-copyedit",
+      "domain": "creative",
+      "skill": "Writing",
+      "discipline": "Literary editing",
+      "title": "The Red Pen",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-writing"
+      ],
+      "icon": "red-pencil",
+      "description": "Substantively edit a consenting author's original 1,500+ word fiction narrative without replacing their voice, supplying editorial notes and tracked changes.",
+      "requirement": "Substantively edit a consenting author's original 1,500+ word fiction narrative without replacing their voice, supplying editorial notes and tracked changes.",
+      "verification": "Author authorises text use. Reviewer compares drafts and confirms identified structural issue, continuity corrections, sentence clarity, justified edits and preservation of author intent; author need not agree to every suggestion.",
+      "counts": true,
+      "sources": [
+        "https://editors.ca/publications/professional-editorial-standards/structural-editing/",
+        "https://editors.ca/publications/professional-editorial-standards/stylistic-editing/"
+      ],
+      "guide": {
+        "title": "Literary editing: The Red Pen",
+        "equipment": [
+          "Consented story or commissioned synthetic text",
+          "editor"
+        ],
+        "entry": "Mark a paragraph without rewriting its voice.",
+        "technique": "Separate developmental, line and copy edits; leave rationale for disputed choices.",
+        "exercises": [
+          "Identify narrative gap",
+          "edit continuity",
+          "edit a passage with tracked rationale"
+        ],
+        "mistakes": [
+          "Overwriting voice → explain options",
+          "only spelling corrections → assess structure."
+        ],
+        "milestones": [
+          "Editorial note",
+          "marked passage",
+          "complete edit"
+        ],
+        "test": "Author authorises text use. Reviewer compares drafts and confirms identified structural issue, continuity corrections, sentence clarity, justified edits and preservation of author intent; author need not agree to every suggestion.",
+        "safety": "Anonymise manuscript, keep private, no reuse without permission.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://editors.ca/publications/professional-editorial-standards/structural-editing/",
+          "https://editors.ca/publications/professional-editorial-standards/stylistic-editing/"
+        ]
+      },
+      "sprite": {
+        "concept": "red pencil",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-screenplay",
+      "domain": "creative",
+      "skill": "Writing",
+      "discipline": "Screenwriting",
+      "title": "Show, Don't Tell",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-script"
+      ],
+      "icon": "screenplay-slate",
+      "description": "Write and revise an original 8–12 page short-film screenplay in which actions, images and scene changes carry essential narrative information.",
+      "requirement": "Write and revise an original 8–12 page short-film screenplay in which actions, images and scene changes carry essential narrative information.",
+      "verification": "Reviewer verifies scene headings, playable action descriptions, coherent dramatic arc, at least three visually conveyed plot developments and meaningful revisions; dialogue-only stage script is insufficient.",
+      "counts": true,
+      "sources": [
+        "https://www.bfi.org.uk/features/star-wars-george-orwell-why-storyboards-matter",
+        "https://www.nationalartsstandards.org/content/creating-media-arts"
+      ],
+      "guide": {
+        "title": "Screenwriting: Show, Don't Tell",
+        "equipment": [
+          "Free screenplay editor or template"
+        ],
+        "entry": "Rewrite a spoken explanation as visible action.",
+        "technique": "Build scenes around observable goals, obstacles and changes; distinguish shot ideas from action.",
+        "exercises": [
+          "Write a silent scene",
+          "cut explanatory dialogue",
+          "assemble and revise multiple scenes"
+        ],
+        "mistakes": [
+          "Unfilmable internal thought → externalise it",
+          "excessive directions → focus action."
+        ],
+        "milestones": [
+          "Visual beat",
+          "scene sequence",
+          "finished screenplay"
+        ],
+        "test": "Reviewer verifies scene headings, playable action descriptions, coherent dramatic arc, at least three visually conveyed plot developments and meaningful revisions; dialogue-only stage script is insufficient.",
+        "safety": "Use original scenes and appropriately licensed references.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.bfi.org.uk/features/star-wars-george-orwell-why-storyboards-matter",
+          "https://www.nationalartsstandards.org/content/creating-media-arts"
+        ]
+      },
+      "sprite": {
+        "concept": "screenplay slate",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-exposure",
+      "domain": "creative",
+      "skill": "Photography & Film",
+      "discipline": "Motion photography",
+      "title": "Time in a Frame",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-photo"
+      ],
+      "icon": "shutter-trails",
+      "description": "Create a controlled photography series showing deliberate motion freeze, motion blur and panning blur with a consistently legible subject.",
+      "requirement": "Create a controlled photography series showing deliberate motion freeze, motion blur and panning blur with a consistently legible subject.",
+      "verification": "Submit paired originals with capture metadata or recorded settings. Reviewer distinguishes all three techniques and confirms intended sharpness and exposure rather than post-generated blur.",
+      "counts": true,
+      "sources": [
+        "https://www.adobe.com/uk/creativecloud/photography/basics.html",
+        "https://www.adobe.com/creativecloud/photography/technique/composition.html"
+      ],
+      "guide": {
+        "title": "Motion photography: Time in a Frame",
+        "equipment": [
+          "Phone or camera with manual shutter or equivalent",
+          "stationary support"
+        ],
+        "entry": "Photograph a benign moving object in safe indoor space.",
+        "technique": "Relate shutter duration and camera movement to subject motion; adjust exposure to compensate.",
+        "exercises": [
+          "Freeze object",
+          "lengthen shutter on stationary support",
+          "pan alongside safe movement"
+        ],
+        "mistakes": [
+          "Unintended blur → stabilise camera",
+          "clipped highlights → reduce exposure."
+        ],
+        "milestones": [
+          "Freeze/blur pair",
+          "panning test",
+          "three-method series"
+        ],
+        "test": "Submit paired originals with capture metadata or recorded settings. Reviewer distinguishes all three techniques and confirms intended sharpness and exposure rather than post-generated blur.",
+        "safety": "No roadway, dangerous movement or flash near people.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.adobe.com/uk/creativecloud/photography/basics.html",
+          "https://www.adobe.com/creativecloud/photography/technique/composition.html"
+        ]
+      },
+      "sprite": {
+        "concept": "shutter trails",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-lightportrait",
+      "domain": "creative",
+      "skill": "Photography & Film",
+      "discipline": "Portrait lighting",
+      "title": "Faces of Light",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-photo"
+      ],
+      "icon": "portrait-lamp",
+      "description": "Create an original portrait series of one consenting sitter or self-portrait showing three deliberately different lighting patterns and consistent exposure.",
+      "requirement": "Create an original portrait series of one consenting sitter or self-portrait showing three deliberately different lighting patterns and consistent exposure.",
+      "verification": "Submit original captures and lighting diagrams. Reviewer identifies three distinct light directions/qualities and verifies chosen shadow shape, face focus and retained tonal detail.",
+      "counts": true,
+      "sources": [
+        "https://www.adobe.com/uk/creativecloud/photography/basics.html",
+        "https://www.adobe.com/creativecloud/photography/technique/composition.html"
+      ],
+      "guide": {
+        "title": "Portrait lighting: Faces of Light",
+        "equipment": [
+          "Phone/camera",
+          "safe lamp or window",
+          "reflector"
+        ],
+        "entry": "Move subject relative to one window.",
+        "technique": "Control angle, distance, diffusion and bounce; avoid harsh glare.",
+        "exercises": [
+          "Compare side and front light",
+          "use reflector as fill",
+          "create third silhouette/soft pattern"
+        ],
+        "mistakes": [
+          "Flat lighting → move source",
+          "clipped skin → check highlights."
+        ],
+        "milestones": [
+          "Single-light study",
+          "three controlled setups",
+          "final series"
+        ],
+        "test": "Submit original captures and lighting diagrams. Reviewer identifies three distinct light directions/qualities and verifies chosen shadow shape, face focus and retained tonal detail.",
+        "safety": "Consent, avoid bright light discomfort.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.adobe.com/uk/creativecloud/photography/basics.html",
+          "https://www.adobe.com/creativecloud/photography/technique/composition.html"
+        ]
+      },
+      "sprite": {
+        "concept": "portrait lamp",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-productphoto",
+      "domain": "creative",
+      "skill": "Photography & Film",
+      "discipline": "Still-life photography",
+      "title": "Worth a Thousand Words",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-photo"
+      ],
+      "icon": "product-box",
+      "description": "Produce an original product photography set showing one object in informative detail and an intentionally styled environment, with consistent colour across five images.",
+      "requirement": "Produce an original product photography set showing one object in informative detail and an intentionally styled environment, with consistent colour across five images.",
+      "verification": "Reviewer checks five nonduplicative views, controlled reflections, useful detail, consistent white balance and no misleading editing; include original captures and setup shots.",
+      "counts": true,
+      "sources": [
+        "https://www.adobe.com/uk/creativecloud/photography/basics.html",
+        "https://www.adobe.com/creativecloud/photography/technique/composition.html"
+      ],
+      "guide": {
+        "title": "Still-life photography: Worth a Thousand Words",
+        "equipment": [
+          "Phone/camera",
+          "paper backdrop",
+          "soft light"
+        ],
+        "entry": "Photograph a simple object against neutral paper.",
+        "technique": "Control background separation, diffuser position and angle to reveal form.",
+        "exercises": [
+          "Find clean silhouette",
+          "manage reflections",
+          "document detail and context"
+        ],
+        "mistakes": [
+          "Distracting background → simplify",
+          "distorted shape → change distance."
+        ],
+        "milestones": [
+          "Neutral shot",
+          "detail images",
+          "full set"
+        ],
+        "test": "Reviewer checks five nonduplicative views, controlled reflections, useful detail, consistent white balance and no misleading editing; include original captures and setup shots.",
+        "safety": "Use safe materials and non-damaging lights.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.adobe.com/uk/creativecloud/photography/basics.html",
+          "https://www.adobe.com/creativecloud/photography/technique/composition.html"
+        ]
+      },
+      "sprite": {
+        "concept": "product box",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-stopmotion",
+      "domain": "creative",
+      "skill": "Photography & Film",
+      "discipline": "Stop-motion animation",
+      "title": "Frame by Frame",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-edit"
+      ],
+      "icon": "stopmotion-clay",
+      "description": "Animate an original physical-object scene of at least 15 seconds demonstrating deliberate anticipation, changed movement speed and a clear payoff.",
+      "requirement": "Animate an original physical-object scene of at least 15 seconds demonstrating deliberate anticipation, changed movement speed and a clear payoff.",
+      "verification": "Submit sequence of original stills and final animation. Reviewer sees purposeful pacing, readable anticipation and payoff; frame count reflects hand-positioned distinct images, not video filters or generated interpolation.",
+      "counts": true,
+      "sources": [
+        "https://www.animationmentor.com/blog/tutorial-12-principles-of-animation/",
+        "https://www.animationmentor.com/blog/timing-the-12-basic-principles-of-animation/"
+      ],
+      "guide": {
+        "title": "Stop-motion animation: Frame by Frame",
+        "equipment": [
+          "Phone with stand",
+          "reusable clay/paper figures",
+          "free frame editor"
+        ],
+        "entry": "Capture a ball moving in unequal spacing.",
+        "technique": "Lock camera/exposure and use small physical increments, longer holds for beats.",
+        "exercises": [
+          "Shoot a movement test",
+          "vary acceleration",
+          "animate a short action-resolve scene"
+        ],
+        "mistakes": [
+          "Camera shake → secure support",
+          "uniform timing → adjust spacing."
+        ],
+        "milestones": [
+          "Movement test",
+          "readable action",
+          "completed 15-second scene"
+        ],
+        "test": "Submit sequence of original stills and final animation. Reviewer sees purposeful pacing, readable anticipation and payoff; frame count reflects hand-positioned distinct images, not video filters or generated interpolation.",
+        "safety": "Secure props, avoid electrical rigging.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.animationmentor.com/blog/tutorial-12-principles-of-animation/",
+          "https://www.animationmentor.com/blog/timing-the-12-basic-principles-of-animation/"
+        ]
+      },
+      "sprite": {
+        "concept": "stopmotion clay",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-2danimation",
+      "domain": "creative",
+      "skill": "Photography & Film",
+      "discipline": "Traditional drawn animation",
+      "title": "Drawn to Life",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-character"
+      ],
+      "icon": "flipbook-motion",
+      "description": "Bring a hand-drawn character to life.",
+      "requirement": "Hand-draw an original 8–12 second character animation shot with distinct key poses, an action change and convincing timing, not a slideshow.",
+      "verification": "Submit sequential drawings/layers, timing sheet, rough pass and final output. Reviewer confirms character consistency, readable key poses and anticipation/follow-through from personally drawn frames; no generative animation or automatic inbetween substitution.",
+      "counts": true,
+      "sources": [
+        "https://www.animationmentor.com/blog/tutorial-12-principles-of-animation/",
+        "https://www.animationmentor.com/blog/timing-the-12-basic-principles-of-animation/"
+      ],
+      "guide": {
+        "title": "Traditional drawn animation: Drawn to Life",
+        "equipment": [
+          "Paper and camera or drawing/animation software"
+        ],
+        "entry": "Draw a bouncing ball with spaced positions.",
+        "technique": "Plan key poses, breakdowns, inbetweens, then review playback and correct timing.",
+        "exercises": [
+          "Draw ball study",
+          "animate turn or reach",
+          "refine planned character action"
+        ],
+        "mistakes": [
+          "Even spacing → introduce acceleration",
+          "shifting proportions → use construction guides."
+        ],
+        "milestones": [
+          "Motion exercise",
+          "rough character pass",
+          "final shot"
+        ],
+        "test": "Submit sequential drawings/layers, timing sheet, rough pass and final output. Reviewer confirms character consistency, readable key poses and anticipation/follow-through from personally drawn frames; no generative animation or automatic inbetween substitution.",
+        "safety": "Take drawing breaks and use original character art.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.animationmentor.com/blog/tutorial-12-principles-of-animation/",
+          "https://www.animationmentor.com/blog/timing-the-12-basic-principles-of-animation/"
+        ]
+      },
+      "sprite": {
+        "concept": "flipbook motion",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-foley",
+      "domain": "creative",
+      "skill": "Photography & Film",
+      "discipline": "Foley performance",
+      "title": "Sound and Fury",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-edit"
+      ],
+      "icon": "foley-shoe",
+      "description": "Record, perform and synchronise individually created Foley effects for an original or lawfully provided 45–90 second silent scene, covering at least six visible action cues.",
+      "requirement": "Record, perform and synchronise individually created Foley effects for an original or lawfully provided 45–90 second silent scene, covering at least six visible action cues.",
+      "verification": "Submit isolated self-recorded tracks and matched before/after scene. Reviewer confirms six synchronised effects, perspective appropriate to scene and clean separation without packaged sound substitution.",
+      "counts": true,
+      "sources": [
+        "https://www.nationalartsstandards.org/content/creating-media-arts",
+        "https://www.nationalartsstandards.org/content/construct"
+      ],
+      "guide": {
+        "title": "Foley performance: Sound and Fury",
+        "equipment": [
+          "Microphone or phone",
+          "safe household props",
+          "audio editor"
+        ],
+        "entry": "Record a single footstep on two surfaces.",
+        "technique": "Match movement rhythm first, then choose materials, microphone distance and level.",
+        "exercises": [
+          "Recreate footsteps",
+          "synchronise object handling",
+          "edit and blend six cues"
+        ],
+        "mistakes": [
+          "Late transients → align waveform",
+          "clipping → record with headroom."
+        ],
+        "milestones": [
+          "Three matched cues",
+          "complete cue sheet",
+          "final mix"
+        ],
+        "test": "Submit isolated self-recorded tracks and matched before/after scene. Reviewer confirms six synchronised effects, perspective appropriate to scene and clean separation without packaged sound substitution.",
+        "safety": "Low safe volume, no dangerous impact effects.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nationalartsstandards.org/content/creating-media-arts",
+          "https://www.nationalartsstandards.org/content/construct"
+        ]
+      },
+      "sprite": {
+        "concept": "foley shoe",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-docedit",
+      "domain": "creative",
+      "skill": "Photography & Film",
+      "discipline": "Documentary editing",
+      "title": "Truth in the Cut",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-film"
+      ],
+      "icon": "documentary-reel",
+      "description": "Create an original 4–8 minute factual documentary from authentic, consented sources, with a coherent argument, source attribution and no misleading chronology or splicing.",
+      "requirement": "Create an original 4–8 minute factual documentary from authentic, consented sources, with a coherent argument, source attribution and no misleading chronology or splicing.",
+      "verification": "Submit transcript, footage provenance, fact-check log, release evidence and documentary. Reviewer verifies claim support, interview context preservation, legally sourced material and coherent narrative.",
+      "counts": true,
+      "sources": [
+        "https://www.nationalartsstandards.org/content/creating-media-arts",
+        "https://www.nationalartsstandards.org/content/construct"
+      ],
+      "guide": {
+        "title": "Documentary editing: Truth in the Cut",
+        "equipment": [
+          "Camera/phone",
+          "editing tool",
+          "lawful records",
+          "consent forms"
+        ],
+        "entry": "Create a factual scene outline with one source.",
+        "technique": "Use verifiable claims, preserve interview meaning and plan B-roll honestly.",
+        "exercises": [
+          "Interview or research with consent",
+          "build assembly",
+          "fact-check revised sequence"
+        ],
+        "mistakes": [
+          "Quote mining → restore context",
+          "staged footage presented as real → label reconstruction."
+        ],
+        "milestones": [
+          "Reliable source log",
+          "assembly",
+          "final documentary"
+        ],
+        "test": "Submit transcript, footage provenance, fact-check log, release evidence and documentary. Reviewer verifies claim support, interview context preservation, legally sourced material and coherent narrative.",
+        "safety": "Avoid sensitive disclosures; obtain recording and distribution consent.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.nationalartsstandards.org/content/creating-media-arts",
+          "https://www.nationalartsstandards.org/content/construct"
+        ]
+      },
+      "sprite": {
+        "concept": "documentary reel",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-ceramic",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Ceramics",
+      "title": "Earth to Art",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-craft"
+      ],
+      "icon": "coil-pot",
+      "description": "Hand-build an original sculptural or decorative ceramic vessel using coil or slab construction, with even joins and a stable finished form.",
+      "requirement": "Hand-build an original sculptural or decorative ceramic vessel using coil or slab construction, with even joins and a stable finished form.",
+      "verification": "Submit design sketch and process stages; independent craft reviewer checks join integrity, intentional form, surface treatment and stable base after appropriate drying/firing or safe air-dry completion. Decorative-only unless certified food-safe.",
+      "counts": true,
+      "sources": [
+        "https://nationalartsstandards.org/content/visual-arts-introduction",
+        "https://www.nga.gov/educational-resources/process-and-product"
+      ],
+      "guide": {
+        "title": "Ceramics: Earth to Art",
+        "equipment": [
+          "Clay",
+          "safe modeling tools",
+          "work surface"
+        ],
+        "entry": "Make a small pinch form.",
+        "technique": "Build consistent wall thickness; score and join as material requires; dry evenly.",
+        "exercises": [
+          "Create join tests",
+          "form base and walls",
+          "refine surface before drying."
+        ],
+        "mistakes": [
+          "Cracks → even thickness/drying",
+          "rocking base → level it before finish."
+        ],
+        "milestones": [
+          "Test piece",
+          "dry vessel",
+          "finished object"
+        ],
+        "test": "Submit design sketch and process stages; independent craft reviewer checks join integrity, intentional form, surface treatment and stable base after appropriate drying/firing or safe air-dry completion. Decorative-only unless certified food-safe.",
+        "safety": "Use air-dry clay or supervised studio firing; no dust, food use or home kiln improvisation.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://nationalartsstandards.org/content/visual-arts-introduction",
+          "https://www.nga.gov/educational-resources/process-and-product"
+        ]
+      },
+      "sprite": {
+        "concept": "coil pot",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-weave",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Textile weaving",
+      "title": "Warp and Weft",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-craft"
+      ],
+      "icon": "loom-weave",
+      "description": "Weave an original textile sampler or functional decorative textile at least 20×20 cm demonstrating plain weave, a patterned section and stable edges.",
+      "requirement": "Weave an original textile sampler or functional decorative textile at least 20×20 cm demonstrating plain weave, a patterned section and stable edges.",
+      "verification": "Submit plan, loom work and finished textile. Reviewer checks interlacement, deliberate pattern changes, even tension and secured ends; no printed pattern counted as weaving.",
+      "counts": true,
+      "sources": [
+        "https://www.metmuseum.org/perspectives/asian-textile-sample-book",
+        "https://nationalartsstandards.org/content/visual-arts-introduction"
+      ],
+      "guide": {
+        "title": "Textile weaving: Warp and Weft",
+        "equipment": [
+          "Card/frame loom",
+          "yarn",
+          "blunt needle"
+        ],
+        "entry": "Weave alternating over-under rows.",
+        "technique": "Maintain warp tension and turn edges without pulling tightly.",
+        "exercises": [
+          "Make a plain sample",
+          "chart a contrasting motif",
+          "finish edges."
+        ],
+        "mistakes": [
+          "Narrowing fabric → add weft slack",
+          "missed warp → inspect rows."
+        ],
+        "milestones": [
+          "Small sample",
+          "pattern section",
+          "complete textile"
+        ],
+        "test": "Submit plan, loom work and finished textile. Reviewer checks interlacement, deliberate pattern changes, even tension and secured ends; no printed pattern counted as weaving.",
+        "safety": "Avoid loose cords around neck and repetitive strain.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.metmuseum.org/perspectives/asian-textile-sample-book",
+          "https://nationalartsstandards.org/content/visual-arts-introduction"
+        ]
+      },
+      "sprite": {
+        "concept": "loom weave",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-embroidery",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Embroidery",
+      "title": "A Stitch in Time",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-craft"
+      ],
+      "icon": "embroidery-hoop",
+      "description": "Create an original finished embroidered motif using at least four distinct hand stitches selected to represent line, texture, fill and edge detail.",
+      "requirement": "Create an original finished embroidered motif using at least four distinct hand stitches selected to represent line, texture, fill and edge detail.",
+      "verification": "Submit stitch sampler, design and finished front/back. Reviewer identifies four correctly executed stitches, controlled tension, secure thread ends and intentional use of each.",
+      "counts": true,
+      "sources": [
+        "https://nationalartsstandards.org/content/visual-arts-introduction",
+        "https://www.nga.gov/educational-resources/process-and-product"
+      ],
+      "guide": {
+        "title": "Embroidery: A Stitch in Time",
+        "equipment": [
+          "Hoop",
+          "fabric",
+          "needle",
+          "thread"
+        ],
+        "entry": "Practise running stitch on scrap.",
+        "technique": "Transfer outlines lightly, vary stitch spacing and tension.",
+        "exercises": [
+          "Make stitch sampler",
+          "plan texture and fill",
+          "finish motif."
+        ],
+        "mistakes": [
+          "Puckering → loosen tension",
+          "knots → secure short thread lengths."
+        ],
+        "milestones": [
+          "Stitch sampler",
+          "design transfer",
+          "finished embroidery"
+        ],
+        "test": "Submit stitch sampler, design and finished front/back. Reviewer identifies four correctly executed stitches, controlled tension, secure thread ends and intentional use of each.",
+        "safety": "Handle needles safely and store securely.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://nationalartsstandards.org/content/visual-arts-introduction",
+          "https://www.nga.gov/educational-resources/process-and-product"
+        ]
+      },
+      "sprite": {
+        "concept": "embroidery hoop",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-binding",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Book arts",
+      "title": "Bound Together",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-craft"
+      ],
+      "icon": "stitched-book",
+      "description": "Design and bind an original blank or artist's book of at least three sewn signatures with a protective cover, accurate page alignment and a repeatable opening action.",
+      "requirement": "Design and bind an original blank or artist's book of at least three sewn signatures with a protective cover, accurate page alignment and a repeatable opening action.",
+      "verification": "Submit assembly photos and finished item. Reviewer inspects three signatures, strong stitching, page alignment, cover attachment and normal opening without loose leaves.",
+      "counts": true,
+      "sources": [
+        "https://www.metmuseum.org/es/perspectives/long-stitch",
+        "https://nationalartsstandards.org/content/visual-arts-introduction"
+      ],
+      "guide": {
+        "title": "Book arts: Bound Together",
+        "equipment": [
+          "Paper",
+          "card",
+          "thread",
+          "needle",
+          "ruler",
+          "blunt folder"
+        ],
+        "entry": "Fold a single signature evenly.",
+        "technique": "Align folds, mark sewing stations, maintain even thread tension, attach cover.",
+        "exercises": [
+          "Sew a practice signature",
+          "assemble multiple sections",
+          "test cover and opening."
+        ],
+        "mistakes": [
+          "Torn fold → support holes",
+          "loose cover → align sewing stations."
+        ],
+        "milestones": [
+          "Single signature",
+          "multi-section text block",
+          "finished book"
+        ],
+        "test": "Submit assembly photos and finished item. Reviewer inspects three signatures, strong stitching, page alignment, cover attachment and normal opening without loose leaves.",
+        "safety": "Supervise sharp tools; use pre-punched materials if needed.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.metmuseum.org/es/perspectives/long-stitch",
+          "https://nationalartsstandards.org/content/visual-arts-introduction"
+        ]
+      },
+      "sprite": {
+        "concept": "stitched book",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-origami",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Paper folding",
+      "title": "No Cuts Required",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-craft"
+      ],
+      "icon": "paper-crane",
+      "description": "Create and document an original modular origami geometric structure assembled from at least 12 independently folded locking units, without adhesive.",
+      "requirement": "Create and document an original modular origami geometric structure assembled from at least 12 independently folded locking units, without adhesive.",
+      "verification": "Submit diagrams for own variation, unit-fold video and assembled object. Reviewer confirms repeated compatible modules, mechanical interlocks, stable configuration and reproducibility from instructions.",
+      "counts": true,
+      "sources": [
+        "https://nationalartsstandards.org/content/visual-arts-introduction",
+        "https://www.nga.gov/educational-resources/process-and-product"
+      ],
+      "guide": {
+        "title": "Paper folding: No Cuts Required",
+        "equipment": [
+          "Square paper",
+          "flat work surface"
+        ],
+        "entry": "Fold a simple consistent module.",
+        "technique": "Use precision creases, repeated unit geometry and test connection strength.",
+        "exercises": [
+          "Develop one module",
+          "assemble three units",
+          "revise lock and scale structure."
+        ],
+        "mistakes": [
+          "Unequal units → compare creases",
+          "weak joins → redesign pocket geometry."
+        ],
+        "milestones": [
+          "Working unit",
+          "stable cluster",
+          "finished structure"
+        ],
+        "test": "Submit diagrams for own variation, unit-fold video and assembled object. Reviewer confirms repeated compatible modules, mechanical interlocks, stable configuration and reproducibility from instructions.",
+        "safety": "Avoid sharp paper edges.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://nationalartsstandards.org/content/visual-arts-introduction",
+          "https://www.nga.gov/educational-resources/process-and-product"
+        ]
+      },
+      "sprite": {
+        "concept": "paper crane",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-jewellery",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Jewellery design",
+      "title": "The Missing Link",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-craft"
+      ],
+      "icon": "pendant-link",
+      "description": "Create an original wearable decorative piece using wire wrapping, beadwork or other cold-joining technique, with intentional design and secure fastening.",
+      "requirement": "Create an original wearable decorative piece using wire wrapping, beadwork or other cold-joining technique, with intentional design and secure fastening.",
+      "verification": "Submit sketches, assembly images and finished piece. Reviewer checks closure retention, absence of exposed sharp ends, intentional visual rhythm and durable normal handling; no hazardous hot-work required.",
+      "counts": true,
+      "sources": [
+        "https://nationalartsstandards.org/content/visual-arts-introduction",
+        "https://www.nga.gov/educational-resources/process-and-product"
+      ],
+      "guide": {
+        "title": "Jewellery design: The Missing Link",
+        "equipment": [
+          "Craft wire or beads",
+          "pliers",
+          "safe clasp"
+        ],
+        "entry": "Make a simple closed loop on scrap.",
+        "technique": "Plan fastener and connection sequence, work cold and smooth ends.",
+        "exercises": [
+          "Practise secure joints",
+          "prototype clasp",
+          "assemble and inspect finish."
+        ],
+        "mistakes": [
+          "Sharp end → tuck and smooth",
+          "weak loop → replace rather than reuse."
+        ],
+        "milestones": [
+          "Safe joint",
+          "prototype clasp",
+          "finished wearable"
+        ],
+        "test": "Submit sketches, assembly images and finished piece. Reviewer checks closure retention, absence of exposed sharp ends, intentional visual rhythm and durable normal handling; no hazardous hot-work required.",
+        "safety": "Eye protection for wire ends; no soldering, toxic metals or piercing.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://nationalartsstandards.org/content/visual-arts-introduction",
+          "https://www.nga.gov/educational-resources/process-and-product"
+        ]
+      },
+      "sprite": {
+        "concept": "pendant link",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-costume",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Costume design",
+      "title": "Dressed for the Part",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-design"
+      ],
+      "icon": "costume-mannequin",
+      "description": "Develop and make an original wearable costume component set reflecting a fictional character, with fitting, movement and design consistency tested on a consenting wearer or mannequin.",
+      "requirement": "Develop and make an original wearable costume component set reflecting a fictional character, with fitting, movement and design consistency tested on a consenting wearer or mannequin.",
+      "verification": "Submit research, sketches, pattern mockup and final outfit component set. Reviewer verifies coherent character design, secure seams/fastenings, safe mobility and purposeful fit corrections; purchased costume assembly alone is insufficient.",
+      "counts": true,
+      "sources": [
+        "https://nationalartsstandards.org/content/visual-arts-introduction",
+        "https://www.nga.gov/educational-resources/process-and-product"
+      ],
+      "guide": {
+        "title": "Costume design: Dressed for the Part",
+        "equipment": [
+          "Fabric or craft foam",
+          "sewing materials",
+          "pattern paper",
+          "mannequin or consented wearer"
+        ],
+        "entry": "Sketch character silhouette and a small sample.",
+        "technique": "Translate silhouette into pattern construction; mock up before final making.",
+        "exercises": [
+          "Test seam/closure",
+          "fit mockup",
+          "revise and finish coordinated components."
+        ],
+        "mistakes": [
+          "Restricted movement → resize",
+          "surface glitter shedding → secure finish."
+        ],
+        "milestones": [
+          "Swatch",
+          "fitted mockup",
+          "complete component set"
+        ],
+        "test": "Submit research, sketches, pattern mockup and final outfit component set. Reviewer verifies coherent character design, secure seams/fastenings, safe mobility and purposeful fit corrections; purchased costume assembly alone is insufficient.",
+        "safety": "No obstructed vision or breathing; safe tool supervision, consent for fitting.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://nationalartsstandards.org/content/visual-arts-introduction",
+          "https://www.nga.gov/educational-resources/process-and-product"
+        ]
+      },
+      "sprite": {
+        "concept": "costume mannequin",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-lettering",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Lettering",
+      "title": "Just My Type",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-editorial"
+      ],
+      "icon": "lettering-pen",
+      "description": "Create an original hand-lettered or vector alphabet with all 26 Latin uppercase letters, coherent stroke rules, and demonstrably readable sample text.",
+      "requirement": "Create an original hand-lettered or vector alphabet with all 26 Latin uppercase letters, coherent stroke rules, and demonstrably readable sample text.",
+      "verification": "Provide construction guide, alphabet and sample words. Two independent readers transcribe an unfamiliar sample correctly; reviewer checks coherent stroke proportions, spacing and original letterforms.",
+      "counts": true,
+      "sources": [
+        "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+        "https://www.designcouncil.org.uk/resources/the-double-diamond/"
+      ],
+      "guide": {
+        "title": "Lettering: Just My Type",
+        "equipment": [
+          "Pen/paper or vector editor",
+          "grid"
+        ],
+        "entry": "Design four related letters using one height.",
+        "technique": "Set stem, curve and diagonal rules before designing groups; optically adjust spacing.",
+        "exercises": [
+          "Build H/O/A group",
+          "test unfamiliar word spacing",
+          "revise ambiguous letters."
+        ],
+        "mistakes": [
+          "Rigid mechanical spacing → optically correct",
+          "similar glyphs → strengthen distinguishing features."
+        ],
+        "milestones": [
+          "Letter family",
+          "full alphabet",
+          "tested sample"
+        ],
+        "test": "Provide construction guide, alphabet and sample words. Two independent readers transcribe an unfamiliar sample correctly; reviewer checks coherent stroke proportions, spacing and original letterforms.",
+        "safety": "Do not trace or redistribute proprietary typefaces.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/"
+        ]
+      },
+      "sprite": {
+        "concept": "lettering pen",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-wayfinding",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Information design",
+      "title": "This Way Please",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-design"
+      ],
+      "icon": "wayfinding-sign",
+      "description": "Design an original coherent directional sign system and map for a defined public or imaginary venue, tested on three consenting readers unfamiliar with it.",
+      "requirement": "Design an original coherent directional sign system and map for a defined public or imaginary venue, tested on three consenting readers unfamiliar with it.",
+      "verification": "Provide map, icon family, placement plan and revised signs. Each reader follows at least two routes correctly without prompting using paper/digital simulation; verify contrast, text legibility and consistent direction symbols.",
+      "counts": true,
+      "sources": [
+        "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+        "https://www.designcouncil.org.uk/resources/the-double-diamond/"
+      ],
+      "guide": {
+        "title": "Information design: This Way Please",
+        "equipment": [
+          "Paper or vector editor",
+          "venue floor plan",
+          "sample viewers"
+        ],
+        "entry": "Identify a destination and route decisions.",
+        "technique": "Place signs at decisions rather than every metre; use consistent icon and language.",
+        "exercises": [
+          "Mark decision points",
+          "sketch signs",
+          "run simulated route tests."
+        ],
+        "mistakes": [
+          "Inconsistent arrows → use shared symbol set",
+          "sign after junction → move upstream."
+        ],
+        "milestones": [
+          "Decision map",
+          "sign prototype",
+          "tested system"
+        ],
+        "test": "Provide map, icon family, placement plan and revised signs. Each reader follows at least two routes correctly without prompting using paper/digital simulation; verify contrast, text legibility and consistent direction symbols.",
+        "safety": "No placing unauthorised real signs; simulated venue acceptable.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/"
+        ]
+      },
+      "sprite": {
+        "concept": "wayfinding sign",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-package",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Packaging design",
+      "title": "Outside the Box",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-design"
+      ],
+      "icon": "folding-carton",
+      "description": "Design, prototype and test an original reusable paperboard package for a specified non-hazardous product, including dieline, information hierarchy and secure assembly.",
+      "requirement": "Design, prototype and test an original reusable paperboard package for a specified non-hazardous product, including dieline, information hierarchy and secure assembly.",
+      "verification": "Submit two prototypes and test notes. Reviewer confirms accurate folding, product fit, opening/reclosing five times without failure and legible essential information; no misleading claims.",
+      "counts": true,
+      "sources": [
+        "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+        "https://www.designcouncil.org.uk/resources/the-double-diamond/"
+      ],
+      "guide": {
+        "title": "Packaging design: Outside the Box",
+        "equipment": [
+          "Cardboard",
+          "safe scoring tool",
+          "ruler",
+          "tape"
+        ],
+        "entry": "Fold a basic carton from flat net.",
+        "technique": "Test dimensions and closure properties before printing; prototype labels separately.",
+        "exercises": [
+          "Draft dieline",
+          "trial fit",
+          "refine closure and layout."
+        ],
+        "mistakes": [
+          "Wrong fold allowance → measure board thickness",
+          "illegible details → increase type contrast."
+        ],
+        "milestones": [
+          "Net",
+          "fit-tested blank",
+          "finished packaging"
+        ],
+        "test": "Submit two prototypes and test notes. Reviewer confirms accurate folding, product fit, opening/reclosing five times without failure and legible essential information; no misleading claims.",
+        "safety": "Decorative mock products only; no regulated food/medical packaging claims.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/"
+        ]
+      },
+      "sprite": {
+        "concept": "folding carton",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    },
+    {
+      "id": "c-boardgame",
+      "domain": "creative",
+      "skill": "Design",
+      "discipline": "Tabletop game design",
+      "title": "Rules of Play",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "c-design"
+      ],
+      "icon": "boardgame-map",
+      "description": "Design and complete an original playable tabletop game with distinct mechanics, a full rulebook and at least three documented playtests leading to substantive revision.",
+      "requirement": "Design and complete an original playable tabletop game with distinct mechanics, a full rulebook and at least three documented playtests leading to substantive revision.",
+      "verification": "Independent group learns from rulebook alone, completes game under intended conditions, and records rule questions; reviewer checks meaningful player decisions, no unresolved game-breaking states in tests, and design changes from observed problems.",
+      "counts": true,
+      "sources": [
+        "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+        "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+        "https://ocw.mit.edu/courses/cms-608-game-design-spring-2008/pages/assignments/",
+        "https://ocw.mit.edu/courses/cms-608-game-design-spring-2008/pages/image-gallery/"
+      ],
+      "guide": {
+        "title": "Tabletop game design: Rules of Play",
+        "equipment": [
+          "Paper pieces",
+          "dice or cards if needed",
+          "consenting testers"
+        ],
+        "entry": "Prototype one meaningful decision on paper.",
+        "technique": "Specify win condition, setup, turn sequence and edge cases; test before art.",
+        "exercises": [
+          "Run solo rules simulation",
+          "observe blind rulebook playtest",
+          "revise unbalanced mechanic."
+        ],
+        "mistakes": [
+          "Unclear exceptions → add examples",
+          "forced decisions → vary tradeoffs."
+        ],
+        "milestones": [
+          "Playable core",
+          "revised rules",
+          "independent complete game"
+        ],
+        "test": "Independent group learns from rulebook alone, completes game under intended conditions, and records rule questions; reviewer checks meaningful player decisions, no unresolved game-breaking states in tests, and design changes from observed problems.",
+        "safety": "No real-money wagering; avoid copied copyrighted art.",
+        "practice": "Repeat on fresh, small-scale studies, compare evidence against the criteria, correct one problem at a time and preserve successive versions. Move to the complete project after demonstrating the intermediate exercises.",
+        "sources": [
+          "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+          "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+          "https://ocw.mit.edu/courses/cms-608-game-design-spring-2008/pages/assignments/",
+          "https://ocw.mit.edu/courses/cms-608-game-design-spring-2008/pages/image-gallery/"
+        ]
+      },
+      "sprite": {
+        "concept": "boardgame map",
+        "native": 16,
+        "outline": "dark near-black",
+        "lighting": "upper-left"
+      }
+    }
+  ],
+  "parents": {
+    "c-art": null,
+    "c-portrait": "c-art",
+    "c-character": "c-art",
+    "c-illustration": "c-portrait",
+    "c-piano": null,
+    "c-perform": "c-piano",
+    "c-multi": "c-perform",
+    "c-sing": null,
+    "c-live": "c-sing",
+    "c-song": "c-sing",
+    "c-album": "c-song",
+    "c-voices": "c-voice1",
+    "c-acting": "c-voices",
+    "c-writing": null,
+    "c-novel": "c-writing",
+    "c-photo": null,
+    "c-design": null,
+    "c-craft": null,
+    "c-paint": "c-art",
+    "c-sculpt": "c-art",
+    "c-exhibit": "c-illustration",
+    "c-sightread": "c-piano",
+    "c-listen": "c-piano",
+    "c-ensemble": "c-perform",
+    "c-grade8": "c-perform",
+    "c-diploma": "c-grade8",
+    "c-improv": "c-listen",
+    "c-edit": "c-photo",
+    "c-film": "c-edit",
+    "c-sound": "c-song",
+    "c-poem": "c-writing",
+    "c-script": "c-writing",
+    "c-interface": "c-design",
+    "c-voice1": null,
+    "c-print": "c-art",
+    "c-comic": "c-art",
+    "c-editorial": "c-design",
+    "c-arrange": "c-song",
+    "c-perspective": "c-art",
+    "c-ink": "c-art",
+    "c-collage": "c-paint",
+    "c-watercolour": "c-paint",
+    "c-pixel": "c-art",
+    "c-mosaic": "c-collage",
+    "c-anatomy": "c-portrait",
+    "c-choreograph": "c-acting",
+    "c-pantomime": "c-acting",
+    "c-theatre-improv": "c-acting",
+    "c-puppet": "c-pantomime",
+    "c-direct": "c-acting",
+    "c-stage-design": "c-design",
+    "c-memoir": "c-writing",
+    "c-interactive": "c-writing",
+    "c-critical": "c-writing",
+    "c-ekphrasis": "c-poem",
+    "c-copyedit": "c-writing",
+    "c-screenplay": "c-script",
+    "c-exposure": "c-photo",
+    "c-lightportrait": "c-photo",
+    "c-productphoto": "c-photo",
+    "c-stopmotion": "c-edit",
+    "c-2danimation": "c-character",
+    "c-foley": "c-edit",
+    "c-docedit": "c-film",
+    "c-ceramic": "c-craft",
+    "c-weave": "c-craft",
+    "c-embroidery": "c-craft",
+    "c-binding": "c-craft",
+    "c-origami": "c-craft",
+    "c-jewellery": "c-craft",
+    "c-costume": "c-design",
+    "c-lettering": "c-editorial",
+    "c-wayfinding": "c-design",
+    "c-package": "c-design",
+    "c-boardgame": "c-design"
+  },
+  "audit": [
+    {
+      "id": "c-art",
+      "decision": "retain published",
+      "discipline": "Drawing",
+      "reason": "Complete an original observational drawing of a physical still life using proportion, perspective and shading. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": null
+    },
+    {
+      "id": "c-portrait",
+      "decision": "retain published",
+      "discipline": "Drawing",
+      "reason": "Draw a realistic portrait from observation, without tracing or generated image substitution. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-art"
+    },
+    {
+      "id": "c-character",
+      "decision": "retain published",
+      "discipline": "Character design",
+      "reason": "Create an original character design sheet with front, side and back views, consistent proportions and a coherent visual identity. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-art"
+    },
+    {
+      "id": "c-illustration",
+      "decision": "retain published",
+      "discipline": "Illustration",
+      "reason": "Finish a fully original illustration with multiple figures or objects, a coherent environment, deliberate composition and lighting. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-portrait"
+    },
+    {
+      "id": "c-piano",
+      "decision": "retain published",
+      "discipline": "Instrumental performance",
+      "reason": "Learn and perform one complete recognisable piece on piano from start to finish. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": null
+    },
+    {
+      "id": "c-perform",
+      "decision": "retain published",
+      "discipline": "Instrumental performance",
+      "reason": "Perform a prepared set of three contrasting complete pieces on one instrument without restarting, with repertoire at an intermediate level comparable in demand to ABRSM Grades 3–5. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-piano"
+    },
+    {
+      "id": "c-multi",
+      "decision": "retain published",
+      "discipline": "Multi-instrument performance",
+      "reason": "Perform an intermediate-level piece comparable in demand to ABRSM Grade 3 or higher on each of three genuinely distinct instruments. A closely related instrument with identical operating technique does not count twice. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-perform"
+    },
+    {
+      "id": "c-sing",
+      "decision": "retain published",
+      "discipline": "Vocal performance",
+      "reason": "Sing one complete piece with consistent pitch, rhythm and intelligible delivery in a comfortable key. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": null
+    },
+    {
+      "id": "c-live",
+      "decision": "retain published",
+      "discipline": "Performance",
+      "reason": "Perform a complete musical piece or prepared set for a live audience independently of whether it is sung or instrumental. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-sing"
+    },
+    {
+      "id": "c-song",
+      "decision": "retain published",
+      "discipline": "Composition",
+      "reason": "Compose and perform an original complete song or instrumental piece with coherent musical structure and original material. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-sing"
+    },
+    {
+      "id": "c-album",
+      "decision": "retain published",
+      "discipline": "Production",
+      "reason": "Complete and release a coherent original musical release of at least five distinct finished tracks, personally contributing composition or production to each. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-song"
+    },
+    {
+      "id": "c-voices",
+      "decision": "retain published",
+      "discipline": "Voice acting",
+      "reason": "Accurately imitate five distinct character voices through short original lines, without voice conversion or generated speech. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-voice1"
+    },
+    {
+      "id": "c-acting",
+      "decision": "retain published",
+      "discipline": "Acting",
+      "reason": "Perform a complete dramatic monologue or scene of at least three minutes with consistent character, intention and clear delivery. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-voices"
+    },
+    {
+      "id": "c-writing",
+      "decision": "retain published",
+      "discipline": "Fiction",
+      "reason": "Write and finish an original short story of at least 1,000 words with a complete narrative arc. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": null
+    },
+    {
+      "id": "c-novel",
+      "decision": "retain published",
+      "discipline": "Long-form fiction",
+      "reason": "Complete and revise an original novel-length manuscript with a coherent beginning, development and ending (at least 50,000 words). Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-writing"
+    },
+    {
+      "id": "c-photo",
+      "decision": "retain published",
+      "discipline": "Photography",
+      "reason": "Create an original curated photo essay of eight or more distinct photographs documenting one theme, with intentional framing and lighting. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": null
+    },
+    {
+      "id": "c-design",
+      "decision": "retain published",
+      "discipline": "Graphic design",
+      "reason": "Design a coherent original visual identity for a fictional or real project: mark, typography, palette, and three practical applications. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": null
+    },
+    {
+      "id": "c-craft",
+      "decision": "retain published",
+      "discipline": "Making & craft",
+      "reason": "Design and create a finished original handcrafted object with deliberate form, fit and finish, using a documented making process. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": null
+    },
+    {
+      "id": "c-paint",
+      "decision": "retain published",
+      "discipline": "Painting",
+      "reason": "Complete an original painting, traditional or digital, that uses intentional colour mixing, values, light and composition to represent a subject or express an idea. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-art"
+    },
+    {
+      "id": "c-sculpt",
+      "decision": "retain published",
+      "discipline": "Sculpture",
+      "reason": "Create an original sculpture in the round with coherent form from multiple viewpoints and a stable, safe structure. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-art"
+    },
+    {
+      "id": "c-exhibit",
+      "decision": "retain published",
+      "discipline": "Portfolio",
+      "reason": "Curate a coherent series of at least eight original completed artworks exploring a common theme, for a physical or digital exhibition, including an artist statement and a thoughtful order. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-illustration"
+    },
+    {
+      "id": "c-sightread",
+      "decision": "retain published",
+      "discipline": "Sight-reading",
+      "reason": "Perform an unfamiliar music excerpt at a sight-reading level comparable to ABRSM Grade 3 on one instrument after no more than 30 seconds preparation, with stable pulse. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-piano"
+    },
+    {
+      "id": "c-listen",
+      "decision": "retain published",
+      "discipline": "Aural musicianship",
+      "reason": "Listen to three previously unheard monophonic melodies of 4–8 bars at a comfortable tempo and reproduce each independently on an instrument or in standard notation, at at least 90% pitch and rhythmic-event accuracy across all three. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-piano"
+    },
+    {
+      "id": "c-ensemble",
+      "decision": "retain published",
+      "discipline": "Ensemble performance",
+      "reason": "Complete a prepared piece of at least three minutes as a distinct performer in an ensemble of at least two people, following cues, maintaining synchronisation and personally contributing musical material. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-perform"
+    },
+    {
+      "id": "c-grade8",
+      "decision": "retain published",
+      "discipline": "Advanced instrumental or vocal performance",
+      "reason": "Pass ABRSM Grade 8 Music Performance or Practical Music, a preapproved comparable recognised Grade 8 assessment, or perform a complete equivalent Grade 8 programme to the published performance pass standard under independent qualified assessment. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-perform"
+    },
+    {
+      "id": "c-diploma",
+      "decision": "retain published",
+      "discipline": "Diploma-level performance",
+      "reason": "Pass the ARSM Music Performance diploma, an externally recognised equivalent, or independently demonstrate a 30-minute complete diploma-level performance programme assessed to the relevant published pass standard. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-grade8"
+    },
+    {
+      "id": "c-improv",
+      "decision": "retain published",
+      "discipline": "Musical improvisation",
+      "reason": "Improvise a coherent unprepared 2-minute musical performance from an assessor-selected simple progression or rhythmic framework, maintaining metre and developing an original musical motif. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-listen"
+    },
+    {
+      "id": "c-edit",
+      "decision": "retain published",
+      "discipline": "Video editing",
+      "reason": "Edit a complete original 60–180 second video from recorded or lawfully provided source footage, with a clear story or purpose, intentional cuts, intelligible audio and accurate credits. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-photo"
+    },
+    {
+      "id": "c-film",
+      "decision": "retain published",
+      "discipline": "Live-action filmmaking",
+      "reason": "Create a complete original live-action short of 4–12 minutes, personally leading script or documentary treatment, directing shots and editing the finished piece. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-edit"
+    },
+    {
+      "id": "c-sound",
+      "decision": "retain published",
+      "discipline": "Audio production",
+      "reason": "Create an original audio production, 2–5 minutes long, with at least four personally recorded, synthesised or lawfully sourced independently editable sound layers, purposeful arrangement and a balanced final mix. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-song"
+    },
+    {
+      "id": "c-poem",
+      "decision": "retain published",
+      "discipline": "Poetry",
+      "reason": "Complete and revise an original sequence of three poems of different forms, voices or structures, each showing intentional imagery, language and thematic focus. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-writing"
+    },
+    {
+      "id": "c-script",
+      "decision": "retain published",
+      "discipline": "Scriptwriting",
+      "reason": "Write and revise an original dramatic script for a 5–15 minute reading or performance with a complete central conflict, character motivations and performable dialogue. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-writing"
+    },
+    {
+      "id": "c-interface",
+      "decision": "retain published",
+      "discipline": "Interaction design",
+      "reason": "Produce an original clickable prototype for a defined real-world user task, including a complete interaction flow and a second revision informed by at least three informed consenting user trials. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-design"
+    },
+    {
+      "id": "c-voice1",
+      "decision": "retain published",
+      "discipline": "Voice acting",
+      "reason": "Create one distinct sustained original character voice, using three original lines in different emotional contexts, without voice conversion or strain. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": null
+    },
+    {
+      "id": "c-print",
+      "decision": "retain master candidate",
+      "discipline": "Printmaking",
+      "reason": "Design and produce a small edition of at least five consistent original relief prints from one hand-made matrix, with intentional use of positive and negative space. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-art"
+    },
+    {
+      "id": "c-comic",
+      "decision": "retain master candidate",
+      "discipline": "Sequential Art",
+      "reason": "Create an original completed comic of at least eight panels that conveys a clear original narrative without relying on an explanatory caption outside the comic. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-art"
+    },
+    {
+      "id": "c-editorial",
+      "decision": "retain master candidate",
+      "discipline": "Editorial Design",
+      "reason": "Design an original readable multi-page publication with at least eight substantive pages (not blank padding), consistent typography, grid, hierarchy, captions where needed and usable final export. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-design"
+    },
+    {
+      "id": "c-arrange",
+      "decision": "retain master candidate",
+      "discipline": "Arrangement",
+      "reason": "Create and perform or render an original arrangement of a complete original melody for a different instrumentation, retaining its intended musical identity while transforming texture, harmony or rhythm. Retain the calibrated existing outcome and exact verification; original links remain discoverable as relationships.",
+      "parent": "c-song"
+    },
+    {
+      "id": "c-perspective",
+      "decision": "add review candidate",
+      "discipline": "Perspective drawing",
+      "reason": "Introduces perspective drawing as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-art"
+    },
+    {
+      "id": "c-ink",
+      "decision": "add review candidate",
+      "discipline": "Pen and ink",
+      "reason": "Introduces pen and ink as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-art"
+    },
+    {
+      "id": "c-collage",
+      "decision": "add review candidate",
+      "discipline": "Collage",
+      "reason": "Introduces collage as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-paint"
+    },
+    {
+      "id": "c-watercolour",
+      "decision": "add review candidate",
+      "discipline": "Watercolour",
+      "reason": "Introduces watercolour as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-paint"
+    },
+    {
+      "id": "c-pixel",
+      "decision": "add review candidate",
+      "discipline": "Pixel art",
+      "reason": "Introduces pixel art as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-art"
+    },
+    {
+      "id": "c-mosaic",
+      "decision": "add review candidate",
+      "discipline": "Mosaic",
+      "reason": "Introduces mosaic as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-collage"
+    },
+    {
+      "id": "c-anatomy",
+      "decision": "add review candidate",
+      "discipline": "Figure drawing",
+      "reason": "Introduces figure drawing as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-portrait"
+    },
+    {
+      "id": "c-choreograph",
+      "decision": "add review candidate",
+      "discipline": "Choreography",
+      "reason": "Introduces choreography as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-acting"
+    },
+    {
+      "id": "c-pantomime",
+      "decision": "add review candidate",
+      "discipline": "Mime",
+      "reason": "Introduces mime as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-acting"
+    },
+    {
+      "id": "c-theatre-improv",
+      "decision": "add review candidate",
+      "discipline": "Improvised theatre",
+      "reason": "Introduces improvised theatre as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-acting"
+    },
+    {
+      "id": "c-puppet",
+      "decision": "add review candidate",
+      "discipline": "Puppetry",
+      "reason": "Introduces puppetry as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-pantomime"
+    },
+    {
+      "id": "c-direct",
+      "decision": "add review candidate",
+      "discipline": "Theatre directing",
+      "reason": "Introduces theatre directing as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-acting"
+    },
+    {
+      "id": "c-stage-design",
+      "decision": "add review candidate",
+      "discipline": "Scenography",
+      "reason": "Introduces scenography as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-design"
+    },
+    {
+      "id": "c-memoir",
+      "decision": "add review candidate",
+      "discipline": "Creative nonfiction",
+      "reason": "Introduces creative nonfiction as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-writing"
+    },
+    {
+      "id": "c-interactive",
+      "decision": "add review candidate",
+      "discipline": "Interactive fiction",
+      "reason": "Introduces interactive fiction as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-writing"
+    },
+    {
+      "id": "c-critical",
+      "decision": "add review candidate",
+      "discipline": "Arts criticism",
+      "reason": "Introduces arts criticism as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-writing"
+    },
+    {
+      "id": "c-ekphrasis",
+      "decision": "add review candidate",
+      "discipline": "Ekphrastic writing",
+      "reason": "Introduces ekphrastic writing as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-poem"
+    },
+    {
+      "id": "c-copyedit",
+      "decision": "add review candidate",
+      "discipline": "Literary editing",
+      "reason": "Introduces literary editing as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-writing"
+    },
+    {
+      "id": "c-screenplay",
+      "decision": "add review candidate",
+      "discipline": "Screenwriting",
+      "reason": "Introduces screenwriting as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-script"
+    },
+    {
+      "id": "c-exposure",
+      "decision": "add review candidate",
+      "discipline": "Motion photography",
+      "reason": "Introduces motion photography as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-photo"
+    },
+    {
+      "id": "c-lightportrait",
+      "decision": "add review candidate",
+      "discipline": "Portrait lighting",
+      "reason": "Introduces portrait lighting as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-photo"
+    },
+    {
+      "id": "c-productphoto",
+      "decision": "add review candidate",
+      "discipline": "Still-life photography",
+      "reason": "Introduces still-life photography as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-photo"
+    },
+    {
+      "id": "c-stopmotion",
+      "decision": "add review candidate",
+      "discipline": "Stop-motion animation",
+      "reason": "Introduces stop-motion animation as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-edit"
+    },
+    {
+      "id": "c-2danimation",
+      "decision": "add review candidate",
+      "discipline": "Traditional drawn animation",
+      "reason": "Introduces traditional drawn animation as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-character"
+    },
+    {
+      "id": "c-foley",
+      "decision": "add review candidate",
+      "discipline": "Foley performance",
+      "reason": "Introduces foley performance as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-edit"
+    },
+    {
+      "id": "c-docedit",
+      "decision": "add review candidate",
+      "discipline": "Documentary editing",
+      "reason": "Introduces documentary editing as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-film"
+    },
+    {
+      "id": "c-ceramic",
+      "decision": "add review candidate",
+      "discipline": "Ceramics",
+      "reason": "Introduces ceramics as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-craft"
+    },
+    {
+      "id": "c-weave",
+      "decision": "add review candidate",
+      "discipline": "Textile weaving",
+      "reason": "Introduces textile weaving as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-craft"
+    },
+    {
+      "id": "c-embroidery",
+      "decision": "add review candidate",
+      "discipline": "Embroidery",
+      "reason": "Introduces embroidery as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-craft"
+    },
+    {
+      "id": "c-binding",
+      "decision": "add review candidate",
+      "discipline": "Book arts",
+      "reason": "Introduces book arts as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-craft"
+    },
+    {
+      "id": "c-origami",
+      "decision": "add review candidate",
+      "discipline": "Paper folding",
+      "reason": "Introduces paper folding as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-craft"
+    },
+    {
+      "id": "c-jewellery",
+      "decision": "add review candidate",
+      "discipline": "Jewellery design",
+      "reason": "Introduces jewellery design as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-craft"
+    },
+    {
+      "id": "c-costume",
+      "decision": "add review candidate",
+      "discipline": "Costume design",
+      "reason": "Introduces costume design as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-design"
+    },
+    {
+      "id": "c-lettering",
+      "decision": "add review candidate",
+      "discipline": "Lettering",
+      "reason": "Introduces lettering as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-editorial"
+    },
+    {
+      "id": "c-wayfinding",
+      "decision": "add review candidate",
+      "discipline": "Information design",
+      "reason": "Introduces information design as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-design"
+    },
+    {
+      "id": "c-package",
+      "decision": "add review candidate",
+      "discipline": "Packaging design",
+      "reason": "Introduces packaging design as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-design"
+    },
+    {
+      "id": "c-boardgame",
+      "decision": "add review candidate",
+      "discipline": "Tabletop game design",
+      "reason": "Introduces tabletop game design as a concrete outcome with observable pass conditions and process evidence; advancement title is a memorable descriptor rather than a numbered skill level.",
+      "parent": "c-design"
+    }
+  ],
+  "sources": [
+    "https://editors.ca/publications/professional-editorial-standards/structural-editing/",
+    "https://editors.ca/publications/professional-editorial-standards/stylistic-editing/",
+    "https://guides.loc.gov/folklife-creative-writing/autobiography-and-memoir",
+    "https://nationalartsstandards.org/content/visual-arts-introduction",
+    "https://ocw.mit.edu/courses/cms-608-game-design-spring-2008/pages/assignments/",
+    "https://ocw.mit.edu/courses/cms-608-game-design-spring-2008/pages/image-gallery/",
+    "https://www.adobe.com/creativecloud/photography/technique/composition.html",
+    "https://www.adobe.com/uk/creativecloud/photography/basics.html",
+    "https://www.animationmentor.com/blog/timing-the-12-basic-principles-of-animation/",
+    "https://www.animationmentor.com/blog/tutorial-12-principles-of-animation/",
+    "https://www.bfi.org.uk/features/star-wars-george-orwell-why-storyboards-matter",
+    "https://www.designcouncil.org.uk/resources/framework-for-innovation/",
+    "https://www.designcouncil.org.uk/resources/the-double-diamond/",
+    "https://www.metmuseum.org/es/perspectives/long-stitch",
+    "https://www.metmuseum.org/perspectives/asian-textile-sample-book",
+    "https://www.nationalartsstandards.org/content/construct",
+    "https://www.nationalartsstandards.org/content/creating-media-arts",
+    "https://www.nationalartsstandards.org/content/national-core-arts-standards-anchor-standards",
+    "https://www.nationalartsstandards.org/customize-handbook?discipline=Dance%2CMedia+Arts%2CMusic%2CMusic+%28PK-8%29%2CTheatre%2CVisual+Arts&grade_level=6+-+8%2C7th&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting",
+    "https://www.nationalartsstandards.org/customize-handbook?discipline=Media+Arts%2CTheatre%2CVisual+Arts&grade_level=12th%2CHS+Novice%2CHS+Intermediate%2CHS+Proficient%2CHS+Accomplished%2CHS+Advanced&process=Creating%2CPerforming%2FPresenting%2FProducing%2CResponding%2CConnecting",
+    "https://www.nga.gov/educational-resources/lesson-painting-community-portraits",
+    "https://www.nga.gov/educational-resources/process-and-product",
+    "https://www.nga.gov/stories/articles/drawing-scissors-romare-bearden",
+    "https://www.poetryfoundation.org/education/glossary/ekphrasis"
+  ],
+  "reviewNotes": [
+    "Music has 15 retained entries, already the largest skill on the master baseline; this expansion deliberately adds no further musical thresholds, keeping composition and performance intact while increasing the neglected breadth of visual art, stagecraft, writing, photography/film and design.",
+    "All published and master candidate records preserved byte-for-byte; only separate parent relationship map supplied. Earlier generic animated-film requirement remains rejected; traditional drawn animation and physical stop-motion are distinct technique-based, short scene tests and should not be automatically awarded from previous film progress.",
+    "Choreography is distinct from Physical dance execution: the creator must document composition and motif development while collaborators may perform.",
+    "No tier is externally endorsed. I–V are judgment-based UC review difficulty; cost, prestige or audience size do not determine tier. Legendary remains represented by existing externally assessed diploma-level performance. New entries favour reproducible mid-level outcomes, not forced equal tier quotas.",
+    "Sources support the discipline and assessment approach; stated durations/quantities and pass rubrics are proposed UC thresholds, not claims that the source defines them.",
+    "All creative claims require independent assessment; rubric conditions must all pass, unless an explicit score is provided. No automated verification or publication. Lawful original work and consent, including appropriately adapted tools, are mandatory.",
+    "No arbitrary additions for mere time, daily practice or social popularity; no duplicate progression using escalating output size alone."
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "parents": {
+    "k-b2": "k-b1",
+    "k-c1": "k-b2",
+    "k-poly3": "k-b2",
+    "k-poly5": "k-poly3",
+    "k-morse": null,
+    "k-morsespeed": "k-morse",
+    "k-speech": null,
+    "k-public50": "k-speech",
+    "k-debate": "k-persuasion",
+    "k-teach": "k-explain",
+    "k-interview": "k-question-set",
+    "k-negotiate": "k-assert",
+    "k-access": "k-visual-explain",
+    "k-a2": "k-a1",
+    "k-b1": "k-a2",
+    "k-c2": "k-c1",
+    "k-interpret": "k-relay",
+    "k-morse20": "k-morsespeed",
+    "k-improv": "k-speech",
+    "k-facilitate": "k-agenda",
+    "k-explain": "k-email",
+    "k-write": "k-letter",
+    "k-workshop": "k-teach",
+    "k-expert": "k-cross-exam",
+    "k-mediation": "k-negotiate",
+    "k-briefing": "k-summarise",
+    "k-feedback": "k-teach-back",
+    "k-a1": null,
+    "k-translate": "k-b2",
+    "k-localise": "k-translate",
+    "k-consecutive": "k-interpret",
+    "k-relay": "k-b2",
+    "k-register": "k-a2",
+    "k-online-dialogue": "k-b1",
+    "k-story-speech": "k-speech",
+    "k-demo-talk": "k-speech",
+    "k-poster-talk": "k-demo-talk",
+    "k-panel": "k-facilitate",
+    "k-persuasion": "k-speech",
+    "k-cross-exam": "k-debate",
+    "k-summarise": null,
+    "k-reflect": "k-summarise",
+    "k-minutes": "k-summarise",
+    "k-transcript": "k-summarise",
+    "k-question-set": "k-reflect",
+    "k-email": null,
+    "k-letter": "k-email",
+    "k-edit": "k-email",
+    "k-report": "k-edit",
+    "k-brief": "k-report",
+    "k-faq": "k-explain",
+    "k-release-note": "k-report",
+    "k-reference-page": "k-faq",
+    "k-checkback": "k-reflect",
+    "k-handoff": "k-checkback",
+    "k-assert": "k-reflect",
+    "k-deescalate": "k-assert",
+    "k-agenda": "k-question-set",
+    "k-retrospect": "k-facilitate",
+    "k-remote-team": "k-handoff",
+    "k-intercultural": "k-question-set",
+    "k-consensus": "k-negotiate",
+    "k-alt-text": "k-access",
+    "k-chart-desc": "k-alt-text",
+    "k-captions": "k-transcript",
+    "k-audio-desc": "k-captions",
+    "k-accessible-doc": "k-alt-text",
+    "k-easy-read": "k-accessible-doc",
+    "k-communication-board": "k-access",
+    "k-teach-back": "k-teach",
+    "k-analogy": "k-explain",
+    "k-visual-explain": "k-analogy",
+    "k-error-explain": "k-feedback",
+    "k-adaptive-teach": "k-workshop"
+  },
+  "changes": [
+    {
+      "id": "k-debate",
+      "from": "k-speech",
+      "to": "k-persuasion",
+      "reason": "A supported persuasive recommendation introduces evidence, alternatives and counterarguments before structured argument exchange."
+    },
+    {
+      "id": "k-expert",
+      "from": "k-debate",
+      "to": "k-cross-exam",
+      "reason": "Testing opposing claims and defending evidence naturally precedes the expert presentation with multiple unseen counterarguments."
+    },
+    {
+      "id": "k-teach",
+      "from": "k-speech",
+      "to": "k-explain",
+      "reason": "Teaching a skill to independently demonstrated mastery extends clear tested instructions, rather than speech delivery alone."
+    },
+    {
+      "id": "k-feedback",
+      "from": "k-interview",
+      "to": "k-teach-back",
+      "reason": "Actionable learner revisions extend checking understanding and correcting misunderstandings; feedback is not necessarily interview practice."
+    },
+    {
+      "id": "k-error-explain",
+      "from": "k-teach-back",
+      "to": "k-feedback",
+      "reason": "Diagnosing a specific learner misconception and proving transfer extends the existing corrective feedback practice."
+    },
+    {
+      "id": "k-access",
+      "from": "k-teach",
+      "to": "k-visual-explain",
+      "reason": "Accessible multimodal explanation extends visual instructional representation while retaining accurate comprehension."
+    },
+    {
+      "id": "k-audio-desc",
+      "from": "k-chart-desc",
+      "to": "k-captions",
+      "reason": "Both communicate equivalent essential content in timed audiovisual media; audio description is a distinct accessibility modality."
+    },
+    {
+      "id": "k-interpret",
+      "from": "k-b2",
+      "to": "k-relay",
+      "reason": "Clarification and two-way mediation of linguistic misunderstanding introduces a more demanding unfamiliar cross-language mediation task."
+    },
+    {
+      "id": "k-relay",
+      "from": "k-b1",
+      "to": "k-b2",
+      "reason": "B2 provides a direct display anchor for bilingual mediation; no proficiency test is a mandatory prerequisite for the separate simulated relay."
+    },
+    {
+      "id": "k-intercultural",
+      "from": "k-reflect",
+      "to": "k-question-set",
+      "reason": "Respectful inquiry into ambiguous assumptions is a direct technique for intercultural clarification."
+    },
+    {
+      "id": "k-facilitate",
+      "from": "k-interview",
+      "to": "k-agenda",
+      "reason": "Agreeing objectives, roles and a decision rule is a natural starting skill for conducting a meeting."
+    },
+    {
+      "id": "k-remote-team",
+      "from": "k-agenda",
+      "to": "k-handoff",
+      "reason": "Independent handoff and confirmed ownership extend naturally to asynchronous collaboration across availability windows."
+    },
+    {
+      "id": "k-consensus",
+      "from": "k-facilitate",
+      "to": "k-negotiate",
+      "reason": "Comparing competing priorities and feasible terms develops into group allocation decisions with explicit protections and dissent."
+    },
+    {
+      "id": "k-release-note",
+      "from": "k-briefing",
+      "to": "k-report",
+      "reason": "A source-faithful documented change report supports accurate user-focused communication about impact and actions."
+    },
+    {
+      "id": "k-faq",
+      "from": "k-email",
+      "to": "k-explain",
+      "reason": "Tested written instructions for unfamiliar readers provide a more logical basis for answering multiple distinct user questions."
+    },
+    {
+      "id": "k-easy-read",
+      "from": "k-access",
+      "to": "k-accessible-doc",
+      "reason": "Equivalent document information and reader testing provide a foundation for plain-language adaptation retaining all obligations."
+    },
+    {
+      "id": "k-write",
+      "from": "k-explain",
+      "to": "k-letter",
+      "reason": "A formal evidence-backed request for a practicable remedy is a natural step toward a fuller evidence-based initiative proposal."
+    },
+    {
+      "id": "k-briefing",
+      "from": "k-explain",
+      "to": "k-summarise",
+      "reason": "Precisely extracting key information and preserving qualifications from unfamiliar source material extends directly into giving a timed oral briefing."
+    },
+    {
+      "id": "k-negotiate",
+      "from": "k-reflect",
+      "to": "k-assert",
+      "reason": "Clearly stating and respecting boundaries introduces the competing priorities that an assessed negotiation must reconcile."
+    }
+  ]
+}

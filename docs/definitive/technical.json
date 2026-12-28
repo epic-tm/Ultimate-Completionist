@@ -1,0 +1,2979 @@
+{
+  "domain": "technical",
+  "additions": [
+    {
+      "id": "t-terminal",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Command-line interfaces",
+      "title": "Command Performance",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program"
+      ],
+      "icon": "terminal-prompt",
+      "description": "A dependable terminal tool.",
+      "requirement": "Package a useful command-line tool with named arguments, descriptive help, predictable exit statuses and safe handling of malformed input.",
+      "verification": "Independent user installs the tool from its instructions and completes three common tasks; reviewer checks two invalid cases, helpful errors and nonzero failure status.",
+      "counts": true,
+      "sources": [
+        "https://docs.python.org/3/library/argparse.html",
+        "https://packaging.python.org/en/latest/tutorials/packaging-projects/"
+      ],
+      "guide": {
+        "title": "Command Performance — Command-line interfaces",
+        "equipment": [
+          "Computer",
+          "terminal",
+          "sample inputs"
+        ],
+        "entry": "Try accepting one named argument.",
+        "technique": "Separate parsing, task logic and error reporting; document the contract.",
+        "exercises": [
+          "Add help text",
+          "check missing inputs",
+          "package and install in clean environment"
+        ],
+        "mistakes": [
+          "Silent failures",
+          "destructive defaults"
+        ],
+        "milestones": [
+          "Single-command prototype",
+          "clean install",
+          "independent use"
+        ],
+        "test": "Independent user installs the tool from its instructions and completes three common tasks; reviewer checks two invalid cases, helpful errors and nonzero failure status.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-offline",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Offline software",
+      "title": "Out of Service",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-web"
+      ],
+      "icon": "offline-cloud",
+      "description": "Useful even without connectivity.",
+      "requirement": "Build an original web application with a meaningful offline read or edit workflow and a predictable reconnect or refresh strategy.",
+      "verification": "Reviewer first loads the app online, disables connectivity, performs the documented offline workflow, reconnects and verifies data consistency plus an update scenario.",
+      "counts": true,
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+      ],
+      "guide": {
+        "title": "Out of Service — Offline software",
+        "equipment": [
+          "Browser developer tools",
+          "local test server"
+        ],
+        "entry": "Cache a static shell.",
+        "technique": "Distinguish cached resources from user records; design explicit offline and refresh states.",
+        "exercises": [
+          "Simulate cold offline failure",
+          "cache dependencies",
+          "test a version update"
+        ],
+        "mistakes": [
+          "Assuming every first visit is offline-capable",
+          "stale private data"
+        ],
+        "milestones": [
+          "Offline shell",
+          "useful workflow",
+          "repeatable reconnect"
+        ],
+        "test": "Reviewer first loads the app online, disables connectivity, performs the documented offline workflow, reconnects and verifies data consistency plus an update scenario.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-locale",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Internationalization",
+      "title": "Lost in Translation?",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-web"
+      ],
+      "icon": "globe-text",
+      "description": "Software that travels.",
+      "requirement": "Internationalize a real interactive application for two languages and two locale conventions, including plural forms, text direction or expansion, numbers and dates.",
+      "verification": "Reviewer selects both locales and completes the same workflow; checks six fixture cases covering dates, decimal formatting, plurals, long labels and missing translation fallback. Native or competent speaker validates translations.",
+      "counts": true,
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl",
+        "https://www.w3.org/WAI/WCAG22/quickref/"
+      ],
+      "guide": {
+        "title": "Lost in Translation? — Internationalization",
+        "equipment": [
+          "Browser",
+          "translation source",
+          "locale test fixtures"
+        ],
+        "entry": "Move UI strings into messages.",
+        "technique": "Keep message identifiers, locale formatting and content separate from logic.",
+        "exercises": [
+          "Add plural examples",
+          "test long translated labels",
+          "check fallback"
+        ],
+        "mistakes": [
+          "String concatenation",
+          "hard-coded date format"
+        ],
+        "milestones": [
+          "Translation inventory",
+          "two locale implementations",
+          "independent check"
+        ],
+        "test": "Reviewer selects both locales and completes the same workflow; checks six fixture cases covering dates, decimal formatting, plurals, long labels and missing translation fallback. Native or competent speaker validates translations.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-observability",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Observability",
+      "title": "The Breadcrumb Trail",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-test"
+      ],
+      "icon": "log-scroll",
+      "description": "Find what actually failed.",
+      "requirement": "Instrument an original program with structured, privacy-safe diagnostic events and a reproducible procedure to identify the causes of three distinct induced failures.",
+      "verification": "Reviewer chooses three documented fault classes in a disposable copy; operator uses logs to identify each cause, repairs it, and shows logs omit secrets and raw private inputs.",
+      "counts": true,
+      "sources": [
+        "https://docs.python.org/3/library/logging.html",
+        "https://docs.python.org/3/library/unittest.html"
+      ],
+      "guide": {
+        "title": "The Breadcrumb Trail — Observability",
+        "equipment": [
+          "Local program",
+          "test fixtures",
+          "log viewer"
+        ],
+        "entry": "Log a successful and failing task.",
+        "technique": "Distinguish event level, context and identifiers from sensitive data.",
+        "exercises": [
+          "Add correlation IDs",
+          "inject a missing file",
+          "diagnose malformed input"
+        ],
+        "mistakes": [
+          "Logging passwords",
+          "uncorrelated noise"
+        ],
+        "milestones": [
+          "Useful diagnostic event",
+          "fault traces",
+          "three independently chosen failures"
+        ],
+        "test": "Reviewer chooses three documented fault classes in a disposable copy; operator uses logs to identify each cause, repairs it, and shows logs omit secrets and raw private inputs.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-formats",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Interoperability",
+      "title": "Speak in Files",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-program"
+      ],
+      "icon": "paired-documents",
+      "description": "Records that survive a format change.",
+      "requirement": "Implement a documented import/export tool for two open structured formats that preserves meaning across a round trip, including non-ASCII text, missing fields and escaped delimiters.",
+      "verification": "Independent tests compare canonical records after export/import in both directions across six fixed edge fixtures; unsupported instances produce a clear error without silently losing information.",
+      "counts": true,
+      "sources": [
+        "https://datatracker.ietf.org/doc/html/rfc8259",
+        "https://docs.python.org/3/library/csv.html"
+      ],
+      "guide": {
+        "title": "Speak in Files — Interoperability",
+        "equipment": [
+          "Text editor",
+          "CSV and JSON fixtures"
+        ],
+        "entry": "Parse a tiny valid file.",
+        "technique": "Use standard parsers; specify schema and missing-value meaning.",
+        "exercises": [
+          "Round-trip quoted delimiter",
+          "check Unicode",
+          "reject invalid schema"
+        ],
+        "mistakes": [
+          "Splitting CSV on commas",
+          "coercing missing values to zero"
+        ],
+        "milestones": [
+          "Validated parser",
+          "pair of exporters",
+          "fixture comparison"
+        ],
+        "test": "Independent tests compare canonical records after export/import in both directions across six fixed edge fixtures; unsupported instances produce a clear error without silently losing information.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-plugins",
+      "domain": "technical",
+      "skill": "Programming",
+      "discipline": "Software extension",
+      "title": "Socket Set",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-library"
+      ],
+      "icon": "plugin-socket",
+      "description": "Extend the program without rewriting it.",
+      "requirement": "Design an extensible application with a documented plugin interface and two independently implemented extensions, including predictable handling of incompatible versions.",
+      "verification": "Independent reviewer writes or adapts a third extension from the docs alone, verifies both existing extensions remain functional, and tests a rejected incompatible extension.",
+      "counts": true,
+      "sources": [
+        "https://packaging.python.org/en/latest/tutorials/packaging-projects/",
+        "https://www.nasa.gov/reference/systems-engineering-handbook/"
+      ],
+      "guide": {
+        "title": "Socket Set — Software extension",
+        "equipment": [
+          "Local app",
+          "isolated plugin fixtures"
+        ],
+        "entry": "Separate one extension behind an interface.",
+        "technique": "Specify capability, version, discovery and failure contract.",
+        "exercises": [
+          "Write second extension",
+          "document interface",
+          "test rejected versions"
+        ],
+        "mistakes": [
+          "Loading untrusted code",
+          "undocumented interface"
+        ],
+        "milestones": [
+          "Stable extension contract",
+          "two extensions",
+          "independent extension"
+        ],
+        "test": "Independent reviewer writes or adapts a third extension from the docs alone, verifies both existing extensions remain functional, and tests a rejected incompatible extension.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-transaction",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Data integrity",
+      "title": "All or Nothing",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-database"
+      ],
+      "icon": "database-chain",
+      "description": "Protect data when an operation fails.",
+      "requirement": "Implement a multi-record database operation whose invariants survive partial failure and concurrent attempts.",
+      "verification": "Independent reviewer uses synthetic fixtures and two concurrent clients; verifies all-or-nothing rollback on an induced mid-operation failure and invariant preservation in both concurrency outcomes.",
+      "counts": true,
+      "sources": [
+        "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+        "https://www.nasa.gov/reference/systems-engineering-handbook/"
+      ],
+      "guide": {
+        "title": "All or Nothing — Data integrity",
+        "equipment": [
+          "Disposable relational database",
+          "two test clients"
+        ],
+        "entry": "Model transfer of fictional inventory.",
+        "technique": "Identify invariant and transaction boundaries; avoid relying on UI checks.",
+        "exercises": [
+          "Show partial failure without transaction",
+          "add rollback",
+          "run concurrent fixture"
+        ],
+        "mistakes": [
+          "Ignoring isolation",
+          "testing only success"
+        ],
+        "milestones": [
+          "Single transaction",
+          "induced failure",
+          "concurrent test"
+        ],
+        "test": "Independent reviewer uses synthetic fixtures and two concurrent clients; verifies all-or-nothing rollback on an induced mid-operation failure and invariant preservation in both concurrency outcomes.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-networklab",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Network fundamentals",
+      "title": "Local Traffic Only",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-pc"
+      ],
+      "icon": "network-switch",
+      "description": "Know where packets go.",
+      "requirement": "Construct an isolated virtual network with two private subnets, a router and a test service, documenting which paths are intended to work.",
+      "verification": "Reviewer uses only owned test machines: verify working permitted paths, failed disallowed paths and a deliberate address or route fault diagnosed from configuration. No external scan.",
+      "counts": true,
+      "sources": [
+        "https://www.rfc-editor.org/rfc/rfc1918",
+        "https://www.nist.gov/cyberframework"
+      ],
+      "guide": {
+        "title": "Local Traffic Only — Network fundamentals",
+        "equipment": [
+          "Virtual network simulator or offline VMs"
+        ],
+        "entry": "Connect two hosts on one subnet.",
+        "technique": "Use explicit private addressing, routes and intended access rules.",
+        "exercises": [
+          "Add subnet",
+          "verify route",
+          "change one address and restore"
+        ],
+        "mistakes": [
+          "Bridging to public network",
+          "overlapping subnets"
+        ],
+        "milestones": [
+          "Address plan",
+          "router topology",
+          "independent route checks"
+        ],
+        "test": "Reviewer uses only owned test machines: verify working permitted paths, failed disallowed paths and a deliberate address or route fault diagnosed from configuration. No external scan.",
+        "safety": "Only isolated owned lab; no external traffic or access attempts."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-virtual",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Reproducible environments",
+      "title": "World in a Box",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-pc"
+      ],
+      "icon": "vm-box",
+      "description": "Make a clean computing environment reproducible.",
+      "requirement": "Create a documented portable, isolated virtual development environment for a real project with pinned dependencies, safe resource limits and a repeatable rebuild.",
+      "verification": "Reviewer reconstructs the environment on a fresh isolated host and runs the same test workload; verifies no undocumented host dependency and no credentials packaged.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/",
+        "https://packaging.python.org/en/latest/tutorials/packaging-projects/"
+      ],
+      "guide": {
+        "title": "World in a Box — Reproducible environments",
+        "equipment": [
+          "Virtual machine or container runtime",
+          "sample project"
+        ],
+        "entry": "Run one process in isolation.",
+        "technique": "Capture dependency versions, data mounts and limits as reproducible inputs.",
+        "exercises": [
+          "Create build file",
+          "rebuild clean",
+          "reproduce test result"
+        ],
+        "mistakes": [
+          "Mounting private directories",
+          "mutable version tags"
+        ],
+        "milestones": [
+          "Isolated task",
+          "reproducible build",
+          "clean-host run"
+        ],
+        "test": "Reviewer reconstructs the environment on a fresh isolated host and runs the same test workload; verifies no undocumented host dependency and no credentials packaged.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-permissions",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Access control",
+      "title": "Know Your Place",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-security"
+      ],
+      "icon": "keyed-lock",
+      "description": "Enforce least privilege.",
+      "requirement": "Design and verify role-based authorization for a realistic local multi-user service with separate viewer, editor and administrator permissions.",
+      "verification": "Use three synthetic accounts; reviewer tests every role against a predeclared six-action permission matrix, including denied attempts directly against the service. No personal data.",
+      "counts": true,
+      "sources": [
+        "https://www.nist.gov/cyberframework"
+      ],
+      "guide": {
+        "title": "Know Your Place — Access control",
+        "equipment": [
+          "Local application",
+          "three disposable accounts"
+        ],
+        "entry": "List actions and roles.",
+        "technique": "Deny by default and check permission on the service, not just controls.",
+        "exercises": [
+          "Map actions",
+          "test direct service access",
+          "review forbidden requests"
+        ],
+        "mistakes": [
+          "UI-only restrictions",
+          "shared admin credentials"
+        ],
+        "milestones": [
+          "Permission matrix",
+          "three roles",
+          "independent negative tests"
+        ],
+        "test": "Use three synthetic accounts; reviewer tests every role against a predeclared six-action permission matrix, including denied attempts directly against the service. No personal data.",
+        "safety": "Only authorised disposable systems; no real user accounts or secrets."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-incident",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Incident response",
+      "title": "After the Outage",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-security"
+      ],
+      "icon": "shield-log",
+      "description": "Restore a service after a simulated incident.",
+      "requirement": "Conduct a documented tabletop and local recovery exercise for a synthetic service incident, preserving evidence, containing affected test components, restoring clean service and reviewing lessons.",
+      "verification": "Instructor chooses a synthetic outage/data-integrity scenario, records timeline, verifies the restored service and integrity checks, and confirms the written prevention action. No attack or third-party interaction.",
+      "counts": true,
+      "sources": [
+        "https://www.nist.gov/cyberframework",
+        "https://www.nasa.gov/reference/systems-engineering-handbook/"
+      ],
+      "guide": {
+        "title": "After the Outage — Incident response",
+        "equipment": [
+          "Disposable local service",
+          "incident cards",
+          "restore media"
+        ],
+        "entry": "Create contact and action checklist.",
+        "technique": "Distinguish observation, containment, recovery and improvement.",
+        "exercises": [
+          "Run tabletop",
+          "restore snapshot",
+          "verify integrity and timeline"
+        ],
+        "mistakes": [
+          "Destroying evidence",
+          "restoring before scope understood"
+        ],
+        "milestones": [
+          "Tabletop",
+          "recovery exercise",
+          "independent debrief"
+        ],
+        "test": "Instructor chooses a synthetic outage/data-integrity scenario, records timeline, verifies the restored service and integrity checks, and confirms the written prevention action. No attack or third-party interaction.",
+        "safety": "Do not simulate attacks on real services, real networks or other people."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-storage",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Storage management",
+      "title": "Room to Breathe",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-recovery"
+      ],
+      "icon": "storage-drive",
+      "description": "Recover usable disk capacity without data loss.",
+      "requirement": "Diagnose storage exhaustion in a synthetic multi-directory environment, archive or remove only authorised disposable files, and verify recovery without changing protected files.",
+      "verification": "Reviewer supplies a prepared storage fixture with duplicates, logs, needed files and safe discard rules; verify target free space, unchanged protected-file hashes, and archive retrieval.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/",
+        "https://www.nist.gov/cyberframework"
+      ],
+      "guide": {
+        "title": "Room to Breathe — Storage management",
+        "equipment": [
+          "Disposable directory fixture",
+          "storage report",
+          "backup folder"
+        ],
+        "entry": "Measure file and directory sizes.",
+        "technique": "Classify before action; compare checksums and verify archive.",
+        "exercises": [
+          "Find oversized logs",
+          "plan removals",
+          "restore archive copy"
+        ],
+        "mistakes": [
+          "Deleting by extension",
+          "deleting source before validation"
+        ],
+        "milestones": [
+          "Usage map",
+          "approved plan",
+          "integrity verified"
+        ],
+        "test": "Reviewer supplies a prepared storage fixture with duplicates, logs, needed files and safe discard rules; verify target free space, unchanged protected-file hashes, and archive retrieval.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-digital-preservation",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Digital preservation",
+      "title": "Future Proof",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-recovery"
+      ],
+      "icon": "archive-seal",
+      "description": "Records that remain readable tomorrow.",
+      "requirement": "Create a preservation package of a lawful mixed-media collection with open-format copies where appropriate, metadata, checksum manifest and an independent restore/readability procedure.",
+      "verification": "Reviewer verifies all hashes, restores files on a fresh environment, opens every represented format and locates three sampled records through metadata. Original files retained.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/",
+        "https://www.w3.org/TR/PNG/"
+      ],
+      "guide": {
+        "title": "Future Proof — Digital preservation",
+        "equipment": [
+          "Lawful media samples",
+          "checksum tool",
+          "archival folder"
+        ],
+        "entry": "Create one checksum and descriptive entry.",
+        "technique": "Preserve originals, describe representation and check fixity.",
+        "exercises": [
+          "Build inventory",
+          "convert copy to open format",
+          "verify restore"
+        ],
+        "mistakes": [
+          "Replacing original",
+          "undocumented conversion"
+        ],
+        "milestones": [
+          "Manifest",
+          "representation notes",
+          "independent restoration"
+        ],
+        "test": "Reviewer verifies all hashes, restores files on a fresh environment, opens every represented format and locates three sampled records through metadata. Original files retained.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-meter",
+      "domain": "technical",
+      "skill": "Electronics",
+      "discipline": "Electrical measurement",
+      "title": "Reading the Current",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-circuit"
+      ],
+      "icon": "multimeter",
+      "description": "Read a circuit, not just the schematic.",
+      "requirement": "Use a multimeter to predict and measure voltage, resistance and current in two benign educational low-voltage circuits within declared component and meter tolerances.",
+      "verification": "Qualified observer checks correct meter mode, safe connections and circuit state, compares predicted and measured values with declared tolerances, and reviews one diagnosed discrepancy.",
+      "counts": true,
+      "sources": [
+        "https://www.nist.gov/metrology/metrological-traceability",
+        "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty"
+      ],
+      "guide": {
+        "title": "Reading the Current — Electrical measurement",
+        "equipment": [
+          "Educational multimeter",
+          "resistors",
+          "isolated DC supply"
+        ],
+        "entry": "Identify voltage and resistance ranges.",
+        "technique": "Respect measurement insertion and loading; de-energise resistance measurements.",
+        "exercises": [
+          "Predict divider voltage",
+          "compare measured resistance",
+          "verify current safely"
+        ],
+        "mistakes": [
+          "Measuring resistance on live circuit",
+          "current mode across power source"
+        ],
+        "milestones": [
+          "Correct meter setup",
+          "two circuit measurements",
+          "explain discrepancy"
+        ],
+        "test": "Qualified observer checks correct meter mode, safe connections and circuit state, compares predicted and measured values with declared tolerances, and reviews one diagnosed discrepancy.",
+        "safety": "Use an isolated current-limited educational DC supply at safe low voltage, approved components and supervised equipment where required. No mains, high-current batteries or safety-critical applications."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-schematic",
+      "domain": "technical",
+      "skill": "Electronics",
+      "discipline": "Schematic capture",
+      "title": "Follow the Lines",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-circuit"
+      ],
+      "icon": "schematic",
+      "description": "Turn connections into a rigorous diagram.",
+      "requirement": "Produce a complete original schematic for a benign low-voltage electronic device, including component identities, net labels, supply connections and an electrical-rule check.",
+      "verification": "Reviewer cross-checks the actual assembled or simulated circuit against the diagram, confirms every functional connection and that rule-check warnings are resolved or justified.",
+      "counts": true,
+      "sources": [
+        "https://docs.kicad.org/master/en/getting_started_in_kicad/getting_started_in_kicad.html"
+      ],
+      "guide": {
+        "title": "Follow the Lines — Schematic capture",
+        "equipment": [
+          "Schematic editor",
+          "educational reference circuit"
+        ],
+        "entry": "Draw a battery, resistor and LED symbolically.",
+        "technique": "Label nets and reference designators, differentiate schematic symbols and footprints.",
+        "exercises": [
+          "Draw input and output stages",
+          "annotate components",
+          "run rule checks"
+        ],
+        "mistakes": [
+          "Hidden unwired pins",
+          "confusing net labels"
+        ],
+        "milestones": [
+          "Simple schematic",
+          "complete diagram",
+          "independent mapping"
+        ],
+        "test": "Reviewer cross-checks the actual assembled or simulated circuit against the diagram, confirms every functional connection and that rule-check warnings are resolved or justified.",
+        "safety": "Use an isolated current-limited educational DC supply at safe low voltage, approved components and supervised equipment where required. No mains, high-current batteries or safety-critical applications."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-logic",
+      "domain": "technical",
+      "skill": "Electronics",
+      "discipline": "Digital logic",
+      "title": "Yes and No",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-circuit"
+      ],
+      "icon": "logic-gates",
+      "description": "Turn a rule into a circuit.",
+      "requirement": "Realize a benign three-input combinational logic function using physical logic gates or a digital circuit simulator and verify all eight input combinations.",
+      "verification": "Reviewer chooses a truth table for an educational selector or indicator; compare all output rows with the table and review the justified circuit.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/",
+        "https://docs.kicad.org/master/en/getting_started_in_kicad/getting_started_in_kicad.html"
+      ],
+      "guide": {
+        "title": "Yes and No — Digital logic",
+        "equipment": [
+          "Logic simulator or educational gate kit"
+        ],
+        "entry": "Build AND and NOT examples.",
+        "technique": "Derive Boolean expressions and check truth table before assembly.",
+        "exercises": [
+          "Write full truth table",
+          "simplify expression",
+          "test every row"
+        ],
+        "mistakes": [
+          "Floating inputs",
+          "confusing OR and XOR"
+        ],
+        "milestones": [
+          "Two-input gate",
+          "three-input circuit",
+          "exhaustive truth table"
+        ],
+        "test": "Reviewer chooses a truth table for an educational selector or indicator; compare all output rows with the table and review the justified circuit.",
+        "safety": "Use an isolated current-limited educational DC supply at safe low voltage, approved components and supervised equipment where required. No mains, high-current batteries or safety-critical applications."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-counter",
+      "domain": "technical",
+      "skill": "Electronics",
+      "discipline": "Sequential logic",
+      "title": "Memory of a Machine",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-logic"
+      ],
+      "icon": "flipflop",
+      "description": "Build electronics that remember state.",
+      "requirement": "Implement a resettable modulo counter or finite-state indicator in an educational logic simulator or safe circuit, and demonstrate every state transition including reset.",
+      "verification": "Reviewer supplies a fresh sequence of clock and reset events; measured output state matches declared transition table, including rollover and reset from two distinct states.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/",
+        "https://docs.kicad.org/master/en/getting_started_in_kicad/getting_started_in_kicad.html"
+      ],
+      "guide": {
+        "title": "Memory of a Machine — Sequential logic",
+        "equipment": [
+          "Logic simulator or educational low-voltage kit"
+        ],
+        "entry": "Observe a flip-flop state.",
+        "technique": "State transitions depend on current state and input; specify reset.",
+        "exercises": [
+          "Draw state diagram",
+          "build count sequence",
+          "test reset"
+        ],
+        "mistakes": [
+          "Asynchronous transition glitches",
+          "undefined initial state"
+        ],
+        "milestones": [
+          "One bit",
+          "state table",
+          "all transitions verified"
+        ],
+        "test": "Reviewer supplies a fresh sequence of clock and reset events; measured output state matches declared transition table, including rollover and reset from two distinct states.",
+        "safety": "Use an isolated current-limited educational DC supply at safe low voltage, approved components and supervised equipment where required. No mains, high-current batteries or safety-critical applications."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-pwm",
+      "domain": "technical",
+      "skill": "Electronics",
+      "discipline": "Signal control",
+      "title": "Pulse of Light",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-embedded"
+      ],
+      "icon": "pulse-led",
+      "description": "Control average output with pulses.",
+      "requirement": "Build a safe low-voltage LED controller with five commanded brightness levels using pulse-width modulation and measure the corresponding duty cycles.",
+      "verification": "Independent observer compares five commanded settings against scope or simulator measurements within declared timing tolerance; verifies off and full-output behavior.",
+      "counts": true,
+      "sources": [
+        "https://docs.arduino.cc/micropython/micropython-course/course/analog"
+      ],
+      "guide": {
+        "title": "Pulse of Light — Signal control",
+        "equipment": [
+          "Educational controller",
+          "LED with resistor",
+          "simulator or logic analyser"
+        ],
+        "entry": "Observe one blinking waveform.",
+        "technique": "Distinguish frequency and duty cycle; use appropriate current limiting.",
+        "exercises": [
+          "Measure 25 percent duty",
+          "vary five commands",
+          "compare limits"
+        ],
+        "mistakes": [
+          "Changing frequency instead of duty",
+          "unsafe LED current"
+        ],
+        "milestones": [
+          "Blink",
+          "variable duty",
+          "quantified five-level control"
+        ],
+        "test": "Independent observer compares five commanded settings against scope or simulator measurements within declared timing tolerance; verifies off and full-output behavior.",
+        "safety": "Use an isolated current-limited educational DC supply at safe low voltage, approved components and supervised equipment where required. No mains, high-current batteries or safety-critical applications."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-calibrate",
+      "domain": "technical",
+      "skill": "Electronics",
+      "discipline": "Sensor instrumentation",
+      "title": "True to Scale",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-meter"
+      ],
+      "icon": "calibrated-gauge",
+      "description": "Translate readings into dependable measurements.",
+      "requirement": "Calibrate a harmless temperature, light or position sensor against suitable reference measurements across five operating points and verify prediction on a distinct sixth point.",
+      "verification": "Observer checks repeat measurements and reference suitability, calibration curve, residuals and sixth-point error against a predeclared useful tolerance. No false claim of certified traceability.",
+      "counts": true,
+      "sources": [
+        "https://www.nist.gov/metrology/metrological-traceability",
+        "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty",
+        "https://docs.arduino.cc/micropython/micropython-course/course/analog"
+      ],
+      "guide": {
+        "title": "True to Scale — Sensor instrumentation",
+        "equipment": [
+          "Benign sensor",
+          "appropriate reference",
+          "data sheet",
+          "recorder"
+        ],
+        "entry": "Record a sensor reading beside a reference.",
+        "technique": "Use repeat points and reserve an independent check value.",
+        "exercises": [
+          "Sample five levels",
+          "fit calibration",
+          "test withheld level"
+        ],
+        "mistakes": [
+          "Fitting and testing same data",
+          "undocumented units"
+        ],
+        "milestones": [
+          "Repeat readings",
+          "calibration curve",
+          "withheld validation"
+        ],
+        "test": "Observer checks repeat measurements and reference suitability, calibration curve, residuals and sixth-point error against a predeclared useful tolerance. No false claim of certified traceability.",
+        "safety": "Use an isolated current-limited educational DC supply at safe low voltage, approved components and supervised equipment where required. No mains, high-current batteries or safety-critical applications."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-logger",
+      "domain": "technical",
+      "skill": "Electronics",
+      "discipline": "Data acquisition",
+      "title": "Black Box Recorder",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-calibrate"
+      ],
+      "icon": "sensor-recorder",
+      "description": "Log signals cleanly over time.",
+      "requirement": "Build a harmless sensor logger that timestamps, stores and exports measurements for a full hour, with documented sampling interval and handling of missing samples.",
+      "verification": "Reviewer compares controlled events to exported timestamps and values, confirms missing-sample flags during a deliberate benign sensor disconnect and verifies exported records are readable.",
+      "counts": true,
+      "sources": [
+        "https://docs.arduino.cc/micropython/micropython-course/course/analog",
+        "https://docs.python.org/3/library/logging.html"
+      ],
+      "guide": {
+        "title": "Black Box Recorder — Data acquisition",
+        "equipment": [
+          "Low-voltage sensor",
+          "local controller",
+          "clock",
+          "export tool"
+        ],
+        "entry": "Capture one timestamped reading.",
+        "technique": "Separate sampling, storage and error flags; document clock reference.",
+        "exercises": [
+          "Record steady signal",
+          "vary benign input",
+          "disconnect and restore"
+        ],
+        "mistakes": [
+          "Filling gaps with invented data",
+          "losing time basis"
+        ],
+        "milestones": [
+          "Timestamped readings",
+          "missing-sample logic",
+          "hour dataset"
+        ],
+        "test": "Reviewer compares controlled events to exported timestamps and values, confirms missing-sample flags during a deliberate benign sensor disconnect and verifies exported records are readable.",
+        "safety": "Use an isolated current-limited educational DC supply at safe low voltage, approved components and supervised equipment where required. No mains, high-current batteries or safety-critical applications."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-closed-loop",
+      "domain": "technical",
+      "skill": "Electronics",
+      "discipline": "Feedback control",
+      "title": "Steady as She Goes",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-pwm"
+      ],
+      "icon": "feedback-thermo",
+      "description": "Hold a target despite disturbances.",
+      "requirement": "Design a safe closed-loop simulation or educational light regulator that holds a target within a declared tolerance despite two benign input disturbances.",
+      "verification": "Reviewer chooses two permitted disturbance scenarios; measure settling time, bounded overshoot and steady-state error against the predeclared acceptance specification; compare an open-loop baseline.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/",
+        "https://docs.arduino.cc/micropython/micropython-course/course/analog"
+      ],
+      "guide": {
+        "title": "Steady as She Goes — Feedback control",
+        "equipment": [
+          "Simulation or low-voltage LED/light-sensor setup",
+          "plotter"
+        ],
+        "entry": "Plot response to a fixed output.",
+        "technique": "Observe output and adjust based on error; compare disturbance response and stability.",
+        "exercises": [
+          "Model plant",
+          "tune safe feedback",
+          "compare two scenarios"
+        ],
+        "mistakes": [
+          "Unbounded demand",
+          "ignoring sensor delay"
+        ],
+        "milestones": [
+          "Baseline",
+          "stable loop",
+          "measured disturbance response"
+        ],
+        "test": "Reviewer chooses two permitted disturbance scenarios; measure settling time, bounded overshoot and steady-state error against the predeclared acceptance specification; compare an open-loop baseline.",
+        "safety": "Use an isolated current-limited educational DC supply at safe low voltage, approved components and supervised equipment where required. No mains, high-current batteries or safety-critical applications."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-drawings",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "Engineering drawing",
+      "title": "Drawn to Scale",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-cad"
+      ],
+      "icon": "dimension-drawing",
+      "description": "Make a part buildable from a drawing.",
+      "requirement": "Prepare a dimensioned engineering drawing for an original non-load-bearing part with appropriate views, units, material and functional tolerances.",
+      "verification": "Independent maker interprets three specified dimensions and intended mating features without verbal explanation; reviewer verifies drawing matches the source model, no conflicting dimensions.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/",
+        "https://cad.onshape.com/help/Content/Drawing/drawing_dimensions.htm"
+      ],
+      "guide": {
+        "title": "Drawn to Scale — Engineering drawing",
+        "equipment": [
+          "CAD drawing tool",
+          "example inert part",
+          "ruler"
+        ],
+        "entry": "Draw orthogonal views of a simple object.",
+        "technique": "Dimension from meaningful datums, distinguish scale and units.",
+        "exercises": [
+          "Create front and side views",
+          "show hidden feature",
+          "review tolerances"
+        ],
+        "mistakes": [
+          "Overdimensioning",
+          "relying on screen scale"
+        ],
+        "milestones": [
+          "Orthographic sketch",
+          "complete working drawing",
+          "independent interpretation"
+        ],
+        "test": "Independent maker interprets three specified dimensions and intended mating features without verbal explanation; reviewer verifies drawing matches the source model, no conflicting dimensions.",
+        "safety": "Use inert low-load educational materials, guarding and appropriate supervision. Never test a load-bearing or safety-critical structure in service."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-parametric",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "Parametric design",
+      "title": "One Size Fits Many",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-cad"
+      ],
+      "icon": "adjustable-geometry",
+      "description": "A model that adapts to changes.",
+      "requirement": "Create an original parametric model for a useful family of safe non-load-bearing parts with linked dimensions and documented valid parameter ranges.",
+      "verification": "Reviewer chooses three allowable sizing configurations; rebuild each without geometry failure and check functional dimensions, interface compatibility and exported model integrity.",
+      "counts": true,
+      "sources": [
+        "https://cad.onshape.com/help/Content/PartStudio/variable.htm",
+        "https://www.nasa.gov/reference/systems-engineering-handbook/"
+      ],
+      "guide": {
+        "title": "One Size Fits Many — Parametric design",
+        "equipment": [
+          "Parametric CAD program",
+          "dimension plan"
+        ],
+        "entry": "Constrain one sketch with variables.",
+        "technique": "Use explicit dependencies and validate the parameter space.",
+        "exercises": [
+          "Build base sketch",
+          "derive multiple sizes",
+          "check edge configurations"
+        ],
+        "mistakes": [
+          "Circular references",
+          "unexplained fixed dimensions"
+        ],
+        "milestones": [
+          "Constrained sketch",
+          "configurable assembly",
+          "three independent variants"
+        ],
+        "test": "Reviewer chooses three allowable sizing configurations; rebuild each without geometry failure and check functional dimensions, interface compatibility and exported model integrity.",
+        "safety": "Use inert low-load educational materials, guarding and appropriate supervision. Never test a load-bearing or safety-critical structure in service."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-fit",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "Dimensional tolerancing",
+      "title": "Like a Glove",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-drawings"
+      ],
+      "icon": "calipers",
+      "description": "Design for actual variation.",
+      "requirement": "Design a safe low-load mating part pair with stated clearance or interference intention, measure at least five fabricated samples, and demonstrate the intended fit or revise the tolerance model.",
+      "verification": "Independent reviewer checks dimension measurements and resulting five fits against declared tolerances, including measurement resolution and a documented redesign if needed.",
+      "counts": true,
+      "sources": [
+        "https://www.nist.gov/metrology/metrological-traceability",
+        "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty",
+        "https://www.nasa.gov/reference/systems-engineering-handbook/"
+      ],
+      "guide": {
+        "title": "Like a Glove — Dimensional tolerancing",
+        "equipment": [
+          "Calipers",
+          "inert fabricated sample pairs",
+          "drawing"
+        ],
+        "entry": "Measure repeat pieces and compare variation.",
+        "technique": "Choose fit from functional needs and stack tolerances rather than nominal sizes alone.",
+        "exercises": [
+          "Measure five samples",
+          "predict fit",
+          "fabricate low-load pairs"
+        ],
+        "mistakes": [
+          "Assuming nominal sizes exact",
+          "forced fits"
+        ],
+        "milestones": [
+          "Measured variation",
+          "tolerance model",
+          "five fit results"
+        ],
+        "test": "Independent reviewer checks dimension measurements and resulting five fits against declared tolerances, including measurement resolution and a documented redesign if needed.",
+        "safety": "Use inert low-load educational materials, guarding and appropriate supervision. Never test a load-bearing or safety-critical structure in service."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-mechanism-ratio",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "Machine design",
+      "title": "Gear Change",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-mechanism"
+      ],
+      "icon": "meshing-gears",
+      "description": "Design a predictable transmission.",
+      "requirement": "Build a guarded hand-powered demonstration of a useful benign speed or motion conversion, calculate its expected ratio and verify output for three distinct input conditions.",
+      "verification": "Observer measures actual input and output movements for three low-force trials, checks calculated ratio within predeclared tolerance and reviews loss or backlash.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/",
+        "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty"
+      ],
+      "guide": {
+        "title": "Gear Change — Machine design",
+        "equipment": [
+          "Educational gears or linkage",
+          "safe hand drive",
+          "measuring scale"
+        ],
+        "entry": "Compare input and output rotations.",
+        "technique": "Use geometrical ratios and account for backlash.",
+        "exercises": [
+          "Sketch motion path",
+          "calculate ratio",
+          "measure three trials"
+        ],
+        "mistakes": [
+          "Ignoring direction reversal",
+          "exposed pinch points"
+        ],
+        "milestones": [
+          "Ratio derivation",
+          "working model",
+          "verified repeatability"
+        ],
+        "test": "Observer measures actual input and output movements for three low-force trials, checks calculated ratio within predeclared tolerance and reviews loss or backlash.",
+        "safety": "Use inert low-load educational materials, guarding and appropriate supervision. Never test a load-bearing or safety-critical structure in service."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-materials",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "Materials testing",
+      "title": "A Matter of Strength",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-cad"
+      ],
+      "icon": "material-samples",
+      "description": "Choose material by evidence.",
+      "requirement": "Compare three benign model materials for a non-safety-critical design using measured mass, controlled deflection under small supervised loads and a justified selection.",
+      "verification": "Reviewer verifies comparable specimen geometry or documented normalization, repeated low-load measurements, material trade-off and no destructive overload.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/",
+        "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty"
+      ],
+      "guide": {
+        "title": "A Matter of Strength — Materials testing",
+        "equipment": [
+          "Inert material samples",
+          "ruler",
+          "scale",
+          "small safe loads"
+        ],
+        "entry": "Measure specimen dimensions and mass.",
+        "technique": "Control geometry and test conditions to compare like with like.",
+        "exercises": [
+          "Choose three specimens",
+          "apply low safe load",
+          "plot deflection"
+        ],
+        "mistakes": [
+          "Comparing different dimensions without accounting for them",
+          "extrapolating beyond range"
+        ],
+        "milestones": [
+          "Comparable specimens",
+          "repeat data",
+          "justified selection"
+        ],
+        "test": "Reviewer verifies comparable specimen geometry or documented normalization, repeated low-load measurements, material trade-off and no destructive overload.",
+        "safety": "Use inert low-load educational materials, guarding and appropriate supervision. Never test a load-bearing or safety-critical structure in service."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-enclosure",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "Design for manufacture",
+      "title": "Case Closed",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-fabricate"
+      ],
+      "icon": "enclosure-box",
+      "description": "Protect and assemble a real device.",
+      "requirement": "Design and fabricate a removable, non-safety-critical enclosure for a benign low-voltage prototype with access to controls, ventilation as needed and reversible assembly.",
+      "verification": "Reviewer checks measured interface fit, operation, cable routing and repeated access/closure three times; confirms no exposed sharp edges and no blocked required ports.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/",
+        "https://cad.onshape.com/help/Content/Drawing/drawing_dimensions.htm"
+      ],
+      "guide": {
+        "title": "Case Closed — Design for manufacture",
+        "equipment": [
+          "Original CAD",
+          "approved fabrication method",
+          "prototype"
+        ],
+        "entry": "Measure component envelope.",
+        "technique": "Separate fit, assembly sequence and maintenance access.",
+        "exercises": [
+          "Design mounting clearance",
+          "prototype lid",
+          "revise assembly"
+        ],
+        "mistakes": [
+          "Ignoring cable bend space",
+          "inaccessible fasteners"
+        ],
+        "milestones": [
+          "Measured envelope",
+          "prototype",
+          "independent assembly test"
+        ],
+        "test": "Reviewer checks measured interface fit, operation, cable routing and repeated access/closure three times; confirms no exposed sharp edges and no blocked required ports.",
+        "safety": "Use inert low-load educational materials, guarding and appropriate supervision. Never test a load-bearing or safety-critical structure in service."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-jig",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "Production tooling",
+      "title": "Repeat After Me",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-fit"
+      ],
+      "icon": "alignment-jig",
+      "description": "Use a fixture to make work consistent.",
+      "requirement": "Design and build a safe hand-operation alignment fixture for a benign craft or assembly task that improves repeatability across ten test pieces compared with the unaided method.",
+      "verification": "Independent observer uses both methods with comparable inputs; compare dispersion of a chosen measured alignment or position and verify no new safety issue.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/",
+        "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty"
+      ],
+      "guide": {
+        "title": "Repeat After Me — Production tooling",
+        "equipment": [
+          "Inert materials",
+          "hand fixture",
+          "measuring tool"
+        ],
+        "entry": "Measure unaided positional variation.",
+        "technique": "Constrain the workpiece without overconstraint; predefine metric.",
+        "exercises": [
+          "Sketch stops",
+          "trial five",
+          "compare ten pieces"
+        ],
+        "mistakes": [
+          "Changing metric after testing",
+          "unsafe clamping"
+        ],
+        "milestones": [
+          "Baseline",
+          "fixture",
+          "controlled comparison"
+        ],
+        "test": "Independent observer uses both methods with comparable inputs; compare dispersion of a chosen measured alignment or position and verify no new safety issue.",
+        "safety": "Use inert low-load educational materials, guarding and appropriate supervision. Never test a load-bearing or safety-critical structure in service."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-tradeoff",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "Systems engineering",
+      "title": "Choose Your Build",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-cad"
+      ],
+      "icon": "scale-blueprint",
+      "description": "Make a justified engineering choice.",
+      "requirement": "Produce and validate a concept trade study for a genuine benign design need comparing at least three feasible alternatives against stakeholder requirements, measured or sourced cost and performance, and sensitivity of the decision.",
+      "verification": "Independent reviewer checks requirement traceability, evidence for scoring, declared weights before scoring, two sensitivity scenarios and a documented prototype or simulation check of the selected concept.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/"
+      ],
+      "guide": {
+        "title": "Choose Your Build — Systems engineering",
+        "equipment": [
+          "Design brief",
+          "measurement sheet",
+          "prototype or simulator"
+        ],
+        "entry": "Write measurable stakeholder requirements.",
+        "technique": "Separate pass/fail constraints from weighted preferences.",
+        "exercises": [
+          "Generate three alternatives",
+          "score and vary weights",
+          "verify selected concept"
+        ],
+        "mistakes": [
+          "Choosing weights after result",
+          "confusing assumption with observation"
+        ],
+        "milestones": [
+          "Requirements",
+          "trade matrix",
+          "sensitivity and validation"
+        ],
+        "test": "Independent reviewer checks requirement traceability, evidence for scoring, declared weights before scoring, two sensitivity scenarios and a documented prototype or simulation check of the selected concept.",
+        "safety": "Use inert low-load educational materials, guarding and appropriate supervision. Never test a load-bearing or safety-critical structure in service."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-validation",
+      "domain": "technical",
+      "skill": "Engineering",
+      "discipline": "Systems validation",
+      "title": "Will It Work?",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-tradeoff"
+      ],
+      "icon": "checklist-assembly",
+      "description": "Prove a design does what it should.",
+      "requirement": "Deliver a benign integrated prototype with at least six independently testable functional requirements and execute a documented verification and user-validation plan.",
+      "verification": "Independent reviewer checks the requirement-to-test matrix, observed results including one boundary case, a user task and evidence of correction and retest for a real defect or specified induced fault.",
+      "counts": true,
+      "sources": [
+        "https://www.nasa.gov/reference/systems-engineering-handbook/",
+        "https://docs.python.org/3/library/unittest.html"
+      ],
+      "guide": {
+        "title": "Will It Work? — Systems validation",
+        "equipment": [
+          "Benign prototype",
+          "test matrix",
+          "independent reviewer"
+        ],
+        "entry": "Turn a requirement into an observable test.",
+        "technique": "Distinguish meeting specified requirements from suitability for intended use.",
+        "exercises": [
+          "Write acceptance tests",
+          "record baseline failures",
+          "retest a correction"
+        ],
+        "mistakes": [
+          "Changing acceptance criteria post hoc",
+          "testing only ideal cases"
+        ],
+        "milestones": [
+          "Traceable matrix",
+          "boundary tests",
+          "user validation"
+        ],
+        "test": "Independent reviewer checks the requirement-to-test matrix, observed results including one boundary case, a user task and evidence of correction and retest for a real defect or specified induced fault.",
+        "safety": "Use inert low-load educational materials, guarding and appropriate supervision. Never test a load-bearing or safety-critical structure in service."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-etl",
+      "domain": "technical",
+      "skill": "Data & Analysis",
+      "discipline": "Data engineering",
+      "title": "From Mine to Mill",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-data"
+      ],
+      "icon": "data-pipeline",
+      "description": "Make messy records reliably usable.",
+      "requirement": "Develop a repeatable data pipeline combining two lawful non-sensitive input sources, validating schema, handling duplicate/missing records and producing reconciled output.",
+      "verification": "Reviewer supplies a fresh fixture with one changed field, repeated records and invalid data; pipeline quarantines invalid rows, reports counts and produces identical canonical output on unchanged reruns.",
+      "counts": true,
+      "sources": [
+        "https://docs.python.org/3/library/csv.html",
+        "https://datatracker.ietf.org/doc/html/rfc8259",
+        "https://www.nasa.gov/reference/systems-engineering-handbook/"
+      ],
+      "guide": {
+        "title": "From Mine to Mill — Data engineering",
+        "equipment": [
+          "Synthetic data files",
+          "local scripting environment"
+        ],
+        "entry": "Load one file into a typed schema.",
+        "technique": "Distinguish raw, validated and output stages; track rejected records.",
+        "exercises": [
+          "Merge inputs",
+          "add schema validation",
+          "rerun with changed fixture"
+        ],
+        "mistakes": [
+          "Silent dropped rows",
+          "duplicate appends"
+        ],
+        "milestones": [
+          "Schema",
+          "reconciled pipeline",
+          "independent edge fixtures"
+        ],
+        "test": "Reviewer supplies a fresh fixture with one changed field, repeated records and invalid data; pipeline quarantines invalid rows, reports counts and produces identical canonical output on unchanged reruns.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-dashboard",
+      "domain": "technical",
+      "skill": "Data & Analysis",
+      "discipline": "Data visualization",
+      "title": "Window into Numbers",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-data"
+      ],
+      "icon": "dashboard-meter",
+      "description": "Make data answer a question.",
+      "requirement": "Build an interactive dashboard for a genuine non-sensitive dataset that supports at least three distinct reader questions with accurate filtering, units and clear accessible summaries.",
+      "verification": "Two independent readers complete the three prewritten information tasks; sampled values match source calculations under filters; review scales, keyboard operation and non-color-only encodings.",
+      "counts": true,
+      "sources": [
+        "https://www.itl.nist.gov/div898/handbook/",
+        "https://www.w3.org/WAI/WCAG22/quickref/"
+      ],
+      "guide": {
+        "title": "Window into Numbers — Data visualization",
+        "equipment": [
+          "Lawful dataset",
+          "charting tool",
+          "task prompts"
+        ],
+        "entry": "Create a chart with labeled units.",
+        "technique": "Match visual encoding to question, keep denominator and filter visible.",
+        "exercises": [
+          "Build three views",
+          "compare filter totals",
+          "test reader tasks"
+        ],
+        "mistakes": [
+          "Truncated misleading scales",
+          "hidden active filters"
+        ],
+        "milestones": [
+          "Accurate chart",
+          "useful filters",
+          "independent reader tests"
+        ],
+        "test": "Two independent readers complete the three prewritten information tasks; sampled values match source calculations under filters; review scales, keyboard operation and non-color-only encodings.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-experiment",
+      "domain": "technical",
+      "skill": "Data & Analysis",
+      "discipline": "Experimental analysis",
+      "title": "Control the Variables",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-data"
+      ],
+      "icon": "paired-flasks",
+      "description": "Separate a result from chance and confounding.",
+      "requirement": "Analyze an original benign randomized comparison or a suitable public randomized trial with predeclared hypothesis, effect measure, uncertainty interval and limitations.",
+      "verification": "Reviewer verifies group allocation or source, calculation from accessible records, effect interval, assumptions and whether the conclusion follows even if effect is absent.",
+      "counts": true,
+      "sources": [
+        "https://www.itl.nist.gov/div898/handbook/",
+        "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty"
+      ],
+      "guide": {
+        "title": "Control the Variables — Experimental analysis",
+        "equipment": [
+          "Benign trial or lawful public data",
+          "analysis tool"
+        ],
+        "entry": "Compare two small groups descriptively.",
+        "technique": "Predefine effect and design; quantify uncertainty rather than p-value alone.",
+        "exercises": [
+          "Write analysis plan",
+          "check group balance",
+          "calculate interval"
+        ],
+        "mistakes": [
+          "Post-hoc outcome choice",
+          "confusing significance with importance"
+        ],
+        "milestones": [
+          "Design",
+          "reproducible effect estimate",
+          "independent review"
+        ],
+        "test": "Reviewer verifies group allocation or source, calculation from accessible records, effect interval, assumptions and whether the conclusion follows even if effect is absent.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-forecast",
+      "domain": "technical",
+      "skill": "Data & Analysis",
+      "discipline": "Forecasting",
+      "title": "Tomorrow Is Another Data Point",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-data"
+      ],
+      "icon": "forecast-chart",
+      "description": "Predict new observations, not the past.",
+      "requirement": "Create and evaluate an original time-series forecast of a lawful non-sensitive series against a simple baseline using chronological holdout and at least two rolling-origin assessments.",
+      "verification": "Reviewer verifies time ordering, baseline and metrics on the same horizons, no future-data leakage, final holdout untouched during tuning, and clear limitations regardless of performance.",
+      "counts": true,
+      "sources": [
+        "https://www.itl.nist.gov/div898/handbook/",
+        "https://scikit-learn.org/stable/modules/cross_validation.html"
+      ],
+      "guide": {
+        "title": "Tomorrow Is Another Data Point — Forecasting",
+        "equipment": [
+          "Time series dataset",
+          "analysis environment"
+        ],
+        "entry": "Plot series and one-step naive predictions.",
+        "technique": "Avoid random splits for temporal dependence; define forecast origin and horizon.",
+        "exercises": [
+          "Build naive baseline",
+          "compare second model",
+          "evaluate rolling origins"
+        ],
+        "mistakes": [
+          "Using later records during training",
+          "cherry-picking metrics"
+        ],
+        "milestones": [
+          "Baseline",
+          "rolling validation",
+          "final held-out comparison"
+        ],
+        "test": "Reviewer verifies time ordering, baseline and metrics on the same horizons, no future-data leakage, final holdout untouched during tuning, and clear limitations regardless of performance.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-cluster",
+      "domain": "technical",
+      "skill": "Data & Analysis",
+      "discipline": "Unsupervised learning",
+      "title": "Birds of a Feather",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-model"
+      ],
+      "icon": "cluster-dots",
+      "description": "Find groups without forcing labels.",
+      "requirement": "Perform an original clustering analysis of benign non-sensitive data with two justified feature or algorithm configurations and assess stability, quality and interpretability without treating clusters as ground truth.",
+      "verification": "Reviewer reruns preprocessing and clustering, verifies a documented metric and one resample or perturbation stability check, and examines whether the interpretation is supported and appropriately qualified.",
+      "counts": true,
+      "sources": [
+        "https://scikit-learn.org/stable/modules/cross_validation.html",
+        "https://scikit-learn.org/stable/modules/clustering.html"
+      ],
+      "guide": {
+        "title": "Birds of a Feather — Unsupervised learning",
+        "equipment": [
+          "Lawful non-sensitive dataset",
+          "analysis tool"
+        ],
+        "entry": "Plot a small unlabeled feature set.",
+        "technique": "Scale features when appropriate and compare alternatives; metric is not human truth.",
+        "exercises": [
+          "Cluster three choices",
+          "test perturbation",
+          "inspect examples"
+        ],
+        "mistakes": [
+          "Forcing social categories",
+          "optimizing only one score"
+        ],
+        "milestones": [
+          "Reproducible model",
+          "stability check",
+          "qualified explanation"
+        ],
+        "test": "Reviewer reruns preprocessing and clustering, verifies a documented metric and one resample or perturbation stability check, and examines whether the interpretation is supported and appropriately qualified.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-uncertainty",
+      "domain": "technical",
+      "skill": "Data & Analysis",
+      "discipline": "Uncertainty analysis",
+      "title": "Margin for Error",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-data"
+      ],
+      "icon": "error-bars",
+      "description": "Quantify what the numbers cannot guarantee.",
+      "requirement": "Construct an uncertainty budget for a benign measured or calculated quantity from repeated measurements and defensible component uncertainties, and verify sensitivity to two assumptions.",
+      "verification": "Reviewer checks units, input distributions or standard uncertainties, propagation method, repeated data and stated interval interpretation against independent calculations.",
+      "counts": true,
+      "sources": [
+        "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty",
+        "https://www.nist.gov/metrology/metrological-traceability"
+      ],
+      "guide": {
+        "title": "Margin for Error — Uncertainty analysis",
+        "equipment": [
+          "Repeated benign measurement data",
+          "spreadsheet or code"
+        ],
+        "entry": "Calculate repeat-measurement spread.",
+        "technique": "Separate variability, bias and resolution; state assumptions about dependence.",
+        "exercises": [
+          "Estimate components",
+          "propagate",
+          "vary two assumptions"
+        ],
+        "mistakes": [
+          "Reporting too many significant figures",
+          "pretending interval guarantees certainty"
+        ],
+        "milestones": [
+          "Component table",
+          "propagated estimate",
+          "independent review"
+        ],
+        "test": "Reviewer checks units, input distributions or standard uncertainties, propagation method, repeated data and stated interval interpretation against independent calculations.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-audit-data",
+      "domain": "technical",
+      "skill": "Data & Analysis",
+      "discipline": "Model audit",
+      "title": "The Looking Glass",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "t-model"
+      ],
+      "icon": "magnifier-chart",
+      "description": "Find where a model fails.",
+      "requirement": "Audit a lawful non-sensitive predictive model for data leakage and performance differences across at least three relevant task conditions, document failure cases and compare an attempted correction on separate data.",
+      "verification": "Independent reviewer checks split isolation, baseline and per-condition metrics with sample counts, examines five error cases and verifies correction evaluation did not reuse tuning data. Do not model sensitive personal traits.",
+      "counts": true,
+      "sources": [
+        "https://scikit-learn.org/stable/modules/cross_validation.html",
+        "https://www.nasa.gov/reference/systems-engineering-handbook/"
+      ],
+      "guide": {
+        "title": "The Looking Glass — Model audit",
+        "equipment": [
+          "Benign model and public or synthetic test data",
+          "audit sheet"
+        ],
+        "entry": "Build confusion table or residual plot.",
+        "technique": "Assess failure categories and holdout separation; report weak or uncertain findings honestly.",
+        "exercises": [
+          "Check leakage",
+          "score task conditions",
+          "audit five errors"
+        ],
+        "mistakes": [
+          "Ranking people from sensitive traits",
+          "hiding small sample sizes"
+        ],
+        "milestones": [
+          "Baseline audit",
+          "error analysis",
+          "independent retest"
+        ],
+        "test": "Independent reviewer checks split isolation, baseline and per-condition metrics with sample counts, examines five error cases and verifies correction evaluation did not reuse tuning data. Do not model sensitive personal traits.",
+        "safety": "Use only your own code, licensed test assets and synthetic data; never submit secrets or personal records."
+      },
+      "origin": [
+        "definitive-remake-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "standard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    }
+  ],
+  "parents": {
+    "t-program": null,
+    "t-web": "t-program",
+    "t-languages": "t-program",
+    "t-app": "t-web",
+    "t-open": "t-program",
+    "t-systems": "t-program",
+    "t-pc": null,
+    "t-repair": "t-pc",
+    "t-circuit": null,
+    "t-embedded": "t-circuit",
+    "t-pcb": "t-embedded",
+    "t-cad": null,
+    "t-mechanism": "t-cad",
+    "t-robot": "t-embedded",
+    "t-data": "t-program",
+    "t-model": "t-data",
+    "t-security": "t-systems",
+    "t-automate": "t-program",
+    "t-api": "t-program",
+    "t-database": "t-program",
+    "t-accessible": "t-web",
+    "t-recovery": null,
+    "t-release": "t-program",
+    "t-library": "t-program",
+    "t-sim": "t-program",
+    "t-solder": null,
+    "t-fabricate": "t-cad",
+    "t-benchmark": "t-program",
+    "t-maintainer": "t-app",
+    "t-version": "t-program",
+    "t-test": "t-program",
+    "t-gis": "t-data",
+    "t-spreadsheet": "t-data",
+    "t-terminal": "t-program",
+    "t-offline": "t-web",
+    "t-locale": "t-web",
+    "t-observability": "t-test",
+    "t-formats": "t-program",
+    "t-plugins": "t-library",
+    "t-transaction": "t-database",
+    "t-networklab": "t-pc",
+    "t-virtual": "t-pc",
+    "t-permissions": "t-security",
+    "t-incident": "t-security",
+    "t-storage": "t-recovery",
+    "t-digital-preservation": "t-recovery",
+    "t-meter": "t-circuit",
+    "t-schematic": "t-circuit",
+    "t-logic": "t-circuit",
+    "t-counter": "t-logic",
+    "t-pwm": "t-embedded",
+    "t-calibrate": "t-meter",
+    "t-logger": "t-calibrate",
+    "t-closed-loop": "t-pwm",
+    "t-drawings": "t-cad",
+    "t-parametric": "t-cad",
+    "t-fit": "t-drawings",
+    "t-mechanism-ratio": "t-mechanism",
+    "t-materials": "t-cad",
+    "t-enclosure": "t-fabricate",
+    "t-jig": "t-fit",
+    "t-tradeoff": "t-cad",
+    "t-validation": "t-tradeoff",
+    "t-etl": "t-data",
+    "t-dashboard": "t-data",
+    "t-experiment": "t-data",
+    "t-forecast": "t-data",
+    "t-cluster": "t-model",
+    "t-uncertainty": "t-data",
+    "t-audit-data": "t-model"
+  },
+  "audit": [
+    {
+      "id": "t-program",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": null,
+      "originalLinks": []
+    },
+    {
+      "id": "t-web",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program"
+      ]
+    },
+    {
+      "id": "t-languages",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program"
+      ]
+    },
+    {
+      "id": "t-app",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-web",
+      "originalLinks": [
+        "t-web",
+        "t-program"
+      ]
+    },
+    {
+      "id": "t-open",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program"
+      ]
+    },
+    {
+      "id": "t-systems",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program"
+      ]
+    },
+    {
+      "id": "t-pc",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": null,
+      "originalLinks": []
+    },
+    {
+      "id": "t-repair",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-pc",
+      "originalLinks": [
+        "t-pc"
+      ]
+    },
+    {
+      "id": "t-circuit",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": null,
+      "originalLinks": []
+    },
+    {
+      "id": "t-embedded",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-circuit",
+      "originalLinks": [
+        "t-circuit",
+        "t-program"
+      ]
+    },
+    {
+      "id": "t-pcb",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-embedded",
+      "originalLinks": [
+        "t-embedded"
+      ]
+    },
+    {
+      "id": "t-cad",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": null,
+      "originalLinks": []
+    },
+    {
+      "id": "t-mechanism",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-cad",
+      "originalLinks": [
+        "t-cad"
+      ]
+    },
+    {
+      "id": "t-robot",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-embedded",
+      "originalLinks": [
+        "t-embedded",
+        "t-mechanism"
+      ]
+    },
+    {
+      "id": "t-data",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program"
+      ]
+    },
+    {
+      "id": "t-model",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-data",
+      "originalLinks": [
+        "t-data"
+      ]
+    },
+    {
+      "id": "t-security",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-systems",
+      "originalLinks": [
+        "t-systems"
+      ]
+    },
+    {
+      "id": "t-automate",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program"
+      ]
+    },
+    {
+      "id": "t-api",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program",
+        "t-database"
+      ]
+    },
+    {
+      "id": "t-database",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program"
+      ]
+    },
+    {
+      "id": "t-accessible",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-web",
+      "originalLinks": [
+        "t-web"
+      ]
+    },
+    {
+      "id": "t-recovery",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": null,
+      "originalLinks": []
+    },
+    {
+      "id": "t-release",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program"
+      ]
+    },
+    {
+      "id": "t-library",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program",
+        "t-release"
+      ]
+    },
+    {
+      "id": "t-sim",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program",
+        "t-data"
+      ]
+    },
+    {
+      "id": "t-solder",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": null,
+      "originalLinks": []
+    },
+    {
+      "id": "t-fabricate",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-cad",
+      "originalLinks": [
+        "t-cad"
+      ]
+    },
+    {
+      "id": "t-benchmark",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program",
+        "t-data"
+      ]
+    },
+    {
+      "id": "t-maintainer",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-app",
+      "originalLinks": [
+        "t-app",
+        "t-release",
+        "t-recovery",
+        "t-library"
+      ]
+    },
+    {
+      "id": "t-version",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program"
+      ]
+    },
+    {
+      "id": "t-test",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-program",
+      "originalLinks": [
+        "t-program",
+        "t-version"
+      ]
+    },
+    {
+      "id": "t-gis",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-data",
+      "originalLinks": [
+        "i-watersheds",
+        "t-data"
+      ]
+    },
+    {
+      "id": "t-spreadsheet",
+      "decision": "retain",
+      "reason": "Preserve identical published or prior review definition and evidence; independently verifiable distinct capability. Parent selected as logical relationship, not required completion.",
+      "primaryParent": "t-data",
+      "originalLinks": [
+        "t-data"
+      ]
+    },
+    {
+      "id": "t-terminal",
+      "decision": "propose",
+      "reason": "A dependable terminal tool.",
+      "primaryParent": "t-program",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-offline",
+      "decision": "propose",
+      "reason": "Useful even without connectivity.",
+      "primaryParent": "t-web",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-locale",
+      "decision": "propose",
+      "reason": "Software that travels.",
+      "primaryParent": "t-web",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-observability",
+      "decision": "propose",
+      "reason": "Find what actually failed.",
+      "primaryParent": "t-test",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-formats",
+      "decision": "propose",
+      "reason": "Records that survive a format change.",
+      "primaryParent": "t-program",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-plugins",
+      "decision": "propose",
+      "reason": "Extend the program without rewriting it.",
+      "primaryParent": "t-library",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-transaction",
+      "decision": "propose",
+      "reason": "Protect data when an operation fails.",
+      "primaryParent": "t-database",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-networklab",
+      "decision": "propose",
+      "reason": "Know where packets go.",
+      "primaryParent": "t-pc",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-virtual",
+      "decision": "propose",
+      "reason": "Make a clean computing environment reproducible.",
+      "primaryParent": "t-pc",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-permissions",
+      "decision": "propose",
+      "reason": "Enforce least privilege.",
+      "primaryParent": "t-security",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-incident",
+      "decision": "propose",
+      "reason": "Restore a service after a simulated incident.",
+      "primaryParent": "t-security",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-storage",
+      "decision": "propose",
+      "reason": "Recover usable disk capacity without data loss.",
+      "primaryParent": "t-recovery",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-digital-preservation",
+      "decision": "propose",
+      "reason": "Records that remain readable tomorrow.",
+      "primaryParent": "t-recovery",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-meter",
+      "decision": "propose",
+      "reason": "Read a circuit, not just the schematic.",
+      "primaryParent": "t-circuit",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-schematic",
+      "decision": "propose",
+      "reason": "Turn connections into a rigorous diagram.",
+      "primaryParent": "t-circuit",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-logic",
+      "decision": "propose",
+      "reason": "Turn a rule into a circuit.",
+      "primaryParent": "t-circuit",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-counter",
+      "decision": "propose",
+      "reason": "Build electronics that remember state.",
+      "primaryParent": "t-logic",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-pwm",
+      "decision": "propose",
+      "reason": "Control average output with pulses.",
+      "primaryParent": "t-embedded",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-calibrate",
+      "decision": "propose",
+      "reason": "Translate readings into dependable measurements.",
+      "primaryParent": "t-meter",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-logger",
+      "decision": "propose",
+      "reason": "Log signals cleanly over time.",
+      "primaryParent": "t-calibrate",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-closed-loop",
+      "decision": "propose",
+      "reason": "Hold a target despite disturbances.",
+      "primaryParent": "t-pwm",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-drawings",
+      "decision": "propose",
+      "reason": "Make a part buildable from a drawing.",
+      "primaryParent": "t-cad",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-parametric",
+      "decision": "propose",
+      "reason": "A model that adapts to changes.",
+      "primaryParent": "t-cad",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-fit",
+      "decision": "propose",
+      "reason": "Design for actual variation.",
+      "primaryParent": "t-drawings",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-mechanism-ratio",
+      "decision": "propose",
+      "reason": "Design a predictable transmission.",
+      "primaryParent": "t-mechanism",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-materials",
+      "decision": "propose",
+      "reason": "Choose material by evidence.",
+      "primaryParent": "t-cad",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-enclosure",
+      "decision": "propose",
+      "reason": "Protect and assemble a real device.",
+      "primaryParent": "t-fabricate",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-jig",
+      "decision": "propose",
+      "reason": "Use a fixture to make work consistent.",
+      "primaryParent": "t-fit",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-tradeoff",
+      "decision": "propose",
+      "reason": "Make a justified engineering choice.",
+      "primaryParent": "t-cad",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-validation",
+      "decision": "propose",
+      "reason": "Prove a design does what it should.",
+      "primaryParent": "t-tradeoff",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-etl",
+      "decision": "propose",
+      "reason": "Make messy records reliably usable.",
+      "primaryParent": "t-data",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-dashboard",
+      "decision": "propose",
+      "reason": "Make data answer a question.",
+      "primaryParent": "t-data",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-experiment",
+      "decision": "propose",
+      "reason": "Separate a result from chance and confounding.",
+      "primaryParent": "t-data",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-forecast",
+      "decision": "propose",
+      "reason": "Predict new observations, not the past.",
+      "primaryParent": "t-data",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-cluster",
+      "decision": "propose",
+      "reason": "Find groups without forcing labels.",
+      "primaryParent": "t-model",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-uncertainty",
+      "decision": "propose",
+      "reason": "Quantify what the numbers cannot guarantee.",
+      "primaryParent": "t-data",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    },
+    {
+      "id": "t-audit-data",
+      "decision": "propose",
+      "reason": "Find where a model fails.",
+      "primaryParent": "t-model",
+      "newStandard": "UC proposal, not a standards-body certification; official references explain method, not UC thresholds or difficulty."
+    }
+  ],
+  "sources": [
+    "https://cad.onshape.com/help/Content/Drawing/drawing_dimensions.htm",
+    "https://cad.onshape.com/help/Content/PartStudio/variable.htm",
+    "https://datatracker.ietf.org/doc/html/rfc8259",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl",
+    "https://docs.arduino.cc/micropython/micropython-course/course/analog",
+    "https://docs.kicad.org/master/en/getting_started_in_kicad/getting_started_in_kicad.html",
+    "https://docs.python.org/3/library/argparse.html",
+    "https://docs.python.org/3/library/csv.html",
+    "https://docs.python.org/3/library/logging.html",
+    "https://docs.python.org/3/library/unittest.html",
+    "https://packaging.python.org/en/latest/tutorials/packaging-projects/",
+    "https://scikit-learn.org/stable/modules/clustering.html",
+    "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "https://www.itl.nist.gov/div898/handbook/",
+    "https://www.nasa.gov/reference/systems-engineering-handbook/",
+    "https://www.nist.gov/cyberframework",
+    "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty",
+    "https://www.nist.gov/metrology/metrological-traceability",
+    "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+    "https://www.rfc-editor.org/rfc/rfc1918",
+    "https://www.w3.org/TR/PNG/",
+    "https://www.w3.org/WAI/WCAG22/quickref/"
+  ],
+  "designNotes": [
+    "Preserve 29 published and 4 prior candidates. Expand five existing skill families with narrow functional accomplishments that are independently tested. No cost, professional titles, time logged or popularity thresholds. No claims that recognition is conferred by cited bodies.",
+    "Difficulty: I bounded foundational competence requiring a real tested result; II meaningful application; III independent integration and objective verification; IV systems design or advanced evaluation with multiple constraints. Existing Legendary stewardship retained.",
+    "Distinct sprites named by tangible object, not rank number. All new names are original wordplay or clear metaphor.",
+    "No weapon-specific devices, offensive-security projects, unapproved networks, mains or hazardous structures. Virtual and educational alternatives are provided."
+  ]
+}

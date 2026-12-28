@@ -1,0 +1,177 @@
+{
+  "parents": {
+    "c-art": null,
+    "c-portrait": "c-art",
+    "c-character": "c-anatomy",
+    "c-illustration": "c-portrait",
+    "c-piano": null,
+    "c-perform": "c-piano",
+    "c-multi": "c-perform",
+    "c-sing": null,
+    "c-live": "c-sing",
+    "c-song": "c-sing",
+    "c-album": "c-song",
+    "c-voices": "c-voice1",
+    "c-acting": "c-voices",
+    "c-writing": null,
+    "c-novel": "c-copyedit",
+    "c-photo": null,
+    "c-design": null,
+    "c-craft": null,
+    "c-paint": "c-art",
+    "c-sculpt": "c-art",
+    "c-exhibit": "c-illustration",
+    "c-sightread": "c-piano",
+    "c-listen": "c-piano",
+    "c-ensemble": "c-perform",
+    "c-grade8": "c-perform",
+    "c-diploma": "c-grade8",
+    "c-improv": "c-listen",
+    "c-edit": "c-photo",
+    "c-film": "c-edit",
+    "c-sound": "c-song",
+    "c-poem": "c-writing",
+    "c-script": "c-writing",
+    "c-interface": "c-design",
+    "c-voice1": null,
+    "c-print": "c-ink",
+    "c-comic": "c-illustration",
+    "c-editorial": "c-design",
+    "c-arrange": "c-song",
+    "c-perspective": "c-art",
+    "c-ink": "c-art",
+    "c-collage": "c-paint",
+    "c-watercolour": "c-paint",
+    "c-pixel": "c-design",
+    "c-mosaic": "c-collage",
+    "c-anatomy": "c-portrait",
+    "c-choreograph": "c-acting",
+    "c-pantomime": "c-acting",
+    "c-theatre-improv": "c-acting",
+    "c-puppet": "c-pantomime",
+    "c-direct": "c-acting",
+    "c-stage-design": "c-direct",
+    "c-memoir": "c-writing",
+    "c-interactive": "c-script",
+    "c-critical": "c-writing",
+    "c-ekphrasis": "c-critical",
+    "c-copyedit": "c-writing",
+    "c-screenplay": "c-script",
+    "c-exposure": "c-photo",
+    "c-lightportrait": "c-photo",
+    "c-productphoto": "c-lightportrait",
+    "c-stopmotion": "c-edit",
+    "c-2danimation": "c-stopmotion",
+    "c-foley": "c-edit",
+    "c-docedit": "c-film",
+    "c-ceramic": "c-craft",
+    "c-weave": "c-craft",
+    "c-embroidery": "c-weave",
+    "c-binding": "c-craft",
+    "c-origami": "c-binding",
+    "c-jewellery": "c-craft",
+    "c-costume": "c-stage-design",
+    "c-lettering": "c-editorial",
+    "c-wayfinding": "c-interface",
+    "c-package": "c-origami",
+    "c-boardgame": "c-interface"
+  },
+  "changes": [
+    {
+      "id": "c-print",
+      "from": "c-art",
+      "to": "c-ink",
+      "reason": "Ink illustration and relief printing both emphasize monochrome mark-making, intentional edges and positive/negative space; printmaking extends the image into a reproducible matrix."
+    },
+    {
+      "id": "c-character",
+      "from": "c-art",
+      "to": "c-anatomy",
+      "reason": "The figure-study branch naturally leads into invented character proportions and consistent turnaround landmarks. Artistic stylisation is allowed; figure study is not required."
+    },
+    {
+      "id": "c-comic",
+      "from": "c-art",
+      "to": "c-illustration",
+      "reason": "Sequential art extends staged figure/object composition into panel transitions and narrative clarity."
+    },
+    {
+      "id": "c-pixel",
+      "from": "c-art",
+      "to": "c-design",
+      "reason": "A consistent resource pack is a coherent visual identity comprising multiple readable object silhouettes; its composition links to design rather than a specific drawing medium."
+    },
+    {
+      "id": "c-ekphrasis",
+      "from": "c-poem",
+      "to": "c-critical",
+      "reason": "The ekphrastic sequence extends close reading of art and form into interpretation through original literary expression; its retained poetry links still identify the genre."
+    },
+    {
+      "id": "c-novel",
+      "from": "c-writing",
+      "to": "c-copyedit",
+      "reason": "A deeply revised long manuscript extends structural and line-editing competence into a longer independent project; preserve its original short-fiction relationship."
+    },
+    {
+      "id": "c-interactive",
+      "from": "c-writing",
+      "to": "c-script",
+      "reason": "Scene goals, character choices and coherent dialogue naturally extend into branching written narratives, where dramatic choices acquire later consequences."
+    },
+    {
+      "id": "c-stage-design",
+      "from": "c-design",
+      "to": "c-direct",
+      "reason": "A stage plan translates the directing branch’s dramatic goals, blocking and sightlines into a visual environment; actual directing is not required."
+    },
+    {
+      "id": "c-costume",
+      "from": "c-design",
+      "to": "c-stage-design",
+      "reason": "Theatrical environment and character costume are complementary visual storytelling disciplines; the costume develops character and movement constraints within that broad stagecraft branch."
+    },
+    {
+      "id": "c-wayfinding",
+      "from": "c-design",
+      "to": "c-interface",
+      "reason": "Both design task flows and test them on unfamiliar users: digital navigation extends into physical route information and directional cues."
+    },
+    {
+      "id": "c-boardgame",
+      "from": "c-design",
+      "to": "c-interface",
+      "reason": "Both prototype understandable user actions and validate them by blind trials. The boardgame uses mechanics/rules instead of digital UI, so the two remain distinct."
+    },
+    {
+      "id": "c-embroidery",
+      "from": "c-craft",
+      "to": "c-weave",
+      "reason": "These share textile literacy, tension, thread handling and original pattern construction; embroidery is ornamentation rather than woven fabric creation."
+    },
+    {
+      "id": "c-origami",
+      "from": "c-craft",
+      "to": "c-binding",
+      "reason": "Precision paper folds and repeated units are common to book structure and modular paper construction; the independent origami test requires its own locking geometry."
+    },
+    {
+      "id": "c-package",
+      "from": "c-design",
+      "to": "c-origami",
+      "reason": "The package design extends flat-sheet geometry, folds and tabs into a user-tested structure and information surface; completion does not depend on folding an origami model."
+    },
+    {
+      "id": "c-productphoto",
+      "from": "c-photo",
+      "to": "c-lightportrait",
+      "reason": "Both require intentional control of light direction, surfaces, focus and colour. Product photography extends the illumination branch to object detail, reflection control and styling."
+    },
+    {
+      "id": "c-2danimation",
+      "from": "c-character",
+      "to": "c-stopmotion",
+      "reason": "Both work frame by frame through poses, spacing and timing. Physical stop-motion leads logically into a drawn action shot, but these distinct techniques never auto-award one another."
+    }
+  ]
+}

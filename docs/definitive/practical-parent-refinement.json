@@ -1,0 +1,178 @@
+{
+  "parents": {
+    "r-meal": null,
+    "r-threecourse": "r-def-sauce",
+    "r-baking": "r-meal",
+    "r-cuisine": "r-baking",
+    "r-knots": null,
+    "r-navigation": "r-compass",
+    "r-camp": "r-def-shelter",
+    "r-sew": "r-tools",
+    "r-diy": "r-def-repairdecision",
+    "r-build": "r-diy",
+    "r-grow": "r-tools",
+    "r-drive": "r-def-drivetheory",
+    "r-bike": null,
+    "r-firstaid": "r-cpr",
+    "r-water": "r-def-waterhazard",
+    "r-budget": "r-def-payslip",
+    "r-admin": null,
+    "r-safefood": "r-meal",
+    "r-banquet": "r-def-foodscale",
+    "r-compass": null,
+    "r-orienteer": "r-def-relocate",
+    "r-tools": null,
+    "r-garment": "r-sew",
+    "r-preserve": "r-safefood",
+    "r-gardenplan": "r-def-soil",
+    "r-cpr": "r-def-hazard",
+    "r-prepared": null,
+    "r-transit": null,
+    "r-repairreuse": "r-diy",
+    "r-household": "r-def-move",
+    "r-carcare": "r-drive",
+    "r-waterstop": "r-def-repairdecision",
+    "r-accountcare": "r-admin",
+    "r-foodcontrol": "r-safefood",
+    "r-def-knife": "r-meal",
+    "r-def-allergens": "r-foodcontrol",
+    "r-def-pantry": "r-preserve",
+    "r-def-sauce": "r-meal",
+    "r-def-propagate": "r-grow",
+    "r-def-compost": "r-gardenplan",
+    "r-def-soil": "r-grow",
+    "r-def-energy": "r-household",
+    "r-def-waste": "r-repairreuse",
+    "r-def-tripplan": "r-compass",
+    "r-def-relocate": "r-navigation",
+    "r-def-weather": "r-def-tripplan",
+    "r-def-shelter": "r-knots",
+    "r-def-multiday": "r-camp",
+    "r-def-cycling": "r-bike",
+    "r-def-drivetheory": null,
+    "r-def-cyclefix": "r-bike",
+    "r-def-tripaccess": "r-transit",
+    "r-def-hazard": "r-prepared",
+    "r-def-medlist": "r-prepared",
+    "r-def-healthvisit": "r-def-medlist",
+    "r-def-remoteaid": "r-firstaid",
+    "r-def-waterhazard": "r-prepared",
+    "r-def-infection": "r-safefood",
+    "r-def-carehandover": "r-def-healthvisit",
+    "r-def-payslip": "r-admin",
+    "r-def-insurance": "r-budget",
+    "r-def-consumer": "r-admin",
+    "r-def-contract": "r-def-consumer",
+    "r-def-debt": "r-budget",
+    "r-def-accessplan": "r-admin",
+    "r-def-event": "r-household",
+    "r-def-move": "r-def-accessplan",
+    "r-def-repairdecision": "r-tools",
+    "r-def-gardenwater": "r-def-soil",
+    "r-def-foodscale": "r-threecourse"
+  },
+  "changes": [
+    {
+      "id": "r-threecourse",
+      "from": "r-meal",
+      "to": "r-def-sauce",
+      "reason": "Coordinating varied preparations in a complete service naturally extends sauce and cooking-technique competence; this relationship is illustrative, not mandatory."
+    },
+    {
+      "id": "r-banquet",
+      "from": "r-threecourse",
+      "to": "r-def-foodscale",
+      "reason": "Scaling recipes and checking yields is directly useful when planning service for eight."
+    },
+    {
+      "id": "r-cuisine",
+      "from": "r-threecourse",
+      "to": "r-baking",
+      "reason": "Bread making contributes a distinct foundational technique to cross-tradition cookery; this published record already links to baking."
+    },
+    {
+      "id": "r-def-allergens",
+      "from": "r-safefood",
+      "to": "r-foodcontrol",
+      "reason": "Specific cross-contact and label adaptation applies and deepens the broader food-safety assessment."
+    },
+    {
+      "id": "r-cpr",
+      "from": null,
+      "to": "r-def-hazard",
+      "reason": "Recognising emergencies, calling for help and scene safety are logically related foundations for trained cardiac response."
+    },
+    {
+      "id": "r-water",
+      "from": "r-firstaid",
+      "to": "r-def-waterhazard",
+      "reason": "Assessed shore-based hazard recognition expands naturally to formal instructor-led water rescue competency; retained existing links remain related."
+    },
+    {
+      "id": "r-knots",
+      "from": "r-compass",
+      "to": null,
+      "reason": "Knots are an independent outdoor competency, not a consequence of compass use."
+    },
+    {
+      "id": "r-def-shelter",
+      "from": "r-camp",
+      "to": "r-knots",
+      "reason": "Shelter anchoring and appropriate non-life-critical knots are directly related outdoor equipment skills."
+    },
+    {
+      "id": "r-camp",
+      "from": "r-navigation",
+      "to": "r-def-shelter",
+      "reason": "A safe stable shelter is one essential component integrated in an overnight camp."
+    },
+    {
+      "id": "r-orienteer",
+      "from": "r-compass",
+      "to": "r-def-relocate",
+      "reason": "Relocation and independent position confirmation enrich navigation through intermediate control courses."
+    },
+    {
+      "id": "r-household",
+      "from": "r-admin",
+      "to": "r-def-move",
+      "reason": "Coordinating a move into a viable housing option progresses into sustained operation of the independent household."
+    },
+    {
+      "id": "r-budget",
+      "from": "r-admin",
+      "to": "r-def-payslip",
+      "reason": "Correctly interpreting income and deductions helps construct realistic budgets; no completion prerequisite."
+    },
+    {
+      "id": "r-def-payslip",
+      "from": "r-budget",
+      "to": "r-admin",
+      "reason": "Employment paperwork and income interpretation are basic independent-living administration tasks."
+    },
+    {
+      "id": "r-diy",
+      "from": "r-tools",
+      "to": "r-def-repairdecision",
+      "reason": "Fault triage and recognition of safe repair boundaries are meaningful foundations for hands-on repair."
+    },
+    {
+      "id": "r-def-repairdecision",
+      "from": "r-diy",
+      "to": "r-tools",
+      "reason": "Safe tool selection and basic inspection relate directly to evaluating whether repair is feasible."
+    },
+    {
+      "id": "r-waterstop",
+      "from": "r-tools",
+      "to": "r-def-repairdecision",
+      "reason": "Identifying safe response boundaries distinguishes isolation and referral from inappropriate repair."
+    },
+    {
+      "id": "r-gardenplan",
+      "from": "r-grow",
+      "to": "r-def-soil",
+      "reason": "Assessing the growing site and plant needs supports the more complex multiple-species garden project."
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "parents": {
+    "t-program": null,
+    "t-web": "t-program",
+    "t-languages": "t-program",
+    "t-app": "t-web",
+    "t-open": "t-version",
+    "t-systems": "t-networklab",
+    "t-pc": null,
+    "t-repair": "t-pc",
+    "t-circuit": null,
+    "t-embedded": "t-circuit",
+    "t-pcb": "t-schematic",
+    "t-cad": null,
+    "t-mechanism": "t-cad",
+    "t-robot": "t-embedded",
+    "t-data": "t-etl",
+    "t-model": "t-data",
+    "t-security": "t-systems",
+    "t-automate": "t-terminal",
+    "t-api": "t-database",
+    "t-database": "t-program",
+    "t-accessible": "t-web",
+    "t-recovery": null,
+    "t-release": "t-test",
+    "t-library": "t-release",
+    "t-sim": "t-data",
+    "t-solder": "t-schematic",
+    "t-fabricate": "t-parametric",
+    "t-benchmark": "t-observability",
+    "t-maintainer": "t-app",
+    "t-version": "t-program",
+    "t-test": "t-version",
+    "t-gis": "t-data",
+    "t-spreadsheet": null,
+    "t-terminal": "t-program",
+    "t-offline": "t-web",
+    "t-locale": "t-web",
+    "t-observability": "t-test",
+    "t-formats": "t-program",
+    "t-plugins": "t-library",
+    "t-transaction": "t-database",
+    "t-networklab": "t-pc",
+    "t-virtual": "t-pc",
+    "t-permissions": "t-security",
+    "t-incident": "t-security",
+    "t-storage": "t-recovery",
+    "t-digital-preservation": "t-recovery",
+    "t-meter": "t-solder",
+    "t-schematic": "t-circuit",
+    "t-logic": "t-circuit",
+    "t-counter": "t-logic",
+    "t-pwm": "t-embedded",
+    "t-calibrate": "t-meter",
+    "t-logger": "t-calibrate",
+    "t-closed-loop": "t-pwm",
+    "t-drawings": "t-cad",
+    "t-parametric": "t-drawings",
+    "t-fit": "t-drawings",
+    "t-mechanism-ratio": "t-mechanism",
+    "t-materials": "t-cad",
+    "t-enclosure": "t-fabricate",
+    "t-jig": "t-fit",
+    "t-tradeoff": "t-cad",
+    "t-validation": "t-tradeoff",
+    "t-etl": "t-formats",
+    "t-dashboard": "t-data",
+    "t-experiment": "t-uncertainty",
+    "t-forecast": "t-model",
+    "t-cluster": "t-model",
+    "t-uncertainty": "t-data",
+    "t-audit-data": "t-model"
+  },
+  "changes": [
+    {
+      "id": "t-systems",
+      "from": "t-program",
+      "to": "t-networklab",
+      "reason": "A functioning multi-service networked application elaborates local network addressing and routing into service integration, authentication and recovery."
+    },
+    {
+      "id": "t-open",
+      "from": "t-program",
+      "to": "t-version",
+      "reason": "A substantive contribution accepted upstream naturally extends branching, merging and revision recovery into collaboration."
+    },
+    {
+      "id": "t-api",
+      "from": "t-program",
+      "to": "t-database",
+      "reason": "An API backed by persistent resources extends database schema/integrity into a documented client-service contract; this was already an original secondary relationship."
+    },
+    {
+      "id": "t-test",
+      "from": "t-program",
+      "to": "t-version",
+      "reason": "Repeatable regression testing protects intended behaviours across code revisions, extending the version-control branch; this was already an original secondary relationship."
+    },
+    {
+      "id": "t-release",
+      "from": "t-program",
+      "to": "t-test",
+      "reason": "A release pipeline builds, gates and packages tested code; the failing-regression gate is explicitly part of the release requirement."
+    },
+    {
+      "id": "t-library",
+      "from": "t-program",
+      "to": "t-release",
+      "reason": "Reusable software with a stable interface and tests extends reproducible artifact delivery into a separately integrated component; this was already an original secondary relationship."
+    },
+    {
+      "id": "t-benchmark",
+      "from": "t-program",
+      "to": "t-observability",
+      "reason": "Instrumentation that diagnoses failures extends naturally to measurement and profiling of performance bottlenecks."
+    },
+    {
+      "id": "t-automate",
+      "from": "t-program",
+      "to": "t-terminal",
+      "reason": "A well-bounded input/output command-line tool offers a natural route into repeatable, previewable workflow automation, while non-terminal implementations still qualify."
+    },
+    {
+      "id": "t-etl",
+      "from": "t-data",
+      "to": "t-formats",
+      "reason": "Import/export with explicit semantics naturally develops into validating, reconciling and joining multiple structured sources."
+    },
+    {
+      "id": "t-data",
+      "from": "t-program",
+      "to": "t-etl",
+      "reason": "A reproducible, reconciled dataset pipeline provides a related foundation for analysis and substantiated conclusions; no pipeline must be earned first."
+    },
+    {
+      "id": "t-spreadsheet",
+      "from": "t-data",
+      "to": null,
+      "reason": "A working spreadsheet model is an independent accessible computational starting point and neither assumes a general program nor requires data analysis."
+    },
+    {
+      "id": "t-forecast",
+      "from": "t-data",
+      "to": "t-model",
+      "reason": "Evaluating a forecast against a baseline and chronological holdouts specialises model evaluation for temporal records."
+    },
+    {
+      "id": "t-experiment",
+      "from": "t-data",
+      "to": "t-uncertainty",
+      "reason": "Quantified uncertainty supports interpreting controlled comparisons and assessing effect estimates and limitations."
+    },
+    {
+      "id": "t-sim",
+      "from": "t-program",
+      "to": "t-data",
+      "reason": "Numerical models rely on structured inputs and reproducible analysis; existing secondary relationship."
+    },
+    {
+      "id": "t-pcb",
+      "from": "t-embedded",
+      "to": "t-schematic",
+      "reason": "Circuit board design extends complete schematic capture, rule checking and component specification into fabrication and functional validation."
+    },
+    {
+      "id": "t-solder",
+      "from": null,
+      "to": "t-schematic",
+      "reason": "Assembly and continuity verification provide a natural hands-on branch from a documented circuit representation; original independent claim remains valid."
+    },
+    {
+      "id": "t-meter",
+      "from": "t-circuit",
+      "to": "t-solder",
+      "reason": "Circuit integrity checks from safe assembly naturally develop into measuring voltage, resistance and current with predicted tolerances."
+    },
+    {
+      "id": "t-parametric",
+      "from": "t-cad",
+      "to": "t-drawings",
+      "reason": "Dimensional constraints from technical drawings develop into valid configurable CAD variants and parameter ranges."
+    },
+    {
+      "id": "t-fabricate",
+      "from": "t-cad",
+      "to": "t-parametric",
+      "reason": "Creating measured-fit manufactured parts develops configurable CAD into fabrication and physical verification."
+    }
+  ]
+}

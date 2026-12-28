@@ -1,0 +1,2881 @@
+{
+  "domain": "intellectual",
+  "basePublished": 41,
+  "masterAdditions": 4,
+  "proposedTotal": 76,
+  "additions": [
+    {
+      "id": "i-projection",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Cartographic reasoning",
+      "title": "The World Bent Flat",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-map50"
+      ],
+      "icon": "projection-globe",
+      "description": "See what every map leaves out.",
+      "requirement": "Choose and justify suitable map projections for six different mapping tasks, identifying the relevant distortion in each.",
+      "verification": "On six unseen tasks including global area comparison, navigation and regional distance, correctly select a projection family and describe its relevant limitations in at least five; independently scored against stated properties, not brand names.",
+      "counts": true,
+      "sources": [
+        "https://www.usgs.gov/faqs/how-are-different-map-projections-used"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "The World Bent Flat — Cartographic reasoning",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Compare Greenland on a globe and Mercator map.",
+        "technique": "Every flat world map distorts something; identify the spatial property your question needs.",
+        "exercises": [
+          "Compare area ratios on equal-area and conformal maps.",
+          "Trace an equal-area world distribution.",
+          "Choose a projection for a regional trip, then contrast it with a global area study."
+        ],
+        "mistakes": [
+          "Equating conformal with equal-area.",
+          "Assuming equidistant means all distances are true."
+        ],
+        "milestones": [
+          "Recognise area distortion.",
+          "Explain projection trade-offs.",
+          "Choose projections on new tasks."
+        ],
+        "test": "On six unseen tasks including global area comparison, navigation and regional distance, correctly select a projection family and describe its relevant limitations in at least five; independently scored against stated properties, not brand names.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-projection.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-climatology",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Climatology",
+      "title": "A World of Seasons",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-projection"
+      ],
+      "icon": "climate-chart",
+      "description": "Read the rhythm of a place.",
+      "requirement": "Infer climate characteristics for ten anonymised locations using monthly temperature and precipitation normals and justify their seasonal patterns.",
+      "verification": "Freeze data source, normals period and class key. At least eight correct climate-family classifications, each with a justified seasonal temperature or precipitation pattern; do not identify from city labels.",
+      "counts": true,
+      "sources": [
+        "https://noaa.gov/jetstream/global/climate-vs-weather",
+        "https://noaa.gov/education/resource-collections/climate"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "A World of Seasons — Climatology",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Read one city’s 30-year normal plot.",
+        "technique": "Compare temperature range, rain seasonality and hemisphere without confusing one event with climate.",
+        "exercises": [
+          "Plot a temperate and a tropical location.",
+          "Compare rainy seasons in opposite hemispheres.",
+          "Classify fresh anonymised graphs with one ambiguous case discussed separately."
+        ],
+        "mistakes": [
+          "Calling a cold day climate change.",
+          "Confusing total annual rain with seasonal distribution."
+        ],
+        "milestones": [
+          "Read axes.",
+          "Infer seasonal patterns.",
+          "Classify unfamiliar climatograms."
+        ],
+        "test": "Freeze data source, normals period and class key. At least eight correct climate-family classifications, each with a justified seasonal temperature or precipitation pattern; do not identify from city labels.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-climatology.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-geologicmap",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Geological geography",
+      "title": "Written in Stone",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-watersheds"
+      ],
+      "icon": "rock-strata",
+      "description": "Uncover landscapes beneath the map.",
+      "requirement": "Interpret six unseen geological map extracts to reconstruct rock-unit order, fault relations and a simple cross-section.",
+      "verification": "Provide map legend and observed orientation data. At least five correct reconstructions with justified relative chronology, unit contacts and cross-section geometry; assessor freezes expected features and tolerances.",
+      "counts": true,
+      "sources": [
+        "https://www.usgs.gov/special-topics/earth-mri/geologic-framework-mapping",
+        "https://www.usgs.gov/educational-resources/background-information-college"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Written in Stone — Geological geography",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Read a map legend for three rock units.",
+        "technique": "Distinguish observations at surface from inferred underground boundaries; follow relative age and cross-cutting relations.",
+        "exercises": [
+          "Order simple tilted strata.",
+          "Draw a cross-section through a folded pattern.",
+          "Infer what a mapped fault cuts."
+        ],
+        "mistakes": [
+          "Reading colour as rock type without a legend.",
+          "Treating inferred contacts as exact observations."
+        ],
+        "milestones": [
+          "Match unit legend.",
+          "Reconstruct simple section.",
+          "Explain uncertainty."
+        ],
+        "test": "Provide map legend and observed orientation data. At least five correct reconstructions with justified relative chronology, unit contacts and cross-section geometry; assessor freezes expected features and tolerances.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-geologicmap.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-mechanics",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Physics",
+      "title": "Every Action",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "force-cart",
+      "description": "Make force and motion make sense.",
+      "requirement": "Solve an unseen introductory force-and-motion assessment using free-body diagrams, motion graphs and Newton’s laws.",
+      "verification": "Twelve original short scenarios, four per named topic; at least nine correct with reasoning, no topic below three of four. Calculator and formula sheet allowed; assessor checks units and sign conventions.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/college-physics/pages/preface",
+        "https://openstax.org/books/college-physics/pages/4-introduction-to-dynamics-newtons-laws-of-motion"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Every Action — Physics",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Draw the forces on a stationary book.",
+        "technique": "Define the system, draw forces on that system, choose axes, and connect net force to acceleration.",
+        "exercises": [
+          "Draw diagrams on a ramp.",
+          "Read a velocity-time graph for displacement.",
+          "Compare a pushing object and its reaction partner."
+        ],
+        "mistakes": [
+          "Confusing velocity with net force.",
+          "Putting action-reaction forces on one object."
+        ],
+        "milestones": [
+          "Correct diagrams.",
+          "Graph interpretation.",
+          "Solve unfamiliar force cases."
+        ],
+        "test": "Twelve original short scenarios, four per named topic; at least nine correct with reasoning, no topic below three of four. Calculator and formula sheet allowed; assessor checks units and sign conventions.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-mechanics.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-thermal",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Physics",
+      "title": "Heat of the Moment",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-physics"
+      ],
+      "icon": "piston-gauge",
+      "description": "Predict the cost of moving heat.",
+      "requirement": "Solve ten unseen introductory thermodynamics problems spanning ideal gases, first-law processes, thermal efficiency and entropy.",
+      "verification": "At least eight complete solutions, with at least one correct in each of four topics. Assessor checks state assumptions, signs, units and direction of heat transfer; formula sheet allowed.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/college-physics/pages/preface",
+        "https://openstax.org/books/college-physics/pages/15-introduction-to-thermodynamics"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Heat of the Moment — Physics",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Explain why a sealed warm gas expands when allowed.",
+        "technique": "Track system boundaries; distinguish internal energy, work and heat.",
+        "exercises": [
+          "Sketch pressure-volume paths.",
+          "Compute an idealised engine efficiency.",
+          "Compare reversible and irreversible entropy changes."
+        ],
+        "mistakes": [
+          "Treating heat as stored energy.",
+          "Forgetting Kelvin temperatures in ratios."
+        ],
+        "milestones": [
+          "Read state diagrams.",
+          "Apply energy balance.",
+          "Compare efficiency bounds."
+        ],
+        "test": "At least eight complete solutions, with at least one correct in each of four topics. Assessor checks state assumptions, signs, units and direction of heat transfer; formula sheet allowed.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-thermal.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-orbits",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Astronomy",
+      "title": "A Fine Orbit",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-physics"
+      ],
+      "icon": "orbit-satellite",
+      "description": "Find the laws behind a moving sky.",
+      "requirement": "Use Kepler’s laws and gravitation to solve six new planetary-orbit problems and interpret two unfamiliar orbit diagrams.",
+      "verification": "At least seven of eight correctly reasoned items: periods and distances, elliptical geometry, gravitational acceleration, and orbital energy; constants and calculator allowed. No aerospace hardware design.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/university-physics-volume-1/pages/13-introduction",
+        "https://openstax.org/books/astronomy/pages/preface"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "A Fine Orbit — Astronomy",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Sketch a low-eccentricity and high-eccentricity orbit.",
+        "technique": "Identify the central mass and model assumptions, then link period and semimajor axis; use conservation for comparisons.",
+        "exercises": [
+          "Compare orbital periods of two planets.",
+          "Label periapsis and apoapsis.",
+          "Explain how speed changes over an ellipse."
+        ],
+        "mistakes": [
+          "Using diameter instead of semimajor axis.",
+          "Assuming all orbits are circular."
+        ],
+        "milestones": [
+          "Sketch orbits.",
+          "Compute periods.",
+          "Explain changing velocity."
+        ],
+        "test": "At least seven of eight correctly reasoned items: periods and distances, elliptical geometry, gravitational acceleration, and orbital energy; constants and calculator allowed. No aerospace hardware design.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-orbits.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-spectra",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Astronomy",
+      "title": "Starlight’s Signature",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-celestial"
+      ],
+      "icon": "stellar-spectrum",
+      "description": "Read a star without touching it.",
+      "requirement": "Identify elements and radial-motion direction from eight unseen stellar spectral examples and explain how spectral evidence supports the inference.",
+      "verification": "Six of eight correct with both justified line matches and redshift/blueshift direction; use assessor-provided wavelength references and instrument uncertainty. At least one blended or ambiguous case must be explained as uncertain rather than forced.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/astronomy-2e/pages/17-4-using-spectra-to-measure-stellar-radius-composition-and-motion"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Starlight’s Signature — Astronomy",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Compare emission and absorption line plots.",
+        "technique": "Treat patterns of lines as fingerprints; compare observed wavelength to laboratory reference and keep uncertainties explicit.",
+        "exercises": [
+          "Match three known spectra.",
+          "Measure a synthetic wavelength shift.",
+          "Compare two blended spectra and flag ambiguity."
+        ],
+        "mistakes": [
+          "Interpreting one line as conclusive.",
+          "Confusing redshift with a star’s visible colour."
+        ],
+        "milestones": [
+          "Recognise line patterns.",
+          "Compute fractional shift.",
+          "Interpret unknown spectra."
+        ],
+        "test": "Six of eight correct with both justified line matches and redshift/blueshift direction; use assessor-provided wavelength references and instrument uncertainty. At least one blended or ambiguous case must be explained as uncertain rather than forced.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-spectra.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-exoplanets",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Astronomy",
+      "title": "A World Unseen",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-spectra"
+      ],
+      "icon": "transit-planet",
+      "description": "Infer a planet from disappearing light.",
+      "requirement": "Analyse three independently supplied synthetic or public exoplanet transit light curves, estimating period and radius ratio with uncertainty.",
+      "verification": "At least two of three periods and radius ratios within predeclared tolerances, explain contamination or noise for all three and distinguish transit depth from physical planet size without stellar radius. Archive annotated curves and independent reference answers.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/astronomy-2e/pages/21-4-planets-beyond-the-solar-system-search-and-discovery"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "A World Unseen — Astronomy",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Identify the dip in a synthetic light curve.",
+        "technique": "Estimate fractional brightness change relative to baseline; compare repeated dips and model limitations.",
+        "exercises": [
+          "Recover period from repeated synthetic dips.",
+          "Estimate radius ratio from depth.",
+          "Repeat on noisy data with an uncertainty bound."
+        ],
+        "mistakes": [
+          "Multiplying fractional depth directly by stellar radius.",
+          "Calling every isolated dip a discovery."
+        ],
+        "milestones": [
+          "Detect repeated dips.",
+          "Estimate radius ratio.",
+          "Report uncertainty."
+        ],
+        "test": "At least two of three periods and radius ratios within predeclared tolerances, explain contamination or noise for all three and distinguish transit depth from physical planet size without stellar radius. Archive annotated curves and independent reference answers.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-exoplanets.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-molecules",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Chemistry",
+      "title": "A Bond for Life",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-periodic"
+      ],
+      "icon": "molecule-model",
+      "description": "See matter in three dimensions.",
+      "requirement": "Identify bonding, molecular geometry and polarity for twelve unseen small molecules or ions.",
+      "verification": "Assessor supplies formulas, charges and accepted resonance structures where relevant. At least ten correct Lewis structures and geometry; at least ten correct polarity judgments for neutral molecules or explicit not-applicable for ions. Explain four judgments aloud or in writing.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/chemistry-2e/pages/1-1-chemistry-in-context",
+        "https://openstax.org/books/chemistry-2e/pages/6-introduction",
+        "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "A Bond for Life — Chemistry",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Draw H2O and CO2.",
+        "technique": "Count valence electrons, account for charge, then infer spatial arrangement and vector cancellation.",
+        "exercises": [
+          "Build paper models for tetrahedral and bent shapes.",
+          "Compare symmetric and asymmetric molecules.",
+          "Practise charged species and resonance examples."
+        ],
+        "mistakes": [
+          "Confusing electron-domain geometry with atom geometry.",
+          "Assigning polarity from one bond alone."
+        ],
+        "milestones": [
+          "Correct Lewis structures.",
+          "Determine 3D geometry.",
+          "Explain molecular polarity."
+        ],
+        "test": "Assessor supplies formulas, charges and accepted resonance structures where relevant. At least ten correct Lewis structures and geometry; at least ten correct polarity judgments for neutral molecules or explicit not-applicable for ions. Explain four judgments aloud or in writing.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-molecules.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-equilibrium",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Chemistry",
+      "title": "A Delicate Balance",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-chemistry"
+      ],
+      "icon": "reaction-balance",
+      "description": "Predict which way a reversible system moves.",
+      "requirement": "Solve ten unseen chemical equilibrium tasks including equilibrium constants, shifts, weak acid-base calculations and buffers.",
+      "verification": "At least eight correct and at least one correct per topic. Use safely fictional paper scenarios, predeclared data and approximation rules; explain one failure of a simple concentration-shift heuristic.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/chemistry-2e/pages/13-introduction",
+        "https://openstax.org/books/chemistry-2e/pages/14-introduction"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "A Delicate Balance — Chemistry",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Compare a forward and reverse reaction at equal rates.",
+        "technique": "Use a reaction quotient against its equilibrium constant and choose consistent approximation assumptions.",
+        "exercises": [
+          "Compute Q from starting concentrations.",
+          "Predict a shift under altered conditions.",
+          "Solve a weak acid or buffer exercise and test approximation."
+        ],
+        "mistakes": [
+          "Treating equilibrium as stopped reaction.",
+          "Using concentrations of pure solids in the expression."
+        ],
+        "milestones": [
+          "Build equilibrium expressions.",
+          "Predict shifts.",
+          "Quantify equilibria."
+        ],
+        "test": "At least eight correct and at least one correct per topic. Use safely fictional paper scenarios, predeclared data and approximation rules; explain one failure of a simple concentration-shift heuristic.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-equilibrium.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-genetics",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Biology",
+      "title": "The Family Tree",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-biology"
+      ],
+      "icon": "pedigree-branch",
+      "description": "Decode inheritance from evidence.",
+      "requirement": "Solve twelve unseen inheritance problems covering Mendelian crosses, sex-linked inheritance, pedigrees and non-Mendelian patterns.",
+      "verification": "At least ten fully justified correct answers with all four categories represented, no real family or patient data. Independent assessor supplies synthetic pedigrees and validates all solutions.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/biology-2e/pages/12-introduction",
+        "https://openstax.org/books/concepts-biology/pages/8-introduction"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "The Family Tree — Biology",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Use a two-allele Punnett square.",
+        "technique": "Separate genotype from phenotype and use explicit probability assumptions.",
+        "exercises": [
+          "Work a monohybrid cross.",
+          "Infer compatible genotypes in a synthetic pedigree.",
+          "Contrast Mendelian dominance with codominance."
+        ],
+        "mistakes": [
+          "Assuming dominant means common.",
+          "Presenting a probabilistic pedigree as certain."
+        ],
+        "milestones": [
+          "Solve crosses.",
+          "Interpret pedigrees.",
+          "Handle exceptions."
+        ],
+        "test": "At least ten fully justified correct answers with all four categories represented, no real family or patient data. Independent assessor supplies synthetic pedigrees and validates all solutions.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-genetics.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-evolution",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Biology",
+      "title": "Change of Plans",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-genetics"
+      ],
+      "icon": "evolution-tree",
+      "description": "Explain change across generations.",
+      "requirement": "Analyse eight unfamiliar population-change cases, identifying likely evolutionary mechanism and checking allele-frequency or fitness reasoning.",
+      "verification": "At least seven reasoned correct cases across selection, mutation, gene flow, drift and equilibrium; two require numerical calculations. State limitations where mechanisms coexist.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/concepts-biology/pages/11-2-mechanisms-of-evolution",
+        "https://openstax.org/books/biology-2e/pages/19-1-population-evolution"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Change of Plans — Biology",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Compare allele frequencies in two hypothetical generations.",
+        "technique": "Evolution acts on heritable variation through population processes; distinguish random fluctuations from differential reproductive success.",
+        "exercises": [
+          "Calculate allele frequencies from genotype counts.",
+          "Compare bottleneck and selection scenarios.",
+          "Test Hardy-Weinberg assumptions on synthetic populations."
+        ],
+        "mistakes": [
+          "Thinking individuals evolve during life.",
+          "Assuming all evolution is adaptive."
+        ],
+        "milestones": [
+          "Calculate frequency.",
+          "Identify mechanisms.",
+          "Evaluate alternative mechanisms."
+        ],
+        "test": "At least seven reasoned correct cases across selection, mutation, gene flow, drift and equilibrium; two require numerical calculations. State limitations where mechanisms coexist.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-evolution.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-physiology",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Biology",
+      "title": "Keeping the Balance",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-biology"
+      ],
+      "icon": "body-feedback",
+      "description": "Understand a body as interacting systems.",
+      "requirement": "Explain and correctly model six unseen homeostatic scenarios involving thermoregulation, water balance, blood glucose and respiratory or circulatory feedback.",
+      "verification": "At least five complete diagrams name stimulus, sensor, control process, effector and response, showing correction direction; all four topic areas represented. Educational fictional cases only, independent biology assessor.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis",
+        "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Keeping the Balance — Biology",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Draw a simple thermostat feedback loop.",
+        "technique": "Identify controlled variable and how sensors and effectors oppose change.",
+        "exercises": [
+          "Map body-temperature feedback.",
+          "Model water-balance feedback in a textbook scenario.",
+          "Explain an interaction between respiration and circulation."
+        ],
+        "mistakes": [
+          "Confusing negative feedback with harmful effect.",
+          "Treating homeostasis as unchanging values."
+        ],
+        "milestones": [
+          "Identify loop components.",
+          "Model different systems.",
+          "Explain coordinated feedback."
+        ],
+        "test": "At least five complete diagrams name stimulus, sensor, control process, effector and response, showing correction direction; all four topic areas represented. Educational fictional cases only, independent biology assessor.",
+        "safety": "Do not change medication, hydration or physiology to demonstrate this; use paper cases only."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-physiology.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-microbiology",
+      "domain": "intellectual",
+      "skill": "Science",
+      "discipline": "Biology",
+      "title": "Invisible Kingdoms",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-biology"
+      ],
+      "icon": "microbe-slide",
+      "description": "Classify life too small to see with the naked eye.",
+      "requirement": "Interpret ten unseen microscopy or textbook data cases distinguishing major microbial groups and explaining growth, metabolism or transmission concepts.",
+      "verification": "At least eight correct cases, including bacteria, archaea, fungi, protists and viruses, with an explicit reason based on structure or provided data. No culturing or real infectious specimens.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/microbiology/pages/preface"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Invisible Kingdoms — Biology",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Compare prepared textbook diagrams of bacteria and fungi.",
+        "technique": "Use cell structure and reproduction characteristics; distinguish viruses from cellular organisms.",
+        "exercises": [
+          "Compare supplied labelled micrographs.",
+          "Interpret fictional growth curves.",
+          "Explain why metabolism and replication differ."
+        ],
+        "mistakes": [
+          "Assuming size alone identifies microorganisms.",
+          "Confusing antibiotic action with antiviral action."
+        ],
+        "milestones": [
+          "Distinguish structure.",
+          "Interpret supplied growth data.",
+          "Classify uncertain examples."
+        ],
+        "test": "At least eight correct cases, including bacteria, archaea, fungi, protists and viruses, with an explicit reason based on structure or provided data. No culturing or real infectious specimens.",
+        "safety": "Never culture unknown microbes or handle infectious specimens; use licensed images, prepared educational slides or synthetic data only."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-microbiology.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-trigonometry",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Geometry & trigonometry",
+      "title": "Right on the Angle",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-math"
+      ],
+      "icon": "triangle-compass",
+      "description": "Find what a triangle conceals.",
+      "requirement": "Solve twelve new practical trigonometric and analytic-geometry problems using coordinate and angle relationships.",
+      "verification": "At least ten correct with labelled diagrams and units: right triangle, non-right triangle, bearings, and circle geometry; at least two correct per topic; calculator allowed.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/precalculus/pages/preface"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Right on the Angle — Geometry & trigonometry",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Solve an unknown side from an angle and one side.",
+        "technique": "Draw the geometry first, identify knowns, choose a ratio or law, then check plausible range.",
+        "exercises": [
+          "Measure a hypothetical shadow height.",
+          "Use sine/cosine laws on an oblique triangle.",
+          "Solve a circle-and-line intersection."
+        ],
+        "mistakes": [
+          "Mixing radians and degrees.",
+          "Assuming every diagram is drawn to scale."
+        ],
+        "milestones": [
+          "Solve right triangles.",
+          "Solve oblique triangles.",
+          "Transfer to coordinate problems."
+        ],
+        "test": "At least ten correct with labelled diagrams and units: right triangle, non-right triangle, bearings, and circle geometry; at least two correct per topic; calculator allowed.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-trigonometry.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-linearalgebra",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Higher mathematics",
+      "title": "A Change of Basis",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-calculus"
+      ],
+      "icon": "matrix-transform",
+      "description": "Move between dimensions with matrices.",
+      "requirement": "Pass an unseen introductory linear algebra assessment covering systems, vector spaces, linear transformations and eigenvalues.",
+      "verification": "Five substantial problems, one each on elimination, basis/rank, transformation, eigenproblem and application; at least 80% by predeclared points and no blank topic. Show derivation and check one answer by substitution.",
+      "counts": true,
+      "sources": [
+        "https://www.ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "A Change of Basis — Higher mathematics",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Solve a two-variable simultaneous system.",
+        "technique": "Connect row operations to equations and matrices to transformations; check independence and span.",
+        "exercises": [
+          "Row-reduce a 3×3 system.",
+          "Find rank and a null-space basis.",
+          "Compute eigenvectors and verify by multiplication."
+        ],
+        "mistakes": [
+          "Confusing rank and determinant.",
+          "Assuming all matrices diagonalize."
+        ],
+        "milestones": [
+          "Solve systems.",
+          "Recognise bases.",
+          "Explain eigenvectors."
+        ],
+        "test": "Five substantial problems, one each on elimination, basis/rank, transformation, eigenproblem and application; at least 80% by predeclared points and no blank topic. Show derivation and check one answer by substitution.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-linearalgebra.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-diffeq",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Higher mathematics",
+      "title": "Flow of Change",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-calculus"
+      ],
+      "icon": "slope-field",
+      "description": "Turn rates into predictive models.",
+      "requirement": "Solve six unseen introductory ordinary differential-equation models and explain solution behaviour and assumptions.",
+      "verification": "Include separable, first-order linear, exponential/logistic, second-order constant-coefficient and qualitative slope-field cases. At least five correctly solved or characterised, with initial conditions and one independently checked solution.",
+      "counts": true,
+      "sources": [
+        "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic_full.pdf"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Flow of Change — Higher mathematics",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Integrate a given constant derivative.",
+        "technique": "Classify the equation, find a solution family, apply initial conditions and verify in the original equation.",
+        "exercises": [
+          "Sketch a slope field.",
+          "Solve a cooling-model initial-value equation.",
+          "Compare damped and undamped solutions."
+        ],
+        "mistakes": [
+          "Dropping integration constants.",
+          "Forcing separation on a nonseparable equation."
+        ],
+        "milestones": [
+          "Classify equation.",
+          "Solve initial-value problems.",
+          "Interpret model behaviour."
+        ],
+        "test": "Include separable, first-order linear, exponential/logistic, second-order constant-coefficient and qualitative slope-field cases. At least five correctly solved or characterised, with initial conditions and one independently checked solution.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-diffeq.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-numbertheory",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Proof & logic",
+      "title": "Rest Assured",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-proof-found"
+      ],
+      "icon": "divisibility-beads",
+      "description": "Find order in the integers.",
+      "requirement": "Solve eight unseen number theory tasks involving divisibility, gcd, prime factorisation and modular congruence, including two short proofs.",
+      "verification": "At least seven fully justified answers including both proofs; assessor independently checks the Euclidean algorithm, congruences, existence conditions and counterexamples. No speed requirement.",
+      "counts": true,
+      "sources": [
+        "https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Rest Assured — Proof & logic",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Compute gcd of 84 and 30 by remainders.",
+        "technique": "Use the division algorithm and invariant remainder relations; distinguish integer equality from congruence.",
+        "exercises": [
+          "Prove a simple divisibility implication.",
+          "Solve a linear congruence.",
+          "Find a counterexample to a false modular statement."
+        ],
+        "mistakes": [
+          "Cancelling factors modulo a composite without checking invertibility.",
+          "Claiming a pattern proves primality."
+        ],
+        "milestones": [
+          "Compute gcd.",
+          "Reason about congruences.",
+          "Construct proofs."
+        ],
+        "test": "At least seven fully justified answers including both proofs; assessor independently checks the Euclidean algorithm, congruences, existence conditions and counterexamples. No speed requirement.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-numbertheory.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-graphtheory",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Discrete mathematics",
+      "title": "All Roads Lead Somewhere",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-proof-found"
+      ],
+      "icon": "graph-vertices",
+      "description": "Model tangled relationships as networks.",
+      "requirement": "Solve eight unseen graph-theory problems spanning connectivity, shortest paths, colouring, trees and an Euler-trail reasoning case.",
+      "verification": "At least seven correctly modelled and answered; include two tasks where the learner constructs the graph from a real-world description and one impossible case with a valid explanation.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/contemporary-mathematics/pages/12-introduction",
+        "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/pages/syllabus/"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "All Roads Lead Somewhere — Discrete mathematics",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Draw five vertices and label their edges.",
+        "technique": "Choose what vertices and edges represent; reason about invariants instead of merely drawing lines.",
+        "exercises": [
+          "Check an Euler trail using degrees.",
+          "Colour an exam timetable conflict graph.",
+          "Find a weighted shortest path and explain its limits."
+        ],
+        "mistakes": [
+          "Confusing shortest path with fewest edges.",
+          "Mistaking planar drawing crossings for shared vertices."
+        ],
+        "milestones": [
+          "Model relations.",
+          "Solve route and conflict constraints.",
+          "Prove impossibility."
+        ],
+        "test": "At least seven correctly modelled and answered; include two tasks where the learner constructs the graph from a real-world description and one impossible case with a valid explanation.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-graphtheory.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-statinference",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Statistics",
+      "title": "Evidence, Not Guesswork",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-data"
+      ],
+      "icon": "confidence-interval",
+      "description": "Decide what a sample really supports.",
+      "requirement": "Analyse four independent unseen data scenarios, choosing appropriate hypothesis tests or interval methods and evaluating assumptions and effect sizes.",
+      "verification": "Prewritten cases cover proportion, mean, paired comparison and confounding/invalid sampling. At least three quantitatively and interpretively correct, and must correctly reject an unjustified method in invalid case. Show reproducible work; do not equate p-value with probability of a true hypothesis.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/introductory-statistics-2e/pages/9-introduction",
+        "https://openstax.org/books/introductory-statistics-2e/pages/8-introduction"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Evidence, Not Guesswork — Statistics",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Contrast a sample mean with a population mean.",
+        "technique": "State a question and sampling design before selecting a statistic; report effect size and uncertainty together.",
+        "exercises": [
+          "Build and interpret a confidence interval.",
+          "Compare paired and independent designs.",
+          "Diagnose a biased sample before calculation."
+        ],
+        "mistakes": [
+          "Treating statistical significance as practical importance.",
+          "Interpreting a confidence level as posterior probability."
+        ],
+        "milestones": [
+          "Choose methods.",
+          "Check assumptions.",
+          "Make cautious conclusions."
+        ],
+        "test": "Prewritten cases cover proportion, mean, paired comparison and confounding/invalid sampling. At least three quantitatively and interpretively correct, and must correctly reject an unjustified method in invalid case. Show reproducible work; do not equate p-value with probability of a true hypothesis.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-statinference.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-formalvalidity",
+      "domain": "intellectual",
+      "skill": "Mathematics",
+      "discipline": "Proof & logic",
+      "title": "True by Design",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-proof-found"
+      ],
+      "icon": "truth-table",
+      "description": "Separate valid form from plausible words.",
+      "requirement": "Formalise ten fresh arguments in propositional logic and determine validity, giving countermodels for invalid forms.",
+      "verification": "At least nine correct translations and validity decisions, and every claimed invalidation includes a valid counterexample assignment. Include implications, disjunction and negation.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/introduction-philosophy/pages/5-3-arguments",
+        "https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "True by Design — Proof & logic",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Make a four-row truth table for two propositions.",
+        "technique": "Translate structure carefully; show that no assignment makes premises true and conclusion false for a valid argument.",
+        "exercises": [
+          "Test modus ponens and affirming the consequent.",
+          "Translate a nested if-then argument.",
+          "Create a countermodel for a new invalid inference."
+        ],
+        "mistakes": [
+          "Confusing truth of premises with validity.",
+          "Treating inclusive or as exclusive by default."
+        ],
+        "milestones": [
+          "Translate statements.",
+          "Check truth tables.",
+          "Construct countermodels."
+        ],
+        "test": "At least nine correct translations and validity decisions, and every claimed invalidation includes a valid counterexample assignment. Include implications, disjunction and negation.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-formalvalidity.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-archivehistory",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "World history",
+      "title": "Voices from the Past",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-history"
+      ],
+      "icon": "archive-scroll",
+      "description": "Reconstruct a moment from the people who lived it.",
+      "requirement": "Produce a source-based historical account of one event, using at least four contemporaneous records representing differing perspectives.",
+      "verification": "Independent reviewer checks traceable provenance and historical context for all four sources, evidence for the account, corroboration and one unresolved contradiction or limitation; no invented quotations.",
+      "counts": true,
+      "sources": [
+        "https://www.loc.gov/programs/teachers/getting-started-with-primary-sources/",
+        "https://blogs.loc.gov/teachers/2014/05/primary-sources-and-research-part-iii-evaluating-sources-and-using-evidence-2/"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Voices from the Past — World history",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Read one archived letter and identify its creator and audience.",
+        "technique": "Separate source observation from inference and corroborate against independently created material.",
+        "exercises": [
+          "Annotate two contrasting sources.",
+          "Build a comparison table with dates and purposes.",
+          "Write a synthesis that acknowledges a disputed detail."
+        ],
+        "mistakes": [
+          "Reading hindsight into contemporaneous documents.",
+          "Treating a primary source as automatically reliable."
+        ],
+        "milestones": [
+          "Identify provenance.",
+          "Compare perspectives.",
+          "Defend an evidence-based account."
+        ],
+        "test": "Independent reviewer checks traceable provenance and historical context for all four sources, evidence for the account, corroboration and one unresolved contradiction or limitation; no invented quotations.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-archivehistory.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-archaeology",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "Archaeology",
+      "title": "Layers of Time",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-archivehistory"
+      ],
+      "icon": "artifact-strata",
+      "description": "Read a history that has no written witness.",
+      "requirement": "Reconstruct the relative chronology of six synthetic archaeological contexts from strata, features and artefact associations.",
+      "verification": "At least five correct contextual sequences, with explicitly justified relationships and one case of disturbance or redeposition recognised; independent assessor provides diagrams, not real collection activities.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/introduction-anthropology/pages/2-1-archaeological-research-methods"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Layers of Time — Archaeology",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Order stacked undisturbed layers on paper.",
+        "technique": "Use context, stratigraphic position and cross-cutting features; avoid precise date claims absent dated evidence.",
+        "exercises": [
+          "Order a simple stratigraphy.",
+          "Trace a pit crossing older layers.",
+          "Reconstruct the sequence and flag uncertainty in a mixed context."
+        ],
+        "mistakes": [
+          "Dating an artefact by depth alone.",
+          "Confusing deposition date with object manufacture."
+        ],
+        "milestones": [
+          "Order layers.",
+          "Recognise disturbances.",
+          "Explain context and uncertainty."
+        ],
+        "test": "At least five correct contextual sequences, with explicitly justified relationships and one case of disturbance or redeposition recognised; independent assessor provides diagrams, not real collection activities.",
+        "safety": "Do not excavate, remove artifacts or access restricted heritage sites; use fictional or published educational records."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-archaeology.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-civiccomparison",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "Political science",
+      "title": "How Power Is Shared",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-history"
+      ],
+      "icon": "assembly-chamber",
+      "description": "Understand how different institutions make decisions.",
+      "requirement": "Compare three constitutional or parliamentary systems using official constitutional and institutional sources, tracing a hypothetical bill through each.",
+      "verification": "Assess all three flow diagrams for correct stages, veto or review points, responsible actors and one institutional limitation. Freeze jurisdictions/date; no grading of political viewpoint; use archived or official law and legislature texts.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/introduction-political-science/pages/1-3-political-science-the-systematic-study-of-politics"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "How Power Is Shared — Political science",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Identify who introduces and enacts laws in one system.",
+        "technique": "Map formal roles and decision points, distinguish legal rules from conventions and political practice.",
+        "exercises": [
+          "Read a constitution or legislature guide.",
+          "Compare executive and legislative accountability frameworks.",
+          "Trace an unfamiliar hypothetical bill with sources."
+        ],
+        "mistakes": [
+          "Treating all presidents or parliaments as equivalent.",
+          "Equating constitutional text with practice in all cases."
+        ],
+        "milestones": [
+          "Describe institutions.",
+          "Trace legislative stages.",
+          "Compare systems neutrally."
+        ],
+        "test": "Assess all three flow diagrams for correct stages, veto or review points, responsible actors and one institutional limitation. Freeze jurisdictions/date; no grading of political viewpoint; use archived or official law and legislature texts.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-civiccomparison.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-microeconomics",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "Economics",
+      "title": "The Price Is a Signal",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-economics"
+      ],
+      "icon": "supply-demand",
+      "description": "Reason about markets, not just prices.",
+      "requirement": "Solve eight novel economic policy scenarios using supply and demand, elasticity, incidence and externalities.",
+      "verification": "At least seven correct with labelled diagrams or calculations, and explicit trade-off analysis in two policy cases. Do not frame opinion as objectively right; assess coherent model assumptions and logical consequences.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/principles-economics-3e/pages/5-3-elasticity-and-pricing",
+        "https://openstax.org/books/principles-economics-3e/pages/12-key-concepts-and-summary"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "The Price Is a Signal — Economics",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Distinguish a movement along demand from a shift.",
+        "technique": "Define the market and time period, predict shift directions, then identify whose incentives or costs change.",
+        "exercises": [
+          "Model a supply shock.",
+          "Compute price elasticity with a provided method.",
+          "Compare a tax with a quantity limit in a fictional externality."
+        ],
+        "mistakes": [
+          "Claiming statutory tax payer bears all cost.",
+          "Assuming one model captures every real-world effect."
+        ],
+        "milestones": [
+          "Draw market changes.",
+          "Calculate elasticities.",
+          "Evaluate policy trade-offs."
+        ],
+        "test": "At least seven correct with labelled diagrams or calculations, and explicit trade-off analysis in two policy cases. Do not frame opinion as objectively right; assess coherent model assumptions and logical consequences.",
+        "safety": "Educational scenarios only; no financial or investment advice."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-microeconomics.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-ethicstradeoffs",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "Reasoning & ethics",
+      "title": "The Other Side",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-philosophy"
+      ],
+      "icon": "ethics-scales",
+      "description": "Examine what makes a choice defensible.",
+      "requirement": "Evaluate three substantially different ethical dilemmas from at least three established normative perspectives, comparing duties, consequences and character or care.",
+      "verification": "Predeclare case facts. Independent reviewer checks accurate account of each framework in all three cases, coherent application and serious opposing arguments; conclusion itself is not scored as right or wrong.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/introduction-philosophy/pages/1-4-an-overview-of-contemporary-philosophy",
+        "https://openstax.org/books/introduction-philosophy/pages/5-1-philosophical-methods-for-discovering-truth"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "The Other Side — Reasoning & ethics",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Identify competing values in a benign fictional dilemma.",
+        "technique": "Distinguish descriptive facts from normative claims and show where frameworks disagree.",
+        "exercises": [
+          "Compare two theories on a fictional promise.",
+          "Apply three frameworks to resource allocation.",
+          "Write the strongest counterargument and respond fairly."
+        ],
+        "mistakes": [
+          "Reducing ethical theories to slogans.",
+          "Treating disagreement as absence of reasoning."
+        ],
+        "milestones": [
+          "Describe frameworks.",
+          "Compare implications.",
+          "Defend a nuanced evaluation."
+        ],
+        "test": "Predeclare case facts. Independent reviewer checks accurate account of each framework in all three cases, coherent application and serious opposing arguments; conclusion itself is not scored as right or wrong.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-ethicstradeoffs.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-psychresearch",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "Psychology",
+      "title": "Mind the Evidence",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-media"
+      ],
+      "icon": "research-brain",
+      "description": "Tell a causal claim from a compelling story.",
+      "requirement": "Evaluate six unseen published or synthetic psychological research summaries for design, operationalisation, confounding and warranted conclusions.",
+      "verification": "At least five correct with identified design, specific plausible confound and appropriate interpretation; at least two different designs, and one overclaimed causal conclusion must be corrected. No user or patient data.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research",
+        "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Mind the Evidence — Psychology",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Compare a survey and an experiment.",
+        "technique": "Distinguish measurement from construct, correlation from causality, and participant sample from population.",
+        "exercises": [
+          "Identify a confound in a fictional study.",
+          "Rewrite an overly strong causal headline.",
+          "Compare a randomized study and a longitudinal observational one."
+        ],
+        "mistakes": [
+          "Claiming correlation proves cause.",
+          "Diagnosing individuals from general research."
+        ],
+        "milestones": [
+          "Classify study designs.",
+          "Evaluate confounds.",
+          "Interpret warranted claims."
+        ],
+        "test": "At least five correct with identified design, specific plausible confound and appropriate interpretation; at least two different designs, and one overclaimed causal conclusion must be corrected. No user or patient data.",
+        "safety": "No experimentation on people or diagnostic advice; use published or fictional summaries."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-psychresearch.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-culturalanalysis",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "Anthropology",
+      "title": "Through Another Lens",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-archivehistory"
+      ],
+      "icon": "woven-culture",
+      "description": "Interpret cultures in context rather than stereotypes.",
+      "requirement": "Compare two documented cultural practices using at least six scholarly or community-authored sources, distinguishing participant perspectives, context and external interpretation.",
+      "verification": "Independent reviewer verifies source attribution, fair contextual interpretation of both cases, a specific comparison without ranking cultures and explicit limits. No personal interviews or identifiable private records required.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/introduction-anthropology/pages/1-2-the-four-field-approach-four-approaches-within-the-guiding-narrative",
+        "https://openstax.org/books/introduction-anthropology/pages/2-3-ethnography-and-ethnology"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Through Another Lens — Anthropology",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Read a community-authored account and distinguish it from an outsider account.",
+        "technique": "Describe practices neutrally and place them in social, historical and environmental context.",
+        "exercises": [
+          "Compare the same practice described by different sources.",
+          "Identify a possible ethnocentric assumption.",
+          "Write a comparison that acknowledges internal diversity."
+        ],
+        "mistakes": [
+          "Treating one individual as representative of a whole culture.",
+          "Assuming difference means deficiency."
+        ],
+        "milestones": [
+          "Recognise standpoint.",
+          "Contextualise practices.",
+          "Compare respectfully."
+        ],
+        "test": "Independent reviewer verifies source attribution, fair contextual interpretation of both cases, a specific comparison without ranking cultures and explicit limits. No personal interviews or identifiable private records required.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-culturalanalysis.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-go-found",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Go",
+      "title": "One Stone Further",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "go-stones",
+      "description": "Surround territory, one move at a time.",
+      "requirement": "Complete three scored 19×19 Go games and solve eight of ten unseen elementary life-and-death positions.",
+      "verification": "Independent club player or established online human games provides full game records with legal scoring under a declared ruleset; no engine assistance, no arranged wins. Assessor independently verifies at least eight fresh life-and-death solutions including opponent responses.",
+      "counts": true,
+      "sources": [
+        "https://www.usgo.org/content.aspx?club_id=454497&module_id=550339&page_id=22",
+        "https://www.britgo.org/rules/agarules"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "One Stone Further — Go",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Play a 9×9 game and learn liberties.",
+        "technique": "Count liberties, distinguish connection from capture, then learn territory, ko and scoring.",
+        "exercises": [
+          "Solve capture puzzles.",
+          "Play and review a 13×13 game.",
+          "Practise 19×19 opening and life-and-death with new positions."
+        ],
+        "mistakes": [
+          "Confusing number of stones with final score.",
+          "Ignoring ko or liberties."
+        ],
+        "milestones": [
+          "Score a small board.",
+          "Solve life-and-death.",
+          "Complete scored full-board games."
+        ],
+        "test": "Independent club player or established online human games provides full game records with legal scoring under a declared ruleset; no engine assistance, no arranged wins. Assessor independently verifies at least eight fresh life-and-death solutions including opponent responses.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-go-found.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-go-shodan",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Go",
+      "title": "The First Dan",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "i-go-found"
+      ],
+      "icon": "go-board-dan",
+      "description": "Become a serious player of an ancient game.",
+      "requirement": "Earn an official amateur 1 dan or stronger on the European Go Federation rating scale.",
+      "verification": "Verify published EGF database result and at least 20 completed rated games against human opponents over at least three events; no engine assistance or arranged outcomes. Scale fixed to EGF; approved equivalence requires separate catalogue review.",
+      "counts": true,
+      "sources": [
+        "https://www.eurogofed.org/about/index.htm",
+        "https://www.eurogofed.org/egf/rating-system-commission/"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "The First Dan — Go",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Review losses for missed liberties and unstable groups.",
+        "technique": "Combine shape, opening principles, reading and endgame efficiency; use post-game review, never live assistance.",
+        "exercises": [
+          "Study tesuji and life-and-death.",
+          "Review full equal-strength games with a stronger player.",
+          "Play eligible tournaments and analyse largest point losses."
+        ],
+        "mistakes": [
+          "Chasing rank rather than reviewing weaknesses.",
+          "Treating online ranks as EGF equivalents."
+        ],
+        "milestones": [
+          "Stable full-board play.",
+          "Tournament experience.",
+          "Official 1 dan."
+        ],
+        "test": "Verify published EGF database result and at least 20 completed rated games against human opponents over at least three events; no engine assistance or arranged outcomes. Scale fixed to EGF; approved equivalence requires separate catalogue review.",
+        "safety": "Use educational examples and only permitted materials; this is not professional certification."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-go-shodan.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    },
+    {
+      "id": "i-bridge",
+      "domain": "intellectual",
+      "skill": "Strategy",
+      "discipline": "Contract bridge",
+      "title": "Across the Table",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "bridge-hand",
+      "description": "Think in bids, tricks and partnership information.",
+      "requirement": "Demonstrate competent non-wagering duplicate bridge play in at least 24 completed boards, including an independently verified bidding and declarer assessment.",
+      "verification": "Use a declared basic bidding system; submit event results or independent club assessor records. On eight unseen hand scenarios, correctly select legal contract or play reasoning on at least six, independently scored against agreed conventions. No money or wagering.",
+      "counts": true,
+      "sources": [
+        "https://www.worldbridge.org/wp-content/uploads/2017/03/2017LawsofDuplicateBridge-withhighlights.pdf"
+      ],
+      "status": "candidate",
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "standard": "UC-proposed milestone; sources establish subject methods, not endorsement of threshold or tier.",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "guide": {
+        "title": "Across the Table — Contract bridge",
+        "equipment": [
+          "Paper or digital notebook",
+          "Independent question setter or qualified assessor",
+          "Permitted reference materials in the linked sources"
+        ],
+        "entry": "Learn trick-taking, suits, trumps and scoring.",
+        "technique": "Infer likely distributions from legally available information and use declared conventions, not private signals.",
+        "exercises": [
+          "Practise legal opening bids.",
+          "Plan declarer tricks before playing.",
+          "Analyse a duplicate board and compare defensive alternatives."
+        ],
+        "mistakes": [
+          "Confusing contract level with total tricks needed.",
+          "Undisclosed communication with partner."
+        ],
+        "milestones": [
+          "Play legal tricks.",
+          "Plan a contract.",
+          "Complete and review duplicate boards."
+        ],
+        "test": "Use a declared basic bidding system; submit event results or independent club assessor records. On eight unseen hand scenarios, correctly select legal contract or play reasoning on at least six, independently scored against agreed conventions. No money or wagering.",
+        "safety": "Play non-wagering games only; no gambling or financial stakes."
+      },
+      "sprite": {
+        "file": "assets/definitive/sprites/i-bridge.png",
+        "width": 16,
+        "height": 16,
+        "original": true
+      }
+    }
+  ],
+  "parents": {
+    "i-countries": "i-map50",
+    "i-flags": "i-flags50",
+    "i-capitals": "i-capitals50",
+    "i-subdivisions": "i-countries",
+    "i-geography": "i-countries",
+    "i-periodic": null,
+    "i-physics": "i-mechanics",
+    "i-science": "i-physics",
+    "i-math": null,
+    "i-calculus": "i-math",
+    "i-proof": "i-proof-found",
+    "i-olympiad": "i-proof",
+    "i-history": null,
+    "i-literacy": null,
+    "i-philosophy": null,
+    "i-economics": null,
+    "i-chess1000": null,
+    "i-chess1500": "i-chess1000",
+    "i-otb": "i-chess1000",
+    "i-fide2000": "i-fide1600",
+    "i-gm": "i-fide2000",
+    "i-chessblind": "i-chess1500",
+    "i-logic": null,
+    "i-astronomy": "i-celestial",
+    "i-biology": null,
+    "i-map50": null,
+    "i-flags50": null,
+    "i-capitals50": null,
+    "i-chemistry": "i-periodic",
+    "i-data": "i-math",
+    "i-proof-found": null,
+    "i-linguistic": null,
+    "i-iol": "i-linguistic",
+    "i-media": null,
+    "i-map-inference": "i-countries",
+    "i-fide1600": "i-otb",
+    "i-chess1800": "i-chess1500",
+    "i-scrabble": null,
+    "i-scrabble-expert": "i-scrabble",
+    "i-celestial": null,
+    "i-math-olympiad-hidden": "i-olympiad",
+    "i-watersheds": "i-map50",
+    "i-titration": "i-chemistry",
+    "i-optics": "i-physics",
+    "i-probability": "i-data",
+    "i-mechanics": null,
+    "i-projection": "i-map50",
+    "i-climatology": "i-projection",
+    "i-geologicmap": "i-watersheds",
+    "i-thermal": "i-physics",
+    "i-orbits": "i-physics",
+    "i-spectra": "i-celestial",
+    "i-exoplanets": "i-spectra",
+    "i-molecules": "i-periodic",
+    "i-equilibrium": "i-chemistry",
+    "i-genetics": "i-biology",
+    "i-evolution": "i-genetics",
+    "i-physiology": "i-biology",
+    "i-microbiology": "i-biology",
+    "i-trigonometry": "i-math",
+    "i-linearalgebra": "i-calculus",
+    "i-diffeq": "i-calculus",
+    "i-numbertheory": "i-proof-found",
+    "i-graphtheory": "i-proof-found",
+    "i-statinference": "i-data",
+    "i-formalvalidity": "i-proof-found",
+    "i-archivehistory": "i-history",
+    "i-archaeology": "i-archivehistory",
+    "i-civiccomparison": "i-history",
+    "i-microeconomics": "i-economics",
+    "i-ethicstradeoffs": "i-philosophy",
+    "i-psychresearch": "i-media",
+    "i-culturalanalysis": "i-archivehistory",
+    "i-go-found": null,
+    "i-go-shodan": "i-go-found",
+    "i-bridge": null
+  },
+  "audit": [
+    {
+      "id": "i-countries",
+      "disposition": "retain exact published definition",
+      "parent": "i-map50",
+      "originalLinks": [
+        "i-map50"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-flags",
+      "disposition": "retain exact published definition",
+      "parent": "i-flags50",
+      "originalLinks": [
+        "i-flags50"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-capitals",
+      "disposition": "retain exact published definition",
+      "parent": "i-capitals50",
+      "originalLinks": [
+        "i-capitals50"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-subdivisions",
+      "disposition": "retain exact published definition",
+      "parent": "i-countries",
+      "originalLinks": [
+        "i-countries"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-geography",
+      "disposition": "retain exact published definition",
+      "parent": "i-countries",
+      "originalLinks": [
+        "i-countries",
+        "i-flags",
+        "i-capitals"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-periodic",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-physics",
+      "disposition": "retain exact published definition",
+      "parent": "i-mechanics",
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-science",
+      "disposition": "retain exact published definition",
+      "parent": "i-physics",
+      "originalLinks": [
+        "i-physics",
+        "i-periodic"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-math",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-calculus",
+      "disposition": "retain exact published definition",
+      "parent": "i-math",
+      "originalLinks": [
+        "i-math"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-proof",
+      "disposition": "retain exact published definition",
+      "parent": "i-proof-found",
+      "originalLinks": [
+        "i-math",
+        "i-proof-found"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-olympiad",
+      "disposition": "retain exact published definition",
+      "parent": "i-proof",
+      "originalLinks": [
+        "i-proof",
+        "i-calculus"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-history",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-literacy",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-philosophy",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-economics",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-chess1000",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-chess1500",
+      "disposition": "retain exact published definition",
+      "parent": "i-chess1000",
+      "originalLinks": [
+        "i-chess1000"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-otb",
+      "disposition": "retain exact published definition",
+      "parent": "i-chess1000",
+      "originalLinks": [
+        "i-chess1000"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-fide2000",
+      "disposition": "retain exact published definition",
+      "parent": "i-fide1600",
+      "originalLinks": [
+        "i-chess1500",
+        "i-otb",
+        "i-fide1600",
+        "i-chess1800"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-gm",
+      "disposition": "retain exact published definition",
+      "parent": "i-fide2000",
+      "originalLinks": [
+        "i-fide2000"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-chessblind",
+      "disposition": "retain exact published definition",
+      "parent": "i-chess1500",
+      "originalLinks": [
+        "i-chess1500"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-logic",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-astronomy",
+      "disposition": "retain exact published definition",
+      "parent": "i-celestial",
+      "originalLinks": [
+        "i-celestial"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-biology",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-map50",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-flags50",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-capitals50",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-chemistry",
+      "disposition": "retain exact published definition",
+      "parent": "i-periodic",
+      "originalLinks": [
+        "i-periodic"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-data",
+      "disposition": "retain exact published definition",
+      "parent": "i-math",
+      "originalLinks": [
+        "i-math"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-proof-found",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-linguistic",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-iol",
+      "disposition": "retain exact published definition",
+      "parent": "i-linguistic",
+      "originalLinks": [
+        "i-linguistic"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-media",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-map-inference",
+      "disposition": "retain exact published definition",
+      "parent": "i-countries",
+      "originalLinks": [
+        "i-countries"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-fide1600",
+      "disposition": "retain exact published definition",
+      "parent": "i-otb",
+      "originalLinks": [
+        "i-otb"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-chess1800",
+      "disposition": "retain exact published definition",
+      "parent": "i-chess1500",
+      "originalLinks": [
+        "i-chess1500"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-scrabble",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-scrabble-expert",
+      "disposition": "retain exact published definition",
+      "parent": "i-scrabble",
+      "originalLinks": [
+        "i-scrabble"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-celestial",
+      "disposition": "retain exact published definition",
+      "parent": null,
+      "originalLinks": [],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-math-olympiad-hidden",
+      "disposition": "retain exact published definition",
+      "parent": "i-olympiad",
+      "originalLinks": [
+        "i-olympiad"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-watersheds",
+      "disposition": "retain master candidate definition",
+      "parent": "i-map50",
+      "originalLinks": [
+        "i-map50"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-titration",
+      "disposition": "retain master candidate definition",
+      "parent": "i-chemistry",
+      "originalLinks": [
+        "i-chemistry"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-optics",
+      "disposition": "retain master candidate definition",
+      "parent": "i-physics",
+      "originalLinks": [
+        "i-physics"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-probability",
+      "disposition": "retain master candidate definition",
+      "parent": "i-data",
+      "originalLinks": [
+        "i-math",
+        "i-data"
+      ],
+      "reason": "Existing calibrated progress preserved; relationship is navigational only. Additional cross-connections remain available without imposing an award prerequisite."
+    },
+    {
+      "id": "i-projection",
+      "disposition": "add review candidate",
+      "parent": "i-map50",
+      "reason": "See what every map leaves out.",
+      "difficultyRationale": "Foundational skill demonstrated across unfamiliar examples."
+    },
+    {
+      "id": "i-climatology",
+      "disposition": "add review candidate",
+      "parent": "i-projection",
+      "reason": "Read the rhythm of a place.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-geologicmap",
+      "disposition": "add review candidate",
+      "parent": "i-watersheds",
+      "reason": "Uncover landscapes beneath the map.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-mechanics",
+      "disposition": "add review candidate",
+      "parent": null,
+      "reason": "Make force and motion make sense.",
+      "difficultyRationale": "Introductory bounded concept application; not speed or expenditure."
+    },
+    {
+      "id": "i-thermal",
+      "disposition": "add review candidate",
+      "parent": "i-physics",
+      "reason": "Predict the cost of moving heat.",
+      "difficultyRationale": "Advanced undergraduate reasoning or substantive multistep assessment."
+    },
+    {
+      "id": "i-orbits",
+      "disposition": "add review candidate",
+      "parent": "i-physics",
+      "reason": "Find the laws behind a moving sky.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-spectra",
+      "disposition": "add review candidate",
+      "parent": "i-celestial",
+      "reason": "Read a star without touching it.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-exoplanets",
+      "disposition": "add review candidate",
+      "parent": "i-spectra",
+      "reason": "Infer a planet from disappearing light.",
+      "difficultyRationale": "Advanced undergraduate reasoning or substantive multistep assessment."
+    },
+    {
+      "id": "i-molecules",
+      "disposition": "add review candidate",
+      "parent": "i-periodic",
+      "reason": "See matter in three dimensions.",
+      "difficultyRationale": "Foundational skill demonstrated across unfamiliar examples."
+    },
+    {
+      "id": "i-equilibrium",
+      "disposition": "add review candidate",
+      "parent": "i-chemistry",
+      "reason": "Predict which way a reversible system moves.",
+      "difficultyRationale": "Advanced undergraduate reasoning or substantive multistep assessment."
+    },
+    {
+      "id": "i-genetics",
+      "disposition": "add review candidate",
+      "parent": "i-biology",
+      "reason": "Decode inheritance from evidence.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-evolution",
+      "disposition": "add review candidate",
+      "parent": "i-genetics",
+      "reason": "Explain change across generations.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-physiology",
+      "disposition": "add review candidate",
+      "parent": "i-biology",
+      "reason": "Understand a body as interacting systems.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-microbiology",
+      "disposition": "add review candidate",
+      "parent": "i-biology",
+      "reason": "Classify life too small to see with the naked eye.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-trigonometry",
+      "disposition": "add review candidate",
+      "parent": "i-math",
+      "reason": "Find what a triangle conceals.",
+      "difficultyRationale": "Foundational skill demonstrated across unfamiliar examples."
+    },
+    {
+      "id": "i-linearalgebra",
+      "disposition": "add review candidate",
+      "parent": "i-calculus",
+      "reason": "Move between dimensions with matrices.",
+      "difficultyRationale": "Advanced undergraduate reasoning or substantive multistep assessment."
+    },
+    {
+      "id": "i-diffeq",
+      "disposition": "add review candidate",
+      "parent": "i-calculus",
+      "reason": "Turn rates into predictive models.",
+      "difficultyRationale": "Sustained high-level competence; demanding in training and demonstrated proficiency."
+    },
+    {
+      "id": "i-numbertheory",
+      "disposition": "add review candidate",
+      "parent": "i-proof-found",
+      "reason": "Find order in the integers.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-graphtheory",
+      "disposition": "add review candidate",
+      "parent": "i-proof-found",
+      "reason": "Model tangled relationships as networks.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-statinference",
+      "disposition": "add review candidate",
+      "parent": "i-data",
+      "reason": "Decide what a sample really supports.",
+      "difficultyRationale": "Advanced undergraduate reasoning or substantive multistep assessment."
+    },
+    {
+      "id": "i-formalvalidity",
+      "disposition": "add review candidate",
+      "parent": "i-proof-found",
+      "reason": "Separate valid form from plausible words.",
+      "difficultyRationale": "Foundational skill demonstrated across unfamiliar examples."
+    },
+    {
+      "id": "i-archivehistory",
+      "disposition": "add review candidate",
+      "parent": "i-history",
+      "reason": "Reconstruct a moment from the people who lived it.",
+      "difficultyRationale": "Foundational skill demonstrated across unfamiliar examples."
+    },
+    {
+      "id": "i-archaeology",
+      "disposition": "add review candidate",
+      "parent": "i-archivehistory",
+      "reason": "Read a history that has no written witness.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-civiccomparison",
+      "disposition": "add review candidate",
+      "parent": "i-history",
+      "reason": "Understand how different institutions make decisions.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-microeconomics",
+      "disposition": "add review candidate",
+      "parent": "i-economics",
+      "reason": "Reason about markets, not just prices.",
+      "difficultyRationale": "Advanced undergraduate reasoning or substantive multistep assessment."
+    },
+    {
+      "id": "i-ethicstradeoffs",
+      "disposition": "add review candidate",
+      "parent": "i-philosophy",
+      "reason": "Examine what makes a choice defensible.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-psychresearch",
+      "disposition": "add review candidate",
+      "parent": "i-media",
+      "reason": "Tell a causal claim from a compelling story.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-culturalanalysis",
+      "disposition": "add review candidate",
+      "parent": "i-archivehistory",
+      "reason": "Interpret cultures in context rather than stereotypes.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    },
+    {
+      "id": "i-go-found",
+      "disposition": "add review candidate",
+      "parent": null,
+      "reason": "Surround territory, one move at a time.",
+      "difficultyRationale": "Foundational skill demonstrated across unfamiliar examples."
+    },
+    {
+      "id": "i-go-shodan",
+      "disposition": "add review candidate",
+      "parent": "i-go-found",
+      "reason": "Become a serious player of an ancient game.",
+      "difficultyRationale": "Sustained high-level competence; demanding in training and demonstrated proficiency."
+    },
+    {
+      "id": "i-bridge",
+      "disposition": "add review candidate",
+      "parent": null,
+      "reason": "Think in bids, tricks and partnership information.",
+      "difficultyRationale": "Intermediate transferable subject application with reasoned evidence."
+    }
+  ],
+  "sources": [
+    "https://blogs.loc.gov/teachers/2014/05/primary-sources-and-research-part-iii-evaluating-sources-and-using-evidence-2/",
+    "https://noaa.gov/education/resource-collections/climate",
+    "https://noaa.gov/jetstream/global/climate-vs-weather",
+    "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/pages/syllabus/",
+    "https://ocw.mit.edu/courses/es-1803-differential-equations-spring-2024/mites_1803_s24_topic_full.pdf",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis",
+    "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system",
+    "https://openstax.org/books/astronomy-2e/pages/17-4-using-spectra-to-measure-stellar-radius-composition-and-motion",
+    "https://openstax.org/books/astronomy-2e/pages/21-4-planets-beyond-the-solar-system-search-and-discovery",
+    "https://openstax.org/books/astronomy/pages/preface",
+    "https://openstax.org/books/biology-2e/pages/12-introduction",
+    "https://openstax.org/books/biology-2e/pages/19-1-population-evolution",
+    "https://openstax.org/books/chemistry-2e/pages/1-1-chemistry-in-context",
+    "https://openstax.org/books/chemistry-2e/pages/13-introduction",
+    "https://openstax.org/books/chemistry-2e/pages/14-introduction",
+    "https://openstax.org/books/chemistry-2e/pages/6-introduction",
+    "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity",
+    "https://openstax.org/books/college-physics/pages/15-introduction-to-thermodynamics",
+    "https://openstax.org/books/college-physics/pages/4-introduction-to-dynamics-newtons-laws-of-motion",
+    "https://openstax.org/books/college-physics/pages/preface",
+    "https://openstax.org/books/concepts-biology/pages/11-2-mechanisms-of-evolution",
+    "https://openstax.org/books/concepts-biology/pages/8-introduction",
+    "https://openstax.org/books/contemporary-mathematics/pages/12-introduction",
+    "https://openstax.org/books/introduction-anthropology/pages/1-2-the-four-field-approach-four-approaches-within-the-guiding-narrative",
+    "https://openstax.org/books/introduction-anthropology/pages/2-1-archaeological-research-methods",
+    "https://openstax.org/books/introduction-anthropology/pages/2-3-ethnography-and-ethnology",
+    "https://openstax.org/books/introduction-philosophy/pages/1-4-an-overview-of-contemporary-philosophy",
+    "https://openstax.org/books/introduction-philosophy/pages/5-1-philosophical-methods-for-discovering-truth",
+    "https://openstax.org/books/introduction-philosophy/pages/5-3-arguments",
+    "https://openstax.org/books/introduction-political-science/pages/1-3-political-science-the-systematic-study-of-politics",
+    "https://openstax.org/books/introductory-statistics-2e/pages/8-introduction",
+    "https://openstax.org/books/introductory-statistics-2e/pages/9-introduction",
+    "https://openstax.org/books/microbiology/pages/preface",
+    "https://openstax.org/books/precalculus/pages/preface",
+    "https://openstax.org/books/principles-economics-3e/pages/12-key-concepts-and-summary",
+    "https://openstax.org/books/principles-economics-3e/pages/5-3-elasticity-and-pricing",
+    "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research",
+    "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings",
+    "https://openstax.org/books/university-physics-volume-1/pages/13-introduction",
+    "https://www.britgo.org/rules/agarules",
+    "https://www.eurogofed.org/about/index.htm",
+    "https://www.eurogofed.org/egf/rating-system-commission/",
+    "https://www.loc.gov/programs/teachers/getting-started-with-primary-sources/",
+    "https://www.ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/",
+    "https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+    "https://www.usgo.org/content.aspx?club_id=454497&module_id=550339&page_id=22",
+    "https://www.usgs.gov/educational-resources/background-information-college",
+    "https://www.usgs.gov/faqs/how-are-different-map-projections-used",
+    "https://www.usgs.gov/special-topics/earth-mri/geologic-framework-mapping",
+    "https://www.worldbridge.org/wp-content/uploads/2017/03/2017LawsofDuplicateBridge-withhighlights.pdf"
+  ],
+  "notes": [
+    "All published/master IDs retained. No requirement or tier overwritten.",
+    "Lower-level Mechanics relocated directly under virtual domain root, with broad Physics following it visually. All edges express relationships, never prerequisites.",
+    "Civic comparison centres on comparative political science, not personal civic administration; psychology research analysis is subject knowledge, not working memory or mental-health assessment. Go and bridge are non-wagering competitive strategy.",
+    "Sources support subject concepts, methods and genuine rank scales, not UC performance thresholds; independent assessors must freeze task pools, rubrics, version and accommodations before activation. No copied source questions or graphics.",
+    "Distinct icon slugs represent recognisable silhouettes and require individual original pixel art; no number overlays needed.",
+    "All 76 Intellectual sprites authored individually in PNG RGBA 16×16; 76 distinct raster hashes, transparent background, native and 48×48 inspected in intellectual-contact-sheet.png."
+  ],
+  "countsBySkill": {
+    "Geography": 13,
+    "Science": 20,
+    "Mathematics": 15,
+    "Humanities": 12,
+    "Strategy": 16
+  },
+  "countsByDifficulty": {
+    "III": 39,
+    "V": 7,
+    "IV": 12,
+    "L": 3,
+    "II": 12,
+    "I": 3
+  }
+}

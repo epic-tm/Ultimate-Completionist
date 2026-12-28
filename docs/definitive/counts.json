@@ -1,0 +1,157 @@
+{
+  "counted": 536,
+  "domainTotal": 521,
+  "domainCounts": {
+    "physical": 86,
+    "mental": 70,
+    "intellectual": 76,
+    "creative": 75,
+    "communication": 74,
+    "technical": 70,
+    "practical": 70,
+    "convergence": 15
+  },
+  "newSinceMaster": 244,
+  "publishedRetained": 263,
+  "skills": {
+    "physical": {
+      "Endurance": 27,
+      "Strength": 17,
+      "Movement": 7,
+      "Mobility": 2,
+      "Combat": 2,
+      "Dexterity & Precision": 16,
+      "Reflexes": 1,
+      "Adventure": 7,
+      "Racket Sports": 4,
+      "Team Sports": 3
+    },
+    "mental": {
+      "Memory": 27,
+      "Mental Calculation": 21,
+      "Visualisation": 12,
+      "Attention & Mental Control": 10
+    },
+    "intellectual": {
+      "Geography": 13,
+      "Science": 20,
+      "Mathematics": 15,
+      "Humanities": 12,
+      "Strategy": 16
+    },
+    "creative": {
+      "Visual Art": 16,
+      "Music": 15,
+      "Performance": 8,
+      "Writing": 10,
+      "Photography & Film": 10,
+      "Design": 16
+    },
+    "communication": {
+      "Languages": 18,
+      "Public Speaking": 11,
+      "Explanatory Communication": 11,
+      "Interpersonal Communication": 14,
+      "Listening & Comprehension": 5,
+      "Professional Writing": 8,
+      "Accessible Communication": 7
+    },
+    "technical": {
+      "Programming": 19,
+      "Computing": 13,
+      "Electronics": 12,
+      "Engineering": 13,
+      "Data & Analysis": 13
+    },
+    "practical": {
+      "Cooking": 13,
+      "Outdoor & Navigation": 10,
+      "Home & Maintenance": 16,
+      "Transport": 8,
+      "Safety & Care": 11,
+      "Life Administration": 12
+    },
+    "convergence": {
+      "Creation & Engineering": 3,
+      "Knowledge & Expression": 6,
+      "Capability & Service": 3,
+      "Creation & Expression": 3
+    }
+  },
+  "tiers": {
+    "physical": {
+      "I": 7,
+      "II": 17,
+      "III": 20,
+      "IV": 22,
+      "V": 13,
+      "L": 7
+    },
+    "mental": {
+      "II": 11,
+      "V": 8,
+      "III": 32,
+      "L": 4,
+      "IV": 12,
+      "I": 3
+    },
+    "intellectual": {
+      "III": 39,
+      "V": 7,
+      "IV": 12,
+      "L": 3,
+      "II": 12,
+      "I": 3
+    },
+    "creative": {
+      "I": 2,
+      "III": 46,
+      "IV": 10,
+      "II": 12,
+      "V": 4,
+      "L": 1
+    },
+    "communication": {
+      "III": 33,
+      "IV": 13,
+      "V": 2,
+      "L": 2,
+      "I": 5,
+      "II": 19
+    },
+    "technical": {
+      "II": 13,
+      "III": 36,
+      "IV": 14,
+      "V": 1,
+      "I": 5,
+      "L": 1
+    },
+    "practical": {
+      "I": 5,
+      "III": 22,
+      "II": 33,
+      "IV": 8,
+      "V": 2
+    },
+    "convergence": {
+      "IV": 5,
+      "V": 9,
+      "L": 1
+    }
+  },
+  "newTitleCollisionResolutions": {
+    "c-critical": "Read Between Worlds",
+    "i-ethicstradeoffs": "The Moral Compass",
+    "m-fraccalc": "Fraction Action",
+    "c-embroidery": "Thread the Needle",
+    "k-translate": "Across the Language Gap",
+    "k-minutes": "Minutes Matter",
+    "m-ruleswitch": "Rule Roulette",
+    "t-observability": "Leave a Trace",
+    "k-transcript": "Every Spoken Word",
+    "k-edit": "Clear Copy",
+    "k-demo-talk": "Watch and Learn",
+    "k-alt-text": "Picture This in Words"
+  }
+}

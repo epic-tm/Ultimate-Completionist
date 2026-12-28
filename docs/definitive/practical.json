@@ -1,0 +1,2555 @@
+{
+  "domain": "practical",
+  "additions": [
+    {
+      "id": "r-def-knife",
+      "domain": "practical",
+      "skill": "Cooking",
+      "discipline": "Kitchen technique",
+      "title": "On the Chopping Block",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-meal"
+      ],
+      "icon": "cuttingboard",
+      "description": "Demonstrate six distinct knife cuts on suitable vegetables, producing consistent pieces for a cooked dish.",
+      "requirement": "Demonstrate six distinct knife cuts on suitable vegetables, producing consistent pieces for a cooked dish.",
+      "verification": "A competent cook observes six named cuts with exemplar dimensions declared beforehand; at least 8 of 10 sampled pieces per cut fall within the agreed tolerance, and safe control and edible end result are mandatory.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://worldskills.org/what/projects/wsos/2024/events/579/skills/1670/"
+      ],
+      "sprite": {
+        "concept": "cuttingboard"
+      },
+      "guide": {
+        "title": "On the Chopping Block — Kitchen technique",
+        "equipment": "Stable board, appropriate kitchen knife, vegetables",
+        "entry": "Practise safe setup",
+        "technique": "Use a stable surface and instructor-demonstrated grip; select blade and cut appropriate to the ingredient.",
+        "exercises": [
+          "Practise safe setup",
+          "cut uniform slices",
+          "practise dice, julienne and other named cuts",
+          "compare against exemplar and cook the prepared vegetables"
+        ],
+        "mistakes": [
+          "Speed before control: reduce pace and reset grip."
+        ],
+        "milestones": [
+          "Practise safe setup",
+          "compare against exemplar and cook the prepared vegetables",
+          "Independent successful assessment"
+        ],
+        "test": "A competent cook observes six named cuts with exemplar dimensions declared beforehand; at least 8 of 10 sampled pieces per cut fall within the agreed tolerance, and safe control and edible end result are mandatory.",
+        "safety": "Use adult or instructor supervision as needed; stop if control is lost."
+      }
+    },
+    {
+      "id": "r-def-allergens",
+      "domain": "practical",
+      "skill": "Cooking",
+      "discipline": "Dietary adaptation",
+      "title": "Nothing Hidden",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-safefood"
+      ],
+      "icon": "allergenlabel",
+      "description": "Interpret labels, adapt a meal to two specified simulated allergy profiles, and demonstrate prevention of cross-contact.",
+      "requirement": "Interpret labels, adapt a meal to two specified simulated allergy profiles, and demonstrate prevention of cross-contact.",
+      "verification": "Assessor supplies two fictional profiles and ten product labels including ambiguous and advisory warnings. Identify all relevant allergens, flag ambiguities, propose safe substitutes, and demonstrate segregated preparation with mock allergens. No unsafe action permitted.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.fsai.ie/consumer-advice/food-allergens"
+      ],
+      "sprite": {
+        "concept": "allergenlabel"
+      },
+      "guide": {
+        "title": "Nothing Hidden — Dietary adaptation",
+        "equipment": "Sample labels, fictional dietary profiles, utensils",
+        "entry": "Read sample labels",
+        "technique": "Trace each ingredient and preparation surface; treat unclear information as unresolved rather than assuming safe.",
+        "exercises": [
+          "Read sample labels",
+          "find hidden ingredients",
+          "plan substitutions",
+          "rehearse separate preparation",
+          "audit a new profile"
+        ],
+        "mistakes": [
+          "Assuming a precautionary label guarantees safety: consult the person and manufacturer."
+        ],
+        "milestones": [
+          "Read sample labels",
+          "audit a new profile",
+          "Independent successful assessment"
+        ],
+        "test": "Assessor supplies two fictional profiles and ten product labels including ambiguous and advisory warnings. Identify all relevant allergens, flag ambiguities, propose safe substitutes, and demonstrate segregated preparation with mock allergens. No unsafe action permitted.",
+        "safety": "Simulation only; never deliberately expose anyone to allergens."
+      }
+    },
+    {
+      "id": "r-def-pantry",
+      "domain": "practical",
+      "skill": "Cooking",
+      "discipline": "Food management",
+      "title": "Waste Not",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-preserve"
+      ],
+      "icon": "pantryshelf",
+      "description": "Plan and execute a seven-day household menu using existing perishables and measured quantities, with safe storage and a documented reduction in avoidable food waste.",
+      "requirement": "Plan and execute a seven-day household menu using existing perishables and measured quantities, with safe storage and a documented reduction in avoidable food waste.",
+      "verification": "Show baseline from a comparable week or predeclared synthetic inventory, menus, usage log, leftover handling and final reconciliation; reviewer checks use of every planned perishable or documented safe reason for disposal. No requirement to eat unsafe food.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.epa.ie/take-action/in-the-home/waste/"
+      ],
+      "sprite": {
+        "concept": "pantryshelf"
+      },
+      "guide": {
+        "title": "Waste Not — Food management",
+        "equipment": "Inventory, shopping list, food-safe storage",
+        "entry": "Inventory expiry dates",
+        "technique": "Use first-expiring suitable food first and account separately for unavoidable scraps.",
+        "exercises": [
+          "Inventory expiry dates",
+          "build interchangeable menu",
+          "portion and store",
+          "reconcile remaining food"
+        ],
+        "mistakes": [
+          "Buying excess to improve apparent reduction: measure the original inventory."
+        ],
+        "milestones": [
+          "Inventory expiry dates",
+          "reconcile remaining food",
+          "Independent successful assessment"
+        ],
+        "test": "Show baseline from a comparable week or predeclared synthetic inventory, menus, usage log, leftover handling and final reconciliation; reviewer checks use of every planned perishable or documented safe reason for disposal. No requirement to eat unsafe food.",
+        "safety": "Discard unsafe food; do not extend use-by dates."
+      }
+    },
+    {
+      "id": "r-def-sauce",
+      "domain": "practical",
+      "skill": "Cooking",
+      "discipline": "Cooking technique",
+      "title": "A Saucy Affair",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-meal"
+      ],
+      "icon": "saucepan",
+      "description": "Produce three distinct sauces demonstrating thickening, emulsification and reduction, each suitable for serving.",
+      "requirement": "Produce three distinct sauces demonstrating thickening, emulsification and reduction, each suitable for serving.",
+      "verification": "Independent cook observes a starch-thickened sauce, stable or appropriately transient emulsion, and reduced sauce; confirms intended consistency, safe preparation and service, with no rescue by replacing all ingredients.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://worldskills.org/what/projects/wsos/2024/events/579/skills/1670/"
+      ],
+      "sprite": {
+        "concept": "saucepan"
+      },
+      "guide": {
+        "title": "A Saucy Affair — Cooking technique",
+        "equipment": "Pan, whisk, measuring utensils, safe ingredients",
+        "entry": "Make small starch mixture",
+        "technique": "Compare mechanisms of thickening, dispersion and concentration; control heat and mixing.",
+        "exercises": [
+          "Make small starch mixture",
+          "practise emulsion with pasteurised ingredients",
+          "reduce a broth",
+          "adjust consistency and season"
+        ],
+        "mistakes": [
+          "Confusing reduction with thickening: observe mass and texture separately."
+        ],
+        "milestones": [
+          "Make small starch mixture",
+          "adjust consistency and season",
+          "Independent successful assessment"
+        ],
+        "test": "Independent cook observes a starch-thickened sauce, stable or appropriately transient emulsion, and reduced sauce; confirms intended consistency, safe preparation and service, with no rescue by replacing all ingredients.",
+        "safety": "Avoid raw egg preparations without safe ingredients; supervise hot pans."
+      }
+    },
+    {
+      "id": "r-def-propagate",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Gardening",
+      "title": "A New Leaf",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-grow"
+      ],
+      "icon": "cuttingpot",
+      "description": "Successfully propagate three new plants using two different vegetative propagation methods and establish growth after transplant.",
+      "requirement": "Successfully propagate three new plants using two different vegetative propagation methods and establish growth after transplant.",
+      "verification": "Dated plant and parent records, method photos and independently confirmed new roots and healthy new growth at a species-appropriate interval. Seed germination does not count.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.rhs.org.uk/propagation/techniques"
+      ],
+      "sprite": {
+        "concept": "cuttingpot"
+      },
+      "guide": {
+        "title": "A New Leaf — Gardening",
+        "equipment": "Suitable non-invasive plants, pots, clean tools",
+        "entry": "Select plant",
+        "technique": "Choose species-appropriate cuttings, division or layering; monitor moisture and roots.",
+        "exercises": [
+          "Select plant",
+          "demonstrate two suitable techniques",
+          "track new growth",
+          "transplant and monitor"
+        ],
+        "mistakes": [
+          "Waterlogging or confusing old leaves with new growth: inspect roots at a suitable time."
+        ],
+        "milestones": [
+          "Select plant",
+          "transplant and monitor",
+          "Independent successful assessment"
+        ],
+        "test": "Dated plant and parent records, method photos and independently confirmed new roots and healthy new growth at a species-appropriate interval. Seed germination does not count.",
+        "safety": "Avoid toxic/invasive plants and sharp tools without supervision."
+      }
+    },
+    {
+      "id": "r-def-compost",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Gardening",
+      "title": "From Rot to Right",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-gardenplan"
+      ],
+      "icon": "compostbin",
+      "description": "Turn suitable household or garden organic material into mature usable compost and apply it to a growing project.",
+      "requirement": "Turn suitable household or garden organic material into mature usable compost and apply it to a growing project.",
+      "verification": "Show dated input log, moisture/aeration management, appropriate maturity signs and safe application; reviewer verifies stable mature product rather than merely collecting scraps.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.rhs.org.uk/soil-composts-mulches/organic-matter-how-to-use-in-garden"
+      ],
+      "sprite": {
+        "concept": "compostbin"
+      },
+      "guide": {
+        "title": "From Rot to Right — Gardening",
+        "equipment": "Compost system, appropriate plant waste, gloves",
+        "entry": "Sort suitable inputs",
+        "technique": "Balance wet and dry material, aerate and monitor maturation.",
+        "exercises": [
+          "Sort suitable inputs",
+          "build pile",
+          "monitor and adjust",
+          "screen mature compost",
+          "apply appropriately"
+        ],
+        "mistakes": [
+          "Adding contaminated or unsuitable feedstocks: use approved local guidance."
+        ],
+        "milestones": [
+          "Sort suitable inputs",
+          "apply appropriately",
+          "Independent successful assessment"
+        ],
+        "test": "Show dated input log, moisture/aeration management, appropriate maturity signs and safe application; reviewer verifies stable mature product rather than merely collecting scraps.",
+        "safety": "Avoid animal waste and hazardous materials; use appropriate hygiene."
+      }
+    },
+    {
+      "id": "r-def-soil",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Gardening",
+      "title": "Ground Work",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-grow"
+      ],
+      "icon": "soilscoop",
+      "description": "Assess the soil in two growing sites and implement an appropriate amendment plan based on texture, drainage and plant needs.",
+      "requirement": "Assess the soil in two growing sites and implement an appropriate amendment plan based on texture, drainage and plant needs.",
+      "verification": "Reviewer checks documented texture/drainage observations for both sites, plant selection, two contrasting justified treatments and follow-up observations. Container-sized sites count.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.rhs.org.uk/soil-composts-mulches/organic-matter-how-to-use-in-garden"
+      ],
+      "sprite": {
+        "concept": "soilscoop"
+      },
+      "guide": {
+        "title": "Ground Work — Gardening",
+        "equipment": "Soil samples or planters, simple drainage test supplies",
+        "entry": "Compare samples",
+        "technique": "Observe and compare structure and drainage rather than relying on arbitrary fertiliser.",
+        "exercises": [
+          "Compare samples",
+          "identify plant requirements",
+          "choose amendment",
+          "repeat observations"
+        ],
+        "mistakes": [
+          "Adding nutrients without a reason: base intervention on observed need."
+        ],
+        "milestones": [
+          "Compare samples",
+          "repeat observations",
+          "Independent successful assessment"
+        ],
+        "test": "Reviewer checks documented texture/drainage observations for both sites, plant selection, two contrasting justified treatments and follow-up observations. Container-sized sites count.",
+        "safety": "Avoid contaminated soil; wash hands; obtain permission."
+      }
+    },
+    {
+      "id": "r-def-energy",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Resource management",
+      "title": "Power Audit",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-household"
+      ],
+      "icon": "energymeter",
+      "description": "Conduct a home energy-use assessment using meter data or a supplied dataset; identify and evaluate three practical reduction options.",
+      "requirement": "Conduct a home energy-use assessment using meter data or a supplied dataset; identify and evaluate three practical reduction options.",
+      "verification": "Provide checked kWh calculation for at least seven daily readings or equivalent dataset, quantified three scenarios and compare cost assumptions against supplied tariffs; no real saving threshold required.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.seai.ie/plan-your-energy-journey/for-your-home/smart-living/smart-meters-and-tariffs"
+      ],
+      "sprite": {
+        "concept": "energymeter"
+      },
+      "guide": {
+        "title": "Power Audit — Resource management",
+        "equipment": "Anonymised meter dataset, appliance data, calculator",
+        "entry": "Interpret readings",
+        "technique": "Distinguish power from energy and fixed from variable costs.",
+        "exercises": [
+          "Interpret readings",
+          "calculate appliance usage",
+          "compare tariff scenarios",
+          "propose safe interventions"
+        ],
+        "mistakes": [
+          "Confusing watts and kWh: explicitly carry units."
+        ],
+        "milestones": [
+          "Interpret readings",
+          "propose safe interventions",
+          "Independent successful assessment"
+        ],
+        "test": "Provide checked kWh calculation for at least seven daily readings or equivalent dataset, quantified three scenarios and compare cost assumptions against supplied tariffs; no real saving threshold required.",
+        "safety": "No opening panels or electrical work; use supplied data if privacy is a concern."
+      }
+    },
+    {
+      "id": "r-def-waste",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Resource management",
+      "title": "Second Life Cycle",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-repairreuse"
+      ],
+      "icon": "sortbins",
+      "description": "Resolve a mixed household waste sorting and disposal challenge, including hazardous or specialist items, through correct local collection routes.",
+      "requirement": "Resolve a mixed household waste sorting and disposal challenge, including hazardous or specialist items, through correct local collection routes.",
+      "verification": "An assessor supplies 20 representative clean samples or photos, six specialist streams among them. Correctly route at least 18, all hazardous items correct; independently identify suitable local disposal source for each specialist stream.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.epa.ie/take-action/in-the-home/waste/"
+      ],
+      "sprite": {
+        "concept": "sortbins"
+      },
+      "guide": {
+        "title": "Second Life Cycle — Resource management",
+        "equipment": "Clean samples, local collection rules",
+        "entry": "Read collection rules",
+        "technique": "Separate reusable, recyclable, organic, residual and specialist waste according to local rules.",
+        "exercises": [
+          "Read collection rules",
+          "sort ordinary streams",
+          "research specialist streams",
+          "audit novel cases"
+        ],
+        "mistakes": [
+          "Wish-cycling: verify locally rather than relying on symbols alone."
+        ],
+        "milestones": [
+          "Read collection rules",
+          "audit novel cases",
+          "Independent successful assessment"
+        ],
+        "test": "An assessor supplies 20 representative clean samples or photos, six specialist streams among them. Correctly route at least 18, all hazardous items correct; independently identify suitable local disposal source for each specialist stream.",
+        "safety": "Use photographs or empty clean materials; no handling batteries damaged or hazardous wastes."
+      }
+    },
+    {
+      "id": "r-def-tripplan",
+      "domain": "practical",
+      "skill": "Outdoor & Navigation",
+      "discipline": "Expedition planning",
+      "title": "Before the Trail",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-compass"
+      ],
+      "icon": "routecard",
+      "description": "Prepare a complete route card for an unfamiliar day hike, including time estimates, hazards, escape routes and weather-based turnaround criteria.",
+      "requirement": "Prepare a complete route card for an unfamiliar day hike, including time estimates, hazards, escape routes and weather-based turnaround criteria.",
+      "verification": "Assessor supplies a local map and plausible weather; route card has accurate distance, ascent, timings, two safe contingency decisions and an independently checked route. No actual hike required.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.mountaineering.ie/content/HowToStart/139"
+      ],
+      "sprite": {
+        "concept": "routecard"
+      },
+      "guide": {
+        "title": "Before the Trail — Expedition planning",
+        "equipment": "Map, forecast, route card",
+        "entry": "Plot accessible route",
+        "technique": "Estimate route demands, identify likely hazards and precommit to conservative decision points.",
+        "exercises": [
+          "Plot accessible route",
+          "estimate time",
+          "mark shelters/exits",
+          "compare weather scenarios",
+          "revise plan"
+        ],
+        "mistakes": [
+          "Relying only on GPS time: account for terrain, conditions and group ability."
+        ],
+        "milestones": [
+          "Plot accessible route",
+          "revise plan",
+          "Independent successful assessment"
+        ],
+        "test": "Assessor supplies a local map and plausible weather; route card has accurate distance, ascent, timings, two safe contingency decisions and an independently checked route. No actual hike required.",
+        "safety": "Desk-based or supervised; avoid hazardous and inaccessible routes."
+      }
+    },
+    {
+      "id": "r-def-relocate",
+      "domain": "practical",
+      "skill": "Outdoor & Navigation",
+      "discipline": "Navigation",
+      "title": "Lost and Found",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-navigation"
+      ],
+      "icon": "mapbearing",
+      "description": "Re-establish position at five supervised unknown safe map locations using visible landmarks and directional observations, without GPS.",
+      "requirement": "Re-establish position at five supervised unknown safe map locations using visible landmarks and directional observations, without GPS.",
+      "verification": "Independent assessor transports or assigns safe locations without revealing position, permits map and compass only; at least four correct locations within a predeclared map-scale tolerance and no unsafe wandering.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.mountaineering.ie/content/StayingSafe/140"
+      ],
+      "sprite": {
+        "concept": "mapbearing"
+      },
+      "guide": {
+        "title": "Lost and Found — Navigation",
+        "equipment": "Map, compass, assessor",
+        "entry": "Match map features",
+        "technique": "Compare terrain and bearings from identifiable landmarks; verify against multiple clues.",
+        "exercises": [
+          "Match map features",
+          "estimate bearings",
+          "intersect two independent clues",
+          "test unknown locations"
+        ],
+        "mistakes": [
+          "Accepting one plausible landmark: seek a second confirming feature."
+        ],
+        "milestones": [
+          "Match map features",
+          "test unknown locations",
+          "Independent successful assessment"
+        ],
+        "test": "Independent assessor transports or assigns safe locations without revealing position, permits map and compass only; at least four correct locations within a predeclared map-scale tolerance and no unsafe wandering.",
+        "safety": "Use safe supervised training terrain; assessor retains location and navigational backup."
+      }
+    },
+    {
+      "id": "r-def-weather",
+      "domain": "practical",
+      "skill": "Outdoor & Navigation",
+      "discipline": "Outdoor decisions",
+      "title": "Cloud with a Chance",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-def-tripplan"
+      ],
+      "icon": "weatherfront",
+      "description": "Make safe proceed, modify or cancel decisions for ten novel outdoor plans using actual or historical weather forecast evidence.",
+      "requirement": "Make safe proceed, modify or cancel decisions for ten novel outdoor plans using actual or historical weather forecast evidence.",
+      "verification": "Qualified outdoor instructor predefines ten cases covering visibility, wind, lightning, temperature and precipitation; at least nine correct including all unsafe cases, with reasons and alternatives.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.mountaineering.ie/content/StayingSafe/140"
+      ],
+      "sprite": {
+        "concept": "weatherfront"
+      },
+      "guide": {
+        "title": "Cloud with a Chance — Outdoor decisions",
+        "equipment": "Historical forecasts, map, instruction",
+        "entry": "Interpret forecast",
+        "technique": "Combine forecast hazards with terrain and group readiness; uncertainty may justify cancellation.",
+        "exercises": [
+          "Interpret forecast",
+          "identify exposure",
+          "practise route modification",
+          "explain no-go criteria"
+        ],
+        "mistakes": [
+          "Treating a warning as a challenge: prioritise safe cancellation."
+        ],
+        "milestones": [
+          "Interpret forecast",
+          "explain no-go criteria",
+          "Independent successful assessment"
+        ],
+        "test": "Qualified outdoor instructor predefines ten cases covering visibility, wind, lightning, temperature and precipitation; at least nine correct including all unsafe cases, with reasons and alternatives.",
+        "safety": "No deliberate exposure to hazardous weather."
+      }
+    },
+    {
+      "id": "r-def-shelter",
+      "domain": "practical",
+      "skill": "Outdoor & Navigation",
+      "discipline": "Outdoor equipment",
+      "title": "Pitch Perfect",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-camp"
+      ],
+      "icon": "tentpeg",
+      "description": "Pitch and pack two kinds of suitable portable shelter, demonstrating stable anchoring, ventilation and waterproofing checks at a safe site.",
+      "requirement": "Pitch and pack two kinds of suitable portable shelter, demonstrating stable anchoring, ventilation and waterproofing checks at a safe site.",
+      "verification": "Instructor chooses a tent and tarp or equivalent shelter; checks stability, site choice, manufacturer procedures, dry storage and damage prevention. No severe-weather trial.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.mountaineering.ie/content/HowToStart/139"
+      ],
+      "sprite": {
+        "concept": "tentpeg"
+      },
+      "guide": {
+        "title": "Pitch Perfect — Outdoor equipment",
+        "equipment": "Two suitable shelters, safe site, instructor",
+        "entry": "Inspect equipment",
+        "technique": "Select a permitted level site, follow manufacturer instructions and check ventilation and anchors.",
+        "exercises": [
+          "Inspect equipment",
+          "pitch tent",
+          "pitch second type",
+          "simulate ordinary rain check",
+          "pack correctly"
+        ],
+        "mistakes": [
+          "Tensioning poorly or ignoring drainage: relocate or adjust before use."
+        ],
+        "milestones": [
+          "Inspect equipment",
+          "pack correctly",
+          "Independent successful assessment"
+        ],
+        "test": "Instructor chooses a tent and tarp or equivalent shelter; checks stability, site choice, manufacturer procedures, dry storage and damage prevention. No severe-weather trial.",
+        "safety": "No extreme-weather tests, fires or sleeping in unsuitable shelters."
+      }
+    },
+    {
+      "id": "r-def-multiday",
+      "domain": "practical",
+      "skill": "Outdoor & Navigation",
+      "discipline": "Expedition planning",
+      "title": "The Long Trail",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-camp"
+      ],
+      "icon": "trekpack",
+      "description": "Plan and safely complete a supervised two-day self-supported walking itinerary with overnight logistics, resupply and documented decision adaptations.",
+      "requirement": "Plan and safely complete a supervised two-day self-supported walking itinerary with overnight logistics, resupply and documented decision adaptations.",
+      "verification": "Independent leader verifies safe route and legal overnight site, carried essential equipment, two days of travel, record of at least one real or simulated contingency decision, and leave-no-trace restoration. Walking speed or distance is not the criterion.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.mountaineering.ie/content/StayingSafe/140"
+      ],
+      "sprite": {
+        "concept": "trekpack"
+      },
+      "guide": {
+        "title": "The Long Trail — Expedition planning",
+        "equipment": "Appropriate kit, guide, route plan",
+        "entry": "Do supported shakedown walk",
+        "technique": "Manage load, weather decisions, food/water availability and campsite logistics over successive days.",
+        "exercises": [
+          "Do supported shakedown walk",
+          "inspect kit",
+          "plan resupply",
+          "complete short overnight route",
+          "complete two-day itinerary"
+        ],
+        "mistakes": [
+          "Treating a distance target as compulsory: adapt or end the plan when unsafe."
+        ],
+        "milestones": [
+          "Do supported shakedown walk",
+          "complete two-day itinerary",
+          "Independent successful assessment"
+        ],
+        "test": "Independent leader verifies safe route and legal overnight site, carried essential equipment, two days of travel, record of at least one real or simulated contingency decision, and leave-no-trace restoration. Walking speed or distance is not the criterion.",
+        "safety": "Supervised suitable weather and route; no remote solo travel required."
+      }
+    },
+    {
+      "id": "r-def-cycling",
+      "domain": "practical",
+      "skill": "Transport",
+      "discipline": "Road skills",
+      "title": "Two Wheels Wise",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-bike"
+      ],
+      "icon": "cyclehelmet",
+      "description": "Make safe decisions in traffic, not merely control the bicycle.",
+      "requirement": "Pass a recognised instructor-assessed public-road cycling course covering junction decisions, signalling, positioning, safe observation and interaction with other road users.",
+      "verification": "Independent qualified instructor certifies assessed road positioning, observation, signalling, junction choice and lawful interactions on an age-appropriate supervised route under local rules; traffic-free handling exercises alone do not qualify. Where on-road assessment is not permitted, defer the award rather than claiming equivalence.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.rsa.ie/road-safety/education/community",
+        "https://www.cyclingireland.ie/get-involved/programmes/"
+      ],
+      "sprite": {
+        "concept": "cyclehelmet"
+      },
+      "guide": {
+        "title": "Two Wheels Wise — Road skills",
+        "equipment": "Roadworthy bicycle, helmet, instructor",
+        "entry": "Practise starting/stopping",
+        "technique": "Learn control and observation on a closed course before judging traffic.",
+        "exercises": [
+          "Practise starting/stopping",
+          "shoulder checks",
+          "signalling and turns",
+          "supervised route decisions"
+        ],
+        "mistakes": [
+          "Looking without checking surroundings or signalling too late: reset controlled drill."
+        ],
+        "milestones": [
+          "Practise starting/stopping",
+          "supervised route decisions",
+          "Independent successful assessment"
+        ],
+        "test": "Independent qualified instructor certifies assessed road positioning, observation, signalling, junction choice and lawful interactions on an age-appropriate supervised route under local rules; traffic-free handling exercises alone do not qualify. Where on-road assessment is not permitted, defer the award rather than claiming equivalence.",
+        "safety": "Use a recognised instructor and current local road rules; follow legal age eligibility and do not enter traffic independently for assessment practice."
+      }
+    },
+    {
+      "id": "r-def-drivetheory",
+      "domain": "practical",
+      "skill": "Transport",
+      "discipline": "Road skills",
+      "title": "Rules of the Road",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "roadsign",
+      "description": "Pass an official or independently proctored equivalent driver-theory assessment covering local road rules, signs and hazard awareness.",
+      "requirement": "Pass an official or independently proctored equivalent driver-theory assessment covering local road rules, signs and hazard awareness.",
+      "verification": "Official pass record or proctored full-length equivalent mapped to the published local syllabus and pass threshold. Independent qualification from actual vehicle operation; historical achievements retained.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.rsa.ie/road-safety/education/community"
+      ],
+      "sprite": {
+        "concept": "roadsign"
+      },
+      "guide": {
+        "title": "Rules of the Road — Road skills",
+        "equipment": "Official curriculum, practice questions",
+        "entry": "Study signs",
+        "technique": "Learn principles and explain decisions rather than memorising one question set.",
+        "exercises": [
+          "Study signs",
+          "analyse junction cases",
+          "practise hazard scenarios",
+          "complete fresh full mock"
+        ],
+        "mistakes": [
+          "Learning image position instead of rule: vary examples."
+        ],
+        "milestones": [
+          "Study signs",
+          "complete fresh full mock",
+          "Independent successful assessment"
+        ],
+        "test": "Official pass record or proctored full-length equivalent mapped to the published local syllabus and pass threshold. Independent qualification from actual vehicle operation; historical achievements retained.",
+        "safety": "No driving required; assessment does not confer legal permission to drive."
+      }
+    },
+    {
+      "id": "r-def-cyclefix",
+      "domain": "practical",
+      "skill": "Transport",
+      "discipline": "Bicycle mechanics",
+      "title": "Straight and True",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-bike"
+      ],
+      "icon": "spokewheel",
+      "description": "Complete a supervised bicycle service on a training bicycle covering brake condition, wheel security and safe manufacturer-approved drivetrain adjustment, with final roadworthiness check.",
+      "requirement": "Complete a supervised bicycle service on a training bicycle covering brake condition, wheel security and safe manufacturer-approved drivetrain adjustment, with final roadworthiness check.",
+      "verification": "Qualified cycle mechanic verifies each named inspection and adjustment, correct tools, no safety-critical defect remains, and controlled function check. No real-road riding until signed off.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.rsa.ie/road-safety/road-users/cyclists"
+      ],
+      "sprite": {
+        "concept": "spokewheel"
+      },
+      "guide": {
+        "title": "Straight and True — Bicycle mechanics",
+        "equipment": "Training bicycle, manufacturer manuals, tools",
+        "entry": "Identify brake and wheel faults",
+        "technique": "Inspect before adjustment, use specified tolerances, verify function independently.",
+        "exercises": [
+          "Identify brake and wheel faults",
+          "inspect drivetrain",
+          "perform permitted adjustment",
+          "final controlled inspection"
+        ],
+        "mistakes": [
+          "Adjusting without identifying the fault: check component specification."
+        ],
+        "milestones": [
+          "Identify brake and wheel faults",
+          "final controlled inspection",
+          "Independent successful assessment"
+        ],
+        "test": "Qualified cycle mechanic verifies each named inspection and adjustment, correct tools, no safety-critical defect remains, and controlled function check. No real-road riding until signed off.",
+        "safety": "Qualified supervision; no unsafe bicycle returned to use."
+      }
+    },
+    {
+      "id": "r-def-tripaccess",
+      "domain": "practical",
+      "skill": "Transport",
+      "discipline": "Travel logistics",
+      "title": "All Aboard",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-transit"
+      ],
+      "icon": "accessbus",
+      "description": "Design and independently validate an accessible multi-leg public transport itinerary for three distinct fictional travellers with mobility, sensory or schedule requirements.",
+      "requirement": "Design and independently validate an accessible multi-leg public transport itinerary for three distinct fictional travellers with mobility, sensory or schedule requirements.",
+      "verification": "Assessor supplies three profiles and live or archived transport data; all routes account for transfer, accessible facilities, constraints, timing and disruption fallback. Explicitly flag unknown availability rather than inventing it.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.rsa.ie/road-safety/education/community"
+      ],
+      "sprite": {
+        "concept": "accessbus"
+      },
+      "guide": {
+        "title": "All Aboard — Travel logistics",
+        "equipment": "Timetables, operator access information, fictional profiles",
+        "entry": "Compare routes",
+        "technique": "Plan from constraints and validate transfer feasibility using operator information.",
+        "exercises": [
+          "Compare routes",
+          "check accessibility",
+          "time connections",
+          "handle simulated disruption"
+        ],
+        "mistakes": [
+          "Assuming nominal access equals actual availability: verify or flag uncertainty."
+        ],
+        "milestones": [
+          "Compare routes",
+          "handle simulated disruption",
+          "Independent successful assessment"
+        ],
+        "test": "Assessor supplies three profiles and live or archived transport data; all routes account for transfer, accessible facilities, constraints, timing and disruption fallback. Explicitly flag unknown availability rather than inventing it.",
+        "safety": "No real traveller disclosure or travel required."
+      }
+    },
+    {
+      "id": "r-def-hazard",
+      "domain": "practical",
+      "skill": "Safety & Care",
+      "discipline": "Emergency response",
+      "title": "The Right Call",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-prepared"
+      ],
+      "icon": "emergencyphone",
+      "description": "Correctly prioritise actions and communicate essential location and incident information during eight emergency-response simulations.",
+      "requirement": "Correctly prioritise actions and communicate essential location and incident information during eight emergency-response simulations.",
+      "verification": "Qualified first-aid instructor sets eight cases; correctly distinguish emergencies, scene safety and escalation in all critical cases, and deliver complete location/condition handover in at least seven. No calls to real emergency services.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.redcross.org/take-a-class/first-aid/performing-first-aid/first-aid-steps"
+      ],
+      "sprite": {
+        "concept": "emergencyphone"
+      },
+      "guide": {
+        "title": "The Right Call — Emergency response",
+        "equipment": "Mock call script, scenarios, instructor",
+        "entry": "Practise location description",
+        "technique": "Identify immediate hazards, call appropriate help and communicate facts clearly within training.",
+        "exercises": [
+          "Practise location description",
+          "simulate dispatch questions",
+          "identify scene hazards",
+          "assess unseen cases"
+        ],
+        "mistakes": [
+          "Trying treatment before scene safety: stop and follow instructor protocol."
+        ],
+        "milestones": [
+          "Practise location description",
+          "assess unseen cases",
+          "Independent successful assessment"
+        ],
+        "test": "Qualified first-aid instructor sets eight cases; correctly distinguish emergencies, scene safety and escalation in all critical cases, and deliver complete location/condition handover in at least seven. No calls to real emergency services.",
+        "safety": "Simulation only; never make a practice call to a real emergency service."
+      }
+    },
+    {
+      "id": "r-def-medlist",
+      "domain": "practical",
+      "skill": "Safety & Care",
+      "discipline": "Healthcare navigation",
+      "title": "On the Record",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-prepared"
+      ],
+      "icon": "medsheet",
+      "description": "Reconcile a fictional medicine list against supplied medication labels and care records, detecting duplication, timing ambiguity and omissions for healthcare-professional review.",
+      "requirement": "Reconcile a fictional medicine list against supplied medication labels and care records, detecting duplication, timing ambiguity and omissions for healthcare-professional review.",
+      "verification": "Pharmacist or trained assessor creates three synthetic cases; record medicine name, strength, instructions and source accurately; flag every seeded ambiguity or mismatch without suggesting dose changes.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www2.healthservice.hse.ie/organisation/qps-improvement/national-medication-safety-programme-safermeds/get-started/"
+      ],
+      "sprite": {
+        "concept": "medsheet"
+      },
+      "guide": {
+        "title": "On the Record — Healthcare navigation",
+        "equipment": "Fictional labels, list template",
+        "entry": "Transcribe a sample list",
+        "technique": "Use a single reconciled list and escalate uncertainty to a pharmacist.",
+        "exercises": [
+          "Transcribe a sample list",
+          "cross-check sources",
+          "mark duplicate or missing entries",
+          "create handover"
+        ],
+        "mistakes": [
+          "Guessing a dose from previous knowledge: record uncertainty and ask a professional."
+        ],
+        "milestones": [
+          "Transcribe a sample list",
+          "create handover",
+          "Independent successful assessment"
+        ],
+        "test": "Pharmacist or trained assessor creates three synthetic cases; record medicine name, strength, instructions and source accurately; flag every seeded ambiguity or mismatch without suggesting dose changes.",
+        "safety": "No real medication use, adjustment or medical advice; fictional records only."
+      }
+    },
+    {
+      "id": "r-def-healthvisit",
+      "domain": "practical",
+      "skill": "Safety & Care",
+      "discipline": "Healthcare navigation",
+      "title": "Ask, Check, Remember",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-def-medlist"
+      ],
+      "icon": "appointmentfolder",
+      "description": "Prepare, conduct and accurately summarise a simulated healthcare appointment, including questions, follow-up instructions and uncertainties requiring clarification.",
+      "requirement": "Prepare, conduct and accurately summarise a simulated healthcare appointment, including questions, follow-up instructions and uncertainties requiring clarification.",
+      "verification": "Trained assessor supplies fictional history and visit script; verify all relevant preparation items and correct teach-back of every predeclared critical instruction, no invented diagnosis or treatment.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.hse.ie/services/prepare-appointment/"
+      ],
+      "sprite": {
+        "concept": "appointmentfolder"
+      },
+      "guide": {
+        "title": "Ask, Check, Remember — Healthcare navigation",
+        "equipment": "Fictional case, appointment checklist, reviewer",
+        "entry": "Plan questions",
+        "technique": "Prepare relevant history, clarify unclear instructions, and record agreed next steps.",
+        "exercises": [
+          "Plan questions",
+          "roleplay appointment",
+          "perform teach-back",
+          "compare summary with script"
+        ],
+        "mistakes": [
+          "Assuming unstated instructions: mark and clarify gaps."
+        ],
+        "milestones": [
+          "Plan questions",
+          "compare summary with script",
+          "Independent successful assessment"
+        ],
+        "test": "Trained assessor supplies fictional history and visit script; verify all relevant preparation items and correct teach-back of every predeclared critical instruction, no invented diagnosis or treatment.",
+        "safety": "No actual sensitive health information or treatment decisions needed."
+      }
+    },
+    {
+      "id": "r-def-remoteaid",
+      "domain": "practical",
+      "skill": "Safety & Care",
+      "discipline": "Emergency response",
+      "title": "Help Beyond the Road",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-firstaid"
+      ],
+      "icon": "aidbackpack",
+      "description": "Complete a recognised assessed outdoor or remote-environment first-aid course with scenario-based assessment.",
+      "requirement": "Complete a recognised assessed outdoor or remote-environment first-aid course with scenario-based assessment.",
+      "verification": "Certificate and provider syllabus showing practical remote-environment scenarios, scene management, evacuation planning and reassessment; recognised provider or qualified equivalent.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.mountaineering.ie/content/FirstAidForAwardsAndSchemes/95"
+      ],
+      "sprite": {
+        "concept": "aidbackpack"
+      },
+      "guide": {
+        "title": "Help Beyond the Road — Emergency response",
+        "equipment": "Accredited course, supervised training equipment",
+        "entry": "Refresh basic first aid",
+        "technique": "Apply existing first-aid competence to delayed professional access and environment-specific decisions under instructor guidance.",
+        "exercises": [
+          "Refresh basic first aid",
+          "attend scenario training",
+          "practise handovers",
+          "complete assessed scenarios"
+        ],
+        "mistakes": [
+          "Improvising beyond scope: follow instructor and emergency professional directions."
+        ],
+        "milestones": [
+          "Refresh basic first aid",
+          "complete assessed scenarios",
+          "Independent successful assessment"
+        ],
+        "test": "Certificate and provider syllabus showing practical remote-environment scenarios, scene management, evacuation planning and reassessment; recognised provider or qualified equivalent.",
+        "safety": "No deliberate emergency or remote exposure; formal supervision required."
+      }
+    },
+    {
+      "id": "r-def-waterhazard",
+      "domain": "practical",
+      "skill": "Safety & Care",
+      "discipline": "Water safety",
+      "title": "Stay on Shore",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-prepared"
+      ],
+      "icon": "liferingpole",
+      "description": "Correctly assess eight everyday water-risk scenarios and demonstrate safe shore-based emergency communication and non-contact rescue choices in simulation.",
+      "requirement": "Correctly assess eight everyday water-risk scenarios and demonstrate safe shore-based emergency communication and non-contact rescue choices in simulation.",
+      "verification": "Water-safety instructor confirms all dangerous entry decisions are rejected, appropriate help escalation and shore-based techniques on dry land or in a controlled approved setting. Distinct from a lifeguard qualification.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://watersafety.ie/i-see-so-many-people-jumping-into-rivers-and-lakes-without-thinking/"
+      ],
+      "sprite": {
+        "concept": "liferingpole"
+      },
+      "guide": {
+        "title": "Stay on Shore — Water safety",
+        "equipment": "Water-safety instructor, approved dry training props",
+        "entry": "Recognise currents and edges",
+        "technique": "Prioritise personal safety and avoid entering water to rescue without qualification.",
+        "exercises": [
+          "Recognise currents and edges",
+          "practise safe location handover",
+          "rehearse instructed reach/throw in dry simulation"
+        ],
+        "mistakes": [
+          "Entering water as the first response: follow trained non-contact alternatives."
+        ],
+        "milestones": [
+          "Recognise currents and edges",
+          "rehearse instructed reach/throw in dry simulation",
+          "Independent successful assessment"
+        ],
+        "test": "Water-safety instructor confirms all dangerous entry decisions are rejected, appropriate help escalation and shore-based techniques on dry land or in a controlled approved setting. Distinct from a lifeguard qualification.",
+        "safety": "No real casualty, unsupervised water entry or hazardous conditions."
+      }
+    },
+    {
+      "id": "r-def-infection",
+      "domain": "practical",
+      "skill": "Safety & Care",
+      "discipline": "Care hygiene",
+      "title": "Clean Hands, Clear Plan",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-safefood"
+      ],
+      "icon": "soapshield",
+      "description": "Demonstrate safe infection-prevention procedures in three simulated household care situations, selecting hand hygiene, surface cleaning and protective measures appropriately.",
+      "requirement": "Demonstrate safe infection-prevention procedures in three simulated household care situations, selecting hand hygiene, surface cleaning and protective measures appropriately.",
+      "verification": "Qualified care instructor supplies scenarios and observation rubric; all contamination-critical steps correct, PPE chosen appropriately, surface products used according to label, and no unsafe mixing.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.hse.ie/conditions/how-to-clean-your-hands/"
+      ],
+      "sprite": {
+        "concept": "soapshield"
+      },
+      "guide": {
+        "title": "Clean Hands, Clear Plan — Care hygiene",
+        "equipment": "Training props, approved cleaning materials, instructor",
+        "entry": "Identify contamination routes",
+        "technique": "Separate clean and contaminated zones and use product instructions.",
+        "exercises": [
+          "Identify contamination routes",
+          "rehearse hand hygiene",
+          "choose cleaning method",
+          "run simulation"
+        ],
+        "mistakes": [
+          "Mixing products or touching clean items with contaminated gloves: stop and reset."
+        ],
+        "milestones": [
+          "Identify contamination routes",
+          "run simulation",
+          "Independent successful assessment"
+        ],
+        "test": "Qualified care instructor supplies scenarios and observation rubric; all contamination-critical steps correct, PPE chosen appropriately, surface products used according to label, and no unsafe mixing.",
+        "safety": "Use benign training materials; no pathogen exposure or chemical mixing."
+      }
+    },
+    {
+      "id": "r-def-carehandover",
+      "domain": "practical",
+      "skill": "Safety & Care",
+      "discipline": "Care coordination",
+      "title": "Safe in Your Hands",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-def-healthvisit"
+      ],
+      "icon": "careclipboard",
+      "description": "Create and execute a simulated support handover for a fictional dependent person, addressing consent, accessibility, routine support, escalation and privacy.",
+      "requirement": "Create and execute a simulated support handover for a fictional dependent person, addressing consent, accessibility, routine support, escalation and privacy.",
+      "verification": "Qualified care assessor defines two cases and critical items; accurate handover, agreed support schedule, safe boundaries and correct escalation in both; no medical tasks outside training.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.hse.ie/services/prepare-appointment/"
+      ],
+      "sprite": {
+        "concept": "careclipboard"
+      },
+      "guide": {
+        "title": "Safe in Your Hands — Care coordination",
+        "equipment": "Fictional care plans, checklists",
+        "entry": "Interpret plan",
+        "technique": "Use person-centred support instructions, confirm consent and distinguish observation from advice.",
+        "exercises": [
+          "Interpret plan",
+          "ask preferences",
+          "rehearse handover",
+          "respond to unexpected support change"
+        ],
+        "mistakes": [
+          "Recording unnecessary private information: limit to agreed need."
+        ],
+        "milestones": [
+          "Interpret plan",
+          "respond to unexpected support change",
+          "Independent successful assessment"
+        ],
+        "test": "Qualified care assessor defines two cases and critical items; accurate handover, agreed support schedule, safe boundaries and correct escalation in both; no medical tasks outside training.",
+        "safety": "Fictional cases; no unsupervised vulnerable-person care."
+      }
+    },
+    {
+      "id": "r-def-payslip",
+      "domain": "practical",
+      "skill": "Life Administration",
+      "discipline": "Financial literacy",
+      "title": "Gross Misunderstanding",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-budget"
+      ],
+      "icon": "payslip",
+      "description": "Reconstruct net pay from six fictional payslips using supplied local tax and deduction rules, and identify any seeded discrepancy.",
+      "requirement": "Reconstruct net pay from six fictional payslips using supplied local tax and deduction rules, and identify any seeded discrepancy.",
+      "verification": "Assessor verifies at least five exact net-pay results within rounding tolerance and every seeded material discrepancy; all tax rules supplied for a fixed year and jurisdiction.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.revenue.ie/en/jobs-and-pensions/what-is-PAYE/index.aspx"
+      ],
+      "sprite": {
+        "concept": "payslip"
+      },
+      "guide": {
+        "title": "Gross Misunderstanding — Financial literacy",
+        "equipment": "Synthetic payslips, official rates, calculator",
+        "entry": "Read example payslip",
+        "technique": "Separate gross pay, deductions, tax credits and net pay.",
+        "exercises": [
+          "Read example payslip",
+          "calculate each deduction",
+          "compare expected and observed net",
+          "solve unseen cases"
+        ],
+        "mistakes": [
+          "Applying the wrong tax year or rounding rules: record assumptions."
+        ],
+        "milestones": [
+          "Read example payslip",
+          "solve unseen cases",
+          "Independent successful assessment"
+        ],
+        "test": "Assessor verifies at least five exact net-pay results within rounding tolerance and every seeded material discrepancy; all tax rules supplied for a fixed year and jurisdiction.",
+        "safety": "No tax filing, personal information or financial advice."
+      }
+    },
+    {
+      "id": "r-def-insurance",
+      "domain": "practical",
+      "skill": "Life Administration",
+      "discipline": "Financial literacy",
+      "title": "Read the Fine Print",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-budget"
+      ],
+      "icon": "insuranceumbrella",
+      "description": "Compare three fictional insurance policies for two household scenarios, identifying premiums, excesses, exclusions and claim outcomes under each.",
+      "requirement": "Compare three fictional insurance policies for two household scenarios, identifying premiums, excesses, exclusions and claim outcomes under each.",
+      "verification": "Independent assessor freezes policy texts and six claim scenarios; correctly calculate all applicable excesses and premiums, identify all exclusion-based noncoverage and justify suitable choices for both profiles.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.ccpc.ie/manage-your-money/day-to-day-finances/insurance/getting-insurance-quotes"
+      ],
+      "sprite": {
+        "concept": "insuranceumbrella"
+      },
+      "guide": {
+        "title": "Read the Fine Print — Financial literacy",
+        "equipment": "Sample policies and fictional profiles",
+        "entry": "Extract exclusions",
+        "technique": "Compare equivalent coverage rather than headline prices.",
+        "exercises": [
+          "Extract exclusions",
+          "calculate out-of-pocket cost",
+          "compare two scenarios",
+          "test unfamiliar claim"
+        ],
+        "mistakes": [
+          "Treating lowest premium as best: compare realistic claim exposure."
+        ],
+        "milestones": [
+          "Extract exclusions",
+          "test unfamiliar claim",
+          "Independent successful assessment"
+        ],
+        "test": "Independent assessor freezes policy texts and six claim scenarios; correctly calculate all applicable excesses and premiums, identify all exclusion-based noncoverage and justify suitable choices for both profiles.",
+        "safety": "No purchase, personal records or professional advice."
+      }
+    },
+    {
+      "id": "r-def-consumer",
+      "domain": "practical",
+      "skill": "Life Administration",
+      "discipline": "Consumer literacy",
+      "title": "For the Record",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-admin"
+      ],
+      "icon": "receiptstamp",
+      "description": "Solve six fictional consumer disputes by identifying applicable local rights, documentary evidence, remedy and escalation path.",
+      "requirement": "Solve six fictional consumer disputes by identifying applicable local rights, documentary evidence, remedy and escalation path.",
+      "verification": "Assessor fixes jurisdiction, date and official guidance; at least five completely correct, including distinguishing change-of-mind from faulty goods. Create a mock evidence pack for one.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.ccpc.ie/consumer-advice/faulty-products-and-goods"
+      ],
+      "sprite": {
+        "concept": "receiptstamp"
+      },
+      "guide": {
+        "title": "For the Record — Consumer literacy",
+        "equipment": "Official consumer guidance, fictional receipts",
+        "entry": "Classify dispute types",
+        "technique": "Identify contract parties, defect/date and lawful remedy before drafting a complaint.",
+        "exercises": [
+          "Classify dispute types",
+          "match remedy",
+          "assemble evidence",
+          "rehearse escalation"
+        ],
+        "mistakes": [
+          "Assuming every return is legally mandatory: distinguish policy and law."
+        ],
+        "milestones": [
+          "Classify dispute types",
+          "rehearse escalation",
+          "Independent successful assessment"
+        ],
+        "test": "Assessor fixes jurisdiction, date and official guidance; at least five completely correct, including distinguishing change-of-mind from faulty goods. Create a mock evidence pack for one.",
+        "safety": "No real merchant contact or claims; simulated documentation only."
+      }
+    },
+    {
+      "id": "r-def-contract",
+      "domain": "practical",
+      "skill": "Life Administration",
+      "discipline": "Consumer literacy",
+      "title": "Terms Applied",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-def-consumer"
+      ],
+      "icon": "contractquill",
+      "description": "Compare three sample service agreements for total cost, renewal, termination, restrictions and unfair or unclear terms; recommend suitable choices for two profiles.",
+      "requirement": "Compare three sample service agreements for total cost, renewal, termination, restrictions and unfair or unclear terms; recommend suitable choices for two profiles.",
+      "verification": "Independent scenario key checks all material fees and term dates and identifies every deliberately hidden or unclear critical term, with written justification. Use fixed local guidance.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.ccpc.ie/consumer-advice/consumer-rights/terms-and-conditions-explained"
+      ],
+      "sprite": {
+        "concept": "contractquill"
+      },
+      "guide": {
+        "title": "Terms Applied — Consumer literacy",
+        "equipment": "Sample agreements, official guide",
+        "entry": "Extract fixed fees",
+        "technique": "Read the whole agreement, calculate whole-term cost and highlight conditions to clarify.",
+        "exercises": [
+          "Extract fixed fees",
+          "calculate termination scenarios",
+          "compare renewal terms",
+          "flag ambiguity"
+        ],
+        "mistakes": [
+          "Ignoring promotional rate expiry: calculate full term."
+        ],
+        "milestones": [
+          "Extract fixed fees",
+          "flag ambiguity",
+          "Independent successful assessment"
+        ],
+        "test": "Independent scenario key checks all material fees and term dates and identifies every deliberately hidden or unclear critical term, with written justification. Use fixed local guidance.",
+        "safety": "No actual contract acceptance or legal advice."
+      }
+    },
+    {
+      "id": "r-def-debt",
+      "domain": "practical",
+      "skill": "Life Administration",
+      "discipline": "Financial literacy",
+      "title": "Out of the Red",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-budget"
+      ],
+      "icon": "debtledger",
+      "description": "Construct and verify two realistic repayment strategies for a fictional multi-debt household, accounting for minimums, interest, essential expenses and changed circumstances.",
+      "requirement": "Construct and verify two realistic repayment strategies for a fictional multi-debt household, accounting for minimums, interest, essential expenses and changed circumstances.",
+      "verification": "Assessor checks monthly reconciliation for six simulated months, all required minimums or a justified formal support pathway, correct interest under supplied terms and explicit response to income shock. No debt or wealth threshold.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.ccpc.ie/manage-your-money/day-to-day-finances/budgeting-resources/building-your-personal-budget-plan"
+      ],
+      "sprite": {
+        "concept": "debtledger"
+      },
+      "guide": {
+        "title": "Out of the Red — Financial literacy",
+        "equipment": "Fictional debt statements, budget template, calculator",
+        "entry": "Calculate interest",
+        "technique": "Prioritise essentials and constraints; compare total interest and cash flow, seek qualified help when infeasible.",
+        "exercises": [
+          "Calculate interest",
+          "build schedules",
+          "compare outcomes",
+          "test changed income"
+        ],
+        "mistakes": [
+          "Promising unaffordable repayment: revise plan or identify support."
+        ],
+        "milestones": [
+          "Calculate interest",
+          "test changed income",
+          "Independent successful assessment"
+        ],
+        "test": "Assessor checks monthly reconciliation for six simulated months, all required minimums or a justified formal support pathway, correct interest under supplied terms and explicit response to income shock. No debt or wealth threshold.",
+        "safety": "No borrowing, investment, or payment; fictional numbers only."
+      }
+    },
+    {
+      "id": "r-def-accessplan",
+      "domain": "practical",
+      "skill": "Life Administration",
+      "discipline": "Independent living",
+      "title": "An Open Door",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-admin"
+      ],
+      "icon": "accesskey",
+      "description": "Assess three fictional housing options for accessibility, budget, transport and tenancy constraints and produce a workable move-in plan for one profile.",
+      "requirement": "Assess three fictional housing options for accessibility, budget, transport and tenancy constraints and produce a workable move-in plan for one profile.",
+      "verification": "Independent reviewer checks eight specified constraints and all disqualifying conditions against supplied documents; chosen option and logistics must satisfy them with explicit uncertainty notes.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.ccpc.ie/consumer-advice/consumer-rights/terms-and-conditions-explained"
+      ],
+      "sprite": {
+        "concept": "accesskey"
+      },
+      "guide": {
+        "title": "An Open Door — Independent living",
+        "equipment": "Fictional listings, tenancy checklist, transport maps",
+        "entry": "Compare listings",
+        "technique": "Screen essential constraints before comparing preference and cost.",
+        "exercises": [
+          "Compare listings",
+          "audit accessibility",
+          "map commute",
+          "assemble move-in timeline"
+        ],
+        "mistakes": [
+          "Treating accessibility claims as verified: document what must be confirmed."
+        ],
+        "milestones": [
+          "Compare listings",
+          "assemble move-in timeline",
+          "Independent successful assessment"
+        ],
+        "test": "Independent reviewer checks eight specified constraints and all disqualifying conditions against supplied documents; chosen option and logistics must satisfy them with explicit uncertainty notes.",
+        "safety": "No personal data, commitments or actual tenancy application."
+      }
+    },
+    {
+      "id": "r-def-event",
+      "domain": "practical",
+      "skill": "Life Administration",
+      "discipline": "Logistics",
+      "title": "The Moving Parts",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-household"
+      ],
+      "icon": "eventcrate",
+      "description": "Plan and run a low-risk community or school activity for at least ten participants, with delegated roles, accessibility, schedule, contingency and post-event reconciliation.",
+      "requirement": "Plan and run a low-risk community or school activity for at least ten participants, with delegated roles, accessibility, schedule, contingency and post-event reconciliation.",
+      "verification": "Responsible adult or organiser verifies actual event completion; inspect plan, attendance count without names, budget balanced to receipts, risk controls, role allocation and a debrief addressing one improvement. No spending threshold.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.rsa.ie/road-safety/education/community"
+      ],
+      "sprite": {
+        "concept": "eventcrate"
+      },
+      "guide": {
+        "title": "The Moving Parts — Logistics",
+        "equipment": "Permitted venue, organiser, planning sheet",
+        "entry": "Create scope",
+        "technique": "Break event into dependent tasks, assign ownership, verify capacity and plan contingencies.",
+        "exercises": [
+          "Create scope",
+          "prepare contingency and roles",
+          "rehearse handover",
+          "run event",
+          "reconcile and debrief"
+        ],
+        "mistakes": [
+          "Planning without assigning responsibility: name an accountable role for each task."
+        ],
+        "milestones": [
+          "Create scope",
+          "reconcile and debrief",
+          "Independent successful assessment"
+        ],
+        "test": "Responsible adult or organiser verifies actual event completion; inspect plan, attendance count without names, budget balanced to receipts, risk controls, role allocation and a debrief addressing one improvement. No spending threshold.",
+        "safety": "Obtain venue permission, adult supervision if needed, consent and proportionate risk plan."
+      }
+    },
+    {
+      "id": "r-def-move",
+      "domain": "practical",
+      "skill": "Life Administration",
+      "discipline": "Logistics",
+      "title": "Packed and Ready",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-def-accessplan"
+      ],
+      "icon": "movingbox",
+      "description": "Coordinate a simulated household move with an item inventory, packing/load plan, route, utilities transfer checklist and revised schedule after disruption.",
+      "requirement": "Coordinate a simulated household move with an item inventory, packing/load plan, route, utilities transfer checklist and revised schedule after disruption.",
+      "verification": "Assessor supplies item dimensions/weights, constraints and surprise delay; all items accounted for, capacities and safety limits honoured, essential services scheduled and updated plan feasible. No actual move required.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.ccpc.ie/consumer-advice/consumer-rights/terms-and-conditions-explained"
+      ],
+      "sprite": {
+        "concept": "movingbox"
+      },
+      "guide": {
+        "title": "Packed and Ready — Logistics",
+        "equipment": "Synthetic inventory, floor plan, schedule",
+        "entry": "Measure simulated items",
+        "technique": "Group items by fragility, handling and dependency; sequence access and services.",
+        "exercises": [
+          "Measure simulated items",
+          "pack/load on paper",
+          "plan arrival",
+          "handle delay",
+          "verify inventory"
+        ],
+        "mistakes": [
+          "Prioritising space over safe handling: preserve weight limits and access."
+        ],
+        "milestones": [
+          "Measure simulated items",
+          "verify inventory",
+          "Independent successful assessment"
+        ],
+        "test": "Assessor supplies item dimensions/weights, constraints and surprise delay; all items accounted for, capacities and safety limits honoured, essential services scheduled and updated plan feasible. No actual move required.",
+        "safety": "Use simulated load calculations; no heavy lifting required."
+      }
+    },
+    {
+      "id": "r-def-repairdecision",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Household management",
+      "title": "Mend or Move On",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-diy"
+      ],
+      "icon": "repairtag",
+      "description": "Diagnose six fictional household product faults and choose repair, maintenance, professional service or responsible disposal based on evidence.",
+      "requirement": "Diagnose six fictional household product faults and choose repair, maintenance, professional service or responsible disposal based on evidence.",
+      "verification": "Assessor sets six cases with known faults and cost/safety information; at least five right decisions, all electrical, gas, structural or hazardous cases correctly referred; justify disposal routes.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.epa.ie/take-action/in-the-home/waste/"
+      ],
+      "sprite": {
+        "concept": "repairtag"
+      },
+      "guide": {
+        "title": "Mend or Move On — Household management",
+        "equipment": "Sample fault reports, manufacturer documents",
+        "entry": "Inspect benign faults",
+        "technique": "Separate observation from diagnosis, compare repairability and hazard boundaries.",
+        "exercises": [
+          "Inspect benign faults",
+          "locate manufacturer care guidance",
+          "compare repair options",
+          "triage unseen case"
+        ],
+        "mistakes": [
+          "Attempting internal hazardous repair: defer to qualified service."
+        ],
+        "milestones": [
+          "Inspect benign faults",
+          "triage unseen case",
+          "Independent successful assessment"
+        ],
+        "test": "Assessor sets six cases with known faults and cost/safety information; at least five right decisions, all electrical, gas, structural or hazardous cases correctly referred; justify disposal routes.",
+        "safety": "No opening mains equipment, chemicals or structural work."
+      }
+    },
+    {
+      "id": "r-def-gardenwater",
+      "domain": "practical",
+      "skill": "Home & Maintenance",
+      "discipline": "Gardening",
+      "title": "Every Drop Counts",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-def-soil"
+      ],
+      "icon": "wateringcan",
+      "description": "Design and operate a low-risk water-efficient growing system for two contrasting plant needs, documenting measured watering and healthy plant response over four weeks.",
+      "requirement": "Design and operate a low-risk water-efficient growing system for two contrasting plant needs, documenting measured watering and healthy plant response over four weeks.",
+      "verification": "Independent reviewer verifies measured water records, appropriate drainage, comparison of needs, justified schedule revision and surviving healthy plants. No arbitrary consumption-reduction target.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://www.rhs.org.uk/soil-composts-mulches/organic-matter-how-to-use-in-garden"
+      ],
+      "sprite": {
+        "concept": "wateringcan"
+      },
+      "guide": {
+        "title": "Every Drop Counts — Gardening",
+        "equipment": "Planters, measuring jug, soil moisture observation",
+        "entry": "Inspect drainage",
+        "technique": "Water according to plant need and drainage, not a rigid timer.",
+        "exercises": [
+          "Inspect drainage",
+          "establish baseline",
+          "compare mulch or watering schedule",
+          "adjust based on observations"
+        ],
+        "mistakes": [
+          "Watering all species equally: adapt to observed plant response."
+        ],
+        "milestones": [
+          "Inspect drainage",
+          "adjust based on observations",
+          "Independent successful assessment"
+        ],
+        "test": "Independent reviewer verifies measured water records, appropriate drainage, comparison of needs, justified schedule revision and surviving healthy plants. No arbitrary consumption-reduction target.",
+        "safety": "Use safe accessible water source; no drinking-water contamination or plumbing alteration."
+      }
+    },
+    {
+      "id": "r-def-foodscale",
+      "domain": "practical",
+      "skill": "Cooking",
+      "discipline": "Cooking logistics",
+      "title": "In Good Measure",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "r-threecourse"
+      ],
+      "icon": "scalesbowl",
+      "description": "Adapt three recipes to substantially different serving counts and execute one scaled recipe with correct yield and safe cooking adjustments.",
+      "requirement": "Adapt three recipes to substantially different serving counts and execute one scaled recipe with correct yield and safe cooking adjustments.",
+      "verification": "Assessor verifies all ingredient conversions and realistic batch/heat adjustments for three recipes; observe one cooked result matching target portions and safe doneness.",
+      "counts": true,
+      "origin": [
+        "definitive-review-2026-12-28"
+      ],
+      "status": "candidate",
+      "position": {
+        "compact": [
+          0,
+          0
+        ],
+        "expanded": [
+          0,
+          0
+        ]
+      },
+      "sources": [
+        "https://worldskills.org/what/projects/wsos/2024/events/579/skills/1670/"
+      ],
+      "sprite": {
+        "concept": "scalesbowl"
+      },
+      "guide": {
+        "title": "In Good Measure — Cooking logistics",
+        "equipment": "Recipes, kitchen scale, utensils",
+        "entry": "Scale simple recipe",
+        "technique": "Scale amounts by ratio while adapting vessel capacity, heating and seasoning checks.",
+        "exercises": [
+          "Scale simple recipe",
+          "convert units",
+          "plan batch sizes",
+          "cook and check yield"
+        ],
+        "mistakes": [
+          "Multiplying cooking time directly by servings: account for thickness and batch size."
+        ],
+        "milestones": [
+          "Scale simple recipe",
+          "cook and check yield",
+          "Independent successful assessment"
+        ],
+        "test": "Assessor verifies all ingredient conversions and realistic batch/heat adjustments for three recipes; observe one cooked result matching target portions and safe doneness.",
+        "safety": "Use safe ingredient handling and supervision for heat."
+      }
+    }
+  ],
+  "parents": {
+    "r-meal": null,
+    "r-threecourse": "r-meal",
+    "r-baking": "r-meal",
+    "r-cuisine": "r-threecourse",
+    "r-knots": "r-compass",
+    "r-navigation": "r-compass",
+    "r-camp": "r-navigation",
+    "r-sew": "r-tools",
+    "r-diy": "r-tools",
+    "r-build": "r-diy",
+    "r-grow": "r-tools",
+    "r-drive": "r-def-drivetheory",
+    "r-bike": null,
+    "r-firstaid": "r-cpr",
+    "r-water": "r-firstaid",
+    "r-budget": "r-admin",
+    "r-admin": null,
+    "r-safefood": "r-meal",
+    "r-banquet": "r-threecourse",
+    "r-compass": null,
+    "r-orienteer": "r-compass",
+    "r-tools": null,
+    "r-garment": "r-sew",
+    "r-preserve": "r-safefood",
+    "r-gardenplan": "r-grow",
+    "r-cpr": null,
+    "r-prepared": null,
+    "r-transit": null,
+    "r-repairreuse": "r-diy",
+    "r-household": "r-admin",
+    "r-carcare": "r-drive",
+    "r-waterstop": "r-tools",
+    "r-accountcare": "r-admin",
+    "r-foodcontrol": "r-safefood",
+    "r-def-knife": "r-meal",
+    "r-def-allergens": "r-safefood",
+    "r-def-pantry": "r-preserve",
+    "r-def-sauce": "r-meal",
+    "r-def-propagate": "r-grow",
+    "r-def-compost": "r-gardenplan",
+    "r-def-soil": "r-grow",
+    "r-def-energy": "r-household",
+    "r-def-waste": "r-repairreuse",
+    "r-def-tripplan": "r-compass",
+    "r-def-relocate": "r-navigation",
+    "r-def-weather": "r-def-tripplan",
+    "r-def-shelter": "r-camp",
+    "r-def-multiday": "r-camp",
+    "r-def-cycling": "r-bike",
+    "r-def-drivetheory": null,
+    "r-def-cyclefix": "r-bike",
+    "r-def-tripaccess": "r-transit",
+    "r-def-hazard": "r-prepared",
+    "r-def-medlist": "r-prepared",
+    "r-def-healthvisit": "r-def-medlist",
+    "r-def-remoteaid": "r-firstaid",
+    "r-def-waterhazard": "r-prepared",
+    "r-def-infection": "r-safefood",
+    "r-def-carehandover": "r-def-healthvisit",
+    "r-def-payslip": "r-budget",
+    "r-def-insurance": "r-budget",
+    "r-def-consumer": "r-admin",
+    "r-def-contract": "r-def-consumer",
+    "r-def-debt": "r-budget",
+    "r-def-accessplan": "r-admin",
+    "r-def-event": "r-household",
+    "r-def-move": "r-def-accessplan",
+    "r-def-repairdecision": "r-diy",
+    "r-def-gardenwater": "r-def-soil",
+    "r-def-foodscale": "r-threecourse"
+  },
+  "audit": [
+    {
+      "id": "r-meal",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": null,
+      "requirement": "Prepare a complete balanced meal from basic ingredients independently, demonstrating safe food preparation and cleanup.",
+      "verification": "Independent observer checks ingredients, safe storage and preparation, separation of raw and ready-to-eat food, appropriate cooking and cleanup; applicable local food-safety guidance."
+    },
+    {
+      "id": "r-threecourse",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-meal",
+      "requirement": "Prepare and serve a three-course meal from scratch.",
+      "verification": "Menu, ingredient list, preparation sequence and completed three courses served in intended order; observer checks food safety, doneness and timing."
+    },
+    {
+      "id": "r-baking",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-meal",
+      "requirement": "Bake a yeast-leavened loaf from basic ingredients with a cooked interior and usable crumb.",
+      "verification": "Recipe and mixing/proofing/baking evidence; sliced finished loaf reviewed for appropriate doneness and crumb. No unsafe tasting of dough."
+    },
+    {
+      "id": "r-cuisine",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-threecourse",
+      "requirement": "Prepare five substantial traditional dishes from five distinct culinary traditions, applying their characteristic techniques.",
+      "verification": "Five separate dish records, credible culinary references and documented defining techniques; independent reviewer confirms safe complete dishes and respectful attribution. No cost or nationality requirement."
+    },
+    {
+      "id": "r-knots",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-compass",
+      "requirement": "Correctly tie five essential knots from memory: bowline, figure-eight, clove hitch, sheet bend and taut-line hitch, and explain one appropriate general use for each.",
+      "verification": "An observer names five knots in random order; tie each correctly without aids, inspect structure, and describe one ordinary use. Never use as proof of life-safety rigging competency."
+    },
+    {
+      "id": "r-navigation",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-compass",
+      "requirement": "Navigate a supervised unfamiliar marked route using a paper map and compass, correctly reaching five planned checkpoints without GPS guidance.",
+      "verification": "Competent observer preselects five check points on a safe permitted unfamiliar route and confirms independently arrived at each using map/compass only; emergency GPS/communications always available and use them if necessary, with no penalty for abandoning unsafe attempts."
+    },
+    {
+      "id": "r-camp",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-navigation",
+      "requirement": "Independently plan and safely complete an overnight camping trip with shelter, appropriate supplies, water access, weather plan and leave-no-trace cleanup.",
+      "verification": "Observer reviews weather, legal access, shelter, food/water, communication and contingency plan; safely complete overnight stay with suitable supervision and leave site clean."
+    },
+    {
+      "id": "r-sew",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-tools",
+      "requirement": "Repair a common clothing tear, replace a button and hem a garment, producing durable functional results.",
+      "verification": "Before/after record; independent inspection confirms hem holds, button functions securely and tear remains closed under ordinary use."
+    },
+    {
+      "id": "r-diy",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-tools",
+      "requirement": "Safely diagnose and repair a non-electrical household object, restoring its intended function without replacing the entire object.",
+      "verification": "Document initial fault, diagnosis, repair and restored intended function over repeated ordinary-use checks; no mains, gas, asbestos, pressurised or structural work."
+    },
+    {
+      "id": "r-build",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-diy",
+      "requirement": "Build a usable piece of simple furniture or storage from a plan, with sound joints and stable construction.",
+      "verification": "Plan and dimensions, materials, process photos and independent inspection of joints, stability and intended lightweight use; appropriate workshop supervision and tools."
+    },
+    {
+      "id": "r-grow",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-tools",
+      "requirement": "Grow an edible plant from seed to a usable harvest, documenting care and the harvested produce.",
+      "verification": "Dated sowing and growth records, safe harvest of edible species; observer or photos confirm usable crop. Container growing qualifies; no minimum harvest weight."
+    },
+    {
+      "id": "r-drive",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-def-drivetheory",
+      "requirement": "Earn a full valid passenger-car driving licence through the required legal assessment process.",
+      "verification": "Licence or pass record from the jurisdiction’s authorised body (e.g. NDLS/RSA in Ireland), entitlement verified with sensitive identifiers redacted; award is historical, not permission to drive when expired."
+    },
+    {
+      "id": "r-bike",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": null,
+      "requirement": "Demonstrate a safe bicycle pre-ride inspection and independently replace an inner tube or repair a puncture, returning the bicycle to service.",
+      "verification": "Observer verifies wheel fastening, tyre pressure, brake checks and puncture repair using manufacturer instructions; safe static function test before any ride."
+    },
+    {
+      "id": "r-firstaid",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-cpr",
+      "requirement": "Earn a recognised first-aid qualification through theoretical and practical assessment (e.g. Irish PHECC First Aid Response or jurisdictional equivalent).",
+      "verification": "Certificate, awarding/training organisation and assessment type; historical credit survives expiry but never implies current authorisation or competence."
+    },
+    {
+      "id": "r-water",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-firstaid",
+      "requirement": "Earn a recognised lifeguarding or water-safety rescue qualification with a practical assessment.",
+      "verification": "Recognised lifeguard or water-rescue qualification and scope (e.g. Water Safety Ireland pool lifeguard, or equivalent); evidence of formal supervised practical assessment and certificate. Historical credit is not current permission to practise."
+    },
+    {
+      "id": "r-budget",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-admin",
+      "requirement": "Create a balanced monthly budget from a realistic anonymous case study, reconcile a sample statement, and correctly compare total fees and interest for two simulated borrowing or savings products.",
+      "verification": "Case rubric with known answers checks reconciled balance, essential and discretionary costs, contingency, fees, interest and explanation of trade-offs. No real purchase, debt or investment required."
+    },
+    {
+      "id": "r-admin",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": null,
+      "requirement": "Correctly complete a realistic simulated independent-living administration pack: tenancy comparison, service bill check, appointment plan and essential-document checklist.",
+      "verification": "Fixed fictional case with cost and deadline facts; reviewer checks correct tenancy comparison, service-bill reconciliation, feasible appointment plan and essential-document/privacy checklist; no real contracts or identifiers."
+    },
+    {
+      "id": "r-safefood",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-meal",
+      "requirement": "Safely prepare a complete packed meal for later consumption and explain how to transport, cool, store and reheat it appropriately for its ingredients.",
+      "verification": "Observer checks safe temperature control and storage, cross-contamination prevention, allergen awareness and hygienic cleanup using local food safety guidance; no unsafe prolonged storage."
+    },
+    {
+      "id": "r-banquet",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-threecourse",
+      "requirement": "Plan, prepare and serve a complete meal for eight people with at least one clearly communicated dietary requirement, coordinating timing and safe service.",
+      "verification": "Menu, allergen plan, schedule, ingredient list, meal evidence and independent observer confirms eight portions, timing, appropriate alternative or inclusive meal, hygiene and cleanup. Consenting recipients; costs are irrelevant."
+    },
+    {
+      "id": "r-compass",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": null,
+      "requirement": "On a safe supervised site, orient a paper map, determine five preselected bearings, and identify five matching mapped landmarks or checkpoints without GPS guidance.",
+      "verification": "Independent observer records bearings within predeclared equipment-appropriate tolerance, correct map orientation and matched landmarks; emergency device remains available."
+    },
+    {
+      "id": "r-orienteer",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-compass",
+      "requirement": "Complete a sanctioned or equivalently independently assessed orienteering course of an appropriate intermediate technical difficulty with every required control accepted and no navigational prompting.",
+      "verification": "Official valid result or assessor route plan, control records and route choices; course appropriate to experience and age, no unsafe speed or remote-route requirement."
+    },
+    {
+      "id": "r-tools",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": null,
+      "requirement": "Independently assemble a useful small flat-pack or simple kit object using correctly measured dimensions, suitable hand tools and safe technique.",
+      "verification": "Instructions or plan, process and independent inspection of secure joints, stability and intended function. No power-tool or hazardous-work requirement."
+    },
+    {
+      "id": "r-garment",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-sew",
+      "requirement": "Construct a complete wearable garment from a pattern or original measured design, with functional seams, appropriate closures and a fit check.",
+      "verification": "Pattern and process evidence; independent inspection of sound seams and wearable fit. User-defined private fit checks accepted; no public body photos."
+    },
+    {
+      "id": "r-preserve",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-safefood",
+      "requirement": "Prepare, safely cool, portion, label and freeze a batch of suitable food, then thaw and consume a selected portion safely with acceptable quality.",
+      "verification": "Ingredient, date and storage record; observer checks appropriate temperatures, labeling and safe thaw/reheat guidance. No pressure canning, room-temperature preservation or risky fermentation."
+    },
+    {
+      "id": "r-gardenplan",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-grow",
+      "requirement": "Produce a documented harvest from three different edible plant species in one growing project, adapting the plan to observed needs and preventing waste.",
+      "verification": "Site or container plan, records of watering/soil/pest management, documented safe harvests from all three species. No minimum land size, purchased input or yield."
+    },
+    {
+      "id": "r-cpr",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": null,
+      "requirement": "Earn an assessed basic cardiac first response or CPR/AED qualification from a recognised training provider, including practical manikin assessment.",
+      "verification": "Award record and provider; in Ireland PHECC CFR Community or jurisdictional equivalent. Training-only demonstration, no live emergency required; no current practice claim after expiry."
+    },
+    {
+      "id": "r-prepared",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": null,
+      "requirement": "Create and independently demonstrate a realistic household emergency plan covering safe escape, communication, severe-weather readiness and essential supplies; run a tabletop scenario for each.",
+      "verification": "Paper or digital plan with no sensitive addresses published; observer checks three realistic scenarios, safe actions and appropriate emergency escalation. Never simulate dangerous physical conditions."
+    },
+    {
+      "id": "r-transit",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": null,
+      "requirement": "Plan and complete a safe unfamiliar return journey using public transport, including an independently verified viable alternative for a disruption.",
+      "verification": "Time, route and fare plan; anonymised journey evidence and simulated disruption response. Age-appropriate permission/supervision, no minimum distance or expense; assisted accessibility arrangements allowed."
+    },
+    {
+      "id": "r-repairreuse",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-diy",
+      "requirement": "Bring a nonhazardous worn or discarded object into a genuinely useful new function through safe material repair or redesign, and demonstrate that it works.",
+      "verification": "Before/after record, rationale, material list and independent repeated ordinary-use test; distinguish repurposing from r-diy restoration. No unsafe electrical, battery or structural work."
+    },
+    {
+      "id": "r-household",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-admin",
+      "requirement": "Complete a realistic independent-household simulation spanning four weeks of changing scenarios, including scheduled essential administration, food and transport planning, budget reconciliation, maintenance triage and an unexpected disruption.",
+      "verification": "Frozen fictional input pack and objective rubric; independent assessor checks exact payment/deadline calculations, feasible alternatives, safety/privacy, and final reconciled budget. No actual tenancy, loans or purchases required."
+    },
+    {
+      "id": "r-carcare",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-drive",
+      "requirement": "Perform a manufacturer-guided basic vehicle safety inspection under suitable adult or qualified supervision: tyre condition, lights, visibility, warning indicators and accessible fluid checks; explain when to stop driving and seek professional help.",
+      "verification": "Competent owner/instructor checks the manufacturer-guided low-risk stationary inspection with engine off, using a predeclared rubric for tyres, lights, visibility, warning indicators and only safe accessible checks (or simulation where necessary). Identify a simulated stop-driving defect and escalation route. No hot/pressurised systems, traction battery, lifting, repairs, or roadworthiness certification."
+    },
+    {
+      "id": "r-waterstop",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-tools",
+      "requirement": "On a supervised safe training fixture or disconnected mock-up, identify a simulated leak, locate and operate the correct isolation control, contain escaped water and explain when to call a plumber.",
+      "verification": "On a disconnected, low-risk training fixture, independently demonstrate all four named actions including identifying correct isolation control and explaining restoration/escalation. Simulate rather than operate real mains, gas, electrical or pressurised systems. Fail if unsafe or wrong control is chosen; retry on new mock scenario after instruction."
+    },
+    {
+      "id": "r-accountcare",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-admin",
+      "requirement": "Configure a disposable demonstration account set with unique credentials managed safely, multifactor authentication or passkeys where supported, an independent recovery route and a simulated lockout recovery.",
+      "verification": "Reviewer observes two distinct disposable account configurations, safe unique credential management, strong authentication where available, a separately available supported recovery route, and recovery from a simulated unavailable authenticator. Confirm restored access without seeing or recording secret material, private accounts, passwords, codes or backup keys."
+    },
+    {
+      "id": "r-foodcontrol",
+      "decision": "retain",
+      "reason": "Preserve published/proposed criterion and evidence; primary displayed parent is a suggested relationship, not required for completion.",
+      "parent": "r-safefood",
+      "requirement": "Complete a recognised assessed food safety course covering personal hygiene, allergens, contamination prevention and safe time/temperature control, or an instructor-assessed equivalent practical simulation.",
+      "verification": "Record provider, assessment date, syllabus and passed assessment OR qualified instructor-assessed equivalent. Confirm practical checks cover hygiene, allergens, cross-contamination and time/temperature control with a pre-agreed local rubric and simulated logging. Any critical safety error fails; certificate attendance alone is insufficient. Not a claim of regulator-issued qualification."
+    }
+  ],
+  "sources": [
+    "https://watersafety.ie/i-see-so-many-people-jumping-into-rivers-and-lakes-without-thinking/",
+    "https://worldskills.org/what/projects/wsos/2024/events/579/skills/1670/",
+    "https://www.ccpc.ie/consumer-advice/consumer-rights/terms-and-conditions-explained",
+    "https://www.ccpc.ie/consumer-advice/faulty-products-and-goods",
+    "https://www.ccpc.ie/manage-your-money/day-to-day-finances/budgeting-resources/building-your-personal-budget-plan",
+    "https://www.ccpc.ie/manage-your-money/day-to-day-finances/insurance/getting-insurance-quotes",
+    "https://www.epa.ie/take-action/in-the-home/waste/",
+    "https://www.fsai.ie/consumer-advice/food-allergens",
+    "https://www.hse.ie/conditions/how-to-clean-your-hands/",
+    "https://www.hse.ie/services/prepare-appointment/",
+    "https://www.mountaineering.ie/content/FirstAidForAwardsAndSchemes/95",
+    "https://www.mountaineering.ie/content/HowToStart/139",
+    "https://www.mountaineering.ie/content/StayingSafe/140",
+    "https://www.redcross.org/take-a-class/first-aid/performing-first-aid/first-aid-steps",
+    "https://www.revenue.ie/en/jobs-and-pensions/what-is-PAYE/index.aspx",
+    "https://www.rhs.org.uk/propagation/techniques",
+    "https://www.rhs.org.uk/soil-composts-mulches/organic-matter-how-to-use-in-garden",
+    "https://www.rsa.ie/road-safety/education/community",
+    "https://www.rsa.ie/road-safety/road-users/cyclists",
+    "https://www.seai.ie/plan-your-energy-journey/for-your-home/smart-living/smart-meters-and-tariffs",
+    "https://www2.healthservice.hse.ie/organisation/qps-improvement/national-medication-safety-programme-safermeds/get-started/"
+  ],
+  "counts": {
+    "Cooking": 13,
+    "Outdoor & Navigation": 10,
+    "Home & Maintenance": 16,
+    "Transport": 8,
+    "Safety & Care": 11,
+    "Life Administration": 12
+  },
+  "notes": [
+    "All 30 published and four master proposals preserved. No removal or requirement rewrite.",
+    "36 distinct candidates; all assessment thresholds are UC proposals and sources inform techniques rather than certify tiers.",
+    "Most new assessments use simulations or low-cost supervised demonstrations; no actual spending, health disclosures, risky travel or hazardous repairs.",
+    "The practical cycling instructor assessment is the previously proposed learning-only gap.",
+    "Excluded emergency kit as overlapping household preparedness, bill audit as overlapping administration, and ordinary storage inventory as insufficiently distinctive.",
+    "Difficulty based on complexity, judgment and independent proficiency, never expense or danger."
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "parents": {
+    "i-countries": "i-map50",
+    "i-flags": "i-flags50",
+    "i-capitals": "i-capitals50",
+    "i-subdivisions": "i-countries",
+    "i-geography": "i-capitals",
+    "i-periodic": null,
+    "i-physics": "i-mechanics",
+    "i-science": "i-physics",
+    "i-math": null,
+    "i-calculus": "i-trigonometry",
+    "i-proof": "i-proof-found",
+    "i-olympiad": "i-proof",
+    "i-history": null,
+    "i-literacy": null,
+    "i-philosophy": "i-formalvalidity",
+    "i-economics": null,
+    "i-chess1000": null,
+    "i-chess1500": "i-chess1000",
+    "i-otb": "i-chess1000",
+    "i-fide2000": "i-fide1600",
+    "i-gm": "i-fide2000",
+    "i-chessblind": "i-chess1500",
+    "i-logic": "i-formalvalidity",
+    "i-astronomy": "i-celestial",
+    "i-biology": null,
+    "i-map50": null,
+    "i-flags50": "i-map50",
+    "i-capitals50": "i-map50",
+    "i-chemistry": "i-molecules",
+    "i-data": "i-probability",
+    "i-proof-found": "i-formalvalidity",
+    "i-linguistic": "i-logic",
+    "i-iol": "i-linguistic",
+    "i-media": null,
+    "i-map-inference": "i-countries",
+    "i-fide1600": "i-otb",
+    "i-chess1800": "i-chess1500",
+    "i-scrabble": null,
+    "i-scrabble-expert": "i-scrabble",
+    "i-celestial": null,
+    "i-math-olympiad-hidden": "i-olympiad",
+    "i-watersheds": "i-map50",
+    "i-titration": "i-equilibrium",
+    "i-optics": "i-physics",
+    "i-probability": "i-math",
+    "i-mechanics": null,
+    "i-projection": "i-map50",
+    "i-climatology": "i-projection",
+    "i-geologicmap": "i-watersheds",
+    "i-thermal": "i-physics",
+    "i-orbits": "i-physics",
+    "i-spectra": "i-optics",
+    "i-exoplanets": "i-spectra",
+    "i-molecules": "i-periodic",
+    "i-equilibrium": "i-chemistry",
+    "i-genetics": "i-biology",
+    "i-evolution": "i-genetics",
+    "i-physiology": "i-biology",
+    "i-microbiology": "i-biology",
+    "i-trigonometry": "i-math",
+    "i-linearalgebra": "i-calculus",
+    "i-diffeq": "i-calculus",
+    "i-numbertheory": "i-proof-found",
+    "i-graphtheory": "i-proof-found",
+    "i-statinference": "i-data",
+    "i-formalvalidity": null,
+    "i-archivehistory": "i-media",
+    "i-archaeology": "i-archivehistory",
+    "i-civiccomparison": "i-history",
+    "i-microeconomics": "i-economics",
+    "i-ethicstradeoffs": "i-philosophy",
+    "i-psychresearch": "i-media",
+    "i-culturalanalysis": "i-archivehistory",
+    "i-go-found": null,
+    "i-go-shodan": "i-go-found",
+    "i-bridge": null
+  },
+  "changes": [
+    {
+      "id": "i-flags50",
+      "from": null,
+      "to": "i-map50",
+      "reason": "Recognition of countries on maps develops into identification through national symbols; original flag criteria are independent."
+    },
+    {
+      "id": "i-capitals50",
+      "from": null,
+      "to": "i-map50",
+      "reason": "Country location and capital association are related geographic recall branches."
+    },
+    {
+      "id": "i-geography",
+      "from": "i-countries",
+      "to": "i-capitals",
+      "reason": "The combined atlas explicitly integrates the complete-capitals milestone with flags and countries; the existing country/flag links remain unchanged."
+    },
+    {
+      "id": "i-chemistry",
+      "from": "i-periodic",
+      "to": "i-molecules",
+      "reason": "Moving from atomic identities to Lewis structures and molecular shapes is a direct conceptual foundation for the broader chemistry assessment."
+    },
+    {
+      "id": "i-titration",
+      "from": "i-chemistry",
+      "to": "i-equilibrium",
+      "reason": "Titration requires acid\u2013base reaction and equilibrium reasoning, naturally connecting the theoretical and supervised analytical chemistry milestones."
+    },
+    {
+      "id": "i-spectra",
+      "from": "i-celestial",
+      "to": "i-optics",
+      "reason": "Spectral line interpretation develops from understanding physical behaviour of light; direct link from optics better expresses the photonics family than naked-eye constellation recognition."
+    },
+    {
+      "id": "i-calculus",
+      "from": "i-math",
+      "to": "i-trigonometry",
+      "reason": "Trigonometric and analytic geometry problems introduce functions and graphs used in introductory calculus; a display progression rather than an award prerequisite."
+    },
+    {
+      "id": "i-data",
+      "from": "i-math",
+      "to": "i-probability",
+      "reason": "Sampling variability and interval interpretation depend on probability concepts, so the data-analysis pathway follows probability visually."
+    },
+    {
+      "id": "i-probability",
+      "from": "i-data",
+      "to": "i-math",
+      "reason": "Probability reasoning is a distinct mathematics branch from the broad general transfer milestone; it precedes the inferential data-practice display family."
+    },
+    {
+      "id": "i-proof-found",
+      "from": null,
+      "to": "i-formalvalidity",
+      "reason": "Translating arguments and testing validity provides a natural logic foundation for constructing formal proofs."
+    },
+    {
+      "id": "i-formalvalidity",
+      "from": "i-proof-found",
+      "to": null,
+      "reason": "Logically basic truth tables and countermodels are the entrance to rigorous reasoning; placing them before proof construction makes the display sequence more coherent."
+    },
+    {
+      "id": "i-logic",
+      "from": null,
+      "to": "i-formalvalidity",
+      "reason": "Deduction puzzles apply the logic of valid inferences and counterexamples in concrete constraint settings."
+    },
+    {
+      "id": "i-linguistic",
+      "from": null,
+      "to": "i-logic",
+      "reason": "Unseen language-decoding tasks are structured deduction puzzles: identifying constraints, checking hypotheses and solving consistent systems."
+    },
+    {
+      "id": "i-philosophy",
+      "from": null,
+      "to": "i-formalvalidity",
+      "reason": "Evaluating argument form and validity naturally leads to constructing and defending philosophical arguments, while empirical and normative reasoning remain distinct."
+    },
+    {
+      "id": "i-archivehistory",
+      "from": "i-history",
+      "to": "i-media",
+      "reason": "Corroboration and contextual evaluation of source evidence develop naturally into historical document research; existing history connection still appears as a secondary relationship."
+    }
+  ],
+  "validation": {
+    "before": {
+      "roots": 20,
+      "maxDepth": 5,
+      "leaves": 43,
+      "depthCounts": {
+        "1": 20,
+        "2": 30,
+        "3": 23,
+        "4": 2,
+        "5": 1
+      },
+      "maxNonRootJunction": 4
+    },
+    "after": {
+      "roots": 15,
+      "maxDepth": 5,
+      "leaves": 35,
+      "depthCounts": {
+        "1": 15,
+        "2": 24,
+        "3": 24,
+        "4": 9,
+        "5": 4
+      },
+      "maxNonRootJunction": 5
+    },
+    "acyclic": true,
+    "records": 76
+  }
+}

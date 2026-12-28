@@ -1,0 +1,142 @@
+{
+  "parents": {
+    "m-pi100": null,
+    "m-pi1000": "m-pi500",
+    "m-deck": "m-names",
+    "m-deck120": "m-deck300",
+    "m-deck60": "m-deck120",
+    "m-words": null,
+    "m-digits": "m-pi100",
+    "m-binary": "m-digits",
+    "m-calendar": "m-calendar10",
+    "m-arithmetic": null,
+    "m-bigmath": "m-arithmetic",
+    "m-spatial": "m-spatial-build",
+    "m-pi500": "m-pi100",
+    "m-deck300": "m-deck",
+    "m-names": "m-words",
+    "m-delayed": "m-words",
+    "m-calendar10": "m-division",
+    "m-estimate": null,
+    "m-spatial-build": null,
+    "m-digits60": "m-digits",
+    "m-deck30": "m-deck60",
+    "m-spoken30": "m-digits",
+    "m-spoken60": "m-spoken30",
+    "m-pattern": "m-spatial-build",
+    "m-signedsum": "m-arithmetic",
+    "m-date-pairs": "m-names",
+    "m-abstract-order": "m-pattern",
+    "m-face50": "m-names",
+    "m-words80": "m-words",
+    "m-longdigits": "m-digits",
+    "m-multideck": "m-deck120",
+    "m-binary500": "m-binary",
+    "m-route-recall": "m-pattern",
+    "m-prose-exact": "m-delayed",
+    "m-briefing-memory": "m-delayed",
+    "m-sum-wide": "m-signedsum",
+    "m-sum-cup": "m-sum-wide",
+    "m-multiply4": "m-bigmath",
+    "m-multiply8": "m-multiply4",
+    "m-division": "m-arithmetic",
+    "m-square": "m-arithmetic",
+    "m-sqrt": "m-cuberoot",
+    "m-cuberoot": "m-square",
+    "m-fraccalc": "m-division",
+    "m-percentcalc": "m-estimate",
+    "m-ratecalc": "m-percentcalc",
+    "m-unitcalc": "m-ratecalc",
+    "m-clockcalc": "m-calendar",
+    "m-calendar-speed": "m-calendar",
+    "m-mental-checkout": "m-percentcalc",
+    "m-paperfold": "m-spatial-build",
+    "m-netcube": "m-paperfold",
+    "m-mirror": "m-paperfold",
+    "m-perspective": "m-spatial",
+    "m-crosssection": "m-netcube",
+    "m-shadowcast": "m-perspective",
+    "m-voxelvoid": "m-shadowcast",
+    "m-pathvector": "m-route-recall",
+    "m-spatial-packing": "m-netcube",
+    "m-motion-linkage": "m-spatial",
+    "m-copy-audit": null,
+    "m-visual-inspect": "m-copy-audit",
+    "m-signal-watch": "m-change-detect",
+    "m-change-detect": "m-visual-inspect",
+    "m-intent-events": "m-briefing-memory",
+    "m-time-intentions": "m-intent-events",
+    "m-interruption": "m-intent-events",
+    "m-ruleswitch": "m-interruption",
+    "m-constraint-plan": "m-ruleswitch",
+    "m-plan-revision": "m-constraint-plan"
+  },
+  "changes": [
+    {
+      "id": "m-digits",
+      "to": "m-pi100",
+      "reason": "Exact ordered decimal recall is first cultivated using a familiar fixed sequence, then applied to freshly generated digits. The relation is training progression, not required earning order.",
+      "from": null
+    },
+    {
+      "id": "m-binary",
+      "to": "m-digits",
+      "reason": "Binary and decimal tests both require exact ordered numerical recall of never-seen sequences; binary encoding adds regrouping and fixed-width chunks.",
+      "from": null
+    },
+    {
+      "id": "m-names",
+      "to": "m-words",
+      "reason": "The word-mnemonic branch naturally extends to assigning and retrieving a verbal name associated with an unfamiliar visual cue rather than serial word order.",
+      "from": null
+    },
+    {
+      "id": "m-deck",
+      "to": "m-names",
+      "reason": "Card mnemonics frequently rely on rapidly recognising visual identities and forming stable associated cues, as does pairing unfamiliar faces with names. The decks remain a distinct performance discipline.",
+      "from": null
+    },
+    {
+      "id": "m-delayed",
+      "to": "m-words",
+      "reason": "Delayed recall directly extends short-term exact encoding of novel concrete nouns into longer-term retention; no implication that the previous harder exact short test is mandatory.",
+      "from": null
+    },
+    {
+      "id": "m-prose-exact",
+      "to": "m-delayed",
+      "reason": "Verbatim delayed text recall extends retention from concrete-word lists to connected language; its rehearsal rules remain separate.",
+      "from": "m-words"
+    },
+    {
+      "id": "m-calendar10",
+      "to": "m-division",
+      "reason": "Calendar calculation depends on modular arithmetic and remainder handling, closely related to division; the display relation connects the exact arithmetic and mental date branches without implying the division threshold is required.",
+      "from": null
+    },
+    {
+      "id": "m-voxelvoid",
+      "to": "m-shadowcast",
+      "reason": "The inverse reconstruction of hidden voxels from projection constraints extends predicting projections of known voxel models.",
+      "from": "m-spatial-build"
+    },
+    {
+      "id": "m-signedsum",
+      "to": "m-arithmetic",
+      "reason": "Sequential signed sums share exact numerical computation with the arithmetic family more directly than the approximate estimation branch; retaining a separate skill test and no prerequisite.",
+      "from": "m-estimate"
+    },
+    {
+      "id": "m-sqrt",
+      "from": "m-square",
+      "to": "m-cuberoot",
+      "reason": "Exact root extraction and recognition of powers naturally introduce inverse-power calculation before the harder approximation of irrational square roots to significant figures; scoring and methods remain independent."
+    },
+    {
+      "id": "m-signal-watch",
+      "from": "m-visual-inspect",
+      "to": "m-change-detect",
+      "reason": "Repeated state-change detection in snapshots extends into continuous monitoring of temporal changes; synthetic tasks assess different performance modes, not a required unlock sequence."
+    }
+  ]
+}

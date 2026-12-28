@@ -1,0 +1,1094 @@
+{
+  "domain": "physical",
+  "additions": [
+    {
+      "id": "p-longjump",
+      "domain": "physical",
+      "skill": "Movement",
+      "discipline": "Track & field",
+      "title": "Leap of Faith",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-balance"
+      ],
+      "icon": "jump-pit",
+      "description": "A controlled running leap into the sand.",
+      "requirement": "Record a legal running long jump of at least 4.00 m in a measured sand pit.",
+      "verification": "A qualified coach or official records the full standard attempt, conditions, exact results, and date. Threshold is a proposed UC criterion, not a governing-body award. Measure from the takeoff line to the nearest mark; official competition result or independently supervised series. A foul does not count.",
+      "counts": true,
+      "sources": [
+        "https://www.worldathletics.org/en/disciplines/jumps/long-jump"
+      ],
+      "guide": {
+        "title": "Leap of Faith — Track & field",
+        "equipment": [
+          "marked takeoff line",
+          "raked sand pit",
+          "qualified athletics coach",
+          "measuring tape"
+        ],
+        "entry": "Start with supervised landing practice and short approaches.",
+        "technique": "Develop a repeatable approach and controlled landing; use coach feedback rather than forcing stride length.",
+        "exercises": [
+          "Three-step approaches without distance target",
+          "Repeat safe takeoff and two-foot landing",
+          "Gradually build repeatable approach",
+          "Record legal measured attempts"
+        ],
+        "mistakes": [
+          "Overstriding at the board → shorten approach and seek coaching",
+          "Foul jumps → reset approach markers"
+        ],
+        "milestones": [
+          "Controlled landing",
+          "Repeatable legal takeoff",
+          "Measured 3 m",
+          "Legal 4 m"
+        ],
+        "test": "Record a legal distance ≥4.00 m with conditions and observation.",
+        "safety": "No hard-surface landings; coach checks run-up/sand, readiness and recovery."
+      }
+    },
+    {
+      "id": "p-badminton",
+      "domain": "physical",
+      "skill": "Racket Sports",
+      "discipline": "Badminton",
+      "title": "Shuttle Service",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "shuttlecock",
+      "description": "Turn a rally into control.",
+      "requirement": "Complete a coached badminton skills circuit: 8/10 legal serves into the appropriate service court and a 20-return cooperative rally.",
+      "verification": "A qualified coach or official records the full standard attempt, conditions, exact results, and date. Threshold is a proposed UC criterion, not a governing-body award. Use a regulation singles court and service rules; count returns after the opening service, neither player may catch, pause or touch twice.",
+      "counts": true,
+      "sources": [
+        "https://system.bwfbadminton.com/documents/folder_1_81/Statutes/CHAPTER-4---RULES-OF-THE-GAME/Section%204.1-%20Laws%20of%20Badminton%20-%2019052018A.pdf"
+      ],
+      "guide": {
+        "title": "Shuttle Service — Badminton",
+        "equipment": [
+          "court",
+          "rackets",
+          "shuttles",
+          "partner"
+        ],
+        "entry": "Practise clear contact from short distance.",
+        "technique": "Use controlled footwork and recover to a balanced base.",
+        "exercises": [
+          "Short cooperative rallies",
+          "Serve from both courts",
+          "Move and recover after each shot",
+          "Combine legal serving and rally test"
+        ],
+        "mistakes": [
+          "Overhitting → reduce effort",
+          "Watching the floor → keep attention on shuttle"
+        ],
+        "milestones": [
+          "5 legal serves",
+          "10 returns",
+          "Full circuit"
+        ],
+        "test": "Coach records serves out of 10 and unbroken legal rally returns.",
+        "safety": "Warm up and avoid slippery courts."
+      }
+    },
+    {
+      "id": "p-badminton-match",
+      "domain": "physical",
+      "skill": "Racket Sports",
+      "discipline": "Badminton",
+      "title": "Clear Advantage",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-badminton"
+      ],
+      "icon": "racket-shuttle",
+      "description": "Placement matters as much as power.",
+      "requirement": "In a coached match assessment, demonstrate legal serves, clear, drop, net shot, lift and recoveries in two complete singles matches against comparably skilled partners.",
+      "verification": "Two independent matches under a declared BWF rule edition. Coach records at least three intentional successful in-court examples of each named stroke across matches and safe recovery on 8/10 sampled rallies; match victory not required.",
+      "counts": true,
+      "sources": [
+        "https://system.bwfbadminton.com/documents/folder_1_81/Statutes/CHAPTER-4---RULES-OF-THE-GAME/Section%204.1-%20Laws%20of%20Badminton%20-%2019052018A.pdf"
+      ],
+      "guide": {
+        "title": "Clear Advantage — Badminton",
+        "equipment": [
+          "court",
+          "racket",
+          "shuttles",
+          "coach/partners"
+        ],
+        "entry": "First demonstrate each stroke untimed.",
+        "technique": "Contrast stroke depth and choose simple placement under match conditions.",
+        "exercises": [
+          "Coach-fed clear/drop/net/lift sequences",
+          "Alternating front/back recovery",
+          "Random feeds with stroke selection",
+          "Play two full assessed matches"
+        ],
+        "mistakes": [
+          "Repeating only favourite stroke → practise alternating feeds",
+          "Forcing every winner → aim for controlled placement"
+        ],
+        "milestones": [
+          "Four distinct shots in drills",
+          "Controlled mixed rallies",
+          "Two assessed matches"
+        ],
+        "test": "Submit coach checklist of strokes and recoveries in both matches.",
+        "safety": "No reckless dives or playing through pain."
+      }
+    },
+    {
+      "id": "p-table-tennis",
+      "domain": "physical",
+      "skill": "Racket Sports",
+      "discipline": "Table tennis",
+      "title": "On the Bounce",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "pingpong-paddle",
+      "description": "Find a rhythm across the net.",
+      "requirement": "Complete 20 consecutive forehand and 20 consecutive backhand cooperative table-tennis returns, plus 8/10 legal serves.",
+      "verification": "A qualified coach or official records the full standard attempt, conditions, exact results, and date. Threshold is a proposed UC criterion, not a governing-body award. Regulation table and ball, separate forehand/backhand sets, no resets within each. Coach checks legal service under named ITTF rules.",
+      "counts": true,
+      "sources": [
+        "https://www.ittf.com/2020/05/07/return-to-the-table/",
+        "https://www.ittf.com/2021/07/22/table-tennis-101/"
+      ],
+      "guide": {
+        "title": "On the Bounce — Table tennis",
+        "equipment": [
+          "regulation table",
+          "paddles",
+          "balls",
+          "partner"
+        ],
+        "entry": "Begin at slow feed with stable contact.",
+        "technique": "Use compact movement and consistent contact, then practise both wings.",
+        "exercises": [
+          "Forehand 5 then 10 returns",
+          "Backhand feed with small recovery",
+          "Legal service practice",
+          "Two exact rally tests"
+        ],
+        "mistakes": [
+          "Taking a large swing → reduce backswing",
+          "Chasing spin too early → use consistent feed"
+        ],
+        "milestones": [
+          "10 returns each wing",
+          "20 returns each",
+          "8 legal serves"
+        ],
+        "test": "Coach records separate exact rally lengths and service results.",
+        "safety": "Keep clearance around table; stop if shoulder/wrist pain."
+      }
+    },
+    {
+      "id": "p-topspin",
+      "domain": "physical",
+      "skill": "Racket Sports",
+      "discipline": "Table tennis",
+      "title": "Spin Doctor",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-table-tennis"
+      ],
+      "icon": "spin-ball",
+      "description": "Read the ball before the bounce.",
+      "requirement": "Against coach-fed balls, return at least 8 of 10 each of topspin, backspin and alternating unknown spin, with legal controlled placement.",
+      "verification": "A qualified coach or official records the full standard attempt, conditions, exact results, and date. Threshold is a proposed UC criterion, not a governing-body award. Declare feed pattern for known-spin sets; randomised blinded mix for final ten; all returns must land legally in agreed half of table.",
+      "counts": true,
+      "sources": [
+        "https://www.ittf.com/2020/05/07/return-to-the-table/",
+        "https://www.ittf.com/2020/07/01/part-two-return-table/"
+      ],
+      "guide": {
+        "title": "Spin Doctor — Table tennis",
+        "equipment": [
+          "table",
+          "racket",
+          "balls",
+          "skilled partner"
+        ],
+        "entry": "Coach demonstrates contrast between serve/return spins.",
+        "technique": "Read contact and flight; adjust racket angle with supervised feedback.",
+        "exercises": [
+          "Topspin-only feeds",
+          "Backspin-only feeds",
+          "Alternating known feeds",
+          "Random hidden condition feeds"
+        ],
+        "mistakes": [
+          "Treating all spin alike → compare errors by spin",
+          "Gripping harder when uncertain → relax under instruction"
+        ],
+        "milestones": [
+          "8/10 known top",
+          "8/10 known back",
+          "8/10 blind mixed"
+        ],
+        "test": "Coach supplies shuffled feed list and counts legal target returns by set.",
+        "safety": "Use controlled feeds, avoid overuse."
+      }
+    },
+    {
+      "id": "p-basketball",
+      "domain": "physical",
+      "skill": "Team Sports",
+      "discipline": "Basketball",
+      "title": "Nothing but Net",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "hoop-ball",
+      "description": "Control under the rim.",
+      "requirement": "Complete a basketball circuit: 7/10 free throws and 8/10 controlled layups alternating hands after a legal dribble.",
+      "verification": "A qualified coach or official records the full standard attempt, conditions, exact results, and date. Threshold is a proposed UC criterion, not a governing-body award. Use regulation age-appropriate court/hoop and ball; each layup begins outside the key. Each illegal dribble/step or miss is zero.",
+      "counts": true,
+      "sources": [
+        "https://about.fiba.basketball/en/wabc-documents",
+        "https://about.fiba.basketball/en/our-sport/official-basketball-rules"
+      ],
+      "guide": {
+        "title": "Nothing but Net — Basketball",
+        "equipment": [
+          "court",
+          "ball",
+          "coach/observer"
+        ],
+        "entry": "Practice balanced close shots before free throws.",
+        "technique": "Build a repeatable shooting action and controlled footwork for both hands.",
+        "exercises": [
+          "Close-range shots",
+          "Separate right and left layups",
+          "Free throw routine",
+          "Combined test after rest"
+        ],
+        "mistakes": [
+          "Rushing steps → slow down and mark legal footwork",
+          "Only practising dominant hand → alternate sides"
+        ],
+        "milestones": [
+          "5/10 free throws",
+          "4/5 each-hand layups",
+          "Complete combined circuit"
+        ],
+        "test": "Observer records each attempt and rule errors.",
+        "safety": "Use suitable shoes, unobstructed court, safe landing."
+      }
+    },
+    {
+      "id": "p-basketball-play",
+      "domain": "physical",
+      "skill": "Team Sports",
+      "discipline": "Basketball",
+      "title": "Full Court Vision",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-basketball"
+      ],
+      "icon": "court-ball",
+      "description": "Put the right skill into play.",
+      "requirement": "In two officiated or coach-led matches, demonstrate legal ball handling, intentional passes, defensive positioning and controlled shooting under pressure.",
+      "verification": "Certified or experienced coach scores six sampled opportunities for each of four skills across two matches (24 opportunities total, 12 per match). Each must be assessed against predeclared control/legality, accurate intended action and balanced recovery checklist; pass at least four of six for every skill. Declare sampling rules before play, no wins or points-only credit.",
+      "counts": true,
+      "sources": [
+        "https://about.fiba.basketball/en/wabc-documents",
+        "https://about.fiba.basketball/en/our-sport/basketball"
+      ],
+      "guide": {
+        "title": "Full Court Vision — Basketball",
+        "equipment": [
+          "court",
+          "game ball",
+          "coach and teams"
+        ],
+        "entry": "Build fundamental dribble/pass/shoot skills in drills.",
+        "technique": "Read space without sacrificing legal, controlled movements.",
+        "exercises": [
+          "Two-on-one passing choices",
+          "Close-out and recovery without contact",
+          "Small-sided games",
+          "Two observed full games"
+        ],
+        "mistakes": [
+          "Ball watching → practise spatial awareness",
+          "Forcing plays → choose a safe pass"
+        ],
+        "milestones": [
+          "Controlled drills",
+          "Effective small-sided play",
+          "Both match rubrics pass"
+        ],
+        "test": "Certified or experienced coach scores six sampled opportunities for each of four skills across two matches (24 opportunities total, 12 per match). Each must be assessed against predeclared control/legality, accurate intended action and balanced recovery checklist; pass at least four of six for every skill. Declare sampling rules before play, no wins or points-only credit.",
+        "safety": "Follow contact rules, do not continue if injured."
+      }
+    },
+    {
+      "id": "p-kayak",
+      "domain": "physical",
+      "skill": "Adventure",
+      "discipline": "Paddlesports",
+      "title": "Paddlecraft",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "kayak-paddle",
+      "description": "Move safely across still water.",
+      "requirement": "Pass Canoeing Ireland Level 2 Kayak Skills Award or a recognised equivalent assessed flat-water paddling qualification.",
+      "verification": "Dated certificate or assessor sign-off of equivalent forward/reverse/stop, turns, assisted rescue, weather/group safety and journey planning components. Not mere attendance.",
+      "counts": true,
+      "sources": [
+        "https://www.canoe.ie/level-2-kayak-skills/"
+      ],
+      "guide": {
+        "title": "Paddlecraft — Paddlesports",
+        "equipment": [
+          "approved training kayak",
+          "buoyancy aid",
+          "instructor",
+          "suitable water"
+        ],
+        "entry": "Enroll with a recognised local provider and establish water readiness.",
+        "technique": "Practise only in instructor-controlled flat water with safety support.",
+        "exercises": [
+          "Fit equipment with instructor",
+          "Learn forward/reverse/stop",
+          "Practise turns and group communication",
+          "Instructor-led assessed safety techniques",
+          "Complete recognised assessment"
+        ],
+        "mistakes": [
+          "Paddling alone → attend supervised group",
+          "Skipping weather plan → practise trip checklist first"
+        ],
+        "milestones": [
+          "Safe launch/exit",
+          "Controlled direction",
+          "Assisted rescue assessment",
+          "Level 2 award"
+        ],
+        "test": "Record named scheme, assessed competencies and date.",
+        "safety": "Qualified instruction and suitable water essential. No solo capsize drills or hazardous water."
+      }
+    },
+    {
+      "id": "p-kayak-journey",
+      "domain": "physical",
+      "skill": "Adventure",
+      "discipline": "Paddlesports",
+      "title": "Current Affair",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "p-kayak"
+      ],
+      "icon": "kayak-map",
+      "description": "Make the journey, not just the strokes.",
+      "requirement": "Pass a recognised intermediate kayaking award assessing personal paddling, safe journey decisions and assisted rescues on the scheme’s specified water environment.",
+      "verification": "Dated Canoeing Ireland Level 3 river or sea skills result or governing-body equivalent. Independent trainer confirms competency standard and permitted environmental scope; no self-selected hazardous trip.",
+      "counts": true,
+      "sources": [
+        "https://www.canoe.ie/skills-awards/kayak-skills-awards/",
+        "https://www.canoe.ie/skills-awards/sea-kayak-skills-awards/"
+      ],
+      "guide": {
+        "title": "Current Affair — Paddlesports",
+        "equipment": [
+          "certified instructor",
+          "appropriate craft and safety kit",
+          "scheme syllabus"
+        ],
+        "entry": "Discuss entry experience and conditions with instructor.",
+        "technique": "Plan and practise progressive journeys with instructor-led feedback.",
+        "exercises": [
+          "Review Level 2 assessed limitations",
+          "Develop moving-water or coastal skills only with instructor",
+          "Practice route decisions and assisted rescues under scheme",
+          "Complete official intermediate assessment"
+        ],
+        "mistakes": [
+          "Choosing conditions to inflate difficulty → stay inside qualified limits",
+          "Logging distance alone → document control and safety decisions"
+        ],
+        "milestones": [
+          "Entry skill confirmed",
+          "Instructor-led progressive outings",
+          "Intermediate award"
+        ],
+        "test": "Record certificate and scheme-specific competencies.",
+        "safety": "No independent hazardous water; age, weather, local regulations and instructor restrictions govern."
+      }
+    },
+    {
+      "id": "p-cycling-control",
+      "domain": "physical",
+      "skill": "Movement",
+      "discipline": "Cycling handling",
+      "title": "Wheels in Motion",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "bicycle-cones",
+      "description": "Control the bicycle, not just the distance.",
+      "requirement": "Pass an instructor-assessed traffic-free bicycle-handling circuit covering start/stop, shoulder check, controlled braking, turns and obstacle avoidance.",
+      "verification": "Qualified instructor signs pass for each named skill in two independent repeatable runs on a closed course; handling stability and appropriate helmet use recorded. Public-road decision and positioning assessment is a distinct Practical award.",
+      "counts": true,
+      "sources": [
+        "https://www.cyclingireland.ie/get-involved/programmes/",
+        "https://www.cyclingireland.ie/downloads/stepbystepguidetoteachingyourchildtocycle.pdf"
+      ],
+      "guide": {
+        "title": "Wheels in Motion — Cycling handling",
+        "equipment": [
+          "well-maintained bike",
+          "helmet",
+          "traffic-free training area",
+          "qualified cycling instructor"
+        ],
+        "entry": "Start with pre-ride fit and straight line control.",
+        "technique": "Separate observation and braking practice from shared spaces before integration.",
+        "exercises": [
+          "Controlled starts and stops",
+          "Slow-speed direction changes",
+          "Observation without drifting",
+          "Instructor-set obstacle course"
+        ],
+        "mistakes": [
+          "Looking down → practise awareness with instructor",
+          "Increasing speed too early → master control first"
+        ],
+        "milestones": [
+          "Smooth stop",
+          "Safe controlled turn",
+          "Full assessed sequence"
+        ],
+        "test": "Qualified instructor signs pass for each named skill in two independent repeatable runs on a closed course; handling stability and appropriate helmet use recorded. Public-road decision and positioning assessment is a distinct Practical award.",
+        "safety": "Traffic-free assessment; no hazardous or stunt riding."
+      }
+    },
+    {
+      "id": "p-volleyball",
+      "domain": "physical",
+      "skill": "Team Sports",
+      "discipline": "Volleyball",
+      "title": "Over the Net",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "volleyball-net",
+      "description": "Direct three different kinds of contact.",
+      "requirement": "Complete a coached volleyball skills circuit: 8/10 legal serves into court and 8/10 each controlled forearm passes and overhead sets into a marked target area.",
+      "verification": "Coach predeclares regulation or age-appropriate court/net, feeds, target zones and scoring; each legal contact and target result must pass. No scoring by team win.",
+      "counts": true,
+      "sources": [
+        "https://www.fivb.com/volleyball/the-game/official-volleyball-rules/"
+      ],
+      "guide": {
+        "title": "Over the Net — Volleyball",
+        "equipment": [
+          "court",
+          "ball",
+          "net",
+          "coach"
+        ],
+        "entry": "Begin with slow partner feeds.",
+        "technique": "Focus on movement under the ball and directed contact.",
+        "exercises": [
+          "Short controlled passes",
+          "Sets to stationary partner",
+          "Legal serves at comfortable distance",
+          "Combine 30 trials under standard conditions"
+        ],
+        "mistakes": [
+          "Swinging too much on pass → use coach-corrected platform",
+          "Poor landing position → lower difficulty"
+        ],
+        "milestones": [
+          "5/10 each contact",
+          "8/10 each",
+          "Full circuit"
+        ],
+        "test": "Coach retains trial results, rules and target dimensions.",
+        "safety": "Clear space; no reckless dives or forced jumping."
+      }
+    }
+  ],
+  "parents": {
+    "p-run1": null,
+    "p-run5": "p-run1",
+    "p-run10": "p-run5",
+    "p-half": "p-run10",
+    "p-marathon": "p-half",
+    "p-ultra": "p-marathon",
+    "p-sub30": "p-run5",
+    "p-sub20": "p-sub30",
+    "p-sub17": "p-sub20",
+    "p-marathon3": "p-marathon",
+    "p-swim1": "p-swim100",
+    "p-strokes": "p-swim100",
+    "p-ocean": "p-swim-open3",
+    "p-cycle100": "p-cycle50",
+    "p-everest": "p-cycle200",
+    "p-triathlon": "p-sprinttri",
+    "p-iron": "p-halftri",
+    "p-push10": null,
+    "p-push50": "p-push10",
+    "p-push100": "p-push50",
+    "p-pull1": null,
+    "p-pull10": "p-pull1",
+    "p-pull20": "p-pull10",
+    "p-onepull": "p-pull20",
+    "p-muscle1": "p-pull10",
+    "p-muscle5": "p-muscle1",
+    "p-lsit": "p-push10",
+    "p-handstand": null,
+    "p-hspu": "p-handstand",
+    "p-planche": "p-lsit",
+    "p-flag": "p-pull10",
+    "p-onepush": "p-push50",
+    "p-pistol": null,
+    "p-deadhang": "p-pull1",
+    "p-splits": "p-bridge",
+    "p-dance": "p-dance1",
+    "p-gym": "p-balance",
+    "p-balance": null,
+    "p-blackbelt": "p-martial-grade",
+    "p-cube": null,
+    "p-cube30": "p-cube",
+    "p-cube10": "p-cube20",
+    "p-cubebld": "p-cube",
+    "p-juggle3": null,
+    "p-juggle5": "p-juggle3",
+    "p-card": null,
+    "p-faro": "p-card",
+    "p-pen": null,
+    "p-ambidex": null,
+    "p-type": null,
+    "p-darts": null,
+    "p-reflex": null,
+    "p-climb": "p-climb-v2",
+    "p-summit": "p-summit1000",
+    "p-sky": null,
+    "p-swim100": null,
+    "p-swim-open3": "p-swim1",
+    "p-cycle50": "p-cycling-control",
+    "p-cycle200": "p-cycle100",
+    "p-sprinttri": "p-swim100",
+    "p-halftri": "p-triathlon",
+    "p-frontlever": "p-pull20",
+    "p-bridge": null,
+    "p-dance1": null,
+    "p-martial-grade": null,
+    "p-climb-v2": null,
+    "p-summit1000": null,
+    "p-cube-oh": "p-cube30",
+    "p-card-combo": "p-card",
+    "p-pen-combo": "p-pen",
+    "p-cube20": "p-cube30",
+    "p-row2k": null,
+    "p-row10k": "p-row2k",
+    "p-rowhalf": "p-row10k",
+    "p-medley400": "p-strokes",
+    "p-longjump": "p-balance",
+    "p-badminton": null,
+    "p-badminton-match": "p-badminton",
+    "p-table-tennis": null,
+    "p-topspin": "p-table-tennis",
+    "p-basketball": null,
+    "p-basketball-play": "p-basketball",
+    "p-kayak": null,
+    "p-kayak-journey": "p-kayak",
+    "p-cycling-control": null,
+    "p-volleyball": null
+  },
+  "audit": [
+    {
+      "id": "p-run1",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-run5",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-run1",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-run10",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-run5",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-half",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-run10",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-marathon",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-half",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-ultra",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-marathon",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-sub30",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-run5",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-sub20",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-sub30",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-sub17",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-sub20",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-marathon3",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-marathon",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-swim1",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-swim100",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-strokes",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-swim100",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-ocean",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-swim-open3",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-cycle100",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-cycle50",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-everest",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-cycle200",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-triathlon",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-sprinttri",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-iron",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-halftri",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-push10",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-push50",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-push10",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-push100",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-push50",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-pull1",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-pull10",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-pull1",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-pull20",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-pull10",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-onepull",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-pull20",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-muscle1",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-pull10",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-muscle5",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-muscle1",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-lsit",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-push10",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-handstand",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-hspu",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-handstand",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-planche",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-lsit",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-flag",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-pull10",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-onepush",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-push50",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-pistol",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-deadhang",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-pull1",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-splits",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-bridge",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-dance",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-dance1",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-gym",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-balance",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-balance",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-blackbelt",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-martial-grade",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-cube",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-cube30",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-cube",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-cube10",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-cube20",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-cubebld",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-cube",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-juggle3",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-juggle5",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-juggle3",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-card",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-faro",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-card",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-pen",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-ambidex",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-type",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-darts",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-reflex",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-climb",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-climb-v2",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-summit",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-summit1000",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-sky",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-swim100",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-swim-open3",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-swim1",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-cycle50",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-cycling-control",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-cycle200",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-cycle100",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-sprinttri",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-swim100",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-halftri",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-triathlon",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-frontlever",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-pull20",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-bridge",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-dance1",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-martial-grade",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-climb-v2",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-summit1000",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-cube-oh",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-cube30",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-card-combo",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-card",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-pen-combo",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-pen",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-cube20",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-cube30",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-row2k",
+      "decision": "retain frozen definition and historical ID",
+      "parent": null,
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-row10k",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-row2k",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-rowhalf",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-row10k",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    },
+    {
+      "id": "p-medley400",
+      "decision": "retain frozen definition and historical ID",
+      "parent": "p-strokes",
+      "note": "Existing assessed milestone; no changed claim or automatic credit."
+    }
+  ],
+  "sources": [
+    "https://about.fiba.basketball/en/our-sport/basketball",
+    "https://about.fiba.basketball/en/our-sport/official-basketball-rules",
+    "https://about.fiba.basketball/en/wabc-documents",
+    "https://system.bwfbadminton.com/documents/folder_1_81/Statutes/CHAPTER-4---RULES-OF-THE-GAME/Section%204.1-%20Laws%20of%20Badminton%20-%2019052018A.pdf",
+    "https://www.canoe.ie/level-2-kayak-skills/",
+    "https://www.canoe.ie/skills-awards/kayak-skills-awards/",
+    "https://www.canoe.ie/skills-awards/sea-kayak-skills-awards/",
+    "https://www.cyclingireland.ie/",
+    "https://www.fivb.com/volleyball/the-game/official-volleyball-rules/",
+    "https://www.ittf.com/2020/05/07/return-to-the-table/",
+    "https://www.ittf.com/2020/07/01/part-two-return-table/",
+    "https://www.ittf.com/2021/07/22/table-tennis-101/",
+    "https://www.worldathletics.org/en/disciplines/jumps/long-jump"
+  ],
+  "rationale": "75 preserved + 11 proposed: broaden racket and team sports, field events, paddlesports and cycling control rather than adding running or calisthenics repetitions. Endurance 27 and strength 17 still substantial, but new branches counter their dominance without revoking approved milestones."
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Epic’s Completionist • Achievements</title>
+<script>
+  // All normal navigation goes through the account-aware main page.
+  if(window.top===window.self){document.documentElement.style.visibility='hidden';location.replace('definitive/index.html')}
+  else{try{if(!(parent.ucAchievementAccess?.() ?? parent.ucFounderAccess?.())){document.documentElement.style.visibility='hidden';location.replace('about:blank')}}catch{document.documentElement.style.visibility='hidden';location.replace('about:blank')}}
+</script>
+<style></style>
+<link rel="stylesheet" href="achievement-tree.css?v=071"><link rel="stylesheet" href="achievement-tree-v2.css?v=atlas-final2">
+<link rel="stylesheet" href="achievement-definitive.css?v=1"><script src="click.js"></script></head>
+<body>
+<header class="atlasHeader">
+  <button id="return" class="atlasIconButton" aria-label="Back to menu" title="Back to menu"><span class="backGlyph" aria-hidden="true"></span></button>
+  <h1>ACHIEVEMENTS</h1>
+  <div class="headerActions"><div class="summary"><span id="count"></span><span id="sample" class="srOnly"></span></div><button id="searchToggle" class="atlasIconButton" aria-label="Search achievements" aria-expanded="false" aria-controls="searchPanel" title="Search achievements"><span class="searchGlyph" aria-hidden="true"></span></button></div>
+</header>
+<aside id="atlasSidebar" aria-label="Achievement navigation"><nav id="domains" role="tablist" aria-label="Domains"></nav><section id="sidebarSkills" aria-label="Skills"><div id="sidebarDomain"></div><div id="sidebarProgress"></div><div id="skillButtons"></div></section></aside>
+<main id="panel" role="tabpanel">
+  <div id="domainHeader">
+    <div class="domainIdentity"><h2 id="domainTitle"></h2><span id="domainCount"></span></div>
+    <div class="domainProgress" role="progressbar" aria-label="Domain completion" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <div id="treeToolbar"><select id="skillJump" aria-label="Select skill"></select></div>
+    <details id="viewOptions"><summary id="viewToggle" aria-label="View and settings"><span id="viewLabel">Compact</span><span class="downGlyph" aria-hidden="true"></span></summary>
+      <div class="viewMenu">
+        <div class="viewSwitch" role="group" aria-label="Achievement view"><button id="treeView" aria-pressed="true">Compact</button><button id="expandedView" aria-pressed="false">Expanded</button><button id="listView" aria-pressed="false">Catalogue</button></div>
+        <button id="sound" aria-pressed="true">Sound on</button>
+        <a id="legacyArchive" href="achievements.html?archive=1">Legacy archive</a>
+      </div>
+    </details>
+  </div>
+  <div id="searchPanel" hidden><input id="findAchievement" type="search" placeholder="Find achievement" aria-label="Find achievement"><button id="searchClose" aria-label="Close search" title="Close search">×</button></div>
+  <div id="stage">
+  <div id="viewport" tabindex="0" aria-label="Achievement tree arranged by progression links. Drag to pan, scroll or pinch to zoom; arrow keys pan; plus and minus zoom; zero returns to start.">
+    <div id="world"><svg id="connections" aria-hidden="true"></svg><div id="nodes"></div></div>
+  </div>
+  <div id="controls" aria-label="Chart zoom controls">
+    <button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit whole tree"><span id="zoom">100%</span><small>Fit</small></button><button id="startView" aria-label="Return to root">Root</button><button id="plus" aria-label="Zoom in">+</button>
+  </div>
+<div id="milestoneList" hidden></div>
+<dialog id="detail" aria-labelledby="milestoneTitle">
+ <button id="close" class="detailClose" aria-label="Close achievement details" title="Close achievement details">×</button><div class="detailHeading"><div id="detailIcon"></div><div><div id="status"></div><h2 id="milestoneTitle"></h2><small id="difficulty"></small></div></div>
+ <div id="milestoneBody">
+ <section class="detailSection"><h3>Requirement</h3><p id="requirement"></p><small id="prerequisite"></small><h3>Verification</h3><p id="verification"></p><div id="related"></div><div id="reviewSources"></div></section>
+ <section class="detailSection"><div class="progressHead"><h3>Progress</h3><span id="progressLabel"></span></div><div id="milestoneProgress" class="xpTrack" role="progressbar" aria-label="Milestone progress" aria-valuemin="0" aria-valuemax="100"><i></i></div><details id="allTiers"><summary>All tiers</summary><div id="ladder"></div></details><small id="trackingInfo"></small><form id="counterForm" hidden><label for="counterValue">Recorded total</label><div><input id="counterValue" type="number" min="0" step="1" required><button>Save</button></div></form><small id="completionDate"></small></section>
+ <div id="defMastery" hidden><button id="pinToggle" type="button" aria-pressed="false">Pin achievement</button><form id="practiceForm"><label for="practiceValue">Practice progress (0–99%)</label><input id="practiceValue" inputmode="numeric" type="number" min="0" max="99" required><button>Save practice</button></form><details id="history"><summary>Local history</summary><ul id="historyRows"></ul></details></div></div><div class="actions defDetailActions"><a id="guideBtn" target="_top">View guide</a><button id="action"></button></div>
+ <section id="guideBody" class="detailSection" hidden><h3>Handbook</h3><ol id="guideSteps"></ol><button id="guideBack">Back to milestone</button></section>
+</dialog></div>
+</main>
+<div id="save" role="status" aria-live="polite"></div>
+
+<script src="achievement-data.js?v=071"></script><script src="achievement-definitive-data.js?v=definitive1"></script><script src="achievement-data-definitive.js?v=1"></script><script src="achievement-progress.js?v=guest-access1"></script><script src="achievement-catalog-v2.js?v=120"></script><script src="achievement-mastery.js"></script>
+<script src="achievement-definitive-layout.js?v=1"></script><script src="achievement-tree-definitive.js?v=1"></script>
+</body></html>
+

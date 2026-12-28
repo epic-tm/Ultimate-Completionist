@@ -1,0 +1,88 @@
+@font-face{font-family:UC-Pixel;src:url(master/shared/fonts/VT323-Regular.ttf) format('truetype');font-display:swap}
+@font-face{font-family:UC-Heading;src:url(master/shared/fonts/PixelifySans.ttf) format('truetype');font-display:swap}
+html,body{background:#242424;color:#fff}
+body,button,input,select,dialog,#detail,.ucCardFace,.ucCardFace .nodeName,.ucCardFace .nodeDescription{font-family:UC-Pixel,monospace!important}
+.atlasHeader h1,#domainTitle,#detail .detailHeading h2{font-family:UC-Heading,monospace!important}
+#viewport{background:#777 url('assets/definitive/epic-stone.jpg') repeat!important;background-size:160px 160px!important;image-rendering:pixelated;filter:none;background-blend-mode:normal;overflow:hidden;touch-action:none}
+#world{background:transparent!important;image-rendering:pixelated}
+#connections{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.defWire{fill:none;stroke-linecap:square;stroke-linejoin:miter;shape-rendering:geometricPrecision}
+.defWire.outline{stroke:#080808;stroke-width:7;stroke-miterlimit:3}
+.defWire.white{stroke:#f8f8f8;stroke-width:3;stroke-miterlimit:3}
+#nodes .defRoot{width:52px;height:52px;display:grid;place-items:center;overflow:visible;background:none;box-shadow:none;border:0;outline:0;z-index:5}
+#nodes .defRoot.expanded{width:52px!important;height:52px!important}
+.defRoot .ucFrame{width:52px;height:52px}
+.defRootLabel,.defFinalLabel{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);display:block;text-align:center;padding:1px 5px;border:2px solid #101010;background:#272727;white-space:nowrap;line-height:1;font-family:UC-Pixel,monospace;font-size:20px;text-shadow:1px 1px #000;color:white;pointer-events:none;z-index:6}
+.defFinalLabel{white-space:normal;width:220px;color:#ffe8a6;font-size:22px;border-color:#161616}
+.node.expanded .defFinalLabel{display:none}
+#nodes .node .ucItemSprite,.ucFrame .ucItemSprite{image-rendering:pixelated;image-rendering:crisp-edges;object-fit:contain}
+#nodes .node.ultimate{z-index:6}
+#nodes .node.ultimate .ucFrame{transform:scale(1.25);transform-origin:center}
+#nodes .defRoot:focus-visible,#nodes .defRoot:hover{outline:2px solid #ffdc7f;outline-offset:3px}
+#controls{gap:4px;background:#252525;border:2px solid #111;padding:4px;box-shadow:inset 2px 2px #606060}
+#controls button{font-family:UC-Pixel,monospace!important;min-width:44px;min-height:44px}
+#startView{font-size:20px}
+#reviewSources{display:grid;gap:6px;padding-top:8px;line-height:1.2}
+#reviewSources a{color:#e3ddbd;font-size:19px;overflow-wrap:anywhere}
+#sidebarSkills button,#skillJump,#viewToggle,#count,#domainCount,#sidebarProgress,#sidebarDomain,#viewOptions,#controls,#domains button{font-family:UC-Pixel,monospace!important}
+#sidebarSkills button{font-size:20px}
+.node.compact .ucFrame .ucItemSprite{width:32px;height:32px}
+.ucTooltip .nodeName,.ucCardFace .nodeName{font-size:22px!important;line-height:1.02!important}
+.ucTooltip .nodeDescription,.ucCardFace .nodeDescription{font-size:20px!important;line-height:1.08!important}
+#detail .detailSection p,#detail .detailSection small{font-size:21px;line-height:1.1}
+#detail .actions button,#detail .actions a{font-size:21px}
+#stage{min-width:0;background:#777}
+#atlasSidebar{background:#202020}
+@media(max-width:999px){.atlasHeader h1{font-size:clamp(17px,5vw,25px)!important}#domainTitle{font-size:22px!important}.defRootLabel{font-size:18px}#controls button{min-width:44px}}
+@media(max-height:500px) and (orientation:landscape){.atlasHeader{padding:2px 8px}#domains{padding-top:2px}#domains button{height:44px;min-height:44px}#domains button[aria-selected="true"]{height:44px}#domainHeader{padding:3px 8px}}
+#defMastery{display:grid;gap:6px;margin:10px 0}
+#defMastery[hidden]{display:none}
+#defMastery button,#practiceValue{font:20px UC-Pixel,monospace;min-height:44px;background:#383838;color:white;border:2px solid #777;padding:4px 8px;box-sizing:border-box}
+#practiceForm{display:grid;grid-template-columns:1fr 85px auto;align-items:center;gap:5px}
+#practiceForm[hidden]{display:none}#historyRows{padding-left:21px;font-size:18px}
+.node.defPinned:after{content:'';position:absolute;display:block;width:9px;height:9px;top:-3px;right:-3px;background:#eee;border:2px solid #111;transform:none}
+@media(max-width:420px){#practiceForm{grid-template-columns:1fr 80px}#practiceForm button{grid-column:1/-1}}
+#viewport{background-size:80px 80px!important}
+#nodes .defRootLabel{width:max-content;max-width:180px;padding:1px 5px;font-size:18px;white-space:nowrap;line-height:1;text-align:center}
+#nodes .defJunction{width:44px!important;height:44px!important}
+.defJunctionDot{width:16px;height:16px;box-shadow:inset 2px 2px #e6e5e3,inset -2px -2px #4f4f4f;border:3px solid #101010;background:#aaa}
+#nodes .secretIcon,.node.compact .ucFrame .secretIcon{color:#393939!important;text-shadow:1px 1px #f4f4f4!important;font-weight:bold}
+#domainCount,#count,#sidebarProgress{font-size:18px!important}
+#controls #zoom{font-size:19px!important}#controls #fit small{font-size:15px!important}
+#domainHeader .domainIdentity #domainCount{line-height:1}
+@media(max-height:500px) and (orientation:landscape){
+ .atlasHeader h1{font-size:19px!important}.atlasHeader{min-height:44px;padding:0 6px}
+ #domainHeader{display:flex;align-items:center;gap:8px;min-height:45px;padding:3px 6px}
+ #domainHeader .domainIdentity{flex:1;min-width:0}#domainHeader .domainProgress{display:none}
+ #treeToolbar{flex:1;min-width:0;margin:0;padding:0}#skillJump{width:100%;height:40px;min-height:40px;margin:0}
+ #viewOptions{position:relative;flex:0 0 auto}#viewToggle{height:40px;min-height:40px}
+ #domains{min-height:44px;padding:0 5px}#domains button{min-height:44px;height:44px}
+ #controls{bottom:4px;right:4px;padding:2px}
+}
+/* Override legacy absolute label styling on structural junctions. Junctions
+   have a full-size invisible touch target, but their drawn joint is 16px. */
+#nodes .defRoot .defJunctionDot{position:static!important;display:block!important;transform:none!important;inset:auto!important;margin:0!important;padding:0!important;width:16px!important;min-width:16px!important;max-width:16px!important;height:16px!important;line-height:1!important;box-sizing:border-box!important;white-space:normal!important;overflow:hidden!important;background:#a6a6a6!important;border:3px solid #101010!important;box-shadow:inset 1px 1px #fff,inset -1px -1px #4e4e4e}
+#nodes .defRoot .defRootLabel{position:absolute!important;transform:translateX(-50%)!important;left:50%!important;right:auto!important;bottom:auto!important;top:calc(100% + 4px)!important;width:max-content!important;line-height:1!important;max-width:180px!important}
+#nodes .node .ucItemSprite{image-rendering:pixelated!important}
+#nodes .node .defFinalLabel{position:absolute!important;inset:auto!important;left:50%!important;top:calc(100% + 5px)!important;transform:translateX(-50%)!important;width:180px!important;max-width:180px!important;font-size:20px!important}
+/* One licensed pixel family across menus and long detail text, rather than a
+   generic fallback caused by the old J font declarations. */
+#domains button span,#sidebarSkills *,#domainHeader *,#controls *,#searchPanel *,#viewOptions *,#detail *,#save,.ucTooltip *,.ucCardFace *{font-family:UC-Pixel,monospace!important}
+#detail #milestoneTitle,#domainTitle{font-family:UC-Heading,monospace!important}
+#detail .detailSection h3{font-size:21px;line-height:1;margin:13px 0 6px}
+#detail .detailSection p,#detail .detailSection small{font-size:21px;line-height:1.13}
+#detail .detailHeading #status,#detail .detailHeading #difficulty{font-size:18px;line-height:1.05}
+#detail .detailHeading #milestoneTitle{font-size:24px;line-height:1.08}
+dialog#detail[open]{display:flex;flex-direction:column;overflow:hidden;padding:13px;gap:7px}
+#detail .detailHeading{flex:0 0 auto;margin:0;padding-bottom:9px}
+#detail #milestoneBody,#detail #guideBody{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:3px;flex:1}
+#detail #milestoneBody[hidden],#detail #guideBody[hidden]{display:none}
+#detail .defDetailActions{flex:0 0 auto;display:flex;flex-wrap:nowrap;gap:8px;margin:0;padding-top:7px;border-top:2px solid #777;background:#252525}
+#detail .defDetailActions>a,#detail .defDetailActions>button{flex:1;min-width:0;min-height:46px;font-size:21px!important;text-align:center;padding:5px 8px;line-height:1;display:grid;place-items:center}
+#detail .defDetailActions>[hidden]{display:none!important}
+#detail .defDetailActions:has(>[hidden]+[hidden]){display:none}
+#detail .uc-related{font-size:19px;min-height:44px}
+#detail #close.detailClose{font-size:23px}
+@media(min-width:1000px){dialog#detail[open]{width:400px}#stage:has(#detail[open]) #viewport,#stage:has(#detail[open]) #milestoneList{right:400px}#stage:has(#detail[open]) #controls{right:410px}}
+@media(max-width:999px){dialog#detail[open]{height:min(78dvh,710px);max-height:82dvh}#detail .detailHeading #milestoneTitle{font-size:21px}}
+@media(max-height:500px) and (orientation:landscape){dialog#detail[open]{height:86dvh;max-height:92dvh}#detail .detailHeading{padding-bottom:4px}#detail .detailHeading #milestoneTitle{font-size:20px}}

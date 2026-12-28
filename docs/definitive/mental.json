@@ -1,0 +1,2737 @@
+{
+  "domain": "mental",
+  "additions": [
+    {
+      "id": "m-date-pairs",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Association",
+      "title": "A Date to Remember",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-names"
+      ],
+      "icon": "eventcalendar",
+      "description": "Put a year to a story.",
+      "requirement": "Recall the years of 27 of 30 fictional events after five minutes of study.",
+      "verification": "Assessor generates 30 short invented event descriptions with random years from 1700–2099; present once on paper for five minutes. Shuffle descriptions without years. Within ten minutes report at least 27 exact years, no notes or aids.",
+      "counts": true,
+      "sources": [
+        "https://www.worldmemorychampionships.com/historic-future-dates/",
+        "https://www.worldmemorychampionships.com/about-sport/"
+      ],
+      "guide": {
+        "title": "A Date to Remember — Association",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Pair ten invented events with years.",
+        "technique": "Link a vivid keyword from each event to a numerical image.",
+        "exercises": [
+          "Pair ten invented events with years.",
+          "Increase to 30 while shuffling cues at retrieval.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Remembering sequence rather than event association fails when descriptions are shuffled.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Pair ten invented events with years.",
+          "Increase to 30 while shuffling cues at retrieval.",
+          "Recall the years of 27 of 30 fictional events after five minutes of study."
+        ],
+        "test": "Assessor generates 30 short invented event descriptions with random years from 1700–2099; present once on paper for five minutes. Shuffle descriptions without years. Within ten minutes report at least 27 exact years, no notes or aids.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-abstract-order",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Visual Memory",
+      "title": "A Picture Is Worth",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-pattern"
+      ],
+      "icon": "abstractgallery",
+      "description": "Keep the pictures in sequence.",
+      "requirement": "Reorder at least 18 of 20 rows of five distinct abstract images after fifteen minutes of study.",
+      "verification": "Generate 20 rows of five original distinct monochrome patterns. Study 15 minutes; show each row with its five images shuffled, no original row order. Correctly reconstruct at least 18 full rows in 20 minutes.",
+      "counts": true,
+      "sources": [
+        "https://www.worldmemorychampionships.com/about-sport/",
+        "https://www.worldmemorychampionships.com/millennium-standards-2019/"
+      ],
+      "guide": {
+        "title": "A Picture Is Worth — Visual Memory",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Try three rows of five symbols.",
+        "technique": "Invent a verbal or spatial story that links each image in order.",
+        "exercises": [
+          "Try three rows of five symbols.",
+          "Increase variety of shapes and rows without recycling pictures.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Recognising the set is not remembering the sequence.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Try three rows of five symbols.",
+          "Increase variety of shapes and rows without recycling pictures.",
+          "Reorder at least 18 of 20 rows of five distinct abstract images after fifteen minutes of study."
+        ],
+        "test": "Generate 20 rows of five original distinct monochrome patterns. Study 15 minutes; show each row with its five images shuffled, no original row order. Correctly reconstruct at least 18 full rows in 20 minutes.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-face50",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Association",
+      "title": "Nobody Is a Stranger",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-names"
+      ],
+      "icon": "portraitalbum",
+      "description": "Every face has a name.",
+      "requirement": "Recall at least 45 of 50 fictional face–name associations after ten minutes of study and a ten-minute delay.",
+      "verification": "Use 50 clearly distinct consented/fictional faces paired with unique first and last names; no culturally inappropriate stereotypes. Study ten minutes; unrelated filler for ten minutes; shuffled faces, both names exact for 45/50 within 15 minutes; freeze spelling policy.",
+      "counts": true,
+      "sources": [
+        "https://www.worldmemorychampionships.com/about-sport/"
+      ],
+      "guide": {
+        "title": "Nobody Is a Stranger — Association",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Practise ten unfamiliar fictional portraits.",
+        "technique": "Connect a name cue to a memorable non-sensitive feature and retrieve from face alone.",
+        "exercises": [
+          "Practise ten unfamiliar fictional portraits.",
+          "Build batches of 25, then 50 and shuffle every test.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Similar-looking faces require separate name cues, not appearance assumptions.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Practise ten unfamiliar fictional portraits.",
+          "Build batches of 25, then 50 and shuffle every test.",
+          "Recall at least 45 of 50 fictional face–name associations after ten minutes of study and a ten-minute delay."
+        ],
+        "test": "Use 50 clearly distinct consented/fictional faces paired with unique first and last names; no culturally inappropriate stereotypes. Study ten minutes; unrelated filler for ten minutes; shuffled faces, both names exact for 45/50 within 15 minutes; freeze spelling policy.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-words80",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Verbal Memory",
+      "title": "Word Hoard",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-words"
+      ],
+      "icon": "wordchest",
+      "description": "An ordered vault of words.",
+      "requirement": "Memorise 80 randomly chosen concrete nouns in order in 15 minutes and recall all 80 correctly.",
+      "verification": "Assessor samples 80 distinct concrete nouns from a disclosed language list, no thematic ordering. Present 15 minutes and recall ordered list within 20 minutes, without aids. Exact order and words required.",
+      "counts": true,
+      "sources": [
+        "https://www.worldmemorychampionships.com/about-sport/",
+        "https://www.worldmemorychampionships.com/millennium-standards-2019/"
+      ],
+      "guide": {
+        "title": "Word Hoard — Verbal Memory",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Make five locations with two words each.",
+        "technique": "Convert each noun to an image and attach it to a stable location or linked story.",
+        "exercises": [
+          "Make five locations with two words each.",
+          "Build 20 and then 40 locations and practise fresh ordered word sets.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "An omitted noun shifts later slots; use explicit numbered loci.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Make five locations with two words each.",
+          "Build 20 and then 40 locations and practise fresh ordered word sets.",
+          "Memorise 80 randomly chosen concrete nouns in order in 15 minutes and recall all 80 correctly."
+        ],
+        "test": "Assessor samples 80 distinct concrete nouns from a disclosed language list, no thematic ordering. Present 15 minutes and recall ordered list within 20 minutes, without aids. Exact order and words required.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-longdigits",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Number Memory",
+      "title": "Vault of A Thousand",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-digits"
+      ],
+      "icon": "digitvault",
+      "description": "A thousand brand-new digits, not one missing.",
+      "requirement": "Memorise 1,000 freshly generated decimal digits in 60 minutes and reproduce every digit in order.",
+      "verification": "Independent assessor creates unbiased random sequence of 1,000 digits, allows repeats and initial zero, 60 minutes exposure, 120 minutes recall. Complete exact string in order; no aids. Separate practice from attempt.",
+      "counts": true,
+      "sources": [
+        "https://www.worldmemorychampionships.com/about-sport/",
+        "https://www.worldmemorychampionships.com/millennium-standards-2019/"
+      ],
+      "guide": {
+        "title": "Vault of A Thousand — Number Memory",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Convert 100 random digits consistently.",
+        "technique": "Automate a 2- or 3-digit image system and use numbered loci with exact route boundaries.",
+        "exercises": [
+          "Convert 100 random digits consistently.",
+          "Extend to 300 and 600 with fatigue-aware sessions, then use an hour format.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Do not mistake rote pi sequence for fresh numerical memory.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Convert 100 random digits consistently.",
+          "Extend to 300 and 600 with fatigue-aware sessions, then use an hour format.",
+          "Memorise 1,000 freshly generated decimal digits in 60 minutes and reproduce every digit in order."
+        ],
+        "test": "Independent assessor creates unbiased random sequence of 1,000 digits, allows repeats and initial zero, 60 minutes exposure, 120 minutes recall. Complete exact string in order; no aids. Separate practice from attempt.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-multideck",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Card Memory",
+      "title": "House of Cards",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-deck120"
+      ],
+      "icon": "cardstack",
+      "description": "Five decks in a single palace.",
+      "requirement": "Memorise five independently shuffled decks in 30 minutes and reproduce every deck in order.",
+      "verification": "Five individually identifiable standard decks shuffled separately; 30 minutes total viewing, 60 minutes to recall all 260 card identities in deck and sequence order, exact matches. No notes or photos.",
+      "counts": true,
+      "sources": [
+        "https://www.worldmemorychampionships.com/about-sport/",
+        "https://www.worldmemorychampionships.com/millennium-standards-2019/"
+      ],
+      "guide": {
+        "title": "House of Cards — Card Memory",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Use two decks with separate routes.",
+        "technique": "Encode card pairs and route them through five separately indexed sets of loci.",
+        "exercises": [
+          "Use two decks with separate routes.",
+          "Increase to three and five decks, reviewing deck boundaries after each test.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Repeated cards across decks are expected; keep deck identity and position.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Use two decks with separate routes.",
+          "Increase to three and five decks, reviewing deck boundaries after each test.",
+          "Memorise five independently shuffled decks in 30 minutes and reproduce every deck in order."
+        ],
+        "test": "Five individually identifiable standard decks shuffled separately; 30 minutes total viewing, 60 minutes to recall all 260 card identities in deck and sequence order, exact matches. No notes or photos.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-binary500",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Number Memory",
+      "title": "Bit by Bit",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-binary"
+      ],
+      "icon": "bitcoil",
+      "description": "Every bit in its place.",
+      "requirement": "Memorise 500 independently random binary digits in ten minutes and recall all in order.",
+      "verification": "Assessor generates 500 unbiased bits, initial zeros and repetitions allowed. Ten minutes study, 20 minutes exact recall, no recording during study.",
+      "counts": true,
+      "sources": [
+        "https://www.worldmemorychampionships.com/about-sport/",
+        "https://www.worldmemorychampionships.com/millennium-standards-2019/"
+      ],
+      "guide": {
+        "title": "Bit by Bit — Number Memory",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Practise mapping all 8 three-bit groups.",
+        "technique": "Encode groups of three bits as octal digits, or groups of four as hex with fixed leading-zero positions.",
+        "exercises": [
+          "Practise mapping all 8 three-bit groups.",
+          "Recall 120 and 300 fresh bits before attempting 500.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Losing leading zeroes or grouping alignment invalidates sequence.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Practise mapping all 8 three-bit groups.",
+          "Recall 120 and 300 fresh bits before attempting 500.",
+          "Memorise 500 independently random binary digits in ten minutes and recall all in order."
+        ],
+        "test": "Assessor generates 500 unbiased bits, initial zeros and repetitions allowed. Ten minutes study, 20 minutes exact recall, no recording during study.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-route-recall",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Spatial Memory",
+      "title": "The Breadcrumb Trail",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-pattern"
+      ],
+      "icon": "breadcrumbmap",
+      "description": "Find the route without the map.",
+      "requirement": "Reconstruct two novel 15-turn routes and their landmarks after a ten-minute delay.",
+      "verification": "Assess two different synthetic maps, each route of 15 junction choices with six labelled landmarks, five-minute view per map; ten-minute non-spatial filler; reconstruct exact directed sequence and landmark order for both, no external map during recall.",
+      "counts": true,
+      "sources": [
+        "https://eric.ed.gov/?id=EJ1129023",
+        "https://www.worldmemorychampionships.com/about-sport/"
+      ],
+      "guide": {
+        "title": "The Breadcrumb Trail — Spatial Memory",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Learn six turns on an invented map.",
+        "technique": "Encode junction direction in relation to approach and attach landmark cues before and after each turn.",
+        "exercises": [
+          "Learn six turns on an invented map.",
+          "Reverse the route in practice and progressively extend to 15 turns.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Confusing global compass direction with a left turn from current heading.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Learn six turns on an invented map.",
+          "Reverse the route in practice and progressively extend to 15 turns.",
+          "Reconstruct two novel 15-turn routes and their landmarks after a ten-minute delay."
+        ],
+        "test": "Assess two different synthetic maps, each route of 15 junction choices with six labelled landmarks, five-minute view per map; ten-minute non-spatial filler; reconstruct exact directed sequence and landmark order for both, no external map during recall.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-prose-exact",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Verbal Memory",
+      "title": "Word for Word",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-words"
+      ],
+      "icon": "quillscroll",
+      "description": "Remember the words, not just the meaning.",
+      "requirement": "Recite a previously unfamiliar 500-word public-domain or original text with no more than five word errors after 48 hours.",
+      "verification": "Freeze source text and permitted pronunciation variants; verify unfamiliarity and make 48 hours available for voluntary rehearsal. One uninterrupted recitation, substitution/insert/deletion edit distance ≤5, no prompts or notes.",
+      "counts": true,
+      "sources": [
+        "https://www.worldmemorychampionships.com/about-sport/"
+      ],
+      "guide": {
+        "title": "Word for Word — Verbal Memory",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Retrieve a paragraph without looking.",
+        "technique": "Group text by meaning, learn successive passages by retrieval and join sections from varied start points.",
+        "exercises": [
+          "Retrieve a paragraph without looking.",
+          "Chain paragraphs and then test from the beginning with a delayed recall.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Repeated rereading is not the same as closed-book recall.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Retrieve a paragraph without looking.",
+          "Chain paragraphs and then test from the beginning with a delayed recall.",
+          "Recite a previously unfamiliar 500-word public-domain or original text with no more than five word errors after 48 hours."
+        ],
+        "test": "Freeze source text and permitted pronunciation variants; verify unfamiliarity and make 48 hours available for voluntary rehearsal. One uninterrupted recitation, substitution/insert/deletion edit distance ≤5, no prompts or notes.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-briefing-memory",
+      "domain": "mental",
+      "skill": "Memory",
+      "discipline": "Verbal Memory",
+      "title": "Message in Mind",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-delayed"
+      ],
+      "icon": "sealedletter",
+      "description": "Do not lose the details.",
+      "requirement": "Recall at least 18 of 20 action–condition–detail triples from a novel fictional briefing after one hour.",
+      "verification": "Freeze 20 independently distinguishable triple facts in an original neutral 600–850 word briefing. Read ten minutes; one-hour break without revision or notes; answer 20 shuffled prompts, all three fields correct for a point. Require 18/20.",
+      "counts": true,
+      "sources": [
+        "https://www.worldmemorychampionships.com/about-sport/",
+        "https://pubmed.ncbi.nlm.nih.gov/32701016/"
+      ],
+      "guide": {
+        "title": "Message in Mind — Verbal Memory",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Extract five triples from a short fictional briefing.",
+        "technique": "Structure information into action, trigger and relevant detail; reconstruct links rather than memorising phrasing.",
+        "exercises": [
+          "Extract five triples from a short fictional briefing.",
+          "Increase to 20 with delayed cued recall, reviewing missing qualifiers.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Remembering the action but dropping its condition is not exact recall.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Extract five triples from a short fictional briefing.",
+          "Increase to 20 with delayed cued recall, reviewing missing qualifiers.",
+          "Recall at least 18 of 20 action–condition–detail triples from a novel fictional briefing after one hour."
+        ],
+        "test": "Freeze 20 independently distinguishable triple facts in an original neutral 600–850 word briefing. Read ten minutes; one-hour break without revision or notes; answer 20 shuffled prompts, all three fields correct for a point. Require 18/20.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-sum-wide",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Exact Arithmetic",
+      "title": "Carry On",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-signedsum"
+      ],
+      "icon": "stackedabacus",
+      "description": "Keep the carries under control.",
+      "requirement": "Mentally sum ten fresh lists of five four-digit positive integers with at least nine correct in ten minutes.",
+      "verification": "Ten independently random lists, uniform 1000–9999, no working, exact totals only, assessor times from first display and checks independently.",
+      "counts": true,
+      "sources": [
+        "https://www.recordholders.org/downloads/worldcup/rules-en.pdf"
+      ],
+      "guide": {
+        "title": "Carry On — Exact Arithmetic",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Sum three two-digit numbers mentally.",
+        "technique": "Accumulate thousands, hundreds and residuals using place-value chunks.",
+        "exercises": [
+          "Sum three two-digit numbers mentally.",
+          "Add five four-digit values and compare alternative chunking strategies.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Carry errors; estimate total order before committing.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Sum three two-digit numbers mentally.",
+          "Add five four-digit values and compare alternative chunking strategies.",
+          "Mentally sum ten fresh lists of five four-digit positive integers with at least nine correct in ten minutes."
+        ],
+        "test": "Ten independently random lists, uniform 1000–9999, no working, exact totals only, assessor times from first display and checks independently.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-sum-cup",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Exact Arithmetic",
+      "title": "Sum of All Parts",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-sum-wide"
+      ],
+      "icon": "longabacus",
+      "description": "A mountain of digits, one total.",
+      "requirement": "Mentally sum at least five of six lists of ten ten-digit integers in 12 minutes.",
+      "verification": "Generate six lists of ten independently sampled 10-digit positive integers. Allow only final answers; exact five sums or more. No written work or software, total time 12 minutes.",
+      "counts": true,
+      "sources": [
+        "https://www.recordholders.org/downloads/worldcup/rules-en.pdf"
+      ],
+      "guide": {
+        "title": "Sum of All Parts — Exact Arithmetic",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Sum five four-digit values accurately.",
+        "technique": "Practise column totals mentally from one end with stable carries or chunk sums in groups of digits.",
+        "exercises": [
+          "Sum five four-digit values accurately.",
+          "Extend to ten six-digit values and then ten ten-digit values.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Losing the memory of completed column totals; separate exact carry from partial answer.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Sum five four-digit values accurately.",
+          "Extend to ten six-digit values and then ten ten-digit values.",
+          "Mentally sum at least five of six lists of ten ten-digit integers in 12 minutes."
+        ],
+        "test": "Generate six lists of ten independently sampled 10-digit positive integers. Allow only final answers; exact five sums or more. No written work or software, total time 12 minutes.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-multiply4",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Exact Arithmetic",
+      "title": "Four by Four",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-bigmath"
+      ],
+      "icon": "crossabacus",
+      "description": "Cross every column.",
+      "requirement": "Correctly multiply eight of ten pairs of random four-digit integers in 15 minutes, entirely mentally.",
+      "verification": "Generate ten uniform independent 1000–9999 pairs, exact products, display each pair one at a time; final answer only, 15 minutes total.",
+      "counts": true,
+      "sources": [
+        "https://www.recordholders.org/downloads/worldcup/rules-en.pdf"
+      ],
+      "guide": {
+        "title": "Four by Four — Exact Arithmetic",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Practise 2×2-digit exact multiplication.",
+        "technique": "Use cross-multiplication diagonals and carry carefully, or split into two two-digit groups.",
+        "exercises": [
+          "Practise 2×2-digit exact multiplication.",
+          "Move to 3×4 and 4×4, rehearsing carry sequences with fresh factors.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Forgetting a cross term yields a plausible but wrong product.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Practise 2×2-digit exact multiplication.",
+          "Move to 3×4 and 4×4, rehearsing carry sequences with fresh factors.",
+          "Correctly multiply eight of ten pairs of random four-digit integers in 15 minutes, entirely mentally."
+        ],
+        "test": "Generate ten uniform independent 1000–9999 pairs, exact products, display each pair one at a time; final answer only, 15 minutes total.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-multiply8",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Exact Arithmetic",
+      "title": "The Long Product",
+      "tier": "L",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-multiply4"
+      ],
+      "icon": "crossgear",
+      "description": "The product is all in your head.",
+      "requirement": "Mentally multiply two fresh pairs of eight-digit integers correctly in ten minutes.",
+      "verification": "Two separately and uniformly generated pairs of 8-digit factors, exact products within ten minutes; only answers may be written or typed. Independent scorer and observation required.",
+      "counts": true,
+      "sources": [
+        "https://www.recordholders.org/downloads/worldcup/rules-en.pdf"
+      ],
+      "guide": {
+        "title": "The Long Product — Exact Arithmetic",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Master the four-by-four technique.",
+        "technique": "Work digit diagonals with explicit carry and memorised output chunks.",
+        "exercises": [
+          "Master the four-by-four technique.",
+          "Practise 6-digit products then progressively extend, checking every partial-product error after the attempt.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Dropping carry or duplicating a product; practise with varied digits, not repeated factors.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Master the four-by-four technique.",
+          "Practise 6-digit products then progressively extend, checking every partial-product error after the attempt.",
+          "Mentally multiply two fresh pairs of eight-digit integers correctly in ten minutes."
+        ],
+        "test": "Two separately and uniformly generated pairs of 8-digit factors, exact products within ten minutes; only answers may be written or typed. Independent scorer and observation required.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-division",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Exact Arithmetic",
+      "title": "A Fair Share",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-arithmetic"
+      ],
+      "icon": "divisionbar",
+      "description": "Leave no remainder.",
+      "requirement": "Mentally divide 12 five- or six-digit dividends by two-digit divisors with exact integer quotients and at least 11 correct in ten minutes.",
+      "verification": "Generate 12 quotients of 1000–9999 and divisors 10–99; present products within 5–6 digits and divisor only. 11 exact quotients, no working.",
+      "counts": true,
+      "sources": [
+        "https://www.recordholders.org/downloads/worldcup/rules-en.pdf"
+      ],
+      "guide": {
+        "title": "A Fair Share — Exact Arithmetic",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Divide three-digit multiples by two-digit divisors.",
+        "technique": "Use chunks of quotient and subtract corresponding multiples as in mental long division.",
+        "exercises": [
+          "Divide three-digit multiples by two-digit divisors.",
+          "Extend quotient length; practise checking by multiplication after each response.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Choosing a quotient digit that produces a negative remainder.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Divide three-digit multiples by two-digit divisors.",
+          "Extend quotient length; practise checking by multiplication after each response.",
+          "Mentally divide 12 five- or six-digit dividends by two-digit divisors with exact integer quotients and at least 11 correct in ten minutes."
+        ],
+        "test": "Generate 12 quotients of 1000–9999 and divisors 10–99; present products within 5–6 digits and divisor only. 11 exact quotients, no working.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-square",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Powers & Roots",
+      "title": "Perfect Squares",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-arithmetic"
+      ],
+      "icon": "squaretile",
+      "description": "Good things come in squares.",
+      "requirement": "Mentally square 20 randomly chosen integers from 25–250 in four minutes with at least 19 correct.",
+      "verification": "Sample without replacement; exact answers, no intermediate notes or tools.",
+      "counts": true,
+      "sources": [
+        "https://www.recordholders.org/downloads/worldcup/rules-en.pdf"
+      ],
+      "guide": {
+        "title": "Perfect Squares — Powers & Roots",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Square numbers near 50 using signed differences.",
+        "technique": "Apply (a+b)² and choose convenient nearby multiples of ten or hundred.",
+        "exercises": [
+          "Square numbers near 50 using signed differences.",
+          "Mix near and far anchors, then work on fresh 25–250 values.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Omitting the doubled cross term.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Square numbers near 50 using signed differences.",
+          "Mix near and far anchors, then work on fresh 25–250 values.",
+          "Mentally square 20 randomly chosen integers from 25–250 in four minutes with at least 19 correct."
+        ],
+        "test": "Sample without replacement; exact answers, no intermediate notes or tools.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-sqrt",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Powers & Roots",
+      "title": "Root of the Matter",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-square"
+      ],
+      "icon": "sqrtbranch",
+      "description": "Precision beyond the whole number.",
+      "requirement": "Give square roots of ten random non-square four-digit integers to four significant figures, with at least eight correctly rounded in 15 minutes.",
+      "verification": "Assessor samples 10 distinct non-squares from 1000–9999; require 8 correctly rounded 4-significant-figure decimal approximations; no working or devices.",
+      "counts": true,
+      "sources": [
+        "https://www.recordholders.org/downloads/worldcup/rules-en.pdf"
+      ],
+      "guide": {
+        "title": "Root of the Matter — Powers & Roots",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Bracket two-digit nonsquares between consecutive squares.",
+        "technique": "Bracket using squares and refine via (x+n/x)/2 or local difference approximation.",
+        "exercises": [
+          "Bracket two-digit nonsquares between consecutive squares.",
+          "Use fresh four-digit values and refine twice; independently check rounding.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Do not round intermediate values too early.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Bracket two-digit nonsquares between consecutive squares.",
+          "Use fresh four-digit values and refine twice; independently check rounding.",
+          "Give square roots of ten random non-square four-digit integers to four significant figures, with at least eight correctly rounded in 15 minutes."
+        ],
+        "test": "Assessor samples 10 distinct non-squares from 1000–9999; require 8 correctly rounded 4-significant-figure decimal approximations; no working or devices.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-cuberoot",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Powers & Roots",
+      "title": "Cube Roots",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-square"
+      ],
+      "icon": "cubicroot",
+      "description": "Think inside the cube.",
+      "requirement": "Find exact cube roots of 20 randomly sampled perfect cubes with roots 20–99, at least 19 correct in four minutes.",
+      "verification": "Generate 20 distinct roots uniformly from 20–99; show cubes only; exact integer answers within four minutes, no aids.",
+      "counts": true,
+      "sources": [
+        "https://www.recordholders.org/downloads/worldcup/rules-en.pdf"
+      ],
+      "guide": {
+        "title": "Cube Roots — Powers & Roots",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Recall cubes of 1–9 and units mapping.",
+        "technique": "Use ending digit of cube to infer units, and locate the thousands group among tens cubes.",
+        "exercises": [
+          "Recall cubes of 1–9 and units mapping.",
+          "Practise all decades with fresh shuffled cubes.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Cube ending digit mapping for 2/8 and 3/7 is reversed, not identical.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Recall cubes of 1–9 and units mapping.",
+          "Practise all decades with fresh shuffled cubes.",
+          "Find exact cube roots of 20 randomly sampled perfect cubes with roots 20–99, at least 19 correct in four minutes."
+        ],
+        "test": "Generate 20 distinct roots uniformly from 20–99; show cubes only; exact integer answers within four minutes, no aids.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-fraccalc",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Rational Arithmetic",
+      "title": "Common Ground",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-division"
+      ],
+      "icon": "fractionpie",
+      "description": "Bring the fractions together.",
+      "requirement": "Solve 20 fresh fraction additions, subtractions and multiplications mentally, at least 18 exact simplified answers in 12 minutes.",
+      "verification": "Balanced mix, denominators 2–19, numerators 1–24, include unlike denominators and improper/negative answers; require 18 reduced exact fractions, final answers only.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/prealgebra-2e/pages/4-key-concepts"
+      ],
+      "guide": {
+        "title": "Common Ground — Rational Arithmetic",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Simplify and add simple unlike fractions.",
+        "technique": "Use greatest common divisor to reduce denominators and cross-cancel products before multiplying.",
+        "exercises": [
+          "Simplify and add simple unlike fractions.",
+          "Mix signed and improper fractions and avoid unnecessary large denominators.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Adding denominators or ignoring sign.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Simplify and add simple unlike fractions.",
+          "Mix signed and improper fractions and avoid unnecessary large denominators.",
+          "Solve 20 fresh fraction additions, subtractions and multiplications mentally, at least 18 exact simplified answers in 12 minutes."
+        ],
+        "test": "Balanced mix, denominators 2–19, numerators 1–24, include unlike denominators and improper/negative answers; require 18 reduced exact fractions, final answers only.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-percentcalc",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Proportions",
+      "title": "Percent of Mind",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-estimate"
+      ],
+      "icon": "percentcoin",
+      "description": "Think in parts of a hundred.",
+      "requirement": "Mentally solve 18 of 20 percent problems in ten minutes, covering discounts, reverse percentages and compound changes.",
+      "verification": "Generate 8 direct, 6 inverse, 6 successive changes on synthetic exact currency and quantity examples, predeclare nearest cent rounding only at final step; answer only, at least 18 correct.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent",
+        "https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications"
+      ],
+      "guide": {
+        "title": "Percent of Mind — Proportions",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Practise 10%, 25%, 12.5% and multiplier interpretation.",
+        "technique": "Convert familiar percents to fractions, use 1±r multiplier, and divide rather than subtract for inverse change.",
+        "exercises": [
+          "Practise 10%, 25%, 12.5% and multiplier interpretation.",
+          "Add reverse and two-stage examples with fresh amounts.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Two successive changes are not usually a sum of percentages.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Practise 10%, 25%, 12.5% and multiplier interpretation.",
+          "Add reverse and two-stage examples with fresh amounts.",
+          "Mentally solve 18 of 20 percent problems in ten minutes, covering discounts, reverse percentages and compound changes."
+        ],
+        "test": "Generate 8 direct, 6 inverse, 6 successive changes on synthetic exact currency and quantity examples, predeclare nearest cent rounding only at final step; answer only, at least 18 correct.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-ratecalc",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Proportions",
+      "title": "One for Every",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-percentcalc"
+      ],
+      "icon": "ratioarrows",
+      "description": "Scale it without the calculator.",
+      "requirement": "Mentally solve 18 of 20 novel unit rate and proportional scaling questions within 12 minutes.",
+      "verification": "Balanced fresh situations: price per unit, mixture scaling (nonhazardous), distance/time and recipe scaling. Inputs chosen to yield exact rational answers, require units and 18 correct with no written workings.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate",
+        "https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications"
+      ],
+      "guide": {
+        "title": "One for Every — Proportions",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Scale whole-number recipes and compare rates.",
+        "technique": "Reduce to a per-unit factor or use equivalent ratio with common units.",
+        "exercises": [
+          "Scale whole-number recipes and compare rates.",
+          "Use fractional and decimal quantities with changed units.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Comparing unlike units or inverting the rate.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Scale whole-number recipes and compare rates.",
+          "Use fractional and decimal quantities with changed units.",
+          "Mentally solve 18 of 20 novel unit rate and proportional scaling questions within 12 minutes."
+        ],
+        "test": "Balanced fresh situations: price per unit, mixture scaling (nonhazardous), distance/time and recipe scaling. Inputs chosen to yield exact rational answers, require units and 18 correct with no written workings.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-unitcalc",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Measurement",
+      "title": "Measure for Measure",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-ratecalc"
+      ],
+      "icon": "rulerweights",
+      "description": "Different units, same quantity.",
+      "requirement": "Complete 18 of 20 mental unit conversions in ten minutes, including length, mass, area, volume and elapsed time.",
+      "verification": "Four per category including squared/cubed metric conversions, mixed hour/minute and simple exact metric values; require correct units and 18 exact answers, no conversion chart or working.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/prealgebra/pages/7-5-systems-of-measurement"
+      ],
+      "guide": {
+        "title": "Measure for Measure — Measurement",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Convert metres to centimetres, hours to minutes.",
+        "technique": "Write conversion reasoning during practice then mentally multiply the scale factor once per dimension; distinguish clock base 60.",
+        "exercises": [
+          "Convert metres to centimetres, hours to minutes.",
+          "Mix linear, area and cubic factors with decimal values.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "A metre squared does not turn into 100 square centimetres.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Convert metres to centimetres, hours to minutes.",
+          "Mix linear, area and cubic factors with decimal values.",
+          "Complete 18 of 20 mental unit conversions in ten minutes, including length, mass, area, volume and elapsed time."
+        ],
+        "test": "Four per category including squared/cubed metric conversions, mixed hour/minute and simple exact metric values; require correct units and 18 exact answers, no conversion chart or working.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-clockcalc",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Calendar & Time",
+      "title": "Around the Clock",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-calendar"
+      ],
+      "icon": "worldclock",
+      "description": "Keep the hours and dates straight.",
+      "requirement": "Mentally solve 18 of 20 elapsed-time and synthetic time-zone arithmetic tasks in ten minutes.",
+      "verification": "Ten elapsed time over midnight/week boundaries, ten fixed UTC-offset conversions including half-hour offsets and date rollovers. No live DST assumptions; provide offsets, require date and time, final answers only.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/prealgebra/pages/7-5-systems-of-measurement"
+      ],
+      "guide": {
+        "title": "Around the Clock — Calendar & Time",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Practise midnight crossings and half-hour offsets.",
+        "technique": "Convert to 24-hour time, shift in steps, carry minutes and day boundaries independently.",
+        "exercises": [
+          "Practise midnight crossings and half-hour offsets.",
+          "Combine elapsed intervals across two synthetic offset clocks.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Do not assume time zones follow longitude exactly; use stated offsets.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Practise midnight crossings and half-hour offsets.",
+          "Combine elapsed intervals across two synthetic offset clocks.",
+          "Mentally solve 18 of 20 elapsed-time and synthetic time-zone arithmetic tasks in ten minutes."
+        ],
+        "test": "Ten elapsed time over midnight/week boundaries, ten fixed UTC-offset conversions including half-hour offsets and date rollovers. No live DST assumptions; provide offsets, require date and time, final answers only.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-calendar-speed",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Calendar & Time",
+      "title": "Every Day Counts",
+      "tier": "V",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-calendar"
+      ],
+      "icon": "calendarflash",
+      "description": "Turn centuries into seconds.",
+      "requirement": "Give at least 30 correct weekdays for random Gregorian dates between 1600 and 2399 in exactly two minutes.",
+      "verification": "Independent question generator yields distinct uniformly sampled valid dates one at a time; visible date only, no calendar or working, score correct responses minus incorrect; net score at least 30 in 120 seconds.",
+      "counts": true,
+      "sources": [
+        "https://www.recordholders.org/downloads/worldcup/rules-en.pdf"
+      ],
+      "guide": {
+        "title": "Every Day Counts — Calendar & Time",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Practise one-year anchors first.",
+        "technique": "Use leap-cycle and century anchor methods or equivalent modular weekday algorithm.",
+        "exercises": [
+          "Practise one-year anchors first.",
+          "Mix centuries and leap years then practise rapid answers with fresh dates.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Gregorian century years are not all leap years.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Practise one-year anchors first.",
+          "Mix centuries and leap years then practise rapid answers with fresh dates.",
+          "Give at least 30 correct weekdays for random Gregorian dates between 1600 and 2399 in exactly two minutes."
+        ],
+        "test": "Independent question generator yields distinct uniformly sampled valid dates one at a time; visible date only, no calendar or working, score correct responses minus incorrect; net score at least 30 in 120 seconds.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-mental-checkout",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Decimal Arithmetic",
+      "title": "Exact Change",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-percentcalc"
+      ],
+      "icon": "receipttill",
+      "description": "Know the change before the till.",
+      "requirement": "Mentally calculate exact totals and change for 12 realistic synthetic purchase baskets, at least 11 correct in ten minutes.",
+      "verification": "Each basket has 5–8 line items, quantity 1–5 and cents price, and one fixed or exact-percent discount. Freeze rounding and cash amount; both final total and change correct to earn point. No intermediate notes.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent",
+        "https://www.recordholders.org/downloads/worldcup/rules-en.pdf"
+      ],
+      "guide": {
+        "title": "Exact Change — Decimal Arithmetic",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Add three decimal prices and calculate change.",
+        "technique": "Group cents and whole amounts separately; multiply quantity before summing and keep discount order stable.",
+        "exercises": [
+          "Add three decimal prices and calculate change.",
+          "Introduce quantities and a single coupon then mix no-coupon items.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Applying coupon per item instead of basket or rounding too early.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Add three decimal prices and calculate change.",
+          "Introduce quantities and a single coupon then mix no-coupon items.",
+          "Mentally calculate exact totals and change for 12 realistic synthetic purchase baskets, at least 11 correct in ten minutes."
+        ],
+        "test": "Each basket has 5–8 line items, quantity 1–5 and cents price, and one fixed or exact-percent discount. Freeze rounding and cash amount; both final total and change correct to earn point. No intermediate notes.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-paperfold",
+      "domain": "mental",
+      "skill": "Visualisation",
+      "discipline": "Spatial Transformation",
+      "title": "Fold in the Mind",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-spatial-build"
+      ],
+      "icon": "foldedsheet",
+      "description": "Unfold what you cannot see.",
+      "requirement": "Predict at least 18 of 20 final hole patterns after imagined paper folds in 20 minutes.",
+      "verification": "Twenty original square-grid tasks with one to three axis-aligned folds, punch positions and valid unfolded choices; freeze exact polygon transform keys. No physical folding or external models.",
+      "counts": true,
+      "sources": [
+        "https://files.eric.ed.gov/fulltext/ED369681.pdf",
+        "https://eric.ed.gov/?id=EJ914222"
+      ],
+      "guide": {
+        "title": "Fold in the Mind — Spatial Transformation",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Use one fold with one hole, verify by physical paper only during practice.",
+        "technique": "Reverse each fold by mirroring all existing holes across its crease.",
+        "exercises": [
+          "Use one fold with one hole, verify by physical paper only during practice.",
+          "Add two and three folding sequences and asymmetric hole positions.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Reverse fold order and avoid double-counting holes on creases.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Use one fold with one hole, verify by physical paper only during practice.",
+          "Add two and three folding sequences and asymmetric hole positions.",
+          "Predict at least 18 of 20 final hole patterns after imagined paper folds in 20 minutes."
+        ],
+        "test": "Twenty original square-grid tasks with one to three axis-aligned folds, punch positions and valid unfolded choices; freeze exact polygon transform keys. No physical folding or external models.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-netcube",
+      "domain": "mental",
+      "skill": "Visualisation",
+      "discipline": "Spatial Transformation",
+      "title": "Out of the Box",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-paperfold"
+      ],
+      "icon": "cubenetwork",
+      "description": "Turn a flat net into a cube.",
+      "requirement": "Determine final face adjacency and orientation in 18 of 20 labelled cube-net challenges without folding aids.",
+      "verification": "20 independently generated valid six-square cube nets with asymmetric face marks, varied placement; 20 minutes. Require both requested face relation and mark orientation exact.",
+      "counts": true,
+      "sources": [
+        "https://eric.ed.gov/?id=EJ914222",
+        "https://eric.ed.gov/?id=EJ1129023"
+      ],
+      "guide": {
+        "title": "Out of the Box — Spatial Transformation",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Fold actual blank nets during learning, then predict opposite faces.",
+        "technique": "Anchor one face, imagine rotating each adjacent face about its edge, track opposite faces and markings.",
+        "exercises": [
+          "Fold actual blank nets during learning, then predict opposite faces.",
+          "Use marks and multiple net shapes before test without objects.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Adjacent position on a flat net does not always determine orientation after folding.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Fold actual blank nets during learning, then predict opposite faces.",
+          "Use marks and multiple net shapes before test without objects.",
+          "Determine final face adjacency and orientation in 18 of 20 labelled cube-net challenges without folding aids."
+        ],
+        "test": "20 independently generated valid six-square cube nets with asymmetric face marks, varied placement; 20 minutes. Require both requested face relation and mark orientation exact.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-mirror",
+      "domain": "mental",
+      "skill": "Visualisation",
+      "discipline": "Spatial Transformation",
+      "title": "Through the Looking Glass",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-paperfold"
+      ],
+      "icon": "mirrorglass",
+      "description": "Which way is the reflection?",
+      "requirement": "Track marked asymmetrical shapes through two reflections and a right-angle rotation in at least 18 of 20 unseen cases.",
+      "verification": "Twenty original discrete grid tasks, each with disclosed sequence of axis and rotation centre transformations; 20 minutes, answer final shape/mark position, no tracing or manipulating images.",
+      "counts": true,
+      "sources": [
+        "https://eric.ed.gov/?id=EJ914222"
+      ],
+      "guide": {
+        "title": "Through the Looking Glass — Spatial Transformation",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Use asymmetrical triangles and one reflection.",
+        "technique": "Hold a marked anchor and mentally apply each transform in order.",
+        "exercises": [
+          "Use asymmetrical triangles and one reflection.",
+          "Mix two reflections and a rotation with different centres.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Reflection and rotation do not commute in general.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Use asymmetrical triangles and one reflection.",
+          "Mix two reflections and a rotation with different centres.",
+          "Track marked asymmetrical shapes through two reflections and a right-angle rotation in at least 18 of 20 unseen cases."
+        ],
+        "test": "Twenty original discrete grid tasks, each with disclosed sequence of axis and rotation centre transformations; 20 minutes, answer final shape/mark position, no tracing or manipulating images.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-perspective",
+      "domain": "mental",
+      "skill": "Visualisation",
+      "discipline": "Perspective",
+      "title": "From Where I Stand",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-spatial"
+      ],
+      "icon": "compasseye",
+      "description": "See it from another angle.",
+      "requirement": "Identify the correct scene from a novel observer position in 18 of 20 unseen asymmetric layout challenges.",
+      "verification": "Use independently rendered original bird-eye layouts with 5–8 distinct objects and indicated observer location/heading; four views per prompt, 20 minutes, choose 18 correct. No rotating display or model.",
+      "counts": true,
+      "sources": [
+        "https://eric.ed.gov/?id=EJ1129023"
+      ],
+      "guide": {
+        "title": "From Where I Stand — Perspective",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "View three objects from opposite ends of table in practice.",
+        "technique": "Mentally move the observer rather than rotate each object; anchor forward/left/right and depth order.",
+        "exercises": [
+          "View three objects from opposite ends of table in practice.",
+          "Use diagonal object arrays and novel headings, then test on frozen renders.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Mistaking viewer transformation for transforming the objects themselves.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "View three objects from opposite ends of table in practice.",
+          "Use diagonal object arrays and novel headings, then test on frozen renders.",
+          "Identify the correct scene from a novel observer position in 18 of 20 unseen asymmetric layout challenges."
+        ],
+        "test": "Use independently rendered original bird-eye layouts with 5–8 distinct objects and indicated observer location/heading; four views per prompt, 20 minutes, choose 18 correct. No rotating display or model.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-crosssection",
+      "domain": "mental",
+      "skill": "Visualisation",
+      "discipline": "Spatial Transformation",
+      "title": "Slice of Space",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-netcube"
+      ],
+      "icon": "cutprism",
+      "description": "Imagine the cut.",
+      "requirement": "Predict cross-section shapes and vertex counts in 18 of 20 pictured solids with specified cutting planes.",
+      "verification": "Use original labelled cubes, prisms and pyramids with plane intersections avoiding ambiguous tangencies; independent CAD or geometric answer check, 25 minutes. Both polygon shape and vertex count must be correct.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/calculus-volume-3/pages/2-key-concepts",
+        "https://eric.ed.gov/?id=EJ914222"
+      ],
+      "guide": {
+        "title": "Slice of Space — Spatial Transformation",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Imagine horizontal and diagonal cuts of a transparent box.",
+        "technique": "Find where the plane intersects edges, then connect points in each shared face.",
+        "exercises": [
+          "Imagine horizontal and diagonal cuts of a transparent box.",
+          "Mix prism and pyramid orientations and test with known geometric intersections.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Connecting edge intersections that are not on the same face.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Imagine horizontal and diagonal cuts of a transparent box.",
+          "Mix prism and pyramid orientations and test with known geometric intersections.",
+          "Predict cross-section shapes and vertex counts in 18 of 20 pictured solids with specified cutting planes."
+        ],
+        "test": "Use original labelled cubes, prisms and pyramids with plane intersections avoiding ambiguous tangencies; independent CAD or geometric answer check, 25 minutes. Both polygon shape and vertex count must be correct.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-shadowcast",
+      "domain": "mental",
+      "skill": "Visualisation",
+      "discipline": "Perspective",
+      "title": "Shadowplay",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-perspective"
+      ],
+      "icon": "shadowlamp",
+      "description": "Follow the shape of the shadow.",
+      "requirement": "Predict exact orthogonal shadows of 18 of 20 novel lattice-block models from specified light directions.",
+      "verification": "Show independently renderable isometric solid arrangements, clearly indicated parallel axis-aligned light and grid. 20 minutes; require all occupied projected cells for 18 cases. No drawing before final response or model rotation.",
+      "counts": true,
+      "sources": [
+        "https://eric.ed.gov/?id=EJ1129023"
+      ],
+      "guide": {
+        "title": "Shadowplay — Perspective",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Project a 2×2×2 arrangement onto one face.",
+        "technique": "Mentally trace occupied grid cells along each light ray and merge occluded blocks.",
+        "exercises": [
+          "Project a 2×2×2 arrangement onto one face.",
+          "Increase block count and alternate the projection direction.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Counting hidden blocks twice when they occupy one projected cell.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Project a 2×2×2 arrangement onto one face.",
+          "Increase block count and alternate the projection direction.",
+          "Predict exact orthogonal shadows of 18 of 20 novel lattice-block models from specified light directions."
+        ],
+        "test": "Show independently renderable isometric solid arrangements, clearly indicated parallel axis-aligned light and grid. 20 minutes; require all occupied projected cells for 18 cases. No drawing before final response or model rotation.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-voxelvoid",
+      "domain": "mental",
+      "skill": "Visualisation",
+      "discipline": "Spatial Construction",
+      "title": "Hidden in Plain Sight",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-spatial-build"
+      ],
+      "icon": "hollowcube",
+      "description": "Reveal the cubes no one can see.",
+      "requirement": "Infer missing internal cubes in at least 9 of 10 uniquely solvable 3-D block models from specified orthogonal projections and counts.",
+      "verification": "Generate ten 3×3×3 or 4×4×4 occupancy puzzles with top/front/side AND line-sum information; solver verifies unique occupancy. 35 minutes, exact voxel answer required, no assembled models or solver; final coordinate response allowed.",
+      "counts": true,
+      "sources": [
+        "https://eric.ed.gov/?id=EJ1129023",
+        "https://eric.ed.gov/?id=EJ914222"
+      ],
+      "guide": {
+        "title": "Hidden in Plain Sight — Spatial Construction",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Resolve unique 2×2×2 line-sum puzzles.",
+        "technique": "Use line sums and intersection constraints; fill forced full lines, exclude impossible cells, remember remaining counts.",
+        "exercises": [
+          "Resolve unique 2×2×2 line-sum puzzles.",
+          "Increase to 3×3×3 and then 4×4×4 with verified uniqueness.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Silhouettes alone may permit multiple solutions; use given counts.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Resolve unique 2×2×2 line-sum puzzles.",
+          "Increase to 3×3×3 and then 4×4×4 with verified uniqueness.",
+          "Infer missing internal cubes in at least 9 of 10 uniquely solvable 3-D block models from specified orthogonal projections and counts."
+        ],
+        "test": "Generate ten 3×3×3 or 4×4×4 occupancy puzzles with top/front/side AND line-sum information; solver verifies unique occupancy. 35 minutes, exact voxel answer required, no assembled models or solver; final coordinate response allowed.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-pathvector",
+      "domain": "mental",
+      "skill": "Visualisation",
+      "discipline": "Spatial Navigation",
+      "title": "Walk Without Feet",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-route-recall"
+      ],
+      "icon": "pathcompass",
+      "description": "Follow the turns in your head.",
+      "requirement": "Track imagined movement and heading in 18 of 20 novel grid routes of 12 instructions.",
+      "verification": "Each route starts at an independently sampled coordinate and compass heading; 12 balanced commands (relative turn or forward movement), presented visually once. No map drawing; exact final coordinate and heading, 25 minutes.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/calculus-volume-3/pages/2-key-concepts",
+        "https://eric.ed.gov/?id=EJ1129023"
+      ],
+      "guide": {
+        "title": "Walk Without Feet — Spatial Navigation",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Follow six-step coordinate routes in practice with a drawn trace.",
+        "technique": "Hold x/y and heading as separate mental variables, apply turns before movement.",
+        "exercises": [
+          "Follow six-step coordinate routes in practice with a drawn trace.",
+          "Remove drawing and lengthen to 12 mixed commands.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Moving on a turn instruction or interpreting left as west regardless of heading.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Follow six-step coordinate routes in practice with a drawn trace.",
+          "Remove drawing and lengthen to 12 mixed commands.",
+          "Track imagined movement and heading in 18 of 20 novel grid routes of 12 instructions."
+        ],
+        "test": "Each route starts at an independently sampled coordinate and compass heading; 12 balanced commands (relative turn or forward movement), presented visually once. No map drawing; exact final coordinate and heading, 25 minutes.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-spatial-packing",
+      "domain": "mental",
+      "skill": "Visualisation",
+      "discipline": "Spatial Planning",
+      "title": "Fits Like a Glove",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-netcube"
+      ],
+      "icon": "packedbox",
+      "description": "Make every square fit.",
+      "requirement": "Find valid placements for at least 8 of 10 new 2-D irregular packing puzzles without manipulating pieces.",
+      "verification": "Use 10 puzzle layouts with six distinct 2-D polyominoes each and exact filled area, solver-certified solvable. Allow final marked grid only, no physical/digital rotations or trial sketches; 30 minutes, any valid exact packing accepted.",
+      "counts": true,
+      "sources": [
+        "https://eric.ed.gov/?id=EJ914222"
+      ],
+      "guide": {
+        "title": "Fits Like a Glove — Spatial Planning",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Pack three pieces with physical manipulatives during practice.",
+        "technique": "Start with constrained corners and match piece edge profiles; track remaining empty regions mentally.",
+        "exercises": [
+          "Pack three pieces with physical manipulatives during practice.",
+          "Try 4–6 pieces mentally, verify full tiling after committing.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Local fitting can leave incompatible empty pockets.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Pack three pieces with physical manipulatives during practice.",
+          "Try 4–6 pieces mentally, verify full tiling after committing.",
+          "Find valid placements for at least 8 of 10 new 2-D irregular packing puzzles without manipulating pieces."
+        ],
+        "test": "Use 10 puzzle layouts with six distinct 2-D polyominoes each and exact filled area, solver-certified solvable. Allow final marked grid only, no physical/digital rotations or trial sketches; 30 minutes, any valid exact packing accepted.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-motion-linkage",
+      "domain": "mental",
+      "skill": "Visualisation",
+      "discipline": "Causal Visualisation",
+      "title": "Cogito",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-spatial"
+      ],
+      "icon": "meshedgears",
+      "description": "Every turn has a consequence.",
+      "requirement": "Predict output direction and turns in 18 of 20 pictured gear-and-belt motion sequences mentally.",
+      "verification": "Twenty original benign planar gear layouts with known teeth ratios, mesh/crossed/uncrossed belt types and input rotations; exact signed output turns, 25 minutes, no moving models or working.",
+      "counts": true,
+      "sources": [
+        "https://openstax.org/books/calculus-volume-3/pages/2-key-concepts"
+      ],
+      "guide": {
+        "title": "Cogito — Causal Visualisation",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Predict direction on two meshing gears.",
+        "technique": "Track reversal at each external gear mesh, then compose exact gear ratios; open belts preserve direction, crossed belts reverse it.",
+        "exercises": [
+          "Predict direction on two meshing gears.",
+          "Add gears and known belt ratios, then combine exact turn count.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Counting intermediate idlers as ratio multipliers without cancelling shared teeth factors.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Predict direction on two meshing gears.",
+          "Add gears and known belt ratios, then combine exact turn count.",
+          "Predict output direction and turns in 18 of 20 pictured gear-and-belt motion sequences mentally."
+        ],
+        "test": "Twenty original benign planar gear layouts with known teeth ratios, mesh/crossed/uncrossed belt types and input rotations; exact signed output turns, 25 minutes, no moving models or working.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-copy-audit",
+      "domain": "mental",
+      "skill": "Attention & Mental Control",
+      "discipline": "Error Detection",
+      "title": "Fine Print",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "auditloupe",
+      "description": "Nothing slips through the ledger.",
+      "requirement": "Detect at least 19 of 20 planted transcription errors across 120 synthetic records, with no more than one false report in 30 minutes.",
+      "verification": "Prepare two 120-row benign synthetic inventory tables, 20 distinct substitutions/transpositions/omissions. Assessor retains exact key; report changed field and correct value. At least 19 true reports and ≤1 erroneous report; no digital diff or machine comparison.",
+      "counts": true,
+      "sources": [
+        "https://www.fhwa.dot.gov/publications/research/safety/16060/16060.pdf",
+        "https://www.faa.gov/data_research/research/med_humanfacs/oamtechreports/2020s/2022/202201"
+      ],
+      "guide": {
+        "title": "Fine Print — Error Detection",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Compare ten rows with three planted changes.",
+        "technique": "Compare rows by stable identifier and scan one field at a time; mentally chunk strings to avoid repeated reading.",
+        "exercises": [
+          "Compare ten rows with three planted changes.",
+          "Increase to 120 rows, mixing short numeric and text fields and tracking missed error type.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "A row shift can look like many false substitutions; re-anchor on record identifier.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Compare ten rows with three planted changes.",
+          "Increase to 120 rows, mixing short numeric and text fields and tracking missed error type.",
+          "Detect at least 19 of 20 planted transcription errors across 120 synthetic records, with no more than one false report in 30 minutes."
+        ],
+        "test": "Prepare two 120-row benign synthetic inventory tables, 20 distinct substitutions/transpositions/omissions. Assessor retains exact key; report changed field and correct value. At least 19 true reports and ≤1 erroneous report; no digital diff or machine comparison.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-visual-inspect",
+      "domain": "mental",
+      "skill": "Attention & Mental Control",
+      "discipline": "Error Detection",
+      "title": "Eagle Eye",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-copy-audit"
+      ],
+      "icon": "magnifyinglens",
+      "description": "Spot what does not belong.",
+      "requirement": "Identify at least 23 of 25 missing or misplaced elements in 50 synthetic component diagrams with no more than two false flags.",
+      "verification": "Create 50 original small, legible diagrams and reference specifications; 25 contain exactly one missing, misaligned or wrong component; 25 correct. Random order, 30 minutes. Locate and classify at least 23 defects, ≤2 false flags.",
+      "counts": true,
+      "sources": [
+        "https://www.fhwa.dot.gov/publications/research/safety/16060/16060.pdf",
+        "https://www.faa.gov/data_research/research/med_humanfacs/oamtechreports/2020s/2022/202201"
+      ],
+      "guide": {
+        "title": "Eagle Eye — Error Detection",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Inspect five simple drawings against a reference checklist.",
+        "technique": "Use a fixed visual sweep from reference landmarks and compare the expected component types.",
+        "exercises": [
+          "Inspect five simple drawings against a reference checklist.",
+          "Use increasingly similar valid and flawed diagrams and independent ground truth.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Guessing on a plausible anomaly produces false positives; confirm reference criterion.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Inspect five simple drawings against a reference checklist.",
+          "Use increasingly similar valid and flawed diagrams and independent ground truth.",
+          "Identify at least 23 of 25 missing or misplaced elements in 50 synthetic component diagrams with no more than two false flags."
+        ],
+        "test": "Create 50 original small, legible diagrams and reference specifications; 25 contain exactly one missing, misaligned or wrong component; 25 correct. Random order, 30 minutes. Locate and classify at least 23 defects, ≤2 false flags.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-signal-watch",
+      "domain": "mental",
+      "skill": "Attention & Mental Control",
+      "discipline": "Sustained Attention",
+      "title": "On the Watch",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-visual-inspect"
+      ],
+      "icon": "signalmonitor",
+      "description": "Stay alert for the real signal.",
+      "requirement": "Detect at least 18 of 20 simulated threshold alarms during an uninterrupted 20-minute monitoring exercise, with at most two false alarms.",
+      "verification": "Use four benign synthetic time-series panels with explicitly marked ranges and independently timed excursions; 20 target excursions spaced irregularly, at least five seconds each; no flashing. Register correct panel within excursion interval. 18 hits, ≤2 false alarms; assessor logs event times, no safety-critical equipment.",
+      "counts": true,
+      "sources": [
+        "https://www.fhwa.dot.gov/publications/research/safety/16060/16060.pdf"
+      ],
+      "guide": {
+        "title": "On the Watch — Sustained Attention",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Watch one ten-event timeline with no noise.",
+        "technique": "Use a repeatable scan loop, periodically reset your visual focus and mentally compare each indicator to its labelled range.",
+        "exercises": [
+          "Watch one ten-event timeline with no noise.",
+          "Add four panels and benign non-target fluctuations; review misses by attention location.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Over-focusing on a single panel misses another; real operators need appropriate automation and breaks.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Watch one ten-event timeline with no noise.",
+          "Add four panels and benign non-target fluctuations; review misses by attention location.",
+          "Detect at least 18 of 20 simulated threshold alarms during an uninterrupted 20-minute monitoring exercise, with at most two false alarms."
+        ],
+        "test": "Use four benign synthetic time-series panels with explicitly marked ranges and independently timed excursions; 20 target excursions spaced irregularly, at least five seconds each; no flashing. Register correct panel within excursion interval. 18 hits, ≤2 false alarms; assessor logs event times, no safety-critical equipment.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-change-detect",
+      "domain": "mental",
+      "skill": "Attention & Mental Control",
+      "discipline": "Situational Awareness",
+      "title": "Something Changed",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-visual-inspect"
+      ],
+      "icon": "scenecompare",
+      "description": "Catch the difference.",
+      "requirement": "Correctly identify changed object states in 18 of 20 briefly displayed synthetic scenes.",
+      "verification": "20 independently generated room/inventory scenes each with 12 distinct objects. View 20 seconds, blank 5 seconds, then changed scene: one object relocates, changes orientation or disappears; answer object and change type in 30 seconds. No screenshots or notes. At least 18 exact changes.",
+      "counts": true,
+      "sources": [
+        "https://eric.ed.gov/?id=EJ1129023",
+        "https://www.fhwa.dot.gov/publications/research/safety/16060/16060.pdf"
+      ],
+      "guide": {
+        "title": "Something Changed — Situational Awareness",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Compare scenes with four objects during practice.",
+        "technique": "Encode each scene by spatial regions and relative arrangements rather than individual isolated objects.",
+        "exercises": [
+          "Compare scenes with four objects during practice.",
+          "Increase object count and alternate changes in location, orientation and presence.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Looking for colour changes only overlooks displaced or absent objects.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Compare scenes with four objects during practice.",
+          "Increase object count and alternate changes in location, orientation and presence.",
+          "Correctly identify changed object states in 18 of 20 briefly displayed synthetic scenes."
+        ],
+        "test": "20 independently generated room/inventory scenes each with 12 distinct objects. View 20 seconds, blank 5 seconds, then changed scene: one object relocates, changes orientation or disappears; answer object and change type in 30 seconds. No screenshots or notes. At least 18 exact changes.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-intent-events",
+      "domain": "mental",
+      "skill": "Attention & Mental Control",
+      "discipline": "Prospective Memory",
+      "title": "Remember to Remember",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-briefing-memory"
+      ],
+      "icon": "bellnote",
+      "description": "Recognise the cue, remember the action.",
+      "requirement": "Execute all five previously assigned cue–action pairs during an unfamiliar 30-minute simulated work session.",
+      "verification": "Five benign event-triggered instructions shown once for two minutes, then 30 minutes of distinct synthetic work tasks including each cue once at unpredictable position. Correct action within ten seconds of cue, no notes or prompts; all five with at least 85% correct ongoing work.",
+      "counts": true,
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/32701016/",
+        "https://pubmed.ncbi.nlm.nih.gov/33507778/"
+      ],
+      "guide": {
+        "title": "Remember to Remember — Prospective Memory",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Use two cue–action rules in a short sorting exercise.",
+        "technique": "Bind each action to a specific cue as an if–then statement and mentally rehearse the cue rather than constantly repeating the action.",
+        "exercises": [
+          "Use two cue–action rules in a short sorting exercise.",
+          "Progress to five rules embedded in fresh task material and inspect cue misses.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Responding to a similar non-target cue is a false action; require exact trigger match.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Use two cue–action rules in a short sorting exercise.",
+          "Progress to five rules embedded in fresh task material and inspect cue misses.",
+          "Execute all five previously assigned cue–action pairs during an unfamiliar 30-minute simulated work session."
+        ],
+        "test": "Five benign event-triggered instructions shown once for two minutes, then 30 minutes of distinct synthetic work tasks including each cue once at unpredictable position. Correct action within ten seconds of cue, no notes or prompts; all five with at least 85% correct ongoing work.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-time-intentions",
+      "domain": "mental",
+      "skill": "Attention & Mental Control",
+      "discipline": "Prospective Memory",
+      "title": "Right on Time",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-intent-events"
+      ],
+      "icon": "clockbell",
+      "description": "Make the intended moment count.",
+      "requirement": "Carry out six independently scheduled benign intentions within their one-minute windows while completing a separate 40-minute task.",
+      "verification": "Assessor preassigns six simple distinct actions at offsets between minute 5 and 38, spaced ≥3 min. Show once for three minutes. During task participant may check ordinary clock but not set alarms or notes. All six responses within ±30 sec and ≥85% accuracy on ongoing sorting. Log actions and timing.",
+      "counts": true,
+      "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/32701016/",
+        "https://pubmed.ncbi.nlm.nih.gov/33507778/"
+      ],
+      "guide": {
+        "title": "Right on Time — Prospective Memory",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Try three benign actions across 15 minutes.",
+        "technique": "Organise upcoming actions into an ordered time sequence, mentally rehearse the next deadline and use a self-initiated clock check.",
+        "exercises": [
+          "Try three benign actions across 15 minutes.",
+          "Add overlapping task demand and distinct response codes over 40 minutes.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Confusing which action belongs to a time; use clear action-time associations. For real life use reminders.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Try three benign actions across 15 minutes.",
+          "Add overlapping task demand and distinct response codes over 40 minutes.",
+          "Carry out six independently scheduled benign intentions within their one-minute windows while completing a separate 40-minute task."
+        ],
+        "test": "Assessor preassigns six simple distinct actions at offsets between minute 5 and 38, spaced ≥3 min. Show once for three minutes. During task participant may check ordinary clock but not set alarms or notes. All six responses within ±30 sec and ≥85% accuracy on ongoing sorting. Log actions and timing.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-interruption",
+      "domain": "mental",
+      "skill": "Attention & Mental Control",
+      "discipline": "Task Resumption",
+      "title": "Pick Up the Thread",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-intent-events"
+      ],
+      "icon": "bookmarkarrow",
+      "description": "Return to the right step.",
+      "requirement": "Resume a novel multi-stage procedure accurately after five brief interruptions, with zero skipped or repeated steps.",
+      "verification": "Assessor prepares two benign 20-step sorting/assembly-on-paper tasks with observable unique state and five two-minute unrelated interruptions total. No special forced memorisation of safety steps; checkpoints allowed and encouraged. Require all steps once in correct order and correct finished artifacts; explain how checkpoints were used.",
+      "counts": true,
+      "sources": [
+        "https://www.faa.gov/data_research/research/med_humanfacs/oamtechreports/2020s/2022/202201",
+        "https://www.fhwa.dot.gov/publications/research/safety/16060/16060.pdf"
+      ],
+      "guide": {
+        "title": "Pick Up the Thread — Task Resumption",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Interrupt a six-step toy sorting procedure twice.",
+        "technique": "Before switching, mark next pending step and current state, then compare actual progress to the checkpoint at return.",
+        "exercises": [
+          "Interrupt a six-step toy sorting procedure twice.",
+          "Practise longer procedures at natural and inconvenient interruption points.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Returning from memory alone can repeat a finished action; confirm external state before proceeding.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Interrupt a six-step toy sorting procedure twice.",
+          "Practise longer procedures at natural and inconvenient interruption points.",
+          "Resume a novel multi-stage procedure accurately after five brief interruptions, with zero skipped or repeated steps."
+        ],
+        "test": "Assessor prepares two benign 20-step sorting/assembly-on-paper tasks with observable unique state and five two-minute unrelated interruptions total. No special forced memorisation of safety steps; checkpoints allowed and encouraged. Require all steps once in correct order and correct finished artifacts; explain how checkpoints were used.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-ruleswitch",
+      "domain": "mental",
+      "skill": "Attention & Mental Control",
+      "discipline": "Cognitive Flexibility",
+      "title": "Change of Plans",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-interruption"
+      ],
+      "icon": "switchtracks",
+      "description": "A new rule calls for a new plan.",
+      "requirement": "Apply changing classification rules to 160 unfamiliar records with at least 95% accuracy in 20 minutes.",
+      "verification": "Provide four clearly specified non-sensitive sorting rules, each depending on two independent fields. In 16 ten-item batches, assessor changes the applicable rule at unpredictable batch boundaries. No automated sorting. Require ≥152 correct; independently score all responses.",
+      "counts": true,
+      "sources": [
+        "https://www.fhwa.dot.gov/publications/research/safety/16060/16060.pdf",
+        "https://www.faa.gov/data_research/research/med_humanfacs/oamtechreports/2020s/2022/202201"
+      ],
+      "guide": {
+        "title": "Change of Plans — Cognitive Flexibility",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Sort 20 records under two toggled rules.",
+        "technique": "Read the current rule aloud or silently restate before each batch; distinguish changing cues from stable labels.",
+        "exercises": [
+          "Sort 20 records under two toggled rules.",
+          "Increase rule count and mixed field combinations; review switch-specific errors.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Continuing previous rule after change; reset at the stated transition.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Sort 20 records under two toggled rules.",
+          "Increase rule count and mixed field combinations; review switch-specific errors.",
+          "Apply changing classification rules to 160 unfamiliar records with at least 95% accuracy in 20 minutes."
+        ],
+        "test": "Provide four clearly specified non-sensitive sorting rules, each depending on two independent fields. In 16 ten-item batches, assessor changes the applicable rule at unpredictable batch boundaries. No automated sorting. Require ≥152 correct; independently score all responses.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-constraint-plan",
+      "domain": "mental",
+      "skill": "Attention & Mental Control",
+      "discipline": "Planning",
+      "title": "The Order of Things",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-ruleswitch"
+      ],
+      "icon": "flowchart",
+      "description": "Make every dependency fit.",
+      "requirement": "Find feasible solutions for 8 of 10 fresh resource-and-dependency scheduling cases in 30 minutes.",
+      "verification": "Ten original benign scenarios with 6–10 tasks, dependencies, one or two shared resources and fixed deadlines. Independently validate each instance has a feasible solution; answer final timed sequence, all constraints satisfied, 8 correct. No solving software; pencil notes allowed.",
+      "counts": true,
+      "sources": [
+        "https://www.fhwa.dot.gov/publications/research/safety/16060/16060.pdf",
+        "https://www.faa.gov/data_research/research/med_humanfacs/oamtechreports/2020s/2022/202201"
+      ],
+      "guide": {
+        "title": "The Order of Things — Planning",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Schedule four fictional tasks with one shared resource.",
+        "technique": "Identify fixed deadlines and dependencies first, then reserve shared slots and check slack.",
+        "exercises": [
+          "Schedule four fictional tasks with one shared resource.",
+          "Add durations, prerequisites and availability windows; practice explaining dead ends.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Optimising one task while violating a dependency or shared resource.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Schedule four fictional tasks with one shared resource.",
+          "Add durations, prerequisites and availability windows; practice explaining dead ends.",
+          "Find feasible solutions for 8 of 10 fresh resource-and-dependency scheduling cases in 30 minutes."
+        ],
+        "test": "Ten original benign scenarios with 6–10 tasks, dependencies, one or two shared resources and fixed deadlines. Independently validate each instance has a feasible solution; answer final timed sequence, all constraints satisfied, 8 correct. No solving software; pencil notes allowed.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    },
+    {
+      "id": "m-plan-revision",
+      "domain": "mental",
+      "skill": "Attention & Mental Control",
+      "discipline": "Planning",
+      "title": "Plot Twist",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "m-constraint-plan"
+      ],
+      "icon": "reroutepath",
+      "description": "Adapt when the plan breaks.",
+      "requirement": "Revise eight of ten feasible task schedules under an unexpected resource or dependency change while preserving all remaining constraints.",
+      "verification": "Use ten independently validated fictional 8–12-task schedules; at least one resource or duration change invalidates original solution but leaves a feasible revision. Fifteen minutes to inspect original sets and 25 minutes for responses; at least eight valid complete revised schedules; note changes and impacted dependent tasks.",
+      "counts": true,
+      "sources": [
+        "https://www.fhwa.dot.gov/publications/research/safety/16060/16060.pdf",
+        "https://www.faa.gov/data_research/research/med_humanfacs/oamtechreports/2020s/2022/202201"
+      ],
+      "guide": {
+        "title": "Plot Twist — Planning",
+        "equipment": [
+          "Fresh assessor-prepared practice material",
+          "Timer where required",
+          "Response sheet and independent answer key"
+        ],
+        "entry": "Revise a small timetable after a single absence.",
+        "technique": "Locate the disrupted constraint, trace affected successors, preserve unaffected slots and recompute earliest valid replacements.",
+        "exercises": [
+          "Revise a small timetable after a single absence.",
+          "Add coupled deadlines and resource outages, check original and revised feasibility.",
+          "Repeat on fresh examples of equivalent difficulty after a delay; keep a record of error type and exact performance."
+        ],
+        "mistakes": [
+          "Rescheduling affected task but overlooking dependent tasks or deadlines.",
+          "Reusing the assessment examples inflates apparent mastery; use fresh examples for testing."
+        ],
+        "milestones": [
+          "Revise a small timetable after a single absence.",
+          "Add coupled deadlines and resource outages, check original and revised feasibility.",
+          "Revise eight of ten feasible task schedules under an unexpected resource or dependency change while preserving all remaining constraints."
+        ],
+        "test": "Use ten independently validated fictional 8–12-task schedules; at least one resource or duration change invalidates original solution but leaves a feasible revision. Fifteen minutes to inspect original sets and 25 minutes for responses; at least eight valid complete revised schedules; note changes and impacted dependent tasks.",
+        "safety": "Use only non-sensitive, licensed or synthetic stimuli; keep rest breaks and accessibility accommodations in practice. No clinical or IQ claim, no consequential unaided decisions; this is a specific skill benchmark, not a screening test."
+      },
+      "standard": "UC proposed benchmark; references support method or discipline rather than certifying this exact threshold."
+    }
+  ],
+  "parents": {
+    "m-pi100": null,
+    "m-pi1000": "m-pi500",
+    "m-deck": null,
+    "m-deck120": "m-deck300",
+    "m-deck60": "m-deck120",
+    "m-words": null,
+    "m-digits": null,
+    "m-binary": null,
+    "m-calendar": "m-calendar10",
+    "m-arithmetic": null,
+    "m-bigmath": "m-arithmetic",
+    "m-spatial": "m-spatial-build",
+    "m-pi500": "m-pi100",
+    "m-deck300": "m-deck",
+    "m-names": null,
+    "m-delayed": null,
+    "m-calendar10": null,
+    "m-estimate": null,
+    "m-spatial-build": null,
+    "m-digits60": "m-digits",
+    "m-deck30": "m-deck60",
+    "m-spoken30": "m-digits",
+    "m-spoken60": "m-spoken30",
+    "m-pattern": "m-spatial-build",
+    "m-signedsum": "m-estimate",
+    "m-date-pairs": "m-names",
+    "m-abstract-order": "m-pattern",
+    "m-face50": "m-names",
+    "m-words80": "m-words",
+    "m-longdigits": "m-digits",
+    "m-multideck": "m-deck120",
+    "m-binary500": "m-binary",
+    "m-route-recall": "m-pattern",
+    "m-prose-exact": "m-words",
+    "m-briefing-memory": "m-delayed",
+    "m-sum-wide": "m-signedsum",
+    "m-sum-cup": "m-sum-wide",
+    "m-multiply4": "m-bigmath",
+    "m-multiply8": "m-multiply4",
+    "m-division": "m-arithmetic",
+    "m-square": "m-arithmetic",
+    "m-sqrt": "m-square",
+    "m-cuberoot": "m-square",
+    "m-fraccalc": "m-division",
+    "m-percentcalc": "m-estimate",
+    "m-ratecalc": "m-percentcalc",
+    "m-unitcalc": "m-ratecalc",
+    "m-clockcalc": "m-calendar",
+    "m-calendar-speed": "m-calendar",
+    "m-mental-checkout": "m-percentcalc",
+    "m-paperfold": "m-spatial-build",
+    "m-netcube": "m-paperfold",
+    "m-mirror": "m-paperfold",
+    "m-perspective": "m-spatial",
+    "m-crosssection": "m-netcube",
+    "m-shadowcast": "m-perspective",
+    "m-voxelvoid": "m-spatial-build",
+    "m-pathvector": "m-route-recall",
+    "m-spatial-packing": "m-netcube",
+    "m-motion-linkage": "m-spatial",
+    "m-copy-audit": null,
+    "m-visual-inspect": "m-copy-audit",
+    "m-signal-watch": "m-visual-inspect",
+    "m-change-detect": "m-visual-inspect",
+    "m-intent-events": "m-briefing-memory",
+    "m-time-intentions": "m-intent-events",
+    "m-interruption": "m-intent-events",
+    "m-ruleswitch": "m-interruption",
+    "m-constraint-plan": "m-ruleswitch",
+    "m-plan-revision": "m-constraint-plan"
+  },
+  "audit": [
+    {
+      "id": "m-pi100",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": null,
+      "retainedRequirement": "Recite the first 100 digits after the decimal point of pi, in order without error or aids."
+    },
+    {
+      "id": "m-pi1000",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-pi500",
+      "retainedRequirement": "Recite the first 1,000 digits after the decimal point of pi without error, in one uninterrupted attempt without aids."
+    },
+    {
+      "id": "m-deck",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": null,
+      "retainedRequirement": "Memorise and accurately recall a freshly shuffled 52-card deck in order, within ten minutes of memorisation."
+    },
+    {
+      "id": "m-deck120",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-deck300",
+      "retainedRequirement": "Memorise a freshly shuffled 52-card deck in under two minutes and recall it perfectly in order."
+    },
+    {
+      "id": "m-deck60",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-deck120",
+      "retainedRequirement": "Memorise a freshly shuffled 52-card deck in under one minute and recall it perfectly in order, in two independently proctored attempts."
+    },
+    {
+      "id": "m-words",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": null,
+      "retainedRequirement": "Memorise 30 randomly chosen concrete words in order in ten minutes, then reproduce all 30 without error."
+    },
+    {
+      "id": "m-digits",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": null,
+      "retainedRequirement": "Memorise 100 newly generated random decimal digits in five minutes and reproduce them in exact order."
+    },
+    {
+      "id": "m-binary",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": null,
+      "retainedRequirement": "Memorise 100 freshly generated binary digits in five minutes and reproduce them in exact order."
+    },
+    {
+      "id": "m-calendar",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-calendar10",
+      "retainedRequirement": "Correctly name the weekday for 30 uniformly sampled valid Gregorian dates from 1900–2099 in ten minutes, mentally and without aids."
+    },
+    {
+      "id": "m-arithmetic",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": null,
+      "retainedRequirement": "Correctly multiply 20 randomly generated pairs of integers from 10–99 in five minutes mentally, without written working."
+    },
+    {
+      "id": "m-bigmath",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-arithmetic",
+      "retainedRequirement": "Correctly multiply ten independently random pairs of integers from 100–999 in ten minutes mentally, without written working."
+    },
+    {
+      "id": "m-spatial",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-spatial-build",
+      "retainedRequirement": "Correctly identify at least 27 of 30 unseen 3-D mental-rotation matching tasks under a 30-minute limit, without handling models or rotating images."
+    },
+    {
+      "id": "m-pi500",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-pi100",
+      "retainedRequirement": "Recite the first 500 digits after the decimal point of pi in order without errors or aids."
+    },
+    {
+      "id": "m-deck300",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-deck",
+      "retainedRequirement": "Memorise a freshly shuffled 52-card deck in under five minutes and recall the full order perfectly."
+    },
+    {
+      "id": "m-names",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": null,
+      "retainedRequirement": "Study 20 distinct fictional or consented face–name pairs for five minutes and correctly recall at least 18 names from the shuffled faces ten minutes later."
+    },
+    {
+      "id": "m-delayed",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": null,
+      "retainedRequirement": "Study a new 40-item list of concrete nouns for 15 minutes; recall at least 36 distinct items after 24 hours, without reviewing or recording the list in between."
+    },
+    {
+      "id": "m-calendar10",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": null,
+      "retainedRequirement": "Correctly give the weekday for ten independently selected dates within a single declared Gregorian year, unaided in three minutes."
+    },
+    {
+      "id": "m-estimate",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": null,
+      "retainedRequirement": "Correctly estimate at least 8 of 10 fresh quantitative real-world problems within a pre-declared factor of two, giving sound assumptions and units for every answer."
+    },
+    {
+      "id": "m-spatial-build",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": null,
+      "retainedRequirement": "Reconstruct six unseen arrangements of 5–10 unit cubes using top, front and side views with a unique solution, in 25 minutes."
+    },
+    {
+      "id": "m-digits60",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-digits",
+      "retainedRequirement": "Memorise 60 freshly generated random decimal digits in 60 seconds, then recall all 60 exactly in order within three minutes."
+    },
+    {
+      "id": "m-deck30",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-deck60",
+      "retainedRequirement": "Memorise a fresh standard 52-card deck in under 30 seconds and reproduce its exact order, twice with different decks."
+    },
+    {
+      "id": "m-spoken30",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-digits",
+      "retainedRequirement": "Hear 30 independently random decimal digits once at one digit per second, then recall all 30 in order without writing during presentation."
+    },
+    {
+      "id": "m-spoken60",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-spoken30",
+      "retainedRequirement": "Hear 60 independently random decimal digits once at one per second, then recall all in order."
+    },
+    {
+      "id": "m-pattern",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-spatial-build",
+      "retainedRequirement": "Memorise 12 randomly generated 5×5 binary patterns for a total of two minutes and reconstruct at least 11 of them exactly, in order."
+    },
+    {
+      "id": "m-signedsum",
+      "decision": "retain",
+      "reason": "Preserve published or previously proposed distinct skill criterion and identifier; primary tree parent is conceptual, not an unlock requirement.",
+      "parent": "m-estimate",
+      "retainedRequirement": "Correctly find the final sum in 8 of 10 fresh sequences of eight signed two-digit integers, each presented one at a time every three seconds, without writing working."
+    },
+    {
+      "id": "m-date-pairs",
+      "decision": "propose",
+      "reason": "Link a vivid keyword from each event to a numerical image. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-names"
+    },
+    {
+      "id": "m-abstract-order",
+      "decision": "propose",
+      "reason": "Invent a verbal or spatial story that links each image in order. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-pattern"
+    },
+    {
+      "id": "m-face50",
+      "decision": "propose",
+      "reason": "Connect a name cue to a memorable non-sensitive feature and retrieve from face alone. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-names"
+    },
+    {
+      "id": "m-words80",
+      "decision": "propose",
+      "reason": "Convert each noun to an image and attach it to a stable location or linked story. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-words"
+    },
+    {
+      "id": "m-longdigits",
+      "decision": "propose",
+      "reason": "Automate a 2- or 3-digit image system and use numbered loci with exact route boundaries. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-digits"
+    },
+    {
+      "id": "m-multideck",
+      "decision": "propose",
+      "reason": "Encode card pairs and route them through five separately indexed sets of loci. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-deck120"
+    },
+    {
+      "id": "m-binary500",
+      "decision": "propose",
+      "reason": "Encode groups of three bits as octal digits, or groups of four as hex with fixed leading-zero positions. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-binary"
+    },
+    {
+      "id": "m-route-recall",
+      "decision": "propose",
+      "reason": "Encode junction direction in relation to approach and attach landmark cues before and after each turn. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-pattern"
+    },
+    {
+      "id": "m-prose-exact",
+      "decision": "propose",
+      "reason": "Group text by meaning, learn successive passages by retrieval and join sections from varied start points. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-words"
+    },
+    {
+      "id": "m-briefing-memory",
+      "decision": "propose",
+      "reason": "Structure information into action, trigger and relevant detail; reconstruct links rather than memorising phrasing. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-delayed"
+    },
+    {
+      "id": "m-sum-wide",
+      "decision": "propose",
+      "reason": "Accumulate thousands, hundreds and residuals using place-value chunks. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-signedsum"
+    },
+    {
+      "id": "m-sum-cup",
+      "decision": "propose",
+      "reason": "Practise column totals mentally from one end with stable carries or chunk sums in groups of digits. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-sum-wide"
+    },
+    {
+      "id": "m-multiply4",
+      "decision": "propose",
+      "reason": "Use cross-multiplication diagonals and carry carefully, or split into two two-digit groups. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-bigmath"
+    },
+    {
+      "id": "m-multiply8",
+      "decision": "propose",
+      "reason": "Work digit diagonals with explicit carry and memorised output chunks. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-multiply4"
+    },
+    {
+      "id": "m-division",
+      "decision": "propose",
+      "reason": "Use chunks of quotient and subtract corresponding multiples as in mental long division. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-arithmetic"
+    },
+    {
+      "id": "m-square",
+      "decision": "propose",
+      "reason": "Apply (a+b)² and choose convenient nearby multiples of ten or hundred. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-arithmetic"
+    },
+    {
+      "id": "m-sqrt",
+      "decision": "propose",
+      "reason": "Bracket using squares and refine via (x+n/x)/2 or local difference approximation. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-square"
+    },
+    {
+      "id": "m-cuberoot",
+      "decision": "propose",
+      "reason": "Use ending digit of cube to infer units, and locate the thousands group among tens cubes. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-square"
+    },
+    {
+      "id": "m-fraccalc",
+      "decision": "propose",
+      "reason": "Use greatest common divisor to reduce denominators and cross-cancel products before multiplying. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-division"
+    },
+    {
+      "id": "m-percentcalc",
+      "decision": "propose",
+      "reason": "Convert familiar percents to fractions, use 1±r multiplier, and divide rather than subtract for inverse change. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-estimate"
+    },
+    {
+      "id": "m-ratecalc",
+      "decision": "propose",
+      "reason": "Reduce to a per-unit factor or use equivalent ratio with common units. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-percentcalc"
+    },
+    {
+      "id": "m-unitcalc",
+      "decision": "propose",
+      "reason": "Write conversion reasoning during practice then mentally multiply the scale factor once per dimension; distinguish clock base 60. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-ratecalc"
+    },
+    {
+      "id": "m-clockcalc",
+      "decision": "propose",
+      "reason": "Convert to 24-hour time, shift in steps, carry minutes and day boundaries independently. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-calendar"
+    },
+    {
+      "id": "m-calendar-speed",
+      "decision": "propose",
+      "reason": "Use leap-cycle and century anchor methods or equivalent modular weekday algorithm. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-calendar"
+    },
+    {
+      "id": "m-mental-checkout",
+      "decision": "propose",
+      "reason": "Group cents and whole amounts separately; multiply quantity before summing and keep discount order stable. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-percentcalc"
+    },
+    {
+      "id": "m-paperfold",
+      "decision": "propose",
+      "reason": "Reverse each fold by mirroring all existing holes across its crease. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-spatial-build"
+    },
+    {
+      "id": "m-netcube",
+      "decision": "propose",
+      "reason": "Anchor one face, imagine rotating each adjacent face about its edge, track opposite faces and markings. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-paperfold"
+    },
+    {
+      "id": "m-mirror",
+      "decision": "propose",
+      "reason": "Hold a marked anchor and mentally apply each transform in order. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-paperfold"
+    },
+    {
+      "id": "m-perspective",
+      "decision": "propose",
+      "reason": "Mentally move the observer rather than rotate each object; anchor forward/left/right and depth order. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-spatial"
+    },
+    {
+      "id": "m-crosssection",
+      "decision": "propose",
+      "reason": "Find where the plane intersects edges, then connect points in each shared face. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-netcube"
+    },
+    {
+      "id": "m-shadowcast",
+      "decision": "propose",
+      "reason": "Mentally trace occupied grid cells along each light ray and merge occluded blocks. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-perspective"
+    },
+    {
+      "id": "m-voxelvoid",
+      "decision": "propose",
+      "reason": "Use line sums and intersection constraints; fill forced full lines, exclude impossible cells, remember remaining counts. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-spatial-build"
+    },
+    {
+      "id": "m-pathvector",
+      "decision": "propose",
+      "reason": "Hold x/y and heading as separate mental variables, apply turns before movement. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-route-recall"
+    },
+    {
+      "id": "m-spatial-packing",
+      "decision": "propose",
+      "reason": "Start with constrained corners and match piece edge profiles; track remaining empty regions mentally. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-netcube"
+    },
+    {
+      "id": "m-motion-linkage",
+      "decision": "propose",
+      "reason": "Track reversal at each external gear mesh, then compose exact gear ratios; open belts preserve direction, crossed belts reverse it. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-spatial"
+    },
+    {
+      "id": "m-copy-audit",
+      "decision": "propose",
+      "reason": "Compare rows by stable identifier and scan one field at a time; mentally chunk strings to avoid repeated reading. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": null
+    },
+    {
+      "id": "m-visual-inspect",
+      "decision": "propose",
+      "reason": "Use a fixed visual sweep from reference landmarks and compare the expected component types. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-copy-audit"
+    },
+    {
+      "id": "m-signal-watch",
+      "decision": "propose",
+      "reason": "Use a repeatable scan loop, periodically reset your visual focus and mentally compare each indicator to its labelled range. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-visual-inspect"
+    },
+    {
+      "id": "m-change-detect",
+      "decision": "propose",
+      "reason": "Encode each scene by spatial regions and relative arrangements rather than individual isolated objects. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-visual-inspect"
+    },
+    {
+      "id": "m-intent-events",
+      "decision": "propose",
+      "reason": "Bind each action to a specific cue as an if–then statement and mentally rehearse the cue rather than constantly repeating the action. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-briefing-memory"
+    },
+    {
+      "id": "m-time-intentions",
+      "decision": "propose",
+      "reason": "Organise upcoming actions into an ordered time sequence, mentally rehearse the next deadline and use a self-initiated clock check. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-intent-events"
+    },
+    {
+      "id": "m-interruption",
+      "decision": "propose",
+      "reason": "Before switching, mark next pending step and current state, then compare actual progress to the checkpoint at return. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-intent-events"
+    },
+    {
+      "id": "m-ruleswitch",
+      "decision": "propose",
+      "reason": "Read the current rule aloud or silently restate before each batch; distinguish changing cues from stable labels. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-interruption"
+    },
+    {
+      "id": "m-constraint-plan",
+      "decision": "propose",
+      "reason": "Identify fixed deadlines and dependencies first, then reserve shared slots and check slack. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-ruleswitch"
+    },
+    {
+      "id": "m-plan-revision",
+      "decision": "propose",
+      "reason": "Locate the disrupted constraint, trace affected successors, preserve unaffected slots and recompute earliest valid replacements. Distinct assessed skill or substantive performance level; UC threshold awaits independent calibration.",
+      "parent": "m-constraint-plan"
+    }
+  ],
+  "sources": [
+    "https://www.worldmemorychampionships.com/about-sport/",
+    "https://www.worldmemorychampionships.com/historic-future-dates/",
+    "https://www.worldmemorychampionships.com/spoken-numbers/",
+    "https://www.worldmemorychampionships.com/millennium-standards-2019/",
+    "https://www.recordholders.org/downloads/worldcup/rules-en.pdf",
+    "https://openstax.org/books/prealgebra-2e/pages/5-6-ratios-and-rate",
+    "https://openstax.org/books/prealgebra-2e/pages/6-5-solve-proportions-and-their-applications",
+    "https://openstax.org/books/prealgebra-2e/pages/4-key-concepts",
+    "https://openstax.org/books/prealgebra-2e/pages/6-1-understand-percent",
+    "https://openstax.org/books/prealgebra/pages/7-5-systems-of-measurement",
+    "https://files.eric.ed.gov/fulltext/ED369681.pdf",
+    "https://eric.ed.gov/?id=EJ914222",
+    "https://eric.ed.gov/?id=EJ1129023",
+    "https://openstax.org/books/calculus-volume-3/pages/2-key-concepts",
+    "https://www.fhwa.dot.gov/publications/research/safety/16060/16060.pdf",
+    "https://pubmed.ncbi.nlm.nih.gov/32701016/",
+    "https://pubmed.ncbi.nlm.nih.gov/33507778/",
+    "https://www.faa.gov/data_research/research/med_humanfacs/oamtechreports/2020s/2022/202201",
+    "https://www.nikoli.co.jp/en/puzzles/kakuro/",
+    "https://www.nikoli.co.jp/en/puzzles/slitherlink/"
+  ],
+  "notes": [
+    "All 25 baseline mental records retained as-is (21 published, four separately proposed). 45 additional skill and evidence proposals, count 70. Primary parent map does not replace existing secondary conceptual links.",
+    "Mental scope: encoding/recall, exact unaided arithmetic, spatial simulation, attention/mental control. No clinical diagnosis, psychometric ranking, broad cognitive-transfer promises or claims of occupational certification. Attention benchmarks are task-specific simulations, not work-licence tests.",
+    "No Sudoku grinding, meditation streaks, prescribed personality, emotional suppression, sleep restriction, danger, expensive certification or health-state achievements. Use external reminders/checkpoints in life; unaided practice is never advised for safety-critical work.",
+    "Source links identify verified disciplines/methods, not endorsement of invented numeric thresholds. Validate challenge generators independently before awards; no existing earn records to be changed. Preserve old exact verification criteria even when better parent selected.",
+    "Research gaps: attention/spatial protocols are UC-proposed original tasks, not validated psychometric scales; independent task validation and reviewer calibration are release gates. Sources on spatial transformations support the skill distinctions, FAA/FHWA references inform safe task simulation rather than equivalent professional training.",
+    "Tier I examples are foundational, objective skills (basic proportional percentage calculation, spatial cube-net orientation, structured record comparison); no time-spent badges. Exact evidence thresholds remain proposals."
+  ]
+}

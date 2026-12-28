@@ -1,0 +1,3097 @@
+{
+  "domain": "communication",
+  "published": 24,
+  "previousCandidates": 3,
+  "proposedCount": 74,
+  "additions": [
+    {
+      "id": "k-a1",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Language proficiency",
+      "title": "Hello, World!",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "speech-bubble-sun",
+      "description": "Demonstrate CEFR A1 ability in an additional language across appropriate skills.",
+      "requirement": "Demonstrate CEFR A1 ability in an additional language across appropriate skills.",
+      "verification": "Independent assessor uses documented A1 descriptors for reception, production and interaction; pass all relevant modes on fresh tasks, not an app streak.",
+      "counts": true,
+      "sources": [
+        "https://www.coe.int/en/web/education/-/common-european-framework-of-reference-for-languages-learning-teaching-assessment-14"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Hello, World!: Language proficiency",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Introduce yourself with fictional details.",
+        "technique": "Read and respond to a simple notice.",
+        "exercises": [
+          "Introduce yourself with fictional details.",
+          "Read and respond to a simple notice.",
+          "Hold a short unscripted exchange with a tutor."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Introduce yourself with fictional details",
+          "Read and respond to a simple notice",
+          "Hold a short unscripted exchange with a tutor",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent assessor uses documented A1 descriptors for reception, production and interaction; pass all relevant modes on fresh tasks, not an app streak.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "speech bubble sun",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-translate",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Written translation",
+      "title": "Lost and Found",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-b2"
+      ],
+      "icon": "two-page-arrow",
+      "description": "Translate an unfamiliar 350-word non-sensitive factual text for a specified audience.",
+      "requirement": "Translate an unfamiliar 350-word non-sensitive factual text for a specified audience.",
+      "verification": "Bilingual independent reviewer compares source and target; zero material meaning errors, all figures preserved, target register appropriate, with terminology decisions documented.",
+      "counts": true,
+      "sources": [
+        "https://www.atanet.org/certification/how-the-exam-is-graded/error-categories/",
+        "https://www.coe.int/en/web/common-european-framework-reference-languages/mediation"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Lost and Found: Written translation",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Map key terms.",
+        "technique": "Translate an original practice text and check meaning line by line.",
+        "exercises": [
+          "Map key terms.",
+          "Translate an original practice text and check meaning line by line.",
+          "Compare a revised target with a reader's interpretation."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Map key terms",
+          "Translate an original practice text and check meaning line by line",
+          "Compare a revised target with a reader's interpretation",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Bilingual independent reviewer compares source and target; zero material meaning errors, all figures preserved, target register appropriate, with terminology decisions documented.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "two page arrow",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-localise",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Localisation",
+      "title": "Same Story, New Home",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-translate"
+      ],
+      "icon": "globe-package",
+      "description": "Localise a three-screen original fictional service workflow for another linguistic and cultural audience.",
+      "requirement": "Localise a three-screen original fictional service workflow for another linguistic and cultural audience.",
+      "verification": "Bilingual reviewer and two consenting users check meaning, units, formats, register and successful task completion; no broken or misleading instruction.",
+      "counts": true,
+      "sources": [
+        "https://www.atanet.org/certification/how-the-exam-is-graded/error-categories/",
+        "https://www.unesco.org/interculturaldialogue/en/concept-glossary"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Same Story, New Home: Localisation",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "List locale-specific formats.",
+        "technique": "Localise a sample form and instructions.",
+        "exercises": [
+          "List locale-specific formats.",
+          "Localise a sample form and instructions.",
+          "Test names, dates, currency examples and layout with two users."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "List locale-specific formats",
+          "Localise a sample form and instructions",
+          "Test names, dates, currency examples and layout with two users",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Bilingual reviewer and two consenting users check meaning, units, formats, register and successful task completion; no broken or misleading instruction.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "globe package",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-consecutive",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Interpreting",
+      "title": "Your Turn, My Turn",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-interpret"
+      ],
+      "icon": "headset-two-bubbles",
+      "description": "Consecutively interpret a scripted eight-minute low-stakes bilingual exchange in both directions.",
+      "requirement": "Consecutively interpret a scripted eight-minute low-stakes bilingual exchange in both directions.",
+      "verification": "Independent bilingual assessor observes without rehearsal; at least 90% of premarked meaning units preserved, all critical names/numbers intact, no invented details; note taking allowed.",
+      "counts": true,
+      "sources": [
+        "https://www.coe.int/en/web/common-european-framework-reference-languages/mediation",
+        "https://www.coe.int/en/web/education/-/common-european-framework-of-reference-for-languages-learning-teaching-assessment-14"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Your Turn, My Turn: Interpreting",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Practise 20-second segments.",
+        "technique": "Record shorthand for relations and figures.",
+        "exercises": [
+          "Practise 20-second segments.",
+          "Record shorthand for relations and figures.",
+          "Interpret two-way novel segments with corrections."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Practise 20-second segments",
+          "Record shorthand for relations and figures",
+          "Interpret two-way novel segments with corrections",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent bilingual assessor observes without rehearsal; at least 90% of premarked meaning units preserved, all critical names/numbers intact, no invented details; note taking allowed.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "headset two bubbles",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-relay",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Language mediation",
+      "title": "Across the Fence",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-b1"
+      ],
+      "icon": "bridge-bubbles",
+      "description": "Resolve a realistic misunderstanding between two speakers of different language varieties or languages by clarifying meaning in both directions.",
+      "requirement": "Resolve a realistic misunderstanding between two speakers of different language varieties or languages by clarifying meaning in both directions.",
+      "verification": "Assessor scripts three misunderstood expressions and two constraints; both participants accurately restate agreed meaning and constraints after mediation, without coercion.",
+      "counts": true,
+      "sources": [
+        "https://www.coe.int/en/web/common-european-framework-reference-languages/mediation",
+        "https://www.coe.int/en/web/education/-/common-european-framework-of-reference-for-languages-learning-teaching-assessment-14"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Across the Fence: Language mediation",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Identify ambiguity without assigning blame.",
+        "technique": "Offer two alternative paraphrases.",
+        "exercises": [
+          "Identify ambiguity without assigning blame.",
+          "Offer two alternative paraphrases.",
+          "Confirm each person's understanding."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Identify ambiguity without assigning blame",
+          "Offer two alternative paraphrases",
+          "Confirm each person's understanding",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Assessor scripts three misunderstood expressions and two constraints; both participants accurately restate agreed meaning and constraints after mediation, without coercion.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "bridge bubbles",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-register",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Sociolinguistic competence",
+      "title": "Change of Tune",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-a2"
+      ],
+      "icon": "bowtie-bubble",
+      "description": "Adapt five genuine functional messages in an additional language to different audiences and levels of formality.",
+      "requirement": "Adapt five genuine functional messages in an additional language to different audiences and levels of formality.",
+      "verification": "Independent fluent reviewer checks ten resulting versions against advance context descriptors for register, intent and linguistic clarity; at least nine appropriate and no meaning loss.",
+      "counts": true,
+      "sources": [
+        "https://www.coe.int/en/web/education/-/common-european-framework-of-reference-for-languages-learning-teaching-assessment-14",
+        "https://www.unesco.org/interculturaldialogue/en/concept-glossary"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Change of Tune: Sociolinguistic competence",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Compare requests to peers and supervisors.",
+        "technique": "Rewrite five requests in contrasting registers.",
+        "exercises": [
+          "Compare requests to peers and supervisors.",
+          "Rewrite five requests in contrasting registers.",
+          "Review pragmatic differences with tutor."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Compare requests to peers and supervisors",
+          "Rewrite five requests in contrasting registers",
+          "Review pragmatic differences with tutor",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent fluent reviewer checks ten resulting versions against advance context descriptors for register, intent and linguistic clarity; at least nine appropriate and no meaning loss.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "bowtie bubble",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-online-dialogue",
+      "domain": "communication",
+      "skill": "Languages",
+      "discipline": "Online interaction",
+      "title": "Across the Screen",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-b1"
+      ],
+      "icon": "chat-monitor",
+      "description": "Complete a collaborative planning task in an additional language through an asynchronous chat exchange.",
+      "requirement": "Complete a collaborative planning task in an additional language through an asynchronous chat exchange.",
+      "verification": "Fresh role-play with separate information distributed to participants; independent assessor verifies accurate clarifications, all constraints included and jointly confirmed feasible plan.",
+      "counts": true,
+      "sources": [
+        "https://www.coe.int/en/web/common-european-framework-reference-languages/online-interaction"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Across the Screen: Online interaction",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Practise short written replies.",
+        "technique": "Respond to a deliberately ambiguous message.",
+        "exercises": [
+          "Practise short written replies.",
+          "Respond to a deliberately ambiguous message.",
+          "Coordinate a complete plan using only the additional language."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Practise short written replies",
+          "Respond to a deliberately ambiguous message",
+          "Coordinate a complete plan using only the additional language",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Fresh role-play with separate information distributed to participants; independent assessor verifies accurate clarifications, all constraints included and jointly confirmed feasible plan.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "chat monitor",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-story-speech",
+      "domain": "communication",
+      "skill": "Public Speaking",
+      "discipline": "Oral storytelling",
+      "title": "Spin a Yarn",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-speech"
+      ],
+      "icon": "open-scroll-fire",
+      "description": "Tell an original or lawfully reusable three-to-five-minute story live with coherent narrative and purposeful delivery.",
+      "requirement": "Tell an original or lawfully reusable three-to-five-minute story live with coherent narrative and purposeful delivery.",
+      "verification": "Independent evaluator checks setup, sequence, resolution, intelligibility and intentional emphasis; two audience members separately identify central event and outcome.",
+      "counts": true,
+      "sources": [
+        "https://ccdn.toastmasters.org/medias/files/department-documents/education-documents/evaluation-resources/english/8104e1-evaluation-resource-r.pdf"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Spin a Yarn: Oral storytelling",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Tell a one-minute scene.",
+        "technique": "Mark pauses and turning points.",
+        "exercises": [
+          "Tell a one-minute scene.",
+          "Mark pauses and turning points.",
+          "Retell a different story without reading a script."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Tell a one-minute scene",
+          "Mark pauses and turning points",
+          "Retell a different story without reading a script",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent evaluator checks setup, sequence, resolution, intelligibility and intentional emphasis; two audience members separately identify central event and outcome.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "open scroll fire",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-demo-talk",
+      "domain": "communication",
+      "skill": "Public Speaking",
+      "discipline": "Demonstration",
+      "title": "Show, Don't Tell",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-speech"
+      ],
+      "icon": "pointer-workbench",
+      "description": "Give a live demonstration of an unfamiliar-to-audience nonhazardous task while explaining each essential step.",
+      "requirement": "Give a live demonstration of an unfamiliar-to-audience nonhazardous task while explaining each essential step.",
+      "verification": "Independent observer predefines task steps and visible success; two viewers separately reconstruct sequence and complete or correctly explain task without intervention.",
+      "counts": true,
+      "sources": [
+        "https://ccdn.toastmasters.org/medias/files/department-documents/education-documents/evaluation-resources/english/8104e1-evaluation-resource-r.pdf",
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Show, Don't Tell: Demonstration",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Rehearse hand movements separately.",
+        "technique": "Verbally mark why each step matters.",
+        "exercises": [
+          "Rehearse hand movements separately.",
+          "Verbally mark why each step matters.",
+          "Record a demonstration and let a viewer try it."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Rehearse hand movements separately",
+          "Verbally mark why each step matters",
+          "Record a demonstration and let a viewer try it",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent observer predefines task steps and visible success; two viewers separately reconstruct sequence and complete or correctly explain task without intervention.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "pointer workbench",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-poster-talk",
+      "domain": "communication",
+      "skill": "Public Speaking",
+      "discipline": "Visual presentation",
+      "title": "Picture This",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-demo-talk"
+      ],
+      "icon": "poster-chart",
+      "description": "Present an original explanatory poster to a small audience and answer unscripted questions using its figures accurately.",
+      "requirement": "Present an original explanatory poster to a small audience and answer unscripted questions using its figures accurately.",
+      "verification": "Independent reviewer checks labelled evidence, readable visuals, explanation and answers to four freshly chosen questions; all material claims must match evidence.",
+      "counts": true,
+      "sources": [
+        "https://ccdn.toastmasters.org/medias/files/department-documents/education-documents/evaluation-resources/english/8104e1-evaluation-resource-r.pdf",
+        "https://www.w3.org/WAI/tutorials/images/"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Picture This: Visual presentation",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Sketch one-message poster.",
+        "technique": "Practise a two-minute visual walkthrough.",
+        "exercises": [
+          "Sketch one-message poster.",
+          "Practise a two-minute visual walkthrough.",
+          "Invite questions pointing at different elements."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Sketch one-message poster",
+          "Practise a two-minute visual walkthrough",
+          "Invite questions pointing at different elements",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent reviewer checks labelled evidence, readable visuals, explanation and answers to four freshly chosen questions; all material claims must match evidence.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "poster chart",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-panel",
+      "domain": "communication",
+      "skill": "Public Speaking",
+      "discipline": "Discussion moderation",
+      "title": "Pass the Mic",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-facilitate"
+      ],
+      "icon": "three-microphones",
+      "description": "Moderate a 25-minute panel on a neutral substantive topic with at least three informed speakers.",
+      "requirement": "Moderate a 25-minute panel on a neutral substantive topic with at least three informed speakers.",
+      "verification": "Observer uses preagreed rubric: introductory framing, equitable invitations, relevant follow-ups, transitions, handling interruptions and accurate final takeaways; all pass.",
+      "counts": true,
+      "sources": [
+        "https://ccdn.toastmasters.org/medias/files/department-documents/education-documents/evaluation-resources/english/8104e1-evaluation-resource-r.pdf",
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/overview/index.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Pass the Mic: Discussion moderation",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Plan opening and timing.",
+        "technique": "Practise redirecting a digression politely.",
+        "exercises": [
+          "Plan opening and timing.",
+          "Practise redirecting a digression politely.",
+          "Run a short mock panel and review talk-time."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Plan opening and timing",
+          "Practise redirecting a digression politely",
+          "Run a short mock panel and review talk-time",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Observer uses preagreed rubric: introductory framing, equitable invitations, relevant follow-ups, transitions, handling interruptions and accurate final takeaways; all pass.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "three microphones",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-persuasion",
+      "domain": "communication",
+      "skill": "Public Speaking",
+      "discipline": "Persuasive presentation",
+      "title": "Point Taken",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-speech"
+      ],
+      "icon": "balanced-megaphone",
+      "description": "Deliver an evidence-based five-minute recommendation comparing two workable choices and acknowledging a credible counterargument.",
+      "requirement": "Deliver an evidence-based five-minute recommendation comparing two workable choices and acknowledging a credible counterargument.",
+      "verification": "Reviewer verifies source claims, comparison criteria and explicit limitation; two listeners independently identify proposal, alternative and tradeoff without guessing.",
+      "counts": true,
+      "sources": [
+        "https://ccdn.toastmasters.org/medias/files/department-documents/education-documents/evaluation-resources/english/8104e1-evaluation-resource-r.pdf",
+        "https://digital.gov/guides/plain-language/principles"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Point Taken: Persuasive presentation",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Write both sides fairly.",
+        "technique": "Practise separating claims from evidence.",
+        "exercises": [
+          "Write both sides fairly.",
+          "Practise separating claims from evidence.",
+          "Deliver and ask listeners to state the tradeoff."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Write both sides fairly",
+          "Practise separating claims from evidence",
+          "Deliver and ask listeners to state the tradeoff",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Reviewer verifies source claims, comparison criteria and explicit limitation; two listeners independently identify proposal, alternative and tradeoff without guessing.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "balanced megaphone",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-cross-exam",
+      "domain": "communication",
+      "skill": "Public Speaking",
+      "discipline": "Questioning and rebuttal",
+      "title": "Under the Spotlight",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-debate"
+      ],
+      "icon": "question-gavel",
+      "description": "Complete a structured cross-examination on a neutral issue, accurately testing an opposing claim and defending your own evidence.",
+      "requirement": "Complete a structured cross-examination on a neutral issue, accurately testing an opposing claim and defending your own evidence.",
+      "verification": "Observer uses unseen supported opposing case; document three pertinent questions, two accurate challenges and substantive answers to three counterquestions; no misrepresentation or personal attacks.",
+      "counts": true,
+      "sources": [
+        "https://ccdn.toastmasters.org/medias/files/department-documents/education-documents/evaluation-resources/english/8104e1-evaluation-resource-r.pdf",
+        "https://siarchives.si.edu/history/how-do-oral-history"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Under the Spotlight: Questioning and rebuttal",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Separate evidence from conclusions.",
+        "technique": "Practise questions about assumptions.",
+        "exercises": [
+          "Separate evidence from conclusions.",
+          "Practise questions about assumptions.",
+          "Rehearse correcting your own mistaken claim."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Separate evidence from conclusions",
+          "Practise questions about assumptions",
+          "Rehearse correcting your own mistaken claim",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Observer uses unseen supported opposing case; document three pertinent questions, two accurate challenges and substantive answers to three counterquestions; no misrepresentation or personal attacks.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "question gavel",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-summarise",
+      "domain": "communication",
+      "skill": "Listening & Comprehension",
+      "discipline": "Listening comprehension",
+      "title": "The Missing Piece",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "ear-notepad",
+      "description": "Listen to an unfamiliar six-minute factual explanation and produce an accurate concise summary.",
+      "requirement": "Listen to an unfamiliar six-minute factual explanation and produce an accurate concise summary.",
+      "verification": "Independent assessor premarks 12 key meaning units including qualifications; after one play, notes permitted, recover at least ten, all two qualifications, no material invention.",
+      "counts": true,
+      "sources": [
+        "https://siarchives.si.edu/history/how-do-oral-history",
+        "https://digital.gov/guides/plain-language/principles"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "The Missing Piece: Listening comprehension",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Separate key points from examples.",
+        "technique": "Make keyword notes on a practice talk.",
+        "exercises": [
+          "Separate key points from examples.",
+          "Make keyword notes on a practice talk.",
+          "Compare summary against transcript and revise."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Separate key points from examples",
+          "Make keyword notes on a practice talk",
+          "Compare summary against transcript and revise",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent assessor premarks 12 key meaning units including qualifications; after one play, notes permitted, recover at least ten, all two qualifications, no material invention.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "ear notepad",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-reflect",
+      "domain": "communication",
+      "skill": "Listening & Comprehension",
+      "discipline": "Reflective listening",
+      "title": "Echo, Not Copy",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-summarise"
+      ],
+      "icon": "ear-reflection",
+      "description": "In two consented low-stakes role-plays, accurately reflect a speaker's stated position, reasoning and concern without imposing your own interpretation.",
+      "requirement": "In two consented low-stakes role-plays, accurately reflect a speaker's stated position, reasoning and concern without imposing your own interpretation.",
+      "verification": "Each speaker privately supplies scenario keypoints; independent observer verifies all three categories in each exchange and checks speaker confirmation and opportunity to correct.",
+      "counts": true,
+      "sources": [
+        "https://siarchives.si.edu/history/how-do-oral-history",
+        "https://www.unesco.org/interculturaldialogue/en/concept-glossary"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Echo, Not Copy: Reflective listening",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Paraphrase a fictional speaker.",
+        "technique": "Ask a non-leading clarification.",
+        "exercises": [
+          "Paraphrase a fictional speaker.",
+          "Ask a non-leading clarification.",
+          "Check interpretation before adding your own view."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Paraphrase a fictional speaker",
+          "Ask a non-leading clarification",
+          "Check interpretation before adding your own view",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Each speaker privately supplies scenario keypoints; independent observer verifies all three categories in each exchange and checks speaker confirmation and opportunity to correct.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "ear reflection",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-minutes",
+      "domain": "communication",
+      "skill": "Listening & Comprehension",
+      "discipline": "Meeting records",
+      "title": "For the Record",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-summarise"
+      ],
+      "icon": "quill-ledger",
+      "description": "Produce action-focused minutes from an unfamiliar 15-minute simulated meeting.",
+      "requirement": "Produce action-focused minutes from an unfamiliar 15-minute simulated meeting.",
+      "verification": "Assessor uses hidden key of decisions, owners, deadlines and unresolved items; all decisions and action assignments correct, no false commitments, no unnecessary personal details.",
+      "counts": true,
+      "sources": [
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/overview/index.html",
+        "https://digital.gov/guides/plain-language/principles"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "For the Record: Meeting records",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Distinguish discussion from decisions.",
+        "technique": "Build an owner/deadline table.",
+        "exercises": [
+          "Distinguish discussion from decisions.",
+          "Build an owner/deadline table.",
+          "Compare draft with scenario key."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Distinguish discussion from decisions",
+          "Build an owner/deadline table",
+          "Compare draft with scenario key",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Assessor uses hidden key of decisions, owners, deadlines and unresolved items; all decisions and action assignments correct, no false commitments, no unnecessary personal details.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "quill ledger",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-transcript",
+      "domain": "communication",
+      "skill": "Listening & Comprehension",
+      "discipline": "Transcription",
+      "title": "Word for Word",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-summarise"
+      ],
+      "icon": "waveform-page",
+      "description": "Transcribe a five-minute original or licensed interview with speaker changes and punctuation that preserve meaning.",
+      "requirement": "Transcribe a five-minute original or licensed interview with speaker changes and punctuation that preserve meaning.",
+      "verification": "Fresh consented or fictional two-speaker audio; independently checked against reference, at least 98% word accuracy and all essential speaker turns correctly attributed; mark genuinely unclear audio.",
+      "counts": true,
+      "sources": [
+        "https://www.w3.org/WAI/media/av/",
+        "https://siarchives.si.edu/history/how-do-oral-history"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Word for Word: Transcription",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Slowly transcribe a short practice excerpt.",
+        "technique": "Review ambiguous words with context.",
+        "exercises": [
+          "Slowly transcribe a short practice excerpt.",
+          "Review ambiguous words with context.",
+          "Proofread at normal speed against audio."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Slowly transcribe a short practice excerpt",
+          "Review ambiguous words with context",
+          "Proofread at normal speed against audio",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Fresh consented or fictional two-speaker audio; independently checked against reference, at least 98% word accuracy and all essential speaker turns correctly attributed; mark genuinely unclear audio.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "waveform page",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-question-set",
+      "domain": "communication",
+      "skill": "Listening & Comprehension",
+      "discipline": "Clarification",
+      "title": "Read Between the Lines",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-reflect"
+      ],
+      "icon": "magnifying-bubble",
+      "description": "Resolve an incomplete task brief through a structured clarification conversation.",
+      "requirement": "Resolve an incomplete task brief through a structured clarification conversation.",
+      "verification": "Independent role-player holds eight hidden requirements with two ambiguities; recover all critical constraints and at least seven total, confirm corrected brief in writing.",
+      "counts": true,
+      "sources": [
+        "https://siarchives.si.edu/history/how-do-oral-history",
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/overview/index.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Read Between the Lines: Clarification",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Identify assumed facts.",
+        "technique": "Practise open and precise follow-up questions.",
+        "exercises": [
+          "Identify assumed facts.",
+          "Practise open and precise follow-up questions.",
+          "Restate a brief and solicit corrections."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Identify assumed facts",
+          "Practise open and precise follow-up questions",
+          "Restate a brief and solicit corrections",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent role-player holds eight hidden requirements with two ambiguities; recover all critical constraints and at least seven total, confirm corrected brief in writing.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "magnifying bubble",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-email",
+      "domain": "communication",
+      "skill": "Professional Writing",
+      "discipline": "Correspondence",
+      "title": "Special Delivery",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [],
+      "icon": "sealed-envelope",
+      "description": "Write a concise actionable professional email responding to an unfamiliar realistic request.",
+      "requirement": "Write a concise actionable professional email responding to an unfamiliar realistic request.",
+      "verification": "Two independent readers identify purpose, requested action, relevant deadline and context correctly; no missing attachment references, false promises or private data.",
+      "counts": true,
+      "sources": [
+        "https://digital.gov/guides/plain-language/principles",
+        "https://service-manual.ons.gov.uk/content/writing-for-users/structuring-content"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Special Delivery: Correspondence",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Lead with the request.",
+        "technique": "Remove unnecessary background.",
+        "exercises": [
+          "Lead with the request.",
+          "Remove unnecessary background.",
+          "Ask reader to state next action."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Lead with the request",
+          "Remove unnecessary background",
+          "Ask reader to state next action",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Two independent readers identify purpose, requested action, relevant deadline and context correctly; no missing attachment references, false promises or private data.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "sealed envelope",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-letter",
+      "domain": "communication",
+      "skill": "Professional Writing",
+      "discipline": "Formal correspondence",
+      "title": "A Matter of Record",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-email"
+      ],
+      "icon": "wax-seal-letter",
+      "description": "Draft a formal factual complaint or query for a fictional consumer scenario with a proportionate requested resolution.",
+      "requirement": "Draft a formal factual complaint or query for a fictional consumer scenario with a proportionate requested resolution.",
+      "verification": "Reviewer checks all premarked dates, facts, evidence references, recipient and clear feasible remedy; no threats or invented legal entitlement.",
+      "counts": true,
+      "sources": [
+        "https://digital.gov/guides/plain-language/principles",
+        "https://service-manual.ons.gov.uk/content/writing-for-users/structuring-content"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "A Matter of Record: Formal correspondence",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Organise evidence chronologically.",
+        "technique": "Write the requested remedy.",
+        "exercises": [
+          "Organise evidence chronologically.",
+          "Write the requested remedy.",
+          "Review tone and factual accuracy."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Organise evidence chronologically",
+          "Write the requested remedy",
+          "Review tone and factual accuracy",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Reviewer checks all premarked dates, facts, evidence references, recipient and clear feasible remedy; no threats or invented legal entitlement.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "wax seal letter",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-edit",
+      "domain": "communication",
+      "skill": "Professional Writing",
+      "discipline": "Editing",
+      "title": "The Red Pen",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-email"
+      ],
+      "icon": "red-pencil-proof",
+      "description": "Edit an unfamiliar 700-word factual draft for accuracy, structure and clarity without changing intended meaning.",
+      "requirement": "Edit an unfamiliar 700-word factual draft for accuracy, structure and clarity without changing intended meaning.",
+      "verification": "Assessor seeds 15 language, organisation or consistency defects plus protected facts; fix at least 13, all material consistency errors and preserve every protected fact.",
+      "counts": true,
+      "sources": [
+        "https://digital.gov/guides/plain-language/principles",
+        "https://service-manual.ons.gov.uk/content/writing-for-users/structuring-content"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "The Red Pen: Editing",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Identify ambiguities separately from style.",
+        "technique": "Edit a paragraph for structure.",
+        "exercises": [
+          "Identify ambiguities separately from style.",
+          "Edit a paragraph for structure.",
+          "Compare redlined changes to original facts."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Identify ambiguities separately from style",
+          "Edit a paragraph for structure",
+          "Compare redlined changes to original facts",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Assessor seeds 15 language, organisation or consistency defects plus protected facts; fix at least 13, all material consistency errors and preserve every protected fact.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "red pencil proof",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-report",
+      "domain": "communication",
+      "skill": "Professional Writing",
+      "discipline": "Reporting",
+      "title": "Ink and Evidence",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-edit"
+      ],
+      "icon": "report-folder",
+      "description": "Write a factual incident or project report from supplied fictional records, clearly distinguishing observed facts from inference.",
+      "requirement": "Write a factual incident or project report from supplied fictional records, clearly distinguishing observed facts from inference.",
+      "verification": "Reviewer verifies all essential events, chronology, evidence and uncertainties from a hidden checklist; no unsupported conclusion or private real identifiers.",
+      "counts": true,
+      "sources": [
+        "https://digital.gov/guides/plain-language/principles",
+        "https://service-manual.ons.gov.uk/content/writing-for-users/structuring-content"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Ink and Evidence: Reporting",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Create a neutral chronology.",
+        "technique": "Separate fact, inference and open questions.",
+        "exercises": [
+          "Create a neutral chronology.",
+          "Separate fact, inference and open questions.",
+          "Draft a concise report and reconcile evidence."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Create a neutral chronology",
+          "Separate fact, inference and open questions",
+          "Draft a concise report and reconcile evidence",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Reviewer verifies all essential events, chronology, evidence and uncertainties from a hidden checklist; no unsupported conclusion or private real identifiers.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "report folder",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-brief",
+      "domain": "communication",
+      "skill": "Professional Writing",
+      "discipline": "Decision support",
+      "title": "The Long and Short of It",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-report"
+      ],
+      "icon": "briefcase-page",
+      "description": "Write a two-page decision brief comparing three feasible options from an unfamiliar evidence pack.",
+      "requirement": "Write a two-page decision brief comparing three feasible options from an unfamiliar evidence pack.",
+      "verification": "Independent reviewers check all key constraints, fair option comparison, uncertainty, source traceability and justified recommendation; each can explain tradeoff and next decision.",
+      "counts": true,
+      "sources": [
+        "https://digital.gov/guides/plain-language/principles",
+        "https://digital.gov/guides/plain-language/test/"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "The Long and Short of It: Decision support",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Extract decision criteria.",
+        "technique": "Build comparison table.",
+        "exercises": [
+          "Extract decision criteria.",
+          "Build comparison table.",
+          "Draft recommendation and check unsupported claims."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Extract decision criteria",
+          "Build comparison table",
+          "Draft recommendation and check unsupported claims",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent reviewers check all key constraints, fair option comparison, uncertainty, source traceability and justified recommendation; each can explain tradeoff and next decision.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "briefcase page",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-faq",
+      "domain": "communication",
+      "skill": "Professional Writing",
+      "discipline": "Public information",
+      "title": "Asked and Answered",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-email"
+      ],
+      "icon": "question-book",
+      "description": "Create a user-tested FAQ answering six distinct realistic questions about one benign process.",
+      "requirement": "Create a user-tested FAQ answering six distinct realistic questions about one benign process.",
+      "verification": "Two representative readers using only FAQ independently answer six pre-agreed tasks; at least five correct each and all essential cautions clear.",
+      "counts": true,
+      "sources": [
+        "https://service-manual.ons.gov.uk/content/writing-for-users/user-needs",
+        "https://digital.gov/guides/plain-language/principles",
+        "https://digital.gov/guides/plain-language/test/"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Asked and Answered: Public information",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Identify questions from user needs.",
+        "technique": "Draft direct answers with links.",
+        "exercises": [
+          "Identify questions from user needs.",
+          "Draft direct answers with links.",
+          "Observe readers finding answers and revise."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Identify questions from user needs",
+          "Draft direct answers with links",
+          "Observe readers finding answers and revise",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Two representative readers using only FAQ independently answer six pre-agreed tasks; at least five correct each and all essential cautions clear.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "question book",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-release-note",
+      "domain": "communication",
+      "skill": "Professional Writing",
+      "discipline": "Change communication",
+      "title": "What's New?",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-briefing"
+      ],
+      "icon": "split-page-arrow",
+      "description": "Write an understandable change notice with actions, impact and limitations from an unfamiliar simulated product or service update.",
+      "requirement": "Write an understandable change notice with actions, impact and limitations from an unfamiliar simulated product or service update.",
+      "verification": "Independent reviewer checks source fidelity and two users correctly identify what changed, who is affected, what they must do and known limitation.",
+      "counts": true,
+      "sources": [
+        "https://digital.gov/guides/plain-language/principles",
+        "https://service-manual.ons.gov.uk/content/writing-for-users/user-needs"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "What's New?: Change communication",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Separate technical detail from user impact.",
+        "technique": "Draft action and timing.",
+        "exercises": [
+          "Separate technical detail from user impact.",
+          "Draft action and timing.",
+          "Check notice against update evidence."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Separate technical detail from user impact",
+          "Draft action and timing",
+          "Check notice against update evidence",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent reviewer checks source fidelity and two users correctly identify what changed, who is affected, what they must do and known limitation.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "split page arrow",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-reference-page",
+      "domain": "communication",
+      "skill": "Professional Writing",
+      "discipline": "Reference information",
+      "title": "Look It Up",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-faq"
+      ],
+      "icon": "tabbed-book",
+      "description": "Create a searchable or well-indexed reference page for an unfamiliar family of related benign procedures or terms.",
+      "requirement": "Create a searchable or well-indexed reference page for an unfamiliar family of related benign procedures or terms.",
+      "verification": "Two readers independently locate answers to eight prewritten queries, at least seven each within reasonable pre-agreed limits; answers accurate and structure coherent.",
+      "counts": true,
+      "sources": [
+        "https://service-manual.ons.gov.uk/content/writing-for-users/structuring-content",
+        "https://digital.gov/guides/plain-language/test/"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Look It Up: Reference information",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Cluster terms by user intent.",
+        "technique": "Create index and headings.",
+        "exercises": [
+          "Cluster terms by user intent.",
+          "Create index and headings.",
+          "Test retrieval with unfamiliar readers."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Cluster terms by user intent",
+          "Create index and headings",
+          "Test retrieval with unfamiliar readers",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Two readers independently locate answers to eight prewritten queries, at least seven each within reasonable pre-agreed limits; answers accurate and structure coherent.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "tabbed book",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-checkback",
+      "domain": "communication",
+      "skill": "Interpersonal Communication",
+      "discipline": "Closed-loop dialogue",
+      "title": "Loud and Clear",
+      "tier": "I",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-reflect"
+      ],
+      "icon": "circular-arrows-bubble",
+      "description": "Use closed-loop confirmation successfully in five unfamiliar simulated task exchanges.",
+      "requirement": "Use closed-loop confirmation successfully in five unfamiliar simulated task exchanges.",
+      "verification": "Role-player introduces two deliberate misunderstandings; observer verifies every instruction repeated accurately or corrected and finally confirmed before action.",
+      "counts": true,
+      "sources": [
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/checkback.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Loud and Clear: Closed-loop dialogue",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Repeat key facts in own words.",
+        "technique": "Ask sender to correct discrepancies.",
+        "exercises": [
+          "Repeat key facts in own words.",
+          "Ask sender to correct discrepancies.",
+          "Practise multi-step exchange until closure."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Repeat key facts in own words",
+          "Ask sender to correct discrepancies",
+          "Practise multi-step exchange until closure",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Role-player introduces two deliberate misunderstandings; observer verifies every instruction repeated accurately or corrected and finally confirmed before action.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "circular arrows bubble",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-handoff",
+      "domain": "communication",
+      "skill": "Interpersonal Communication",
+      "discipline": "Team transfer",
+      "title": "Carry the Torch",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-checkback"
+      ],
+      "icon": "torch-passed",
+      "description": "Hand off responsibility for a fictional ongoing project with enough information for another person to continue independently.",
+      "requirement": "Hand off responsibility for a fictional ongoing project with enough information for another person to continue independently.",
+      "verification": "Reviewer premarks current state, owner, next steps, constraints, unresolved risk and fallback; receiver explains all and executes next simulated action correctly.",
+      "counts": true,
+      "sources": [
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/overview/index.html",
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/checkback.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Carry the Torch: Team transfer",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Create a handoff checklist.",
+        "technique": "Practise explaining open issues.",
+        "exercises": [
+          "Create a handoff checklist.",
+          "Practise explaining open issues.",
+          "Ask receiver to restate ownership and next step."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Create a handoff checklist",
+          "Practise explaining open issues",
+          "Ask receiver to restate ownership and next step",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Reviewer premarks current state, owner, next steps, constraints, unresolved risk and fallback; receiver explains all and executes next simulated action correctly.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "torch passed",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-assert",
+      "domain": "communication",
+      "skill": "Interpersonal Communication",
+      "discipline": "Boundary setting",
+      "title": "Draw the Line",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-reflect"
+      ],
+      "icon": "shield-bubble",
+      "description": "Communicate a respectful boundary in three realistic fictional requests involving conflicting demands.",
+      "requirement": "Communicate a respectful boundary in three realistic fictional requests involving conflicting demands.",
+      "verification": "Observer checks clear refusal or counterproposal, reason if relevant, no insults and consistent response to one follow-up challenge in each case; others may decline.",
+      "counts": true,
+      "sources": [
+        "https://www.unesco.org/interculturaldialogue/en/concept-glossary",
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/overview/index.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Draw the Line: Boundary setting",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Practise direct neutral wording.",
+        "technique": "Offer alternatives where appropriate.",
+        "exercises": [
+          "Practise direct neutral wording.",
+          "Offer alternatives where appropriate.",
+          "Repeat boundary under mild scripted pressure."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Practise direct neutral wording",
+          "Offer alternatives where appropriate",
+          "Repeat boundary under mild scripted pressure",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Observer checks clear refusal or counterproposal, reason if relevant, no insults and consistent response to one follow-up challenge in each case; others may decline.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "shield bubble",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-deescalate",
+      "domain": "communication",
+      "skill": "Interpersonal Communication",
+      "discipline": "Conflict communication",
+      "title": "Lower the Temperature",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-assert"
+      ],
+      "icon": "cool-flame",
+      "description": "Navigate two non-threatening conflict role-plays by acknowledging concerns, checking facts and proposing a voluntary next step.",
+      "requirement": "Navigate two non-threatening conflict role-plays by acknowledging concerns, checking facts and proposing a voluntary next step.",
+      "verification": "Independent trained facilitator scores acknowledgement, neutral wording, appropriate disengagement option and feasible next step; no requirement to force agreement.",
+      "counts": true,
+      "sources": [
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/overview/index.html",
+        "https://www.unesco.org/interculturaldialogue/en/concept-glossary"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Lower the Temperature: Conflict communication",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Identify escalation language.",
+        "technique": "Practise respectful slowed responses.",
+        "exercises": [
+          "Identify escalation language.",
+          "Practise respectful slowed responses.",
+          "Role-play a disagreement with option to disengage."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Identify escalation language",
+          "Practise respectful slowed responses",
+          "Role-play a disagreement with option to disengage",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent trained facilitator scores acknowledgement, neutral wording, appropriate disengagement option and feasible next step; no requirement to force agreement.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "cool flame",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-agenda",
+      "domain": "communication",
+      "skill": "Interpersonal Communication",
+      "discipline": "Collaborative planning",
+      "title": "All on Board",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-question-set"
+      ],
+      "icon": "agenda-board",
+      "description": "Create and communicate a shared agenda for a simulated group project with roles, decision rules and time constraints.",
+      "requirement": "Create and communicate a shared agenda for a simulated group project with roles, decision rules and time constraints.",
+      "verification": "Three participants independently restate objectives, roles and next action after pre-brief; no unacknowledged constraint or ambiguous owner.",
+      "counts": true,
+      "sources": [
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/overview/index.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "All on Board: Collaborative planning",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Ask group for needed outcomes.",
+        "technique": "Assign time and responsibilities by consent.",
+        "exercises": [
+          "Ask group for needed outcomes.",
+          "Assign time and responsibilities by consent.",
+          "Run a pre-brief and check understanding."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Ask group for needed outcomes",
+          "Assign time and responsibilities by consent",
+          "Run a pre-brief and check understanding",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Three participants independently restate objectives, roles and next action after pre-brief; no unacknowledged constraint or ambiguous owner.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "agenda board",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-retrospect",
+      "domain": "communication",
+      "skill": "Interpersonal Communication",
+      "discipline": "Group reflection",
+      "title": "Next Time Better",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-facilitate"
+      ],
+      "icon": "loop-notes",
+      "description": "Facilitate a structured project retrospective from supplied fictional outcome data and agree on measurable improvement experiments.",
+      "requirement": "Facilitate a structured project retrospective from supplied fictional outcome data and agree on measurable improvement experiments.",
+      "verification": "Observer checks plural viewpoints, factual separation, two feasible improvements with owners and measures, and documented consent; no blaming individuals.",
+      "counts": true,
+      "sources": [
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/overview/index.html",
+        "https://www.unesco.org/interculturaldialogue/en/concept-glossary"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Next Time Better: Group reflection",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Collect facts before opinions.",
+        "technique": "Ask for competing interpretations.",
+        "exercises": [
+          "Collect facts before opinions.",
+          "Ask for competing interpretations.",
+          "Turn suggestions into two testable changes."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Collect facts before opinions",
+          "Ask for competing interpretations",
+          "Turn suggestions into two testable changes",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Observer checks plural viewpoints, factual separation, two feasible improvements with owners and measures, and documented consent; no blaming individuals.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "loop notes",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-remote-team",
+      "domain": "communication",
+      "skill": "Interpersonal Communication",
+      "discipline": "Remote collaboration",
+      "title": "Many Hands, One Thread",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-agenda"
+      ],
+      "icon": "linked-monitors",
+      "description": "Coordinate a multi-person remote task across different availability windows using asynchronous communication.",
+      "requirement": "Coordinate a multi-person remote task across different availability windows using asynchronous communication.",
+      "verification": "Three consenting role-players receive distinct constraints; record clear handoffs and deliverable, verify independently that all dependencies and approvals were accounted for.",
+      "counts": true,
+      "sources": [
+        "https://www.coe.int/en/web/common-european-framework-reference-languages/online-interaction",
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/overview/index.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Many Hands, One Thread: Remote collaboration",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Choose async channel and response windows.",
+        "technique": "Document decisions and open items.",
+        "exercises": [
+          "Choose async channel and response windows.",
+          "Document decisions and open items.",
+          "Test task handoff despite one absent participant."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Choose async channel and response windows",
+          "Document decisions and open items",
+          "Test task handoff despite one absent participant",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Three consenting role-players receive distinct constraints; record clear handoffs and deliverable, verify independently that all dependencies and approvals were accounted for.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "linked monitors",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-intercultural",
+      "domain": "communication",
+      "skill": "Interpersonal Communication",
+      "discipline": "Intercultural understanding",
+      "title": "Different Roads",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-reflect"
+      ],
+      "icon": "crossroads-bubbles",
+      "description": "Resolve three unfamiliar intercultural communication misunderstandings in fictional role-play without relying on stereotypes.",
+      "requirement": "Resolve three unfamiliar intercultural communication misunderstandings in fictional role-play without relying on stereotypes.",
+      "verification": "Independent evaluator checks respectful inquiry, testing assumptions, accurate restatement from both sides and mutually understood next options in each scenario.",
+      "counts": true,
+      "sources": [
+        "https://www.unesco.org/interculturaldialogue/en/concept-glossary",
+        "https://www.coe.int/en/web/common-european-framework-reference-languages/mediation"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Different Roads: Intercultural understanding",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Separate observations from interpretations.",
+        "technique": "Ask individuals rather than assuming norms.",
+        "exercises": [
+          "Separate observations from interpretations.",
+          "Ask individuals rather than assuming norms.",
+          "Negotiate a shared clarification."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Separate observations from interpretations",
+          "Ask individuals rather than assuming norms",
+          "Negotiate a shared clarification",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent evaluator checks respectful inquiry, testing assumptions, accurate restatement from both sides and mutually understood next options in each scenario.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "crossroads bubbles",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-consensus",
+      "domain": "communication",
+      "skill": "Interpersonal Communication",
+      "discipline": "Shared decision-making",
+      "title": "Meeting in the Middle",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-facilitate"
+      ],
+      "icon": "converging-arrows",
+      "description": "Guide a small group through a neutral resource-allocation decision that has competing priorities and explicit minority protections.",
+      "requirement": "Guide a small group through a neutral resource-allocation decision that has competing priorities and explicit minority protections.",
+      "verification": "Independent observer verifies all options and constraints, documented dissent, decision rule and rationale; agreement not mandatory if impasse honestly recorded.",
+      "counts": true,
+      "sources": [
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/overview/index.html",
+        "https://www.unesco.org/interculturaldialogue/en/concept-glossary"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Meeting in the Middle: Shared decision-making",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Map stakeholder priorities.",
+        "technique": "Compare options with common criteria.",
+        "exercises": [
+          "Map stakeholder priorities.",
+          "Compare options with common criteria.",
+          "Record a decision or transparent impasse."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Map stakeholder priorities",
+          "Compare options with common criteria",
+          "Record a decision or transparent impasse",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent observer verifies all options and constraints, documented dissent, decision rule and rationale; agreement not mandatory if impasse honestly recorded.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "converging arrows",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-alt-text",
+      "domain": "communication",
+      "skill": "Accessible Communication",
+      "discipline": "Image description",
+      "title": "Worth a Thousand Words",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-access"
+      ],
+      "icon": "image-caption-tag",
+      "description": "Write purpose-appropriate text alternatives for twelve unfamiliar images, including functional and decorative examples.",
+      "requirement": "Write purpose-appropriate text alternatives for twelve unfamiliar images, including functional and decorative examples.",
+      "verification": "Reviewer predefines context and information; all functional purposes and decorative treatments correct, at least eleven alternatives accurate; no invented detail.",
+      "counts": true,
+      "sources": [
+        "https://www.w3.org/WAI/tutorials/images/"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Worth a Thousand Words: Image description",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Classify purpose before writing.",
+        "technique": "Describe information rather than visual trivia.",
+        "exercises": [
+          "Classify purpose before writing.",
+          "Describe information rather than visual trivia.",
+          "Check each alternative without viewing image."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Classify purpose before writing",
+          "Describe information rather than visual trivia",
+          "Check each alternative without viewing image",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Reviewer predefines context and information; all functional purposes and decorative treatments correct, at least eleven alternatives accurate; no invented detail.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "image caption tag",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-chart-desc",
+      "domain": "communication",
+      "skill": "Accessible Communication",
+      "discipline": "Data description",
+      "title": "Behind the Graph",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-alt-text"
+      ],
+      "icon": "chart-scroll",
+      "description": "Provide equivalent text descriptions for four unfamiliar complex data charts.",
+      "requirement": "Provide equivalent text descriptions for four unfamiliar complex data charts.",
+      "verification": "Independent reviewer checks all key values, units, trends, caveats and data structure against originals; two readers answer questions using text alone accurately.",
+      "counts": true,
+      "sources": [
+        "https://www.w3.org/WAI/tutorials/images/"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Behind the Graph: Data description",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Identify axes and scales.",
+        "technique": "Summarise main trend then supply details.",
+        "exercises": [
+          "Identify axes and scales.",
+          "Summarise main trend then supply details.",
+          "Test description against chart-based questions."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Identify axes and scales",
+          "Summarise main trend then supply details",
+          "Test description against chart-based questions",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent reviewer checks all key values, units, trends, caveats and data structure against originals; two readers answer questions using text alone accurately.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "chart scroll",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-captions",
+      "domain": "communication",
+      "skill": "Accessible Communication",
+      "discipline": "Timed captions",
+      "title": "Words in Time",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-transcript"
+      ],
+      "icon": "caption-film",
+      "description": "Produce usable synchronized captions for a five-minute original dialogue video with essential non-speech sounds.",
+      "requirement": "Produce usable synchronized captions for a five-minute original dialogue video with essential non-speech sounds.",
+      "verification": "Reviewer checks at least 98% word accuracy, all important sound and speaker labels, synchronization within pre-agreed one-second tolerance and readable segmentation.",
+      "counts": true,
+      "sources": [
+        "https://www.w3.org/WAI/media/av/captions/",
+        "https://www.w3.org/WAI/media/av/"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Words in Time: Timed captions",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Break speech into readable cues.",
+        "technique": "Mark relevant sound and speaker changes.",
+        "exercises": [
+          "Break speech into readable cues.",
+          "Mark relevant sound and speaker changes.",
+          "Watch muted and correct timing."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Break speech into readable cues",
+          "Mark relevant sound and speaker changes",
+          "Watch muted and correct timing",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Reviewer checks at least 98% word accuracy, all important sound and speaker labels, synchronization within pre-agreed one-second tolerance and readable segmentation.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "caption film",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-audio-desc",
+      "domain": "communication",
+      "skill": "Accessible Communication",
+      "discipline": "Audio description",
+      "title": "See With Your Ears",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-chart-desc"
+      ],
+      "icon": "eye-headphones",
+      "description": "Write and record an audio-description track for a three-minute original silent or dialogue video conveying essential visual events.",
+      "requirement": "Write and record an audio-description track for a three-minute original silent or dialogue video conveying essential visual events.",
+      "verification": "Independent assessor establishes key visual actions; two listeners using audio only identify every essential plot/action unit; descriptions not obscure dialogue or invent motives.",
+      "counts": true,
+      "sources": [
+        "https://www.w3.org/WAI/media/av/"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "See With Your Ears: Audio description",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Identify information absent from dialogue.",
+        "technique": "Fit descriptions into available gaps.",
+        "exercises": [
+          "Identify information absent from dialogue.",
+          "Fit descriptions into available gaps.",
+          "Review with audio-only listeners."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Identify information absent from dialogue",
+          "Fit descriptions into available gaps",
+          "Review with audio-only listeners",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent assessor establishes key visual actions; two listeners using audio only identify every essential plot/action unit; descriptions not obscure dialogue or invent motives.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "eye headphones",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-accessible-doc",
+      "domain": "communication",
+      "skill": "Accessible Communication",
+      "discipline": "Document communication",
+      "title": "Room for Everyone",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-alt-text"
+      ],
+      "icon": "accessible-page",
+      "description": "Transform an original multi-page document into an accessible, clearly structured alternative with equivalent information.",
+      "requirement": "Transform an original multi-page document into an accessible, clearly structured alternative with equivalent information.",
+      "verification": "Reviewer verifies heading order, meaningful labels, text alternatives and reading order; two unfamiliar readers locate prewritten answers; no information loss.",
+      "counts": true,
+      "sources": [
+        "https://www.w3.org/WAI/tutorials/images/",
+        "https://digital.gov/guides/plain-language/principles",
+        "https://digital.gov/guides/plain-language/test/"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Room for Everyone: Document communication",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Structure headings and lists.",
+        "technique": "Provide equivalents for images and tables.",
+        "exercises": [
+          "Structure headings and lists.",
+          "Provide equivalents for images and tables.",
+          "Review reading sequence using assistive tools."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Structure headings and lists",
+          "Provide equivalents for images and tables",
+          "Review reading sequence using assistive tools",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Reviewer verifies heading order, meaningful labels, text alternatives and reading order; two unfamiliar readers locate prewritten answers; no information loss.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "accessible page",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-easy-read",
+      "domain": "communication",
+      "skill": "Accessible Communication",
+      "discipline": "Plain-language adaptation",
+      "title": "No Language Barrier",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-access"
+      ],
+      "icon": "simple-open-book",
+      "description": "Rewrite a substantial unfamiliar public-information text into a plain-language version retaining all obligations and limitations.",
+      "requirement": "Rewrite a substantial unfamiliar public-information text into a plain-language version retaining all obligations and limitations.",
+      "verification": "Two independent representative readers answer eight pre-agreed comprehension questions including mandatory actions; all critical answers correct and at least seven overall each.",
+      "counts": true,
+      "sources": [
+        "https://digital.gov/guides/plain-language/principles",
+        "https://digital.gov/guides/plain-language/test/"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "No Language Barrier: Plain-language adaptation",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Define audience and goal.",
+        "technique": "Replace jargon without dropping detail.",
+        "exercises": [
+          "Define audience and goal.",
+          "Replace jargon without dropping detail.",
+          "Test comprehension then revise."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Define audience and goal",
+          "Replace jargon without dropping detail",
+          "Test comprehension then revise",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Two independent representative readers answer eight pre-agreed comprehension questions including mandatory actions; all critical answers correct and at least seven overall each.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "simple open book",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-communication-board",
+      "domain": "communication",
+      "skill": "Accessible Communication",
+      "discipline": "Alternative communication",
+      "title": "More Than Words",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-access"
+      ],
+      "icon": "symbol-board",
+      "description": "Design and test a simple communication board for a fictional benign scenario with a range of requests, refusals and clarification options.",
+      "requirement": "Design and test a simple communication board for a fictional benign scenario with a range of requests, refusals and clarification options.",
+      "verification": "Assessor predefines ten intended messages; two users unfamiliar with design convey at least nine accurately, including refusal and help; no claim to clinical AAC qualification.",
+      "counts": true,
+      "sources": [
+        "https://www.w3.org/WAI/media/av/",
+        "https://www.unesco.org/interculturaldialogue/en/concept-glossary"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "More Than Words: Alternative communication",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Map essential messages.",
+        "technique": "Select understandable words or original pictograms.",
+        "exercises": [
+          "Map essential messages.",
+          "Select understandable words or original pictograms.",
+          "Observe simulated user choices and revise."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Map essential messages",
+          "Select understandable words or original pictograms",
+          "Observe simulated user choices and revise",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Assessor predefines ten intended messages; two users unfamiliar with design convey at least nine accurately, including refusal and help; no claim to clinical AAC qualification.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "symbol board",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-teach-back",
+      "domain": "communication",
+      "skill": "Explanatory Communication",
+      "discipline": "Comprehension checking",
+      "title": "Say It Back",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-teach"
+      ],
+      "icon": "two-turn-arrows",
+      "description": "Use teach-back to correct misunderstandings during two nonhazardous simulated instruction sessions.",
+      "requirement": "Use teach-back to correct misunderstandings during two nonhazardous simulated instruction sessions.",
+      "verification": "Observer seeds two plausible misunderstandings per session; learner independently restates essential information and correctly applies it after correction.",
+      "counts": true,
+      "sources": [
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Say It Back: Comprehension checking",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Ask learner to explain rather than yes/no.",
+        "technique": "Correct one misunderstanding respectfully.",
+        "exercises": [
+          "Ask learner to explain rather than yes/no.",
+          "Correct one misunderstanding respectfully.",
+          "Test on a fresh task."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Ask learner to explain rather than yes/no",
+          "Correct one misunderstanding respectfully",
+          "Test on a fresh task",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Observer seeds two plausible misunderstandings per session; learner independently restates essential information and correctly applies it after correction.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "two turn arrows",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-analogy",
+      "domain": "communication",
+      "skill": "Explanatory Communication",
+      "discipline": "Analogical explanation",
+      "title": "A Familiar Face",
+      "tier": "II",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-explain"
+      ],
+      "icon": "linked-shapes",
+      "description": "Explain three unfamiliar concepts using distinct analogies and clearly state where each analogy stops working.",
+      "requirement": "Explain three unfamiliar concepts using distinct analogies and clearly state where each analogy stops working.",
+      "verification": "Independent subject reviewer checks correspondence and limitations; two learners solve one novel transfer task per concept without being told the answer.",
+      "counts": true,
+      "sources": [
+        "https://digital.gov/guides/plain-language/principles",
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "A Familiar Face: Analogical explanation",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Map relationships rather than appearances.",
+        "technique": "Identify where analogy breaks.",
+        "exercises": [
+          "Map relationships rather than appearances.",
+          "Identify where analogy breaks.",
+          "Test transfer on unfamiliar example."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Map relationships rather than appearances",
+          "Identify where analogy breaks",
+          "Test transfer on unfamiliar example",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent subject reviewer checks correspondence and limitations; two learners solve one novel transfer task per concept without being told the answer.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "linked shapes",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-visual-explain",
+      "domain": "communication",
+      "skill": "Explanatory Communication",
+      "discipline": "Diagram explanation",
+      "title": "Connect the Dots",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-analogy"
+      ],
+      "icon": "flow-diagram",
+      "description": "Create and use three original explanatory diagrams to teach different complex relationships or processes.",
+      "requirement": "Create and use three original explanatory diagrams to teach different complex relationships or processes.",
+      "verification": "Subject reviewer confirms correctness; two learners independently answer one structural and one transfer question per diagram, preserving essential limitations.",
+      "counts": true,
+      "sources": [
+        "https://www.w3.org/WAI/tutorials/images/",
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Connect the Dots: Diagram explanation",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Sketch only relevant entities.",
+        "technique": "Label relation directions and logical order.",
+        "exercises": [
+          "Sketch only relevant entities.",
+          "Label relation directions and logical order.",
+          "Revise after learner explains diagram."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Sketch only relevant entities",
+          "Label relation directions and logical order",
+          "Revise after learner explains diagram",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Subject reviewer confirms correctness; two learners independently answer one structural and one transfer question per diagram, preserving essential limitations.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "flow diagram",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-error-explain",
+      "domain": "communication",
+      "skill": "Explanatory Communication",
+      "discipline": "Diagnostic tutoring",
+      "title": "Find the Fault",
+      "tier": "III",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-teach-back"
+      ],
+      "icon": "broken-puzzle",
+      "description": "Identify and correct three different reasoning errors in unfamiliar learner work through guided explanation.",
+      "requirement": "Identify and correct three different reasoning errors in unfamiliar learner work through guided explanation.",
+      "verification": "Assessor provides premarked error causes; demonstrate diagnosis by questioning, targeted explanation, then learner solves a fresh parallel problem unaided in all three cases.",
+      "counts": true,
+      "sources": [
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "Find the Fault: Diagnostic tutoring",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Ask learner to reveal reasoning.",
+        "technique": "Distinguish misconception from slip.",
+        "exercises": [
+          "Ask learner to reveal reasoning.",
+          "Distinguish misconception from slip.",
+          "Design one transfer question per error."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Ask learner to reveal reasoning",
+          "Distinguish misconception from slip",
+          "Design one transfer question per error",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Assessor provides premarked error causes; demonstrate diagnosis by questioning, targeted explanation, then learner solves a fresh parallel problem unaided in all three cases.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "broken puzzle",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    },
+    {
+      "id": "k-adaptive-teach",
+      "domain": "communication",
+      "skill": "Explanatory Communication",
+      "discipline": "Differentiated explanation",
+      "title": "One Size Doesn't Fit All",
+      "tier": "IV",
+      "kind": "skill",
+      "hidden": false,
+      "links": [
+        "k-workshop"
+      ],
+      "icon": "branching-book",
+      "description": "Teach one substantive concept using different approaches for two consenting learners with documented, distinct starting knowledge.",
+      "requirement": "Teach one substantive concept using different approaches for two consenting learners with documented, distinct starting knowledge.",
+      "verification": "Independent reviewer specifies learning target and baseline; both learners improve and pass equivalent unaided transfer assessments; evidence shows targeted adaptations.",
+      "counts": true,
+      "sources": [
+        "https://www.coe.int/en/web/common-european-framework-reference-languages/mediation",
+        "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html"
+      ],
+      "standard": "UC-proposed criterion informed by cited methods; numbers and tiers are project assessment thresholds, not official qualifications.",
+      "guide": {
+        "title": "One Size Doesn't Fit All: Differentiated explanation",
+        "equipment": [
+          "Written or digital practice materials",
+          "Consenting partner or independent reviewer where indicated",
+          "Original, public-domain or authorised examples"
+        ],
+        "entry": "Diagnose starting knowledge.",
+        "technique": "Prepare contrasting examples and scaffolds.",
+        "exercises": [
+          "Diagnose starting knowledge.",
+          "Prepare contrasting examples and scaffolds.",
+          "Use parallel assessments and revise after feedback."
+        ],
+        "mistakes": [
+          "Guessing at meaning or assuming comprehension without checking: ask a neutral clarifying question and independently verify the response.",
+          "Reusing a known answer set: choose fresh examples and preserve original criteria before assessment."
+        ],
+        "milestones": [
+          "Diagnose starting knowledge",
+          "Prepare contrasting examples and scaffolds",
+          "Use parallel assessments and revise after feedback",
+          "Repeat on unfamiliar material before independent assessment"
+        ],
+        "test": "Independent reviewer specifies learning target and baseline; both learners improve and pass equivalent unaided transfer assessments; evidence shows targeted adaptations.",
+        "safety": "Use fictional or non-sensitive material and voluntary participation; allow accessible communication modes. Never record or publish another person without informed permission. No real professional credential or clinical competence is implied."
+      },
+      "sprite": {
+        "concept": "branching book",
+        "outline": "near-black silhouette; single upper-left light; distinguish motif rather than a numeral"
+      }
+    }
+  ],
+  "parents": {
+    "k-b2": "k-b1",
+    "k-c1": "k-b2",
+    "k-poly3": "k-b2",
+    "k-poly5": "k-poly3",
+    "k-morse": null,
+    "k-morsespeed": "k-morse",
+    "k-speech": null,
+    "k-public50": "k-speech",
+    "k-debate": "k-speech",
+    "k-teach": "k-speech",
+    "k-interview": "k-question-set",
+    "k-negotiate": "k-reflect",
+    "k-access": "k-teach",
+    "k-a2": "k-a1",
+    "k-b1": "k-a2",
+    "k-c2": "k-c1",
+    "k-interpret": "k-b2",
+    "k-morse20": "k-morsespeed",
+    "k-improv": "k-speech",
+    "k-facilitate": "k-interview",
+    "k-explain": "k-email",
+    "k-write": "k-explain",
+    "k-workshop": "k-teach",
+    "k-expert": "k-debate",
+    "k-mediation": "k-negotiate",
+    "k-briefing": "k-explain",
+    "k-feedback": "k-interview",
+    "k-a1": null,
+    "k-translate": "k-b2",
+    "k-localise": "k-translate",
+    "k-consecutive": "k-interpret",
+    "k-relay": "k-b1",
+    "k-register": "k-a2",
+    "k-online-dialogue": "k-b1",
+    "k-story-speech": "k-speech",
+    "k-demo-talk": "k-speech",
+    "k-poster-talk": "k-demo-talk",
+    "k-panel": "k-facilitate",
+    "k-persuasion": "k-speech",
+    "k-cross-exam": "k-debate",
+    "k-summarise": null,
+    "k-reflect": "k-summarise",
+    "k-minutes": "k-summarise",
+    "k-transcript": "k-summarise",
+    "k-question-set": "k-reflect",
+    "k-email": null,
+    "k-letter": "k-email",
+    "k-edit": "k-email",
+    "k-report": "k-edit",
+    "k-brief": "k-report",
+    "k-faq": "k-email",
+    "k-release-note": "k-briefing",
+    "k-reference-page": "k-faq",
+    "k-checkback": "k-reflect",
+    "k-handoff": "k-checkback",
+    "k-assert": "k-reflect",
+    "k-deescalate": "k-assert",
+    "k-agenda": "k-question-set",
+    "k-retrospect": "k-facilitate",
+    "k-remote-team": "k-agenda",
+    "k-intercultural": "k-reflect",
+    "k-consensus": "k-facilitate",
+    "k-alt-text": "k-access",
+    "k-chart-desc": "k-alt-text",
+    "k-captions": "k-transcript",
+    "k-audio-desc": "k-chart-desc",
+    "k-accessible-doc": "k-alt-text",
+    "k-easy-read": "k-access",
+    "k-communication-board": "k-access",
+    "k-teach-back": "k-teach",
+    "k-analogy": "k-explain",
+    "k-visual-explain": "k-analogy",
+    "k-error-explain": "k-teach-back",
+    "k-adaptive-teach": "k-workshop"
+  },
+  "audit": [
+    {
+      "id": "k-b2",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-b1"
+    },
+    {
+      "id": "k-c1",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-b2"
+    },
+    {
+      "id": "k-poly3",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-b2"
+    },
+    {
+      "id": "k-poly5",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-poly3"
+    },
+    {
+      "id": "k-morse",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": null
+    },
+    {
+      "id": "k-morsespeed",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-morse"
+    },
+    {
+      "id": "k-speech",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": null
+    },
+    {
+      "id": "k-public50",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-speech"
+    },
+    {
+      "id": "k-debate",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-speech"
+    },
+    {
+      "id": "k-teach",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-speech"
+    },
+    {
+      "id": "k-interview",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-question-set"
+    },
+    {
+      "id": "k-negotiate",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-reflect"
+    },
+    {
+      "id": "k-access",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-teach"
+    },
+    {
+      "id": "k-a2",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-a1"
+    },
+    {
+      "id": "k-b1",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-a2"
+    },
+    {
+      "id": "k-c2",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-c1"
+    },
+    {
+      "id": "k-interpret",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-b2"
+    },
+    {
+      "id": "k-morse20",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-morsespeed"
+    },
+    {
+      "id": "k-improv",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-speech"
+    },
+    {
+      "id": "k-facilitate",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-interview"
+    },
+    {
+      "id": "k-explain",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-email"
+    },
+    {
+      "id": "k-write",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-explain"
+    },
+    {
+      "id": "k-workshop",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-teach"
+    },
+    {
+      "id": "k-expert",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-debate"
+    },
+    {
+      "id": "k-mediation",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-negotiate"
+    },
+    {
+      "id": "k-briefing",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-explain"
+    },
+    {
+      "id": "k-feedback",
+      "decision": "retain",
+      "reason": "Preserve existing ID, calibrated requirement and verification; logical display parent may be aligned without making a prerequisite.",
+      "parent": "k-interview"
+    },
+    {
+      "id": "k-a1",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Language proficiency with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-translate",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Written translation with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-localise",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Localisation with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-consecutive",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Interpreting with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-relay",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Language mediation with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-register",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Sociolinguistic competence with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-online-dialogue",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Online interaction with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-story-speech",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Oral storytelling with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-demo-talk",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Demonstration with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-poster-talk",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Visual presentation with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-panel",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Discussion moderation with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-persuasion",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Persuasive presentation with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-cross-exam",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Questioning and rebuttal with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-summarise",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Listening comprehension with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-reflect",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Reflective listening with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-minutes",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Meeting records with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-transcript",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Transcription with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-question-set",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Clarification with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-email",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Correspondence with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-letter",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Formal correspondence with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-edit",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Editing with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-report",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Reporting with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-brief",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Decision support with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-faq",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Public information with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-release-note",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Change communication with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-reference-page",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Reference information with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-checkback",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Closed-loop dialogue with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-handoff",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Team transfer with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-assert",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Boundary setting with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-deescalate",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Conflict communication with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-agenda",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Collaborative planning with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-retrospect",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Group reflection with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-remote-team",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Remote collaboration with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-intercultural",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Intercultural understanding with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-consensus",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Shared decision-making with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-alt-text",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Image description with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-chart-desc",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Data description with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-captions",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Timed captions with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-audio-desc",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Audio description with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-accessible-doc",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Document communication with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-easy-read",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Plain-language adaptation with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-communication-board",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Alternative communication with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-teach-back",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Comprehension checking with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-analogy",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Analogical explanation with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-visual-explain",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Diagram explanation with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-error-explain",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Diagnostic tutoring with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    },
+    {
+      "id": "k-adaptive-teach",
+      "decision": "add candidate",
+      "reason": "Distinct demonstrated capability in Differentiated explanation with a reproducible assessed task, not a habit. Threshold provisional; no automatic award."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.coe.int/en/web/education/-/common-european-framework-of-reference-for-languages-learning-teaching-assessment-14",
+      "scope": "cefr"
+    },
+    {
+      "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/mediation",
+      "scope": "med"
+    },
+    {
+      "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/online-interaction",
+      "scope": "online"
+    },
+    {
+      "url": "https://www.atanet.org/certification/how-the-exam-is-graded/error-categories/",
+      "scope": "ata"
+    },
+    {
+      "url": "https://www.w3.org/WAI/media/av/",
+      "scope": "wai"
+    },
+    {
+      "url": "https://www.w3.org/WAI/media/av/captions/",
+      "scope": "caption"
+    },
+    {
+      "url": "https://www.w3.org/WAI/tutorials/images/",
+      "scope": "alt"
+    },
+    {
+      "url": "https://digital.gov/guides/plain-language/principles",
+      "scope": "plain"
+    },
+    {
+      "url": "https://digital.gov/guides/plain-language/test/",
+      "scope": "test"
+    },
+    {
+      "url": "https://service-manual.ons.gov.uk/content/writing-for-users/structuring-content",
+      "scope": "struct"
+    },
+    {
+      "url": "https://service-manual.ons.gov.uk/content/writing-for-users/user-needs",
+      "scope": "users"
+    },
+    {
+      "url": "https://siarchives.si.edu/history/how-do-oral-history",
+      "scope": "oral"
+    },
+    {
+      "url": "https://ccdn.toastmasters.org/medias/files/department-documents/education-documents/evaluation-resources/english/8104e1-evaluation-resource-r.pdf",
+      "scope": "toast"
+    },
+    {
+      "url": "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/checkback.html",
+      "scope": "check"
+    },
+    {
+      "url": "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html",
+      "scope": "teach"
+    },
+    {
+      "url": "https://www.ahrq.gov/teamstepps-program/curriculum/communication/overview/index.html",
+      "scope": "team"
+    },
+    {
+      "url": "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/sbar.html",
+      "scope": "sbar"
+    },
+    {
+      "url": "https://www.unesco.org/interculturaldialogue/en/concept-glossary",
+      "scope": "cultural"
+    }
+  ],
+  "balance": {
+    "Languages": 18,
+    "Public Speaking": 11,
+    "Explanatory Communication": 11,
+    "Interpersonal Communication": 14,
+    "Listening & Comprehension": 5,
+    "Professional Writing": 8,
+    "Accessible Communication": 7
+  },
+  "notes": [
+    "All previously published/master-candidate definitions remain unchanged; no silent removal or award.",
+    "New branches expand listening, professional writing, accessibility, team communication and teaching instead of repeatedly adding language-count or audience-size thresholds.",
+    "Difficulty reflects complexity, transfer, independence and review demands; no expensive credential or audience size used to define new tiers.",
+    "Observer verification recommended; simulated tasks deliberately allow equitable participation. Fresh task materials and thresholds must be ratified before live awards.",
+    "No claim of professional interpreting, clinical AAC, medical or legal competence."
+  ]
+}
