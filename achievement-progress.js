@@ -4,6 +4,11 @@ const achievementProgress=(()=>{
   const account=window.parent.UC||window.UC;
   return 'uc-core-v1:'+domain+(account?.self?.role==='Founder'?'':':'+(account?.uid||'guest-v2'));
  };
+ const canTrack=()=>{
+  const host=window.parent||window,account=host.UC||window.UC;
+  const policy=host.ucAchievementRelease||window.ucAchievementRelease;
+  return policy?policy.achievements(account):Boolean(account?.uid&&['Founder','Admin','Verifier','Member'].includes(account?.self?.role));
+ };
  const roman=['–','I','II','III','IV','V','VI','VII'];
  function rank(ratio){return roman[1+[.1,.25,.4,.6,.8,1].filter(t=>ratio>=t).length]}
  function records(){try{return (window.questStore||window.parent.questStore)?.snapshot()?.records||{}}catch{return {}}}
@@ -24,13 +29,14 @@ const achievementProgress=(()=>{
   return {value,n,max,complete:n===max,ratio:n/max,date:entry.date,kind:t.kind};
  }
  function set(domain,node,value){
-  if(node.kind==='final')return false;
+  if(!canTrack()||node.kind==='final')return false;
   const store=read(domain),t=node.tracking;
   const complete=t.levels?(value>0&&(t.lower?value<=t.goal:value>=t.goal)):!!value;
   store[node.id]={value,date:complete?store[node.id]?.date||(window.questStore||window.parent.questStore)?.today()||new Intl.DateTimeFormat('sv-SE').format(new Date()):null};
   try{localStorage.setItem(key(domain),JSON.stringify(store));return true}catch{return false}
  }
  function reconcile(data=records()){
+  if(!canTrack())return;
   for(const [domain,items] of Object.entries(trees))for(const item of items)if(item.tracking.kind==='record'){
    const p=progress(domain,item,data);
    if(p.value&&p.value!==read(domain)[item.id]?.value)set(domain,item,p.value);
@@ -42,6 +48,6 @@ const achievementProgress=(()=>{
   return {n,total,ratio:total?n/total:0,finished:items.filter(i=>i.complete).length};
  }
  function publicEntries(){return Object.entries(typeof ucLegacyTrees==='undefined'?trees:Object.fromEntries([...new Set([...Object.keys(trees),...Object.keys(ucLegacyTrees)])].map(d=>[d,[...(ucLegacyTrees[d]||[]),...(trees[d]||[])]]))).flatMap(([domain,nodes])=>{const store=read(domain);return nodes.filter(n=>n.kind!=='final'&&Object.hasOwn(store,n.id)).map(n=>({domain,item:n.id,value:Number(store[n.id].value)||0,date:store[n.id].date||null}))})}
- return {key,publicEntries,progress,set,reconcile,records,summary,roman,rank};
+ return {key,canTrack,publicEntries,progress,set,reconcile,records,summary,roman,rank};
 })();
 
