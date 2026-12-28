@@ -1,0 +1,154 @@
+{
+  "version": "2026-12-28.3",
+  "baseCommit": "589a85b2288311c649cd46947210f5b66796cb62",
+  "reviewOnly": true,
+  "publishedCount": 263,
+  "proposedCount": 292,
+  "recordsReconciled": 18,
+  "records": [
+    {
+      "id": "p-run5",
+      "domain": "physical",
+      "baseline": "Official 5K event finish or measured route plus continuous-run elapsed record. Event completion permits ordinary walking; independently recorded runs must be continuous.",
+      "previousReviewVerification": "Official result or independently documented measured route and elapsed time. For the continuous run path, no walking; an organised event finish is credited distinctly, with walking status documented.",
+      "reconciledVerification": "Official 5K event finish or measured route plus continuous-run elapsed record. Event completion permits ordinary walking; independently recorded runs must be continuous. Record whether any walking occurred, distinguishing the continuous-run path from the organised-event finish path.",
+      "auditDecision": "Clarifies event/continuous evidence without changing eligibility."
+    },
+    {
+      "id": "p-reflex",
+      "domain": "physical",
+      "baseline": "Pre-register apparatus, latency calibration, random foreperiods and anticipation rejection before testing; at least 30 valid trials in each of two sessions, each median <180 ms. Preserve protocol and raw data.",
+      "previousReviewVerification": "Use two sessions on different days, same wired/local test setup, predetermined trial count and random foreperiods, exclude false starts by frozen rule, report median and interquartile range. Record display refresh rate/input method and note unknown system latency; never compare devices as calibrated lab measurements.",
+      "reconciledVerification": "Pre-register apparatus, latency calibration, random foreperiods and anticipation rejection before testing; at least 30 valid trials in each of two sessions, each median <180 ms. Preserve protocol and raw data. Conduct the two sessions on different days, using the same pre-registered wired/local setup where applicable. Report median and interquartile range, display refresh rate, input method and calibration method. Unknown or uncalibrated system latency permits practice diagnostics only; never compare it as calibrated physiological reaction time.",
+      "auditDecision": "Preserves ≥30 valid trials in each session, calibrated timing and both strict <180 ms results; adds apparatus disclosure and comparability limits."
+    },
+    {
+      "id": "p-darts",
+      "domain": "physical",
+      "baseline": "Independent witness or continuous video from regulation oche showing three darts landing in triple 20 in one visit; standard board, no touching darts between throws.",
+      "previousReviewVerification": "Three legal darts in one visit on a regulation board at the applicable distance; independent score witness or uninterrupted video showing throws and board. Safety-first venue.",
+      "reconciledVerification": "Independent witness or continuous video from regulation oche showing three darts landing in triple 20 in one visit; standard board, no touching darts between throws. Use a suitable supervised safety-first venue and follow applicable equipment rules.",
+      "auditDecision": "Preserves triple 20 evidence, one visit, regulation distance and no touching between throws."
+    },
+    {
+      "id": "p-splits",
+      "domain": "physical",
+      "baseline": "Coach or clear uncut video of three separate controlled positions: left and right front split, and middle split. Legs straight, pelvis near floor, hips aligned appropriately; no forced pressure or pain.",
+      "previousReviewVerification": "Separate unassisted controlled demonstrations of front splits on left and right plus middle split under qualified guidance or independent safe observation; no external force, pain, or unsafe stretching. A reviewer uses a disclosed alignment rubric.",
+      "reconciledVerification": "Coach or clear uncut video of three separate controlled positions: left and right front split, and middle split. Legs straight, pelvis near floor, hips aligned appropriately; no forced pressure or pain. Each demonstration must be controlled and unassisted under suitable qualified guidance or independent safe observation. Disclose the alignment rubric beforehand and stop if a movement causes pain; never force range.",
+      "auditDecision": "Preserves bilateral front splits, middle split, straight legs and alignment conditions; adds safe observation."
+    },
+    {
+      "id": "m-digits",
+      "domain": "mental",
+      "baseline": "Independent uniform random digit sequence, including leading zeros; five-minute memorisation, five-minute recall, exact 100 digits in order.",
+      "previousReviewVerification": "Independently generated unbiased digit string with repeated digits allowed, five-minute display, no notes or recording, then exact sequential recall in a separately timed ten-minute window. Keep source and submitted strings.",
+      "reconciledVerification": "Independent uniform random digit sequence, including leading zeros; five-minute memorisation, five-minute recall, exact 100 digits in order. Repeated digits and leading zeros are valid. No notes, photographs, recording or replay during presentation or recall. Preserve the presented and submitted strings and both recorded time windows.",
+      "auditDecision": "Preserves five-minute memorisation AND five-minute recall. The earlier ten-minute review override is withdrawn as an unintended relaxation."
+    },
+    {
+      "id": "m-calendar",
+      "domain": "mental",
+      "baseline": "Observer draws 30 distinct dates uniformly within the stated range and checks with a Gregorian calendar; at least five leap-year dates must be sampled (redraw if needed). No notes, calculator or calendar; all answers in ten minutes.",
+      "previousReviewVerification": "Generate thirty valid date strings independently and uniformly from Gregorian dates 1900–2099, record seed/list after assessment, check with a library or calendar oracle and preserve submitted weekday answers. No devices during calculation.",
+      "reconciledVerification": "Observer draws 30 distinct dates uniformly within the stated range and checks with a Gregorian calendar; at least five leap-year dates must be sampled (redraw if needed). No notes, calculator or calendar; all answers in ten minutes. Freeze the Gregorian date generator and accepted weekday answers in advance. Draw a complete distinct sample uniformly without replacement; redraw the complete sample until at least five dates fall in leap years. Preserve the sample or generator seed, answers and independent Gregorian calendar check privately.",
+      "auditDecision": "Preserves 30 distinct valid dates, at least five dates falling in leap years, exact answers and ten-minute unaided limit."
+    },
+    {
+      "id": "i-countries",
+      "domain": "intellectual",
+      "baseline": "Use the frozen catalogue map and name key covering the 193 UN member states and two UN observer states, with microstate insets. One unaided pass, 195/195; alternative names defined in key.",
+      "previousReviewVerification": "Freeze and publish the catalogue’s 195-entry country list, accepted naming variants and treatment of geographic disputes before assessment. Use a licensed unlabelled map or point-location equivalent with independent proctor and no hints.",
+      "reconciledVerification": "Use the frozen catalogue map and name key covering the 193 UN member states and two UN observer states, with microstate insets. One unaided pass, 195/195; alternative names defined in key. Publish the versioned roster, accepted naming variants and treatment of geographic disputes before assessment. Use licensed unlabelled maps or an independently validated point-location equivalent, without hints; preserve the microstate inset coverage.",
+      "auditDecision": "Preserves the full 195/195 frozen roster and microstate coverage, adds source/version and licensing clarity."
+    },
+    {
+      "id": "i-capitals",
+      "domain": "intellectual",
+      "baseline": "Shuffle the fixed 195-entry country list. Use a release-versioned answer key with documented multiple or disputed capital cases and accepted spellings; all correct, no aids.",
+      "previousReviewVerification": "Freeze capital answer variants, including any multiple seats of government, against the same published country list; exact accepted variant per entry, independent scoring, no aids.",
+      "reconciledVerification": "Shuffle the fixed 195-entry country list. Use a release-versioned answer key with documented multiple or disputed capital cases and accepted spellings; all correct, no aids. Freeze multiple-seat and disputed-capital cases, exact accepted naming variants and the country roster version before independent assessment.",
+      "auditDecision": "Preserves all 195 correct, independently shuffled and unaided, with a frozen key."
+    },
+    {
+      "id": "i-physics",
+      "domain": "intellectual",
+      "baseline": "Use an unseen officially released upper-secondary paper and its marking scheme, or a published equivalent full-length blueprint covering every listed area. Honour paper rules on calculator, data sheet and timing; independently mark at least 80%.",
+      "previousReviewVerification": "Use an unseen frozen blueprint spanning all five content categories with reasoning, units and application tasks. Set pass mark and rubric in advance; separate practice items from assessment; preserve score and examiner record.",
+      "reconciledVerification": "Use an unseen officially released upper-secondary paper and its marking scheme, or a published equivalent full-length blueprint covering every listed area. Honour paper rules on calculator, data sheet and timing; independently mark at least 80%. For an independently composed equivalent, freeze the full blueprint, units, reasoning and application marking rubric before the attempt. Keep public practice separate from unseen assessment and retain the independent score record.",
+      "auditDecision": "Preserves the official or equivalent full-length assessment pathway and minimum 80%; adds blueprint and evidence clarity."
+    },
+    {
+      "id": "i-math",
+      "domain": "intellectual",
+      "baseline": "Use a released or independently composed unseen upper-secondary paper with at least one substantive task in algebra, geometry, functions and statistics, with official/independent marking scheme and permitted aids. Score at least 80% overall, at least half the marks in each area.",
+      "previousReviewVerification": "An independently reviewed unseen assessment with balanced content blueprint, worked marking guide, fixed calculator policy, time limit and 80% threshold. Use fresh problem structures where repeat tested.",
+      "reconciledVerification": "Use a released or independently composed unseen upper-secondary paper with at least one substantive task in algebra, geometry, functions and statistics, with official/independent marking scheme and permitted aids. Score at least 80% overall, at least half the marks in each area. An independent reviewer freezes the balanced blueprint, worked marking guide, permitted aids and time limit before the attempt. Use fresh problem structures where repeat tested.",
+      "auditDecision": "Preserves at least 80% overall and at least half the marks in each named area."
+    },
+    {
+      "id": "c-art",
+      "domain": "creative",
+      "baseline": "Show the real still-life arrangement or a permissioned reference and the finished drawing with sketches. Use a published-before-attempt catalogue rubric: technical control, intentional composition, coherent form, clear artistic intent. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "previousReviewVerification": "Provide a dated process sketch and finished original observational drawing from an actual still life. Score proportion, composition, value and perspective with a fixed rubric; material choice is not judged by expense.",
+      "reconciledVerification": "Show the real still-life arrangement or a permissioned reference and the finished drawing with sketches. Use a published-before-attempt catalogue rubric: technical control, intentional composition, coherent form, clear artistic intent. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload. Keep a dated process sketch and the finished original observational work. Use the existing predeclared rubric; material expense is never a criterion.",
+      "auditDecision": "Preserves the original four 0–2 rubric dimensions, ≥5/8 and no zero; adds dated process and fair materials policy."
+    },
+    {
+      "id": "c-song",
+      "domain": "creative",
+      "baseline": "Dated lead sheet, score, demo or project and a complete performance/render; distinguish original contribution from collaborators, samples, tools or assistance, and document rights. Use a published-before-attempt catalogue rubric: motivic or melodic coherence, harmonic or textural intent, rhythmic organisation, complete musical structure. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "previousReviewVerification": "Provide an original composition project, score or dated drafts and an audible complete performance/render. Independently assess coherent structure, intentional musical choices and originality; do not reproduce protected songs.",
+      "reconciledVerification": "Dated lead sheet, score, demo or project and a complete performance/render; distinguish original contribution from collaborators, samples, tools or assistance, and document rights. Use a published-before-attempt catalogue rubric: motivic or melodic coherence, harmonic or textural intent, rhythmic organisation, complete musical structure. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload. A reviewer should be able to trace original authorship through dated drafts or project evidence. The composition itself must be learner-created; document any lawfully authorised supporting material separately and do not reconstruct protected works.",
+      "auditDecision": "Preserves original-work requirement, four 0–2 rubric dimensions, ≥5/8 and no zero; reinforces original material and rights."
+    },
+    {
+      "id": "t-program",
+      "domain": "technical",
+      "baseline": "Source, run and explain it; demonstrate five fresh cases covering ordinary, boundary and invalid input.",
+      "previousReviewVerification": "Run at least five independently chosen normal, boundary and invalid-input examples against a fixed requirement; demonstrate input handling and explain the original code. Keep reproducible source and results; no privileged data.",
+      "reconciledVerification": "Source, run and explain it; demonstrate five fresh cases covering ordinary, boundary and invalid input. Choose at least five cases independently against the fixed input/output contract and retain the source and reproducible results. Use only disposable inputs; do not expose privileged data.",
+      "auditDecision": "Preserves at least five fresh ordinary, boundary and invalid-input cases, execution and explanation."
+    },
+    {
+      "id": "t-app",
+      "domain": "technical",
+      "baseline": "Running release, source, reproducible test log and reviewer exercise of create/edit/read workflows, validation, data persistence after restart, keyboard navigation and a failure/recovery case.",
+      "previousReviewVerification": "Run a clean installation on disposable data; exercise the complete core workflow, authorization if needed, persistence, invalid input, keyboard access and automated test output. Review source and reproducibility; no production credentials.",
+      "reconciledVerification": "Running release, source, reproducible test log and reviewer exercise of create/edit/read workflows, validation, data persistence after restart, keyboard navigation and a failure/recovery case. Independently test a clean installation using disposable data; exercise authorisation where relevant as well as the existing core workflow and failure/recovery tests. Keep source and reproducible test results; no production credentials.",
+      "auditDecision": "Preserves create/edit/read, validation, persistence after restart, keyboard navigation and failure/recovery."
+    },
+    {
+      "id": "r-firstaid",
+      "domain": "practical",
+      "baseline": "Certificate, awarding/training organisation and assessment type; historical credit survives expiry but never implies current authorisation or competence.",
+      "previousReviewVerification": "Record recognised training provider, named qualification, award date and assessment evidence with identifiers redacted. Track expiry separately; award is historical and never constitutes present licence or medical authorization.",
+      "reconciledVerification": "Certificate, awarding/training organisation and assessment type; historical credit survives expiry but never implies current authorisation or competence. Record the name of the qualification, date of award and redacted assessment evidence. Expiry is a separate status, never a reversal of the historical accomplishment.",
+      "auditDecision": "Preserves recognised provider and assessed qualification; adds privacy and expiry clarity."
+    },
+    {
+      "id": "k-a2",
+      "domain": "communication",
+      "baseline": "Use a recognised CEFR-aligned assessment or independent qualified assessor with predeclared tasks and CEFR descriptors for reception, production and interaction in the relevant modality. All assessed skills must reach the stated level. An additional language is one outside the participant’s declared primary language or languages; signed languages count if equivalent modality-appropriate assessment is provided.",
+      "previousReviewVerification": "Qualified CEFR-aligned assessment covering reception, production and interaction in the chosen spoken or signed language. Accept accessibility-appropriate modalities; retain level and date without private test recordings.",
+      "reconciledVerification": "Use a recognised CEFR-aligned assessment or independent qualified assessor with predeclared tasks and CEFR descriptors for reception, production and interaction in the relevant modality. All assessed skills must reach the stated level. An additional language is one outside the participant’s declared primary language or languages; signed languages count if equivalent modality-appropriate assessment is provided. Use modality-appropriate language tasks and predeclare accessibility accommodations; retain only the level, date, assessor and necessary redacted evidence rather than private recordings.",
+      "auditDecision": "Preserves all assessed skills at the stated level and additional-language definition, including signed-language equivalences."
+    },
+    {
+      "id": "k-b2",
+      "domain": "communication",
+      "baseline": "Use a recognised CEFR-aligned assessment or independent qualified assessor with predeclared tasks and CEFR descriptors for reception, production and interaction in the relevant modality. All assessed skills must reach the stated level. An additional language is one outside the participant’s declared primary language or languages; signed languages count if equivalent modality-appropriate assessment is provided.",
+      "previousReviewVerification": "Qualified CEFR-aligned assessment across relevant receptive, productive and interaction skills; permit signed language descriptors and appropriate modalities; retain level and date with identifiers redacted.",
+      "reconciledVerification": "Use a recognised CEFR-aligned assessment or independent qualified assessor with predeclared tasks and CEFR descriptors for reception, production and interaction in the relevant modality. All assessed skills must reach the stated level. An additional language is one outside the participant’s declared primary language or languages; signed languages count if equivalent modality-appropriate assessment is provided. Use modality-appropriate language tasks and predeclare accessibility accommodations; retain only the level, date, assessor and necessary redacted evidence rather than private recordings.",
+      "auditDecision": "Preserves all assessed skills at the stated level and additional-language definition, including signed-language equivalences."
+    },
+    {
+      "id": "k-public50",
+      "domain": "communication",
+      "baseline": "Organiser or independently verifiable attendance confirms 50 or more live audience members; record speech outline and assessment. Use a published-before-attempt catalogue rubric: clear purpose, logical structure, accurate support, intelligible delivery, audience-appropriate language. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. No reaction/view-count proxy. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+      "previousReviewVerification": "Evidence of audience count at a consenting public event or organiser confirmation plus topic, duration and independent delivery review. Do not collect identifiable audience recordings without permission.",
+      "reconciledVerification": "Organiser or independently verifiable attendance confirms 50 or more live audience members; record speech outline and assessment. Use a published-before-attempt catalogue rubric: clear purpose, logical structure, accurate support, intelligible delivery, audience-appropriate language. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 6/10 points and no zero. No reaction/view-count proxy. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload. Confirm the live audience count through a consenting organiser or other independent evidence; keep the topic and assessment record. Do not collect identifiable audience recordings without permission.",
+      "auditDecision": "Preserves ≥50 live audience, existing five 0–2 rubric dimensions, ≥6/10 and no zero; adds privacy-safe evidence."
+    }
+  ]
+}
