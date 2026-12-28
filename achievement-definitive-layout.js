@@ -97,16 +97,23 @@ function radial(items,compact,measured,parents){
   let radius=ringRadius+diag+gap;
   for(const [depth,allDepth] of [...depths].sort((a,b)=>a[0]-b[0])){
    const arr=allDepth.filter(p=>p.sector===domain).sort((a,b)=>a.angle-b.angle);if(!arr.length)continue;
-   const layers=depth===1?1:arr.length>19?3:arr.length>8?2:1;
-   arr.forEach((p,i)=>{const even=lo+(hi-lo)*(i+.5)/arr.length;p.angle=depth===1?p.angle:.22*p.angle+.78*even;p.radialLane=i%layers});
-   let needed=0;
-   for(let lane=0;lane<layers;lane++){
-    const angles=arr.filter(p=>p.radialLane===lane).map(p=>p.angle).sort((a,b)=>a-b);
-    if(angles.length>1){let min=Infinity;for(let i=1;i<angles.length;i++)min=Math.min(min,angles[i]-angles[i-1]);needed=Math.max(needed,(diag+gap)/(2*Math.sin(min/2))-lane*(diag+gap))}
+   arr.forEach((p,i)=>{const even=lo+(hi-lo)*(i+.5)/arr.length;p.angle=depth===1?p.angle:.22*p.angle+.78*even});
+   // Pick the smallest actual occupied radial span, rather than a fixed lane
+   // count. A sparse branch can stay one lane; a wide branch staggers only as
+   // much as necessary. This reduces the inner dead space found in comparison.
+   let best=null,clearance=diag+gap;
+   for(let layers=1;layers<=Math.min(depth===1?1:5,arr.length);layers++){
+    let needed=0;
+    for(let lane=0;lane<layers;lane++){
+     const angles=arr.filter((_,i)=>i%layers===lane).map(p=>p.angle).sort((a,b)=>a-b);
+     if(angles.length>1){let min=Infinity;for(let i=1;i<angles.length;i++)min=Math.min(min,angles[i]-angles[i-1]);needed=Math.max(needed,clearance/(2*Math.sin(min/2))-lane*clearance)}
+    }
+    const start=Math.max(radius,needed),end=start+(layers-1)*clearance;
+    if(!best||end<best.end-1)best={layers,start,end};
    }
-   radius=Math.max(radius,needed);
-   for(const p of arr)p.r=radius+p.radialLane*(diag+gap);
-   radius+=layers*(diag+gap);
+   for(let i=0;i<arr.length;i++){arr[i].radialLane=i%best.layers;arr[i].r=best.start+arr[i].radialLane*clearance}
+   radius=best.end+clearance;
+
   }
  }
  // Distribute cross-domain feats into the central approaches to the domains
@@ -140,15 +147,80 @@ function radial(items,compact,measured,parents){
  // A local orthogonal coordinate system for each parent creates shared
  // junctions with right-angle corners in its outward direction; nodes are not
  // rotated. The central paths are radial stems meeting the actual final node.
+ // Test rotated orthogonal route candidates against other upright cards.
+ // The selected bend is deterministic; prefer fewer obstructed unrelated cards,
+ // then shorter wire length. No additional achievement/connector is invented.
+ const boxes=all.map(q=>({id:q.id,x:q.x,y:q.y,hw:(q.node.virtual?22:w/2)+4,hh:(q.node.virtual?22:q.h/2)+4}));
+ function hits(seg,box){
+  const [a,b]=seg,x0=box.x-box.hw,x1=box.x+box.hw,y0=box.y-box.hh,y1=box.y+box.hh;
+  if(Math.max(a.x,b.x)<x0||Math.min(a.x,b.x)>x1||Math.max(a.y,b.y)<y0||Math.min(a.y,b.y)>y1)return false;
+  let t0=0,t1=1;const dx=b.x-a.x,dy=b.y-a.y;
+  for(const [d,n] of [[-dx,a.x-x0],[dx,x1-a.x],[-dy,a.y-y0],[dy,y1-a.y]]){
+   if(Math.abs(d)<1e-8){if(n<0)return false;continue}
+   const r=n/d;if(d<0)t0=Math.max(t0,r);else t1=Math.min(t1,r);if(t0>t1)return false;
+  }return true
+ }
+ let routeObstructions=0;
  function routed(p,kids){
   if(!kids.length)return;
-  const ang=p===final?0:p.angle,cos=Math.cos(ang),sin=Math.sin(ang);
-  const local=k=>({x:(k.x-p.x)*cos+(k.y-p.y)*sin,y:-(k.x-p.x)*sin+(k.y-p.y)*cos});
-  const v=kids.map(local),bend=Math.min(...v.map(q=>q.x))/2;
-  const xy=(x,y)=>`${round(p.x+x*cos-y*sin)} ${round(p.y+x*sin+y*cos)}`;
-  const min=Math.min(0,...v.map(q=>q.y)),max=Math.max(0,...v.map(q=>q.y));
-  const d=`M${xy(0,0)} L${xy(bend,0)} M${xy(bend,min)} L${xy(bend,max)} `+v.map(q=>`M${xy(bend,q.y)} L${xy(q.x,q.y)}`).join(' ');
-  edges.push({from:p.id,children:kids.map(k=>k.id),d});
+  const ignored=new Set([p.id,...kids.map(k=>k.id)]),others=boxes.filter(b=>!ignored.has(b.id));
+  let best=null,alternatives=[];
+  function geometry(angle,bend,v){
+   const cos=Math.cos(angle),sin=Math.sin(angle),xy=(x,y)=>({x:round(p.x+x*cos-y*sin),y:round(p.y+x*sin+y*cos)});
+   const levels=[...new Set([0,...v.map(q=>q.y)])].sort((a,b)=>a-b);
+   // Split trunk at real branch junctions so any local avoidance preserves
+   // exactly the same connection points as the undetoured shared trunk.
+   const local=[[[0,0],[bend,0]],...levels.slice(1).map((y,i)=>[[bend,levels[i]],[bend,y]]),...v.map(q=>[[bend,q.y],[q.x,q.y]])];
+   return {local,xy,segments:local.map(([a,b])=>[xy(...a),xy(...b)])}
+  }
+  function evaluate(segments,others){
+   const hit=new Set();let length=0;
+   for(const seg of segments){length+=Math.hypot(seg[1].x-seg[0].x,seg[1].y-seg[0].y);for(const box of others)if(hits(seg,box))hit.add(box.id)}
+   return {hit,length}
+  }
+  for(const angle of [p.angle,p.angle+.12,p.angle-.12,byId.get(rid(p.sector))?.angle??p.angle]){
+   const cos=Math.cos(angle),sin=Math.sin(angle),local=k=>({x:(k.x-p.x)*cos+(k.y-p.y)*sin,y:-(k.x-p.x)*sin+(k.y-p.y)*cos});
+   const v=kids.map(local),nx=Math.min(...v.map(q=>q.x));
+   for(const f of [.18,.28,.44,.60,.78,.9]){
+    const bend=nx*f,g=geometry(angle,bend,v),e=evaluate(g.segments,others);
+    let anch=0;for(const seg of g.segments)for(const pt of seg)for(const b of others)if(Math.abs(pt.x-b.x)<b.hw&&Math.abs(pt.y-b.y)<b.hh)anch++;
+    const score=e.hit.size*20000+anch*40000+e.length+Math.abs(angle-p.angle)*120;
+    const candidate={...g,score,hit:e.hit.size};alternatives.push(candidate);if(!best||score<best.score)best=candidate;
+   }
+  }
+  // An orthogonal local rectangular bypass can avoid unrelated upright cards
+  // with no topology changes. Only blocked segments get an extra turn; the
+  // endpoints stay the exact shared junctions.
+  function detour(choice){
+   let segments=[];
+   for(const pair of choice.local){
+    const [a,b]=pair,xy=choice.xy,plain=[[xy(...a),xy(...b)]],original=evaluate(plain,others);
+    if(!original.hit.size){segments.push(...plain);continue}
+    let chosen=plain,score=original.hit.size*20000+original.length,remaining=original.hit.size;
+    const horizontal=Math.abs(a[1]-b[1])<1e-6;
+    function tryPoints(points){const pts=points.map(q=>xy(...q)),candidate=pts.slice(1).map((q,i)=>[pts[i],q]),result=evaluate(candidate,others),v=result.hit.size*20000+result.length+10;
+     if(v<score){score=v;chosen=candidate;remaining=result.hit.size}}
+    for(const offset of [14,-14,24,-24,36,-36,48,-48,66,-66,88,-88,112,-112,148,-148]){
+     const c=horizontal?[a[0],a[1]+offset]:[a[0]+offset,a[1]],d=horizontal?[b[0],b[1]+offset]:[b[0]+offset,b[1]];tryPoints([a,c,d,b]);
+    }
+    // A lead-in/lead-out detour can go around a block near a junction without
+    // changing the junction itself. Only try if the simpler bypass failed.
+    if(compact&&remaining){
+     for(const lead of [.12,.26,.4])for(const offset of [32,-32,60,-60,94,-94,142,-142]){
+      const aa=[a[0]+(b[0]-a[0])*lead,a[1]+(b[1]-a[1])*lead],bb=[b[0]-(b[0]-a[0])*lead,b[1]-(b[1]-a[1])*lead];
+      const c=horizontal?[aa[0],aa[1]+offset]:[aa[0]+offset,aa[1]],d=horizontal?[bb[0],bb[1]+offset]:[bb[0]+offset,bb[1]];
+      tryPoints([a,aa,c,d,bb,b]);
+     }
+    }
+    segments.push(...chosen);
+   }
+   const e=evaluate(segments,others);return {segments,hit:e.hit.size,score:e.hit.size*20000+e.length};
+  }
+  let routed=detour(best);
+  if(compact&&routed.hit){alternatives.sort((a,b)=>a.score-b.score);for(const candidate of alternatives.slice(1,4)){const next=detour(candidate);if(next.score<routed.score)routed=next;if(!routed.hit)break}}
+  routeObstructions+=routed.hit;
+  const d=routed.segments.map(([a,b])=>`M${a.x} ${a.y} L${b.x} ${b.y}`).join(' '),obstruction=routed.hit;
+  edges.push({from:p.id,children:kids.map(k=>k.id),d,obstructions:obstruction});
  }
  // Root and convergence paths meet the same central origin, not bounding boxes.
  // Start with single spoke, no fake intermediary achievement or coloured route.
@@ -168,7 +240,7 @@ function radial(items,compact,measured,parents){
  // Keep centre of the composition central, independent of unequal sector sizes.
  const halfW=Math.ceil(Math.max(-minX,maxX)),halfH=Math.ceil(Math.max(-minY,maxY));
  for(const p of all){p.x+=halfW;p.y+=halfH}
- return {positions:byId,edges,width:halfW*2,height:halfH*2,origin:final,cardW:w,cardH:compact?52:80,roots,translate:[halfW,halfH],index:null};
+ return {positions:byId,edges,width:halfW*2,height:halfH*2,origin:final,cardW:w,cardH:compact?52:80,roots,translate:[halfW,halfH],index:null,routeObstructions};
 }
 root.ucDefinitiveLayout={domains,rid,geometry,radial};
 if(typeof module!=='undefined')module.exports=root.ucDefinitiveLayout;

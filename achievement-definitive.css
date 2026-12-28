@@ -86,3 +86,4 @@ dialog#detail[open]{display:flex;flex-direction:column;overflow:hidden;padding:1
 @media(min-width:1000px){dialog#detail[open]{width:400px}#stage:has(#detail[open]) #viewport,#stage:has(#detail[open]) #milestoneList{right:400px}#stage:has(#detail[open]) #controls{right:410px}}
 @media(max-width:999px){dialog#detail[open]{height:min(78dvh,710px);max-height:82dvh}#detail .detailHeading #milestoneTitle{font-size:21px}}
 @media(max-height:500px) and (orientation:landscape){dialog#detail[open]{height:86dvh;max-height:92dvh}#detail .detailHeading{padding-bottom:4px}#detail .detailHeading #milestoneTitle{font-size:20px}}
+#nodes .defRootLabel,#nodes .defFinalLabel{font-family:UC-Pixel,monospace!important}

@@ -66,11 +66,24 @@ const domInfo=id=>ucCatalogue.domains.find(d=>d.id===id);
 // New nodes automatically reserve space instead of overlapping old ones.
 const navigationCategories=()=>ucAllCategories.filter(d=>d.id!=='convergence');
 const parents=typeof ucDefinitive!=='undefined'?ucDefinitive.parents:{};
+const compactLayouts=new Map();
 function layout(){
- const compact=mode==='compact',all=data(),measured=compact?null:measureExpanded(all);
- return selected==='overview'?ucDefinitiveLayout.radial(all,compact,measured,parents):ucDefinitiveLayout.geometry(all,selected,compact,measured,parents);
+ const compact=mode==='compact',all=data(),cacheKey=selected+':'+all.length;if(compact&&compactLayouts.has(cacheKey))return compactLayouts.get(cacheKey);const measured=compact?null:measureExpanded(all);
+ let result;
+ if(selected==='overview'&&compact&&typeof ucDefinitiveOverview!=='undefined'){
+  const snap=ucDefinitiveOverview[ucDefinitiveActive?'review':'published'],signature=JSON.stringify(all.map(n=>[n.id,parents[n.id]??null]));
+  // trees group by consistent domain order; build snapshot signature is the
+  // canonical insertion order. Compare sorted ID/parent pairs to prevent stale
+  // layouts without coupling to the grouping order.
+  const key=s=>JSON.stringify(JSON.parse(s).sort((a,b)=>a[0].localeCompare(b[0])));
+  if(key(signature)===key(snap.signature)){
+   const records=new Map(all.map(n=>[n.id,n])),positions=new Map(snap.positions.map(([id,p])=>[id,{...p,node:p.node||records.get(id)}]));
+   result={...snap,positions,origin:positions.get(snap.origin)};
+  }
+ }
+ if(!result)result=selected==='overview'?ucDefinitiveLayout.radial(all,compact,measured,parents):ucDefinitiveLayout.geometry(all,selected,compact,measured,parents);if(compact)compactLayouts.set(cacheKey,result);return result;
 }
-let graph=layout(),view={x:0,y:0,scale:1},scheduled=0,needsFit=true;
+let graph=null,view={x:0,y:0,scale:1},scheduled=0,needsFit=true;
 const MIN=.48,MAX=1.75;
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 function bounds(){
@@ -83,7 +96,7 @@ function apply(){
  $('#zoom').textContent=Math.round(view.scale*100)+'%';positionTooltip();
  $('#minus').disabled=view.scale<=minimumZoom()+.001;$('#plus').disabled=view.scale>=MAX-.001;
 }
-function update(){bounds();if(!scheduled)scheduled=requestAnimationFrame(apply)}
+function update(){if(!graph)return;bounds();if(!scheduled)scheduled=requestAnimationFrame(apply)}
 function focusPoint(p){if(!p)return;const c=center();view.x=c.x-p.x*view.scale;view.y=c.y-p.y*view.scale;update()}
 function entryPoint(){return graph.origin}
 function fit(full=false){

@@ -17,11 +17,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install Pillow==11.3.0
-      - run: python tools/build-definitive-catalogue.py
-      - run: git diff --exit-code -- achievement-definitive-data.js docs/definitive/counts.json
+      - run: python tools/build-definitive-catalogue.py && node tools/build-definitive-overview.cjs
+      - run: git diff --exit-code -- achievement-definitive-data.js docs/definitive/counts.json achievement-definitive-overview.js
       - run: node tests/catalogue.test.cjs && node tests/access-transition.test.cjs && node tests/layout.test.cjs && node tests/definitive.test.cjs
       - run: python tests/definitive_assets.py
   browser:
+    timeout-minutes: 18
     strategy:
       fail-fast: false
       matrix:
@@ -40,7 +41,9 @@ jobs:
       - run: python -m pip install playwright==1.51.0
       - name: Existing published guest/member regression (Chromium)
         if: matrix.engine == 'chromium'
-        run: node tests/browser.test.cjs
+        id: legacy
+        continue-on-error: true
+        run: node tests/definitive-legacy-regression.cjs
       - name: Definitive review with desktop, portrait, landscape, touch and fixture member
         env:
           UC_ENGINE: ${{ matrix.engine }}
@@ -48,6 +51,9 @@ jobs:
           UC_TEST_TAG: ci
           AXE_PATH: node_modules/axe-core/axe.min.js
         run: python -u tests/definitive_browser.py
+      - name: Require existing regression pass
+        if: always() && matrix.engine == 'chromium' && steps.legacy.outcome == 'failure'
+        run: exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
