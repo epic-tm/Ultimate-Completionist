@@ -1,0 +1,34 @@
+# Branch and data reconciliation — Stage 0 draft
+
+Exact read-only snapshots, 28 December:
+- Main `d5dffe136099343aa0fa6873b114f5fa9fc2cba4`: current 102 tracked paths, new guest-browsing changes. Canonical published 263-count catalogue and original account/progress/menu functions.
+- Master `b2f4243a12c2942c4d19c2b74e81eff6fdc79039`: 1,097 paths (995 additions, 21 differing common files against current main). Integrated review shell, candidate atlas, Library, Recall, minigames, academics, Today, settings, learning backup and assessment prototypes; 292 review-counted records. Not merged or deployed.
+- Definitive `80ec97054b161fa328adb3fa6fc7580fa7fdb2ce`: 758 paths, 656 added and all 102 main paths byte-identical by Git blob. 536 counted proposals; separate local review atlas and guide, 537 native sprites, no replacement of main entry. Includes selected Master learning/font source, not the integrated platform. Not merged/deployed.
+- A mechanical all-path blob ledger and summary are supplied as audit evidence in the companion package. Comparing Master to Definitive shows 977 Master-only paths absent from Definitive, 638 Definitive-only paths, 22 differing common paths. Many are visual/test artifacts; this is a file inventory, not feature parity. Never blindly merge the branches.
+
+## Reconciliation matrix (proposed)
+| Area | Canonical today | Preserve / review source | Required next decision |
+|---|---|---|---|
+| Main site, public browsing | main index/portal/guest policy | keep latest main; merge selected approved components only | verify deployed SHA and guest/member regression; no design changes until Stage 1 |
+| Achievement IDs, requirements, earned progress | main catalogue-v2.json, legacy mappings, release policy + sync | Master 29 proposals + Definitive 244 additional; retain exact published 263; review candidate ledger and approval conflicts | no auto-award/revoke; owner confirms catalogue version/hidden/final/evidence/difficulty |
+| Library, original content | main handbook and study/store | Master knowledge modules (and same subset copied into Definitive), prior exact content IDs; new candidate guide content separately | one searchable book contract, exact data map, curriculum/media rights and archetypes |
+| Recall and learning | Master review only for new learner system | retain actual FSRS state/cards/logs and backup schemas, do not overwrite or drop media | migration dry-run, version & stable IDs; sync only after security/consent |
+| Games, records | existing main records + Master review local prototypes | retain historic scores/settings/dataset keys, retire playable typing/reflex without data deletion | approved roster, record cap/PB fixes, timezone, evidence status |
+| Dailies, account, profile | main account / Dailies / profile / local stores and existing server schema | preserve progress and customizations; carefully port candidate components, private learning sync/backup work | staging migrations and privacy hotfix review before community release |
+| Assets | main existing assets with provenance gaps; exact approved owner tile in Definitive | licensed fonts, original assets, approved frames; authentic assets only once scope/source verified | public redistribution and permission manifest required before Stage 1 |
+| Production | no changes authorised | independent backup, migration/rollback and verification gates | explicit owner approval for staging and production separately |
+
+## Data and rollback contract (proposed)
+1. Use then-current main as new integration base and freeze a read-only inventory of published IDs, schema/function hashes, versioned static assets and existing records **without copying production member rows into public source**. In an authorised staging environment, export encrypted owner-scoped backup and test restoration.
+2. Keep immutable user UUID and existing progress keyed by achievement/content ID. New catalogue versions store edition ID, counted set and verified label; retain historical earned state and date. Proposed requirement changes get explicit reviewed version or separate new stable ID (never silently reinterpret completion).
+3. Store mapping tables for old→new, unchanged, retired-but-displayed-historically, new candidate, unresolved. Every guide/reference link resolves or is explicitly blocked. Preserve former game record IDs and PBs independently of bounded history; migrate only with versioned semantics, no fabricated verified score. Preserve local learning schedule, log, media and source IDs; text/media sync compatibility separately validated with consent.
+4. Additive migrations first, idempotent and owner-scoped, dry run and inspect counts/hashes, compare snapshots before/after, reject malformed or stale writes and preserve genuine conflicts. Use disposable fixtures and then authorised staging accounts. Negative RLS/ACL/invite tests; no secrets or private content in public bundles/Git history.
+5. Rollback: stop write enable flag on a failing candidate, restore compatible previous interface/schema version and tested backup for the authorised affected records, retain historical audit log. Avoid downgrading record formats by overwriting newer unknown fields. No production rollback or migration until owner approval.
+6. Final release requires combined integration tests against exact combined commit, real desktop/mobile and authenticated staging, independent reviewer and owner sign-off. Earlier branch CI only certifies its own commit.
+
+## Verified baseline issues to carry into dependent stages
+
+- All three canonical v2 catalogues are identical; master 29 and definitive 273 candidate IDs are overlays, not published awards. The private 538-ID ledger includes derived and retired IDs, legacy/archive mappings and 50 recovered named decisions. Definitive guide viewer may render the raw canonical requirement while the atlas displays an overlay clarification: resolve both through one versioned record.
+- Earlier source-based RLS/CAS protection remains valuable. A privileged public-profile function currently has insufficient privacy filtering; isolate a separate narrow staging privacy correction for owner review before new public exposure. Do not copy health/study evidence, raw private records or privileged metadata into public Git.
+- Fix bounded history evicting true personal bests, inconsistent daily timezone/challenge-date validation and academic self-mark evidence being treated as verified retention; preserve existing scores/schedules, mark evidence level honestly and test upgrades against fixtures.
+- Preserve 222 referenced Master learning entries and 936 recall cards by exact ID and content hash, including 178 LC lessons and 356 LC cards. Reconcile text/media storage separately; current local learning storage is not account-scoped. Avoid assuming complete language pathways.

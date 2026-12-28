@@ -1,0 +1,564 @@
+{
+  "edition": "Java 1.20.4",
+  "metadata": "https://piston-meta.mojang.com/v1/packages/34e9df1462c692b9261a767af5d58e76b732808a/1.20.4.json",
+  "metadata_sha1": "34e9df1462c692b9261a767af5d58e76b732808a",
+  "client_sha1": "fd19469fed4a4b4c15b2d5133985f0e3e7816a8a",
+  "client_size": 24445539,
+  "scope": "visual UI PNG allowlist and one authentic non-musical menu click effect; owner asserted broad permission including public project use; no protected music",
+  "assets": {
+    "font/ascii.png": {
+      "sha256": "e8646f1ed1f4bfd597d262cca3d8fac88ceaaa62807bbd5e607b2e3fe41c928a",
+      "dimensions": [
+        128,
+        128
+      ],
+      "source": "assets/minecraft/textures/font/ascii.png"
+    },
+    "gui/options_background.png": {
+      "sha256": "cadc6f57c46029b34eee5e3c1c1aa1aaec11575d1fda00788cdd7aa9071a9ec6",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/gui/options_background.png"
+    },
+    "gui/light_dirt_background.png": {
+      "sha256": "d9ec608c50697e1b77c80c745f99bd85586424770f405578a3c11eb048799b84",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/gui/light_dirt_background.png"
+    },
+    "gui/book.png": {
+      "sha256": "1d4b1788be10f3b02eee0387e7be62cd1e04e08888660c89446ab70bf7934aef",
+      "dimensions": [
+        256,
+        256
+      ],
+      "source": "assets/minecraft/textures/gui/book.png"
+    },
+    "gui/advancements/window.png": {
+      "sha256": "3ebcf086c611f6f67255d72c6d7a7359ff662d49c82e33d5527309f32f83531f",
+      "dimensions": [
+        256,
+        256
+      ],
+      "source": "assets/minecraft/textures/gui/advancements/window.png"
+    },
+    "gui/sprites/advancements/title_box.png": {
+      "sha256": "b355968043d520df662f0a34423207c11b0d2eccd4f6a62dcd0a6056f8f4d4a2",
+      "dimensions": [
+        200,
+        26
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/title_box.png"
+    },
+    "gui/sprites/advancements/box_obtained.png": {
+      "sha256": "b9d8df6fa2c972c526561a2a1e1aa63ac8798e60dbf201cd0e4a3174ffc57782",
+      "dimensions": [
+        200,
+        26
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/box_obtained.png"
+    },
+    "gui/sprites/advancements/box_unobtained.png": {
+      "sha256": "6742d63943d68b2646c61de4e599ecfe57c0d3857ef9cc2d90e5a15f7a54f1c0",
+      "dimensions": [
+        200,
+        26
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/box_unobtained.png"
+    },
+    "gui/sprites/container/slot.png": {
+      "sha256": "623e083f6471d0329a3c5802568f5bb538b3bcca88c0bc24eaae6557da7d5b13",
+      "dimensions": [
+        18,
+        18
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/container/slot.png"
+    },
+    "gui/container/inventory.png": {
+      "sha256": "c2f850076ad7ebd7a1b27d017fe5f66ac388f54de374de988cb79f86b1d59a65",
+      "dimensions": [
+        256,
+        256
+      ],
+      "source": "assets/minecraft/textures/gui/container/inventory.png"
+    },
+    "gui/sprites/icon/accessibility.png": {
+      "sha256": "283e131a45b0358eabfe533abc2d2509a3f986f0b4309fb5506c9237a19e78b5",
+      "dimensions": [
+        15,
+        15
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/icon/accessibility.png"
+    },
+    "gui/sprites/icon/checkmark.png": {
+      "sha256": "072a638d70bb3d7b9d8b82d86b9d76081847838550612da6a4dbaed2a1350643",
+      "dimensions": [
+        9,
+        8
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/icon/checkmark.png"
+    },
+    "block/chiseled_bookshelf_occupied.png": {
+      "sha256": "a20a83a9aa472ca82629d475ec9f58f91006e651d58299bdc4f4503bd146dd54",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/block/chiseled_bookshelf_occupied.png"
+    },
+    "block/chiseled_bookshelf_empty.png": {
+      "sha256": "7f43646c612a44e4a8ab531dceddbb87f97f6771bf5d05c38c9dcf4327ecff61",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/block/chiseled_bookshelf_empty.png"
+    },
+    "block/chiseled_bookshelf_top.png": {
+      "sha256": "06d90ee799e1d1419a7cfc2929864ba1d378538b751676140aa7197980160f8b",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/block/chiseled_bookshelf_top.png"
+    },
+    "block/chiseled_bookshelf_side.png": {
+      "sha256": "a8159af1be95b1918063cda6eab3971cb7d3b93388256447c0b59d5cb658abfa",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/block/chiseled_bookshelf_side.png"
+    },
+    "block/dark_oak_planks.png": {
+      "sha256": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/block/dark_oak_planks.png"
+    },
+    "block/oak_planks.png": {
+      "sha256": "3a33db67a3ba30537d0890a5cb37c8087ca336be89cbb1393a71c23224e361a8",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/block/oak_planks.png"
+    },
+    "block/bookshelf.png": {
+      "sha256": "a1c9dd1cdd60c60dbd285645af578e4e3f473704489ccab6d329071842f70197",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/block/bookshelf.png"
+    },
+    "item/book.png": {
+      "sha256": "e9f710d62e16776df7e5bf05dcaa187d40cc1428f4fd18644e3ff67062f9fff2",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/item/book.png"
+    },
+    "item/written_book.png": {
+      "sha256": "fd6a75bb4c32a9c291cb3a1b72aab5193c0480359723f70115a9c9930c2d0c26",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/item/written_book.png"
+    },
+    "item/writable_book.png": {
+      "sha256": "181b670aafb03287849957ee882863c3924a2aaa826f3f44ab94bea906c54228",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/item/writable_book.png"
+    },
+    "item/enchanted_book.png": {
+      "sha256": "f96da147fcf6f373df00ab5181043ea0c76af4ba7025f43f377f678ac466fb43",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/item/enchanted_book.png"
+    },
+    "item/knowledge_book.png": {
+      "sha256": "c8c0f038320864de7b1921b9fc9d7e768d2371dd622d7fbff1bdeabf54f052c0",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/item/knowledge_book.png"
+    },
+    "item/compass_16.png": {
+      "sha256": "0b14eabd82b84a1273057baac58cff50279329e15260b16b711e5a49ffdc56a4",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/item/compass_16.png"
+    },
+    "item/clock_16.png": {
+      "sha256": "a9965a39623ce92f91c9065e5d9752ca4ce872b3a7feb87afc4ad3b1e7613d08",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/item/clock_16.png"
+    },
+    "item/diamond.png": {
+      "sha256": "b27b081fde6a794dfb52d37f4ab2a86931ce127323f786a27cea41d2dbe913a2",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/item/diamond.png"
+    },
+    "item/paper.png": {
+      "sha256": "8ffee002bbc339552eb4d6be5948eb4eb66d016c19e7bbc55bc1cd4a575cc44a",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/item/paper.png"
+    },
+    "item/map.png": {
+      "sha256": "22e0f1856b995aa6a3f71525bba330ec31e739506d5565f52c05a0c60f93db42",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/item/map.png"
+    },
+    "item/iron_sword.png": {
+      "sha256": "ed1fa2f83955583e70a19791455d13989e8bd93b1d7240e775a57141022bed6b",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/item/iron_sword.png"
+    },
+    "item/totem_of_undying.png": {
+      "sha256": "2ee3ccdd17f0b9acb13bac37b3b9d4db6eac72aa350a2b1ab9cc587e2f02514a",
+      "dimensions": [
+        16,
+        16
+      ],
+      "source": "assets/minecraft/textures/item/totem_of_undying.png"
+    },
+    "gui/sprites/widget/button.png": {
+      "sha256": "0a2e159360200a39e0c7e9c0db0e6aa034ba4e1f8d99698c004084b5ba6e94cb",
+      "dimensions": [
+        200,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/button.png"
+    },
+    "gui/sprites/widget/button_highlighted.png": {
+      "sha256": "1fcd15ad8971b1e846f848b2211d631f51b9b6533d99ca392a5799af7e9854f9",
+      "dimensions": [
+        200,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/button_highlighted.png"
+    },
+    "gui/sprites/widget/button_disabled.png": {
+      "sha256": "4895acd147454771fd6a61ad294dfc12e13ff15d6018da26c9fa0e884fd9c14e",
+      "dimensions": [
+        200,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/button_disabled.png"
+    },
+    "gui/sprites/widget/checkbox.png": {
+      "sha256": "c5e3b1c1df7b8d0f83eb2d138e5929454e03645f928bf35ae892b070a34764da",
+      "dimensions": [
+        20,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/checkbox.png"
+    },
+    "gui/sprites/widget/checkbox_selected.png": {
+      "sha256": "b41fa09a9086848dd2ec891161d4bb9702f123554b66ea953988c0e0952fd4d1",
+      "dimensions": [
+        20,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/checkbox_selected.png"
+    },
+    "gui/sprites/widget/checkbox_highlighted.png": {
+      "sha256": "9347518e236d477e8b54e269f00eba6f41734729e3329afe3097a04d5241c1f2",
+      "dimensions": [
+        20,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/checkbox_highlighted.png"
+    },
+    "gui/sprites/widget/checkbox_selected_highlighted.png": {
+      "sha256": "43a0ced476b334e96734c0063fa129733de71a0c54abb78fae4d9f8943ec1101",
+      "dimensions": [
+        20,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/checkbox_selected_highlighted.png"
+    },
+    "gui/sprites/widget/slider.png": {
+      "sha256": "4895acd147454771fd6a61ad294dfc12e13ff15d6018da26c9fa0e884fd9c14e",
+      "dimensions": [
+        200,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/slider.png"
+    },
+    "gui/sprites/widget/slider_highlighted.png": {
+      "sha256": "406e28df8f21c63364a44d2215f0914bd240854683b06fbf6c53167736bd7c98",
+      "dimensions": [
+        200,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/slider_highlighted.png"
+    },
+    "gui/sprites/widget/slider_handle.png": {
+      "sha256": "9e9f72ccb8eb7886db92ac8e8dab1bf21ef09451bfcbafaf822fe0dafa54719d",
+      "dimensions": [
+        8,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/slider_handle.png"
+    },
+    "gui/sprites/widget/slider_handle_highlighted.png": {
+      "sha256": "2cd50ead04a0bda16b782723ffc1a2469817d556b462107baf19c657e52bd1ca",
+      "dimensions": [
+        8,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/slider_handle_highlighted.png"
+    },
+    "gui/sprites/widget/text_field.png": {
+      "sha256": "612f7835250f9d8477efbe54b9602ad800bbde89e2c983efc3f4bfbb80fb57d0",
+      "dimensions": [
+        200,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/text_field.png"
+    },
+    "gui/sprites/widget/text_field_highlighted.png": {
+      "sha256": "5495b8c462529aea99e953a67916026de845eeb6065cccf2b4a093d10f9151bb",
+      "dimensions": [
+        200,
+        20
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/text_field_highlighted.png"
+    },
+    "gui/sprites/widget/tab.png": {
+      "sha256": "b2976bf1ea37c47571f709d2db15fdf1747a04ea41589124f771379380e639ee",
+      "dimensions": [
+        130,
+        24
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/tab.png"
+    },
+    "gui/sprites/widget/tab_selected.png": {
+      "sha256": "d64378b77b2f168e6d069f14ab1d0440aec45364ffe6faae9cbe1e31a9978e11",
+      "dimensions": [
+        130,
+        24
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/tab_selected.png"
+    },
+    "gui/sprites/widget/tab_highlighted.png": {
+      "sha256": "65e3fbe20eac807854ac39985bc5a974d98901d1dc784d13a014c6faaae5ceca",
+      "dimensions": [
+        130,
+        24
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/tab_highlighted.png"
+    },
+    "gui/sprites/widget/tab_selected_highlighted.png": {
+      "sha256": "01122408f65a68ea3ad9f63f080ff655da7492f80023afae1a38088e2856892a",
+      "dimensions": [
+        130,
+        24
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/tab_selected_highlighted.png"
+    },
+    "gui/sprites/widget/page_forward.png": {
+      "sha256": "696a12013a94687f555f1d07feec6fa77ee32f25a77e36002538aea58f355a7b",
+      "dimensions": [
+        23,
+        13
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/page_forward.png"
+    },
+    "gui/sprites/widget/page_backward.png": {
+      "sha256": "b10e336b0386e1b6943f3c6b6fc514b6f960a3389cc5dc7535217fc6ccabb6c6",
+      "dimensions": [
+        23,
+        13
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/page_backward.png"
+    },
+    "gui/sprites/widget/page_forward_highlighted.png": {
+      "sha256": "2f6564c9ae9562d46449d1207c161d57b4cb55dfdab427bd87b58c5bf6c4c86c",
+      "dimensions": [
+        23,
+        13
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/page_forward_highlighted.png"
+    },
+    "gui/sprites/widget/page_backward_highlighted.png": {
+      "sha256": "837d74730e86c63d0cea138cda4c3665615c08d3ccccae13976179861f129b01",
+      "dimensions": [
+        23,
+        13
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/page_backward_highlighted.png"
+    },
+    "gui/sprites/widget/scroller.png": {
+      "sha256": "f26b07ccfbabad7ee2338914945f8677bc1b256314961753c79eca281df55f5c",
+      "dimensions": [
+        6,
+        32
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/scroller.png"
+    },
+    "gui/sprites/widget/slot_frame.png": {
+      "sha256": "961410a267fd130430cb41c5c164ae05e38a3b1ce68b5e5bd75510cff15e2502",
+      "dimensions": [
+        80,
+        80
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/slot_frame.png"
+    },
+    "gui/sprites/widget/cross_button.png": {
+      "sha256": "16fb982ed77c2958ff4bc1cd803b3529194059f135c241fcedd11fc0937498a2",
+      "dimensions": [
+        14,
+        14
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/cross_button.png"
+    },
+    "gui/sprites/widget/cross_button_highlighted.png": {
+      "sha256": "3aa295d02f175dca6bda8c0f0d10d664da626ee1fb270958fd12bb0f453aaf9b",
+      "dimensions": [
+        14,
+        14
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/widget/cross_button_highlighted.png"
+    },
+    "gui/sprites/advancements/tab_above_left.png": {
+      "sha256": "07d03d9206d5e7c49f19bbbb4a9706ed4efdb4f5d450ec41b77b8499a43d2c4d",
+      "dimensions": [
+        28,
+        32
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/tab_above_left.png"
+    },
+    "gui/sprites/advancements/tab_above_left_selected.png": {
+      "sha256": "a851d757eecf0477da74a41b9aeeacb7bf7eaac1663d8bc4b557ee2a6d98c598",
+      "dimensions": [
+        28,
+        32
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/tab_above_left_selected.png"
+    },
+    "gui/sprites/advancements/tab_above_middle.png": {
+      "sha256": "3c73e7de0b5ee866aa51bc88fbde8d2912196823d1e38ad6c75d4529d72247ff",
+      "dimensions": [
+        28,
+        32
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/tab_above_middle.png"
+    },
+    "gui/sprites/advancements/tab_above_middle_selected.png": {
+      "sha256": "e58898033d6e0f9b13deac81c3f74c112e4efd1eb8c86f5ea87e011d6c79042e",
+      "dimensions": [
+        28,
+        32
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/tab_above_middle_selected.png"
+    },
+    "gui/sprites/advancements/tab_above_right.png": {
+      "sha256": "2c1d20667a30e1ee18e3bf65dc6df0f4b974582f4c9aad126383a837806e60b6",
+      "dimensions": [
+        28,
+        32
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/tab_above_right.png"
+    },
+    "gui/sprites/advancements/tab_above_right_selected.png": {
+      "sha256": "8591013402c6395c91cedf1376ac11f8411cf0e43acf16c8641e3245cc197fe5",
+      "dimensions": [
+        28,
+        32
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/tab_above_right_selected.png"
+    },
+    "gui/sprites/advancements/task_frame_obtained.png": {
+      "sha256": "c4ac927bccfdf91185beec71d6dc5c326beed0fd2adc7cd6aa3c12eba44ff6f2",
+      "dimensions": [
+        26,
+        26
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/task_frame_obtained.png"
+    },
+    "gui/sprites/advancements/task_frame_unobtained.png": {
+      "sha256": "56a500f1f36f4ffef959cf33f1a849bf75052be9bab77ea9a6abbd0bd01e4719",
+      "dimensions": [
+        26,
+        26
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/task_frame_unobtained.png"
+    },
+    "gui/sprites/advancements/goal_frame_obtained.png": {
+      "sha256": "5389c9209dafc7e227ee50111fdb4a20fadb32a1c9bf9f4f99acbb4368adac65",
+      "dimensions": [
+        26,
+        26
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/goal_frame_obtained.png"
+    },
+    "gui/sprites/advancements/goal_frame_unobtained.png": {
+      "sha256": "bb90098fa8f8bf75254ee434c4c6a3beee84a0589164c6493fec02547021737e",
+      "dimensions": [
+        26,
+        26
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/goal_frame_unobtained.png"
+    },
+    "gui/sprites/advancements/challenge_frame_obtained.png": {
+      "sha256": "77443069e9ecf2faa9a245e0a21a2b68c9b14f72111fa7519b733d06d868bad4",
+      "dimensions": [
+        26,
+        26
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/challenge_frame_obtained.png"
+    },
+    "gui/sprites/advancements/challenge_frame_unobtained.png": {
+      "sha256": "afebbac452ee8bddb9d47cd4d0dc220d17cf0177e6f5a41273e28dc54e526d05",
+      "dimensions": [
+        26,
+        26
+      ],
+      "source": "assets/minecraft/textures/gui/sprites/advancements/challenge_frame_unobtained.png"
+    },
+    "font/df-minecraft.ttf": {
+      "sha256": "367e3c2c4d238b5c2cd370d03e24393f494f22cd15fc66d22854a8be1c599072",
+      "source": "derived from font/ascii.png by integral pixel outline conversion; Unicode falls back to system UI"
+    },
+    "sounds/ui-click.ogg": {
+      "sha256": "c8e78aea3a020d743189fd4d5b0636b791b557b608c62f6474d0f16abcfcc0d8",
+      "sha1": "ec4f4d122ab7c5d44e48419de0e3de1b0922514d",
+      "source": "minecraft/sounds/random/click.ogg",
+      "kind": "single non-musical UI effect"
+    }
+  }
+}

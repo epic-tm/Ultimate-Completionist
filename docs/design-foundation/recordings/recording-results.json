@@ -1,0 +1,28 @@
+[
+  {
+    "viewport": "desktop",
+    "recording": "stage1-desktop-walkthrough.mp4",
+    "frames": 80,
+    "fps": 6,
+    "gateway": {
+      "gateway": true,
+      "hidden": false,
+      "preference": false
+    },
+    "js_errors": [],
+    "external_requests": []
+  },
+  {
+    "viewport": "mobile",
+    "recording": "stage1-mobile-walkthrough.mp4",
+    "frames": 80,
+    "fps": 6,
+    "gateway": {
+      "gateway": true,
+      "hidden": false,
+      "preference": false
+    },
+    "js_errors": [],
+    "external_requests": []
+  }
+]

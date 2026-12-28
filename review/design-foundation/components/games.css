@@ -1,0 +1,65 @@
+/* Authentic Java multiplayer menu visual language; scoped to the component. */
+.df-games {
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: max(0px, calc(100dvh - 116px));
+  text-align: center;
+  background: linear-gradient(rgba(0,0,0,.52),rgba(0,0,0,.52)), var(--df-games-dirt) repeat;
+  background-size: auto, 32px 32px;
+  image-rendering: pixelated;
+  padding: clamp(8px,2vw,20px) 0;
+}
+.df-games .df-games-title { font-size: clamp(20px,3vw,26px); text-shadow: 2px 2px #303030; margin: 0 12px 8px; line-height: 1.3; }
+.df-games .df-games-status { color: #c9c9c9; margin: 0 12px 16px; font-size: 13px; font-family: var(--df-reading, sans-serif); }
+.df-games .df-games-view { display:flex; flex-direction:column; align-items:center; flex:1; min-width:0; }
+.df-games .df-games-list {
+  width: min(710px,100%); box-sizing:border-box; padding: 5px 8px; flex:1;
+  background: linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.82)), var(--df-games-dirt) repeat;
+  background-size:auto,32px 32px;
+  border-top: 2px solid #111;
+  border-bottom: 2px solid #111;
+  text-align:left;
+  min-height: 300px;
+}
+.df-games .df-games-row {
+  margin: 0; width: 100%; min-height: 76px; padding: 5px 6px; border: 2px solid transparent;
+  background: none; box-shadow:none; border-radius:0; color:inherit; font:inherit; cursor:pointer;
+  display: flex; align-items:center; gap: 10px; text-align:left; box-sizing:border-box;
+}
+.df-games .df-games-row[aria-pressed=true] { border-color:#fff; background:#000; }
+.df-games .df-games-row:focus-visible { outline:2px solid #fff; outline-offset:1px; border-color:#b5b5b5; }
+.df-games .df-games-row:not([aria-pressed=true]):hover { background:#151515; }
+.df-games .df-games-icon { width:64px; height:64px; flex:none; object-fit:contain; image-rendering:pixelated; }
+.df-games .df-games-info { display:flex; flex:1; min-width:0; flex-direction:column; align-items:flex-start; gap:6px; }
+.df-games .df-games-name { font-size:18px; line-height:1.2; text-shadow:2px 2px #303030; }
+.df-games .df-games-description { color:#bfbfbf; font-family: var(--df-reading, sans-serif); font-size:13px; line-height:1.35; }
+.df-games .df-games-meta { align-self:flex-start; font-family: var(--df-reading, sans-serif); color:#aaa; font-size:12px; margin-top:4px; white-space:nowrap; }
+.df-games .df-games-footer { width: min(710px,100%); padding:12px 12px 0; box-sizing:border-box; margin-top:auto; }
+.df-games .df-games-record { font-family: var(--df-reading,sans-serif); color:#c0c0c0; font-size:13px; margin: 2px 0 12px; }
+.df-games .df-games-actions { display:flex; justify-content:center; gap:8px; width:min(600px,100%); box-sizing:border-box; padding: 0 12px; margin: 0 auto; }
+.df-games .df-game-button { min-height:44px; padding:8px 16px; }
+.df-games .df-games-actions > button { flex:1; max-width:295px; }
+.df-games .df-games-lobby,.df-games .df-games-question { width:min(670px,calc(100% - 24px)); box-sizing:border-box; background:#111; border:2px solid #727272; padding:20px; margin: 0 auto 18px; min-height:270px; }
+.df-games .df-games-lobby-icon { width:64px;height:64px;image-rendering:pixelated; }
+.df-games .df-games-lobby-desc,.df-games .df-games-prompt,.df-games .df-games-hint,.df-games .df-games-review { font-family:var(--df-reading,sans-serif); color:#ddd; line-height:1.6; margin:14px 0; }
+.df-games .df-games-mode { text-align:left; border:2px solid #737373; margin:12px 0 0; padding:12px; background:#212121; }
+.df-games .df-games-pending { border-color:#393939; color:#bbb; }
+.df-games .df-games-mode-title { display:block; margin-bottom:5px; font-size:17px; }
+.df-games .df-games-mode-text { display:block; font-family:var(--df-reading,sans-serif);font-size:13px; line-height:1.45; color:#bdbdbd;}
+.df-games .df-games-counter { text-align:center; font-family:var(--df-reading,sans-serif);color:#bdbdbd;font-size:13px; margin:0 0 18px; }
+.df-games .df-games-question-title { font-size:clamp(20px,4vw,27px); line-height:1.4; margin:12px 0 22px; text-shadow:2px 2px #353535; }
+.df-games .df-games-answer { color:#fee491; font-size:clamp(22px,6vw,32px); line-height:1.4; }
+.df-games .df-games-exit { margin-top: 18px; min-width:min(230px,80%); }
+@media (max-width:560px) {
+  .df-games .df-games-list { min-height:0;padding:4px; }
+  .df-games .df-games-row { min-height:72px;gap:8px;padding:4px; }
+  .df-games .df-games-icon { width:48px;height:48px; }
+  .df-games .df-games-meta { font-size:10px; }
+  .df-games .df-games-name { font-size:16px; }
+  .df-games .df-games-description { font-size:12px; }
+  .df-games .df-games-actions { padding:0 6px;gap:6px; }
+  .df-games .df-game-button { padding:8px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .df-games * { transition:none !important; scroll-behavior:auto !important; } }

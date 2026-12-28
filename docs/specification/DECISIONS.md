@@ -1,0 +1,40 @@
+# Decision register — draft, 28 December 2026
+
+This register records decisions rather than reinterpreting them. The canonical sections contain full requirements. Scope of old decisions is not silently projected onto the new roadmap.
+
+| ID | Status | Decision / source | Release implication |
+|---|---|---|---|
+| D01 | REQUIRED | Roadmap 1: genuine human growth; finite catalogue, lifelong journey, seven domains, simplicity/efficiency/mastery | A04 A22 |
+| D02 | REQUIRED | Roadmap 2: universal, meaningful accomplishments; retain stable published records and dates; prerequisite arrows are navigational unless separately approved | A04 A05 A20 |
+| D03 | OPEN | Exact five-round calibration and canonical approval mapping, final catalogue, hidden/weighting/prerequisite/frame/version/final award logic. The 70/domain floor belonged to the earlier Definitive assignment, not automatic ratification of the 536 proposals. Latest roadmap warns against artificial quotas and reintroducing numerical difficulty. Confirm whether the prior floor is still required for the final catalogue and whether visual task/goal/challenge frames are semantics rather than difficulty. | A04, Stage 3 |
+| D04 | REQUIRED | Global Ranking replaces Tier and must mean real-world standing; no fabricated worldwide rank. Research determines whether defensible aggregate exists. | A06 A15 |
+| D05 | REQUIRED | Library: chiseled-shelf/book experience, searchable catalogue, active bookshelf/resume; original structured learning backbone, meaningful lasting knowledge. | A03 A07 A08 |
+| D06 | REQUIRED | Twelve language pathways (Irish, Filipino, Japanese, Korean, Spanish, French, German, Mandarin Chinese, Russian, Arabic, Italian, ASL); CEFR B2 where appropriate, ASL appropriate video-first practical objectives. Exact course boundaries proposed. | A07 |
+| D07 | REQUIRED | LC 2028: HL Physics/Chemistry/Maths/Business/Music/English and OL Irish; syllabus and SEC source distinctions; valid fresh variants, human rubric limitations. | A11 |
+| D08 | REQUIRED | Low-friction reveal/self-mark for practice; independent challenge/evidence distinct; FSRS underlying schedule, simple Forgot/Remembered default, optional advanced ratings. | A09 A10 |
+| D09 | REQUIRED | Keep/redesign World Explorer, Memory Arena, Maths Rush, Ear Lab. Remove internal Type Battle/Reflex Lab from playable roster while preserving records/evidence links. Reconsider Knowledge/Strategy; exact list and additional game proposals OPEN. No fake player counts or unverified remote duels. | A12 A13 A19 |
+| D10 | REQUIRED | Dailies: time-aware flexible morning/day/night, separate streaks, configurable routines, no school attendance checkbox; no guilt/forced time blocks, resume linked books, preserve history. Exact defaults/rest policy OPEN. | A03 A14 |
+| D11 | REQUIRED | Profile: Namecard = banner, Status = personal message, circular avatar, shareable chosen trophies/records, true stats and current streak only, heatmap below mastery radar; Global Ranking unavailable until evidence. Theme accent site-wide; no cosmetic ranking. Exact public fields/cosmetic unlocks OPEN. | A15 A16 |
+| D12 | REQUIRED | Invite-only membership and public educational access; server-enforced roles, private evidence/learning data; stable member ID, mutable unique username, backup/versioned migration. Architecture and provider/cost OPEN. | A17 A18 A20 |
+| D13 | REQUIRED + OWNER CONFIRMED FOR STAGE 1 | Authentic Java 1.20.4 UI; owner states broad Minecraft asset permission in response to public-site/GitHub use question and supplied exact stone. Official source SHA verified; no confidential agreement independently reviewed. Third-party cosmetics and non-Minecraft properties remain OPEN. No protected music. | A01 A21 |
+| D14 | REQUIRED | Stage-by-stage approval; no rebuild, uncontrolled migration, merging or publication. Stage 0 read-only baseline; Stage 1 components before mass rollout. | A23 |
+| D15 | DEFERRED | Future arcade/crossover/random collectibles and remote multiplayer beyond verified safe scope. No pay-to-win, paid pulls, addictive pressure or copyrighted asset assumptions. | A19 A22 |
+
+## Owner decisions to queue (not all needed now)
+**Stage 1 gate:** owner authorised roadmap work on isolated review branches and approved visual direction; inspect actual interactive reference proof before page rollout. These are separate from production implementation release approval. Third-party asset scope and any unverified substitutes remain open.
+
+**Before Stage 3:** catalogue ratification, conflicts in the five-round wording, 70/domain floor and frame semantics; versioned final title, hidden counting, award/evidence policy, completion denominator and historical title preservation.
+
+**At their dependent stages:** privacy/security architecture and staging account rules; exact books/vertical slices, assessments; final game roster and ranking methodology; Dailies defaults/cosmetics/public fields; release scope and any costs. Ask for decisions when needed, not all at once.
+
+## Stage 0 reconciliation evidence (not new approvals)
+
+Recovered 50 named calibration replies (44 accepted including five modifications, six rejected); the original interactive card text was not retained in accessible history. Do not invent exact thresholds. Explicit modifications: ten distinct card sleights (not flourishes); chess GM with meaningful milestones; functioning robot with guidance/kits allowed; complete original animated short in any medium rather than a brief shot; ten kendama tricks individually demonstrated. Review conflicting newer rejection of camping and full driving licence against retained published IDs; preserve all historical earned records. A later animation approval supersedes the earlier rejection, not the need to review the exact criteria. See the private catalogue crosswalk; these are not automatic amendments to live requirements.
+
+## 28 December 21:35–21:39 — profile and reference refinement (owner direction)
+Epic supplied the existing mobile profile header as the visual reference: preserve Twitter-like banner/namecard, overlapping circular avatar and decoration, flag/region, verified identity, member ID, title and Discord-style status bubble. Extend below it with richly formatted About Me (including images and existing custom emoji), seven-domain clickable radar with percentages inside, private activity heatmap below mastery, selected trophy showcase and comparable personal records. Global Rank unavailable pending evidence, Current Streak only; preserve existing profile/account records. Desktop mastery at right, mobile a clean stacked scroll. Current main d5dffe136099343aa0fa6873b114f5fa9fc2cba4 already has this header, formatted bio, status, region, banner, decoration search and pager; preserve and improve, not rebuild.
+Owner requests full gallery of Discord decorations. Source currently lists 637; main has 82 unique names (83 entries including a duplicate). Source terms prohibit public copying/display; no public asset licence established, so no mass ingest/hotlink expansion. Preserve legacy choices and plan permission-cleared searchable paginated stable-ID picker; confirm permission, source and reduced-motion behavior before expansion.
+The newly delivered mockups are visual proposals with sample values, not approval of statistics, account changes or implementation.
+
+## Stage 1 authorisation — 28 December 21:59 UTC
+Epic accepted the latest near-full-width profile direction and requested work on the whole roadmap, refining it together. Explicit follow-up: be as Minecraft Java accurate as possible. Bio must not overwhelm the page: compact bounded preview with safe expand/collapse, full long content available independently; no truncation of stored data. Stage 1 interactive authentic design foundation is now authorised on an isolated review branch. Subsequent implementation/release gates remain in force. No merge or production data access/change is authorised by this decision. The sketch is a visual direction, not a fully validated UI.

@@ -1,0 +1,497 @@
+{
+  "domain-icons/arts.png": {
+    "sha256": "86a8bb2ea36318baef5dca6328cde17bb685d511b6e25e86e5da94184ad4d620",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/astronomy.png": {
+    "sha256": "fd7bd674822dbb311e28ed4ab1fa5645c8cbda361211f7898a5a06ce29628b7a",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/biology.png": {
+    "sha256": "7d84bc3b1883a596a3c5f72aeefe99a85eb696f7c6d5cdd944eb12fc512d8292",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/chemistry.png": {
+    "sha256": "480f80a34acc99e588116eb6e60d115073f289db6cff49b3ad19ba21b5c36aa7",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/communication.png": {
+    "sha256": "24f1451175d6400963b6bde393577cda332b47ec879f9c33b3a69ecfebbb3579",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/computing.png": {
+    "sha256": "d8f3585f746073a9cc331f349f493c50d89ae6778f2e6c7622e735463f9e8840",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/convergence.png": {
+    "sha256": "ae7b83a0ab48de7f766f51c7d5017b8b1edf0359459dcd5e4a1eb5f2873a7e30",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/creative.png": {
+    "sha256": "6fc7a35933fef50fbee7e5541acc1fd2df92ecdab54ba6f624351cff620c56b2",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/economics.png": {
+    "sha256": "772b82e699c59bc8d7d270f6bd1f8574841cb5fd90f323c0ebb31c942c7e1513",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/engineering.png": {
+    "sha256": "93304a014e210e5df2ddf53e11e1b63dcf68e6d24f12bc1247c028f5f039b11c",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/geography.png": {
+    "sha256": "18d128867deee23d4401793759f55e186748c7df967ef407c84d5d69616111ce",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/history.png": {
+    "sha256": "9f402f0a6e8a8eeda5e3a5aac26087a76a1ab6d33393ea1e6e7b048a241793f8",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/intellectual.png": {
+    "sha256": "c077a4d79dc232d548ab28da6a6a09e862d09f14dc7341eb76036292679d6c55",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/languages.png": {
+    "sha256": "098d083c2ec4a85f101532bb50d85e8c7b32147274529758f1636d1b0525eed1",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/math.png": {
+    "sha256": "545d6c5dfe5d646dca121db558582afa6b2ec8ddd5713a1c84176a96750c11cf",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/mental.png": {
+    "sha256": "c5a3861311cb515fa78870d1fe746a4d4f50d8609abf972b7311d3cda59bf61c",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/music.png": {
+    "sha256": "f1a0c333379d22d86a28b8f9d60a42e612e2ec3afa31f175674dd16a7b824184",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/philosophy.png": {
+    "sha256": "dc644d95920726acd359fc6731e8fc8ff2de0841d3458f89a1e51b96c8b4fbbc",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/physical.png": {
+    "sha256": "6570876495182598dc0a4c47b848f755bdf175d303dbdd031e4bd54ccf65eae2",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/physics.png": {
+    "sha256": "e53c0cc9b536ac69340c9b2b567eb8e73e893f6ddea8788cbcfefee5e2485dee",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/practical.png": {
+    "sha256": "282bfa40e4011f844a05c98f536faf73a15fae2b59fb0496684c2b43f790c775",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/psychology.png": {
+    "sha256": "f4607b451f42b4574cbd7c45479b98e22c1f3f988a4fe9dc7834d6431d66b778",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "domain-icons/technical.png": {
+    "sha256": "4c3571bb4e39fd6c87270a2c01de4bbd801219bc301f3530b429d4630252726c",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "epic-stone.jpg": {
+    "sha256": "66ba9284384aaa0a88b761443d01fcc40a2c72374ca47d4cce20b6d4888251d9",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "Epic-created exact supplied JPEG"
+  },
+  "frames/challenge-earned.png": {
+    "sha256": "fd1d7c1e4b3ffac3b1a5f1f6c76a2b512194cf2eb7137fb10a9a9a2ce496b233",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "frames/challenge.png": {
+    "sha256": "6c1c9fe6ce9d72030508528640aa794496dd23777338cc80b37b08995295527d",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "frames/standard-earned.png": {
+    "sha256": "22572187b370226ff2ab8ece26d024d88046f226721ca08794b25095c69c5e70",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "frames/standard.png": {
+    "sha256": "457ff80d6131aeb2d70b6f0652cb2cfe560f57e28040a20597f63903f98d5dec",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "games/ear.png": {
+    "sha256": "8a231cd397fb6b9def4b57d42d0c9b04b0bc404f08c335fedaf734804e414bde",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "games/knowledge.png": {
+    "sha256": "9e058d1ec43267d4196ad540a262d9316815fe34bfefb6f0b134a8efeb3d6708",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "games/maths.png": {
+    "sha256": "47028e70e6a6af77a7272fcb6f7e2c26d5735f87e4980020da0b191d286fef07",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "games/memory.png": {
+    "sha256": "285fa2e33c8e356d4f04b3af5833792d474aa20e9abd54f34101617fd4edfec6",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "games/reflex.png": {
+    "sha256": "14b25c32f0d595c3a24aad1870b8bca541d5ddefe0be7c2c6fe96b18887f6755",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "games/strategy.png": {
+    "sha256": "de548dd0fd91f3abd6f78163e803eb302d736e2e8412d9ec596fb65a91a01210",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "games/typing.png": {
+    "sha256": "9800ed0d1b1803fb1bbbcea85bcf9fa71d7f45f95ffa81a548be25047e526e49",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "games/world.png": {
+    "sha256": "0bcb24024fc99d502c5c38cdea919cc6e08bb2e262edc6d19775abe11b6d236f",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/arts.png": {
+    "sha256": "86a8bb2ea36318baef5dca6328cde17bb685d511b6e25e86e5da94184ad4d620",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/astronomy.png": {
+    "sha256": "fd7bd674822dbb311e28ed4ab1fa5645c8cbda361211f7898a5a06ce29628b7a",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/biology.png": {
+    "sha256": "7d84bc3b1883a596a3c5f72aeefe99a85eb696f7c6d5cdd944eb12fc512d8292",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/chemistry.png": {
+    "sha256": "480f80a34acc99e588116eb6e60d115073f289db6cff49b3ad19ba21b5c36aa7",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/communication.png": {
+    "sha256": "24f1451175d6400963b6bde393577cda332b47ec879f9c33b3a69ecfebbb3579",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/computing.png": {
+    "sha256": "d8f3585f746073a9cc331f349f493c50d89ae6778f2e6c7622e735463f9e8840",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/convergence.png": {
+    "sha256": "ae7b83a0ab48de7f766f51c7d5017b8b1edf0359459dcd5e4a1eb5f2873a7e30",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/creative.png": {
+    "sha256": "6fc7a35933fef50fbee7e5541acc1fd2df92ecdab54ba6f624351cff620c56b2",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/economics.png": {
+    "sha256": "772b82e699c59bc8d7d270f6bd1f8574841cb5fd90f323c0ebb31c942c7e1513",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/engineering.png": {
+    "sha256": "93304a014e210e5df2ddf53e11e1b63dcf68e6d24f12bc1247c028f5f039b11c",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/geography.png": {
+    "sha256": "18d128867deee23d4401793759f55e186748c7df967ef407c84d5d69616111ce",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/history.png": {
+    "sha256": "9f402f0a6e8a8eeda5e3a5aac26087a76a1ab6d33393ea1e6e7b048a241793f8",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/intellectual.png": {
+    "sha256": "c077a4d79dc232d548ab28da6a6a09e862d09f14dc7341eb76036292679d6c55",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/languages.png": {
+    "sha256": "098d083c2ec4a85f101532bb50d85e8c7b32147274529758f1636d1b0525eed1",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/math.png": {
+    "sha256": "545d6c5dfe5d646dca121db558582afa6b2ec8ddd5713a1c84176a96750c11cf",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/mental.png": {
+    "sha256": "c5a3861311cb515fa78870d1fe746a4d4f50d8609abf972b7311d3cda59bf61c",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/music.png": {
+    "sha256": "f1a0c333379d22d86a28b8f9d60a42e612e2ec3afa31f175674dd16a7b824184",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/philosophy.png": {
+    "sha256": "dc644d95920726acd359fc6731e8fc8ff2de0841d3458f89a1e51b96c8b4fbbc",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/physical.png": {
+    "sha256": "6570876495182598dc0a4c47b848f755bdf175d303dbdd031e4bd54ccf65eae2",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/physics.png": {
+    "sha256": "e53c0cc9b536ac69340c9b2b567eb8e73e893f6ddea8788cbcfefee5e2485dee",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/practical.png": {
+    "sha256": "282bfa40e4011f844a05c98f536faf73a15fae2b59fb0496684c2b43f790c775",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/psychology.png": {
+    "sha256": "f4607b451f42b4574cbd7c45479b98e22c1f3f988a4fe9dc7834d6431d66b778",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "icons/technical.png": {
+    "sha256": "4c3571bb4e39fd6c87270a2c01de4bbd801219bc301f3530b429d4630252726c",
+    "source": "Master branch b2f4243a12c2942c4d19c2b74e81eff6fdc79039",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/c-live.png": {
+    "sha256": "a5d69377c3c93e6389d2bbffbf717a063632a809d82827ad041402d32e3f1156",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/c-perform.png": {
+    "sha256": "864707cd3751d53b144f3076469e78f4b79243aec5200b8723fd53b7c0de6743",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/c-piano.png": {
+    "sha256": "30c28ebc7b46111b43fc4e467f005b5161ea8d4e3b83f9d25a09ef13c968a576",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/i-capitals.png": {
+    "sha256": "9d9dc9534571ca007f4172300a76cc9e92f566818af370eaf678a4c2311e1d6b",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/i-chess1000.png": {
+    "sha256": "44dc45f991ec8e0358c3c35395908e7b3231b503b1aa6741897d09b318ef0658",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/i-countries.png": {
+    "sha256": "855af372a0320802d3b72b6b83a7c075cfd5c126b601d427b432b877330e3a17",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/i-flags.png": {
+    "sha256": "d5cfe928e6a65890430a88f1ddffc63d07a0ed5cdbe0916926027ee1f5fd1d28",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/i-geography.png": {
+    "sha256": "878ff5fd8fb996a9d61180694f0614bceefab26a2aa9918cc03514a1dceaf702",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/k-a2.png": {
+    "sha256": "892e6b1013f7f83533ab8f5a34af259811fc0de780323619ccbf90f1be5203c0",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/k-b1.png": {
+    "sha256": "09749b83575663f15a79f2c959fa8cb5919488610f8765b890181d0484501d0d",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/k-b2.png": {
+    "sha256": "d3e073c3d590b88f43e799b5df709417cc2b39c2f3dc153458c2f0d998b10ce4",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/m-pi100.png": {
+    "sha256": "9e1864e5252001d00e0107665e07cbe81102e8b0f35a12ea719b98df853f1436",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/m-pi1000.png": {
+    "sha256": "b66ea0f66e668ab98fc65c09cc1db948e4ef5bec03c95a90cbf82cfeb1be0ac5",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/m-pi500.png": {
+    "sha256": "4a6f59d0be70e5cda126357368d711b1212dbf20bf22cca8f8507996783eaef8",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-cycle100.png": {
+    "sha256": "a0dcf1d820818a770fa4223d4d2c73850582628708117f50a9d31643e3219aa7",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-cycle50.png": {
+    "sha256": "d79b6f6d92d5caac5c1d4ad1c99bf6dae692889e987b48a6ac49ecdc8e40da59",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-handstand.png": {
+    "sha256": "b0c1df22a73102f93d1b825641fbec8a8f0016317e42b1a3a5784e7b70ffe24b",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-marathon.png": {
+    "sha256": "58612359ac74ec2b9fea61741ffd971313f06bd5890f715fee9f222a59834bb8",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-marathon3.png": {
+    "sha256": "4c888709f28ea04fae2e083614de9b4ddbc31d72642c813502a4850aca2fb13a",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-push10.png": {
+    "sha256": "b810ce85ef9abf9b01c84dc54fe540a906ea7a6fc466be6389ba830e6513624d",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-push50.png": {
+    "sha256": "f8cdc312bcab3183c787df01ecd873e4779d26ae5d2bf80a1a3f72b0bec9024b",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-run1.png": {
+    "sha256": "b23a62aedc6a40c8e243d32d9ef1db24ab3f74853b77e0ebc1874672c5e480e2",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-run10.png": {
+    "sha256": "c9be7930dfe8c82b4c36efd6c19410f1ce8948583003f232448e0bee9b5cf175",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-run5.png": {
+    "sha256": "b0a581a16f6ca03a70c976f23b46132129916dee9a1f2687b12c89b1f57de447",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-sub17.png": {
+    "sha256": "80dedd2cf67f01e5b0aa25ff747c2b6fab6986d4f629777d9ef666a342167baf",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-sub20.png": {
+    "sha256": "f8e16ac3489133c40d753f70ecc5d39d62aeb4938a4ae629c496786089543dfc",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-sub30.png": {
+    "sha256": "1807dd624d998fbba46a1dc4512087018735b866bc559e5a1becc1ef36d552c1",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-swim1.png": {
+    "sha256": "accc48af4bcfdb41608be8c70e05d131c777a8cee49e3a23d5fc7a2baeae3d41",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/p-swim100.png": {
+    "sha256": "41dd61cc0a3fa1b71f1dac74043f2c98f8345fd9201a674e124a52132d37bfdc",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/r-cuisine.png": {
+    "sha256": "9659f3d33104ed0b04f26335497986d483fc526270e68c16a0c28d2d2de1f49a",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/r-knots.png": {
+    "sha256": "47eb64585c3aa4ec3f08b2efae965d749c81c2c2dbdf0fb377c5032606e496e2",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/r-meal.png": {
+    "sha256": "66108ca7d80c0f930145aa2fc541b5ee5ccd70dbf84b946a3873533e6d6cbea1",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/r-threecourse.png": {
+    "sha256": "1908c655ec35763f164d31158c01982e93014a93164f9d463767a93b63467cc3",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/t-app.png": {
+    "sha256": "1316c623d791c9d701973bd5309a74151bf13d7c31c1b8f3a42eddc9458557f6",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/t-program.png": {
+    "sha256": "fa6e0222421803ebaa5c26ee0381adad48994945e1e85a7d41d9f712f8970795",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/t-terminal.png": {
+    "sha256": "6f46b3c2b72c6bded298a93197b73705c9e4095cf328d60bd083692a4f4abd03",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/t-web.png": {
+    "sha256": "0779e10c1f705e99920d632775057ab4636b3a97d3dc12b44dac5d5b3cccd6ba",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/x-final.png": {
+    "sha256": "6fcff13c08a1592641e16694ecdf922ed5d31dba969bd2453f049b5c02d6e1ae",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/x-game.png": {
+    "sha256": "fafd26007a93fde61d782c7166beffc22044a7e03cc70d00fb221263fa42694b",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  },
+  "sprites/x-service.png": {
+    "sha256": "557ef81f06085c066069e30dc21e51eb257f1ad7f1f743c6bcf6468e3d30a2e5",
+    "source": "Definitive branch 80ec97054b161fa328adb3fa6fc7580fa7fdb2ce",
+    "status": "existing original / previously supplied project asset; preserve original bytes"
+  }
+}

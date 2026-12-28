@@ -1,0 +1,246 @@
+{
+  "screenshots": [
+    "menu-desktop.png",
+    "advancements-desktop.png",
+    "library-desktop.png",
+    "library-desktop-full.png",
+    "games-desktop.png",
+    "dailies-desktop.png",
+    "dailies-desktop-full.png",
+    "profile-desktop.png",
+    "profile-desktop-full.png",
+    "settings-desktop.png",
+    "states-desktop.png",
+    "admin-desktop.png",
+    "about-desktop.png",
+    "toast-desktop.png",
+    "overview-desktop.png",
+    "book-reader-desktop.png",
+    "recall-answer-desktop.png",
+    "games-result-desktop.png",
+    "hall-of-fame-desktop.png",
+    "menu-portrait.png",
+    "advancements-portrait.png",
+    "library-portrait.png",
+    "library-portrait-full.png",
+    "games-portrait.png",
+    "dailies-portrait.png",
+    "dailies-portrait-full.png",
+    "profile-portrait.png",
+    "profile-portrait-full.png",
+    "settings-portrait.png",
+    "states-portrait.png",
+    "admin-portrait.png",
+    "about-portrait.png",
+    "toast-portrait.png",
+    "overview-portrait.png",
+    "book-reader-portrait.png",
+    "recall-answer-portrait.png",
+    "games-result-portrait.png",
+    "hall-of-fame-portrait.png",
+    "menu-landscape.png",
+    "advancements-landscape.png",
+    "library-landscape.png",
+    "games-landscape.png",
+    "dailies-landscape.png",
+    "profile-landscape.png",
+    "settings-landscape.png",
+    "toast-landscape.png",
+    "overview-landscape.png",
+    "book-reader-landscape.png",
+    "recall-answer-landscape.png",
+    "games-result-landscape.png",
+    "hall-of-fame-landscape.png",
+    "menu-narrow.png",
+    "advancements-narrow.png",
+    "library-narrow.png",
+    "games-narrow.png",
+    "dailies-narrow.png",
+    "profile-narrow.png",
+    "settings-narrow.png",
+    "toast-narrow.png",
+    "overview-narrow.png",
+    "book-reader-narrow.png",
+    "recall-answer-narrow.png",
+    "games-result-narrow.png",
+    "hall-of-fame-narrow.png"
+  ],
+  "metrics": [
+    {
+      "viewport": "desktop",
+      "view": "menu",
+      "ready_ms": 357
+    },
+    {
+      "viewport": "desktop",
+      "view": "advancements",
+      "ready_ms": 423
+    },
+    {
+      "viewport": "desktop",
+      "view": "library",
+      "ready_ms": 426
+    },
+    {
+      "viewport": "desktop",
+      "view": "games",
+      "ready_ms": 360
+    },
+    {
+      "viewport": "desktop",
+      "view": "dailies",
+      "ready_ms": 434
+    },
+    {
+      "viewport": "desktop",
+      "view": "profile",
+      "ready_ms": 527
+    },
+    {
+      "viewport": "desktop",
+      "view": "settings",
+      "ready_ms": 412
+    },
+    {
+      "viewport": "desktop",
+      "view": "states",
+      "ready_ms": 255
+    },
+    {
+      "viewport": "desktop",
+      "view": "admin",
+      "ready_ms": 312
+    },
+    {
+      "viewport": "desktop",
+      "view": "about",
+      "ready_ms": 331
+    },
+    {
+      "viewport": "portrait",
+      "view": "menu",
+      "ready_ms": 249
+    },
+    {
+      "viewport": "portrait",
+      "view": "advancements",
+      "ready_ms": 373
+    },
+    {
+      "viewport": "portrait",
+      "view": "library",
+      "ready_ms": 279
+    },
+    {
+      "viewport": "portrait",
+      "view": "games",
+      "ready_ms": 238
+    },
+    {
+      "viewport": "portrait",
+      "view": "dailies",
+      "ready_ms": 275
+    },
+    {
+      "viewport": "portrait",
+      "view": "profile",
+      "ready_ms": 330
+    },
+    {
+      "viewport": "portrait",
+      "view": "settings",
+      "ready_ms": 342
+    },
+    {
+      "viewport": "portrait",
+      "view": "states",
+      "ready_ms": 337
+    },
+    {
+      "viewport": "portrait",
+      "view": "admin",
+      "ready_ms": 327
+    },
+    {
+      "viewport": "portrait",
+      "view": "about",
+      "ready_ms": 303
+    },
+    {
+      "viewport": "landscape",
+      "view": "menu",
+      "ready_ms": 290
+    },
+    {
+      "viewport": "landscape",
+      "view": "advancements",
+      "ready_ms": 302
+    },
+    {
+      "viewport": "landscape",
+      "view": "library",
+      "ready_ms": 276
+    },
+    {
+      "viewport": "landscape",
+      "view": "games",
+      "ready_ms": 339
+    },
+    {
+      "viewport": "landscape",
+      "view": "dailies",
+      "ready_ms": 359
+    },
+    {
+      "viewport": "landscape",
+      "view": "profile",
+      "ready_ms": 394
+    },
+    {
+      "viewport": "landscape",
+      "view": "settings",
+      "ready_ms": 387
+    },
+    {
+      "viewport": "narrow",
+      "view": "menu",
+      "ready_ms": 280
+    },
+    {
+      "viewport": "narrow",
+      "view": "advancements",
+      "ready_ms": 402
+    },
+    {
+      "viewport": "narrow",
+      "view": "library",
+      "ready_ms": 341
+    },
+    {
+      "viewport": "narrow",
+      "view": "games",
+      "ready_ms": 298
+    },
+    {
+      "viewport": "narrow",
+      "view": "dailies",
+      "ready_ms": 316
+    },
+    {
+      "viewport": "narrow",
+      "view": "profile",
+      "ready_ms": 373
+    },
+    {
+      "viewport": "narrow",
+      "view": "settings",
+      "ready_ms": 273
+    }
+  ],
+  "javascript_errors": [],
+  "blocked_external_requests": [],
+  "http_errors": [],
+  "findings": [],
+  "axe_executed": true,
+  "browser": "chromium"
+}
