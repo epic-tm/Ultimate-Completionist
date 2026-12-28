@@ -1,0 +1,948 @@
+{
+  "schemaVersion": "1-review-only",
+  "baseCommit": "b9cae9c9c88f7ec8920fec2c7a9db77576376b9b",
+  "created": "2026-12-28",
+  "status": "proposal-only-not-imported",
+  "publishedCount": 263,
+  "currentReviewCount": 292,
+  "recordsReviewed": 292,
+  "publicCountedRecordsReviewed": 283,
+  "concealedCountedRecordsReviewed": 9,
+  "assessmentProtocolsAtAudit": 67,
+  "domainAudit": {
+    "physical": {
+      "count": 75,
+      "concealedCount": 2,
+      "reviewedPublicIds": [
+        "p-run1",
+        "p-run5",
+        "p-run10",
+        "p-half",
+        "p-marathon",
+        "p-ultra",
+        "p-sub30",
+        "p-sub20",
+        "p-sub17",
+        "p-marathon3",
+        "p-swim1",
+        "p-strokes",
+        "p-ocean",
+        "p-cycle100",
+        "p-everest",
+        "p-triathlon",
+        "p-iron",
+        "p-push10",
+        "p-push50",
+        "p-push100",
+        "p-pull1",
+        "p-pull10",
+        "p-pull20",
+        "p-onepull",
+        "p-muscle1",
+        "p-muscle5",
+        "p-lsit",
+        "p-handstand",
+        "p-hspu",
+        "p-planche",
+        "p-flag",
+        "p-onepush",
+        "p-pistol",
+        "p-deadhang",
+        "p-splits",
+        "p-dance",
+        "p-gym",
+        "p-balance",
+        "p-blackbelt",
+        "p-cube",
+        "p-cube30",
+        "p-cube10",
+        "p-cubebld",
+        "p-juggle3",
+        "p-juggle5",
+        "p-card",
+        "p-pen",
+        "p-ambidex",
+        "p-type",
+        "p-darts",
+        "p-reflex",
+        "p-climb",
+        "p-summit",
+        "p-sky",
+        "p-swim100",
+        "p-swim-open3",
+        "p-cycle50",
+        "p-cycle200",
+        "p-sprinttri",
+        "p-halftri",
+        "p-frontlever",
+        "p-bridge",
+        "p-dance1",
+        "p-martial-grade",
+        "p-climb-v2",
+        "p-summit1000",
+        "p-cube-oh",
+        "p-pen-combo",
+        "p-cube20",
+        "p-row2k",
+        "p-row10k",
+        "p-rowhalf",
+        "p-medley400"
+      ],
+      "publicCapabilityFamilies": [
+        "Adventure",
+        "Combat",
+        "Dexterity & Precision",
+        "Endurance",
+        "Mobility",
+        "Movement",
+        "Reflexes",
+        "Strength"
+      ]
+    },
+    "mental": {
+      "count": 25,
+      "concealedCount": 1,
+      "reviewedPublicIds": [
+        "m-pi100",
+        "m-pi1000",
+        "m-deck",
+        "m-deck120",
+        "m-deck60",
+        "m-words",
+        "m-digits",
+        "m-binary",
+        "m-calendar",
+        "m-arithmetic",
+        "m-bigmath",
+        "m-spatial",
+        "m-pi500",
+        "m-deck300",
+        "m-names",
+        "m-delayed",
+        "m-calendar10",
+        "m-estimate",
+        "m-spatial-build",
+        "m-digits60",
+        "m-spoken30",
+        "m-spoken60",
+        "m-pattern",
+        "m-signedsum"
+      ],
+      "publicCapabilityFamilies": [
+        "Memory",
+        "Mental Calculation",
+        "Visualisation"
+      ]
+    },
+    "intellectual": {
+      "count": 45,
+      "concealedCount": 2,
+      "reviewedPublicIds": [
+        "i-countries",
+        "i-flags",
+        "i-capitals",
+        "i-subdivisions",
+        "i-geography",
+        "i-periodic",
+        "i-physics",
+        "i-science",
+        "i-math",
+        "i-calculus",
+        "i-proof",
+        "i-olympiad",
+        "i-history",
+        "i-literacy",
+        "i-philosophy",
+        "i-economics",
+        "i-chess1000",
+        "i-chess1500",
+        "i-otb",
+        "i-fide2000",
+        "i-gm",
+        "i-logic",
+        "i-astronomy",
+        "i-biology",
+        "i-map50",
+        "i-flags50",
+        "i-capitals50",
+        "i-chemistry",
+        "i-data",
+        "i-proof-found",
+        "i-linguistic",
+        "i-iol",
+        "i-media",
+        "i-map-inference",
+        "i-fide1600",
+        "i-chess1800",
+        "i-scrabble",
+        "i-scrabble-expert",
+        "i-celestial",
+        "i-watersheds",
+        "i-titration",
+        "i-optics",
+        "i-probability"
+      ],
+      "publicCapabilityFamilies": [
+        "Geography",
+        "Humanities",
+        "Mathematics",
+        "Science",
+        "Strategy"
+      ]
+    },
+    "creative": {
+      "count": 38,
+      "concealedCount": 1,
+      "reviewedPublicIds": [
+        "c-art",
+        "c-portrait",
+        "c-character",
+        "c-illustration",
+        "c-piano",
+        "c-perform",
+        "c-multi",
+        "c-sing",
+        "c-live",
+        "c-song",
+        "c-album",
+        "c-voices",
+        "c-acting",
+        "c-writing",
+        "c-novel",
+        "c-photo",
+        "c-design",
+        "c-craft",
+        "c-paint",
+        "c-sculpt",
+        "c-exhibit",
+        "c-sightread",
+        "c-listen",
+        "c-ensemble",
+        "c-grade8",
+        "c-diploma",
+        "c-edit",
+        "c-film",
+        "c-sound",
+        "c-poem",
+        "c-script",
+        "c-interface",
+        "c-voice1",
+        "c-print",
+        "c-comic",
+        "c-editorial",
+        "c-arrange"
+      ],
+      "publicCapabilityFamilies": [
+        "Design",
+        "Music",
+        "Performance",
+        "Photography & Film",
+        "Visual Art",
+        "Writing"
+      ]
+    },
+    "technical": {
+      "count": 33,
+      "concealedCount": 0,
+      "reviewedPublicIds": [
+        "t-program",
+        "t-web",
+        "t-languages",
+        "t-app",
+        "t-open",
+        "t-systems",
+        "t-pc",
+        "t-repair",
+        "t-circuit",
+        "t-embedded",
+        "t-pcb",
+        "t-cad",
+        "t-mechanism",
+        "t-robot",
+        "t-data",
+        "t-model",
+        "t-security",
+        "t-automate",
+        "t-api",
+        "t-database",
+        "t-accessible",
+        "t-recovery",
+        "t-release",
+        "t-library",
+        "t-sim",
+        "t-solder",
+        "t-fabricate",
+        "t-benchmark",
+        "t-maintainer",
+        "t-version",
+        "t-test",
+        "t-gis",
+        "t-spreadsheet"
+      ],
+      "publicCapabilityFamilies": [
+        "Computing",
+        "Data & Analysis",
+        "Electronics",
+        "Engineering",
+        "Programming"
+      ]
+    },
+    "practical": {
+      "count": 34,
+      "concealedCount": 1,
+      "reviewedPublicIds": [
+        "r-meal",
+        "r-threecourse",
+        "r-baking",
+        "r-cuisine",
+        "r-knots",
+        "r-navigation",
+        "r-camp",
+        "r-sew",
+        "r-diy",
+        "r-build",
+        "r-grow",
+        "r-drive",
+        "r-bike",
+        "r-firstaid",
+        "r-water",
+        "r-budget",
+        "r-admin",
+        "r-safefood",
+        "r-banquet",
+        "r-compass",
+        "r-orienteer",
+        "r-tools",
+        "r-garment",
+        "r-preserve",
+        "r-gardenplan",
+        "r-cpr",
+        "r-prepared",
+        "r-transit",
+        "r-household",
+        "r-carcare",
+        "r-waterstop",
+        "r-accountcare",
+        "r-foodcontrol"
+      ],
+      "publicCapabilityFamilies": [
+        "Cooking",
+        "Home & Maintenance",
+        "Life Administration",
+        "Outdoor & Navigation",
+        "Safety & Care",
+        "Transport"
+      ]
+    },
+    "communication": {
+      "count": 27,
+      "concealedCount": 1,
+      "reviewedPublicIds": [
+        "k-b2",
+        "k-c1",
+        "k-poly3",
+        "k-poly5",
+        "k-morse",
+        "k-morsespeed",
+        "k-speech",
+        "k-public50",
+        "k-debate",
+        "k-teach",
+        "k-interview",
+        "k-negotiate",
+        "k-access",
+        "k-a2",
+        "k-b1",
+        "k-c2",
+        "k-interpret",
+        "k-morse20",
+        "k-facilitate",
+        "k-explain",
+        "k-write",
+        "k-workshop",
+        "k-expert",
+        "k-mediation",
+        "k-briefing",
+        "k-feedback"
+      ],
+      "publicCapabilityFamilies": [
+        "Explanatory Communication",
+        "Interpersonal Communication",
+        "Languages",
+        "Public Speaking"
+      ]
+    },
+    "convergence": {
+      "count": 15,
+      "concealedCount": 1,
+      "reviewedPublicIds": [
+        "x-game",
+        "x-science",
+        "x-educator",
+        "x-expedition",
+        "x-invention",
+        "x-performance",
+        "x-service",
+        "x-scholar",
+        "x-accessibility",
+        "x-documentary",
+        "x-citizenscience",
+        "x-exhibition",
+        "x-fieldguide",
+        "x-oralarchive"
+      ],
+      "publicCapabilityFamilies": [
+        "Capability & Service",
+        "Creation & Engineering",
+        "Creation & Expression",
+        "Knowledge & Expression"
+      ]
+    }
+  },
+  "recommendation": "Fix preserved-calibration defects before optional additions; preserve all existing IDs, tiers, historical awards and completed title versions. Recommend six independent candidates for owner review and hold the one sprint threshold pending calibration. No actual additions or retirements. No new Legendary or Hidden proposals without genuine calibrated need.",
+  "newCapabilityProposals": [
+    {
+      "id": "m-proportion",
+      "domain": "mental",
+      "skill": "Mental Calculation",
+      "discipline": "Applied numeracy",
+      "title": "Scale of Things",
+      "provisionalTier": "II",
+      "status": "recommend-for-owner-review",
+      "hidden": false,
+      "requirement": "Correctly solve at least 15 of 16 freshly generated everyday proportion and percentage problems mentally, in eight minutes, without writing working, calculator or other aids. Four tasks each: fractional quantities, ratio scaling, percentage calculations/changes and unit rates. Provide the required unit with every result.",
+      "verification": "An independent assessor freezes four equally represented categories, input ranges, exact rational/decimal answers and unit-equivalent variants before generating fresh distinct cases. Present one at a time; timestamp submission and keep question order/answers. A correct answer requires correct value and declared unit; 15/16 within eight minutes. No aid, no pre-seen tasks and no feedback until complete. A public seeded practice pass is never verified evidence.",
+      "goldenRuleRationale": "Fluent everyday proportions and percentage reasoning is useful for comparisons, quantities and decisions even without UC. Large mental multiplication and signed running sums do not test proportional relationships; estimation tolerates factor-of-two error instead of exact results.",
+      "difficultyReasoning": "Developed (II), less specialized multiplication demand than m-arithmetic III but requires transfer among four structures under a consistent short deadline. Time and pass threshold are intentionally a provisional UC challenge, not OECD competency classification.",
+      "conditions": "For pilot, use fractional denominators 2–12 with exact manageable integer/rational outputs; ratio changes use two or three quantities and integer multipliers/divisors; percentage items cover amount and one-step change including one reverse problem; unit rates use whole/decimal quantities with exact answers. Use diverse non-deceptive contexts, explicit unit and acceptable equivalent decimal/fraction forms. No official PIAAC items copied.",
+      "releaseGate": "Independently review balanced blueprint and answer key, pilot on learners with different numeracy backgrounds, freeze one timing/answer policy and demonstrate fresh reproducible practice generator; do not activate until owner approval.",
+      "links": [
+        "m-arithmetic",
+        "m-estimate",
+        "r-budget",
+        "t-spreadsheet"
+      ],
+      "sources": [
+        "https://www.oecd.org/en/publications/the-assessment-frameworks-for-cycle-2-of-the-programme-for-the-international-assessment-of-adult-competencies_4bc2342d-en/full-report/component-6.html",
+        "https://www.oecd.org/en/publications/the-survey-of-adult-skills_f70238c7-en/full-report/the-background-questionnaire-of-the-survey-of-adult-skills-piaac_0156bbe9.html"
+      ],
+      "sourceScope": "Primary references checked 2026-12-28 support the capability, context or authentic standard; UC-specific thresholds/tier and rubric are proposed and not externally endorsed. No published artwork, score, exam, protected material or official badge reproduced.",
+      "originalPracticeExamples": [
+        {
+          "prompt": "A recipe for 6 servings uses 450 g flour. How many grams for 4 servings?",
+          "answer": "300 g"
+        },
+        {
+          "prompt": "A €120 hypothetical cost rises by 12.5%. What is the new amount?",
+          "answer": "€135"
+        },
+        {
+          "prompt": "A 750 g bag costs €3.60 in a fictional comparison. What is the cost per 100 g?",
+          "answer": "€0.48 per 100 g"
+        },
+        {
+          "prompt": "Find five eighths of 144 cm.",
+          "answer": "90 cm"
+        }
+      ]
+    },
+    {
+      "id": "i-civic",
+      "domain": "intellectual",
+      "skill": "Humanities",
+      "discipline": "Civic institutions",
+      "title": "Civic Compass",
+      "provisionalTier": "III",
+      "status": "recommend-for-owner-review",
+      "hidden": false,
+      "requirement": "Using a versioned official public source pack for one declared jurisdiction, correctly complete at least 8 of 10 fresh civic-literacy scenarios covering public institutions, how rules or laws are made, accountable public-service/complaint routes, and the distinction between factual legal text, rights/responsibilities and opinion. Correctly answer at least one task in every category and justify answers from the supplied sources.",
+      "verification": "Independent assessor declares jurisdiction, source dates, four category blueprint (three institution, three lawmaking, two accountability/service and two rights/responsibility/source interpretation), relevant source passages and exact accepted answers before assessment. Each point requires correct role/process/route and supporting reference. 8/10 overall plus nonzero each category. Paper or accessible digital format, no actual contact, campaigning, voter registration or political identity disclosure.",
+      "goldenRuleRationale": "Understanding who exercises public power, how rules emerge and how to locate reliable public information is a substantive capability independent of historical recall, debating a position or general source evaluation.",
+      "difficultyReasoning": "Advanced (III) comparable with broad upper-secondary history/economics literacy: transfer institutional knowledge to unseen cases and evidence rather than memorize one country’s political slogans. Equivalent jurisdictions use the same content blueprint, not different personal trophies.",
+      "conditions": "All tasks are neutral educational scenarios with official dated sources. Assess accuracy about institutional roles and routes, not moral or partisan agreement. Source-pack lookup allowed; no personal legal or benefits advice and no actual submissions.",
+      "releaseGate": "Author balanced official-source cases for multiple jurisdictions, allow role distinctions appropriate to local constitutional structures, independently review current official law/source context and privacy; freeze version and assessor criteria. A practical educational assessment, not legal qualification.",
+      "links": [
+        "i-history",
+        "i-media",
+        "i-economics",
+        "k-debate"
+      ],
+      "sources": [
+        "https://www.coe.int/en/web/reference-framework-of-competences-for-democratic-culture/model",
+        "https://www.coe.int/en/web/compasito/competences-democratic-culture",
+        "https://data.oireachtas.ie/ie/oireachtas/communications/other/2025/2025-07-23_a-brief-guide-to-how-your-parliament-works_en.pdf"
+      ],
+      "sourceScope": "Primary references checked 2026-12-28 support the capability, context or authentic standard; UC-specific thresholds/tier and rubric are proposed and not externally endorsed. No published artwork, score, exam, protected material or official badge reproduced.",
+      "originalPracticeExamples": [
+        {
+          "prompt": "A public explainer says a proposed bill is already in force because it was introduced. Which official record would establish enactment in the declared Irish case? Why is the claim premature?",
+          "answer": "Check the enacted Act and its commencement arrangements through dated official sources; introduction alone does not establish enactment or commencement."
+        }
+      ]
+    },
+    {
+      "id": "i-weather",
+      "domain": "intellectual",
+      "skill": "Geography",
+      "discipline": "Weather literacy",
+      "title": "Read the Skies",
+      "provisionalTier": "II",
+      "status": "recommend-for-owner-review",
+      "hidden": false,
+      "requirement": "Correctly interpret at least 10 of 12 unseen, frozen weather-chart and forecast-panel exercises across four skills: pressure systems/fronts, comparative wind from pressure patterns, precipitation probability versus amount, and forecast timing/uncertainty. Correctly answer at least two of the three tasks in every skill.",
+      "verification": "Independent assessor chooses or creates twelve original or lawfully reusable historical/synthetic panels, supplies chart legend and timestamps, predeclares correct interpretations and tolerances (three per skill). Each item scores once for accurate interpretation and required reason; 10/12 total and ≥2/3 in each skill. Keep panel provenance/rights and submitted answers. Do not extrapolate into operational forecasting or live travel decisions.",
+      "goldenRuleRationale": "Reading public weather information is directly useful for everyday decisions and environmental literacy. Country flags, watersheds, astronomy and a general physics assessment do not establish this applied chart and uncertainty interpretation skill.",
+      "difficultyReasoning": "Developed (II): several representations and careful interpretation, but limited to supplied data and basic principles; below professional meteorology or advanced physical geography. No forecast-accuracy claim or invented probability norm.",
+      "conditions": "Use historical or clearly synthetic low-stakes panels; avoid time-critical warnings. Use charts from lawful sources or original schematics; no unlicensed reproduction. Distinguish forecast confidence from certainty. For real decisions use current official warning/forecast information, not this achievement.",
+      "releaseGate": "Build reviewed varied chart panel bank, freeze units/time zone, chart legend, accepted observations and reason rubric; review locale accessibility and no live safety advice before release.",
+      "links": [
+        "i-watersheds",
+        "i-physics",
+        "r-prepared"
+      ],
+      "sources": [
+        "https://www.met.ie/latest-reports/surface-analysis",
+        "https://www.met.ie/forecasts/atlantic-charts/precipitation-pressure",
+        "https://www.met.ie/forecast-explained",
+        "https://www.met.ie/science/numerical-weather-prediction"
+      ],
+      "sourceScope": "Primary references checked 2026-12-28 support the capability, context or authentic standard; UC-specific thresholds/tier and rubric are proposed and not externally endorsed. No published artwork, score, exam, protected material or official badge reproduced.",
+      "originalPracticeExamples": [
+        {
+          "prompt": "Two synthetic panels show identical isobar intervals, but panel A has much closer spacing. Which location usually has stronger winds, all else equal?",
+          "answer": "Panel A; closer equal-interval isobars indicate a larger pressure gradient. Not an exact surface wind-speed prediction."
+        },
+        {
+          "prompt": "An hourly panel reports 70% precipitation probability and a rainfall amount of 2 mm. Does this mean rain is 70% of the hour?",
+          "answer": "No; probability and predicted amount are different quantities. Interpret the product definition and stated hour."
+        }
+      ]
+    },
+    {
+      "id": "c-choreography",
+      "domain": "creative",
+      "skill": "Performance",
+      "discipline": "Choreography",
+      "title": "Moving Canvas",
+      "provisionalTier": "III",
+      "status": "recommend-for-owner-review",
+      "hidden": false,
+      "requirement": "Choreograph and document an original complete movement composition lasting 90–180 seconds, with a stated artistic intent, a recognizable developed movement motif, coherent structure and at least one substantive revision based on reflection or feedback. Demonstrate the complete composition through the learner or a consenting performer in an accessible safe format.",
+      "verification": "Preserve dated movement drafts or notation, artistic intent, revision rationale and complete witnessed performance or lawful private recording. Independent competent dance reviewer, or two qualified independent reviewers, uses four frozen 0–2 rubric dimensions: intent communicated through movement, motif/development, coherent organization and use of time/space, meaningful revision. ≥5/8 and no zero. Credit choreographic authorship, not physical difficulty, costume cost or audience size.",
+      "goldenRuleRationale": "Creating an original movement work is a durable artistic achievement distinct from learning/performing a routine, and is inclusive across dance styles, silent movement and adapted/seated movement.",
+      "difficultyReasoning": "Advanced (III) like composition or character design: intentional structure, authorship, revision and complete delivery. No technical stunt requirement, no grade equivalence, no forced audition.",
+      "conditions": "Movement must be safe and within ability; adapted/seated or non-acrobatic performance accepted. Use silence or solely original/lawfully authorized audio; no copyrighted musical reconstruction or required music. No public recording/identifiable performer without consent.",
+      "releaseGate": "Independent dance educator checks rubric descriptors and safe alternative formats; obtain explicit participant permissions; fix duration, authorship and scoring rule before approval.",
+      "links": [
+        "p-dance1",
+        "p-dance",
+        "c-live",
+        "c-song"
+      ],
+      "sources": [
+        "https://nationalartsstandards.org/content/dance-introduction",
+        "https://www.nationalartsstandards.org/content/revise",
+        "https://www.nationalartsstandards.org/dance-glossary/dance-structures"
+      ],
+      "sourceScope": "Primary references checked 2026-12-28 support the capability, context or authentic standard; UC-specific thresholds/tier and rubric are proposed and not externally endorsed. No published artwork, score, exam, protected material or official badge reproduced."
+    },
+    {
+      "id": "t-network-lab",
+      "domain": "technical",
+      "skill": "Computing",
+      "discipline": "Network configuration & diagnosis",
+      "title": "Signal Found",
+      "provisionalTier": "III",
+      "status": "recommend-for-owner-review",
+      "hidden": false,
+      "requirement": "Configure an isolated simulated or disposable local network containing at least three client/server hosts across two local subnets, dynamic address assignment on one subnet, local name resolution and verified intended local connectivity. Independently diagnose and repair two assessor-introduced benign faults: one address-configuration fault and one name-resolution fault, restoring the intended behavior.",
+      "verification": "Predeclare lab topology, expected addresses/routes, name-to-local-service mapping, permitted communication and isolated scope. Reviewer verifies fresh address lease, correct local name resolution, intended inter-subnet connectivity and no unintended external exposure. Introduce two independent benign faults in the disposable fixture, one at the address configuration and one at name-resolution layer; learner identifies cause, safely corrects and repeats known connectivity tests. Require all initial checks and both repairs. Preserve source/config or simulator file, symptom diagnosis and sanitized before/after outputs. No probing outside explicitly authorized local lab.",
+      "goldenRuleRationale": "Building reliable local connectivity and diagnosing basic failure modes is core digital infrastructure competence, independently useful before deploying three networked application services. t-systems asks for an app deployment, t-repair one generic computer fault, t-security defensive application remediation; none requires these distinct network mechanisms.",
+      "difficultyReasoning": "Advanced (III), foundational protocols but actual integrated topology, configuration and two independent fresh diagnostic cases exceed a one-click install. Below multi-service authenticated deployment (t-systems IV). No need for vendor exam, expensive devices or live network access.",
+      "conditions": "Use offline simulator or isolated disposable virtual network; no real household/corporate router alterations, credentials, scanning, interception of other traffic, public DNS or internet targets. Permit ordinary reference documentation declared upfront; no pre-solved lab or coaching during fault diagnosis.",
+      "releaseGate": "Independent networking educator reviews portable lab equivalences and expected outputs, tests both benign faults and isolation; freeze task fixture and assessor checklist. Do not claim Cisco certification.",
+      "links": [
+        "t-repair",
+        "t-systems",
+        "t-recovery",
+        "t-security"
+      ],
+      "sources": [
+        "https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccst-networking.html",
+        "https://www.rfc-editor.org/info/rfc2131/",
+        "https://www.rfc-editor.org/rfc/rfc1034.html"
+      ],
+      "sourceScope": "Primary references checked 2026-12-28 support the capability, context or authentic standard; UC-specific thresholds/tier and rubric are proposed and not externally endorsed. No published artwork, score, exam, protected material or official badge reproduced."
+    },
+    {
+      "id": "r-cycle-road",
+      "domain": "practical",
+      "skill": "Transport",
+      "discipline": "Cycle proficiency",
+      "title": "Share the Road",
+      "provisionalTier": "II",
+      "status": "recommend-for-owner-review",
+      "hidden": false,
+      "requirement": "Demonstrate assessed safe everyday cycling competence on an instructor-selected quiet-road route, at outcomes comparable to Irish Cycle Right Stage 2 or UK Bikeability Level 2: pre-ride readiness, controlled riding, effective observation and communication, safe positioning and simple junction decisions, with appropriate stop or dismount decisions when conditions are unsuitable.",
+      "verification": "Qualified cycle trainer checks readiness and controlled skills off-road before selecting an age-appropriate lawful route; accept recognised assessed course outcome or instructor-assessed equivalent only where each declared competency is observed. Verify suitable bicycle/adaptive cycle and safety equipment, active observation, predictable movement, simple junction handling and safe response to changing conditions; any critical safety error fails. Preserve named provider/assessor, standard version and redacted competency checklist, not route location or identities. Attendance alone does not count.",
+      "goldenRuleRationale": "Road confidence and safe dynamic travel decisions are consequential practical abilities distinct from cycling 50–200 km and repairing a puncture. A person can possess endurance without traffic competence.",
+      "difficultyReasoning": "Developed (II), comparable to practical navigation/vehicle care foundations: real-world transfer under trained oversight without adult licence/advanced racing. Access to an equivalent instructor-assessed route avoids a fee/geography lock. Not a claim that one standard is identical across jurisdictions.",
+      "conditions": "Qualified instructor must approve route, readiness, local rules, age eligibility, cycle/equipment and safe conditions; no unsupervised or risky ride demanded. If conditions or readiness are unsuitable, stop and reschedule; an off-road drill alone remains Handbook progress until actual comparable assessed route outcome.",
+      "releaseGate": "Compare current Stage 2/Level 2 outcomes with qualified trainer, agree local-equivalence rubric and safety/age accommodations before release. Never infer a driving licence or current roadworthiness claim.",
+      "links": [
+        "r-bike",
+        "p-cycle50",
+        "r-transit"
+      ],
+      "sources": [
+        "https://www.cycleright.ie/about/",
+        "https://www.cycleright.ie/media/zufpq4v2/code-of-practice-and-guidelines-for-schools.pdf",
+        "https://www.bikeability.org.uk/get-cycling/cycle-training-for-children/bikeability-level-2/"
+      ],
+      "sourceScope": "Primary references checked 2026-12-28 support the capability, context or authentic standard; UC-specific thresholds/tier and rubric are proposed and not externally endorsed. No published artwork, score, exam, protected material or official badge reproduced."
+    },
+    {
+      "id": "p-400minute",
+      "domain": "physical",
+      "skill": "Endurance",
+      "discipline": "Track sprint",
+      "title": "Beat the Minute",
+      "provisionalTier": "IV",
+      "status": "hold-for-calibration",
+      "hidden": false,
+      "requirement": "Record a legal individual 400 m track performance in strictly less than 60.00 seconds at an eligible organised meet on a standard outdoor 400 m track, under the applicable athletics rules and fully automatic timing.",
+      "verification": "Official meet result must identify individual 400 m distance, standard track, lawful finish and fully automatic elapsed time strictly <60.00 seconds, with eligibility and competition rules observed. No hand/GPS timing, relay splits, indoor track equivalence, disqualification or unsafe attempts. Keep a dated redacted official result reference and independent confirmation.",
+      "goldenRuleRationale": "Short track speed and pace under intense effort are a genuinely distinct athletic ability from long-distance finishes or sustained 5K times. The 60-second barrier is intuitive and testable, not simply participation.",
+      "difficultyReasoning": "Expert (IV) only tentative: short-sprint speed and training demands are distinct, but 60 seconds is a UC candidate barrier, not a World Athletics qualifying standard and not equally difficult across age/sex/disability categories. Do not use age/sex-specific private data or pretend one universal time has equal population rarity. Prioritise quality calibration before adoption.",
+      "conditions": "Age-eligible organised competition and qualified coach/supervision as appropriate; no maximal effort practice instruction, forced exertion or pressure to continue when unsafe. Use existing track rules. No protected table reproduction.",
+      "releaseGate": "HOLD: verify proposed tier/threshold with athletics coach and source-based distribution/equivalence review, consider whether an extra running node is justified given already extensive Physical branch, then obtain explicit owner approval. Do not add merely to fill the track-sprint row.",
+      "links": [
+        "p-run1",
+        "p-sub30",
+        "p-sub20"
+      ],
+      "sources": [
+        "https://www.worldathletics.org/en/disciplines/sprints/400-metres",
+        "https://www.worldathletics.org/en/organisation/documents/technical-information",
+        "https://worldathletics.org/download/download?filename=b3a75258-100e-4915-9eac-7c7760e775a0.pdf&urlslug=World+Athletics+Scoring+Tables+of+Athleti"
+      ],
+      "sourceScope": "Primary references checked 2026-12-28 support the capability, context or authentic standard; UC-specific thresholds/tier and rubric are proposed and not externally endorsed. No published artwork, score, exam, protected material or official badge reproduced."
+    }
+  ],
+  "overlapAudit": [
+    {
+      "ids": [
+        "c-exhibit",
+        "x-exhibition"
+      ],
+      "type": "closest conceptual redundancy",
+      "decision": "retain distinguish now; conditional future retirement review only",
+      "why": "Both curate original themed artworks with statement/interpretation; c-exhibit requires eight resolved artworks and artistic cohesion, x-exhibition five artworks with functioning technical presentation and independent navigation/comprehension tests.",
+      "gate": "Freeze separate mandatory technical delivery and user interpretation evidence for x-exhibition; if insufficiently distinct after pilot, seek explicit owner approval to retire x-exhibition prospectively and maintain historical ID mapping. Never merge existing completed records automatically."
+    },
+    {
+      "ids": [
+        "i-data",
+        "t-data"
+      ],
+      "type": "adjacent different constructs",
+      "decision": "retain distinct",
+      "why": "i-data requires sound statistical choices, variability, confidence interval or justified alternative and limitations; t-data demands reproducible original data cleaning and code. Neither automatically establishes the other.",
+      "gate": "Statistical evidence rubric vs engineering reproducibility checklist; same dataset permitted with separate demonstrated conditions."
+    },
+    {
+      "ids": [
+        "i-science",
+        "x-citizenscience"
+      ],
+      "type": "cross-domain escalation",
+      "decision": "retain distinct",
+      "why": "i-science controlled original hypothesis/method/uncertainty; x-citizenscience lawful documented dataset, reproducible code and independent reproduction of result plus reviewer/project share.",
+      "gate": "Do not count publication, code or investigation alone as both; assess both under fixed rubrics."
+    },
+    {
+      "ids": [
+        "t-mechanism",
+        "t-fabricate",
+        "x-invention"
+      ],
+      "type": "cross-domain escalation",
+      "decision": "retain distinct",
+      "why": "Mechanical motion, measured reproducible part fit and real-user baseline improvement are different outputs.",
+      "gate": "x-invention must demonstrate meaningful measured utility comparison; avoid new generic invention/repair trophies, including overlap with concealed records without revealing them."
+    },
+    {
+      "ids": [
+        "t-web",
+        "t-accessible",
+        "x-accessibility",
+        "k-access"
+      ],
+      "type": "adjacent different constructs",
+      "decision": "retain distinct",
+      "why": "Web functioning/responsiveness, WCAG in-scope audit, user-involved co-design and accessible explanation/comprehension respectively. W3C separates standards evaluation and involving users.",
+      "gate": "No claim of conformance based on one keyboard or user test; require unique scope-specific evidence.",
+      "sources": [
+        "https://www.w3.org/WAI/test-evaluate/conformance/",
+        "https://www.w3.org/WAI/test-evaluate/involving-users/"
+      ]
+    },
+    {
+      "ids": [
+        "k-teach",
+        "k-workshop",
+        "k-explain",
+        "x-educator"
+      ],
+      "type": "single learner/direct teaching/group facilitation/resource transfer",
+      "decision": "retain progression",
+      "why": "Individual coached lesson followed by transfer; group workshop with multiple pre/post learners; guide-only independent performance; substantial independent teaching resource with iterative pilot.",
+      "gate": "Preserve baseline and fresh independent test conditions. If same learning event, distinguish evidence per record."
+    },
+    {
+      "ids": [
+        "r-cpr",
+        "r-firstaid",
+        "r-water"
+      ],
+      "type": "nested qualifications; not identical",
+      "decision": "retain and document conditional evidence reuse",
+      "why": "Irish PHECC FAR includes CFR Community skills, but exact award/assessment equivalence varies internationally; water rescue is distinct.",
+      "gate": "Allow one recognised provider result to evidence both only when reviewer confirms each required named practical assessed competency. Keep historical award dates and expiry separately; never assert continuing qualification.",
+      "sources": [
+        "https://www.phecit.ie/PHECC/Education_and_careers/Recognised_institutions_and_courses/FAR.aspx",
+        "https://www.phecit.ie/PHECC/Education_and_careers/RI_and_courses/CFR_Community.aspx"
+      ]
+    },
+    {
+      "ids": [
+        "p-run1",
+        "p-run5",
+        "p-run10",
+        "p-sub30",
+        "p-sub20",
+        "p-sub17",
+        "p-marathon3"
+      ],
+      "type": "calibrated performance progression",
+      "decision": "retain approved distances and speed goals",
+      "why": "Continuous segments versus official event finish and timed performances have different evidence; ordinary walking allowed on event pathway not the continuous criterion.",
+      "gate": "Only credit entailed lower criteria if actual evidence meets their continuous, measurement, timing and course rules separately."
+    },
+    {
+      "ids": [
+        "p-cube",
+        "p-cube30",
+        "p-cube20",
+        "p-cube10",
+        "p-cube-oh",
+        "p-cubebld"
+      ],
+      "type": "calibrated speed and distinct modalities",
+      "decision": "retain approved path",
+      "why": "Average-of-five time bands distinct effort; one-handed and blindfolded solve different performance conditions.",
+      "gate": "Use WCA-compatible observed results and rules; no personal best single solve converted to average, no rejected 2×2/4×4 badges.",
+      "sources": [
+        "https://www.worldcubeassociation.org/regulations.htm"
+      ]
+    },
+    {
+      "ids": [
+        "m-pi100",
+        "m-pi500",
+        "m-pi1000",
+        "m-deck",
+        "m-deck300",
+        "m-deck120",
+        "m-deck60",
+        "m-digits",
+        "m-digits60",
+        "m-spoken30",
+        "m-spoken60"
+      ],
+      "type": "explicit progression vs differing memory modalities",
+      "decision": "retain",
+      "why": "Stable memorised sequence, novel memory, auditory reception and speed-card encoding differ. Existing timed memory bands are meaningful, not repetitions of the same run count.",
+      "gate": "Preserve actual independently administered protocol, exact length/recall windows, two-session conditions and no automatic lower reward absent matching evidence."
+    },
+    {
+      "ids": [
+        "i-map50",
+        "i-countries",
+        "i-flags50",
+        "i-flags",
+        "i-capitals50",
+        "i-capitals",
+        "i-geography"
+      ],
+      "type": "starter to world coverage and mixed convergence",
+      "decision": "retain",
+      "why": "Map location, symbol naming and capitals differ; full mixed timed geography is a deliberate integrated test.",
+      "gate": "Frozen 195 roster, approved 75 starter and naming variants; no ambiguous flag credit or arbitrary country scope changes."
+    },
+    {
+      "ids": [
+        "i-chess1000",
+        "i-chess1500",
+        "i-chess1800",
+        "i-otb",
+        "i-fide1600",
+        "i-fide2000",
+        "i-gm"
+      ],
+      "type": "different rating pools and official titles",
+      "decision": "retain",
+      "why": "Website rapid rating and FIDE standard rating are not interchangeable. Grandmaster title is official, not numerical game rank alone.",
+      "gate": "Do not convert online and standard rating, count puzzle ratings or invent multiplayer rankings."
+    },
+    {
+      "ids": [
+        "r-compass",
+        "r-navigation",
+        "r-orienteer"
+      ],
+      "type": "clear skill progression",
+      "decision": "retain",
+      "why": "Map bearing basics, actual unfamiliar supervised route, separately assessed intermediate course.",
+      "gate": "Do not reward same map exercise as field route; keep appropriate route and safety conditions."
+    },
+    {
+      "ids": [
+        "k-a2",
+        "k-b1",
+        "k-b2",
+        "k-c1",
+        "k-c2",
+        "k-poly3",
+        "k-poly5",
+        "k-interpret"
+      ],
+      "type": "language level progression and breadth",
+      "decision": "retain",
+      "why": "Levels and language count are calibrated milestones; translation/mediation is separate contextual task. Signed languages already count in appropriate modalities.",
+      "gate": "All relevant skills at each level, additional language outside declared primary languages, no automatic award from apps, no duplicate signed-language catalogue.",
+      "sources": [
+        "https://www.coe.int/en/web/education/-/common-european-framework-of-reference-for-languages-learning-teaching-assessment-14"
+      ]
+    },
+    {
+      "ids": [
+        "k-morse",
+        "k-morsespeed",
+        "k-morse20"
+      ],
+      "type": "symbol literacy vs auditory/transmission fluency",
+      "decision": "retain",
+      "why": "Exact all-character symbolic recall differs from speed receiving/sending; 100-character passages need not cover every letter and digit.",
+      "gate": "Higher speed test does not automatically award all-character literacy absent separately verified full-key performance."
+    },
+    {
+      "ids": [
+        "p-dance1",
+        "p-dance",
+        "c-live",
+        "c-acting"
+      ],
+      "type": "movement and performance versus authorship",
+      "decision": "retain; choreographic authorship gap",
+      "why": "Existing routines, stage performance and acting do not require new original choreography.",
+      "gate": "No added copy/performance badge; proposed choreographic composition must require original authorship and revision."
+    },
+    {
+      "ids": [
+        "r-bike",
+        "p-cycle50",
+        "p-cycle100",
+        "p-cycle200",
+        "r-drive",
+        "r-transit"
+      ],
+      "type": "transport equipment/endurance vs operational competence",
+      "decision": "retain; road cycling gap",
+      "why": "Mechanical readiness and long-distance endurance do not establish safe cycling in traffic; driver and transit abilities differ.",
+      "gate": "Proposed cycle proficiency assessment needs observed operational outcomes not mileage or attendance."
+    },
+    {
+      "ids": [
+        "t-program",
+        "t-test",
+        "t-release",
+        "t-library",
+        "t-maintainer"
+      ],
+      "type": "software development progression",
+      "decision": "retain",
+      "why": "Useful original code, distinct regression suite, reproducible release, reuse in two independent workflows and independent collaborator contribution are achievements beyond merely writing code.",
+      "gate": "Never grant all software badges for only a published app; collect unique demonstrated behavior, tests, release and adoption evidence."
+    },
+    {
+      "ids": [
+        "r-grow",
+        "r-gardenplan"
+      ],
+      "type": "single species to coordinated growing",
+      "decision": "retain",
+      "why": "Growing from seed to usable harvest versus three-species documented adaptive project; latter not always seed-started.",
+      "gate": "Only reuse evidence of lower milestone if actual seed-to-harvest process demonstrated."
+    },
+    {
+      "ids": [
+        "c-song",
+        "c-arrange",
+        "c-album"
+      ],
+      "type": "original creation, reinterpretation and production",
+      "decision": "retain",
+      "why": "Complete original work, substantive re-instrumentation of one’s own melody, and finished coherent multi-track release are materially different.",
+      "gate": "No protected melodies, borrowed recordings or mere transposition; document original contributions and authorized support where applicable."
+    }
+  ],
+  "deferredOrRejected": [
+    {
+      "area": "Physical team/racquet sports, additional gym lifts",
+      "decision": "Handbook pathways or later coach-calibrated criterion, not a trophy now",
+      "reason": "Attendance, one win against a weak opponent or arbitrarily weighted repetition does not establish durable skill. Current Physical already has deep endurance/dexterity/bodyweight branches; no extra calisthenics count, dangerous lifts or biometric competition criterion without training and evidence."
+    },
+    {
+      "area": "Mental attention, emotion regulation and meditation streaks",
+      "decision": "Handbook learning strategies/Dailies, no clinical score",
+      "reason": "Subjective concentration, 365-day habit, repeated Sudoku volume or app streak rewards activity rather than stable transfer. Preserve user rejection; do not diagnose or test mental health."
+    },
+    {
+      "area": "Every encyclopedia subtopic, periodic-table intermediate increments or arbitrary capital count bands",
+      "decision": "Encyclopedia/Recall and Handbook, not automatically catalogue nodes",
+      "reason": "Important learning can be represented by article, exercise or progressive deck. No meaningful separate achievement demonstrated by yes/no attendance or tiny increments."
+    },
+    {
+      "area": "Creative animation by any technique",
+      "decision": "Do not reintroduce rejected proposal; Handbook only or user-led future calibration",
+      "reason": "Prior calibration rejected generalized animation after modified initial brief. Distinct original choreography is not animation."
+    },
+    {
+      "area": "Technical install Linux, number of frameworks, typing framework checklist, model rocket or attack-capable project",
+      "decision": "Do not add",
+      "reason": "Installation/tool usage is not meaningful transferable outcome; prior rejected Linux installation/rocket, and unsafe or potentially harmful tasks are excluded. Existing safe technical project criteria provide meaningful tests."
+    },
+    {
+      "area": "Practical cleaning a room, routine hygiene, laundry, saving €10k or spending threshold",
+      "decision": "Dailies/Handbook/Statistics, no forced trophy",
+      "reason": "Routine skill may merit detailed education yet small single chores, streaks and wealth depend on circumstance and are not substantial achievements. Existing budget/household systems support these."
+    },
+    {
+      "area": "Communication additional sign-language tier, conversation count, followers, 15-minute memorized speech",
+      "decision": "No new communication node now",
+      "reason": "Signed languages already qualify; app lesson streaks/speaking counts and popularity do not prove competence; public presentation, impromptu speech, briefing, technical defense, teaching, accessible explanation, mediation and feedback cover substantial distinct outputs. Preserve prior modification and reject redundant metrics. Concealed items also considered without revealing names or requirements."
+    },
+    {
+      "area": "Convergence all-in-one game, generic invention, generic digital accessibility, publication or exhibition alias",
+      "decision": "No new Convergence node now",
+      "reason": "Existing Core is already rich and one close exhibition overlap needs separation first. Adding another all-domain catch-all or rebranding a neighboring original project would weaken the Golden Rule."
+    },
+    {
+      "area": "Additional 2×2/4×4 cube, 75 pushups, 1000 Sudoku puzzles, repeated memory strings",
+      "decision": "Preserve prior rejection",
+      "reason": "Not reconsidered because catalogue scope changed; explicit owner calibration remains controlling."
+    }
+  ],
+  "safeHistoricalRetirementRule": "No retirement now. If the owner later approves one, use an immutable retired-ID and definition-version mapping with original earned date/evidence; preserve historical trophy and title version and exclude retired ID from only the explicitly new released denominator. Do not transfer or manufacture credit for a different criterion. Test migration on disposable fixtures, never production without approval."
+}

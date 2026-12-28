@@ -221,3 +221,31 @@ Real static media preview and rejection of an oversized compressed synthetic fil
 |---|---|---|---|---|
 | Oversized image rejected | [Open](screenshots/recall/guard-chromium-oversized-rejected-desktop.webp) | [Open](screenshots/recall/guard-chromium-oversized-rejected-mobile.webp) | [Open](screenshots/recall/guard-webkit-oversized-rejected-desktop.webp) | [Open](screenshots/recall/guard-webkit-oversized-rejected-mobile.webp) |
 | Valid small image and bounded preview | [Open](screenshots/recall/guard-chromium-single-preview-desktop.webp) | [Open](screenshots/recall/guard-chromium-single-preview-mobile.webp) | [Open](screenshots/recall/guard-webkit-single-preview-desktop.webp) | [Open](screenshots/recall/guard-webkit-single-preview-mobile.webp) |
+
+## Recall audio safety
+Synthetic silent audio fixtures only; clear trusted-file activation and disallowed duration after metadata.
+
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Explicit compressed audio activation | [Open](screenshots/recall/audio-chromium-compressed-opt-in-desktop.webp) | [Open](screenshots/recall/audio-chromium-compressed-opt-in-mobile.webp) | [Open](screenshots/recall/audio-webkit-compressed-opt-in-desktop.webp) | [Open](screenshots/recall/audio-webkit-compressed-opt-in-mobile.webp) |
+| Over-limit duration refused | [Open](screenshots/recall/audio-chromium-duration-refused-desktop.webp) | [Open](screenshots/recall/audio-chromium-duration-refused-mobile.webp) | [Open](screenshots/recall/audio-webkit-duration-refused-desktop.webp) | [Open](screenshots/recall/audio-webkit-duration-refused-mobile.webp) |
+
+## Optional licensed atlas type comparison
+Same supplied frames, approved layout and frozen criteria. Original default style preserved; optional type preview uses shared OFL fonts.
+
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Original detail | [Open](screenshots/atlas/chromium-original-detail-desktop.webp) | [Open](screenshots/atlas/chromium-original-detail-mobile.webp) | [Open](screenshots/atlas/webkit-original-detail-desktop.webp) | [Open](screenshots/atlas/webkit-original-detail-mobile.webp) |
+| Licensed detail | [Open](screenshots/atlas/chromium-licensed-detail-desktop.webp) | [Open](screenshots/atlas/chromium-licensed-detail-mobile.webp) | [Open](screenshots/atlas/webkit-licensed-detail-desktop.webp) | [Open](screenshots/atlas/webkit-licensed-detail-mobile.webp) |
+| Licensed expanded convergence | [Open](screenshots/atlas/chromium-licensed-overview-expanded-desktop.webp) | [Open](screenshots/atlas/chromium-licensed-overview-expanded-mobile.webp) | [Open](screenshots/atlas/webkit-licensed-overview-expanded-desktop.webp) | [Open](screenshots/atlas/webkit-licensed-overview-expanded-mobile.webp) |
+
+## Exact calibration preservation
+Actual public detail pages after full frozen-criterion reconciliation.
+
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Exact five-minute memory recall | [Open](screenshots/atlas/calibration-chromium-m-digits-desktop.webp) | [Open](screenshots/atlas/calibration-chromium-m-digits-mobile.webp) | [Open](screenshots/atlas/calibration-webkit-m-digits-desktop.webp) | [Open](screenshots/atlas/calibration-webkit-m-digits-mobile.webp) |
+| Exact mental calendar spread | [Open](screenshots/atlas/calibration-chromium-m-calendar-desktop.webp) | [Open](screenshots/atlas/calibration-chromium-m-calendar-mobile.webp) | [Open](screenshots/atlas/calibration-webkit-m-calendar-desktop.webp) | [Open](screenshots/atlas/calibration-webkit-m-calendar-mobile.webp) |
+| Calibrated reaction protocol | [Open](screenshots/atlas/calibration-chromium-p-reflex-desktop.webp) | [Open](screenshots/atlas/calibration-chromium-p-reflex-mobile.webp) | [Open](screenshots/atlas/calibration-webkit-p-reflex-desktop.webp) | [Open](screenshots/atlas/calibration-webkit-p-reflex-mobile.webp) |
+| Original art evidence criterion | [Open](screenshots/atlas/calibration-chromium-c-art-desktop.webp) | [Open](screenshots/atlas/calibration-chromium-c-art-mobile.webp) | [Open](screenshots/atlas/calibration-webkit-c-art-desktop.webp) | [Open](screenshots/atlas/calibration-webkit-c-art-mobile.webp) |
+| Frozen public speaking criterion | [Open](screenshots/atlas/calibration-chromium-k-public50-desktop.webp) | [Open](screenshots/atlas/calibration-chromium-k-public50-mobile.webp) | [Open](screenshots/atlas/calibration-webkit-k-public50-desktop.webp) | [Open](screenshots/atlas/calibration-webkit-k-public50-mobile.webp) |

@@ -32,9 +32,11 @@ jobs:
           node tests/layout.test.cjs
           node tests/master-achievement.test.cjs
           node tests/candidate-quality-review.test.cjs
+          node tests/catalogue-verification-reconciliation.test.cjs
+          node tests/catalogue-gap-audit.test.cjs
           node tests/candidate-guide-map.test.mjs "$PWD/master/knowledge/content.js"
           node master/knowledge/test-content.mjs
-          node --test master/recall/tests/core.test.mjs master/recall/tests/exchange.test.mjs master/recall/tests/image-budget.test.mjs
+          node --test master/recall/tests/core.test.mjs master/recall/tests/exchange.test.mjs master/recall/tests/image-budget.test.mjs master/recall/tests/audio-budget.test.mjs
           node --test master/records/tests/core.test.mjs
           node --test master/today/tests/core.test.mjs
           node --test master/games/tests/engine.test.js
@@ -87,6 +89,8 @@ jobs:
           node tests/master-achievement.browser.cjs
           node tests/master-search-all-achievements.cjs
           UC_ICON_SCREENSHOT_DIR="$PWD/test-output/icon-review" node tests/master-icon-review.browser.cjs
+          UC_RECONCILE_SCREENSHOTS="$PWD/test-output/calibration" node tests/catalogue-verification-reconciliation.browser.cjs
+          UC_LICENSED_SHOTS="$PWD/test-output/licensed-assets" node tests/master-atlas-licensed-assets.cjs
       - name: Library, Recall and play
         run: |
           python master/knowledge/test-browser.py
@@ -95,6 +99,7 @@ jobs:
           python master/recall/tests/browser_test.py
           UC_EXCHANGE_SHOTS="$PWD/test-output/recall-exchange" python master/recall/tests/exchange_browser_test.py
           UC_IMAGE_SAFETY_SHOTS="$PWD/test-output/recall-image-safety" python master/recall/tests/image-budget-browser.py
+          UC_AUDIO_SAFETY_SHOTS="$PWD/test-output/recall-audio-safety" python master/recall/tests/audio-budget-browser.py
           UC_RECORDS_SCREENSHOTS="$PWD/test-output/records" AXE_SOURCE="$UC_AXE_JS" node master/records/tests/browser.cjs
           UC_TODAY_SCREENSHOTS="$PWD/test-output/today" AXE_SOURCE="$UC_AXE_JS" node master/today/tests/browser.cjs
           node master/games/tests/browser.cjs
@@ -196,6 +201,21 @@ jobs:
           UC_ENGINE: webkit
           UC_IMAGE_SAFETY_SHOTS: test-output/webkit-image-safety
         run: python master/recall/tests/image-budget-browser.py
+      - name: WebKit real Recall audio safety
+        env:
+          UC_ENGINE: webkit
+          UC_AUDIO_SAFETY_SHOTS: test-output/webkit-audio-safety
+        run: python master/recall/tests/audio-budget-browser.py
+      - name: WebKit frozen verification detail reconciliation
+        env:
+          UC_RECONCILE_BROWSER: webkit
+          UC_RECONCILE_SCREENSHOTS: test-output/webkit-calibration
+        run: node tests/catalogue-verification-reconciliation.browser.cjs
+      - name: WebKit licensed atlas comparison
+        env:
+          UC_LICENSED_BROWSER: webkit
+          UC_LICENSED_SHOTS: test-output/webkit-licensed-assets
+        run: node tests/master-atlas-licensed-assets.cjs
       - name: WebKit genuine Ear Lab audio and interaction
         env:
           UC_EAR_BROWSER: webkit
@@ -234,4 +254,7 @@ jobs:
             test-output/webkit-search
             test-output/webkit-recall-exchange
             test-output/webkit-image-safety
+            test-output/webkit-audio-safety
+            test-output/webkit-calibration
+            test-output/webkit-licensed-assets
             test-output/webkit-strategy

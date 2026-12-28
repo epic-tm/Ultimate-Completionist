@@ -30,3 +30,6 @@ All 29 candidate guides now have a dedicated learning route. Review-only 292-cou
 
 ## 00:14 validated hardening
 Static raster image pre-decode guards implemented and actual Chromium/WebKit tested, 29 Recall units pass; cross-module seven-namespace backup and Today still pass. The full actual 860-card public review corpus restored into a fresh browser context with review history and media unchanged. All 15 standalone review entry points at desktop/mobile visited, zero failed HTTP/JS/external requests or overflow. Fresh integrated CI required after this wave; actual public Internet account/ranking deployment still out of scope.
+
+## 00:30 quality checkpoint
+Seventh integrated GitHub CI green all four jobs. Restored all 18 frozen verification overlays exactly after independent calibration audit; six further gap proposals and one held threshold are owner-review-only, no automatic catalogue change or retirement. WAV pre-decode resource guard and explicit compressed-audio activation/metadata limit tested both engines (compressed codec safety still open). Optional licensed atlas font comparison and original opt-in review sound tested all 293 expanded cards at both desktop/mobile in Chromium and WebKit; baseline/default approved visuals and main untouched. Exact baseline asset inventory documents unknown licensing and inert placeholders.

@@ -32,3 +32,6 @@
 
 /* WebKit's native numeric spinner imposes a wider intrinsic size on narrow phones. */
 .occlusion-fields>div{min-width:0}.occlusion-fields input[type=number]{width:100%;min-width:0;appearance:textfield;-moz-appearance:textfield}.occlusion-fields input::-webkit-inner-spin-button,.occlusion-fields input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.audio-gate{width:min(330px,100%);max-width:100%;padding:8px;background:#1a1a1a;border:2px solid #111;box-shadow:inset 1px 1px #505050;text-align:left}.audio-gate p{margin:0 0 6px}.audio-gate audio{display:block;width:100%}
+
+.audio-gate audio[hidden]{display:none}

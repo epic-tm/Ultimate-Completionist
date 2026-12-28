@@ -28,3 +28,5 @@ Official references for patterns (not source images to redistribute):
 - SHA256 in `master/shared/fonts/SHA256SUMS`; retrieved from official Google Fonts repository on December 27, 2026.
 
 Before every feature: read this reference and latest user decisions. Implement; test real user entry point; capture 1440×900 desktop and 390×844 mobile screenshots; inspect both; fix issue(s); re-render; check keyboard and touch, overflow, legibility, empty states, functional tests, and record remaining limitations. A preview is not a production release. The approved main interface is the baseline; feature branches preserve it until authorization and tests.
+
+The local atlas exposes an optional licensed-typography comparison (`master/atlas.html?assets=licensed`) retaining original approved default layout and user-supplied frames. It uses the same Pixelify Sans/VT323 as the learning world, tested in both Chromium and WebKit. Review atlas sound reuses the shared opt-in original tick and does not instantiate the baseline embedded WAV. See [specific asset provenance inventory](ASSET-PROVENANCE-REVIEW.md) before approving broader release.

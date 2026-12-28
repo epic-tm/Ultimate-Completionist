@@ -1,5 +1,5 @@
 'use strict';
-if(ucMasterCataloguePreview)document.documentElement.classList.add('uc-master-review');
+if(ucMasterCataloguePreview){document.documentElement.classList.add('uc-master-review');if(new URLSearchParams(location.search).get('assets')==='licensed')document.documentElement.classList.add('licensed-assets')}
 const $=s=>document.querySelector(s);
 const viewport=$('#viewport'),world=$('#world'),nodesEl=$('#nodes'),wires=$('#connections');
 const tablist=$('#domains'),dlg=$('#detail');
@@ -10,7 +10,8 @@ const deepRequest=new URLSearchParams(location.search).get('achievement');
 const [deepDomain,deepId,...deepExtra]=(deepRequest||'').split('/');
 const deepNode=!deepExtra.length&&deepId&&ucById[deepId]?.domain===deepDomain?ucById[deepId]:null;
 let selected=deepNode&&deepDomain!=='convergence'&&Object.hasOwn(trees,deepDomain)?deepDomain:'overview',activeSkill='',sound=true;
-try{sound=localStorage.getItem(soundKey)!=='off'}catch{}
+function readSound(){try{return ucMasterCataloguePreview?parent.ucMasterSound?.enabled()===true:localStorage.getItem(soundKey)!=='off'}catch{return !ucMasterCataloguePreview}}
+sound=readSound();
 const {key:storageKey,rank,summary:rawSummary,progress:rawProgress}=achievementProgress;
 let snapshot=null;
 function captureProgress(){
@@ -554,15 +555,15 @@ function returnToMenu(){
  location.assign('index.html');
 }
 function refreshProgress(){
- loadProgress();try{sound=localStorage.getItem(soundKey)!=='off'}catch{}
+ loadProgress();sound=readSound();
  label();render();if(dlg.open&&current!==null)show(current);achievementCatalog.refresh();
 }
-window.addEventListener('storage',e=>{if(e.key===soundKey||ucAllCategories.some(c=>storageKey(c.id)===e.key))refreshProgress()});
+window.addEventListener('storage',e=>{if(e.key===soundKey||(ucMasterCataloguePreview&&e.key==='uc.master.ui-sound.v1')||ucAllCategories.some(c=>storageKey(c.id)===e.key))refreshProgress()});
 dlg.addEventListener('cancel',()=>playClick());
 document.addEventListener('click',e=>{
  const button=e.target.closest('button');
  if(!button||button.classList.contains('node'))return;
- if(button.id==='sound'){sound=!sound;label();try{localStorage.setItem(soundKey,sound?'on':'off')}catch{}}
+ if(button.id==='sound'){sound=!sound;label();try{if(ucMasterCataloguePreview)parent.ucMasterSound?.set(sound);else localStorage.setItem(soundKey,sound?'on':'off')}catch{}}
  if(button.id==='return'){playClick();returnToMenu();return}
  playClick();
 },true);
