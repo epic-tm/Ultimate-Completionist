@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "cohort": 2028,
-  "lessonCount": 135,
+  "lessonCount": 178,
   "lessons": [
     {
       "id": "lc2028:maths:linear-equations",
@@ -2133,6 +2133,725 @@
         "section": "Assessment · Paper I and II",
         "pdfPage": 20,
         "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:expected-value",
+      "subject": "maths",
+      "title": "Expected value and fair games",
+      "goal": "Calculate expected value of a discrete random variable and interpret it over repeated trials.",
+      "article": "knowledge.mathematics.combinatorics",
+      "prerequisites": [
+        "lc2028:maths:binomial-model"
+      ],
+      "curriculumAlignment": {
+        "section": "1.3 · Random outcomes and expected value",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:sampling-correlation",
+      "subject": "maths",
+      "title": "Sampling, scatterplots and correlation",
+      "goal": "Explain sampling choices and interpret correlation and fit without assuming causation.",
+      "article": "knowledge.mathematics.statistics",
+      "prerequisites": [
+        "lc2028:maths:descriptive-statistics"
+      ],
+      "curriculumAlignment": {
+        "section": "1.5–1.6 · Sampling and graphical data",
+        "pdfPage": 19,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=19",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:distance-ratio",
+      "subject": "maths",
+      "title": "Perpendicular distance and segment ratios",
+      "goal": "Find a point-to-line distance and internally divide a segment in a stated ratio.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:coordinate-geometry"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2 · Coordinate geometry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:trig-identities",
+      "subject": "maths",
+      "title": "Trigonometric identities and double angles",
+      "goal": "Apply and justify core trigonometric identities, preserving valid domains.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:radians-trig"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3 · Trigonometric formulae",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:trig-graphs",
+      "subject": "maths",
+      "title": "Trigonometric graphs and parameters",
+      "goal": "Read amplitude, vertical offset and period for transformed sine and cosine curves.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:radians-trig"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3 · Transformed trigonometric graphs",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:quadratic-graphs",
+      "subject": "maths",
+      "title": "Complete the square and sketch quadratics",
+      "goal": "Find turning points, intercepts and range using completed-square form.",
+      "article": "knowledge.mathematics.functions",
+      "prerequisites": [
+        "lc2028:maths:quadratics"
+      ],
+      "curriculumAlignment": {
+        "section": "5.1 · Functions and complete-square sketches",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:quotient-transcendental",
+      "subject": "maths",
+      "title": "Quotient rule and exponential/log derivatives",
+      "goal": "Differentiate quotients, exponential, logarithmic and trigonometric functions with correct domains.",
+      "article": "knowledge.mathematics.derivatives",
+      "prerequisites": [
+        "lc2028:maths:chain-product",
+        "lc2028:maths:logarithms"
+      ],
+      "curriculumAlignment": {
+        "section": "5.2 · Quotients, exponential, trigonometric and logarithmic derivatives",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:inequalities",
+      "subject": "maths",
+      "title": "Quadratic and rational inequalities",
+      "goal": "Use critical values and sign intervals to solve inequalities, including excluded denominators.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:quadratics",
+        "lc2028:maths:rational-algebra"
+      ],
+      "curriculumAlignment": {
+        "section": "4.3 · Inequalities",
+        "pdfPage": 39,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:resistor-networks",
+      "subject": "physics",
+      "title": "Series and parallel resistor networks",
+      "goal": "Calculate equivalent resistance and predict current and voltage in simple low-voltage circuits.",
+      "article": "knowledge.physics.circuits",
+      "prerequisites": [
+        "lc2028:physics:circuits",
+        "lc2028:physics:charge-resistivity"
+      ],
+      "curriculumAlignment": {
+        "section": "3.3 · Electric circuits, series and parallel",
+        "pdfPage": 24,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:electrical-power",
+      "subject": "physics",
+      "title": "Electrical energy and power",
+      "goal": "Relate power to voltage/current and energy transferred over time.",
+      "article": "knowledge.physics.energy",
+      "prerequisites": [
+        "lc2028:physics:circuits"
+      ],
+      "curriculumAlignment": {
+        "section": "3.3 · Electrical power and conversion of energy",
+        "pdfPage": 24,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:magnetic-force",
+      "subject": "physics",
+      "title": "Magnetic field and force on currents",
+      "goal": "Predict magnetic force magnitude and direction using perpendicular geometry.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:charge-resistivity",
+        "lc2028:physics:forces"
+      ],
+      "curriculumAlignment": {
+        "section": "3.4–3.5 · Magnetic field and force on a conductor",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:transformers",
+      "subject": "physics",
+      "title": "Ideal transformers and AC",
+      "goal": "Use the turns ratio to predict secondary voltage and distinguish AC from DC.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:induction",
+        "lc2028:physics:electrical-power"
+      ],
+      "curriculumAlignment": {
+        "section": "3.6 · Induction and transformers",
+        "pdfPage": 26,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=26",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:lenses",
+      "subject": "physics",
+      "title": "Converging lenses and image distance",
+      "goal": "Calculate focal/image distance and magnification for basic real-image lens cases.",
+      "article": "knowledge.physics.optics",
+      "prerequisites": [
+        "lc2028:physics:refraction"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3 · Converging lenses and image formation",
+        "pdfPage": 21,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:standing-waves",
+      "subject": "physics",
+      "title": "Standing waves and harmonics",
+      "goal": "Connect string length, wavelength and harmonic frequency in simple idealised standing waves.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:waves"
+      ],
+      "curriculumAlignment": {
+        "section": "2.6 · Superposition and stationary waves",
+        "pdfPage": 21,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:diffraction-grating",
+      "subject": "physics",
+      "title": "Interference and diffraction grating",
+      "goal": "Use the ideal grating relation to find wavelength or angle of diffraction maxima.",
+      "article": "knowledge.physics.wave-optics",
+      "prerequisites": [
+        "lc2028:physics:waves",
+        "lc2028:physics:refraction"
+      ],
+      "curriculumAlignment": {
+        "section": "2.6 · Interference and diffraction grating",
+        "pdfPage": 22,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:experiment-graphs",
+      "subject": "physics",
+      "title": "Experiments: repeated measurements and graph slope",
+      "goal": "Use controlled measurements, repeat trials and slopes to estimate a physics parameter with limitations.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:investigation",
+        "lc2028:physics:acceleration"
+      ],
+      "curriculumAlignment": {
+        "section": "Unifying strand U2 · Investigating, error and data analysis",
+        "pdfPage": 14,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:empirical-formula",
+      "subject": "chemistry",
+      "title": "Empirical and molecular formulae",
+      "goal": "Convert masses or percentages to mole ratios and determine molecular formula from molar mass.",
+      "article": "knowledge.chemistry.moles",
+      "prerequisites": [
+        "lc2028:chemistry:moles",
+        "lc2028:chemistry:stoichiometry"
+      ],
+      "curriculumAlignment": {
+        "section": "1.4 · Quantifying matter: stoichiometry",
+        "pdfPage": 20,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:limiting-yield",
+      "subject": "chemistry",
+      "title": "Limiting reagents and percentage yield",
+      "goal": "Use balanced-equation ratios to identify limiting reactant, predicted yield and actual yield percentage.",
+      "article": "knowledge.chemistry.moles",
+      "prerequisites": [
+        "lc2028:chemistry:stoichiometry"
+      ],
+      "curriculumAlignment": {
+        "section": "1.4 · Limiting reagents and yields",
+        "pdfPage": 20,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:hess-law",
+      "subject": "chemistry",
+      "title": "Hess's law and enthalpy cycles",
+      "goal": "Combine thermochemical equations with correct signs and stoichiometric factors.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:thermochemistry"
+      ],
+      "curriculumAlignment": {
+        "section": "3.1 · Hess's law and enthalpy calculation",
+        "pdfPage": 26,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=26",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:rate-graphs",
+      "subject": "chemistry",
+      "title": "Rates: slopes and energy profiles",
+      "goal": "Calculate average and instantaneous rate estimates and interpret catalyst energy profiles.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:rates",
+        "lc2028:chemistry:thermochemistry"
+      ],
+      "curriculumAlignment": {
+        "section": "3.2 · Rate measurements and catalysis",
+        "pdfPage": 26,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=26",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:equilibrium-ice",
+      "subject": "chemistry",
+      "title": "Equilibrium constant and ICE tables",
+      "goal": "Use initial-change-equilibrium tables for simple concentration-based equilibria.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:equilibrium",
+        "lc2028:chemistry:concentration"
+      ],
+      "curriculumAlignment": {
+        "section": "3.3 · Equilibrium constant and calculations",
+        "pdfPage": 27,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=27",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:weak-acids",
+      "subject": "chemistry",
+      "title": "Weak acids, bases and dissociation constants",
+      "goal": "Distinguish strength from concentration and calculate dilute weak-acid equilibria.",
+      "article": "knowledge.chemistry.acids",
+      "prerequisites": [
+        "lc2028:chemistry:acids",
+        "lc2028:chemistry:equilibrium-ice"
+      ],
+      "curriculumAlignment": {
+        "section": "3.4 · Strong and weak acid/base calculations",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:galvanic-cells",
+      "subject": "chemistry",
+      "title": "Galvanic cells and electrode reactions",
+      "goal": "Interpret redox half-equations, electron direction and charge balancing in simple galvanic cells.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:redox"
+      ],
+      "curriculumAlignment": {
+        "section": "3.5 · Electrochemistry and galvanic cells",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:organic-isomers",
+      "subject": "chemistry",
+      "title": "Organic isomers and reaction families",
+      "goal": "Distinguish structural isomers, recognise functional groups and classify simple transformations.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:organic-naming"
+      ],
+      "curriculumAlignment": {
+        "section": "4.2 · Organic structure and reactivity",
+        "pdfPage": 32,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=32",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:chemistry:organic-oxidation",
+      "subject": "chemistry",
+      "title": "Organic oxidation and ester functional groups",
+      "goal": "Recognise oxidation level changes in common organic functional classes and interpretable reaction schemes.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:organic-isomers",
+        "lc2028:chemistry:redox"
+      ],
+      "curriculumAlignment": {
+        "section": "4.2 · Organic transformations",
+        "pdfPage": 33,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=33",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:business:design-thinking",
+      "subject": "business",
+      "title": "Design thinking and feasibility",
+      "goal": "Develop and evaluate an enterprise idea using customer needs and iterative testing.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:enterprise",
+        "lc2028:business:market-research"
+      ],
+      "curriculumAlignment": {
+        "section": "Strand 2, section 2 · Idea development",
+        "pdfPage": 21,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:business:business-model-canvas",
+      "subject": "business",
+      "title": "Business plan and value model canvas",
+      "goal": "Explain how a business model creates, delivers and captures value and connects to planning.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:enterprise",
+        "lc2028:business:digital-models",
+        "lc2028:business:design-thinking"
+      ],
+      "curriculumAlignment": {
+        "section": "Strand 2, section 3 · Business planning and business model canvas",
+        "pdfPage": 21,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:business:marketing-mix",
+      "subject": "business",
+      "title": "Marketing mix, USP and ethical targeting",
+      "goal": "Design and evaluate a coherent marketing mix for a target segment.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:market-research",
+        "lc2028:business:business-model-canvas"
+      ],
+      "curriculumAlignment": {
+        "section": "Strand 2, section 4 · Target market and marketing mix",
+        "pdfPage": 22,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:business:funding-options",
+      "subject": "business",
+      "title": "Sources of finance and cost trade-offs",
+      "goal": "Compare internal funding, debt, equity and other business funding routes in hypothetical cases.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:cash-flow",
+        "lc2028:business:business-model-canvas"
+      ],
+      "curriculumAlignment": {
+        "section": "Strand 2, section 5 · Costs and sources of finance",
+        "pdfPage": 22,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:business:research-plan",
+      "subject": "business",
+      "title": "Project planning, evidence and evaluation",
+      "goal": "Build a reversible practice investigation plan and draw evidence-based conclusions without inventing the live AAC brief.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:investigating",
+        "lc2028:business:market-research"
+      ],
+      "curriculumAlignment": {
+        "section": "U3–U6 · Project planning, evaluating, presenting and sources",
+        "pdfPage": 15,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=15",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:rhythmic-notation",
+      "subject": "music",
+      "title": "Rests, dotted values and ties",
+      "goal": "Calculate rhythmic duration and write valid bar groupings, including silence.",
+      "article": "knowledge.music.rhythm",
+      "prerequisites": [
+        "lc2028:music:rhythm",
+        "lc2028:music:compound-subdivision"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2.1 · Rhythmic values, rests and metre",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:aural-rhythm",
+      "subject": "music",
+      "title": "Aural rhythm: pulse and pattern",
+      "goal": "Identify and reproduce simple and compound beat-groupings using actual original rhythm examples.",
+      "article": "knowledge.music.rhythm",
+      "prerequisites": [
+        "lc2028:music:compound-subdivision",
+        "lc2028:music:rhythmic-notation"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3.4 · General aural rhythmic skills",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:music:harmony-voice-leading",
+      "subject": "music",
+      "title": "Basic harmonic voice leading and non-chord notes",
+      "goal": "Apply simple chord-tone support and recognise passing notes while respecting independent melodic lines.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:diatonic-triads",
+        "lc2028:music:inversions-v7",
+        "lc2028:music:non-chord-and-modulation"
+      ],
+      "curriculumAlignment": {
+        "section": "2.2.1–2.2.2 · Harmony and non-chord notes",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:proof-contradiction",
+      "subject": "maths",
+      "title": "Proof by contradiction and irrationality",
+      "goal": "Show a mathematical statement by assuming its negation and deriving an impossibility.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:induction"
+      ],
+      "curriculumAlignment": {
+        "section": "3.1 · Proof of irrationality; 2.1 deductive reasoning",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:maths:trig-3d",
+      "subject": "maths",
+      "title": "Three-dimensional trigonometry",
+      "goal": "Resolve spatial distance and angles by identifying relevant perpendicular plane triangles.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:trigonometry",
+        "lc2028:maths:sine-cosine-rules"
+      ],
+      "curriculumAlignment": {
+        "section": "2.3 · Trigonometry in 3D",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:physics:pendulum-data",
+      "subject": "physics",
+      "title": "Simple pendulum and experimental graph",
+      "goal": "Use period-length relationship and analyse an illustrative graph with small-angle assumptions.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:experiment-graphs",
+        "lc2028:physics:constant-acceleration"
+      ],
+      "curriculumAlignment": {
+        "section": "1.5 · Gravitational field: pendulum model for g",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:functional-genres",
+      "subject": "english",
+      "title": "Functional writing: register and genre",
+      "goal": "Adapt a response to actual task type, audience and purpose without relying on fixed templates.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:composition",
+        "lc2028:english:persuasion-style"
+      ],
+      "curriculumAlignment": {
+        "section": "Language of persuasion and composing",
+        "pdfPage": 12,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=12",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:literary-symbolism",
+      "subject": "english",
+      "title": "Motif, symbolism and textual interpretation",
+      "goal": "Develop supported claims about recurring images, symbols and dramatic/literary devices.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:single-text-thesis",
+        "lc2028:english:narrative-voice"
+      ],
+      "curriculumAlignment": {
+        "section": "Literary appreciation and aesthetics",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:english:comparative-paragraph",
+      "subject": "english",
+      "title": "Sustained comparative paragraph and synthesis",
+      "goal": "Turn evidence from selected texts into an integrated argument with precise linking sentences.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:comparative-theme",
+        "lc2028:english:comparative-genre"
+      ],
+      "curriculumAlignment": {
+        "section": "2028 circular · HL comparative modes",
+        "pdfPage": 3,
+        "url": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:irish:question-words",
+      "subject": "irish",
+      "title": "Ceistfhocail · Question words and answers",
+      "goal": "Listen for common question words and respond with the requested type of information.",
+      "article": "knowledge.languages.proficiency",
+      "prerequisites": [
+        "lc2028:irish:school-oral",
+        "lc2028:irish:yes-no"
+      ],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Feidhmeanna; fiafraí",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:irish:negation-time",
+      "subject": "irish",
+      "title": "Abairtí diúltacha · Negation and time",
+      "goal": "Form common negative Irish sentences with time and verb agreement.",
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:past-tense",
+        "lc2028:irish:future-plans"
+      ],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Feidhmeanna agus aimsirí",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:irish:comparisons-preferences",
+      "subject": "irish",
+      "title": "Roghanna · Preferences and comparisons",
+      "goal": "Express a choice, compare familiar options and explain reasons in simple Irish.",
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:opinion-paragraph",
+        "lc2028:irish:question-words"
+      ],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Feidhmeanna; rogha agus tuairim",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      }
+    },
+    {
+      "id": "lc2028:irish:listening-details",
+      "subject": "irish",
+      "title": "Éisteacht · Gist and specific information",
+      "goal": "Listen to an original spoken passage and extract a relevant detail without seeing the transcript first.",
+      "article": null,
+      "prerequisites": [
+        "lc2028:irish:listening",
+        "lc2028:irish:question-words"
+      ],
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Cuspóirí Múinteoireachta; éisteacht",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       }
     }
@@ -5376,6 +6095,1038 @@
         "LC 2028",
         "English",
         "Paper I and II: authentic practice plan"
+      ]
+    },
+    {
+      "id": "lc2028:maths:expected-value:recall:1",
+      "front": "Expected value formula?",
+      "back": "Sum of each outcome times its probability.",
+      "topicId": "lc2028:maths:expected-value",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Expected value and fair games"
+      ]
+    },
+    {
+      "id": "lc2028:maths:expected-value:recall:2",
+      "front": "Fair expected net gain?",
+      "back": "Zero.",
+      "topicId": "lc2028:maths:expected-value",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Expected value and fair games"
+      ]
+    },
+    {
+      "id": "lc2028:maths:sampling-correlation:recall:1",
+      "front": "Range of Pearson r?",
+      "back": "−1 to +1.",
+      "topicId": "lc2028:maths:sampling-correlation",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=19",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Sampling, scatterplots and correlation"
+      ]
+    },
+    {
+      "id": "lc2028:maths:sampling-correlation:recall:2",
+      "front": "Why randomise?",
+      "back": "Reduce selection/confounding bias in suitable study designs.",
+      "topicId": "lc2028:maths:sampling-correlation",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=19",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Sampling, scatterplots and correlation"
+      ]
+    },
+    {
+      "id": "lc2028:maths:distance-ratio:recall:1",
+      "front": "Point-line distance denominator?",
+      "back": "√(a²+b²).",
+      "topicId": "lc2028:maths:distance-ratio",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Perpendicular distance and segment ratios"
+      ]
+    },
+    {
+      "id": "lc2028:maths:distance-ratio:recall:2",
+      "front": "AP:PB=m:n fraction from A?",
+      "back": "m/(m+n).",
+      "topicId": "lc2028:maths:distance-ratio",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Perpendicular distance and segment ratios"
+      ]
+    },
+    {
+      "id": "lc2028:maths:trig-identities:recall:1",
+      "front": "sin double-angle identity?",
+      "back": "2sinθcosθ.",
+      "topicId": "lc2028:maths:trig-identities",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Trigonometric identities and double angles"
+      ]
+    },
+    {
+      "id": "lc2028:maths:trig-identities:recall:2",
+      "front": "Why note sinθ≠0 before division?",
+      "back": "Division by zero invalid; may lose solutions.",
+      "topicId": "lc2028:maths:trig-identities",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Trigonometric identities and double angles"
+      ]
+    },
+    {
+      "id": "lc2028:maths:trig-graphs:recall:1",
+      "front": "Amplitude of a+b sin(cx)?",
+      "back": "|b|.",
+      "topicId": "lc2028:maths:trig-graphs",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Trigonometric graphs and parameters"
+      ]
+    },
+    {
+      "id": "lc2028:maths:trig-graphs:recall:2",
+      "front": "Period in radians?",
+      "back": "2π/|c| when c≠0.",
+      "topicId": "lc2028:maths:trig-graphs",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Trigonometric graphs and parameters"
+      ]
+    },
+    {
+      "id": "lc2028:maths:quadratic-graphs:recall:1",
+      "front": "Vertex x-coordinate?",
+      "back": "−b/(2a).",
+      "topicId": "lc2028:maths:quadratic-graphs",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Complete the square and sketch quadratics"
+      ]
+    },
+    {
+      "id": "lc2028:maths:quadratic-graphs:recall:2",
+      "front": "If a<0, vertex is?",
+      "back": "Maximum.",
+      "topicId": "lc2028:maths:quadratic-graphs",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Complete the square and sketch quadratics"
+      ]
+    },
+    {
+      "id": "lc2028:maths:quotient-transcendental:recall:1",
+      "front": "Quotient derivative numerator?",
+      "back": "f′g−fg′.",
+      "topicId": "lc2028:maths:quotient-transcendental",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Quotient rule and exponential/log derivatives"
+      ]
+    },
+    {
+      "id": "lc2028:maths:quotient-transcendental:recall:2",
+      "front": "d/dx ln x?",
+      "back": "1/x for x>0.",
+      "topicId": "lc2028:maths:quotient-transcendental",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Quotient rule and exponential/log derivatives"
+      ]
+    },
+    {
+      "id": "lc2028:maths:inequalities:recall:1",
+      "front": "What must always be excluded in rational inequalities?",
+      "back": "Denominator zeros.",
+      "topicId": "lc2028:maths:inequalities",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Quadratic and rational inequalities"
+      ]
+    },
+    {
+      "id": "lc2028:maths:inequalities:recall:2",
+      "front": "When reverse inequality direction?",
+      "back": "Multiplying/dividing by a negative number.",
+      "topicId": "lc2028:maths:inequalities",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Quadratic and rational inequalities"
+      ]
+    },
+    {
+      "id": "lc2028:physics:resistor-networks:recall:1",
+      "front": "Same quantity in series?",
+      "back": "Current.",
+      "topicId": "lc2028:physics:resistor-networks",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Series and parallel resistor networks"
+      ]
+    },
+    {
+      "id": "lc2028:physics:resistor-networks:recall:2",
+      "front": "Same quantity in parallel?",
+      "back": "Potential difference.",
+      "topicId": "lc2028:physics:resistor-networks",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Series and parallel resistor networks"
+      ]
+    },
+    {
+      "id": "lc2028:physics:electrical-power:recall:1",
+      "front": "Power formula using V,I?",
+      "back": "P=VI.",
+      "topicId": "lc2028:physics:electrical-power",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Electrical energy and power"
+      ]
+    },
+    {
+      "id": "lc2028:physics:electrical-power:recall:2",
+      "front": "1 kWh in joules?",
+      "back": "3.6 million J.",
+      "topicId": "lc2028:physics:electrical-power",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Electrical energy and power"
+      ]
+    },
+    {
+      "id": "lc2028:physics:magnetic-force:recall:1",
+      "front": "Equation for perpendicular magnetic force?",
+      "back": "F=BIL.",
+      "topicId": "lc2028:physics:magnetic-force",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Magnetic field and force on currents"
+      ]
+    },
+    {
+      "id": "lc2028:physics:magnetic-force:recall:2",
+      "front": "Unit of magnetic flux density?",
+      "back": "Tesla (T).",
+      "topicId": "lc2028:physics:magnetic-force",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Magnetic field and force on currents"
+      ]
+    },
+    {
+      "id": "lc2028:physics:transformers:recall:1",
+      "front": "Transformer turns relation?",
+      "back": "Vs/Vp=Ns/Np.",
+      "topicId": "lc2028:physics:transformers",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=26",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Ideal transformers and AC"
+      ]
+    },
+    {
+      "id": "lc2028:physics:transformers:recall:2",
+      "front": "What drives induction?",
+      "back": "Change of flux linkage.",
+      "topicId": "lc2028:physics:transformers",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=26",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Ideal transformers and AC"
+      ]
+    },
+    {
+      "id": "lc2028:physics:lenses:recall:1",
+      "front": "Thin lens relation?",
+      "back": "1/f=1/u+1/v (consistent conventions).",
+      "topicId": "lc2028:physics:lenses",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Converging lenses and image distance"
+      ]
+    },
+    {
+      "id": "lc2028:physics:lenses:recall:2",
+      "front": "Magnification magnitude for real distances?",
+      "back": "v/u.",
+      "topicId": "lc2028:physics:lenses",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Converging lenses and image distance"
+      ]
+    },
+    {
+      "id": "lc2028:physics:standing-waves:recall:1",
+      "front": "Node?",
+      "back": "Point of zero displacement in ideal standing wave.",
+      "topicId": "lc2028:physics:standing-waves",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Standing waves and harmonics"
+      ]
+    },
+    {
+      "id": "lc2028:physics:standing-waves:recall:2",
+      "front": "Fixed-string harmonic wavelength?",
+      "back": "2L/n.",
+      "topicId": "lc2028:physics:standing-waves",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Standing waves and harmonics"
+      ]
+    },
+    {
+      "id": "lc2028:physics:diffraction-grating:recall:1",
+      "front": "Grating formula?",
+      "back": "d sinθ=nλ.",
+      "topicId": "lc2028:physics:diffraction-grating",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Interference and diffraction grating"
+      ]
+    },
+    {
+      "id": "lc2028:physics:diffraction-grating:recall:2",
+      "front": "Line density to spacing?",
+      "back": "d=1/N with N in lines/m.",
+      "topicId": "lc2028:physics:diffraction-grating",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Interference and diffraction grating"
+      ]
+    },
+    {
+      "id": "lc2028:physics:experiment-graphs:recall:1",
+      "front": "Gradient units?",
+      "back": "Vertical-axis quantity units divided by horizontal-axis units.",
+      "topicId": "lc2028:physics:experiment-graphs",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Experiments: repeated measurements and graph slope"
+      ]
+    },
+    {
+      "id": "lc2028:physics:experiment-graphs:recall:2",
+      "front": "Does averaging remove systematic offset?",
+      "back": "No.",
+      "topicId": "lc2028:physics:experiment-graphs",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Experiments: repeated measurements and graph slope"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:empirical-formula:recall:1",
+      "front": "Empirical formula?",
+      "back": "Simplest whole-number atom ratio.",
+      "topicId": "lc2028:chemistry:empirical-formula",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=20",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Empirical and molecular formulae"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:empirical-formula:recall:2",
+      "front": "Why divide masses by atomic molar masses?",
+      "back": "Atom ratios correspond to amount, not mass.",
+      "topicId": "lc2028:chemistry:empirical-formula",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=20",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Empirical and molecular formulae"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:limiting-yield:recall:1",
+      "front": "Limiting comparison?",
+      "back": "n divided by balanced coefficient.",
+      "topicId": "lc2028:chemistry:limiting-yield",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=20",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Limiting reagents and percentage yield"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:limiting-yield:recall:2",
+      "front": "Yield percent formula?",
+      "back": "Actual/theoretical ×100.",
+      "topicId": "lc2028:chemistry:limiting-yield",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=20",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Limiting reagents and percentage yield"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:hess-law:recall:1",
+      "front": "Hess's law principle?",
+      "back": "Net enthalpy change independent of pathway for same states.",
+      "topicId": "lc2028:chemistry:hess-law",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=26",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Hess's law and enthalpy cycles"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:hess-law:recall:2",
+      "front": "Reverse equation effect?",
+      "back": "Reverse ΔH sign.",
+      "topicId": "lc2028:chemistry:hess-law",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=26",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Hess's law and enthalpy cycles"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:rate-graphs:recall:1",
+      "front": "Instantaneous rate from graph?",
+      "back": "Slope of tangent.",
+      "topicId": "lc2028:chemistry:rate-graphs",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=26",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Rates: slopes and energy profiles"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:rate-graphs:recall:2",
+      "front": "Catalyst effect on ΔH?",
+      "back": "No change for same states.",
+      "topicId": "lc2028:chemistry:rate-graphs",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=26",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Rates: slopes and energy profiles"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:equilibrium-ice:recall:1",
+      "front": "ICE letters?",
+      "back": "Initial, Change, Equilibrium.",
+      "topicId": "lc2028:chemistry:equilibrium-ice",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=27",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Equilibrium constant and ICE tables"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:equilibrium-ice:recall:2",
+      "front": "Which concentrations in Kc expression?",
+      "back": "Equilibrium concentrations.",
+      "topicId": "lc2028:chemistry:equilibrium-ice",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=27",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Equilibrium constant and ICE tables"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:weak-acids:recall:1",
+      "front": "Ka expression for monoprotic HA?",
+      "back": "[H⁺][A⁻]/[HA].",
+      "topicId": "lc2028:chemistry:weak-acids",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Weak acids, bases and dissociation constants"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:weak-acids:recall:2",
+      "front": "Strong vs concentrated?",
+      "back": "Strength describes extent of dissociation; concentration amount/volume.",
+      "topicId": "lc2028:chemistry:weak-acids",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Weak acids, bases and dissociation constants"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:galvanic-cells:recall:1",
+      "front": "Oxidation electrode?",
+      "back": "Anode.",
+      "topicId": "lc2028:chemistry:galvanic-cells",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Galvanic cells and electrode reactions"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:galvanic-cells:recall:2",
+      "front": "Electron direction in spontaneous cell?",
+      "back": "From anode to cathode through external circuit.",
+      "topicId": "lc2028:chemistry:galvanic-cells",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Galvanic cells and electrode reactions"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:organic-isomers:recall:1",
+      "front": "Structural isomer definition?",
+      "back": "Same molecular formula, different connectivity.",
+      "topicId": "lc2028:chemistry:organic-isomers",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=32",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Organic isomers and reaction families"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:organic-isomers:recall:2",
+      "front": "Addition reaction?",
+      "back": "Atoms/groups add, often across a multiple bond.",
+      "topicId": "lc2028:chemistry:organic-isomers",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=32",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Organic isomers and reaction families"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:organic-oxidation:recall:1",
+      "front": "Primary alcohol oxidation intermediate?",
+      "back": "Aldehyde.",
+      "topicId": "lc2028:chemistry:organic-oxidation",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=33",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Organic oxidation and ester functional groups"
+      ]
+    },
+    {
+      "id": "lc2028:chemistry:organic-oxidation:recall:2",
+      "front": "Secondary alcohol oxidation product?",
+      "back": "Ketone.",
+      "topicId": "lc2028:chemistry:organic-oxidation",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=33",
+      "tags": [
+        "LC 2028",
+        "Chemistry",
+        "Organic oxidation and ester functional groups"
+      ]
+    },
+    {
+      "id": "lc2028:business:design-thinking:recall:1",
+      "front": "Design thinking phases in specification?",
+      "back": "Clarify, ideate, develop, implement.",
+      "topicId": "lc2028:business:design-thinking",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Design thinking and feasibility"
+      ]
+    },
+    {
+      "id": "lc2028:business:design-thinking:recall:2",
+      "front": "Feasibility key question?",
+      "back": "Is the idea practicable, wanted and sustainable under constraints?",
+      "topicId": "lc2028:business:design-thinking",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Design thinking and feasibility"
+      ]
+    },
+    {
+      "id": "lc2028:business:business-model-canvas:recall:1",
+      "front": "What does business model explain?",
+      "back": "How an enterprise creates, delivers and captures value.",
+      "topicId": "lc2028:business:business-model-canvas",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Business plan and value model canvas"
+      ]
+    },
+    {
+      "id": "lc2028:business:business-model-canvas:recall:2",
+      "front": "Why update a plan?",
+      "back": "Evidence, context and resources change.",
+      "topicId": "lc2028:business:business-model-canvas",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Business plan and value model canvas"
+      ]
+    },
+    {
+      "id": "lc2028:business:marketing-mix:recall:1",
+      "front": "USP means?",
+      "back": "Unique selling point.",
+      "topicId": "lc2028:business:marketing-mix",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Marketing mix, USP and ethical targeting"
+      ]
+    },
+    {
+      "id": "lc2028:business:marketing-mix:recall:2",
+      "front": "Why align marketing mix?",
+      "back": "Elements should reinforce intended customer value and positioning.",
+      "topicId": "lc2028:business:marketing-mix",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Marketing mix, USP and ethical targeting"
+      ]
+    },
+    {
+      "id": "lc2028:business:funding-options:recall:1",
+      "front": "Debt means?",
+      "back": "Funds borrowed under repayment obligations.",
+      "topicId": "lc2028:business:funding-options",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Sources of finance and cost trade-offs"
+      ]
+    },
+    {
+      "id": "lc2028:business:funding-options:recall:2",
+      "front": "Equity usually implies?",
+      "back": "Ownership stake and associated rights.",
+      "topicId": "lc2028:business:funding-options",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Sources of finance and cost trade-offs"
+      ]
+    },
+    {
+      "id": "lc2028:business:research-plan:recall:1",
+      "front": "Project plan includes?",
+      "back": "Purpose, goals, tasks, resources, schedule, risks and evaluation.",
+      "topicId": "lc2028:business:research-plan",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=15",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Project planning, evidence and evaluation"
+      ]
+    },
+    {
+      "id": "lc2028:business:research-plan:recall:2",
+      "front": "What must a conclusion distinguish?",
+      "back": "Evidence, inference and recommendation.",
+      "topicId": "lc2028:business:research-plan",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=15",
+      "tags": [
+        "LC 2028",
+        "Business",
+        "Project planning, evidence and evaluation"
+      ]
+    },
+    {
+      "id": "lc2028:music:rhythmic-notation:recall:1",
+      "front": "Dot adds?",
+      "back": "Half original duration.",
+      "topicId": "lc2028:music:rhythmic-notation",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Rests, dotted values and ties"
+      ]
+    },
+    {
+      "id": "lc2028:music:rhythmic-notation:recall:2",
+      "front": "Tie connects?",
+      "back": "Adjacent notes of the same pitch without reattack.",
+      "topicId": "lc2028:music:rhythmic-notation",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Rests, dotted values and ties"
+      ]
+    },
+    {
+      "id": "lc2028:music:aural-rhythm:recall:1",
+      "front": "Pulse versus rhythm?",
+      "back": "Pulse is beat; rhythm is pattern of durations/accents.",
+      "topicId": "lc2028:music:aural-rhythm",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Aural rhythm: pulse and pattern"
+      ]
+    },
+    {
+      "id": "lc2028:music:aural-rhythm:recall:2",
+      "front": "Compound subdivision?",
+      "back": "Three equal parts per main beat.",
+      "topicId": "lc2028:music:aural-rhythm",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Aural rhythm: pulse and pattern"
+      ]
+    },
+    {
+      "id": "lc2028:music:harmony-voice-leading:recall:1",
+      "front": "First inversion bass?",
+      "back": "Chord's third.",
+      "topicId": "lc2028:music:harmony-voice-leading",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=11",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Basic harmonic voice leading and non-chord notes"
+      ]
+    },
+    {
+      "id": "lc2028:music:harmony-voice-leading:recall:2",
+      "front": "Passing note?",
+      "back": "Non-chord note connecting notes by step in context.",
+      "topicId": "lc2028:music:harmony-voice-leading",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=11",
+      "tags": [
+        "LC 2028",
+        "Music",
+        "Basic harmonic voice leading and non-chord notes"
+      ]
+    },
+    {
+      "id": "lc2028:maths:proof-contradiction:recall:1",
+      "front": "Core contradiction proof route?",
+      "back": "Assume negation, derive impossible result.",
+      "topicId": "lc2028:maths:proof-contradiction",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Proof by contradiction and irrationality"
+      ]
+    },
+    {
+      "id": "lc2028:maths:proof-contradiction:recall:2",
+      "front": "Parity fact used for √2?",
+      "back": "If a² is even, a is even.",
+      "topicId": "lc2028:maths:proof-contradiction",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Proof by contradiction and irrationality"
+      ]
+    },
+    {
+      "id": "lc2028:maths:trig-3d:recall:1",
+      "front": "Space diagonal formula?",
+      "back": "√(a²+b²+c²) for perpendicular sides.",
+      "topicId": "lc2028:maths:trig-3d",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Three-dimensional trigonometry"
+      ]
+    },
+    {
+      "id": "lc2028:maths:trig-3d:recall:2",
+      "front": "Line-plane angle uses?",
+      "back": "Line and its orthogonal projection.",
+      "topicId": "lc2028:maths:trig-3d",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+      "tags": [
+        "LC 2028",
+        "Mathematics",
+        "Three-dimensional trigonometry"
+      ]
+    },
+    {
+      "id": "lc2028:physics:pendulum-data:recall:1",
+      "front": "T-l relation?",
+      "back": "T=2π√(ℓ/g), small angle.",
+      "topicId": "lc2028:physics:pendulum-data",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Simple pendulum and experimental graph"
+      ]
+    },
+    {
+      "id": "lc2028:physics:pendulum-data:recall:2",
+      "front": "Gradient of T² vs ℓ?",
+      "back": "4π²/g.",
+      "topicId": "lc2028:physics:pendulum-data",
+      "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=17",
+      "tags": [
+        "LC 2028",
+        "Physics",
+        "Simple pendulum and experimental graph"
+      ]
+    },
+    {
+      "id": "lc2028:english:functional-genres:recall:1",
+      "front": "What is register?",
+      "back": "Style/formality appropriate to context.",
+      "topicId": "lc2028:english:functional-genres",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=12",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Functional writing: register and genre"
+      ]
+    },
+    {
+      "id": "lc2028:english:functional-genres:recall:2",
+      "front": "What should determine genre features?",
+      "back": "Actual task, audience and purpose.",
+      "topicId": "lc2028:english:functional-genres",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=12",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Functional writing: register and genre"
+      ]
+    },
+    {
+      "id": "lc2028:english:literary-symbolism:recall:1",
+      "front": "Motif?",
+      "back": "A recurring element or pattern.",
+      "topicId": "lc2028:english:literary-symbolism",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Motif, symbolism and textual interpretation"
+      ]
+    },
+    {
+      "id": "lc2028:english:literary-symbolism:recall:2",
+      "front": "Symbol?",
+      "back": "Element suggesting meaning beyond literal role.",
+      "topicId": "lc2028:english:literary-symbolism",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Motif, symbolism and textual interpretation"
+      ]
+    },
+    {
+      "id": "lc2028:english:comparative-paragraph:recall:1",
+      "front": "Comparative link should do what?",
+      "back": "Explain relationship between evidence/interpretations.",
+      "topicId": "lc2028:english:comparative-paragraph",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Sustained comparative paragraph and synthesis"
+      ]
+    },
+    {
+      "id": "lc2028:english:comparative-paragraph:recall:2",
+      "front": "Where verify actual modes?",
+      "back": "June 2028 prescribed circular and school plan.",
+      "topicId": "lc2028:english:comparative-paragraph",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+      "tags": [
+        "LC 2028",
+        "English",
+        "Sustained comparative paragraph and synthesis"
+      ]
+    },
+    {
+      "id": "lc2028:irish:question-words:recall:1",
+      "front": "Cá?",
+      "back": "Where?",
+      "topicId": "lc2028:irish:question-words",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Ceistfhocail · Question words and answers"
+      ]
+    },
+    {
+      "id": "lc2028:irish:question-words:recall:2",
+      "front": "Cén fáth?",
+      "back": "Why?",
+      "topicId": "lc2028:irish:question-words",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Ceistfhocail · Question words and answers"
+      ]
+    },
+    {
+      "id": "lc2028:irish:negation-time:recall:1",
+      "front": "Present negative bí?",
+      "back": "Níl.",
+      "topicId": "lc2028:irish:negation-time",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Abairtí diúltacha · Negation and time"
+      ]
+    },
+    {
+      "id": "lc2028:irish:negation-time:recall:2",
+      "front": "Past negative bí?",
+      "back": "Ní raibh.",
+      "topicId": "lc2028:irish:negation-time",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Abairtí diúltacha · Negation and time"
+      ]
+    },
+    {
+      "id": "lc2028:irish:comparisons-preferences:recall:1",
+      "front": "I prefer…?",
+      "back": "Is fearr liom…",
+      "topicId": "lc2028:irish:comparisons-preferences",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Roghanna · Preferences and comparisons"
+      ]
+    },
+    {
+      "id": "lc2028:irish:comparisons-preferences:recall:2",
+      "front": "Than?",
+      "back": "ná.",
+      "topicId": "lc2028:irish:comparisons-preferences",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Roghanna · Preferences and comparisons"
+      ]
+    },
+    {
+      "id": "lc2028:irish:listening-details:recall:1",
+      "front": "First listening goal?",
+      "back": "Identify gist/context.",
+      "topicId": "lc2028:irish:listening-details",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Éisteacht · Gist and specific information"
+      ]
+    },
+    {
+      "id": "lc2028:irish:listening-details:recall:2",
+      "front": "After hearing detail?",
+      "back": "Check requested information against context.",
+      "topicId": "lc2028:irish:listening-details",
+      "sourceUrl": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
+      "tags": [
+        "LC 2028",
+        "Irish",
+        "Éisteacht · Gist and specific information"
       ]
     }
   ]

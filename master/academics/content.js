@@ -10232,6 +10232,3197 @@
         "scope": "Partial concept coverage, not the complete curriculum outcome"
       },
       "pitfall": "Do not assign a grade from a generic checklist. Use actual marking criteria, teacher feedback and repeated evidence."
+    },
+    {
+      "id": "lc2028:maths:expected-value",
+      "subject": "maths",
+      "strand": "Statistics and probability",
+      "title": "Expected value and fair games",
+      "goal": "Calculate expected value of a discrete random variable and interpret it over repeated trials.",
+      "notes": [
+        "Expected value E(X)=Σxp(x); probabilities must sum to 1. It is the long-run mean of repeated independent trials, not a guaranteed result.",
+        "For a cost or gain, define net outcomes consistently. A fair game in expected monetary terms has expected net gain zero; fairness does not mean every person breaks even.",
+        "Variance or risk may distinguish options with identical expected values."
+      ],
+      "worked": [
+        "A fictional fundraiser raffle: a prize of €10 with probability 0.1, otherwise €0. Entry costs €2.",
+        "Expected gross prize=10×0.1=€1.",
+        "Expected net gain=€1−€2=−€1 per entry, not a promise of loss on an individual trial."
+      ],
+      "guided": {
+        "prompt": "A score is 6 with probability 0.25, otherwise 2. Expected score?",
+        "hint": "6×.25+2×.75.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A random outcome is −2 with probability .6 and 7 with probability .4. Expected value?",
+        "hint": "Weight signed outcomes.",
+        "solution": "−1.2+2.8=1.6.",
+        "answer": 1.6,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "For a classroom board game, score 8 with chance .2, 3 with chance .5, 0 otherwise. Find expected score.",
+        "hint": "Remaining probability .3.",
+        "solution": "1.6+1.5=3.1.",
+        "answer": 3.1,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "A game has prizes 12 with probability 1/4 and 0 otherwise. Entry cost for expected net zero?",
+        "hint": "Expected gross value.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Expected value formula?",
+          "back": "Sum of each outcome times its probability."
+        },
+        {
+          "front": "Fair expected net gain?",
+          "back": "Zero."
+        }
+      ],
+      "article": "knowledge.mathematics.combinatorics",
+      "prerequisites": [
+        "lc2028:maths:binomial-model"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.3 · Random outcomes and expected value",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not average possible outcomes without their probabilities; expected value is not the most likely value."
+    },
+    {
+      "id": "lc2028:maths:sampling-correlation",
+      "subject": "maths",
+      "strand": "Statistics and probability",
+      "title": "Sampling, scatterplots and correlation",
+      "goal": "Explain sampling choices and interpret correlation and fit without assuming causation.",
+      "notes": [
+        "A simple random sample gives each possible sample of its size equal probability (under the specified design); stratified sampling draws from groups, cluster sampling selects clusters, quotas aim for specified group counts but need not randomise.",
+        "A scatterplot shows paired observations. Correlation r ranges −1 to +1 and measures linear association; r near zero does not rule out nonlinear association.",
+        "A fitted trend supports interpolation under conditions comparable to the data. Extrapolation beyond observed data and causal interpretation need extra evidence."
+      ],
+      "worked": [
+        "A school surveys only students who volunteer in a science club to estimate school-wide science interest.",
+        "The sample may overrepresent interested pupils; random selection from year groups improves representation.",
+        "An observed relationship between weekly study and scores may involve prior knowledge or other factors."
+      ],
+      "guided": {
+        "prompt": "Which sampling approach selects random students within each of six year groups?",
+        "hint": "Groups are strata.",
+        "solution": "Stratified sampling.",
+        "rubric": [
+          "Stratified"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Interpret r=−0.91, without causal claims.",
+        "hint": "Strong negative linear association.",
+        "solution": "Higher x tends to pair with lower y; strong negative linear relationship.",
+        "rubric": [
+          "Strong",
+          "Negative",
+          "Linear association"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "A fitted line predicts a height of 170 cm at age 16; the sample ages span 10–16. Why is predicting at age 35 weaker?",
+        "hint": "Extrapolation beyond observed range.",
+        "solution": "Relationship may change; prediction extends far beyond sample.",
+        "rubric": [
+          "Extrapolation",
+          "Model limitation"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Can r=0 exclude a strong U-shaped relationship? Explain.",
+        "hint": "r measures linear association.",
+        "solution": "No, a strong nonlinear association may have near-zero r.",
+        "rubric": [
+          "No",
+          "Linear measure"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Range of Pearson r?",
+          "back": "−1 to +1."
+        },
+        {
+          "front": "Why randomise?",
+          "back": "Reduce selection/confounding bias in suitable study designs."
+        }
+      ],
+      "article": "knowledge.mathematics.statistics",
+      "prerequisites": [
+        "lc2028:maths:descriptive-statistics"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.5–1.6 · Sampling and graphical data",
+        "pdfPage": 19,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=19",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Strong correlation does not itself establish that one variable causes the other to change."
+    },
+    {
+      "id": "lc2028:maths:distance-ratio",
+      "subject": "maths",
+      "strand": "Geometry and trigonometry",
+      "title": "Perpendicular distance and segment ratios",
+      "goal": "Find a point-to-line distance and internally divide a segment in a stated ratio.",
+      "notes": [
+        "Perpendicular distance from (x₀,y₀) to ax+by+c=0 is |ax₀+by₀+c|/√(a²+b²). Convert the line to this form first.",
+        "If AP:PB=m:n for A(x₁,y₁), B(x₂,y₂), then P=((nx₁+mx₂)/(m+n),(ny₁+my₂)/(m+n)). Alternatively travel m/(m+n) of the displacement A→B.",
+        "Distance is nonnegative; check the ratio order by asking whether P should be closer to A or B."
+      ],
+      "worked": [
+        "Find distance from (2,1) to 3x+4y−10=0.",
+        "Numerator |6+4−10|=0; denominator 5.",
+        "Distance zero, because the point lies on the line."
+      ],
+      "guided": {
+        "prompt": "Distance from origin to 3x+4y−15=0?",
+        "hint": "|−15|/5.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A=(0,0), B=(10,5), AP:PB=2:3. Find P's x-coordinate.",
+        "hint": "Travel 2/5 of B−A.",
+        "solution": "4.",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A=(−2,1), B=(4,9), AP:PB=1:2. Find P(x,y).",
+        "hint": "One third of displacement from A.",
+        "solution": "P=(0,11/3).",
+        "rubric": [
+          "x=0",
+          "y=11/3"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Distance from (1,2) to x=4?",
+        "hint": "Vertical line; horizontal distance.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Point-line distance denominator?",
+          "back": "√(a²+b²)."
+        },
+        {
+          "front": "AP:PB=m:n fraction from A?",
+          "back": "m/(m+n)."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:coordinate-geometry"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2 · Coordinate geometry",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Weight coordinates in the correct direction; AP:PB=1:3 places P closer to A."
+    },
+    {
+      "id": "lc2028:maths:trig-identities",
+      "subject": "maths",
+      "strand": "Geometry and trigonometry",
+      "title": "Trigonometric identities and double angles",
+      "goal": "Apply and justify core trigonometric identities, preserving valid domains.",
+      "notes": [
+        "sin²θ+cos²θ=1 follows from the unit circle. tanθ=sinθ/cosθ when cosθ≠0.",
+        "sin(α+β)=sinα cosβ+cosα sinβ; cos(α+β)=cosα cosβ−sinα sinβ. Substituting α=β gives sin2θ=2sinθcosθ, cos2θ=cos²θ−sin²θ.",
+        "In identities work with one side or equivalent valid steps. Dividing by a quantity that might be zero may discard cases in equations."
+      ],
+      "worked": [
+        "Given sinθ=3/5 and θ acute, prove cos2θ=7/25.",
+        "cosθ=4/5 from identity and positive quadrant.",
+        "cos²θ−sin²θ=16/25−9/25=7/25."
+      ],
+      "guided": {
+        "prompt": "If sinθ=5/13 and θ acute, find sin2θ.",
+        "hint": "cosθ=12/13; double-angle.",
+        "solution": "120/169.",
+        "answer": 0.7100591715976331,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "If cosθ=3/5, what is cos2θ?",
+        "hint": "2cos²θ−1.",
+        "solution": "−7/25.",
+        "answer": -0.28,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Simplify (1−cos²θ)/sinθ where sinθ≠0, and give excluded angles in radians.",
+        "hint": "Numerator sin²θ.",
+        "solution": "sinθ; exclude θ=kπ, k integer.",
+        "rubric": [
+          "sinθ",
+          "θ=kπ excluded"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "If θ=π/6, find cos2θ.",
+        "hint": "2θ=π/3.",
+        "solution": "1/2.",
+        "answer": 0.5,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "sin double-angle identity?",
+          "back": "2sinθcosθ."
+        },
+        {
+          "front": "Why note sinθ≠0 before division?",
+          "back": "Division by zero invalid; may lose solutions."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:radians-trig"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.3 · Trigonometric formulae",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not cancel expressions involving sin or cos without identifying where the expression is defined."
+    },
+    {
+      "id": "lc2028:maths:trig-graphs",
+      "subject": "maths",
+      "strand": "Geometry and trigonometry",
+      "title": "Trigonometric graphs and parameters",
+      "goal": "Read amplitude, vertical offset and period for transformed sine and cosine curves.",
+      "notes": [
+        "For y=a+b sin(cx), in radians, midline y=a, amplitude |b|, period 2π/|c| for c≠0. Max/min are a±|b|.",
+        "Cosine has the same amplitude and period, but cos0=1 and sin0=0. Negative b reflects relative to midline.",
+        "A periodic model may interpolate a cycle, but real data can vary; identify units and period."
+      ],
+      "worked": [
+        "y=5+3cos(2x).",
+        "Midline 5, amplitude 3, range [2,8].",
+        "Period π; y(0)=8."
+      ],
+      "guided": {
+        "prompt": "Period of sin(4x) in radians? Enter decimal to 4 places.",
+        "hint": "2π/4.",
+        "solution": "π/2≈1.5708.",
+        "answer": 1.57079632679,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Maximum of y=7−2sin x?",
+        "hint": "Midline plus amplitude.",
+        "solution": "9.",
+        "answer": 9,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Original tide model h(t)=4+1.5cos(πt/6), t in hours. Find period, maximum and minimum.",
+        "hint": "2π/(π/6).",
+        "solution": "12 h; max 5.5 m, min 2.5 m.",
+        "rubric": [
+          "12 hours",
+          "5.5 m",
+          "2.5 m"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Midline of 2−6cos(3x)?",
+        "hint": "Constant term.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Amplitude of a+b sin(cx)?",
+          "back": "|b|."
+        },
+        {
+          "front": "Period in radians?",
+          "back": "2π/|c| when c≠0."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:radians-trig"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.3 · Transformed trigonometric graphs",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Amplitude is never negative; the sign of b is a reflection, not the size of the amplitude."
+    },
+    {
+      "id": "lc2028:maths:quadratic-graphs",
+      "subject": "maths",
+      "strand": "Functions",
+      "title": "Complete the square and sketch quadratics",
+      "goal": "Find turning points, intercepts and range using completed-square form.",
+      "notes": [
+        "For f(x)=ax²+bx+c, a≠0, completing the square gives a(x−h)²+k with h=−b/(2a), k=f(h).",
+        "Vertex (h,k) is a minimum when a>0, maximum when a<0. Axis of symmetry x=h.",
+        "Roots satisfy f(x)=0; the vertex alone does not determine both intercepts. Discriminant b²−4ac predicts real root count."
+      ],
+      "worked": [
+        "f(x)=x²−6x+5=(x−3)²−4.",
+        "Vertex (3,−4), axis x=3 and minimum −4.",
+        "Roots x=1,5; y-intercept 5."
+      ],
+      "guided": {
+        "prompt": "Vertex x-coordinate for f(x)=x²+8x+7?",
+        "hint": "−b/2a.",
+        "solution": "−4.",
+        "answer": -4,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Minimum of x²−10x+21?",
+        "hint": "(x−5)²−4.",
+        "solution": "−4.",
+        "answer": -4,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Sketch y=−2(x+1)²+8; give vertex, intercepts and range.",
+        "hint": "Opens downward, solve (x+1)²=4.",
+        "solution": "Vertex (−1,8); roots −3,1; y-intercept 6; range y≤8.",
+        "rubric": [
+          "Vertex",
+          "Both roots",
+          "y intercept 6",
+          "y≤8"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Number of real roots of x²+4x+8=0?",
+        "hint": "Discriminant 16−32<0.",
+        "solution": "0.",
+        "answer": 0,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Vertex x-coordinate?",
+          "back": "−b/(2a)."
+        },
+        {
+          "front": "If a<0, vertex is?",
+          "back": "Maximum."
+        }
+      ],
+      "article": "knowledge.mathematics.functions",
+      "prerequisites": [
+        "lc2028:maths:quadratics"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "5.1 · Functions and complete-square sketches",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Completing the square changes the constant term; verify the result by expanding."
+    },
+    {
+      "id": "lc2028:maths:quotient-transcendental",
+      "subject": "maths",
+      "strand": "Functions",
+      "title": "Quotient rule and exponential/log derivatives",
+      "goal": "Differentiate quotients, exponential, logarithmic and trigonometric functions with correct domains.",
+      "notes": [
+        "For f/g, g≠0, derivative=(f′g−fg′)/g². For e^x derivative e^x; ln x derivative 1/x on x>0.",
+        "d/dx sin x=cos x, d/dx cos x=−sin x for radians. Apply chain rule to input functions.",
+        "Domain matters before differentiation: ln(2x−1) requires x>1/2; a denominator cannot be zero."
+      ],
+      "worked": [
+        "Differentiate y=eˣ/(x+1).",
+        "Quotient rule: [eˣ(x+1)−eˣ]/(x+1)².",
+        "Simplify y′=xeˣ/(x+1)², x≠−1."
+      ],
+      "guided": {
+        "prompt": "Derivative of ln(3x) at x=2?",
+        "hint": "(3)/(3x).",
+        "solution": "1/2.",
+        "answer": 0.5,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Derivative of sin(2x) at x=0?",
+        "hint": "2cos(2x).",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Differentiate (x²+1)/x and state domain.",
+        "hint": "Rewrite x+1/x.",
+        "solution": "1−1/x²; x≠0.",
+        "rubric": [
+          "1−1/x²",
+          "x≠0"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Derivative of e^(2x) at x=0?",
+        "hint": "Chain gives 2e^(2x).",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Quotient derivative numerator?",
+          "back": "f′g−fg′."
+        },
+        {
+          "front": "d/dx ln x?",
+          "back": "1/x for x>0."
+        }
+      ],
+      "article": "knowledge.mathematics.derivatives",
+      "prerequisites": [
+        "lc2028:maths:chain-product",
+        "lc2028:maths:logarithms"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "5.2 · Quotients, exponential, trigonometric and logarithmic derivatives",
+        "pdfPage": 43,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Quotient rule order matters; derivative of cos is negative sine in radians."
+    },
+    {
+      "id": "lc2028:maths:inequalities",
+      "subject": "maths",
+      "strand": "Algebra",
+      "title": "Quadratic and rational inequalities",
+      "goal": "Use critical values and sign intervals to solve inequalities, including excluded denominators.",
+      "notes": [
+        "Move terms to one side; factor when possible. Critical points are zeros and undefined points. Test signs in every interval.",
+        "Multiplying by a negative number reverses an inequality. Multiplying by an expression of unknown sign is unsafe without splitting cases.",
+        "Strict inequalities exclude zeros; non-strict allow defined zeros. Denominator zeros are always excluded."
+      ],
+      "worked": [
+        "Solve (x−2)(x+3)≤0.",
+        "Critical values −3,2; positive outside, negative inside.",
+        "Solution −3≤x≤2."
+      ],
+      "guided": {
+        "prompt": "Solve x²−9<0.",
+        "hint": "Roots ±3; negative between.",
+        "solution": "−3<x<3.",
+        "rubric": [
+          "−3<x<3"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Solve (x−1)/(x+2)>0.",
+        "hint": "Zeros/undefined at 1,−2; sign table.",
+        "solution": "x<−2 or x>1.",
+        "rubric": [
+          "x<−2",
+          "x>1"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Find values for |x−4|≤3.",
+        "hint": "Distance from 4 ≤3.",
+        "solution": "1≤x≤7.",
+        "rubric": [
+          "1≤x≤7"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Solve 2−3x≥8.",
+        "hint": "−3x≥6; reverse on division.",
+        "solution": "x≤−2.",
+        "rubric": [
+          "x≤−2"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What must always be excluded in rational inequalities?",
+          "back": "Denominator zeros."
+        },
+        {
+          "front": "When reverse inequality direction?",
+          "back": "Multiplying/dividing by a negative number."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:quadratics",
+        "lc2028:maths:rational-algebra"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "4.3 · Inequalities",
+        "pdfPage": 39,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=39",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A sign table must include denominator zeros; a cancelled factor may still exclude a value."
+    },
+    {
+      "id": "lc2028:physics:resistor-networks",
+      "subject": "physics",
+      "strand": "Electric and magnetic fields and their interactions",
+      "title": "Series and parallel resistor networks",
+      "goal": "Calculate equivalent resistance and predict current and voltage in simple low-voltage circuits.",
+      "notes": [
+        "Series resistors carry the same current; equivalent resistance is their sum. Potential differences add.",
+        "In parallel, branches share potential difference; currents add at a junction. 1/R=Σ1/Rᵢ.",
+        "Apply V=IR to an ohmic resistor at fixed temperature. Use ideal sources and wires only for stated simplified models."
+      ],
+      "worked": [
+        "A 6 V ideal source is connected across 3 Ω and 6 Ω in parallel.",
+        "1/R=1/3+1/6=1/2, so R=2 Ω.",
+        "Branch currents 2 A and 1 A; total 3 A."
+      ],
+      "guided": {
+        "prompt": "Equivalent resistance of 4 Ω and 8 Ω in series?",
+        "hint": "Add.",
+        "solution": "12 Ω.",
+        "answer": 12,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Equivalent resistance of two 12 Ω resistors in parallel?",
+        "hint": "Equal branches halve resistance.",
+        "solution": "6 Ω.",
+        "answer": 6,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "9 V across 3 Ω series with 6 Ω. Find voltage across 6 Ω.",
+        "hint": "Total 9 Ω, current 1 A.",
+        "solution": "6 V.",
+        "answer": 6,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Total current from 12 V ideal source into 6 Ω and 12 Ω parallel?",
+        "hint": "Branch currents 2+1.",
+        "solution": "3 A.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Same quantity in series?",
+          "back": "Current."
+        },
+        {
+          "front": "Same quantity in parallel?",
+          "back": "Potential difference."
+        }
+      ],
+      "article": "knowledge.physics.circuits",
+      "prerequisites": [
+        "lc2028:physics:circuits",
+        "lc2028:physics:charge-resistivity"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.3 · Electric circuits, series and parallel",
+        "pdfPage": 24,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Adding parallel resistances directly is incorrect. Equivalent resistance of positive parallel branches is smaller than the smallest branch."
+    },
+    {
+      "id": "lc2028:physics:electrical-power",
+      "subject": "physics",
+      "strand": "Electric and magnetic fields and their interactions",
+      "title": "Electrical energy and power",
+      "goal": "Relate power to voltage/current and energy transferred over time.",
+      "notes": [
+        "P=VI; for an ohmic resistor P=I²R=V²/R. Energy E=Pt for constant power.",
+        "Watt is joule per second. 1 kWh=3.6×10⁶ J. A kWh is an energy unit; kW is power.",
+        "Use ideal low-voltage circuit examples only, not domestic mains experimentation. Actual component ratings and heating matter."
+      ],
+      "worked": [
+        "A device draws 0.5 A from a 12 V source for 10 minutes.",
+        "P=VI=6 W; t=600 s.",
+        "Energy=3600 J."
+      ],
+      "guided": {
+        "prompt": "Power of a 9 V device drawing 0.2 A?",
+        "hint": "P=VI.",
+        "solution": "1.8 W.",
+        "answer": 1.8,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A 4 Ω resistor carries 2 A. Power?",
+        "hint": "I²R.",
+        "solution": "16 W.",
+        "answer": 16,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A 40 W lamp used for 5 h. Energy in kWh?",
+        "hint": "0.04 kW×5.",
+        "solution": "0.2 kWh.",
+        "answer": 0.2,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Convert 0.5 kWh to joules.",
+        "hint": "0.5×3.6×10⁶.",
+        "solution": "1.8×10⁶ J.",
+        "answer": 1800000,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Power formula using V,I?",
+          "back": "P=VI."
+        },
+        {
+          "front": "1 kWh in joules?",
+          "back": "3.6 million J."
+        }
+      ],
+      "article": "knowledge.physics.energy",
+      "prerequisites": [
+        "lc2028:physics:circuits"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.3 · Electrical power and conversion of energy",
+        "pdfPage": 24,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not mix watts with kilowatts and seconds with hours. A number in watts is not energy."
+    },
+    {
+      "id": "lc2028:physics:magnetic-force",
+      "subject": "physics",
+      "strand": "Electric and magnetic fields and their interactions",
+      "title": "Magnetic field and force on currents",
+      "goal": "Predict magnetic force magnitude and direction using perpendicular geometry.",
+      "notes": [
+        "A magnetic field is a vector represented by field lines. Outside a bar magnet, field lines run north to south.",
+        "For a straight conductor length L in uniform B field, F=BIL when perpendicular; at angle θ, F=BIL sinθ. Force direction is perpendicular to conventional current and field.",
+        "Reversing current or field reverses force, reversing both preserves direction. Use classroom-qualified apparatus only."
+      ],
+      "worked": [
+        "A 0.20 m conductor carrying 2 A is perpendicular to a 0.10 T field.",
+        "F=BIL=0.10×2×0.20.",
+        "F=0.040 N."
+      ],
+      "guided": {
+        "prompt": "B=.5 T, I=3 A, L=.2 m perpendicular. Force?",
+        "hint": "Multiply.",
+        "solution": "0.3 N.",
+        "answer": 0.3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "If the conductor lies parallel to B, force magnitude?",
+        "hint": "sin0=0.",
+        "solution": "0 N.",
+        "answer": 0,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A .10 m wire carries 1.5 A perpendicular to B. Measured F=.03 N. Find B.",
+        "hint": "B=F/(IL).",
+        "solution": "0.2 T.",
+        "answer": 0.2,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "What happens to force direction if both current and field reverse?",
+        "hint": "Two reversals.",
+        "solution": "Same direction.",
+        "rubric": [
+          "Same direction"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Equation for perpendicular magnetic force?",
+          "back": "F=BIL."
+        },
+        {
+          "front": "Unit of magnetic flux density?",
+          "back": "Tesla (T)."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:charge-resistivity",
+        "lc2028:physics:forces"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.4–3.5 · Magnetic field and force on a conductor",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Use conventional current direction, not electron drift; ensure appropriate perpendicular component."
+    },
+    {
+      "id": "lc2028:physics:transformers",
+      "subject": "physics",
+      "strand": "Electric and magnetic fields and their interactions",
+      "title": "Ideal transformers and AC",
+      "goal": "Use the turns ratio to predict secondary voltage and distinguish AC from DC.",
+      "notes": [
+        "A transformer relies on a changing magnetic flux; an ideal transformer uses Vs/Vp=Ns/Np.",
+        "Ideal power conservation gives VpIp=VsIs; real transformers lose energy and have efficiency less than 100%.",
+        "Steady DC does not continuously induce an emf. These are low-voltage theoretical or supervised educational examples only."
+      ],
+      "worked": [
+        "An ideal educational transformer has Np=200, Ns=100, Vp=12 V rms.",
+        "Vs=12×100/200=6 V rms.",
+        "If Is=0.40 A, ideal primary current Ip=6×.4/12=.20 A."
+      ],
+      "guided": {
+        "prompt": "Np=100, Ns=300, Vp=4 V AC. Vs?",
+        "hint": "Turns ratio 3.",
+        "solution": "12 V.",
+        "answer": 12,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Ideal input 6 V, output 3 V, input current .2 A. Secondary current?",
+        "hint": "Power 1.2 W.",
+        "solution": "0.4 A.",
+        "answer": 0.4,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Why would steady battery DC not produce continuous secondary output?",
+        "hint": "Faraday dependence on changing flux.",
+        "solution": "Once steady, flux constant; no continuing induced emf.",
+        "rubric": [
+          "Constant flux",
+          "No continuous emf"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Output power=8 W, input=10 W. Efficiency as percent?",
+        "hint": "8/10×100.",
+        "solution": "80%.",
+        "answer": 80,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Transformer turns relation?",
+          "back": "Vs/Vp=Ns/Np."
+        },
+        {
+          "front": "What drives induction?",
+          "back": "Change of flux linkage."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:induction",
+        "lc2028:physics:electrical-power"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.6 · Induction and transformers",
+        "pdfPage": 26,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=26",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A step-up transformer increases voltage but ideally decreases current for the same power; it does not create energy."
+    },
+    {
+      "id": "lc2028:physics:lenses",
+      "subject": "physics",
+      "strand": "Wave motion and energy transfer",
+      "title": "Converging lenses and image distance",
+      "goal": "Calculate focal/image distance and magnification for basic real-image lens cases.",
+      "notes": [
+        "For thin converging lens forming a real image, use 1/f=1/u+1/v (positive distances in this convention). Real object outside focal length can form real inverted image.",
+        "Magnitude of magnification m=v/u; image height magnitude=m×object height. Virtual cases require a consistent sign convention beyond these numeric examples.",
+        "Ray diagram: parallel incident ray exits through far focus; ray through centre approximates undeviated."
+      ],
+      "worked": [
+        "A converging lens f=10 cm has an object 30 cm away.",
+        "1/v=1/10−1/30=1/15.",
+        "v=15 cm; m=.5, inverted real image."
+      ],
+      "guided": {
+        "prompt": "f=8 cm, u=16 cm. v?",
+        "hint": "1/v=1/8−1/16.",
+        "solution": "16 cm.",
+        "answer": 16,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "u=20 cm, v=30 cm. f?",
+        "hint": "1/f=1/20+1/30.",
+        "solution": "12 cm.",
+        "answer": 12,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Object height 4 cm, u=15 cm, v=30 cm. Image height magnitude?",
+        "hint": "m=2.",
+        "solution": "8 cm.",
+        "answer": 8,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Why cannot a real image normally form on a screen when the object is inside focal length?",
+        "hint": "Converging lens rays diverge after lens.",
+        "solution": "Image is virtual; rays do not meet at real screen point.",
+        "rubric": [
+          "Virtual",
+          "No real convergence"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Thin lens relation?",
+          "back": "1/f=1/u+1/v (consistent conventions)."
+        },
+        {
+          "front": "Magnification magnitude for real distances?",
+          "back": "v/u."
+        }
+      ],
+      "article": "knowledge.physics.optics",
+      "prerequisites": [
+        "lc2028:physics:refraction"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.3 · Converging lenses and image formation",
+        "pdfPage": 21,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not mix centimetres and metres; make sure your sign convention matches real or virtual image conditions."
+    },
+    {
+      "id": "lc2028:physics:standing-waves",
+      "subject": "physics",
+      "strand": "Wave motion and energy transfer",
+      "title": "Standing waves and harmonics",
+      "goal": "Connect string length, wavelength and harmonic frequency in simple idealised standing waves.",
+      "notes": [
+        "Standing waves arise from superposition of counterpropagating waves at the same frequency. Nodes have zero displacement; antinodes have maximum amplitude.",
+        "For ideal string fixed at both ends, L=nλ/2; fₙ=nv/(2L), n=1,2,... . Fundamental is longest allowed wavelength.",
+        "Wave speed on an ideal stretched string v=√(T/μ), where tension T in newtons and linear density μ in kg/m."
+      ],
+      "worked": [
+        "A 0.8 m string supports waves at 40 m/s.",
+        "Fundamental λ=2L=1.6 m, f₁=40/1.6=25 Hz.",
+        "Second harmonic 50 Hz, third 75 Hz."
+      ],
+      "guided": {
+        "prompt": "String L=0.5 m, wave speed 60 m/s. Fundamental frequency?",
+        "hint": "v/(2L).",
+        "solution": "60 Hz.",
+        "answer": 60,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Fundamental 40 Hz, third harmonic frequency?",
+        "hint": "3f₁.",
+        "solution": "120 Hz.",
+        "answer": 120,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "An ideal string under tension 16 N, μ=.01 kg/m, length 1 m. Fundamental?",
+        "hint": "v=√1600=40; f=v/2L.",
+        "solution": "20 Hz.",
+        "answer": 20,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "At neighbouring nodes, separation is what fraction of wavelength?",
+        "hint": "Node spacing.",
+        "solution": "One half.",
+        "answer": 0.5,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Node?",
+          "back": "Point of zero displacement in ideal standing wave."
+        },
+        {
+          "front": "Fixed-string harmonic wavelength?",
+          "back": "2L/n."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:waves"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.6 · Superposition and stationary waves",
+        "pdfPage": 21,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A standing wave has fixed node positions; its harmonic pattern does not move along the string like a travelling peak."
+    },
+    {
+      "id": "lc2028:physics:diffraction-grating",
+      "subject": "physics",
+      "strand": "Wave motion and energy transfer",
+      "title": "Interference and diffraction grating",
+      "goal": "Use the ideal grating relation to find wavelength or angle of diffraction maxima.",
+      "notes": [
+        "Coherent waves have a stable phase relationship. Constructive interference occurs at path differences nλ; destructive for (n+½)λ (simple equal-source conditions).",
+        "Normal-incidence grating d sinθ=nλ; d is slit spacing, n is integer order, θ measured from central normal.",
+        "If grating has N lines per metre, d=1/N. Avoid direct viewing of laser beams; use simulated data or teacher-prepared demonstrations."
+      ],
+      "worked": [
+        "A grating has 500 lines/mm, d=1/(500000)=2×10⁻⁶ m.",
+        "First order observed sinθ=.25.",
+        "λ=d sinθ=5×10⁻⁷ m=500 nm."
+      ],
+      "guided": {
+        "prompt": "400 lines/mm. Spacing in micrometres?",
+        "hint": "1/400000 m, convert µm.",
+        "solution": "2.5 µm.",
+        "answer": 2.5,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "d=2 µm, n=1, sinθ=.30. Wavelength in nm?",
+        "hint": "2×.3 µm=.6 µm.",
+        "solution": "600 nm.",
+        "answer": 600,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "If d=2 µm, λ=.6 µm, can fourth order occur?",
+        "hint": "sinθ=nλ/d=1.2.",
+        "solution": "No; sine cannot exceed 1.",
+        "rubric": [
+          "sinθ=1.2",
+          "No maximum"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "A grating measures first order at sinθ=.2, d=3 µm. Wavelength in nm?",
+        "hint": "3×.2 µm.",
+        "solution": "600 nm.",
+        "answer": 600,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Grating formula?",
+          "back": "d sinθ=nλ."
+        },
+        {
+          "front": "Line density to spacing?",
+          "back": "d=1/N with N in lines/m."
+        }
+      ],
+      "article": "knowledge.physics.wave-optics",
+      "prerequisites": [
+        "lc2028:physics:waves",
+        "lc2028:physics:refraction"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.6 · Interference and diffraction grating",
+        "pdfPage": 22,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Convert lines per mm into lines per metre before finding spacing; n is order, not refractive index here."
+    },
+    {
+      "id": "lc2028:physics:experiment-graphs",
+      "subject": "physics",
+      "strand": "Nature of science",
+      "title": "Experiments: repeated measurements and graph slope",
+      "goal": "Use controlled measurements, repeat trials and slopes to estimate a physics parameter with limitations.",
+      "notes": [
+        "Choose independent/dependent/control variables and plan safe measurement. Repeat readings to estimate variability; systematic error is not eliminated by averaging.",
+        "Graph axes need quantity, units and scale. Fit a trend to all data where justified; draw gradient triangle over broad fit range, not necessarily through the origin.",
+        "Report resolution, repeatability, assumptions and whether the model predicts an intercept. Distinguish an illustrative dataset from primary measured evidence."
+      ],
+      "worked": [
+        "Illustrative data: a spring extension rises from 0.02 to 0.06 m while force rises 1 to 3 N in a linear region.",
+        "Gradient ΔF/Δx=2/.04=50 N/m.",
+        "This estimates spring constant if extension assessed relative to natural length and elastic region."
+      ],
+      "guided": {
+        "prompt": "Mean of repeat times 1.2,1.3,1.4 s?",
+        "hint": "Sum/3.",
+        "solution": "1.3 s.",
+        "answer": 1.3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Best-fit velocity changes 2→8 m/s over time 1→4 s. Gradient?",
+        "hint": "Δv/Δt.",
+        "solution": "2 m/s².",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A scale reads 0.2 N before load. Repeated readings agree closely. Describe the issue and response.",
+        "hint": "Zero offset is systematic.",
+        "solution": "Check zero/calibration and account for offset; repeats alone won't remove it.",
+        "rubric": [
+          "Identifies systematic offset",
+          "Calibration/zero correction"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why should simulated data not be labelled your experimentally measured data?",
+        "hint": "Distinguish source evidence.",
+        "solution": "No actual physical measurement occurred; clearly identify illustrative source.",
+        "rubric": [
+          "Honest provenance"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Gradient units?",
+          "back": "Vertical-axis quantity units divided by horizontal-axis units."
+        },
+        {
+          "front": "Does averaging remove systematic offset?",
+          "back": "No."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:investigation",
+        "lc2028:physics:acceleration"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Unifying strand U2 · Investigating, error and data analysis",
+        "pdfPage": 14,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not choose two arbitrary individual data points if a fitted line is the better estimate; record actual uncertainty and source."
+    },
+    {
+      "id": "lc2028:chemistry:empirical-formula",
+      "subject": "chemistry",
+      "strand": "Nature of matter",
+      "title": "Empirical and molecular formulae",
+      "goal": "Convert masses or percentages to mole ratios and determine molecular formula from molar mass.",
+      "notes": [
+        "Empirical formula is the simplest whole-number ratio of atoms. Convert each element's mass to amount using n=m/M.",
+        "Divide by smallest amount; multiply all ratios by a small integer if near half, third or quarter.",
+        "Molecular formula is an integer multiple of empirical formula. Use molar masses with consistent units and reasonable rounding."
+      ],
+      "worked": [
+        "A compound is 40.0% C, 6.7% H and 53.3% O.",
+        "Assume 100 g: amounts 40/12≈3.33, 6.7/1≈6.7, 53.3/16≈3.33.",
+        "Ratio 1:2:1, empirical CH₂O. If molar mass 180 g/mol, multiply by 6: C₆H₁₂O₆."
+      ],
+      "guided": {
+        "prompt": "A material contains 24 g C and 4 g H. Simplest H:C ratio?",
+        "hint": "Moles C=2, H=4.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Empirical CH₂, molar mass 42 g/mol. Molecular formula?",
+        "hint": "Empirical mass 14; factor 3.",
+        "solution": "C₃H₆.",
+        "rubric": [
+          "C3H6"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "A compound contains 56 g Fe and 24 g O; use Fe=56, O=16. Empirical formula?",
+        "hint": "Amounts 1 and 1.5; double.",
+        "solution": "Fe₂O₃.",
+        "rubric": [
+          "Fe2O3"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Empirical NO₂; molar mass 92. Multiplication factor?",
+        "hint": "Empirical mass 46.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Empirical formula?",
+          "back": "Simplest whole-number atom ratio."
+        },
+        {
+          "front": "Why divide masses by atomic molar masses?",
+          "back": "Atom ratios correspond to amount, not mass."
+        }
+      ],
+      "article": "knowledge.chemistry.moles",
+      "prerequisites": [
+        "lc2028:chemistry:moles",
+        "lc2028:chemistry:stoichiometry"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.4 · Quantifying matter: stoichiometry",
+        "pdfPage": 20,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not round 1.49 to 1; multiply all ratios by two when close to 1.5."
+    },
+    {
+      "id": "lc2028:chemistry:limiting-yield",
+      "subject": "chemistry",
+      "strand": "Nature of matter",
+      "title": "Limiting reagents and percentage yield",
+      "goal": "Use balanced-equation ratios to identify limiting reactant, predicted yield and actual yield percentage.",
+      "notes": [
+        "Convert reactant masses to moles. Compare available n divided by stoichiometric coefficient; smallest value limits reaction.",
+        "Use limiting amount and coefficient to find maximum product. Excess reactant remains in this ideal complete-reaction model.",
+        "Percentage yield=actual/theoretical×100%. Apparent yield above 100% can indicate impurities, wet sample or measurement error."
+      ],
+      "worked": [
+        "For 2Mg+O₂→2MgO, use 0.30 mol Mg and 0.10 mol O₂.",
+        "Compare .30/2=.15 and .10/1=.10; oxygen limits.",
+        "MgO theoretical .20 mol; Mg remaining .30−.20=.10 mol."
+      ],
+      "guided": {
+        "prompt": "In A+2B→C, 0.5 mol A and 0.6 mol B. Maximum mol C?",
+        "hint": "Compare .5 vs .6/2=.3.",
+        "solution": "0.3 mol.",
+        "answer": 0.3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Theoretical 8 g; actual 6 g. Percentage yield?",
+        "hint": "6/8×100.",
+        "solution": "75%.",
+        "answer": 75,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "For 2H₂+O₂→2H₂O, 0.40 mol H₂ and 0.30 mol O₂. Find theoretical water amount and excess oxygen.",
+        "hint": "H₂ limits; .20 mol O₂ consumed.",
+        "solution": "0.40 mol H₂O; 0.10 mol O₂ excess.",
+        "rubric": [
+          "0.40 mol",
+          "0.10 mol"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Theoretical mass 10 g, actual 8.5 g. Yield percent?",
+        "hint": "8.5/10×100.",
+        "solution": "85%.",
+        "answer": 85,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Limiting comparison?",
+          "back": "n divided by balanced coefficient."
+        },
+        {
+          "front": "Yield percent formula?",
+          "back": "Actual/theoretical ×100."
+        }
+      ],
+      "article": "knowledge.chemistry.moles",
+      "prerequisites": [
+        "lc2028:chemistry:stoichiometry"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.4 · Limiting reagents and yields",
+        "pdfPage": 20,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=20",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Smallest reactant mole amount is not necessarily limiting; compare moles per balanced coefficient."
+    },
+    {
+      "id": "lc2028:chemistry:hess-law",
+      "subject": "chemistry",
+      "strand": "Interactions of matter",
+      "title": "Hess's law and enthalpy cycles",
+      "goal": "Combine thermochemical equations with correct signs and stoichiometric factors.",
+      "notes": [
+        "Enthalpy change is path-independent between the same specified initial/final states. Add reaction equations to obtain target and add corresponding ΔH values.",
+        "Reversing equation reverses ΔH sign; multiplying coefficients multiplies ΔH.",
+        "State symbols and specified temperature/pressure matter; ΔH units must match reaction as written."
+      ],
+      "worked": [
+        "Given A→B ΔH=+30 kJ/mol and B→C ΔH=−80 kJ/mol, find A→C.",
+        "Add and cancel B.",
+        "ΔH=30−80=−50 kJ/mol."
+      ],
+      "guided": {
+        "prompt": "If A→B ΔH=−120 kJ/mol, B→A?",
+        "hint": "Reverse sign.",
+        "solution": "+120 kJ/mol.",
+        "answer": 120,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A→B +25, B→C −40. A→C?",
+        "hint": "Add.",
+        "solution": "−15 kJ/mol.",
+        "answer": -15,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Given A→B −50 kJ/mol and A→C −20 kJ/mol, find B→C.",
+        "hint": "Reverse A→B then add A→C.",
+        "solution": "+50−20=+30 kJ/mol.",
+        "answer": 30,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "If reaction as written releases 40 kJ, double all coefficients. ΔH?",
+        "hint": "Scale reaction.",
+        "solution": "−80 kJ.",
+        "answer": -80,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Hess's law principle?",
+          "back": "Net enthalpy change independent of pathway for same states."
+        },
+        {
+          "front": "Reverse equation effect?",
+          "back": "Reverse ΔH sign."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:thermochemistry"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.1 · Hess's law and enthalpy calculation",
+        "pdfPage": 26,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=26",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "If an equation is reversed or multiplied, the enthalpy value must also be reversed or scaled."
+    },
+    {
+      "id": "lc2028:chemistry:rate-graphs",
+      "subject": "chemistry",
+      "strand": "Interactions of matter",
+      "title": "Rates: slopes and energy profiles",
+      "goal": "Calculate average and instantaneous rate estimates and interpret catalyst energy profiles.",
+      "notes": [
+        "Average rate over interval is change in quantity/time; reactant depletion may be expressed using negative derivative or positive disappearance rate.",
+        "Instantaneous rate is gradient of tangent at a specified time; initial rate is tangent at t=0. Units depend on measured quantity.",
+        "Catalyst offers alternative path with lower activation energy, increasing rate without changing overall reaction enthalpy or equilibrium constant at fixed temperature."
+      ],
+      "worked": [
+        "Illustrative product concentration increases from .05 to .20 mol/L in 30 s.",
+        "Average formation rate=(.20−.05)/30.",
+        "0.005 mol L⁻¹ s⁻¹."
+      ],
+      "guided": {
+        "prompt": "Product mass rises by 4 g in 20 s. Average rate in g/s?",
+        "hint": "4/20.",
+        "solution": "0.2 g/s.",
+        "answer": 0.2,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Reactant concentration falls .80→.50 mol/L over 60 s. Positive disappearance rate?",
+        "hint": "(.80−.50)/60.",
+        "solution": "0.005 mol/L/s.",
+        "answer": 0.005,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A catalyst lowers activation energy from 80 to 50 kJ/mol, initial and final enthalpies unchanged. How much lower and what about ΔH?",
+        "hint": "Subtract, same end states.",
+        "solution": "30 kJ/mol lower; ΔH unchanged.",
+        "rubric": [
+          "30 kJ/mol",
+          "ΔH unchanged"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why is a tangent preferred to a broad secant for instantaneous rate?",
+        "hint": "Local slope.",
+        "solution": "Rate may vary; tangent approximates local derivative.",
+        "rubric": [
+          "Local slope",
+          "Changing rate"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Instantaneous rate from graph?",
+          "back": "Slope of tangent."
+        },
+        {
+          "front": "Catalyst effect on ΔH?",
+          "back": "No change for same states."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:rates",
+        "lc2028:chemistry:thermochemistry"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.2 · Rate measurements and catalysis",
+        "pdfPage": 26,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=26",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A catalyst lowers activation energy, not the energy difference between the same reactants and products."
+    },
+    {
+      "id": "lc2028:chemistry:equilibrium-ice",
+      "subject": "chemistry",
+      "strand": "Interactions of matter",
+      "title": "Equilibrium constant and ICE tables",
+      "goal": "Use initial-change-equilibrium tables for simple concentration-based equilibria.",
+      "notes": [
+        "For aA+bB ⇌ cC+dD, concentration expression Kc=([C]^c × [D]^d)/([A]^a × [B]^b) at equilibrium, subject to phase conventions. Pure solids and liquids are not included in the usual activity-based treatment.",
+        "Build initial-change-equilibrium table with signed changes linked by stoichiometric coefficients. Substitute equilibrium values, not initial values.",
+        "At fixed temperature Kc is fixed for the model. Concentration changes can shift composition without changing Kc."
+      ],
+      "worked": [
+        "For A⇌B, initially [A]=0.60, [B]=0.00 mol/L; at equilibrium [B]=0.20.",
+        "Change A −.20, B +.20; [A]=.40.",
+        "Kc=.20/.40=.5."
+      ],
+      "guided": {
+        "prompt": "A⇌B has [A]=.25, [B]=.75 at equilibrium. Kc?",
+        "hint": "[B]/[A].",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "A+B⇌C, equilibrium concentrations .2,.5,.4. Kc numeric?",
+        "hint": ".4/(.2×.5).",
+        "solution": "4.",
+        "answer": 4,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A⇌2B, initial [A]=1.0, [B]=0; equilibrium [A]=.70. Find [B] then Kc.",
+        "hint": "A loses .30, B gains .60.",
+        "solution": "Kc=.60²/.70≈.5143.",
+        "answer": 0.5142857142857143,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "For A⇌B at constant T, does adding A necessarily increase equilibrium Kc?",
+        "hint": "K depends on temperature.",
+        "solution": "No; equilibrium composition adjusts, Kc unchanged.",
+        "rubric": [
+          "K unchanged at fixed T"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "ICE letters?",
+          "back": "Initial, Change, Equilibrium."
+        },
+        {
+          "front": "Which concentrations in Kc expression?",
+          "back": "Equilibrium concentrations."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:equilibrium",
+        "lc2028:chemistry:concentration"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.3 · Equilibrium constant and calculations",
+        "pdfPage": 27,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=27",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not insert initial concentrations into Kc unless they are actually equilibrium values."
+    },
+    {
+      "id": "lc2028:chemistry:weak-acids",
+      "subject": "chemistry",
+      "strand": "Interactions of matter",
+      "title": "Weak acids, bases and dissociation constants",
+      "goal": "Distinguish strength from concentration and calculate dilute weak-acid equilibria.",
+      "notes": [
+        "Strong acids dissociate essentially fully under typical dilute aqueous conditions; weak acids dissociate partially. Concentration is amount per volume, not strength.",
+        "For HA⇌H⁺+A⁻, Ka=[H⁺][A⁻]/[HA]. For initially c mol/L acid, neglecting water contribution, Ka=x²/(c−x).",
+        "When x is much smaller than c, x≈√(Ka c); check assumption and calculate pH=−log₁₀[H⁺]. At 25°C dilute ideal pH+pOH≈14."
+      ],
+      "worked": [
+        "Weak monoprotic acid c=.10 mol/L, Ka=1×10⁻⁵.",
+        "Approximate [H⁺]=√(10⁻⁵×.1)=.001 mol/L; 1% dissociation.",
+        "pH≈3.00."
+      ],
+      "guided": {
+        "prompt": "A dilute strong monoprotic acid has [H⁺]=.001 M. pH?",
+        "hint": "−log10.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "For weak HA with c=.01 mol/L, Ka=1×10⁻⁶, approximate [H⁺] in µmol/L?",
+        "hint": "√10⁻⁸ mol/L=10⁻⁴ mol/L.",
+        "solution": "100 µmol/L.",
+        "answer": 100,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "At 25°C a dilute base has [OH⁻]=1×10⁻³ M. Find pH.",
+        "hint": "pOH=3; pH≈14−3.",
+        "solution": "11.",
+        "answer": 11,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Why is concentrated weak acid not necessarily weaker in measured pH than very dilute strong acid?",
+        "hint": "Amount and dissociation distinct.",
+        "solution": "Measured H⁺ depends on both concentration and dissociation equilibria.",
+        "rubric": [
+          "Concentration",
+          "Degree of dissociation"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Ka expression for monoprotic HA?",
+          "back": "[H⁺][A⁻]/[HA]."
+        },
+        {
+          "front": "Strong vs concentrated?",
+          "back": "Strength describes extent of dissociation; concentration amount/volume."
+        }
+      ],
+      "article": "knowledge.chemistry.acids",
+      "prerequisites": [
+        "lc2028:chemistry:acids",
+        "lc2028:chemistry:equilibrium-ice"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.4 · Strong and weak acid/base calculations",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Check approximation validity; weak does not mean dilute, strong does not automatically mean high concentration."
+    },
+    {
+      "id": "lc2028:chemistry:galvanic-cells",
+      "subject": "chemistry",
+      "strand": "Interactions of matter",
+      "title": "Galvanic cells and electrode reactions",
+      "goal": "Interpret redox half-equations, electron direction and charge balancing in simple galvanic cells.",
+      "notes": [
+        "Oxidation at anode releases electrons, reduction at cathode consumes electrons. In a spontaneous galvanic cell anode is negative, cathode positive.",
+        "External circuit carries electrons anode→cathode; salt bridge permits ion migration to maintain charge balance.",
+        "Balance half-reactions for atoms and charge, then combine with equal electron counts. Use safe classroom models, not homemade battery construction."
+      ],
+      "worked": [
+        "Zn(s)→Zn²⁺+2e⁻ and Cu²⁺+2e⁻→Cu(s).",
+        "Zn oxidises at anode, Cu²⁺ reduces at cathode.",
+        "Overall Zn+Cu²⁺→Zn²⁺+Cu."
+      ],
+      "guided": {
+        "prompt": "Which electrode is site of oxidation?",
+        "hint": "An Ox.",
+        "solution": "Anode.",
+        "rubric": [
+          "Anode"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Balance Fe²⁺→Fe³⁺+?e⁻. Number electrons?",
+        "hint": "Change +2→+3.",
+        "solution": "1.",
+        "answer": 1,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Al→Al³⁺+3e⁻, Ag⁺+e⁻→Ag. Give balanced overall reaction.",
+        "hint": "Multiply silver half-reaction by three.",
+        "solution": "Al+3Ag⁺→Al³⁺+3Ag.",
+        "rubric": [
+          "Correct coefficients",
+          "Atom and charge balance"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why is salt bridge needed in ideal galvanic cell?",
+        "hint": "Internal charge imbalance otherwise develops.",
+        "solution": "Allows ionic movement and charge balance; electrons use external circuit.",
+        "rubric": [
+          "Ion migration",
+          "Charge balance"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Oxidation electrode?",
+          "back": "Anode."
+        },
+        {
+          "front": "Electron direction in spontaneous cell?",
+          "back": "From anode to cathode through external circuit."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:redox"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.5 · Electrochemistry and galvanic cells",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Electrons travel in the external circuit; the salt bridge carries ions, not electrons."
+    },
+    {
+      "id": "lc2028:chemistry:organic-isomers",
+      "subject": "chemistry",
+      "strand": "Matter in our world",
+      "title": "Organic isomers and reaction families",
+      "goal": "Distinguish structural isomers, recognise functional groups and classify simple transformations.",
+      "notes": [
+        "Structural isomers have the same molecular formula but different atom connectivity. Distinguish chain, position and functional group isomers.",
+        "Alkanes are saturated; alkenes contain C=C. Alcohols have hydroxyl group, carboxylic acids carboxyl group, and esters contain –COO–.",
+        "Reaction families include addition, substitution, elimination, oxidation/reduction and other transformations. Analyse reactant and product structures rather than memorising conditions."
+      ],
+      "worked": [
+        "Comparison: CH₃CH₂CH₂OH and CH₃CH(OH)CH₃.",
+        "Both C₃H₈O; OH on different carbon.",
+        "Position isomers of alcohol."
+      ],
+      "guided": {
+        "prompt": "CH₃CH₂OH belongs to what functional class?",
+        "hint": "OH on carbon skeleton.",
+        "solution": "Alcohol.",
+        "rubric": [
+          "Alcohol"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "CH₂=CH₂ becomes CH₃CH₃ in a formal hydrogen addition. Reaction family?",
+        "hint": "Double bond opens, atoms added.",
+        "solution": "Addition.",
+        "rubric": [
+          "Addition"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Compare butane CH₃CH₂CH₂CH₃ and 2-methylpropane. Are they isomers and why?",
+        "hint": "Count total atoms and connectivity.",
+        "solution": "Both C₄H₁₀, different carbon skeletons; chain isomers.",
+        "rubric": [
+          "Same formula",
+          "Different carbon skeleton",
+          "Chain isomers"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "If two compounds have different molecular formulae, can they be structural isomers?",
+        "hint": "Definition.",
+        "solution": "No.",
+        "rubric": [
+          "No"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Structural isomer definition?",
+          "back": "Same molecular formula, different connectivity."
+        },
+        {
+          "front": "Addition reaction?",
+          "back": "Atoms/groups add, often across a multiple bond."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:organic-naming"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "4.2 · Organic structure and reactivity",
+        "pdfPage": 32,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=32",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Changing the way a structure is drawn does not necessarily produce a different molecule; compare connectivity."
+    },
+    {
+      "id": "lc2028:chemistry:organic-oxidation",
+      "subject": "chemistry",
+      "strand": "Matter in our world",
+      "title": "Organic oxidation and ester functional groups",
+      "goal": "Recognise oxidation level changes in common organic functional classes and interpretable reaction schemes.",
+      "notes": [
+        "Primary alcohols can oxidise to aldehydes and then carboxylic acids; secondary alcohols to ketones under appropriate conditions. Tertiary alcohols resist analogous mild oxidation without C–C bond cleavage.",
+        "Esters contain R–C(=O)–O–R′ and can be represented as products of carboxylic acid/alcohol esterification with water; hydrolysis is reverse conceptually under suitable conditions.",
+        "Treat reaction schemes as structural/stoichiometric models; actual laboratory reagents and conditions require teacher supervision and risk assessment."
+      ],
+      "worked": [
+        "Ethanol CH₃CH₂OH to ethanal CH₃CHO to ethanoic acid CH₃COOH.",
+        "The carbon bearing oxygen becomes more oxidised across the sequence.",
+        "Naming gives distinct functional classes: alcohol, aldehyde, acid."
+      ],
+      "guided": {
+        "prompt": "Functional group of oxidation product of a secondary alcohol under appropriate conditions?",
+        "hint": "Carbonyl inside chain.",
+        "solution": "Ketone.",
+        "rubric": [
+          "Ketone"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Which family has R–C(=O)–O–R′?",
+        "hint": "Carbonyl plus alkoxy.",
+        "solution": "Ester.",
+        "rubric": [
+          "Ester"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Classify propan-1-ol→propanal→propanoic acid and give the functional classes.",
+        "hint": "Primary alcohol oxidation pathway.",
+        "solution": "Alcohol→aldehyde→carboxylic acid, oxidation steps.",
+        "rubric": [
+          "Alcohol",
+          "Aldehyde",
+          "Carboxylic acid",
+          "Oxidation"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "What small molecule is shown as by-product in simple acid + alcohol esterification representation?",
+        "hint": "Condensation.",
+        "solution": "Water.",
+        "rubric": [
+          "Water"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Primary alcohol oxidation intermediate?",
+          "back": "Aldehyde."
+        },
+        {
+          "front": "Secondary alcohol oxidation product?",
+          "back": "Ketone."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:chemistry:organic-isomers",
+        "lc2028:chemistry:redox"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "4.2 · Organic transformations",
+        "pdfPage": 33,
+        "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=33",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not assume all alcohols oxidise to carboxylic acids; classify the carbon carrying OH first."
+    },
+    {
+      "id": "lc2028:business:design-thinking",
+      "subject": "business",
+      "strand": "Understanding enterprise",
+      "title": "Design thinking and feasibility",
+      "goal": "Develop and evaluate an enterprise idea using customer needs and iterative testing.",
+      "notes": [
+        "The specification identifies clarify, ideate, develop and implement as design-thinking phases. Iteration is expected; feedback may send a team back to earlier phases.",
+        "Feasibility examines market demand, operational resources, financial viability and risks before committing to a plan.",
+        "Separate user evidence from assumptions. A small prototype can test a specific uncertainty without treating interest as guaranteed sales."
+      ],
+      "worked": [
+        "A fictional school stationery service lacks evidence of demand for reusable notebooks.",
+        "Clarify actual student need, brainstorm alternatives, develop simple mock-ups and gather genuine feedback.",
+        "Compare user feedback, material cost and practical supply; revise before implementation."
+      ],
+      "guided": {
+        "prompt": "At what phase is identifying the users' actual problem central?",
+        "hint": "Start with understanding.",
+        "solution": "Clarify.",
+        "rubric": [
+          "Clarify"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why trial a low-cost prototype before producing stock?",
+        "hint": "Test demand and usability.",
+        "solution": "Reduces uncertainty and reveals design changes before commitment.",
+        "rubric": [
+          "Test assumptions",
+          "Reduce waste/risk"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "A school club wants a reusable-bottle refill service. Propose one test of demand, one cost/resource check and a success criterion.",
+        "hint": "Make criteria measurable and realistic.",
+        "solution": "Survey intended users with neutral questions, estimate refill/maintenance resources, set a threshold for actual use in a short pilot.",
+        "rubric": [
+          "Demand test",
+          "Resource/cost check",
+          "Measurable criterion"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Does a positive social-media poll guarantee customers will purchase?",
+        "hint": "Intent differs from behaviour.",
+        "solution": "No; test actual willingness/behaviour and sampling bias.",
+        "rubric": [
+          "No",
+          "Intent versus behaviour"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Design thinking phases in specification?",
+          "back": "Clarify, ideate, develop, implement."
+        },
+        {
+          "front": "Feasibility key question?",
+          "back": "Is the idea practicable, wanted and sustainable under constraints?"
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:enterprise",
+        "lc2028:business:market-research"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 2, section 2 · Idea development",
+        "pdfPage": 21,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not equate approval by friends with representative evidence of customer demand."
+    },
+    {
+      "id": "lc2028:business:business-model-canvas",
+      "subject": "business",
+      "strand": "Understanding enterprise",
+      "title": "Business plan and value model canvas",
+      "goal": "Explain how a business model creates, delivers and captures value and connects to planning.",
+      "notes": [
+        "A business plan articulates purpose, operational decisions, market, resources, finance, risks and development. A model explains how value is created and delivered and income earned.",
+        "Business model canvas commonly includes customer segments, value propositions, channels, relationships, revenue, resources, activities, partners and costs.",
+        "These elements interact. A chosen channel or resource can alter cost and customer experience. Ethical and environmental issues belong in planning."
+      ],
+      "worked": [
+        "A fictional bike-repair cooperative serves commuters.",
+        "Value: convenient safe repairs; channels: booking and walk-in; partners: parts suppliers; activities: repairs; resources: trained people/tools.",
+        "Income from completed jobs, costs include parts, premises and staff. Evidence still needed for demand and viability."
+      ],
+      "guided": {
+        "prompt": "What distinguishes value proposition and revenue stream?",
+        "hint": "Benefit versus income.",
+        "solution": "Value is customer benefit; revenue is how enterprise receives income.",
+        "rubric": [
+          "Customer benefit",
+          "Income"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why might a business plan need revision when its customer segment changes?",
+        "hint": "Other model elements depend on customers.",
+        "solution": "Marketing, channels, costs and operations may no longer fit new needs.",
+        "rubric": [
+          "Interdependence"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Draft five connected canvas elements for a fictional homework-planner service, avoiding real student data collection.",
+        "hint": "Identify intended segment, problem, delivery, revenue/cost and resources.",
+        "solution": "Example: students seeking study organisation; offline privacy-first planner; school handout or download; one-time purchase or free pilot; design/support costs. Justify choices.",
+        "rubric": [
+          "Customer segment",
+          "Value",
+          "Channel",
+          "Revenue/cost",
+          "Resources"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Is business revenue the same as profit?",
+        "hint": "Costs must be deducted.",
+        "solution": "No; profit is revenue less applicable costs.",
+        "rubric": [
+          "Revenue less costs"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What does business model explain?",
+          "back": "How an enterprise creates, delivers and captures value."
+        },
+        {
+          "front": "Why update a plan?",
+          "back": "Evidence, context and resources change."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:enterprise",
+        "lc2028:business:digital-models",
+        "lc2028:business:design-thinking"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 2, section 3 · Business planning and business model canvas",
+        "pdfPage": 21,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=21",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A business model is more than a list of products. Explain how customers receive value and how the activities are sustained."
+    },
+    {
+      "id": "lc2028:business:marketing-mix",
+      "subject": "business",
+      "strand": "Understanding enterprise",
+      "title": "Marketing mix, USP and ethical targeting",
+      "goal": "Design and evaluate a coherent marketing mix for a target segment.",
+      "notes": [
+        "The specification lists product/service, price, promotion, people, packaging, process and place as relevant mix elements.",
+        "A unique selling point (USP) is a meaningful distinguishing benefit. Claims should have evidence; differentiation does not guarantee demand.",
+        "Consider segment and accessibility. Ethical marketing avoids misleading comparisons, manipulative scarcity and unsupported environmental claims."
+      ],
+      "worked": [
+        "Fictional local lunch service targets people with limited time.",
+        "Product quick preordered meal; price transparent total; place accessible pickup; promotion factual convenience; process reliable preordering.",
+        "Packaging and people affect waste/service quality; USP should be substantiated by consistent pickup performance."
+      ],
+      "guided": {
+        "prompt": "What mix element concerns distribution to customers?",
+        "hint": "Where/how product reaches them.",
+        "solution": "Place.",
+        "rubric": [
+          "Place"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why can a lower price alone weaken a premium-quality positioning?",
+        "hint": "Consider customer perception and cost.",
+        "solution": "Price may signal value differently or undermine service cost coverage; assess target needs.",
+        "rubric": [
+          "Positioning or perception",
+          "Cost/sustainability"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "A fictional repair service targets students. Plan product, price, promotion and place plus one ethical safeguard.",
+        "hint": "Specify coherent choices.",
+        "solution": "Affordable limited repairs with transparent quote, promote actual turnaround, offer safe staffed pickup, avoid exaggerated claims.",
+        "rubric": [
+          "Four aligned elements",
+          "Ethical safeguard"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why test a USP instead of assuming it matters?",
+        "hint": "Customer significance varies.",
+        "solution": "Evidence is needed that target customers value the distinction.",
+        "rubric": [
+          "Customer evidence"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "USP means?",
+          "back": "Unique selling point."
+        },
+        {
+          "front": "Why align marketing mix?",
+          "back": "Elements should reinforce intended customer value and positioning."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:market-research",
+        "lc2028:business:business-model-canvas"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 2, section 4 · Target market and marketing mix",
+        "pdfPage": 22,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Promotion alone is not marketing. Check the full customer experience and operational ability to deliver."
+    },
+    {
+      "id": "lc2028:business:funding-options",
+      "subject": "business",
+      "strand": "Understanding enterprise",
+      "title": "Sources of finance and cost trade-offs",
+      "goal": "Compare internal funding, debt, equity and other business funding routes in hypothetical cases.",
+      "notes": [
+        "Internal funds can include owner's contribution or retained earnings. Borrowing creates repayment obligations and financing cost; equity brings ownership dilution/rights.",
+        "Match funding purpose and term to cash flow, risk, control needs and financial sustainability. Grants or support have eligibility and conditions; never assume approval.",
+        "Use illustrative numbers for comparison only; actual rates, eligibility, contracts and personal financial decisions require current official sources and advice."
+      ],
+      "worked": [
+        "A fictional venture needs €2,000 for equipment. It has €800 retained cash and considers €1,200 borrowing.",
+        "Using savings may reduce emergency cash; borrowing preserves some cash initially but adds fixed obligations.",
+        "Equity could reduce debt pressure but shares future ownership; compare risks and ability to repay."
+      ],
+      "guided": {
+        "prompt": "Which funding approach usually gives another investor an ownership share?",
+        "hint": "Debt versus ownership.",
+        "solution": "Equity.",
+        "rubric": [
+          "Equity"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Illustrative loan total repayment €1,320 for €1,200 borrowed. Total financing cost?",
+        "hint": "Difference.",
+        "solution": "€120.",
+        "answer": 120,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A seasonal business needs inventory before expected summer sales. Compare own funds and short-term borrowing using cash flow, risk and control.",
+        "hint": "No real recommendation.",
+        "solution": "Own funds avoid debt cost but reduce reserve; borrowing may bridge timing but requires repayment even if demand disappoints; compare cash forecast.",
+        "rubric": [
+          "Own-funds tradeoff",
+          "Borrowing obligation",
+          "Cash-flow risk"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why is a grant not guaranteed revenue in a forecast before approval?",
+        "hint": "Award conditions and uncertainty.",
+        "solution": "Application may fail or conditions may delay/limit payment.",
+        "rubric": [
+          "Uncertain award",
+          "Conditions/timing"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Debt means?",
+          "back": "Funds borrowed under repayment obligations."
+        },
+        {
+          "front": "Equity usually implies?",
+          "back": "Ownership stake and associated rights."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:cash-flow",
+        "lc2028:business:business-model-canvas"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Strand 2, section 5 · Costs and sources of finance",
+        "pdfPage": 22,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=22",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not compare financing solely on cash received today; include repayment, timing, dilution and downside risk."
+    },
+    {
+      "id": "lc2028:business:research-plan",
+      "subject": "business",
+      "strand": "Investigating business",
+      "title": "Project planning, evidence and evaluation",
+      "goal": "Build a reversible practice investigation plan and draw evidence-based conclusions without inventing the live AAC brief.",
+      "notes": [
+        "A project plan states purpose, goals, success criteria, tasks, responsibilities, resources, time schedule, risk and evaluation.",
+        "Compare primary and secondary information, identify limitations and differing stakeholder perspectives. Keep a source log recording title, provider, date, method and relevance.",
+        "Conclusions should answer the question and distinguish findings, inference and recommendation. June 2028 official Business Alive brief has not been verified; school instructions govern assessed work."
+      ],
+      "worked": [
+        "Practice topic: whether a fictional stationery kiosk should stock refillable pens. Define decision and evidence required.",
+        "Plan anonymous non-identifying classroom poll plus price/cost estimates from verified sources; avoid collecting personal data.",
+        "Compare demand, total cost and uncertainty; present a qualified conclusion and record sources."
+      ],
+      "guided": {
+        "prompt": "Why set a success criterion before research?",
+        "hint": "Avoid moving goals to match desired outcome.",
+        "solution": "Clarifies evaluation and reduces selective interpretation.",
+        "rubric": [
+          "Clear evaluation",
+          "Less biased interpretation"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "A poll gives 15 interested respondents out of 25. Percentage?",
+        "hint": "15/25×100.",
+        "solution": "60%.",
+        "answer": 60,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "The poll is only classmates and supplier estimate is from an outdated listing. Evaluate two limitations and next evidence checks.",
+        "hint": "Consider sample and date.",
+        "solution": "Sample may not represent target; costs may have changed. Gather a better sample and fresh authoritative cost information.",
+        "rubric": [
+          "Sampling limitation",
+          "Outdated cost",
+          "Two corrective checks"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why record source title/date and collection method?",
+        "hint": "Traceability and evaluation.",
+        "solution": "Enables verification and assessment of reliability/context.",
+        "rubric": [
+          "Verification",
+          "Reliability/context"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Project plan includes?",
+          "back": "Purpose, goals, tasks, resources, schedule, risks and evaluation."
+        },
+        {
+          "front": "What must a conclusion distinguish?",
+          "back": "Evidence, inference and recommendation."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:business:investigating",
+        "lc2028:business:market-research"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "U3–U6 · Project planning, evaluating, presenting and sources",
+        "pdfPage": 15,
+        "url": "https://www.curriculumonline.ie/getmedia/e81ccca9-fdf5-42e9-a291-52e9549820c9/SC-Business-Spec-ENG.pdf#page=15",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A fictional dataset is practice only; never submit it as authentic investigation evidence or invent an official brief."
+    },
+    {
+      "id": "lc2028:music:rhythmic-notation",
+      "subject": "music",
+      "strand": "Composing",
+      "title": "Rests, dotted values and ties",
+      "goal": "Calculate rhythmic duration and write valid bar groupings, including silence.",
+      "notes": [
+        "A dotted value adds half of its original duration. A tie joins adjacent notes of the same pitch across notation boundaries without a new attack.",
+        "Rests represent equivalent durations of silence. In 4/4 a bar totals four crotchet beats; in 6/8 a bar totals six quavers, two groups of three.",
+        "Group durations to reveal main beats. Time signatures communicate organisation; they do not prescribe performance speed."
+      ],
+      "worked": [
+        "In 4/4, one dotted crotchet=1.5 beats; one quaver=.5; one minim=2.",
+        "Total 1.5+.5+2=4 beats.",
+        "The first pair fills two beats; minim fills two."
+      ],
+      "guided": {
+        "prompt": "Dotted minim in crotchet beats?",
+        "hint": "2+1.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "In 3/4, two quavers and a minim rest total how many beats?",
+        "hint": "1+2.",
+        "solution": "3.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "Create a valid single bar of 6/8 using a dotted crotchet and shorter values.",
+        "hint": "Six quavers total.",
+        "solution": "Example: dotted crotchet then three quavers, grouped 3+3.",
+        "rubric": [
+          "Six quaver units",
+          "Two main beat groups"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Two tied crotchets produce how many beats and attacks?",
+        "hint": "Duration sums, attack once.",
+        "solution": "2 beats, 1 attack.",
+        "rubric": [
+          "2 beats",
+          "1 attack"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Dot adds?",
+          "back": "Half original duration."
+        },
+        {
+          "front": "Tie connects?",
+          "back": "Adjacent notes of the same pitch without reattack."
+        }
+      ],
+      "article": "knowledge.music.rhythm",
+      "prerequisites": [
+        "lc2028:music:rhythm",
+        "lc2028:music:compound-subdivision"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2.1 · Rhythmic values, rests and metre",
+        "pdfPage": 10,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=10",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A tie is not a slur. Dot duration is additive, not a second separate attack."
+    },
+    {
+      "id": "lc2028:music:aural-rhythm",
+      "subject": "music",
+      "strand": "Listening",
+      "title": "Aural rhythm: pulse and pattern",
+      "goal": "Identify and reproduce simple and compound beat-groupings using actual original rhythm examples.",
+      "notes": [
+        "Pulse is recurring main beat; subdivision splits it. Rhythm is arrangement of durations and accents.",
+        "Listen once for pulse, then identify subdivision groups. Tap main beat and clap a separate rhythmic pattern; partner/teacher can provide unseen original exercises.",
+        "A written rhythm solution is not aural evidence. Record actual heard/imitated examples and independently check."
+      ],
+      "worked": [
+        "Partner taps a steady main beat and claps three equal subdivisions per beat.",
+        "Count ONE-two-three, TWO-two-three.",
+        "This is compound duple if there are two main beats per bar. Confirm by listening to accents."
+      ],
+      "guided": {
+        "prompt": "Written theory: how many quavers in two dotted crotchets?",
+        "hint": "Each dotted crotchet three quavers.",
+        "solution": "6.",
+        "answer": 6,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Ask partner to clap either 2+2 or 3+3 equal-short-note groups without revealing which. Identify simple/compound.",
+        "hint": "Count grouping, not absolute speed.",
+        "solution": "2+2 simple duple; 3+3 compound duple. Check actual heard task.",
+        "rubric": [
+          "Actual audio heard",
+          "Grouping identified",
+          "Partner checked"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Have partner tap four novel rhythm patterns using crotchets, quavers and rests in 4/4. Imitate in time and note errors.",
+        "hint": "Sustain pulse during rests.",
+        "solution": "Partner checks attacks, durations and pulse; record one specific error.",
+        "rubric": [
+          "Four genuine patterns",
+          "Actual imitation",
+          "Timing feedback"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why is repeating a memorised pattern not a test of unfamiliar aural recognition?",
+        "hint": "Previously learned memory confounds result.",
+        "solution": "Use unseen/heard-first patterns to test transfer.",
+        "rubric": [
+          "Unfamiliar pattern needed"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Pulse versus rhythm?",
+          "back": "Pulse is beat; rhythm is pattern of durations/accents."
+        },
+        {
+          "front": "Compound subdivision?",
+          "back": "Three equal parts per main beat."
+        }
+      ],
+      "article": "knowledge.music.rhythm",
+      "prerequisites": [
+        "lc2028:music:compound-subdivision",
+        "lc2028:music:rhythmic-notation"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.3.4 · General aural rhythmic skills",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Don't count reading a notation answer as having heard it. Actual audio and response before reveal are required."
+    },
+    {
+      "id": "lc2028:music:harmony-voice-leading",
+      "subject": "music",
+      "strand": "Composing",
+      "title": "Basic harmonic voice leading and non-chord notes",
+      "goal": "Apply simple chord-tone support and recognise passing notes while respecting independent melodic lines.",
+      "notes": [
+        "Chord tones are pitches belonging to current chord. Non-chord notes can connect chord tones by step, with function depending on metre and harmonic context.",
+        "In elementary tonal harmony use root and first-inversion chords to support smooth bass movement. Common-practice conventions often avoid parallel perfect fifths/octaves in independent parts.",
+        "Check every note against key and chord, cadence function and musical context. Isolated theoretical notes here do not reproduce any score or melody."
+      ],
+      "worked": [
+        "Given isolated C-major triad C–E–G and melody note E, the note is a chord tone.",
+        "An adjacent F between E and G over C harmony may act as a passing note if metric/context supports it.",
+        "A suitable bass for first inversion C major is E; choose subsequent chord based on harmonic purpose."
+      ],
+      "guided": {
+        "prompt": "Bass note of first inversion D major?",
+        "hint": "D F♯ A; bass third.",
+        "solution": "F♯.",
+        "rubric": [
+          "F sharp"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Is B a chord tone in G major triad?",
+        "hint": "G B D.",
+        "solution": "Yes.",
+        "rubric": [
+          "Yes"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Over C major harmony, isolated pitch sequence E–F–G moves by step. Classify middle F assuming harmony unchanged.",
+        "hint": "F outside triad, connects two chord tones.",
+        "solution": "Passing non-chord note, context permitting.",
+        "rubric": [
+          "Non-chord",
+          "Passing"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why check both bass line continuity and chord function in a harmony exercise?",
+        "hint": "Two separate constraints.",
+        "solution": "Smooth bass alone may not supply correct harmonic support or cadence.",
+        "rubric": [
+          "Linear continuity",
+          "Harmonic function"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "First inversion bass?",
+          "back": "Chord's third."
+        },
+        {
+          "front": "Passing note?",
+          "back": "Non-chord note connecting notes by step in context."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:music:diatonic-triads",
+        "lc2028:music:inversions-v7",
+        "lc2028:music:non-chord-and-modulation"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.2.1–2.2.2 · Harmony and non-chord notes",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/85bfed8e-207e-4fbc-b8ed-3120cd979a4b/SCSEC26_Music_syllabus_eng.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A note's function depends on the surrounding harmonic and rhythmic context, not pitch name alone."
+    },
+    {
+      "id": "lc2028:maths:proof-contradiction",
+      "subject": "maths",
+      "strand": "Number",
+      "title": "Proof by contradiction and irrationality",
+      "goal": "Show a mathematical statement by assuming its negation and deriving an impossibility.",
+      "notes": [
+        "A proof by contradiction assumes the opposite of the desired claim and uses valid reasoning to derive inconsistency with known facts or assumptions.",
+        "If n² is even, then n is even: an odd integer 2k+1 has odd square. This parity fact supports an irrationality proof.",
+        "Assume √2=a/b in lowest terms, integers b≠0. Squaring leads to a²=2b²; both a and b even, contradicting lowest terms."
+      ],
+      "worked": [
+        "Prove √2 irrational.",
+        "Suppose a/b reduced; a²=2b² so a even. Put a=2k.",
+        "Then b²=2k² so b even; both divisible by 2, contradiction."
+      ],
+      "guided": {
+        "prompt": "If an integer n² is odd, what can you conclude about n?",
+        "hint": "Even square is even.",
+        "solution": "n is odd.",
+        "rubric": [
+          "Odd"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Why require a/b in lowest terms in proof of irrationality?",
+        "hint": "Common divisor creates inconsistency.",
+        "solution": "If both even, fraction wasn't reduced; assumption contradicted.",
+        "rubric": [
+          "Lowest terms",
+          "Common factor"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Show no largest integer exists by contradiction.",
+        "hint": "Assume largest N; form a larger integer.",
+        "solution": "Assume largest integer N. N+1 is an integer greater than N, contradiction.",
+        "rubric": [
+          "Assume largest",
+          "N+1 integer and larger",
+          "Contradiction"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "What must a contradiction proof assume at the start?",
+        "hint": "Negation of desired proposition.",
+        "solution": "Opposite of the statement and relevant established conditions.",
+        "rubric": [
+          "Negation of claim"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Core contradiction proof route?",
+          "back": "Assume negation, derive impossible result."
+        },
+        {
+          "front": "Parity fact used for √2?",
+          "back": "If a² is even, a is even."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:induction"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "3.1 · Proof of irrationality; 2.1 deductive reasoning",
+        "pdfPage": 29,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=29",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Finding one numerical example that agrees with a statement is not a proof of all cases."
+    },
+    {
+      "id": "lc2028:maths:trig-3d",
+      "subject": "maths",
+      "strand": "Geometry and trigonometry",
+      "title": "Three-dimensional trigonometry",
+      "goal": "Resolve spatial distance and angles by identifying relevant perpendicular plane triangles.",
+      "notes": [
+        "For rectangular box sides a,b,c, floor diagonal √(a²+b²), space diagonal √(a²+b²+c²). These rely on mutually perpendicular edges.",
+        "Angle between a line and a plane is angle between line and its orthogonal projection onto that plane.",
+        "Sketch the relevant right triangle; do not use arbitrary visible lengths as opposite/adjacent sides."
+      ],
+      "worked": [
+        "A rectangular room 3m×4m×12m. Floor diagonal 5 m.",
+        "Space diagonal √(25+144)=13 m.",
+        "Angle to floor has tanθ=12/5."
+      ],
+      "guided": {
+        "prompt": "Box sides 2,3,6. Space diagonal?",
+        "hint": "√(4+9+36).",
+        "solution": "7.",
+        "answer": 7,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "Rectangular floor 6 by 8. Floor diagonal?",
+        "hint": "√36+64.",
+        "solution": "10.",
+        "answer": 10,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A line connects opposite corners of 6 m ×8 m floor at height 10 m above far corner. Angle to floor in degrees?",
+        "hint": "Projection length 10; tanθ=10/10.",
+        "solution": "45°.",
+        "answer": 45,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "If floor projection length 4 m and line length 5 m, perpendicular height?",
+        "hint": "Pythagoras.",
+        "solution": "3 m.",
+        "answer": 3,
+        "grading": "numeric"
+      },
+      "recall": [
+        {
+          "front": "Space diagonal formula?",
+          "back": "√(a²+b²+c²) for perpendicular sides."
+        },
+        {
+          "front": "Line-plane angle uses?",
+          "back": "Line and its orthogonal projection."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:maths:trigonometry",
+        "lc2028:maths:sine-cosine-rules"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2.3 · Trigonometry in 3D",
+        "pdfPage": 25,
+        "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=25",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "A spatial angle must be formed within the correct plane; floor projection is not necessarily one edge."
+    },
+    {
+      "id": "lc2028:physics:pendulum-data",
+      "subject": "physics",
+      "strand": "Forces and motion",
+      "title": "Simple pendulum and experimental graph",
+      "goal": "Use period-length relationship and analyse an illustrative graph with small-angle assumptions.",
+      "notes": [
+        "For ideal simple pendulum of length ℓ and small amplitude, T=2π√(ℓ/g), so T²=(4π²/g)ℓ.",
+        "Measure period as time for several full cycles divided by cycle count; length is pivot to bob centre. Repeat and control amplitude.",
+        "A graph of T² against ℓ has slope 4π²/g under assumptions; systematic timing or length biases affect result. Follow teacher setup and safe workspace."
+      ],
+      "worked": [
+        "Illustrative length 1.0 m, measured 20 cycles in 40.2 s.",
+        "T=2.01 s and T²≈4.04 s².",
+        "g≈4π²ℓ/T²≈9.77 m/s²; report approximate uncertainty."
+      ],
+      "guided": {
+        "prompt": "15 full cycles take 30 s. Period?",
+        "hint": "30/15.",
+        "solution": "2 s.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "independent": {
+        "prompt": "If ideal length quadruples, by what factor period changes?",
+        "hint": "Square root length.",
+        "solution": "2.",
+        "answer": 2,
+        "grading": "numeric"
+      },
+      "transfer": {
+        "prompt": "A T² versus ℓ graph has gradient 4.0 s²/m. Estimate g (m/s²).",
+        "hint": "4π²/4=π².",
+        "solution": "Approximately 9.87.",
+        "answer": 9.8696044,
+        "grading": "numeric"
+      },
+      "retention": {
+        "prompt": "Why time many oscillations rather than one?",
+        "hint": "Relative reaction-time uncertainty.",
+        "solution": "Timing error per start/stop is smaller relative to total time.",
+        "rubric": [
+          "Reduced relative timing uncertainty"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "T-l relation?",
+          "back": "T=2π√(ℓ/g), small angle."
+        },
+        {
+          "front": "Gradient of T² vs ℓ?",
+          "back": "4π²/g."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:physics:experiment-graphs",
+        "lc2028:physics:constant-acceleration"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "1.5 · Gravitational field: pendulum model for g",
+        "pdfPage": 17,
+        "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=17",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Period is one full cycle, not half-swing. Larger amplitude can violate the small-angle model."
+    },
+    {
+      "id": "lc2028:english:functional-genres",
+      "subject": "english",
+      "strand": "Composing",
+      "title": "Functional writing: register and genre",
+      "goal": "Adapt a response to actual task type, audience and purpose without relying on fixed templates.",
+      "notes": [
+        "A speech addresses listeners, an article addresses readers, and a letter/message has a recipient and purpose. Follow precise question instructions rather than imposing a memorised format.",
+        "Choose register, direct address, organisation and evidence appropriate to situation; functional writing should achieve a real communicative action.",
+        "Proofread for clarity and relevance. An impressive introduction cannot compensate for ignoring the requested audience or task."
+      ],
+      "worked": [
+        "Original situation: invite other students to attend an optional science exhibition.",
+        "A student notice gives purpose, practical details or request to register interest if dates not confirmed.",
+        "A message to management instead justifies room use, safety and expected benefit; different audience changes content."
+      ],
+      "guided": {
+        "prompt": "Which opening fits a respectful letter to management: 'Hey lads' or 'Dear Principal'?",
+        "hint": "Audience/register.",
+        "solution": "Dear Principal.",
+        "rubric": [
+          "Dear Principal"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Rewrite an invitation for a school website in one clear sentence without inventing logistics.",
+        "hint": "Use purpose and action.",
+        "solution": "Example: Interested students can register their interest in a lunchtime science exhibition with the science club.",
+        "rubric": [
+          "Clear invitation",
+          "No invented confirmed time"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Write 120–180 words of an original speech to classmates arguing for a weekly study club.",
+        "hint": "Connect request to audience, benefits, realistic constraints.",
+        "solution": "A relevant speech addresses classmates, gives rationale, addresses practical concern and ends with a realistic call to discuss/pilot.",
+        "rubric": [
+          "Speech register",
+          "Clear proposal",
+          "Developed reason",
+          "Appropriate close"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why not reuse exact same message for parents and classmates?",
+        "hint": "Purpose/audience differs.",
+        "solution": "Priorities, level of detail and register may differ.",
+        "rubric": [
+          "Audience-specific details"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "What is register?",
+          "back": "Style/formality appropriate to context."
+        },
+        {
+          "front": "What should determine genre features?",
+          "back": "Actual task, audience and purpose."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:composition",
+        "lc2028:english:persuasion-style"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Language of persuasion and composing",
+        "pdfPage": 12,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=12",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Don't memorise one template for every Question B-style task; identify its exact communicative goal."
+    },
+    {
+      "id": "lc2028:english:literary-symbolism",
+      "subject": "english",
+      "strand": "Single text",
+      "title": "Motif, symbolism and textual interpretation",
+      "goal": "Develop supported claims about recurring images, symbols and dramatic/literary devices.",
+      "notes": [
+        "A motif is a recurring element; a symbol can suggest meanings beyond literal role. Not every object is symbolic, and meaning may shift.",
+        "Link each interpretation to actual context, placement, repetition or contrast. A strong interpretation allows alternative readings when evidence permits.",
+        "For prescribed works use lawful texts and verified moments; here every sample scenario is original."
+      ],
+      "worked": [
+        "Original narrative premise: a student keeps an unused key on a desk; later gives it to a friend after deciding to move on.",
+        "The key may suggest access, choice or responsibility; transfer changes its role.",
+        "The claim gains support only if repeated references or narrative context reinforce it."
+      ],
+      "guided": {
+        "prompt": "Why is 'the key symbolises freedom' insufficient by itself?",
+        "hint": "Evidence and context.",
+        "solution": "Needs textual detail explaining why this interpretation fits.",
+        "rubric": [
+          "Evidence",
+          "Interpretive explanation"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Original premise: a window appears dark early, open at the end. Suggest one supported interpretation and another possibility.",
+        "hint": "Use contrast without certainty.",
+        "solution": "Change might suggest openness/relief or physical change in circumstances; compare surrounding context.",
+        "rubric": [
+          "Specific contrast",
+          "Plausible reading",
+          "Alternative"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "In your actual school-selected single text, identify a motif or recurring technique and support its significance with two verified moments.",
+        "hint": "Use actual text, no fabricated quote.",
+        "solution": "Precise detail across both moments, explain development and relation to central concern.",
+        "rubric": [
+          "Two accurate moments",
+          "Recurring pattern",
+          "Significance"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Can the same symbol mean the same thing in every text?",
+        "hint": "Context changes meaning.",
+        "solution": "No; interpretations depend on textual context.",
+        "rubric": [
+          "Context-dependent"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Motif?",
+          "back": "A recurring element or pattern."
+        },
+        {
+          "front": "Symbol?",
+          "back": "Element suggesting meaning beyond literal role."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:single-text-thesis",
+        "lc2028:english:narrative-voice"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Literary appreciation and aesthetics",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/3bb84cb3-59af-4ab3-8965-61656bddc5d7/SCSEC14_English_Syllabus.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Interpretation is not a guessing game of fixed symbolic meanings. Evidence and context determine plausibility."
+    },
+    {
+      "id": "lc2028:english:comparative-paragraph",
+      "subject": "english",
+      "strand": "Comparative study",
+      "title": "Sustained comparative paragraph and synthesis",
+      "goal": "Turn evidence from selected texts into an integrated argument with precise linking sentences.",
+      "notes": [
+        "A useful comparative paragraph states a relationship, introduces Text A evidence and interpretation, connects contrasting/similar Text B evidence, and explains significance.",
+        "Use link words that express actual relationships: similarly, whereas, despite, because. Avoid mechanically alternating summaries.",
+        "If actual question requires three texts, integrate evidence coherently; follow teacher-confirmed 2028 modes and actual paper requirements."
+      ],
+      "worked": [
+        "Original premises: A protagonist leaves a club because rules silence criticism; another stays and changes its rules.",
+        "Both examine authority, but A portrays departure as response while B portrays internal reform.",
+        "Evidence from the fictional premise supports comparing different strategies, not claiming moral superiority."
+      ],
+      "guided": {
+        "prompt": "Which is more comparative: 'A leaves. B stays.' or 'Both resist rules, but their methods differ'?",
+        "hint": "Explicit relationship.",
+        "solution": "Second, because it identifies similarity and difference.",
+        "rubric": [
+          "Second",
+          "Relationship"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Write a comparative link between original scenario A and B on the issue of authority.",
+        "hint": "Specify relationship.",
+        "solution": "While A resists authority by leaving, B challenges it through internal reform.",
+        "rubric": [
+          "Shared focus",
+          "Difference"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Write a comparative paragraph on one issue using two actual assigned texts; verify details and make significance explicit.",
+        "hint": "Use school texts only.",
+        "solution": "Claim, accurate evidence for each, linking contrast/similarity, interpretation relevant to question.",
+        "rubric": [
+          "Comparative claim",
+          "Two verified examples",
+          "Explicit link",
+          "Significance"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Why avoid switching to a new theme halfway through a comparative paragraph?",
+        "hint": "Coherence.",
+        "solution": "Makes criterion unclear and weakens argument development.",
+        "rubric": [
+          "Single focused criterion"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Comparative link should do what?",
+          "back": "Explain relationship between evidence/interpretations."
+        },
+        {
+          "front": "Where verify actual modes?",
+          "back": "June 2028 prescribed circular and school plan."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:english:comparative-theme",
+        "lc2028:english:comparative-genre"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "2028 circular · HL comparative modes",
+        "pdfPage": 3,
+        "url": "https://www.curriculumonline.ie/getmedia/6ed86872-d7bb-4a16-9e03-92a4defdccb6/Prescribed_Material_for_the_Leaving_Certificate_English_Examination_in_2028.pdf#page=3",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Merely using the words 'similarly' or 'in contrast' does not produce comparison if the underlying details have no clear relationship."
+    },
+    {
+      "id": "lc2028:irish:question-words",
+      "subject": "irish",
+      "strand": "Labhairt (speaking)",
+      "title": "Ceistfhocail · Question words and answers",
+      "goal": "Listen for common question words and respond with the requested type of information.",
+      "notes": [
+        "Cé? who; Cá? where; Cathain/Cén uair? when; Cén fáth? why; Conas? how. Cén? asks which/what in suitable contexts.",
+        "Match the verb/time expression: Cá bhfuil tú? Tá mé…; Cá raibh tú? Bhí mé…; Cá mbeidh tú? Beidh mé… .",
+        "Use short natural sentences. Ask for repetition politely: An féidir leat é sin a rá arís, le do thoil?"
+      ],
+      "worked": [
+        "Cén fáth a dtaitníonn ceol leat?",
+        "Prompt asks why, not where.",
+        "Taitníonn an ceol liom mar tá sé suimiúil."
+      ],
+      "guided": {
+        "prompt": "Translate Cá?",
+        "hint": "Location question.",
+        "solution": "Where?",
+        "rubric": [
+          "Where"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Answer 'Cathain a théann tú ar scoil?' with a relevant personal time.",
+        "hint": "Use present habit.",
+        "solution": "Téim ar scoil ar maidin (or an accurate time).",
+        "rubric": [
+          "Time",
+          "Comprehensible Irish"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Have a partner ask four unfamiliar Cé/Cá/Cathain/Cén fáth questions. Respond before seeing text.",
+        "hint": "Listen to requested information.",
+        "solution": "Actual spoken responses answer the question type and timeframe; partner checks meaning.",
+        "rubric": [
+          "Actual audio heard",
+          "Relevant response",
+          "Partner feedback"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "What does Cén fáth? ask?",
+        "hint": "Reason.",
+        "solution": "Why?",
+        "rubric": [
+          "Why"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Cá?",
+          "back": "Where?"
+        },
+        {
+          "front": "Cén fáth?",
+          "back": "Why?"
+        }
+      ],
+      "article": "knowledge.languages.proficiency",
+      "prerequisites": [
+        "lc2028:irish:school-oral",
+        "lc2028:irish:yes-no"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Feidhmeanna; fiafraí",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Don't answer a reason question with a place or time. Listen for the question word first."
+    },
+    {
+      "id": "lc2028:irish:negation-time",
+      "subject": "irish",
+      "strand": "Scríobh (writing)",
+      "title": "Abairtí diúltacha · Negation and time",
+      "goal": "Form common negative Irish sentences with time and verb agreement.",
+      "notes": [
+        "With bí: tá mé → níl mé (present); bhí mé → ní raibh mé (past); beidh mé → ní bheidh mé (future).",
+        "Other common past negatives use níor with suitable mutation/form: rinne mé → ní dhearna mé; chuaigh mé → ní dheachaigh mé. Learn irregular dependent forms individually.",
+        "Use clear time expressions inné (yesterday), inniu (today), amárach (tomorrow) to check tense."
+      ],
+      "worked": [
+        "Bhí mé sa leabharlann inné.",
+        "Negative: Ní raibh mé sa leabharlann inné.",
+        "Future: Ní bheidh mé sa leabharlann amárach."
+      ],
+      "guided": {
+        "prompt": "Make Tá mé tuirseach negative.",
+        "hint": "Present of bí.",
+        "solution": "Níl mé tuirseach.",
+        "rubric": [
+          "Níl mé tuirseach"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Make Bhí mé sa bhaile negative.",
+        "hint": "Past form.",
+        "solution": "Ní raibh mé sa bhaile.",
+        "rubric": [
+          "Ní raibh mé sa bhaile"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Say 'I did not go to school yesterday' in Irish.",
+        "hint": "Dependent past of téigh.",
+        "solution": "Ní dheachaigh mé ar scoil inné.",
+        "rubric": [
+          "Ní dheachaigh mé",
+          "ar scoil inné"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Negative of Beidh mé saor amárach.",
+        "hint": "Future negative of bí.",
+        "solution": "Ní bheidh mé saor amárach.",
+        "rubric": [
+          "Ní bheidh mé saor amárach"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "Present negative bí?",
+          "back": "Níl."
+        },
+        {
+          "front": "Past negative bí?",
+          "back": "Ní raibh."
+        }
+      ],
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:past-tense",
+        "lc2028:irish:future-plans"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Feidhmeanna agus aimsirí",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Irregular verbs don't always take the regular níor pattern; use actual dependent form."
+    },
+    {
+      "id": "lc2028:irish:comparisons-preferences",
+      "subject": "irish",
+      "strand": "Labhairt (speaking)",
+      "title": "Roghanna · Preferences and comparisons",
+      "goal": "Express a choice, compare familiar options and explain reasons in simple Irish.",
+      "notes": [
+        "Is maith liom X = I like X; is fearr liom X ná Y = I prefer X to Y. B'fhearr liom… expresses would prefer.",
+        "Tá X níos mó/níos fearr ná Y describes comparison in suitable adjective forms. Use actual facts, not forced translations.",
+        "Add a reason using mar or toisc, and be ready for a follow-up question."
+      ],
+      "worked": [
+        "Cén cluiche is fearr leat?",
+        "Is fearr liom ficheall ná peil.",
+        "Is maith liom ficheall mar tá sé dúshlánach."
+      ],
+      "guided": {
+        "prompt": "What does Is fearr liom mean?",
+        "hint": "Preference.",
+        "solution": "I prefer.",
+        "rubric": [
+          "I prefer"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Say you prefer reading to watching television.",
+        "hint": "Use ná (than).",
+        "solution": "Is fearr liom a bheith ag léamh ná a bheith ag féachaint ar an teilifís.",
+        "rubric": [
+          "Is fearr liom",
+          "léamh",
+          "ná",
+          "teilifís"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Give a truthful preference between two school subjects with two simple reasons.",
+        "hint": "Actual personal choice.",
+        "solution": "Example: Is fearr liom an mhatamaitic ná an stair mar is maith liom fadhbanna. Tá meas agam ar an dá ábhar. Use your own reasons.",
+        "rubric": [
+          "Preference",
+          "Comparison",
+          "Two relevant reasons or explanation"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "Complete: Tá an seomra seo níos mó ___ an seomra eile.",
+        "hint": "Than.",
+        "solution": "ná.",
+        "rubric": [
+          "ná"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "I prefer…?",
+          "back": "Is fearr liom…"
+        },
+        {
+          "front": "Than?",
+          "back": "ná."
+        }
+      ],
+      "article": "knowledge.languages.grammar",
+      "prerequisites": [
+        "lc2028:irish:opinion-paragraph",
+        "lc2028:irish:question-words"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Feidhmeanna; rogha agus tuairim",
+        "pdfPage": 14,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=14",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Don't use 'is maith liom' to express a direct comparison without the appropriate comparative structure."
+    },
+    {
+      "id": "lc2028:irish:listening-details",
+      "subject": "irish",
+      "strand": "Éisteacht (listening)",
+      "title": "Éisteacht · Gist and specific information",
+      "goal": "Listen to an original spoken passage and extract a relevant detail without seeing the transcript first.",
+      "notes": [
+        "First listen for topic and setting; second listen for requested information, such as a day, number, time, place or reason.",
+        "Do not translate every word. Record key information, watch similar-sounding numbers and confirm against the context.",
+        "Use a partner reading original short messages or teacher-authorised aural material; a transcript-only answer is reading, not listening."
+      ],
+      "worked": [
+        "Partner reads: 'Beidh cruinniú sa leabharlann Dé hAoine ag a trí.'",
+        "Before viewing transcript, note event, place, day and time.",
+        "Check: meeting, library, Friday, three o'clock."
+      ],
+      "guided": {
+        "prompt": "Written vocabulary: Dé hAoine means which day?",
+        "hint": "Day word.",
+        "solution": "Friday.",
+        "rubric": [
+          "Friday"
+        ],
+        "grading": "self"
+      },
+      "independent": {
+        "prompt": "Have a partner speak an original message about a timetable, without showing text. Record day and time.",
+        "hint": "Listen for Dé… and ag a… .",
+        "solution": "Answer must match the actual message; partner checks.",
+        "rubric": [
+          "Actually listened",
+          "Correct day",
+          "Correct time"
+        ],
+        "grading": "self"
+      },
+      "transfer": {
+        "prompt": "Partner speaks three new short messages (location, number, reason). Note the requested information and compare after replay.",
+        "hint": "Avoid reading transcript first.",
+        "solution": "Record actual correct details and one confusion to practise.",
+        "rubric": [
+          "Three real heard messages",
+          "Relevant details",
+          "Corrections"
+        ],
+        "grading": "self"
+      },
+      "retention": {
+        "prompt": "What is the difference between gist and detail?",
+        "hint": "General topic versus exact fact.",
+        "solution": "Gist main meaning; detail specific information.",
+        "rubric": [
+          "Main meaning",
+          "Specific information"
+        ],
+        "grading": "self"
+      },
+      "recall": [
+        {
+          "front": "First listening goal?",
+          "back": "Identify gist/context."
+        },
+        {
+          "front": "After hearing detail?",
+          "back": "Check requested information against context."
+        }
+      ],
+      "article": null,
+      "prerequisites": [
+        "lc2028:irish:listening",
+        "lc2028:irish:question-words"
+      ],
+      "warning": null,
+      "curriculumAlignment": {
+        "section": "Gnáthleibhéal · Cuspóirí Múinteoireachta; éisteacht",
+        "pdfPage": 11,
+        "url": "https://www.curriculumonline.ie/getmedia/c794666b-8ca5-4f78-8160-809e296d19d2/Siollabais-Nuashonraithe-na-hArdteistimeireachta_1.pdf#page=11",
+        "scope": "Partial concept coverage, not the complete curriculum outcome"
+      },
+      "pitfall": "Do not record an aural success from seeing the written script first. Genuine listening evidence needs sound."
     }
   ]
 }; if(typeof module!=='undefined'&&module.exports)module.exports=data; else g.UCAcademicContent=data;})(globalThis);
