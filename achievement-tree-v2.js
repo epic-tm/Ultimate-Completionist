@@ -369,6 +369,7 @@ $('#skillJump').onchange=e=>selectSkill(e.target.value);
 let saveTimer;
 function notifySave(){const el=$('#save');el.textContent='Progress saved';el.classList.add('visible');clearTimeout(saveTimer);saveTimer=setTimeout(()=>{el.classList.remove('visible');el.textContent=''},2600)}
 function saveState(n,value){
+ if(!achievementProgress.canTrack())return;
  if(!achievementProgress.set(n.domain,n,value)){$('#trackingInfo').textContent='Storage unavailable. No changes saved.';return}
  render();show(n.id);notifySave();try{parent.updateProfile?.()}catch{}
 }
@@ -403,10 +404,11 @@ function show(id){
   $('#related').append(b)
  }
  $('#progressLabel').textContent=done?'1 / 1':'0 / 1';$('#milestoneProgress').setAttribute('aria-valuenow',done?100:0);$('#milestoneProgress i').style.width=done?'100%':'0%';$('#milestoneProgress').classList.toggle('earned',done);
- $('#trackingInfo').textContent=n.kind==='final'?'Automatically earned when all '+totals().total+' counted achievements are completed.':'Self-tracked completion; submit evidence separately for verification.';$('#completionDate').textContent=result.date?'Earned '+result.date:'';
+ const canTrack=achievementProgress.canTrack();
+ $('#trackingInfo').textContent=!canTrack?'Sign in to track your achievement progress.':n.kind==='final'?'Automatically earned when all '+totals().total+' counted achievements are completed.':'Self-tracked completion; submit evidence separately for verification.';$('#completionDate').textContent=result.date?'Earned '+result.date:'';
  $('#allTiers').hidden=true;$('#counterForm').hidden=true;
- const action=$('#action');action.hidden=n.kind==='final';action.textContent=done?'Undo completion':'Mark complete';action.onclick=()=>saveState(n,Number(!done));
- const link=$('#guideBtn');link.href='index.html#handbook/'+n.domain+'/'+n.id;link.onclick=e=>{if(parent.openHandbook&&!e.ctrlKey&&!e.metaKey){e.preventDefault();parent.openHandbook(n.domain,n.id)}};
+ const action=$('#action');action.hidden=n.kind==='final'||!canTrack;action.disabled=!canTrack;action.textContent=done?'Undo completion':'Mark complete';action.onclick=()=>saveState(n,Number(!done));
+ const link=$('#guideBtn');link.hidden=!canTrack;link.href='index.html#handbook/'+n.domain+'/'+n.id;link.onclick=e=>{if(parent.openHandbook&&!e.ctrlKey&&!e.metaKey){e.preventDefault();parent.openHandbook(n.domain,n.id)}};
  if(!dlg.open){if(matchMedia('(min-width:1000px)').matches)dlg.show();else dlg.showModal();dlg.scrollTop=0}
 }
 $('#close').onclick=()=>dlg.close();
