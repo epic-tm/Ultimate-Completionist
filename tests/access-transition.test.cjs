@@ -9,7 +9,7 @@ const on={memberAccess:true,memberEvidence:true,hideLegacyArchive:true};
 const selfOnly={memberAccess:true,memberEvidence:false,hideLegacyArchive:true};
 const unreleased={memberAccess:false,memberEvidence:false,hideLegacyArchive:false,cataloguePublish:false};
 for(const x of [null,{}, {self:{role:'Founder'}},account('Other')])for(const mode of [undefined,on,selfOnly]){
-  assert.equal(p.achievements(x,mode),false);assert.equal(p.evidence(x,mode),false);assert.equal(p.review(x,mode),false);assert.equal(p.archive(x,mode),false);
+  assert.equal(p.browse(x,mode),true);assert.equal(p.achievements(x,mode),false);assert.equal(p.evidence(x,mode),false);assert.equal(p.review(x,mode),false);assert.equal(p.archive(x,mode),false);
 }
 for(const role of ['Founder','Admin','Verifier','Member']){
  const a=account(role),founder=role==='Founder',reviewer=role!=='Member';
@@ -40,7 +40,14 @@ assert.equal(p.historicalTitle('The One Who Remained Human',published,legacy,com
 assert.equal(p.historicalTitle('The One Who Remained Human',published,legacy,complete,4),false);
 assert.equal(p.historicalTitle('The One Who Remained Human',published,legacy,(_d,n)=>n.id!=='p-retired',3),false);
 assert.equal(p.historicalTitle('New Draft Master',published,legacy,complete,3),false);
-const run=s=>vm.runInContext(s,c);c.UC=account('Founder');
+const run=s=>vm.runInContext(s,c);
+c.UC=null;assert.equal(c.ucAchievementAccess(),true);assert.equal(c.ucAchievementCanTrack(),false);
+map.set('uc-core-v1:physical:guest-v2',JSON.stringify({'p-run1':{value:1,date:'2026-12-01'}}));
+const guestBefore=JSON.stringify([...map]);
+assert.equal(run("achievementProgress.canTrack()"),false);
+assert.equal(run("achievementProgress.set('physical',trees.physical.find(n=>n.id==='p-run1'),0)"),false);
+run("achievementProgress.reconcile()");assert.equal(JSON.stringify([...map]),guestBefore);
+c.UC=account('Founder');assert.equal(c.ucAchievementCanTrack(),true);
 assert.equal(run("achievementProgress.key('physical')"),'uc-core-v1:physical');
 map.set('uc-core-v1:physical',JSON.stringify({'push-forward':{value:25,date:'2026-12-01'}}));
 assert.equal(run("achievementProgress.publicEntries().find(n=>n.item==='push-forward').value"),25);
