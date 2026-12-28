@@ -281,3 +281,21 @@ Actual WebKit desktop and mobile engine captures after full practice completion 
 | Physics feedback | [Open](screenshots/academics/science-practice/webkit-desktop-scientific-feedback-physics.webp) | [Open](screenshots/academics/science-practice/webkit-mobile-scientific-feedback-physics.webp) |
 | Chemistry feedback | [Open](screenshots/academics/science-practice/webkit-desktop-scientific-feedback-chemistry.webp) | [Open](screenshots/academics/science-practice/webkit-mobile-scientific-feedback-chemistry.webp) |
 | Business feedback | [Open](screenshots/academics/science-practice/webkit-desktop-scientific-feedback-business.webp) | [Open](screenshots/academics/science-practice/webkit-mobile-scientific-feedback-business.webp) |
+
+## Width-safe academic feedback and compact navigation
+Actual screenshots after responsive correction; formula line breaks preserve authored decimal values. WebKit 320×664 navigation uses two tab columns and a native select with a compact CSS indicator.
+
+| View | Chromium | WebKit |
+|---|---|---|
+| Chemistry feedback (desktop) | [Open](screenshots/academics/science-practice/width-safe-chromium-desktop-chemistry.webp) | [Open](screenshots/academics/science-practice/width-safe-webkit-desktop-chemistry.webp) |
+| Chemistry feedback (mobile) | [Open](screenshots/academics/science-practice/width-safe-chromium-mobile-chemistry.webp) | [Open](screenshots/academics/science-practice/width-safe-webkit-mobile-chemistry.webp) |
+| Chemistry feedback (compact) | [Open](screenshots/academics/science-practice/width-safe-chromium-compact-chemistry.webp) | [Open](screenshots/academics/science-practice/width-safe-webkit-compact-chemistry.webp) |
+| 320px navigation | — | [Open](screenshots/academics/science-practice/webkit-320-navigation.webp) |
+
+## Today: exact Handbook checkpoint continuation
+Synthetic out-of-order local checks; choosing Continue guide focuses the actual existing unchecked milestone, without changing any checkbox.
+
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Queue Handbook | [Open](screenshots/today/chromium-queue-handbook-desktop.webp) | [Open](screenshots/today/chromium-queue-handbook-mobile.webp) | [Open](screenshots/today/webkit-queue-handbook-desktop.webp) | [Open](screenshots/today/webkit-queue-handbook-mobile.webp) |
+| Resume Handbook | [Open](screenshots/today/chromium-resume-handbook-desktop.webp) | [Open](screenshots/today/chromium-resume-handbook-mobile.webp) | [Open](screenshots/today/webkit-resume-handbook-desktop.webp) | [Open](screenshots/today/webkit-resume-handbook-mobile.webp) |

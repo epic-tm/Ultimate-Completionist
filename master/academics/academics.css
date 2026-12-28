@@ -30,3 +30,42 @@ body{background-color:#181818;background-image:repeating-linear-gradient(90deg,t
 #ac-exam-filterbar{scroll-margin-top:12px}@media(max-width:850px){#ac-exam-filterbar{grid-template-columns:1fr;gap:6px}#ac-exam-filterbar select{width:100%;min-width:0}#ac-exam-filterbar span{justify-self:start}}
 
 .ac-exam-jumps{display:flex;flex-wrap:wrap;gap:6px}.ac-exam-jumps button{min-height:44px;flex:1 1 150px;font:20px var(--uc-text)}#ac-pack-title,#ac-guidance-title{scroll-margin-top:12px}
+
+/* WebKit grid/fieldset intrinsic sizes must not enlarge the page for a dense
+   equation, source label or long rubric. Wrap text rather than hiding overflow. */
+.ac-page{grid-template-columns:minmax(0,1fr)}
+.ac-page>.ac-box,.ac-page>.ac-actions,.ac-page>.ac-exam-card,
+.ac-pack-grid,.ac-practice-topics,.ac-feedback,.ac-feedback fieldset,
+.ac-rubric,.ac-rubric label,.ac-lesson-head>div{
+  min-inline-size:0;max-inline-size:100%;
+}
+.ac-reading,.ac-feedback,.ac-feedback legend,.ac-rubric label,
+.ac-practice-topics button,.ac-exam-card,.ac-pack h4{
+  overflow-wrap:anywhere;word-break:normal;
+}
+.ac-feedback fieldset{margin-inline:0;padding-inline:12px}
+.ac-feedback legend{max-inline-size:100%;white-space:normal}
+.ac-rubric{grid-template-columns:minmax(0,1fr)}
+.ac-practice-topics{grid-template-columns:minmax(0,1fr)}
+#ac-practice-entry{min-inline-size:0;max-inline-size:100%}
+@media(max-width:850px){
+  .ac-mobile-select,.ac-mobile-subject{min-inline-size:0;max-inline-size:100%}
+  .ac-mobile-select select,.ac-mobile-subject select{
+    display:block;min-inline-size:0;max-inline-size:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+  }
+  .ac-mobile-select label,.ac-mobile-subject label{font-size:19px}
+}
+@media(max-width:360px){
+  .ac-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ac-tabs button{font-size:20px;white-space:normal;overflow-wrap:anywhere}
+  .ac-mobile-subject{grid-template-columns:56px minmax(0,1fr) 64px}
+  .ac-mobile-select{grid-template-columns:56px minmax(0,1fr)}
+}
+@media(max-width:850px){
+  .ac-mobile-select select,.ac-mobile-subject select{
+    appearance:none;-webkit-appearance:none;padding-right:24px;
+    background-image:linear-gradient(45deg,transparent 50%,#eee 50%),linear-gradient(135deg,#eee 50%,transparent 50%);
+    background-position:calc(100% - 13px) 50%,calc(100% - 8px) 50%;
+    background-size:5px 5px;background-repeat:no-repeat;
+  }
+}

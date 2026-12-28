@@ -68,6 +68,17 @@ export function getQueue({storage,scheduler,academicContent,academicStatus,now=n
  }else if(history.status==='missing')notes.push('Learning Paths: no saved steps on this browser.');
  const knowledge=records.knowledge;
  if(knowledge.status==='ready'){
+  const started=[];
+  for(const [id,marks] of Object.entries(knowledge.data.milestones)){
+   const e=getEntry(id);if(!e||!guideIds.has(id))continue;
+   const checked=new Set(marks);if(!checked.size||checked.size===e.milestones.length)continue;
+   const i=e.milestones.findIndex((_,index)=>!checked.has(index));if(i<0)continue;
+   started.push({...row('next','guide:'+id,'knowledge',e.title+' · Next checkpoint',
+    e.milestones[i],'Continue guide',knowledgeLink(e)+'#step-'+i,
+    'Handbook · '+checked.size+' / '+e.milestones.length+' personally checked'),recent:knowledge.data.last===id});
+  }
+  started.sort((a,b)=>Number(b.recent)-Number(a.recent)||a.id.localeCompare(b.id));next.push(...started);
+  if(!started.length)notes.push('Handbook: no partially checked practice milestones in the available local history.');
   for(const id of knowledge.data.bookmarks){
    const e=getEntry(id);if(!e)continue;
    saved.push(row('saved','bookmark:'+id,'knowledge',e.title,'Saved bookmark. Open the entry whenever it is useful; no review deadline is assumed.','Open bookmark',knowledgeLink(e),guideIds.has(id)?'Handbook · saved':'Encyclopedia · saved'));
@@ -76,6 +87,6 @@ export function getQueue({storage,scheduler,academicContent,academicStatus,now=n
  }else if(knowledge.status==='missing')notes.push('Knowledge: no saved bookmarks on this browser.');
  // Different timing meanings stay as separate sections; no unified score.
  // Academic practice and paths are optional; prioritize existing path continuation before general learning.
- next.sort((a,b)=>({paths:0,academics:1,recall:2}[a.source]??9)-({paths:0,academics:1,recall:2}[b.source]??9));
+ next.sort((a,b)=>({paths:0,knowledge:1,academics:2,recall:3}[a.source]??9)-({paths:0,knowledge:1,academics:2,recall:3}[b.source]??9));
  return {due,next,saved,upcoming,notes,states,checkedAt:at};
 }

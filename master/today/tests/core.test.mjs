@@ -46,3 +46,16 @@ test('missing academic provider does not block Recall or path choices',()=>{
  const f=buildFixture(date),q=run(storage(f.values),date,{academicContent:null,academicStatus:null});
  assert.equal(q.states.academics.status,'invalid');assert.equal(q.states.academics.code,'validator_unavailable');assert.ok(q.due.some(r=>r.source==='recall'));assert.ok(q.next.some(r=>r.source==='paths'));
 });
+
+test('partially checked actual Handbook guides resume first unchecked exact milestone; no false progress',async()=>{
+ const {getEntry}=await import('../../knowledge/content.js');
+ const f=buildFixture(date),g=getEntry('skill.running'),g2=getEntry('skill.geography'),done=getEntry('skill.chess');
+ const k=f.data.knowledge;k.milestones={[g.id]:[2,0],[g2.id]:[0],[done.id]:done.milestones.map((_,i)=>i)};k.last=g2.id;
+ f.values[keyFor('knowledge')]=JSON.stringify(k);const s=storage(f.values),q=run(s),rows=q.next.filter(r=>r.source==='knowledge');
+ assert.equal(rows.length,2);assert.equal(rows[0].id,'guide:'+g2.id);
+ const row=rows.find(r=>r.id==='guide:'+g.id);assert.equal(row.description,g.milestones[1]);
+ assert.equal(row.href,'../knowledge/index.html?mode=handbook&entry=skill.running#step-1');
+ assert.match(row.detail,/2 \/ [0-9]+ personally checked/);
+ assert.equal(s.calls.length,4);assert.equal(q.saved.length,2);
+ assert.equal(q.due.filter(r=>r.source==='knowledge').length,0);
+});

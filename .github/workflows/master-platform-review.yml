@@ -122,6 +122,7 @@ jobs:
           sleep 1
           node master/academics/tests/browser.test.cjs
           node master/academics/tests/render-all.test.cjs
+          AC_RENDER_COMPACT=1 node master/academics/tests/render-all.test.cjs
           AXE_SCRIPT="$UC_AXE_JS" AC_SCREENSHOTS="$PWD/test-output/science-practice" node master/academics/tests/science-practice.test.cjs
           node tests/master-profile-browser.test.cjs
       - name: Full crosslink and accessibility checks
@@ -231,6 +232,7 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           sleep 1
           AC_ENGINE=webkit AC_SCREENSHOTS="$PWD/test-output/webkit-science-practice" node master/academics/tests/science-practice.test.cjs
+          AC_ENGINE=webkit AC_RENDER_COMPACT=1 AC_SCREENSHOTS="$PWD/test-output/webkit-science-practice" node master/academics/tests/render-all.test.cjs
       - name: WebKit genuine Ear Lab audio and interaction
         env:
           UC_EAR_BROWSER: webkit
