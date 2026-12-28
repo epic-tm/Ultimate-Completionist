@@ -197,3 +197,14 @@ test('Strategy Arena exact actual records, prepend history extension only, bound
  assert.equal(destination.data.get(key('strategy')),state);
  assert.equal(destination.writes.some(([op,key])=>key===STRATEGY_KEY&&op==='remove'),false);
 });
+
+test('World Explorer versioned historical and typed capital results round-trip exactly; raw responses rejected',()=>{
+ const old=values.games[0],current={...old,variant:'Capitals',contentVersion:'world-195-v2',date:'2026-12-28T01:00:00.000Z'},typed={...current,variant:'Capital recall',contentVersion:'world-195-capital-recall-v1',value:83.3};
+ const f=fixture({games:[old,current,typed]});
+ const local=readLocal(registry,f.storage,'games');assert.equal(local.status,'ready');assert.deepEqual(local.data,[old,current,typed]);
+ const m=manifest([['games',[old,current,typed]]]);const dest=fixture({games:[old]});
+ restore(dest,m,{games:'merge'});assert.deepEqual(JSON.parse(dest.data.get(key('games'))),[old,current,typed]);
+ const forged={...typed,answer:'private typed answer'};assert.throws(()=>parseBackup(registry,raw(manifest([['games',[forged]]]))));
+ assert.throws(()=>parseBackup(registry,raw(manifest([['games',[{...typed,contentVersion:'<script>'}]]]))));
+ assert.throws(()=>parseBackup(registry,raw(manifest([['games',[{...typed,id:'maths',variant:'Arithmetic'}]]]))));
+});

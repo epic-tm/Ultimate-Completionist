@@ -47,7 +47,9 @@ const listen=()=>new Promise(r=>server.listen(0,'127.0.0.1',r));
    await expectText(page.locator('#question'),q.prompt);
    if(q.visual?.type==='flag')assert.ok(await page.locator('.flag-wrap img').evaluate(async img=>{await img.decode();return img.complete&&img.naturalWidth>0}));
    if(q.visual?.type==='map-marker')assert.equal(await page.locator('.map-wrap svg[data-marker=true]').count(),1);
-   if(q.numeric){
+   if(q.textAnswer){
+    await page.locator('#capital-answer').fill(q.answer);await click(page,'Submit answer');
+   }else if(q.numeric){
     await page.locator('#numeric-answer').fill(q.answer);
     await click(page,'Submit');
    }else await page.locator('button.answer').filter({hasText:new RegExp('^'+q.answer.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'$')}).click();

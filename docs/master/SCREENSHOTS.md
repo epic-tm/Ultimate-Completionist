@@ -299,3 +299,14 @@ Synthetic out-of-order local checks; choosing Continue guide focuses the actual 
 |---|---|---|---|---|
 | Queue Handbook | [Open](screenshots/today/chromium-queue-handbook-desktop.webp) | [Open](screenshots/today/chromium-queue-handbook-mobile.webp) | [Open](screenshots/today/webkit-queue-handbook-desktop.webp) | [Open](screenshots/today/webkit-queue-handbook-mobile.webp) |
 | Resume Handbook | [Open](screenshots/today/chromium-resume-handbook-desktop.webp) | [Open](screenshots/today/chromium-resume-handbook-mobile.webp) | [Open](screenshots/today/webkit-resume-handbook-desktop.webp) | [Open](screenshots/today/webkit-resume-handbook-mobile.webp) |
+
+## Foundation manual-dexterity skill pathways
+See [actual Chromium and WebKit desktop/mobile guide and original schematic screenshots](FOUNDATION-LEARNING.md#actual-desktopmobile-screenshots), covering F2L/CFOP, blindfold memo, juggling timing, faro and pen slots. No real human performance is claimed.
+
+## World Explorer: typed capital recall
+See [actual Chromium/WebKit desktop/mobile lobby, prompt, correction, result and 320px captures](CAPITAL-RECALL.md#actual-screenshots-and-refinement). Original data roles and exact accepted spellings, local practice only.
+
+| Direct variant search | Desktop | Mobile |
+|---|---|---|
+| Chromium exact capital recall | [Open](screenshots/search/capital-search-chromium-desktop.webp) | [Open](screenshots/search/capital-search-chromium-mobile.webp) |
+| Webkit exact capital recall | [Open](screenshots/search/capital-search-webkit-desktop.webp) | [Open](screenshots/search/capital-search-webkit-mobile.webp) |

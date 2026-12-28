@@ -2,7 +2,7 @@ import {GAMES,MODES,WORLD_MAP,FACES,KNOWLEDGE} from './game-data.js';
 import {ACHIEVEMENT_LINKS} from './achievement-links.js';
 import {readRecords as readEarRecords,personalBest as earBest,dayKey as earDay} from './ear-lab/engine.mjs';
 import {readRecords as readStrategyRecords,personalBest as strategyBest} from './strategy/catalog.mjs';
-import {RECORD_KEY,SCORE_SCHEMA,WORLD_DATASET_VERSION,LEGACY_WORLD_DATASET_VERSION,variantSlug,variantFromSlug,UTCday,makeRng,shuffle,choose,randint,CARDS,ARROWS,worldQuestion,mathsQuestion,knowledgeQuestion,numericAnswer,memoryChallenge,memoryScore,typingTarget,typingScore,median,loadRecords,saveRecord,bestRecord,bestGame,formatResult} from './engine.js';
+import {RECORD_KEY,SCORE_SCHEMA,WORLD_DATASET_VERSION,LEGACY_WORLD_DATASET_VERSION,WORLD_CAPITAL_RECALL_VERSION,worldEdition,capitalAnswer,normalizeCapitalAnswer,variantSlug,variantFromSlug,UTCday,makeRng,shuffle,choose,randint,CARDS,ARROWS,worldQuestion,mathsQuestion,knowledgeQuestion,numericAnswer,memoryChallenge,memoryScore,typingTarget,typingScore,median,loadRecords,saveRecord,bestRecord,bestGame,formatResult} from './engine.js';
 
 const $=id=>document.getElementById(id);
 const h=(tag,attrs={},...children)=>{
@@ -86,7 +86,7 @@ function renderLobby(){
  lobby.append(h('h3',{},'Challenge'));
  const selector=h('select',{id:'variant',class:'variant-select','aria-label':'Challenge',onChange:e=>{const selected=game.variants.find(v=>v[0]===e.target.value)?.[0];if(!selected)return;settings.variant=selected;pendingVariantSlug=null;if(selected!=='Article recall')requestedArticle=null;routeGame();renderLobby();$('variant').focus()}},game.variants.map(([id])=>h('option',{value:id,selected:id===settings.variant},id)));
  lobby.append(selector,par(game.variants.find(v=>v[0]===settings.variant)?.[1]||'','variant-caption'));
- if(game.id==='world'&&['Flags','Map','Location markers'].includes(settings.variant))lobby.append(par('Visual challenge. For text-only practice, choose Country clues or Capitals.','variant-caption'));
+ if(game.id==='world'&&['Flags','Map','Location markers'].includes(settings.variant))lobby.append(par('Visual challenge. For text-only practice, choose Country clues, Capitals or Capital recall.','variant-caption'));
  if(game.id==='memory'&&['Names & faces','Visual patterns'].includes(settings.variant))lobby.append(par('Visual challenge. For nonvisual practice, choose Digits or Sequence recall.','variant-caption'));
  if(game.id==='knowledge'&&settings.variant==='Article recall'&&requestedArticle){const article=linkedArticles.find(a=>a.id===requestedArticle);if(article)lobby.append(par('From article: '+article.title,'variant-caption'),btn('Use all articles',()=>{requestedArticle=null;routeGame();renderLobby()}))}
  if(game.id==='typing'&&settings.variant==='Custom text'){
@@ -100,11 +100,14 @@ function renderLobby(){
  }
  const best=game.id==='ear'?earBest(readEarRecords(storage),variantSlug(settings.variant),settings.level==='challenge'?'challenge':'foundation',settings.mode):game.id==='strategy'?strategyBest(readStrategyRecords(storage),variantSlug(settings.variant),settings.level==='challenge'?'challenge':'foundation',settings.mode):bestRecord(records,settings);
  lobby.append(h('div',{class:'best-row'},h('span',{},'Personal best'),h('strong',{},['ear','strategy'].includes(game.id)?(settings.mode==='unlimited'?'Practice history':best===null?'Unplayed':best+'/10 correct'):formatResult(best))));
- if(game.id==='world'&&records.some(r=>r.id==='world'&&(!r.contentVersion||r.contentVersion===LEGACY_WORLD_DATASET_VERSION)))lobby.append(par('Expanded edition: older 87-entry results remain in history, separate from new personal bests.','variant-caption'));
+ const worldHistoryNote=game.id==='world'&&records.some(r=>r.id==='world'&&(!r.contentVersion||r.contentVersion===LEGACY_WORLD_DATASET_VERSION))?par('Expanded edition: older 87-entry results remain in history, separate from new personal bests.','variant-caption'):null;
+ if(worldHistoryNote&&settings.variant!=='Capital recall')lobby.append(worldHistoryNote);
  const multiplayerNote=par('Multiplayer modes are not available in this local preview.','no-multiplayer');
  if(game.id==='knowledge')lobby.append(par(articleQuestions.length?`${articleQuestions.length} linked Encyclopedia recall prompts loaded.`:'Standalone sourced question bank; article recall appears when Encyclopedia content is present.','variant-caption'));
  const error=h('div',{id:'lobby-error',role:'status',class:'uc-muted'});
- lobby.append(btn('Play '+game.name,()=>start(),{class:'join',id:'join'}),error,multiplayerNote)
+ lobby.append(btn('Play '+game.name,()=>start(),{class:'join',id:'join'}),error);
+ if(settings.variant==='Capital recall'){lobby.append(par('Normal: 10 questions. Challenge: 12. Unlimited continues until you finish. Only reviewed spellings match.','variant-caption'));if(worldHistoryNote)lobby.append(worldHistoryNote)}
+ lobby.append(multiplayerNote)
 }
 $('configure').addEventListener('click',()=>{$('browser').classList.add('lobby-open');$('lobby').querySelector('.mobile-back')?.focus();window.scrollTo(0,0)});
 $('show-records').addEventListener('click',renderRecords);
@@ -149,7 +152,7 @@ function result({value,metric,detail,eligible=true,extra=null,note=''}){
  stopAll();if(!session||session.finished)return;
  session.finished=true;const c=content();clear(c);
  eligible=eligible&&!session.hidden;
- const rec={schema:SCORE_SCHEMA,id:session.id,variant:session.variant,mode:session.mode,level:session.level,metric,value:Number(value.toFixed?value.toFixed(1):value),eligible,date:new Date().toISOString(),contentVersion:session.id==='world'?WORLD_DATASET_VERSION:undefined};
+ const rec={schema:SCORE_SCHEMA,id:session.id,variant:session.variant,mode:session.mode,level:session.level,metric,value:Number(value.toFixed?value.toFixed(1):value),eligible,date:new Date().toISOString(),contentVersion:session.id==='world'?worldEdition(session.variant):undefined};
  const previous=bestRecord(records,session);
  const newPB=eligible&&(!previous||(metric==='ms'?rec.value<previous.value:rec.value>previous.value));
  const saved=saveRecord(storage,records,rec);records=saved.records;
@@ -164,7 +167,7 @@ function result({value,metric,detail,eligible=true,extra=null,note=''}){
 function finishQuiz(){
  if(!session.questions)return returnBrowser();
  const val=Math.round(1000*session.correct/session.questions)/10;
- result({value:val,metric:'accuracy',detail:`${session.correct} of ${session.questions} correct`,eligible:session.questions>=10&&session.variant!=='Article recall',note:session.variant==='Article recall'?'Self-marked retrieval practice is not a verified test.':session.questions<10?'Play at least ten questions for a comparable personal record.':'Multiple-choice and generated problems are practice, not comprehensive certification.'})
+ result({value:val,metric:'accuracy',detail:`${session.correct} of ${session.questions} correct`,eligible:session.questions>=10&&session.variant!=='Article recall',note:session.variant==='Article recall'?'Self-marked retrieval practice is not a verified test.':session.questions<10?'Play at least ten questions for a comparable personal record.':session.variant==='Capital recall'?'Exact-match retrieval practice; unlisted spellings can miss. This is not a verified geography test or achievement.':'Multiple-choice and generated problems are practice, not comprehensive certification.'})
 }
 function mapVisual(visual){
  const marker=visual.type==='map-marker',box=h('div',{class:'map-wrap'+(marker?' marker-map':'')});
@@ -235,17 +238,35 @@ function nextQuiz(){
  if(q.visual?.type==='morse')c.append(h('div',{class:'morse-display',role:'img','aria-label':q.visual.code.split(' ').map(x=>x==='.'?'dot':'dash').join(' ')},q.visual.code));
  const feedback=h('div',{id:'feedback',role:'status'});let answered=false;
  const controls=h('div',{class:'session-actions'});
- const answer=(value,selected)=>{
+ const answer=(value,selected,skipped=false)=>{
   if(answered||!session||session!==s)return;answered=true;
-  const correct=q.numeric?numericAnswer(value,q.answer):value===q.answer;
+  const correct=q.textAnswer?capitalAnswer(value,q.answer,q.alternatives):q.numeric?numericAnswer(value,q.answer):value===q.answer;
   s.questions++;if(correct)s.correct++;
   c.querySelectorAll('button.answer').forEach(el=>{
    el.disabled=true;if(el.dataset.option===q.answer)el.classList.add('correct');else if(el===selected)el.classList.add('wrong')
   });
-  const input=$('numeric-answer');if(input)input.disabled=true;
-  feedback.className='feedback '+(correct?'good':'bad');feedback.append(h('strong',{},correct?'Correct!':'Not quite. Correct answer: '+q.answer),h('span',{},q.why||''));
-  if(q.source)feedback.append(h('br'),h('a',{href:q.source,target:'_blank',rel:'noopener'},'Read reference ›'));
-  if(q.relatedSource)feedback.append(h('br'),h('a',{href:q.relatedSource,target:'_blank',rel:'noopener'},'Additional context ›'));
+  const input=$(q.textAnswer?'capital-answer':'numeric-answer');if(input)input.disabled=true;
+  feedback.className='feedback '+(correct?'good':'bad');
+  if(q.textAnswer){
+   c.querySelectorAll('#capital-form button').forEach(el=>{el.disabled=true});$('capital-form').hidden=true;
+   c.querySelector('.hud span:last-child').textContent='Correct: '+s.correct;
+   if(Number.isFinite(s.limit))c.querySelector('.progress-track span').style.width=100*s.questions/s.limit+'%';
+   feedback.classList.add('capital-feedback');
+   feedback.append(h('strong',{},(correct?'Correct! Reference answer: ':skipped?'Not recalled. Expected answer: ':'Not matched. Expected answer: ')+q.answer));
+   if(!skipped)feedback.append(par('Your answer: '+String(value).trim(),'capital-response'));
+   feedback.append(par(q.why||'','capital-explanation'));
+   const sources=h('details',{class:'capital-references'},h('summary',{},q.alternatives.length?'Accepted spellings & references':'Source references'));
+   if(q.alternatives.length)sources.append(par('Also accepted: '+q.alternatives.map(a=>a.name).join(' · '),'capital-alternates'));
+   if(q.source)sources.append(h('a',{href:q.source,target:'_blank',rel:'noopener'},'Read reference ›'));
+   if(q.relatedSource)sources.append(h('br'),h('a',{href:q.relatedSource,target:'_blank',rel:'noopener'},'Additional context ›'));
+   const extras=[...new Set(q.alternatives.map(a=>a.source))].filter(source=>source!==q.source&&source!==q.relatedSource);
+   for(const [i,source] of extras.entries())sources.append(h('br'),h('a',{href:source,target:'_blank',rel:'noopener'},'Alternative spelling reference'+(extras.length>1?' '+(i+1):'')+' ›'));
+   feedback.append(sources)
+  }else{
+   feedback.append(h('strong',{},correct?'Correct!':'Not quite. Correct answer: '+q.answer),h('span',{},q.why||''));
+   if(q.source)feedback.append(h('br'),h('a',{href:q.source,target:'_blank',rel:'noopener'},'Read reference ›'));
+   if(q.relatedSource)feedback.append(h('br'),h('a',{href:q.relatedSource,target:'_blank',rel:'noopener'},'Additional context ›'))
+  }
   clear(controls);controls.append(btn(s.questions>=s.limit?'View result':'Next question',nextQuiz,{class:'join',style:'width:auto'}));
   if(s.mode==='unlimited')controls.append(btn('Finish session',finishQuiz));controls.firstChild.focus()
  };
@@ -254,6 +275,16 @@ function nextQuiz(){
   const show=btn('Reveal answer',()=>{show.disabled=true;show.hidden=true;response.disabled=true;feedback.className='feedback';feedback.append(h('strong',{},'Reference answer'),q.answer,h('br'),h('a',{href:'../knowledge/index.html?article='+encodeURIComponent(q.article)},'Read linked article ›'));clear(controls);
    const mark=correct=>{if(answered)return;answered=true;s.questions++;if(correct)s.correct++;nextQuiz()};controls.append(btn('I recalled it',()=>mark(true)),btn('Needs review',()=>mark(false)));controls.firstChild.focus()},{class:'join'});
   c.append(response,show,feedback,controls);
+ }else if(q.textAnswer){
+  const form=h('form',{id:'capital-form',class:'capital-form',onSubmit:e=>{
+   e.preventDefault();const inp=$('capital-answer');
+   if(!normalizeCapitalAnswer(inp.value)){inp.setCustomValidity('Enter a city or district name, or choose Skip and reveal.');inp.reportValidity();return}
+   answer(inp.value)
+  }},h('label',{for:'capital-answer',class:'capital-label'},'Your answer'),
+  h('input',{id:'capital-answer',type:'text',inputmode:'text',autocomplete:'off',autocorrect:'off',autocapitalize:'none',spellcheck:'false',enterkeyhint:'done',maxlength:120,required:true,'aria-describedby':'question capital-hint',placeholder:'Type city or district name',onInput:e=>e.target.setCustomValidity('')}),
+  h('p',{id:'capital-hint',class:'capital-hint'},'Exact reviewed names only. Case and accent marks are ignored. Your text stays on this page.'),
+  h('div',{class:'capital-actions'},h('button',{type:'submit',class:'join'},'Submit answer'),btn('Skip & reveal',()=>answer(null,null,true))));
+  c.append(form,feedback,controls);
  }else if(q.numeric){
   const form=h('form',{class:'numeric-form',onSubmit:e=>{e.preventDefault();const inp=$('numeric-answer');if(!inp.value.trim()||!/^[+-]?\d+(?:\.\d+)?$/.test(inp.value.trim())){inp.setCustomValidity('Enter a number.');inp.reportValidity();return}answer(inp.value);form.querySelector('button').disabled=true}},h('input',{id:'numeric-answer',type:'text',inputmode:'decimal',autocomplete:'off',spellcheck:'false','aria-label':'Your numerical answer',placeholder:'Enter your answer',required:true,onInput:e=>e.target.setCustomValidity('')}),h('button',{type:'submit'},'Submit'));
   c.append(form,feedback,controls);
@@ -261,7 +292,7 @@ function nextQuiz(){
   c.append(h('div',{class:'choices'},q.options.map((o,i)=>btn(o,e=>answer(o,e.currentTarget),{class:'answer'+(q.topic==='International Morse'&&/^[.-](?: [.-])*$/.test(o)?' morse-answer':''),'aria-label':q.topic==='International Morse'&&/^[.-](?: [.-])*$/.test(o)?o+' ('+o.split(' ').map(x=>x==='.'?'dot':'dash').join(' ')+')':null,'data-option':o,'data-index':i+1}))),feedback,controls);
  }
  if(s.mode==='unlimited'&&s.questions>0)controls.append(btn('Finish session',finishQuiz));
- if(q.numeric)c.querySelector('#numeric-answer')?.focus({preventScroll:true});else c.querySelector('#question').focus({preventScroll:true});
+ if(q.textAnswer)c.querySelector('#capital-answer')?.focus({preventScroll:true});else if(q.numeric)c.querySelector('#numeric-answer')?.focus({preventScroll:true});else c.querySelector('#question').focus({preventScroll:true});
 }
 function card(code,click,disabled=false){const item=CARDS.find(x=>x.code===code),classes='memory-card'+(item.red?' red':'');return click?btn(item.label,click,{class:classes,'data-card':code,disabled}):h('span',{class:classes},item.label)}
 function patternGrid(items,click=null){
@@ -393,7 +424,7 @@ function renderRecords(){
  wrap.append(par('Most recent completed sessions on this browser. Records are separate by game, mode, variant, difficulty and World Explorer dataset edition; no global or verified ranking.','uc-muted'));
  const earRecords=readEarRecords(storage),strategyRecords=readStrategyRecords(storage);if(!records.length&&!earRecords.length&&!strategyRecords.length){wrap.append(par('No results yet. Play any game to begin.','empty'));return}
  const table=h('table',{class:'records-table'},h('thead',{},h('tr',{},h('th',{},'Game'),h('th',{},'Mode'),h('th',{},'Result'))));
- const body=h('tbody',{},[...records].reverse().map(r=>h('tr',{},h('td',{},GAMES.find(g=>g.id===r.id)?.name||r.id,h('small',{},r.variant),r.id==='world'?h('small',{},r.contentVersion===WORLD_DATASET_VERSION?'195-entry edition':(!r.contentVersion||r.contentVersion===LEGACY_WORLD_DATASET_VERSION?'87-entry edition (historical)':'Earlier geography edition')):null),h('td',{},r.mode,h('small',{},r.date.slice(0,10)+' · '+r.level)),h('td',{},formatResult(r),h('small',{},r.eligible?'Local record eligible':'Practice only')))));
+ const body=h('tbody',{},[...records].reverse().map(r=>h('tr',{},h('td',{},GAMES.find(g=>g.id===r.id)?.name||r.id,h('small',{},r.variant),r.id==='world'?h('small',{},r.contentVersion===WORLD_CAPITAL_RECALL_VERSION?'195-entry capital recall · v1':r.contentVersion===WORLD_DATASET_VERSION?'195-entry edition':(!r.contentVersion||r.contentVersion===LEGACY_WORLD_DATASET_VERSION?'87-entry edition (historical)':'Earlier geography edition')):null),h('td',{},r.mode,h('small',{},r.date.slice(0,10)+' · '+r.level)),h('td',{},formatResult(r),h('small',{},r.eligible?'Local record eligible':'Practice only')))));
  if(records.length){table.append(body);wrap.append(table)}
  if(earRecords.length){wrap.append(h('h3',{},'Ear Lab records'),h('div',{class:'ear-history'},earRecords.slice(0,20).map(r=>h('p',{},h('strong',{},r.correct+'/'+r.count+' correct'), ' · '+r.variant.replaceAll('-',' ')+' · '+r.level+' · '+r.mode+' · '+r.date))))}
  if(strategyRecords.length){wrap.append(h('h3',{},'Strategy Arena records'),h('div',{class:'ear-history'},strategyRecords.slice(0,20).map(r=>h('p',{},h('strong',{},r.correct+'/'+r.count+' correct'), ' · '+r.variant.replaceAll('-',' ')+' · '+r.level+' · '+r.mode+' · '+r.date))))}

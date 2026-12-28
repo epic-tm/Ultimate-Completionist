@@ -86,8 +86,15 @@ function academics(v,academicIds){
 }
 function games(v){
  ok(Array.isArray(v)&&v.length<=180);
- for(const r of v){ok(exact(r,['schema','id','variant','mode','level','metric','value','eligible','date']),'unknown_key');
-  ok(gameRecord(r)&&iso(r.date)&&r.value<=1e9&&(r.metric!=='accuracy'||r.value<=100))}
+ const keys=['schema','id','variant','mode','level','metric','value','eligible','date'];
+ for(const r of v){
+  // World Explorer saves a bounded edition label to distinguish historical
+  // 87/195-country and typed-recall records. Preserve it exactly; legacy and
+  // non-world rows omit it. No arbitrary additional fields or raw responses.
+  const versioned=plain(r)&&r.id==='world'&&own(r,'contentVersion');
+  ok(exact(r,versioned?[...keys,'contentVersion']:keys),'unknown_key');
+  ok(gameRecord(r)&&(!versioned||typeof r.contentVersion==='string')&&iso(r.date)&&r.value<=1e9&&(r.metric!=='accuracy'||r.value<=100))
+ }
 }
 function ear(v){
  ok(Array.isArray(v)&&v.length<=100);

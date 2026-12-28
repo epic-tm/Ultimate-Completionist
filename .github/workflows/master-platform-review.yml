@@ -97,6 +97,7 @@ jobs:
           python master/knowledge/test-accessibility.py
           python master/knowledge/test-all-routes.py
           UC_GAP_SCREENSHOTS="$PWD/test-output/gap-learning" python master/knowledge/test-gap-learning.py
+          UC_FOUNDATION_SHOTS="$PWD/test-output/foundation-learning" python master/knowledge/test-foundation-learning.py
           python master/recall/tests/browser_test.py
           UC_EXCHANGE_SHOTS="$PWD/test-output/recall-exchange" python master/recall/tests/exchange_browser_test.py
           UC_IMAGE_SAFETY_SHOTS="$PWD/test-output/recall-image-safety" python master/recall/tests/image-budget-browser.py
@@ -108,6 +109,8 @@ jobs:
           node master/games/tests/integration.cjs
           node master/games/tests/accessibility.cjs
           node master/games/tests/world-browser.cjs
+          CHROMIUM="$CHROMIUM" AXE_CORE="$UC_AXE_JS" SCREENSHOT_DIR="$PWD/test-output/capital-recall" node master/games/tests/capital-recall-browser.cjs
+          node master/games/tests/variant-search-browser.cjs
           UC_EAR_SHOTS="$PWD/test-output/ear" node tests/master-ear-lab.test.cjs
           SCREENSHOT_DIR="$PWD/test-output/strategy" AXE_CORE="$UC_AXE_JS" node master/games/strategy/tests/browser.cjs
           SCREENSHOT_DIR="$PWD/test-output/duel" node master/games/duel/tests/browser.cjs
@@ -195,6 +198,11 @@ jobs:
           UC_TODAY_BROWSER: webkit
           UC_TODAY_NO_SCREENSHOTS: 1
         run: node master/today/tests/browser.cjs
+      - name: WebKit Foundation skill pathways and linked practice
+        env:
+          UC_FOUNDATION_ENGINE: webkit
+          UC_FOUNDATION_SHOTS: test-output/webkit-foundation-learning
+        run: python master/knowledge/test-foundation-learning.py
       - name: WebKit grouped Recall and portable media exchange
         env:
           UC_ENGINE: webkit
@@ -233,6 +241,13 @@ jobs:
           sleep 1
           AC_ENGINE=webkit AC_SCREENSHOTS="$PWD/test-output/webkit-science-practice" node master/academics/tests/science-practice.test.cjs
           AC_ENGINE=webkit AC_RENDER_COMPACT=1 AC_SCREENSHOTS="$PWD/test-output/webkit-science-practice" node master/academics/tests/render-all.test.cjs
+      - name: WebKit typed capital recall and exact variant routes
+        env:
+          CAPITAL_ENGINE: webkit
+          SCREENSHOT_DIR: test-output/webkit-capital-recall
+        run: |
+          node master/games/tests/capital-recall-browser.cjs
+          UC_VARIANT_BROWSER=webkit node master/games/tests/variant-search-browser.cjs
       - name: WebKit genuine Ear Lab audio and interaction
         env:
           UC_EAR_BROWSER: webkit
@@ -277,3 +292,5 @@ jobs:
             test-output/webkit-strategy
             test-output/webkit-proportions
             test-output/webkit-science-practice
+            test-output/webkit-foundation-learning
+            test-output/webkit-capital-recall

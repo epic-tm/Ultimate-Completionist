@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {CAPITAL_ALIASES,capitalAlternatives} from '../capital-recall.js';
 import {GAMES,WORLD,WORLD_MAP,SUBDIVISIONS,GEOGRAPHY,KNOWLEDGE} from '../game-data.js';
 import {ELEMENTS,MORSE,WEEKDAYS} from '../extra-data.js';
-import {seeded,makeRng,shuffle,worldQuestion,worldPool,mathsQuestion,knowledgeQuestion,numericAnswer,memoryChallenge,memoryScore,typingTarget,typingScore,median,validRecord,loadRecords,saveRecord,bestRecord,RECORD_KEY,CARDS,WORLD_DATASET_VERSION,LEGACY_WORLD_DATASET_VERSION,FLAG_CONFUSABLES,variantSlug,variantFromSlug} from '../engine.js';
+import {seeded,makeRng,shuffle,worldQuestion,worldPool,mathsQuestion,knowledgeQuestion,numericAnswer,memoryChallenge,memoryScore,typingTarget,typingScore,median,validRecord,loadRecords,saveRecord,bestRecord,RECORD_KEY,CARDS,WORLD_DATASET_VERSION,LEGACY_WORLD_DATASET_VERSION,FLAG_CONFUSABLES,variantSlug,variantFromSlug,capitalAnswer,normalizeCapitalAnswer,WORLD_CAPITAL_RECALL_VERSION,recordKey} from '../engine.js';
 test('authoritative 195-entry roster, 195 capitals and flags, 165 shape maps plus 30 mapped locations',()=>{
   const roster=fs.readFileSync(new URL('../country-roster.tsv',import.meta.url),'utf8').trim().split('\n').map(l=>l.split('|'));
   const capitalRows=fs.readFileSync(new URL('../capital-source.tsv',import.meta.url),'utf8').trim().split('\n').map(l=>l.split('|'));
@@ -51,7 +53,7 @@ test('all 238 named subdivisions have unique ids, valid parent codes, explicit k
 });
 test('variant deep links only resolve canonical known labels, not arbitrary URL input',()=>{
  assert.equal(variantSlug('Morse code'),'morse-code');assert.equal(variantSlug('Computing & mathematics'),'computing-and-mathematics');
- assert.equal(variantFromSlug('world','flags'),'Flags');assert.equal(variantFromSlug('world','location-markers'),'Location markers');
+ assert.equal(variantFromSlug('world','flags'),'Flags');assert.equal(variantFromSlug('world','location-markers'),'Location markers');assert.equal(variantFromSlug('world','capital-recall'),'Capital recall');
  assert.equal(variantFromSlug('knowledge','morse-code'),'Morse code');
  assert.equal(variantFromSlug('typing','accuracy'),'Accuracy');
  for(const bad of ['__proto__','<img>','javascript:alert(1)','flags\u0000','FLAGS','article-recall','x'.repeat(65)])assert.equal(variantFromSlug('world',bad),null);
@@ -71,8 +73,10 @@ for(const v of GAMES[0].variants){
    const rng=seeded(v[0]+level),seen=new Set();
    for(let i=0;i<12;i++){
     const q=worldQuestion(v[0],rng,level,seen);
-    assert.ok(q.prompt&&q.options.includes(q.answer)&&q.why);
-    assert.equal(q.options.length,new Set(q.options).size);assert.ok(!seen.has(q.id));seen.add(q.id);
+    assert.ok(q.prompt&&q.answer&&q.why);
+    if(q.textAnswer){assert.equal(v[0],'Capital recall');assert.equal(q.options,undefined);assert.ok(capitalAnswer(q.answer,q.answer,q.alternatives));}
+    else{assert.ok(q.options.includes(q.answer));assert.equal(q.options.length,new Set(q.options).size)}
+    assert.ok(!seen.has(q.id));seen.add(q.id);
    }
   }
  });
@@ -173,4 +177,92 @@ test('Proportions independently validates all five exact arithmetic families and
  const config={id:'maths',variant:'Mixed',mode:'daily',date:'2026-12-28',level:'normal'},rng=makeRng(config);
  for(let i=0;i<100;i++)assert.notEqual(mathsQuestion('Mixed',rng).topic,'Proportions');
  assert.equal(variantFromSlug('maths','proportions'),'Proportions');
+});
+
+test('every capital retrieval question uses the original roster fact and role, without choices or fuzzy matching',()=>{
+ const rows=new Map(WORLD.map(r=>[r.code,r]));
+ const owners=new Map();
+ for(const r of WORLD){
+  const names=[r.capital,...capitalAlternatives(r).map(a=>a.name)];
+  for(const name of names){const normalized=normalizeCapitalAnswer(name);assert.ok(normalized);assert.ok(!owners.has(normalized),'ambiguous '+name);owners.set(normalized,r.code)}
+ }
+ assert.equal(owners.size,246);
+ for(const level of ['normal','challenge']){
+  const rng=seeded('all-capital-retrieval-'+level),seen=new Set();
+  for(let i=0;i<195;i++){
+   const q=worldQuestion('Capital recall',rng,level,seen),r=rows.get(q.id);
+   assert.ok(r&&!seen.has(q.id));seen.add(q.id);assert.equal(q.textAnswer,true);assert.equal(q.options,undefined);assert.equal(q.visual,undefined);
+   assert.equal(q.prompt,r.capitalQuestion||`What is the capital of ${r.name}?`);
+   assert.equal(q.why,r.note||`${r.capital} is the capital of ${r.name}.`);
+   assert.equal(q.answer,r.capital);assert.equal(q.relatedSource,r.relatedSource);
+   assert.deepEqual(q.alternatives,capitalAlternatives(r));
+   assert.ok(q.source.startsWith('https://'));
+   for(const [name,owner] of owners)assert.equal(capitalAnswer(name,q.answer,q.alternatives),owner===r.code,`${name}, ${r.code}`);
+  }
+  assert.equal(seen.size,195);
+  const next=worldQuestion('Capital recall',rng,level,seen);assert.ok(seen.has(next.id),'unlimited can continue after complete roster');
+ }
+});
+
+test('accepted spelling variants are explicit, sourced and not other geopolitical roles',()=>{
+ const by=Object.fromEntries(WORLD.map(r=>[r.code,r]));
+ const accepts=(code,value)=>capitalAnswer(value,by[code].capital,capitalAlternatives(by[code]));
+ const accepted={
+  US:['  WASHINGTON, D.C.  ','Washington DC'], BR:['BRASILIA','Brasília'],CI:['yamoussoukro'],
+  IS:['Reykjavik','Reykjavi\u0301k'],MD:['Chisinau'],CR:['San\u00a0  Jose'], DK:['København','Kobenhavn'],
+  AG:["st. john's","St Johns"],GD:["ST. GEORGE’S"],TD:["N'Djaména",'ndjamena'],TO:["Nuku'alofa",'Nukuʻalofa'],
+  BJ:['Porto‑Novo','porto novo'],HT:['port-au-prince'],MM:['Naypyidaw','Naypyitaw','Nay   Pyi Taw'],
+  CH:['Berne'],LU:['Luxembourg','Luxembourg Ville'],NR:['Yaren','YAREN DISTRICT'],
+  LK:['Sri Jayewardenepura Kotte','Sri Jayawardanapura Kotte','Sri Jayawardhanepura Kotte'],GT:['Ciudad de Guatemala'],
+  UA:['Kyiv','Kiev'],TH:['Krung Thep Maha Nakhon'],VN:['Ha Noi'],YE:["Şan'ā'",'Sanaa'],AZ:['Bakı']
+ };
+ for(const [code,names] of Object.entries(accepted))for(const name of names)assert.ok(accepts(code,name),code+' '+name);
+ const rejected={
+  PS:['Jerusalem','Ramallah','Al-Quds'],IL:['East Jerusalem','Tel Aviv'],
+  GQ:['Malabo','Bata','Djibloho'],ID:['Nusantara'],NR:['Naoero','Nauru','no capital'],
+  LK:['Colombo','Kotte','Sri Jayawardenepura'],BO:['La Paz'],ZA:['Cape Town','Bloemfontein','Johannesburg'],
+  NL:['The Hague'],MY:['Putrajaya'],SZ:['Lobamba'],BI:['Bujumbura'],BJ:['Cotonou'],
+  PW:['Koror','Melekeok'],KI:['Tarawa','Bairiki'],ME:['Cetinje'],EG:['New Administrative Capital'],
+  US:['Washington','DC','Washington State'],IN:['Delhi'],MM:['Yangon','Rangoon'],KZ:['Nur-Sultan'],
+  IE:['','    ','---','Dublinn','Dub','D u b l i n','Dublin Ireland','<img src=x>','Dublin!','Dublin / Cork',null,42,'x'.repeat(121)]
+ };
+ for(const [code,names] of Object.entries(rejected))for(const name of names)assert.equal(accepts(code,name),false,code+' '+String(name));
+ const wup=fs.readFileSync(new URL('../capital-source.tsv',import.meta.url),'utf8').trim().split('\n').map(l=>l.split('|'));
+ for(const [code,rows] of Object.entries(CAPITAL_ALIASES)){
+  assert.ok(by[code],code);
+  for(const alias of rows){
+   assert.ok(alias.name&&alias.source.startsWith('https://'));
+   if(alias.source.includes('population.un.org'))assert.ok(wup.some(r=>r[0]===code&&r[2].includes(alias.name)&&!r[3].includes('Former Capital')),code+' '+alias.name);
+  }
+ }
+ assert.equal(normalizeCapitalAnswer(123),'');
+ assert.equal(normalizeCapitalAnswer('---'),'');
+});
+
+test('new variant has separate versioned Daily seeds and records; all seven old seed traces are byte-stable',()=>{
+ const oldTrace={
+  Flags:'52b33f1b4693c06e600922f416409f4572e52cdf2f4eefcbb1ba6f1ea47be95d',
+  Capitals:'fb89d3a1d9137396319157d0480b8eb737fe5d0ef4b3f1ce5105adf28c6cfb37',
+  Map:'7886b3c610e2fb6fd2e687aaabbcba9cdf72e48d366fcc26da0c19af1b0f1804',
+  'Location markers':'c3802dbafadcafcb4a7b1ee70ae0e1fe6aa3bfa7fe7792dfbaa1b5a361c57aef',
+  'Country clues':'eb3447c347ad2ea611ad421acfd6610cd97f4bda667cc377bd20ed93b8f17bdb',
+  Subdivisions:'d1cb52a742b1f77c6742dc92429b96ad28f0c0d3efedf74bb23689126e4f8039',
+  'Geographic knowledge':'6d2c0285ec7454d955ba564913db6722cbd25bd2824bee35d4f52ab7c39124d0'
+ };
+ for(const [variant,expected] of Object.entries(oldTrace)){
+  const trace=[];for(const level of ['normal','challenge']){const seed=makeRng({id:'world',variant,level,mode:'daily',date:'2026-12-28'}),seen=new Set();for(let i=0;i<12;i++){const q=worldQuestion(variant,seed,level,seen);seen.add(q.id);trace.push([q.id,q.prompt,q.answer,q.options])}}
+  assert.equal(createHash('sha256').update(JSON.stringify(trace)).digest('hex'),expected,variant);
+ }
+ const cfg={id:'world',variant:'Capital recall',level:'normal',mode:'daily',date:'2026-12-28'};
+ const sequence=c=>{const rng=makeRng(c),seen=new Set();return Array.from({length:10},()=>{const q=worldQuestion(c.variant,rng,c.level,seen);seen.add(q.id);return q.id})};
+ assert.deepEqual(sequence(cfg),sequence(cfg));assert.notDeepEqual(sequence(cfg),sequence({...cfg,date:'2026-12-29'}));assert.notDeepEqual(sequence(cfg),sequence({...cfg,variant:'Capitals'}));
+ const original={schema:1,id:'world',variant:'Capitals',mode:'daily',level:'normal',metric:'accuracy',value:100,eligible:true,date:'2026-12-28T01:00:00Z',contentVersion:WORLD_DATASET_VERSION};
+ const newRecord={...original,variant:'Capital recall',value:80,contentVersion:WORLD_CAPITAL_RECALL_VERSION};
+ assert.ok(validRecord(original)&&validRecord(newRecord));assert.notEqual(recordKey(original),recordKey(newRecord));assert.equal(recordKey(cfg),recordKey(newRecord));
+ assert.equal(bestRecord([original],cfg),null);
+ assert.deepEqual(bestRecord([original,newRecord],cfg),newRecord);
+ assert.deepEqual(bestRecord([original,newRecord],{...cfg,variant:'Capitals'}),original);
+ let raw=JSON.stringify([original]);const storage={getItem:()=>raw,setItem:(key,value)=>{assert.equal(key,RECORD_KEY);raw=value}};
+ const saved=saveRecord(storage,[original],newRecord);
+ assert.equal(saved.persisted,true);assert.deepEqual(JSON.parse(raw),[original,newRecord]);
 });

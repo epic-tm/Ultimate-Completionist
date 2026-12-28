@@ -16,7 +16,7 @@ with sync_playwright() as p:
  errors=[]
  desktop=browser.new_page(viewport={'width':1440,'height':900},device_scale_factor=1)
  desktop.on('pageerror',lambda e: errors.append(str(e)))
- desktop.goto(base);desktop.wait_for_selector('.book-row');desktop.wait_for_function('document.fonts.status === "loaded"');assert desktop.locator('.book-row').count()==106
+ desktop.goto(base);desktop.wait_for_selector('.book-row');desktop.wait_for_function('document.fonts.status === "loaded"');assert desktop.locator('.book-row').count()==108
  desktop.screenshot(path=str(OUT/'desktop-library.png'))
  assert desktop.get_by_role('button',name='Encyclopedia').get_attribute('aria-pressed')=='true'
  desktop.locator('#search').fill('force');assert desktop.locator('.book-row').count()>=1

@@ -1,6 +1,7 @@
 import {readFileSync as read, writeFileSync as write} from 'node:fs';
 import {articles,guides} from '../master/knowledge/content.js';
 import {GAMES} from '../master/games/game-data.js';
+import {variantSlug} from '../master/games/engine.js';
 import {paths} from '../master/trails-data.mjs';
 import {PROTOCOLS} from '../master/assessments/protocols.js';
 import {createRequire} from 'node:module';
@@ -18,7 +19,10 @@ for(const a of articles)row(a.id,'article',a.title,a.subject,a.intro,url('knowle
 for(const g of guides)row(g.id,'guide',g.title,g.domain,g.intro,url('knowledge/index.html',{mode:'handbook',entry:g.id}),g.level+' '+g.equipment.join(' '));
 for(const a of academic.lessons)row(a.id,'lesson',a.title,a.subject,a.goal,url('academics/index.html',{topic:a.id}),'Leaving Certificate LC 2028 '+a.curriculumAlignment.section);
 for(const p of academicPacks)row('practice:'+p.id,'practice',p.title,p.subject,p.description,url('academics/index.html',{practice:p.id}),'Leaving Certificate original mixed practice not SEC question');
-for(const g of GAMES)row('game:'+g.id,'game',g.name,g.skill,g.description,url('games/index.html',{game:g.id}),g.variants.map(v=>v[0]).join(' '));
+for(const g of GAMES){
+ row('game:'+g.id,'game',g.name,g.skill,g.description,url('games/index.html',{game:g.id}),g.variants.map(v=>v[0]).join(' '));
+ for(const [name,description] of g.variants){const slug=variantSlug(name);row('game:'+g.id+':'+slug,'game',g.name+' · '+name,g.skill,description,url('games/index.html',{game:g.id,variant:slug}),'practice local minigame '+g.name);}
+}
 for(const p of paths)row('path:'+p.id,'path',p.name,p.tag,p.summary,url('trails.html',{path:p.id}));
 const ids=new Set();for(const r of data){if(ids.has(r.id)||!r.title||!r.href||!r.summary)throw Error('Invalid entry: '+JSON.stringify(r));ids.add(r.id)}
 const encoded=JSON.stringify(data)+'\n';const dest=new URL('../master/search-index.json',import.meta.url);

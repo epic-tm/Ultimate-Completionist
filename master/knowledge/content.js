@@ -3,12 +3,14 @@ import {articles as baselineArticles,subjects,references as baselineReferences} 
 import {guides as baselineGuides} from './guides.js';
 import {advancedArticles,extensionReferences} from './advanced-articles.js';
 import {depthArticles,depthReferences} from './depth-articles.js';
-import {specialistGuides,specialistGuideMap,specialistReferences} from './specialist-guides.js';
+import {specialistGuides as priorSpecialistGuides,specialistGuideMap as priorSpecialistGuideMap,specialistReferences} from './specialist-guides.js';
 import {candidateGuides} from './candidate-guides.js';
 import {gapArticles,gapGuides,gapReferences} from './gap-learning.js';
-export const articles=[...baselineArticles,...advancedArticles,...depthArticles,...gapArticles],guides=[...baselineGuides,...candidateGuides,...specialistGuides,...gapGuides],references={...baselineReferences,...extensionReferences,...depthReferences,...Object.fromEntries(Object.entries(gapReferences).map(([key,value])=>[`gap.${key}`,value])),...Object.fromEntries(Object.entries(specialistReferences).map(([key,value])=>[`specialist.${key}`,value]))};
-export {subjects,baselineArticles,baselineGuides,advancedArticles,candidateGuides,depthArticles,specialistGuides,specialistGuideMap,gapArticles,gapGuides};
-export const contentVersion='2026-12-28.5';
+import {foundationArticles,foundationGuides,foundationGuideMap,foundationReferences} from './foundation-learning.js';
+const specialistGuides=[...priorSpecialistGuides,...foundationGuides],specialistGuideMap=new Map([...priorSpecialistGuideMap,...foundationGuideMap]);
+export const articles=[...baselineArticles,...advancedArticles,...depthArticles,...gapArticles,...foundationArticles],guides=[...baselineGuides,...candidateGuides,...priorSpecialistGuides,...gapGuides,...foundationGuides],references={...baselineReferences,...extensionReferences,...depthReferences,...Object.fromEntries(Object.entries(foundationReferences).map(([key,value])=>['foundation.'+key,value])),...Object.fromEntries(Object.entries(gapReferences).map(([key,value])=>[`gap.${key}`,value])),...Object.fromEntries(Object.entries(specialistReferences).map(([key,value])=>[`specialist.${key}`,value]))};
+export {subjects,baselineArticles,baselineGuides,advancedArticles,candidateGuides,depthArticles,specialistGuides,specialistGuideMap,gapArticles,gapGuides,foundationArticles,foundationGuides,foundationGuideMap};
+export const contentVersion='2026-12-28.6';
 export const allEntries=[...articles,...guides];
 const entries=new Map(allEntries.map(e=>[e.id,e]));
 export const getEntry=id=>entries.get(id)||null;
