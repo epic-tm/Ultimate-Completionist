@@ -3,7 +3,9 @@ const E=require('../learning.js'),C=require('../content.js'),M=require('../manif
 const fs=require('node:fs'),path=require('node:path');
 assert.equal(Object.keys(C.subjects).length,7);
 assert.equal(M.lessonCount,C.lessons.length);
-const baseline=require('./baseline-content-ids.json'),previous=require('./baseline-84-ids.json');
+const baseline=require('./baseline-content-ids.json'),previous=require('./baseline-84-ids.json'),last=require('./baseline-135-ids.json');
+for(const id of last.lessonIds)assert.ok(C.lessons.some(l=>l.id===id),'Preserve 135-slice lesson '+id);
+for(const id of last.cardIds)assert.ok(M.recallCards.some(c=>c.id===id),'Preserve 135-slice card '+id);
 for(const id of previous.lessonIds)assert.ok(C.lessons.some(l=>l.id===id),'Preserve 84-slice lesson '+id);
 for(const id of previous.cardIds)assert.ok(M.recallCards.some(c=>c.id===id),'Preserve 84-slice card '+id);
 assert.ok(C.lessons.length>baseline.lessonIds.length);

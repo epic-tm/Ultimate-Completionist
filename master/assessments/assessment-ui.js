@@ -31,18 +31,25 @@ function linkStrip(p){const l=p.links||{},routes=[['Achievement details','../atl
 }
 function renderNav(){
  const list=$('protocolList'),select=$('mobileProtocol');list.replaceChildren();select.replaceChildren();
+ const query=String($('protocolFilter').value||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const matches=PROTOCOLS.filter(p=>query.every(x=>[p.title,p.category,p.domain,p.id,p.catalogue,p.playable?'practice':'observer'].join(' ').toLowerCase().includes(x)));
+ const desktopVisible=new Set([...matches,selected].map(p=>p.id));
+ $('protocolMatchCount').textContent=query.length?matches.length+' matching · active protocol retained':PROTOCOLS.length+' protocols';
  const cats=[...new Set(PROTOCOLS.map(p=>p.category))];
- for(const cat of cats){const group=h('optgroup',{label:cat});list.append(h('div',{class:'nav-group'},cat));
+ for(const cat of cats){const group=h('optgroup',{label:cat});if(PROTOCOLS.some(p=>p.category===cat&&desktopVisible.has(p.id)))list.append(h('div',{class:'nav-group'},cat));
   for(const p of PROTOCOLS.filter(x=>x.category===cat)){
-   const suffix=p.catalogue==='Candidate'?'Proposed':p.playable?'Practice':'Observer';
-   const label=p.title+(p.catalogue==='Candidate'?' (proposed)':'');
+   const suffix=p.playable?'Practice':'Observer';
+   const label=p.title+' · '+suffix+(p.catalogue==='Candidate'?' (proposed)':'');
    group.append(h('option',{value:p.id},label));
+   if(!desktopVisible.has(p.id))continue;
    list.append(button('',()=>choose(p.id),{class:'nav-item','data-protocol':p.id,'aria-current':String(p.id===selected.id)}));
-   const b=list.lastElementChild;b.append(h('span',{},p.title),h('small',{},suffix));
+   const b=list.lastElementChild;b.append(h('span',{},p.title+(p.catalogue==='Candidate'?' · Proposed':'')),h('small',{},suffix));
   }
   select.append(group)
  }
  select.value=selected.id;select.onchange=()=>choose(select.value);
+ $('protocolFilter').oninput=renderNav;
+ if(!query.length&&innerWidth>850){const active=list.querySelector('[aria-current=true]');if(active)list.scrollTop=Math.max(0,active.offsetTop-list.offsetTop-8);}
 }
 function choose(id){
  const p=getProtocol(id);if(!p)return;
@@ -58,6 +65,7 @@ function renderIntro(){
  const time=p.seconds?fmtMs(p.seconds*1000):p.studySeconds?`Encode ${fmtMs(p.studySeconds*1000)} / Recall ${fmtMs(p.recallSeconds*1000)}`:p.kind==='pattern'?'2 minutes presentation':p.kind==='patterns'?'2 minutes presentation':'Defined by protocol';
  body.append(h('p',{class:'intro-lead'},'Public self-practice only. No verification, rankings or achievement awards.'),
  h('section',{class:'criterion'},h('strong',{},'Achievement criterion'),p.criterion));
+ if(p.practiceScope)body.append(h('p',{class:'notice'},p.practiceScope));
  const protocolDetails=h('div',{class:'protocol-details'},h('div',{class:'info-grid'},info('Conditions',p.conditions),info('Scoring',p.scoring)),
  h('details',{class:'conditions'},h('summary',{},'Independent evidence and limitations'),h('p',{},h('strong',{},'Evidence: '),p.evidence),h('p',{},h('strong',{},'Failure: '),p.failure),h('p',{},h('strong',{},'Retry: '),p.retry),h('p',{},h('strong',{},'Limitations: '),p.limitations),h('p',{},h('strong',{},'Accessibility: '),p.safeguards),h('p',{},'Protocol version: '+p.version),references(p)));
  if(p.playable){
@@ -66,7 +74,8 @@ function renderIntro(){
   const controls=h('form',{id:'startPractice',class:'start-controls',on:{submit:e=>{e.preventDefault();start(seedInput.value.trim(),Number($('practiceYear')?.value||2026))}}},h('label',{for:'practiceSeed'},'Public practice seed',seedInput));
   if(p.range==='year')controls.append(h('label',{for:'practiceYear'},'Declared year',h('input',{id:'practiceYear',type:'number',min:1900,max:2099,step:1,value:2026,required:'required'})));
   controls.append(button('New seed',()=>{seedInput.value=seed()}),h('button',{type:'submit',class:'primary',disabled:Boolean(blocked)},'Start practice'));
-  body.append(h('p',{class:'notice'},`Timing: ${time}. Attempt unaided except where the protocol explicitly permits a calculator or other tools. Seeded examples are public, not unseen evidence.`),controls)
+  if(!p.practiceScope)body.append(h('p',{class:'notice'},`Timing: ${time}. Attempt unaided except where the protocol explicitly permits a calculator or other tools. Seeded examples are public, not unseen evidence.`));
+  body.append(controls);if(p.practiceScope)body.append(h('p',{class:'scope'},'Untimed public seed; no saved score. Use tools only where allowed in the protocol.'))
  }else{
   body.append(h('p',{class:'notice'},'This achievement needs independent supervision or physical apparatus. Read the protocol; this page deliberately does not pretend to verify it.'));
   if(p.alphabet==='digits')body.append(button('Generate public example sequence',()=>{const c=createChallenge(p.id,seed());const x=$('exampleSequence');x.textContent='Public example · seed '+c.seed+' · '+c.sequence.join(' ');x.hidden=false}),h('p',{id:'exampleSequence',class:'notice',hidden:'hidden'}))
@@ -126,35 +135,41 @@ function renderQuestion(){
  body.replaceChildren(practiceHead(`Question ${a.index+1} / ${a.challenge.questions.length}`));
  const prompt=h('div',{class:'question-box'},h('p',{class:'question-category'},q.category||selected.category),h('p',{class:'question-prompt'+(q.id.startsWith('product-')?' large-number':'')},q.prompt));
  if(q.flag){const im=h('img',{src:'../games/assets/flags/'+q.flag.toLowerCase()+'.svg',alt:'National flag to identify'});im.onerror=()=>invalidate('A flag image was unavailable. The incomplete artwork cannot support this practice test.');prompt.append(h('div',{class:'flag-wrap'},im))}
+ if(q.context)prompt.append(h('details',{class:'case-context',open:'open'},h('summary',{},'Case facts'),h('p',{},q.context)));
  if(q.diagram)prompt.append(opticsDiagram());body.append(prompt);
  const form=h('form',{id:'answerForm',class:'answer-form',on:{submit:e=>{e.preventDefault();if(attempt.deadline!==null&&performance.now()>=attempt.deadline){finishQuestions('Time window ended.');return}
   const value=q.type==='element'?{name:$('elementName').value,symbol:$('elementSymbol').value}:$('answerValue').value;acceptQuestion(value)
  }}});
  if(q.type==='element')form.append(h('div',{class:'dual-answer'},h('label',{for:'elementName'},'Element name',answerInput('elementName')),h('label',{for:'elementSymbol'},'Symbol (case-sensitive)',answerInput('elementSymbol',{maxlength:3}))));
  else if(q.type==='manual')form.append(h('label',{for:'answerValue'},'Written answer / notes on paper diagram (not auto-graded)',safeInput(h('textarea',{id:'answerValue',rows:4,maxlength:1000,placeholder:'Describe your reasoning or record that you completed the diagram on paper.'}))));
- else{const label=q.type==='integer'?'Exact integer answer':q.type==='number'?`Exact value or decimal to ${q.precision} places${q.unit?' ('+q.unit+')':''}`:q.type==='flag'?'Country name':q.type==='weekday'?'Weekday':'Your answer';
+ else{const label=q.type==='integer'?'Exact integer answer':q.type==='number'?`Exact value or decimal to ${q.precision} places${q.unit?' ('+q.unit+')':''}`:q.type==='flag'?'Country name':q.type==='weekday'?'Weekday':q.type==='morse'?'Dot/dash code (. and - only)':q.type==='letter'?'One letter or digit':q.type==='token'?'Exact uppercase text':'Your answer';
  form.append(h('label',{for:'answerValue'},label,answerInput('answerValue',{inputmode:q.type==='integer'?'numeric':q.type==='number'?'decimal':'text'})))}
+ if(q.type==='morse'){
+  const input=form.querySelector('#answerValue');input.maxLength=8;
+  const change=symbol=>{if(symbol==='delete')input.value=input.value.slice(0,-1);else if(input.value.length<8)input.value+=symbol;announce(input.value?'Entered '+Array.from(input.value,c=>c==='.'?'dot':c==='-'?'dash':c).join(' '):'Symbol cleared')};
+  form.append(h('div',{class:'morse-keypad','aria-label':'Morse entry controls'},button('· Dot',()=>change('.'),{'aria-label':'Append dot'}),button('– Dash',()=>change('-'),{'aria-label':'Append dash'}),button('⌫ Delete',()=>change('delete'),{'aria-label':'Delete last mark'})));
+ }
  form.append(h('div',{class:'form-actions'},h('button',{class:'primary',type:'submit'},'Submit answer'),button('Skip',()=>acceptQuestion(q.type==='element'?{name:'',symbol:''}:''))));
  body.append(form,h('p',{class:'scope'},'One pass. No hints or marks are shown until all items are submitted.'));
- ($('answerValue')||$('elementName'))?.focus({preventScroll:true})
+ if(q.type!=='morse'||innerWidth>850)($('answerValue')||$('elementName'))?.focus({preventScroll:true})
 }
 function acceptQuestion(value){if(attempt.phase!=='question')return;if(attempt.deadline!==null&&performance.now()>=attempt.deadline){finishQuestions('Time window ended.');return}attempt.responses.push(value);attempt.index++;if(attempt.index===attempt.challenge.questions.length)finishQuestions();else renderQuestion()}
 function resultBase(title,notice,metrics=[]){
- stopTicker();attempt.phase='result';document.body.classList.remove('in-practice');body.replaceChildren(h('section',{class:'result-top'},h('h3',{},title),h('p',{},notice),h('p',{},'Public practice • not independently verified • no award, profile update or score upload.')),h('div',{class:'result-metrics'},metrics.map(([label,value])=>h('div',{class:'result-metric'},label,h('strong',{},value)))),h('p',{class:'scope'},'Protocol '+PROTOCOL_VERSION+' · public seed '+attempt.challenge.seed+(attempt.challenge.dataKey?' · '+attempt.challenge.dataKey:'')));
+ stopTicker();attempt.phase='result';document.body.classList.remove('in-practice');body.replaceChildren(h('section',{class:'result-top'},h('h3',{},title),h('p',{},notice),h('p',{},'Public practice • not independently verified • no award, profile update or score upload.')),h('div',{class:'result-metrics'},metrics.map(([label,value])=>h('div',{class:'result-metric'},label,h('strong',{},value)))),h('p',{class:'scope'},'Protocol '+attempt.challenge.version+' · public seed '+attempt.challenge.seed+(attempt.challenge.dataKey?' · '+attempt.challenge.dataKey:'')));
 }
 function resultEnd(){body.append(h('div',{class:'link-strip'},button('Try a new seed',()=>{clearAttempt();const u=new URL(location.href);u.searchParams.delete('seed');history.replaceState(null,'',u);renderIntro()},{class:'primary'}),button('Read protocol',()=>{clearAttempt();renderIntro()})),linkStrip(selected));announce('Practice result ready. No achievement award.');if(innerWidth>850)window.scrollTo(0,0);else body.closest('.workspace')?.scrollIntoView({block:'start',behavior:'auto'})}
 function finishQuestions(reason=''){
  if(attempt.phase!=='question')return;const a=attempt,p=selected,elapsed=p.seconds?Math.min(performance.now()-a.start,p.seconds*1000):performance.now()-a.start;
  const s=scoreQuestions(a.challenge,a.responses,{elapsedMs:elapsed}),manual=s.review;
  const title=s.numericDiagnostic===true?'Practice target met':s.numericDiagnostic===false?'Practice complete':'Paper practice complete';
- const extra=p.id==='i-probability'?' Numeric answers alone cannot establish independent reasoning.':p.id==='i-optics'?' Manual diagram and applications still need an assessor.':p.id==='i-titration'?' This paper exercise cannot demonstrate supervised laboratory competence.':p.starter!==undefined?' Standardized flag artwork requires formal key approval.':'';
+ const extra=p.practiceScope?' '+p.practiceScope+' No automatic mastery or award.':p.id==='i-probability'?' Numeric answers alone cannot establish independent reasoning.':p.id==='i-optics'?' Manual diagram and applications still need an assessor.':p.id==='i-titration'?' This paper exercise cannot demonstrate supervised laboratory competence.':p.starter!==undefined?' Standardized flag artwork requires formal key approval.':'';
  resultBase(title,(reason?reason+' ':'')+'Review the marked answers and the conditions before trying fresh items.'+extra,[['Correct objective answers',s.correct+' / '+a.challenge.questions.filter(q=>q.type!=='manual').length],['Pending review',String(manual)],['Time',fmtMs(elapsed)]]);
  const list=h('div',{class:'review-list','aria-label':'Answer review'});
  a.challenge.questions.forEach((q,i)=>{
   const r=s.results[i],raw=a.responses[i],given=typeof raw==='object'?(raw?.name||'')+' / '+(raw?.symbol||''):String(raw??'');
   const expected=q.type==='manual'?'Independent assessment required':q.type==='number'?fmtNum(q.answer,q.precision)+(q.unit?' '+q.unit:''):String(q.answer);
   const title='Q'+(i+1)+' · '+(r.status==='correct'?'Correct':r.status==='review'?'Review required':'Missed');
-  const details=h('details',{class:'review-row '+r.status},h('summary',{},title),h('p',{},q.prompt),h('p',{},'Submitted: '+(given.trim()||'—')),h('p',{class:'answer-key'},'Expected: '+expected),h('p',{},q.solution));
+  const details=h('details',{class:'review-row '+r.status},h('summary',{},title),...(q.context?[h('p',{class:'case-context'},q.context)]:[]),h('p',{},q.prompt),h('p',{},'Submitted: '+(given.trim()||'—')),h('p',{class:'answer-key'},'Expected: '+expected),h('p',{},q.solution));
   if(q.flag)details.append(h('img',{src:'../games/assets/flags/'+q.flag.toLowerCase()+'.svg',alt:'Flag from this question',width:120}));
   list.append(details)
  });

@@ -3,14 +3,18 @@ import {articles as baselineArticles,subjects,references as baselineReferences} 
 import {guides as baselineGuides} from './guides.js';
 import {advancedArticles,extensionReferences} from './advanced-articles.js';
 import {depthArticles,depthReferences} from './depth-articles.js';
+import {specialistGuides,specialistGuideMap,specialistReferences} from './specialist-guides.js';
 import {candidateGuides} from './candidate-guides.js';
-export const articles=[...baselineArticles,...advancedArticles,...depthArticles],guides=[...baselineGuides,...candidateGuides],references={...baselineReferences,...extensionReferences,...depthReferences};
-export {subjects,baselineArticles,baselineGuides,advancedArticles,candidateGuides,depthArticles};
-export const contentVersion='2026-12-28.3';
+export const articles=[...baselineArticles,...advancedArticles,...depthArticles],guides=[...baselineGuides,...candidateGuides,...specialistGuides],references={...baselineReferences,...extensionReferences,...depthReferences,...Object.fromEntries(Object.entries(specialistReferences).map(([key,value])=>[`specialist.${key}`,value]))};
+export {subjects,baselineArticles,baselineGuides,advancedArticles,candidateGuides,depthArticles,specialistGuides,specialistGuideMap};
+export const contentVersion='2026-12-28.4';
 export const allEntries=[...articles,...guides];
 const entries=new Map(allEntries.map(e=>[e.id,e]));
 export const getEntry=id=>entries.get(id)||null;
-export const findGuideForAchievement=id=>guides.find(g=>g.achievementIds.includes(String(id||'').split('/').pop()))||null;
+// Original public map is retained for existing consumers. Specialized routes are an explicit opt-in preference; old guide IDs remain addressable.
+export const findGuideForAchievement=id=>baselineGuides.find(g=>g.achievementIds.includes(String(id||'').split('/').pop()))||null;
+export const findSpecialistGuideForAchievement=id=>getEntry(specialistGuideMap.get(String(id||'').split('/').pop()))||null;
+export const findPreferredGuideForAchievement=id=>findSpecialistGuideForAchievement(id)||findGuideForAchievement(id);
 export const findCandidateGuideForAchievement=id=>candidateGuides.find(g=>g.candidateAchievementIds.includes(String(id||'').split('/').pop()))||null;
 export function getRecallCards(id){
   const entry=getEntry(id);if(!entry)return [];

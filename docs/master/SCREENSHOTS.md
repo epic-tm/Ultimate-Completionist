@@ -177,3 +177,47 @@ Actual seven-module export, inspect and recovery controls, all records synthetic
 | Explicit restore plan | [Open](screenshots/records/chromium-plan-desktop.webp) | [Open](screenshots/records/chromium-plan-mobile.webp) | — | — |
 | Rollback confirmation | [Open](screenshots/records/chromium-confirmation-desktop.webp) | [Open](screenshots/records/chromium-confirmation-mobile.webp) | — | — |
 | Verified restore | [Open](screenshots/records/chromium-restored-desktop.webp) | [Open](screenshots/records/chromium-restored-mobile.webp) | — | — |
+
+## Today: next learning queue
+Actual synthetic local due/started/empty states; no private card text or fake tasks.
+
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Actual ready and next practice | [Open](screenshots/today/chromium-queue-desktop.webp) | [Open](screenshots/today/chromium-queue-mobile.webp) | [Open](screenshots/today/webkit-queue-desktop.webp) | [Open](screenshots/today/webkit-queue-mobile.webp) |
+| Incompatible/corrupt record caution | [Open](screenshots/today/chromium-warning-desktop.webp) | [Open](screenshots/today/chromium-warning-mobile.webp) | [Open](screenshots/today/webkit-warning-desktop.webp) | [Open](screenshots/today/webkit-warning-mobile.webp) |
+| Honest empty device | [Open](screenshots/today/chromium-empty-desktop.webp) | [Open](screenshots/today/chromium-empty-mobile.webp) | [Open](screenshots/today/webkit-empty-desktop.webp) | [Open](screenshots/today/webkit-empty-mobile.webp) |
+
+## Focused Handbook depth
+| View | Desktop | Mobile |
+|---|---|---|
+| Exact specialist guide from achievement | [Open](screenshots/knowledge/specialist-guide-desktop.webp) | [Open](screenshots/knowledge/specialist-guide-mobile.webp) |
+| Progressive specialist exercises | [Open](screenshots/knowledge/specialist-exercises-desktop.webp) | [Open](screenshots/knowledge/specialist-exercises-mobile.webp) |
+
+## Further curriculum gap coverage
+| View | Desktop | Mobile |
+|---|---|---|
+| Maths trigonometric graphs | [Open](screenshots/academics/gap-trig-graphs-desktop.webp) | [Open](screenshots/academics/gap-trig-graphs-mobile.webp) |
+| Physics lenses | [Open](screenshots/academics/gap-lenses-desktop.webp) | [Open](screenshots/academics/gap-lenses-mobile.webp) |
+| Physics standing waves | [Open](screenshots/academics/gap-standing-waves-desktop.webp) | [Open](screenshots/academics/gap-standing-waves-mobile.webp) |
+| Chemistry equilibrium | [Open](screenshots/academics/gap-equilibrium-ice-desktop.webp) | [Open](screenshots/academics/gap-equilibrium-ice-mobile.webp) |
+| Business design thinking | [Open](screenshots/academics/gap-design-thinking-desktop.webp) | [Open](screenshots/academics/gap-design-thinking-mobile.webp) |
+| Music rhythmic notation | [Open](screenshots/academics/gap-rhythmic-notation-desktop.webp) | [Open](screenshots/academics/gap-rhythmic-notation-mobile.webp) |
+| English functional genres | [Open](screenshots/academics/gap-functional-genres-desktop.webp) | [Open](screenshots/academics/gap-functional-genres-mobile.webp) |
+| Irish question words | [Open](screenshots/academics/gap-question-words-desktop.webp) | [Open](screenshots/academics/gap-question-words-mobile.webp) |
+
+## Expanded benchmark diagnostics and observer rubrics
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Spreadsheet diagnostic | [Open](screenshots/assessments/extended-chromium-t-spreadsheet-intro-desktop.webp) | [Open](screenshots/assessments/extended-chromium-t-spreadsheet-intro-mobile.webp) | [Open](screenshots/assessments/extended-webkit-t-spreadsheet-intro-desktop.webp) | [Open](screenshots/assessments/extended-webkit-t-spreadsheet-intro-mobile.webp) |
+| Budget case | [Open](screenshots/assessments/extended-chromium-r-budget-case-desktop.webp) | [Open](screenshots/assessments/extended-chromium-r-budget-case-mobile.webp) | [Open](screenshots/assessments/extended-webkit-r-budget-case-desktop.webp) | [Open](screenshots/assessments/extended-webkit-r-budget-case-mobile.webp) |
+| Morse keypad practice | [Open](screenshots/assessments/extended-chromium-k-morse-case-desktop.webp) | [Open](screenshots/assessments/extended-chromium-k-morse-case-mobile.webp) | [Open](screenshots/assessments/extended-webkit-k-morse-case-desktop.webp) | [Open](screenshots/assessments/extended-webkit-k-morse-case-mobile.webp) |
+| Creative observer protocol | [Open](screenshots/assessments/extended-chromium-c-art-observer-desktop.webp) | [Open](screenshots/assessments/extended-chromium-c-art-observer-mobile.webp) | [Open](screenshots/assessments/extended-webkit-c-art-observer-desktop.webp) | [Open](screenshots/assessments/extended-webkit-c-art-observer-mobile.webp) |
+| Convergence independent evidence | [Open](screenshots/assessments/extended-chromium-x-oralarchive-observer-desktop.webp) | [Open](screenshots/assessments/extended-chromium-x-oralarchive-observer-mobile.webp) | [Open](screenshots/assessments/extended-webkit-x-oralarchive-observer-desktop.webp) | [Open](screenshots/assessments/extended-webkit-x-oralarchive-observer-mobile.webp) |
+
+## Recall image pre-decode safety
+Real static media preview and rejection of an oversized compressed synthetic file before image source assignment. No oversized raster was decoded.
+
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Oversized image rejected | [Open](screenshots/recall/guard-chromium-oversized-rejected-desktop.webp) | [Open](screenshots/recall/guard-chromium-oversized-rejected-mobile.webp) | [Open](screenshots/recall/guard-webkit-oversized-rejected-desktop.webp) | [Open](screenshots/recall/guard-webkit-oversized-rejected-mobile.webp) |
+| Valid small image and bounded preview | [Open](screenshots/recall/guard-chromium-single-preview-desktop.webp) | [Open](screenshots/recall/guard-chromium-single-preview-mobile.webp) | [Open](screenshots/recall/guard-webkit-single-preview-desktop.webp) | [Open](screenshots/recall/guard-webkit-single-preview-mobile.webp) |

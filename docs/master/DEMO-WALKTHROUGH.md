@@ -13,6 +13,7 @@ The preview is loopback-only on your computer. A live internet connection, real 
 
 | Try | What to expect |
 |---|---|
+| [Today](http://127.0.0.1:8788/Ultimate-Completionist/master/today/index.html) | See real local due reviews, started pathways and eligible delayed practice; an empty device receives honest choices rather than fabricated counts. |
 | [Search Standard Bearer](http://127.0.0.1:8788/Ultimate-Completionist/master/search.html?q=standard+bearer) | Choose the achievement and view its requirements, related family nodes, Handbook and unverified benchmark. Hidden names are not in the index. |
 | [Free-response benchmark](http://127.0.0.1:8788/Ultimate-Completionist/master/assessments/index.html?protocol=i-flags50) | Read the independent evidence criteria, then play a public seeded practice session. No automatic award. |
 | [World geography guide](http://127.0.0.1:8788/Ultimate-Completionist/master/knowledge/index.html?mode=handbook&entry=skill.geography) | Entry test, progressive practice, correction, benchmarks, references and related Recall/game links. |

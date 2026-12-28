@@ -1,3 +1,4 @@
+import {validateImageBudget} from './image-budget.mjs';
 // Recall state, scheduler adapter and input boundaries. No accounts or network.
 export const STORAGE_KEY='uc-master-recall-v1';
 export const FORMAT='uc-recall-backup-v1';
@@ -19,12 +20,12 @@ export const localDay=value=>{let d=new Date(value);return `${d.getFullYear()}-$
 export async function makeScheduler(FSRS){return await FSRS.DefaultScheduler({version:'FSRS-6',desiredRetention:.9,enableShortTerm:true,learningSteps:['1m','10m'],relearningSteps:['10m'],enableFuzz:false,maximumInterval:36500});}
 const newSchedule=(scheduler,cardId,now)=>clone(scheduler.newCard({now:new Date(now),cardId}));
 export const hydrate=s=>({...s,dueAt:new Date(s.dueAt),lastReviewAt:s.lastReviewAt===null?null:new Date(s.lastReviewAt)});
-// Check both a constrained data-URI MIME and file signature. No arbitrary URLs, HTML, SVG or remote requests.
+// Check a constrained data-URI MIME, file signature and static raster geometry before any rendering. No arbitrary URLs, HTML, SVG or remote requests.
 export function mediaFromData(value){
   if(!value)return null;ok(typeof value==='string'&&value.length<=MAX_MEDIA*4/3+100,'Media exceeds 450 KB');
   const m=/^data:(image\/(?:png|jpeg|webp|gif)|audio\/(?:mpeg|ogg|wav|x-wav|mp4|webm|aac));base64,([A-Za-z0-9+/]+={0,2})$/.exec(value);ok(m,'Unsupported attachment type');
   let raw;try{raw=atob(m[2])}catch{throw Error('Invalid attachment data')};ok(raw.length<=MAX_MEDIA,'Media exceeds 450 KB');const mime=m[1],b=Array.from(raw.slice(0,12),x=>x.charCodeAt(0)),head=raw.slice(0,12);
-  const typeOK=mime==='image/png'?b.slice(0,8).join(',')==='137,80,78,71,13,10,26,10':mime==='image/jpeg'?b[0]===255&&b[1]===216&&b[2]===255:mime==='image/gif'?/^GIF8[79]a/.test(head):mime==='image/webp'?head.startsWith('RIFF')&&head.slice(8)==='WEBP':mime==='audio/ogg'?head.startsWith('OggS'):['audio/wav','audio/x-wav'].includes(mime)?head.startsWith('RIFF')&&head.slice(8)==='WAVE':mime==='audio/mp4'?head.slice(4,8)==='ftyp':mime==='audio/webm'?b.slice(0,4).join(',')==='26,69,223,163':mime==='audio/aac'?b[0]===255&&(b[1]&246)===240:mime==='audio/mpeg'&&(head.startsWith('ID3')||b[0]===255&&(b[1]&224)===224);ok(typeOK,'Attachment does not match its format');return value;
+  const typeOK=mime==='image/png'?b.slice(0,8).join(',')==='137,80,78,71,13,10,26,10':mime==='image/jpeg'?b[0]===255&&b[1]===216&&b[2]===255:mime==='image/gif'?/^GIF8[79]a/.test(head):mime==='image/webp'?head.startsWith('RIFF')&&head.slice(8)==='WEBP':mime==='audio/ogg'?head.startsWith('OggS'):['audio/wav','audio/x-wav'].includes(mime)?head.startsWith('RIFF')&&head.slice(8)==='WAVE':mime==='audio/mp4'?head.slice(4,8)==='ftyp':mime==='audio/webm'?b.slice(0,4).join(',')==='26,69,223,163':mime==='audio/aac'?b[0]===255&&(b[1]&246)===240:mime==='audio/mpeg'&&(head.startsWith('ID3')||b[0]===255&&(b[1]&224)===224);ok(typeOK,'Attachment does not match its format');if(mime.startsWith('image/'))validateImageBudget(mime,Uint8Array.from(raw,c=>c.charCodeAt(0)));return value;
 }
 function mask(v){if(v===null||v===undefined)return null;ok(obj(v),'Invalid occlusion rectangle');const r={x:num(v.x,0,99),y:num(v.y,0,99),w:num(v.w,1,100),h:num(v.h,1,100)};ok(r.x+r.w<=100&&r.y+r.h<=100,'Occlusion must be inside image');return r;}
 const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;

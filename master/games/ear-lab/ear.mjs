@@ -57,7 +57,7 @@ function respond(value){
 function finish(){
  if(!session)return;stopAudio();const [year,month,day]=session.startedDay.split('-').map(Number);const saved=record(storage,session,answers,new Date(year,month-1,day));const r=saved.result;$('play-area').hidden=true;$('results').hidden=false;
  const b=el('div',null,'result-card');b.append(el('b',r.correct+' / '+r.count),el('span',r.count?r.accuracy+'% correct':'No answers recorded.'));$('result-summary').replaceChildren(b);
- $('saved-status').textContent=!r.count?'No record saved.':saved.saved?'This local practice result is saved.':'Storage unavailable; this record was not saved.';
+ $('saved-status').textContent=!r.count?'No record saved.':saved.saved?(session.mode==='daily'?'Daily practice result saved for '+session.startedDay+' (local date).':'This local practice result is saved.'):'Storage unavailable; this record was not saved.';
  $('counter').textContent='Session complete';session=null;lobby();$('again').focus({preventScroll:true});
 }
 $('start').onclick=start;$('listen').onclick=listen;$('next').onclick=()=>{if(!answered)return;if(session.mode!=='unlimited'&&session.index===9||session.index>=999){finish();return}session.index++;renderQuestion();$('listen').focus({preventScroll:true})};

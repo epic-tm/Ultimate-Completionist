@@ -34,8 +34,9 @@ jobs:
           node tests/candidate-quality-review.test.cjs
           node tests/candidate-guide-map.test.mjs "$PWD/master/knowledge/content.js"
           node master/knowledge/test-content.mjs
-          node --test master/recall/tests/core.test.mjs master/recall/tests/exchange.test.mjs
+          node --test master/recall/tests/core.test.mjs master/recall/tests/exchange.test.mjs master/recall/tests/image-budget.test.mjs
           node --test master/records/tests/core.test.mjs
+          node --test master/today/tests/core.test.mjs
           node --test master/games/tests/engine.test.js
           node --test master/games/ear-lab/engine.test.mjs
           python master/games/strategy/tests/verify-puzzles.py /tmp/uc-strategy-attack-oracle.json
@@ -45,6 +46,7 @@ jobs:
           node tests/master-trails-content.test.mjs
           node tools/build-master-search.mjs --check
           node tests/master-search.test.mjs
+          node tests/master-review-icons.test.cjs
           npm --prefix master/assessments test
           python master/assessments/tests/evidence-schema.test.py
           python3 master/games/duel/tests/test_duel.py
@@ -92,7 +94,9 @@ jobs:
           python master/knowledge/test-all-routes.py
           python master/recall/tests/browser_test.py
           UC_EXCHANGE_SHOTS="$PWD/test-output/recall-exchange" python master/recall/tests/exchange_browser_test.py
+          UC_IMAGE_SAFETY_SHOTS="$PWD/test-output/recall-image-safety" python master/recall/tests/image-budget-browser.py
           UC_RECORDS_SCREENSHOTS="$PWD/test-output/records" AXE_SOURCE="$UC_AXE_JS" node master/records/tests/browser.cjs
+          UC_TODAY_SCREENSHOTS="$PWD/test-output/today" AXE_SOURCE="$UC_AXE_JS" node master/today/tests/browser.cjs
           node master/games/tests/browser.cjs
           node master/games/tests/integration.cjs
           node master/games/tests/accessibility.cjs
@@ -102,6 +106,7 @@ jobs:
           SCREENSHOT_DIR="$PWD/test-output/duel" node master/games/duel/tests/browser.cjs
           node tests/master-duel-launch.test.cjs
           UC_AXE_PATH="$UC_AXE_JS" UC_ASSESS_SCREENSHOTS="$PWD/test-output/assessments" node master/assessments/tests/browser.cjs
+          UC_AXE_PATH="$UC_AXE_JS" UC_ASSESS_SCREENSHOTS="$PWD/test-output/assessments-expanded" node master/assessments/tests/extended-browser.cjs
       - name: Learning Hall and profile
         run: |
           python3 -m http.server 8127 --bind 127.0.0.1 >/tmp/uc-ci-academics.log 2>&1 &
@@ -114,9 +119,11 @@ jobs:
       - name: Full crosslink and accessibility checks
         run: |
           node tests/master-integration.test.cjs
+          node tests/master-review-entrypoints.cjs
           node tests/master-accessibility.test.cjs
           node tests/master-topic-graph.test.cjs
           node tests/master-recall-growth.test.cjs
+          node tests/master-records-full-corpus.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -174,11 +181,21 @@ jobs:
           UC_RECORDS_BROWSER: webkit
           UC_RECORDS_NO_SCREENSHOTS: 1
         run: node master/records/tests/browser.cjs
+      - name: WebKit real next learning queue
+        env:
+          UC_TODAY_BROWSER: webkit
+          UC_TODAY_NO_SCREENSHOTS: 1
+        run: node master/today/tests/browser.cjs
       - name: WebKit grouped Recall and portable media exchange
         env:
           UC_ENGINE: webkit
           UC_EXCHANGE_SHOTS: test-output/webkit-recall-exchange
         run: UC_AXE_JS="$PWD/node_modules/axe-core/axe.min.js" python master/recall/tests/exchange_browser_test.py
+      - name: WebKit pre-decode image resource guard
+        env:
+          UC_ENGINE: webkit
+          UC_IMAGE_SAFETY_SHOTS: test-output/webkit-image-safety
+        run: python master/recall/tests/image-budget-browser.py
       - name: WebKit genuine Ear Lab audio and interaction
         env:
           UC_EAR_BROWSER: webkit
@@ -199,6 +216,11 @@ jobs:
           UC_ASSESS_BROWSER: webkit
           UC_ASSESS_SCREENSHOTS: test-output/webkit-assessments
         run: UC_AXE_PATH="$PWD/node_modules/axe-core/axe.min.js" node master/assessments/tests/browser.cjs
+      - name: WebKit expanded benchmark diagnostics
+        env:
+          UC_ASSESS_BROWSER: webkit
+          UC_ASSESS_SCREENSHOTS: test-output/webkit-assessments-expanded
+        run: node master/assessments/tests/extended-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -208,6 +230,8 @@ jobs:
             test-output/webkit-ear
             test-output/webkit-duel
             test-output/webkit-assessments
+            test-output/webkit-assessments-expanded
             test-output/webkit-search
             test-output/webkit-recall-exchange
+            test-output/webkit-image-safety
             test-output/webkit-strategy

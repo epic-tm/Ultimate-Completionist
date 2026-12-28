@@ -18,7 +18,7 @@ const listen=()=>new Promise(r=>server.listen(0,'127.0.0.1',r));
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/tmp/uc-browser-bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
  const errors=[],passes=[];
  const context=await browser.newContext({viewport:{width:1440,height:900},deviceScaleFactor:1});
- const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
+ const p=await context.newPage();await p.clock.setFixedTime(new Date('2026-12-28T12:00:00Z'));p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
  const click=(page,name)=>page.getByRole('button',{name,exact:true}).click();
  const expectText=async(locator,expected)=>assert.ok((await locator.innerText()).includes(expected),await locator.innerText());
  const screenshot=(page,name)=>page.screenshot({path:path.join(output,name+'.png'),fullPage:true});
@@ -132,7 +132,7 @@ const listen=()=>new Promise(r=>server.listen(0,'127.0.0.1',r));
  passes.push('Records persisted across reload and rendered in history');
  // Mobile visual pass on each actual game's start screen; mobile server list/lobby and navigation.
  const mobile=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
- const m=await mobile.newPage();m.on('pageerror',e=>errors.push(e.message));m.on('dialog',d=>d.accept());
+ const m=await mobile.newPage();await m.clock.setFixedTime(new Date('2026-12-28T12:00:00Z'));m.on('pageerror',e=>errors.push(e.message));m.on('dialog',d=>d.accept());
  await m.goto(base);await m.evaluate(()=>document.fonts.ready);await screenshot(m,'mobile-server-browser');await checkLayout(m,'Mobile browser');
  await m.locator('[data-game=world]').click();await screenshot(m,'mobile-lobby');await checkLayout(m,'Mobile lobby');
  await play(m);await screenshot(m,'mobile-world');await checkLayout(m,'Mobile world');

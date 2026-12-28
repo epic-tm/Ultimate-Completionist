@@ -68,7 +68,7 @@ const srv=http.createServer((req,res)=>{const file=path.resolve(root,'.'+decodeU
  passes.push('390px mobile deep-link lobbies and six true flag/map/marker/capital questions render and score without horizontal overflow');
  // Preserve existing record bytes while separating two dataset editions.
  const old={schema:1,id:'world',variant:'Flags',mode:'daily',level:'normal',metric:'accuracy',value:100,eligible:true,date:'2026-12-27T01:00:00.000Z'};
- const r=await browser.newPage(options(false));r.on('pageerror',e=>errors.push(e.message));
+ const r=await browser.newPage(options(false));await r.clock.setFixedTime(new Date('2026-12-28T12:00:00Z'));r.on('pageerror',e=>errors.push(e.message));
  await r.goto(base);await r.evaluate(({key,old})=>localStorage.setItem(key,JSON.stringify([old])),{key:E.RECORD_KEY,old});
  await r.goto(base+'?game=world&variant=flags');await r.locator('[data-mode=daily]').click();
  assert.match(await r.locator('.best-row').innerText(),/Unplayed/);assert.match(await r.locator('#lobby').innerText(),/older 87-entry results remain in history/);

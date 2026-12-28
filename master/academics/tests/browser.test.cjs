@@ -66,7 +66,15 @@ const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
     {id:'lc2028:maths:binomial-model',title:'Binomial probability',number:'0.512',page:17,diagram:false},
     {id:'lc2028:maths:normal-distribution',title:'Normal distribution and z-scores',number:'2',page:17,diagram:true},
     {id:'lc2028:music:staff-key-signatures',title:'Staff reading and key signatures',number:'2',page:10,diagram:true},
-    {id:'lc2028:english:comparative-genre',title:'Literary genre: comparative technique',page:3,diagram:true}
+    {id:'lc2028:english:comparative-genre',title:'Literary genre: comparative technique',page:3,diagram:true},
+    {id:'lc2028:maths:trig-graphs',title:'Trigonometric graphs and parameters',number:'1.5708',page:25,diagram:true},
+    {id:'lc2028:physics:lenses',title:'Converging lenses and image distance',number:'16',page:21,diagram:true},
+    {id:'lc2028:physics:standing-waves',title:'Standing waves and harmonics',number:'60',page:21,diagram:true},
+    {id:'lc2028:chemistry:equilibrium-ice',title:'Equilibrium constant and ICE tables',number:'3',page:27,diagram:true},
+    {id:'lc2028:business:design-thinking',title:'Design thinking and feasibility',response:'Clarify',page:21,diagram:false},
+    {id:'lc2028:music:rhythmic-notation',title:'Rests, dotted values and ties',number:'3',page:10,diagram:false},
+    {id:'lc2028:english:functional-genres',title:'Functional writing: register and genre',response:'Dear Principal',page:12,diagram:false},
+    {id:'lc2028:irish:question-words',title:'Ceistfhocail · Question words and answers',response:'Where?',page:14,diagram:false}
   ]){
     await p.goto(url+'?topic='+encodeURIComponent(sample.id));
     await p.waitForSelector('h2:has-text("'+sample.title+'")');
@@ -78,9 +86,10 @@ const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
     if(name==='mobile'){await p.locator('.ac-diagram').scrollIntoViewIfNeeded();await p.screenshot({path:path.join(shots,name+'-extension-diagram-'+sample.id.split(':').at(-1)+'.png'),fullPage:false})}
     if(await p.locator('.ac-prereq').count()){assert.equal(await p.locator('.ac-prereq').getAttribute('open'),null);await p.locator('.ac-prereq summary').click();assert.notEqual(await p.locator('.ac-prereq').getAttribute('open'),null);await p.locator('.ac-prereq summary').click();}
     }
+    if(['design-thinking','rhythmic-notation','functional-genres','question-words'].includes(sample.id.split(':').at(-1)))await p.screenshot({path:path.join(shots,name+'-gap-'+sample.id.split(':').at(-1)+'.png'),fullPage:false});
     await p.getByRole('button',{name:'Start guided question ›'}).click();
     if(sample.number){await p.locator('#ac-entry').fill(sample.number);await p.getByRole('button',{name:'Check answer'}).click();assert.match(await p.locator('#ac-result').innerText(),/Matched/)}
-    else {await p.locator('#ac-entry').fill("Déanfaidh mé m'obair bhaile amárach");await p.getByRole('button',{name:'Reveal answer & self-assess'}).click();for(const box of await p.locator('.ac-rubric-item').all())await box.check();await p.getByRole('button',{name:'Record self-assessment'}).click();assert.match(await p.locator('#ac-result').innerText(),/all criteria met/)}
+    else {await p.locator('#ac-entry').fill(sample.response||"Déanfaidh mé m'obair bhaile amárach");await p.getByRole('button',{name:'Reveal answer & self-assess'}).click();for(const box of await p.locator('.ac-rubric-item').all())await box.check();await p.getByRole('button',{name:'Record self-assessment'}).click();assert.match(await p.locator('#ac-result').innerText(),/all criteria met/)}
     assert.ok(p.url().includes(encodeURIComponent(sample.id)));
   }
   await p.goto(url+'?topic='+encodeURIComponent('lc2028:music:aural-intervals'));

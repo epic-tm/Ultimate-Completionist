@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Ultimate Completionist · Assessment Workbench</title>
+  <title>Ultimate Completionist · Assessment Workbench</title><link rel="icon" type="image/png" href="../shared/icons/atlas.png">
   <link rel="stylesheet" href="../shared/design.css">
   <link rel="stylesheet" href="assessment.css">
   <script type="module" src="assessment-ui.js"></script>
@@ -21,6 +21,7 @@
       <h2>Protocols</h2>
       <label for="mobileProtocol" id="mobileLabel">Choose a protocol</label>
       <select id="mobileProtocol"></select>
+      <div class="protocol-search"><label for="protocolFilter">Find a protocol</label><input id="protocolFilter" type="search" autocomplete="off" placeholder="Skill, domain or name"><p id="protocolMatchCount" role="status"></p></div>
       <nav id="protocolList" aria-label="Available practice and observer protocols"></nav>
       <p class="scope">Public practice · no verification, rankings or achievement awards.</p>
     </aside>

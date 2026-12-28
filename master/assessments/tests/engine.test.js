@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {PROTOCOLS,PROTOCOL_VERSION,getProtocol,playableProtocols} from '../protocols.js';
+import {PROTOCOLS,PROTOCOL_VERSION,EXTENDED_PROTOCOL_VERSION,getProtocol,playableProtocols} from '../protocols.js';
 import {makeRng,shuffled,combination,isLeap,weekdayFor,createChallenge,parseNumber,scoreQuestion,scoreQuestions,scoreSequence,scoreTyping,scorePatterns,scoreSignedGroups,scoreReactionSessions,scoreCubeAverage,STARTER_75,validateWorld,validateElements,flagAliases,normalizeName,DECK,TYPING_PARAGRAPHS} from '../engine.js';
 const data=await Promise.allSettled([import('../../games/world-data.js'),import('../../games/extra-data.js')]);
 const world=data[0].status==='fulfilled'?data[0].value.WORLD:[],elements=data[1].status==='fulfilled'?data[1].value.ELEMENTS:[];
 const base=JSON.parse(await readFile(new URL('../../../catalogue-v2.json',import.meta.url),'utf8'));
-const candidates=new Set(['m-signedsum','m-pattern','m-spoken30','m-spoken60','i-probability','i-optics','i-titration']);
+const candidates=new Set(JSON.parse(await readFile(new URL('../../../docs/master/achievement-candidate-audit.json',import.meta.url),'utf8')).additions.map(n=>n.id));
 test('registry has versioned published/candidate protocols with honest mode and evidence',()=>{
- assert.equal(PROTOCOLS.length,28);assert.equal(playableProtocols().length,21);
- const ids=new Set(PROTOCOLS.map(p=>p.id));assert.equal(ids.size,28);
- for(const p of PROTOCOLS){assert.equal(p.version,PROTOCOL_VERSION);assert(p.criterion&&p.conditions&&p.scoring&&p.failure&&p.retry&&p.evidence&&p.limitations&&p.assessment.includes('Never'));
+ assert.equal(PROTOCOLS.length,67);assert.equal(playableProtocols().length,29);
+ const ids=new Set(PROTOCOLS.map(p=>p.id));assert.equal(ids.size,67);
+ for(const p of PROTOCOLS){assert([PROTOCOL_VERSION,EXTENDED_PROTOCOL_VERSION].includes(p.version));assert(p.criterion&&p.conditions&&p.scoring&&p.failure&&p.retry&&p.evidence&&p.limitations&&p.assessment.includes('Never'));
   if(p.catalogue==='Candidate')assert(candidates.has(p.id));else assert(base.achievements.some(n=>n.id===p.id&&n.domain===p.domain&&n.counts));
   assert.equal(getProtocol(p.domain+'/'+p.id),p);assert.equal(getProtocol('unknown/'+p.id),null);
   for(const u of p.references)assert.equal(new URL(u).protocol,'https:');

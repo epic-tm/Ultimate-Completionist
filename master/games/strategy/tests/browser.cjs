@@ -9,7 +9,7 @@ const srv=http.createServer((req,res)=>{let file=path.resolve(root,'.'+decodeURI
  const axe=process.env.AXE_CORE||'/tmp/uc-recall-axe/package/axe.min.js';assert.ok(fs.existsSync(axe));const scans=[],errors=[],passes=[];
  const options=mobile=>({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});
  const desktop=await browser.newPage(options(false)),mobile=await browser.newPage(options(true));
- for(const p of [desktop,mobile]){p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept())}
+ for(const p of [desktop,mobile]){await p.clock.setFixedTime(new Date('2026-12-28T12:00:00Z'));p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept())}
  const click=(p,t)=>p.getByRole('button',{name:t,exact:true}).click();
  const square=(p,s)=>p.locator('[data-square="'+s+'"]');
  const shot=async(p,name)=>{await p.evaluate(()=>document.fonts.ready);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' overflow');await p.screenshot({path:path.join(out,name+'.png'),fullPage:true})};

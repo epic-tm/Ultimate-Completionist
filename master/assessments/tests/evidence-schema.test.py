@@ -34,4 +34,17 @@ for mutate in [
  lambda x:x['review'].update(reviewerRole='not-applicable')
 ]:
  r=copy.deepcopy(observer);mutate(r);assert not v.is_valid(r),r
+# New .2 public diagnostics are explicitly pending manual review, never verified.
+extension=copy.deepcopy(practice)
+extension.update(protocolId='t-spreadsheet',protocolVersion='2026-12-28.2',criteriaVersion='review-candidate-292',generatorVersion='uc-practice-v2')
+extension['result'].update(score=5,total=5,manualReviewRequired=True,scoringRule='five public objective checks; actual spreadsheet evidence pending')
+assert v.is_valid(extension)
+for mutate in [lambda x:x['review'].update(status='accepted'),lambda x:x['result'].update(status='criterion-met')]:
+ r=copy.deepcopy(extension);mutate(r);assert not v.is_valid(r)
+creative=copy.deepcopy(observer)
+creative.update(protocolId='c-art',protocolVersion='2026-12-28.2',generatorVersion=None,criteriaVersion='released-263')
+creative['result'].update(score=5,total=8,scoringRule='four independent 0-2 judgments; no zero permitted',timingSatisfied=None,manualReviewRequired=False)
+assert v.is_valid(creative)
+creative['result']['manualReviewRequired']=True
+assert not v.is_valid(creative)
 print('PASS: review-only evidence contract rejects public verification, invalid accepted outcomes, public seeds, absent preregistration and extra private fields.')

@@ -1,4 +1,5 @@
 import {PROTOCOL_VERSION,GENERATOR_VERSION,getProtocol} from './protocols.js';
+import {getExtendedQuestions,MORSE_KEY_VERSION} from './extended-questions.js';
 const DAY=86400000, WEEKDAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 // Deterministic PUBLIC practice stream, not a cryptographic challenge service.
 // Rejection sampling avoids modulo bias for small integer ranges.
@@ -178,8 +179,8 @@ export const TYPING_PARAGRAPHS=Object.freeze([
 export function typingPassage(rng){return shuffled(TYPING_PARAGRAPHS,rng).join(' ')}
 export function createChallenge(id,seed,{world=[],elements=[],year=2026}={}){
  const p=getProtocol(id);if(!p)throw new Error('Unknown protocol');const seedText=String(seed??'').trim();if(!seedText||seedText.length>120)throw new Error('Provide a 1–120 character public practice seed');
- const rng=makeRng(GENERATOR_VERSION+'|'+p.id+'|'+seedText);
- const common={protocolId:p.id,version:PROTOCOL_VERSION,generatorVersion:GENERATOR_VERSION,seed:seedText,kind:p.kind};
+ const rng=makeRng(p.generatorVersion+'|'+p.id+'|'+seedText);
+ const common={protocolId:p.id,version:p.version,generatorVersion:p.generatorVersion,seed:seedText,kind:p.kind};
  if(p.kind==='sequence'||(p.kind==='protocol-only'&&p.alphabet))return {...common,sequence:sequenceItems(p,rng)};
  if(p.kind==='typing')return {...common,text:typingPassage(rng)};
  if(p.kind==='paced-sum')return {...common,groups:signedGroups(p,rng)};
@@ -193,8 +194,9 @@ export function createChallenge(id,seed,{world=[],elements=[],year=2026}={}){
   else if(p.id==='i-probability')questions=probabilityQuestions(rng);
   else if(p.id==='i-optics')questions=opticsQuestions(rng);
   else if(p.id==='i-titration')questions=titrationQuestions(rng);
-  else throw new Error('Missing question generator');
-  return {...common,questions,...(p.range==='year'?{year}:{}),...(p.starter!==undefined?{dataKey:buildFlagKey(world).version}:{}) ,...(p.id==='i-periodic'?{dataKey:elementKeyVersion(elements)}:{})}
+  else questions=getExtendedQuestions(p.id,rng);
+  if(!questions||questions.length!==p.count)throw new Error('Missing or incomplete question generator');
+  return {...common,questions,...(p.range==='year'?{year}:{}),...(p.starter!==undefined?{dataKey:buildFlagKey(world).version}:{}) ,...(p.id==='i-periodic'?{dataKey:elementKeyVersion(elements)}:{}) ,...(p.id==='k-morse'?{dataKey:MORSE_KEY_VERSION}:{})}
  }
  throw new Error('This protocol requires independent apparatus/observer and has no browser challenge.');
 }
@@ -218,15 +220,18 @@ export function scoreQuestion(q,input){
  else if(q.type==='flag'){const v=normalizeName(value);correct=q.accepted.includes(v);review=!correct&&q.ambiguousWith.includes(v)}
  else if(q.type==='element'){const name=normalizeName(input?.name??''),symbol=String(input?.symbol??'').trim();correct=q.accepted.includes(name)&&symbol===q.symbol}
  else if(q.type==='text')correct=normalizeName(value)===normalizeName(q.answer);
+ else if(q.type==='token')correct=value.trim()===q.answer;
+ else if(q.type==='morse')correct=/^[.-]+$/.test(value.trim())&&value.trim()===q.answer;
+ else if(q.type==='letter')correct=/^[A-Za-z0-9]$/.test(value.trim())&&value.trim().toUpperCase()===q.answer;
  else throw new Error('Unknown question type');
  return {status:correct?'correct':review?'review':'incorrect',correct}
 }
 export function scoreQuestions(challenge,responses,{elapsedMs=0,invalid=false}={}){
- const p=getProtocol(challenge.protocolId);if(!p||challenge.version!==PROTOCOL_VERSION||!Array.isArray(challenge.questions)||!Array.isArray(responses)||responses.length>challenge.questions.length)throw new Error('Mismatched practice challenge');
+ const p=getProtocol(challenge.protocolId);if(!p||challenge.version!==p.version||challenge.generatorVersion!==p.generatorVersion||!Array.isArray(challenge.questions)||!Array.isArray(responses)||responses.length>challenge.questions.length)throw new Error('Mismatched practice challenge');
  const results=challenge.questions.map((q,i)=>scoreQuestion(q,responses[i]));
  const correct=results.filter(x=>x.correct).length,review=results.filter(x=>x.status==='review').length,total=results.length;
  const inTime=!p.seconds||(Number.isFinite(elapsedMs)&&elapsedMs>=0&&elapsedMs<=p.seconds*1000);
- const threshold=p.id==='i-probability'?8:p.id==='i-optics'?null:p.id==='i-titration'?null:total;
+ const threshold=p.practiceScope&&!p.numericOnly?null:p.id==='i-probability'?8:p.id==='i-optics'?null:p.id==='i-titration'?null:total;
  const numericDiagnostic=threshold===null?null:!invalid&&inTime&&correct>=threshold&&review===0;
  return {correct,review,total,inTime,invalid,numericDiagnostic,verified:false,results}
 }

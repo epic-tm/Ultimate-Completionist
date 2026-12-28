@@ -96,3 +96,36 @@ Sources checked for this extension include topic-specific OpenStax chapters in P
 Remaining limitations: introductory and intermediate coverage is still incomplete, many disciplines have only two to six topics, deeper specialized applications and independent teacher/subject review are needed, and article-linked recall is not a psychometrically validated mastery assessment. Audio pronunciation models and diagrams beyond those provided require further original/licensed assets. No changes were made to production data, account synchronization or catalogue verification.
 
 Validation: Node content checks pass with 100 articles, 85 guides, 425 unique prompts, all article/guide relation targets and prerequisite DAG, 264/264 released achievement mappings, 29 separate candidate mappings, and 23 depth diagram definitions. Playwright desktop 1440×900/mobile 390×844 passed all library workflows, advanced/subject filtering after expansion, new depth routes, populated prerequisites/next links, diagram rendering, actual Ear Lab and Strategy Arena deep links, and no overflow/page errors. Axe checked six route types per viewport (12 scans) with zero violations. Real screenshots were rendered, inspected and refined once more to separate text from the normal curve's central dashed line; final screenshots `/tmp/uc-knowledge-screenshots/{desktop-depth-distributions,desktop-depth-diagram,desktop-depth-graph,mobile-depth-thermodynamics,mobile-depth-diagram,mobile-depth-graph}.png`. Actual iPhone Safari remains untested.
+
+## Handbook specialist expansion · content v2026-12-28.4
+
+An audit of published achievement-to-guide mappings found genuinely distinct abilities sharing wide introductory guides: e.g. software release engineering, API design, databases, performance profiling and accessibility; household planning versus food preservation; foreign-language mediation versus general language study; and blindfold chess versus competitive rapid chess. This follow-up expands those core gaps instead of duplicating nearly identical rating/distance variants or targeting equal domain totals. **18 new focused pathways cover 21 distinct released achievement IDs**, bringing the library to 100 articles, 103 guides and 479 unique Recall prompts (+54). Existing 85 guide IDs/data, 425 recall prompts, candidate maps and original catalogue identities/requirements remain intact. Each new path includes a diagnostic beginner task, equipment, technique, ordered practice, error corrections, milestones, advanced training, specific safety/limitations, objective criterion/evidence and three recall prompts. All exercises/examples are original, and sources are link-only.
+
+| Focused pathway | Published achievement IDs |
+|---|---|
+| `skill.relational-database` | `t-database` |
+| `skill.api-development` | `t-api` |
+| `skill.release-engineering` | `t-release` |
+| `skill.accessible-web-testing` | `t-accessible` |
+| `skill.ml-evaluation` | `t-model` |
+| `skill.performance-profiling` | `t-benchmark` |
+| `skill.meal-preservation` | `r-preserve` |
+| `skill.household-budgeting` | `r-budget` |
+| `skill.orienteering` | `r-compass`, `r-navigation`, `r-orienteer` |
+| `skill.language-mediation` | `k-interpret` |
+| `skill.structured-interview` | `k-interview` |
+| `skill.workshop-teaching` | `k-workshop` |
+| `skill.accessible-explanation` | `k-access`, `k-explain` |
+| `skill.character-sheet` | `c-character` |
+| `skill.sight-reading` | `c-sightread` |
+| `skill.interface-prototyping` | `c-interface` |
+| `skill.video-editing` | `c-edit` |
+| `skill.blindfold-chess` | `i-chessblind` |
+
+**Mapping precedence:** `findGuideForAchievement()` still returns the original broad mapping for compatibility. `findSpecialistGuideForAchievement()` resolves the new explicit one-per-achievement Map; `findPreferredGuideForAchievement()` resolves focused then original. The Handbook router uses preferred when an achievement is requested directly; explicit `?guide=<old-id>` or `?entry=<old-id>` continues to select that guide. A candidate achievement still uses the separate `candidate-guide-upgrades.js` mapping when no released match is found. Direct focused routes open the relevant domain shelf automatically; focused entries are labeled on the list and cover. Both the old broad and new focused entry remain connected via stable related IDs, and old saved milestone data remains local to the old guide ID, not transferred falsely to a new route. A focused guide is not an achievement award and no independent proof is generated.
+
+**Evidence and safety:** references checked include official PostgreSQL tutorial and foreign keys, GitHub Actions CI and artifacts, OWASP REST guidance, Python profilers, scikit-learn data leakage guidance, W3C WCAG 2.2/keyboard techniques, FSAI cooking and storage, Ireland CCPC budgeting and bills, British Orienteering beginner resources, Council of Europe CEFR mediation companion volume, Oral History Association best practices, EEF feedback and worked examples, Getty art education, ABRSM Grade 3 specimen publication (reference only), GOV.UK prototype/usability research guidance, Adobe Premiere documentation and FIDE Laws of Chess. No protected score, footage or artwork is provided. All software examples use synthetic or public non-sensitive data in authorized disposable environments. Household budget figures/products are fictional and not financial advice; food and outdoor practices defer to current authoritative safety advice and qualified supervision. All specialty certification and actual achievement verification remain external independent tasks.
+
+Remaining high-value focused pathway gaps include longer-form writing and film production, advanced musical ensemble/performance qualifications, distinct physical race and athletic techniques, secure lab backup/recovery, practical repair/garment construction, household management, negotiation and facilitation, and convergence projects. The current guide count does not imply each separate ability has an independently reviewed dedicated assessment bank.
+
+Validation: Node schema/ID/reference and prerequisite checks passed; all 21 preferred routes map to a distinct focused guide while the original broad mapping and candidate mapping remain valid and connected. The complete desktop/mobile Playwright browser workflow passed with new focused database and workshop pages, Recall link, old explicit guide route and reverse focused link, and local milestone persistence. Fourteen axe-core desktop/mobile route scans (including focused guide) had zero violations. First screenshot showed a specialist route opening amid unrelated candidate guides in the all-shelves list; refined direct achievement routes to open the matching domain shelf, rerendered and inspected tablet/desktop style and mobile layouts. Final screenshots `/tmp/uc-knowledge-screenshots/{desktop-specialist-database,desktop-specialist-exercises,mobile-specialist-workshop,mobile-specialist-exercises}.png`. Mobile is Chromium emulation, not confirmed iPhone Safari.

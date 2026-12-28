@@ -381,6 +381,8 @@ from extension_lessons import add_lessons
 add_lessons(L,Q)
 from remaining_lessons import add_remaining_lessons, REMAINING_PITFALLS
 add_remaining_lessons(L,Q)
+from deep_gap_lessons import add_gap_lessons, GAP_PITFALLS
+add_gap_lessons(L,Q)
 # Distinct error checks for extension lessons. Specific, not generic study slogans.
 pitfalls={
  "constant-acceleration":"A negative value of a does not always mean slowing; start by establishing your positive direction. Do not mix km/h and m/s.",
@@ -423,6 +425,7 @@ pitfalls={
  "opinion-paragraph":"A string of impressive connectors is not an argument. Add a real opinion and reason."
 }
 pitfalls.update(REMAINING_PITFALLS)
+pitfalls.update(GAP_PITFALLS)
 for l in lessons:
  l["pitfall"]=pitfalls.get(l["id"].split(":")[-1])
  if l["id"] in {"lc2028:business:break-even","lc2028:business:profit-margins","lc2028:business:consumer-comparison"}:
