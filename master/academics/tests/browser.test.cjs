@@ -103,7 +103,7 @@ const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
   await p.locator('#ac-tone-replay').scrollIntoViewIfNeeded();
   await p.screenshot({path:path.join(shots,name+'-interval-drill.png'),fullPage:false});
   // Original multi-part sets remain entirely separate from topic progress and official questions.
-  const packs=[['maths','binomial-model','data-uncertainty'],['english','poetry','poetry-unseen'],['music','harmony','harmony-practice'],['irish','reading','reading-place']];
+  const packs=[['maths','binomial-model','data-uncertainty'],['english','poetry','poetry-unseen'],['music','harmony','harmony-practice'],['irish','reading','reading-place'],['physics','forces','mechanics-data'],['chemistry','moles','quantitative-analysis'],['business','break-even','financial-resilience']];
   for(const [sub,topic,key] of packs){
    await p.goto(url+'?topic='+encodeURIComponent('lc2028:'+sub+':'+topic));
    await p.getByRole('button',{name:'Exam refs',exact:true}).click();
@@ -112,6 +112,10 @@ const shots=process.env.AC_SCREENSHOTS||'/tmp/uc-master-academics-screens';
    assert.ok(await p.locator('.ac-pack').count()>=1);
    await p.locator('#ac-exam-filter').selectOption('all');
    assert.ok(await p.locator('.ac-guidance-list details').count()>=2);
+   await p.getByRole('button',{name:'Official excerpts',exact:true}).click();assert.equal(await p.locator('#ac-exam-title').evaluate(el=>document.activeElement===el),true);
+   await p.getByRole('button',{name:'Mixed practice',exact:true}).click();assert.equal(await p.locator('#ac-pack-title').evaluate(el=>document.activeElement===el),true);
+   await p.getByRole('button',{name:'Curriculum guidance',exact:true}).click();assert.equal(await p.locator('#ac-guidance-title').evaluate(el=>document.activeElement===el),true);
+   await p.getByRole('button',{name:'Mixed practice',exact:true}).click();
    await p.screenshot({path:path.join(shots,name+'-practice-library-'+sub+'.png'),fullPage:false});
    const before=await p.evaluate(()=>localStorage.getItem('uc-master-academics-v1'));
    await p.locator('[data-pack="'+sub+':'+key+'"]').click();
