@@ -7,7 +7,7 @@
   const study=document.getElementById('study'),studyLink=menu.querySelector('a[href="#study"]');
   const profile=document.getElementById("profile"),profileLink=menu.querySelector('a[href="#profile"]');
   let ready=false, shown='menu', desired='menu', running=false, domain=null;
-  const restricted=next=>next==='chart'||next==='book';
+  const restricted=next=>next==='book';
   const access=()=>window.ucAchievementRelease.achievements(window.UC);
   // Old embedded catalogue documents still call this compatibility name.
   window.ucFounderAccess=access;
@@ -22,8 +22,8 @@
       if(entry.tagName==='BUTTON')entry.disabled=!allowed;else entry.tabIndex=allowed?0:-1;
       const label=entry.querySelector('.featureLockTag');if(label)label.hidden=allowed;
     }
-    if(allowed&&!chart.hasAttribute('src'))chart.src=chart.dataset.src;
-    if(!allowed&&chart.hasAttribute('src')){ready=false;chart.removeAttribute('src');domain=null}
+    if(!chart.hasAttribute('src'))chart.src=chart.dataset.src;
+    else if(ready){try{chart.contentWindow.refreshProgress()}catch{}}
     change(route());
   }
   window.refreshFeatureLocks=updateAccess;
@@ -48,10 +48,10 @@
     desired=next;if(running||shown===next)return;
     running=true;
     try{
-      // Load the chart only after the server-verified eligible membership arrives.
+      // Public catalogue; wait for its iframe to finish loading.
       if(next==='chart'&&!ready){
-        for(let i=0;i<100&&!ready&&access()&&desired==='chart';i++)await wait(50);
-        if(!access()||desired!=='chart')return;
+        for(let i=0;i<100&&!ready&&desired==='chart';i++)await wait(50);
+        if(desired!=='chart')return;
         if(!ready){desired='menu';history.replaceState({},'',location.pathname+location.search);return}
       }
       if(restricted(next)&&!access()){desired='menu';return}
@@ -97,7 +97,7 @@
   window.openStudy=()=>navigate("study");
   window.openProfile=()=>navigate("profile");
   window.openQuests=()=>navigate("quests");
-  window.openChart=id=>{if(!access())return;if(chart.contentWindow?.location?.pathname?.endsWith('/achievements.html')){ready=false;chart.src=chart.dataset.src;}if(typeof id==='string'){domain=id;if(ready&&shown==='chart'){chart.contentWindow.select(id);domain=null}}navigate('chart')};
+  window.openChart=id=>{if(chart.contentWindow?.location?.pathname?.endsWith('/achievements.html')){ready=false;chart.src=chart.dataset.src;}if(typeof id==='string'){domain=id;if(ready&&shown==='chart'){chart.contentWindow.select(id);domain=null}}navigate('chart')};
   window.returnToMenu=()=>navigate(history.state?.fromDashboard&&shown!=='quests'?'quests':'menu');
   addEventListener('popstate',()=>change(route()));
   addEventListener('hashchange',()=>change(route()));
