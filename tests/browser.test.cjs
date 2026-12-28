@@ -14,7 +14,13 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   const guestRequests=[],guestErrors=[];guestPage.on('request',req=>{if(req.url().includes('supabase.co'))guestRequests.push(req.url())});guestPage.on('pageerror',e=>guestErrors.push(String(e)));
   await guestPage.goto('http://127.0.0.1:8765/index.html');
   await guestPage.locator('a[href^="achievements-v2.html"]').waitFor({state:'attached'});
-  assert.equal(await guestPage.locator('a[href^="achievements-v2.html"]').getAttribute('aria-disabled'),'true');
+  const guestLink=guestPage.locator('a[href^="achievements-v2.html"]');assert.equal(await guestLink.getAttribute('aria-disabled'),null);
+  await guestLink.click();await guestPage.locator('#chart[aria-hidden="false"]').waitFor({state:'visible'});
+  const g=guestPage.frameLocator('#chart');await g.locator('#tab-physical').click();
+  await choose(g,'listView');await search(g,'run');await g.locator('.listItem').first().click();
+  assert.equal(await g.locator('#action').isVisible(),false);assert.match(await g.locator('#trackingInfo').textContent(),/Sign in/);
+  assert.equal(await guestPage.evaluate(()=>document.querySelector('#chart').contentWindow.eval("achievementProgress.set('physical',trees.physical[0],1)")),false);
+  assert.equal(await guestPage.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('uc-core-v1:'))),false);
   assert.deepEqual(guestRequests,[]);assert.deepEqual(guestErrors,[]);await guestPage.close();
   const errors=[];const productionRequests=[];page.on('pageerror',e=>errors.push(String(e)));page.on('request',req=>{if(req.url().includes('supabase.co'))productionRequests.push(req.url())});
   await page.goto('http://127.0.0.1:8765/tests/harness.html');const f=page.frameLocator('iframe');
