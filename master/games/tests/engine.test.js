@@ -156,3 +156,21 @@ test('old 87-entry record history is preserved and current 195-entry personal be
  const setting={id:'world',variant:'Flags',mode:'daily',level:'normal'};
  assert.equal(bestRecord(records,setting).value,90);assert.equal(bestRecord(records,{...setting,contentVersion:LEGACY_WORLD_DATASET_VERSION}).value,100);
 });
+
+test('Proportions independently validates all five exact arithmetic families and unchanged deterministic seeds',()=>{
+ const seen=new Set(),a=seeded('proportion-test'),b=seeded('proportion-test');
+ for(let i=0;i<500;i++){
+  const q=mathsQuestion('Proportions',a,'challenge'),same=mathsQuestion('Proportions',b,'challenge');assert.deepEqual(q,same);
+  const m=q.model;seen.add(m.family);let expected;
+  if(m.family==='fraction')expected=m.total*m.n/m.d;
+  else if(m.family==='scale')expected=m.amount/m.original*m.target;
+  else if(m.family==='percent')expected=m.base*(100+(m.down?-m.pct:m.pct))/100;
+  else if(m.family==='rate')expected=m.total/m.minutes;
+  else if(m.family==='reverse')expected=m.after*100/m.remaining;
+  assert.ok(Number.isInteger(expected)&&expected>0);assert.equal(Number(q.answer),expected);assert.ok(numericAnswer(String(expected),q.answer));assert.ok(!numericAnswer(String(expected+1),q.answer));
+ }
+ assert.deepEqual([...seen].sort(),['fraction','percent','rate','reverse','scale']);
+ const config={id:'maths',variant:'Mixed',mode:'daily',date:'2026-12-28',level:'normal'},rng=makeRng(config);
+ for(let i=0;i<100;i++)assert.notEqual(mathsQuestion('Mixed',rng).topic,'Proportions');
+ assert.equal(variantFromSlug('maths','proportions'),'Proportions');
+});

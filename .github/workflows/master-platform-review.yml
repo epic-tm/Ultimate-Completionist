@@ -103,6 +103,7 @@ jobs:
           UC_RECORDS_SCREENSHOTS="$PWD/test-output/records" AXE_SOURCE="$UC_AXE_JS" node master/records/tests/browser.cjs
           UC_TODAY_SCREENSHOTS="$PWD/test-output/today" AXE_SOURCE="$UC_AXE_JS" node master/today/tests/browser.cjs
           node master/games/tests/browser.cjs
+          UC_PROPORTION_SHOTS="$PWD/test-output/proportions" node master/games/tests/proportions-browser.cjs
           node master/games/tests/integration.cjs
           node master/games/tests/accessibility.cjs
           node master/games/tests/world-browser.cjs
@@ -216,6 +217,11 @@ jobs:
           UC_LICENSED_BROWSER: webkit
           UC_LICENSED_SHOTS: test-output/webkit-licensed-assets
         run: node tests/master-atlas-licensed-assets.cjs
+      - name: WebKit exact proportional reasoning challenges
+        env:
+          UC_PROPORTION_BROWSER: webkit
+          UC_PROPORTION_SHOTS: test-output/webkit-proportions
+        run: node master/games/tests/proportions-browser.cjs
       - name: WebKit genuine Ear Lab audio and interaction
         env:
           UC_EAR_BROWSER: webkit
@@ -258,3 +264,4 @@ jobs:
             test-output/webkit-calibration
             test-output/webkit-licensed-assets
             test-output/webkit-strategy
+            test-output/webkit-proportions

@@ -1,5 +1,5 @@
 """Synthetic silence only. Actual browsers verify WAV guard and compressed audio opt-in."""
-import base64, functools, hashlib, http.server, io, json, os, pathlib, struct, subprocess, threading, wave, zipfile
+import base64, functools, hashlib, http.server, io, json, os, pathlib, struct, threading, wave, zipfile
 from playwright.sync_api import sync_playwright
 ROOT=pathlib.Path(__file__).resolve().parents[3];ENGINE=os.environ.get('UC_ENGINE','chromium');OUT=pathlib.Path(os.environ.get('UC_AUDIO_SAFETY_SHOTS',f'/tmp/uc-recall-audio-safety-{ENGINE}'));OUT.mkdir(parents=True,exist_ok=True);KEY='uc-master-recall-v1'
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -9,8 +9,16 @@ def make_wav():
  buf=io.BytesIO()
  with wave.open(buf,'wb') as sound:sound.setnchannels(1);sound.setsampwidth(1);sound.setframerate(8000);sound.writeframes(bytes([128])*800)
  return buf.getvalue()
-def make_mp3(seconds):return subprocess.check_output(['ffmpeg','-hide_banner','-loglevel','error','-f','lavfi','-i','anullsrc=r=8000:cl=mono','-t',str(seconds),'-c:a','libmp3lame','-b:a','8k','-f','mp3','pipe:1'])
-WAV=make_wav();BAD=bytearray(WAV);struct.pack_into('<I',BAD,24,0xffffffff);BAD=bytes(BAD);MP3=make_mp3(.5);LONG_MP3=make_mp3(65);assert len(LONG_MP3)<450000
+# Checked-in, checksum-verified synthetic silence keeps CI independent of
+# the availability of an ffmpeg/libmp3lame executable on a browser runner.
+def fixture(name,digest):
+ data=(pathlib.Path(__file__).parent/'audio-fixtures'/name).read_bytes()
+ assert hashlib.sha256(data).hexdigest()==digest,name
+ return data
+WAV=make_wav();BAD=bytearray(WAV);struct.pack_into('<I',BAD,24,0xffffffff);BAD=bytes(BAD)
+MP3=fixture('silence-short.mp3','a4cc208bb6a217fcf3e0e3155a2687bfcfb1fe4e8e3a11283918fd2cbbd04e5d')
+LONG_MP3=fixture('silence-long.mp3','2da4a555b2a0e7a6b39802285addc13af5f9bf5c90030c28b4a38d4eedcf784e')
+assert len(LONG_MP3)<450000
 uri=lambda data,mime:'data:'+mime+';base64,'+base64.b64encode(data).decode()
 BAD_URI=uri(BAD,'audio/wav')
 def zip_snapshot(snapshot):

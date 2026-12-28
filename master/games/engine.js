@@ -89,6 +89,31 @@ export function mathsQuestion(variant,rng,level='normal'){
   return {prompt:`What weekday is ${new Intl.DateTimeFormat('en-IE',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(dt)}?`,answer,options:[...WEEKDAYS],topic:'Calendar calculation',why:`Calendar-code method: y = ${y} (previous year for Jan/Feb), month code = ${t}. Calculate y + floor(y/4) − floor(y/100) + floor(y/400) + month code + day = ${sum}; remainder modulo 7 = ${sum%7}, where Sunday = 0. So ${answer}.`,source:'https://aa.usno.navy.mil/faq/leap_years'};
  }
 
+ if(variant==='Proportions'){
+  // Keep the existing Mixed pool and all earlier Daily seeds unchanged.
+  // Choose integral results deliberately; exact arithmetic, not rounding.
+  const source='https://openstax.org/books/prealgebra-2e/pages/6-key-concepts';
+  const family=int(0,hard?4:3);
+  const make=(prompt,value,why,model)=>({prompt,answer:String(value),numeric:true,topic:'Proportions',why,source,model});
+  if(family===0){
+   const d=choose(rng,hard?[4,5,6,8,9,12,15]:[2,3,4,5,10]),n=int(1,d-1),k=int(3,hard?30:15),total=d*k;
+   return make(`A batch contains ${total} ml. How many ml is ${n}/${d} of the batch?`,n*k,`Divide ${total} by ${d} to get ${k} ml per part; multiply by ${n} to get ${n*k} ml.`,{family:'fraction',n,d,total});
+  }
+  if(family===1){
+   const original=int(2,hard?9:5),target=original+int(1,hard?9:4),per=int(2,hard?35:12),amount=original*per;
+   return make(`A recipe for ${original} portions uses ${amount} g of an ingredient. How many g for ${target} portions at the same ratio?`,target*per,`${amount} ÷ ${original} = ${per} g per portion; ${per} × ${target} = ${target*per} g.`,{family:'scale',original,target,amount});
+  }
+  if(family===2){
+   const pct=choose(rng,hard?[5,12,15,18,24,35,45]:[10,20,25,50]),base=100*int(1,hard?9:3),down=int(0,1)===1,change=base*pct/100,value=base+(down?-change:change);
+   return make(`A shop has ${base} items in stock. Its stock ${down?'decreases':'increases'} by ${pct}%. How many items are in stock now?`,value,`${pct}% of ${base} is ${change}; ${down?'subtract':'add'} that change to get ${value} items.`,{family:'percent',base,pct,down});
+  }
+  if(family===3){
+   const minutes=int(2,hard?15:8),rate=int(3,hard?50:20),total=minutes*rate;
+   return make(`A machine produces ${total} pieces uniformly in ${minutes} minutes. How many pieces per minute?`,rate,`Unit rate = total ÷ time = ${total} ÷ ${minutes} = ${rate} pieces/min.`,{family:'rate',total,minutes});
+  }
+  const pct=choose(rng,[10,20,25,40]),original=100*int(1,8),down=int(0,1)===1,remaining=100+(down?-pct:pct),after=original*remaining/100;
+  return make(`After a ${pct}% ${down?'decrease':'increase'}, a shop has ${after} items in stock. How many items did it have before?`,original,`The new quantity is ${remaining}% of the original. Divide ${after} by ${remaining}/100 to recover ${original} items.`,{family:'reverse',after,remaining});
+ }
  if(variant==='Estimation'){
   const a=int(14,99),b=int(2,99)*10,actual=a*b;
   const power=Math.round(Math.log10(actual));

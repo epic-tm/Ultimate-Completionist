@@ -249,3 +249,12 @@ Actual public detail pages after full frozen-criterion reconciliation.
 | Calibrated reaction protocol | [Open](screenshots/atlas/calibration-chromium-p-reflex-desktop.webp) | [Open](screenshots/atlas/calibration-chromium-p-reflex-mobile.webp) | [Open](screenshots/atlas/calibration-webkit-p-reflex-desktop.webp) | [Open](screenshots/atlas/calibration-webkit-p-reflex-mobile.webp) |
 | Original art evidence criterion | [Open](screenshots/atlas/calibration-chromium-c-art-desktop.webp) | [Open](screenshots/atlas/calibration-chromium-c-art-mobile.webp) | [Open](screenshots/atlas/calibration-webkit-c-art-desktop.webp) | [Open](screenshots/atlas/calibration-webkit-c-art-mobile.webp) |
 | Frozen public speaking criterion | [Open](screenshots/atlas/calibration-chromium-k-public50-desktop.webp) | [Open](screenshots/atlas/calibration-chromium-k-public50-mobile.webp) | [Open](screenshots/atlas/calibration-webkit-k-public50-desktop.webp) | [Open](screenshots/atlas/calibration-webkit-k-public50-mobile.webp) |
+
+## Maths Rush: proportions
+Original exact fraction, recipe scaling, unit-rate and percentage-change questions, with worked correction and local results. Actual browser sessions each included an intentionally incorrect response.
+
+| View | Chromium desktop | Chromium mobile | WebKit desktop | WebKit mobile |
+|---|---|---|---|---|
+| Question | [Open](screenshots/games/proportions-chromium-desktop-question.webp) | [Open](screenshots/games/proportions-chromium-mobile-question.webp) | [Open](screenshots/games/proportions-webkit-desktop-question.webp) | [Open](screenshots/games/proportions-webkit-mobile-question.webp) |
+| Correction | [Open](screenshots/games/proportions-chromium-desktop-correction.webp) | [Open](screenshots/games/proportions-chromium-mobile-correction.webp) | [Open](screenshots/games/proportions-webkit-desktop-correction.webp) | [Open](screenshots/games/proportions-webkit-mobile-correction.webp) |
+| Result | [Open](screenshots/games/proportions-chromium-desktop-result.webp) | [Open](screenshots/games/proportions-chromium-mobile-result.webp) | [Open](screenshots/games/proportions-webkit-desktop-result.webp) | [Open](screenshots/games/proportions-webkit-mobile-result.webp) |

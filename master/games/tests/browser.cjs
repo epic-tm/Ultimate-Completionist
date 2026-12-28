@@ -69,7 +69,7 @@ const listen=()=>new Promise(r=>server.listen(0,'127.0.0.1',r));
   passes.push('World '+variant+' 10-question perfect run')
  }
  for(const [variant] of D.GAMES[2].variants){
-  await quiz(p,'maths',variant,{capture:variant==='Algebra'?'desktop-maths':variant==='Calendar calculation'?'desktop-calendar':undefined,level:['Algebra','Calendar calculation'].includes(variant)?'challenge':'normal'});
+  await quiz(p,'maths',variant,{capture:variant==='Algebra'?'desktop-maths':variant==='Calendar calculation'?'desktop-calendar':variant==='Proportions'?'desktop-proportions':undefined,level:['Algebra','Calendar calculation','Proportions'].includes(variant)?'challenge':'normal'});
   passes.push('Maths '+variant+' completed with generated exact answers')
  }
  for(const [variant] of D.GAMES[5].variants){
@@ -147,6 +147,7 @@ const listen=()=>new Promise(r=>server.listen(0,'127.0.0.1',r));
  await quiz(m,'world','Flags',{mobile:true,capture:'mobile-world-flags-final'});
  assert.equal(await m.locator('#result-score').innerText(),'100%');passes.push('Mobile World Explorer complete ten-question game');
  await quiz(m,'world','Location markers',{mobile:true,capture:'mobile-world-markers'});passes.push('Mobile World Explorer small-state marker ten-question game');
+ await quiz(m,'maths','Proportions',{mobile:true,level:'challenge',capture:'mobile-proportions'});passes.push('Mobile Maths Rush proportional reasoning twelve-question challenge');
  await click(m,'Personal records');await checkLayout(m,'Mobile records');await screenshot(m,'mobile-records');await click(m,'‹ Server list');assert.equal(await m.locator('.server-row').count(),D.GAMES.length);
  passes.push('Mobile records history and return navigation');
  // Optional integration if the real Encyclopedia module is present.
