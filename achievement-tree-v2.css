@@ -315,3 +315,20 @@ button.uc-sector-title:focus-visible{outline:2px solid #ffe6a3;outline-offset:2p
 html.uc-master-review,html.uc-master-review body{background:#151515}
 html.uc-master-review #stage{background:#151515}
 html.uc-master-review .secretIcon{color:#45484a;text-shadow:1px 1px #e4e4e4;font-style:normal}
+
+/* Review-only legal typography comparison. Original layout and supplied frame
+   textures remain unchanged; ordinary production view uses its existing font. */
+@font-face{font-family:UCReviewHeading;src:url(master/shared/fonts/PixelifySans.ttf) format('truetype');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:UCReviewText;src:url(master/shared/fonts/VT323-Regular.ttf) format('truetype');font-style:normal;font-weight:400;font-display:swap}
+html.uc-master-review.licensed-assets body,html.uc-master-review.licensed-assets body *{font-family:UCReviewText,monospace!important}
+html.uc-master-review.licensed-assets .atlasHeader h1,html.uc-master-review.licensed-assets #domainTitle,html.uc-master-review.licensed-assets #sidebarDomain,html.uc-master-review.licensed-assets .ucCardFace .nodeName,html.uc-master-review.licensed-assets #detail h2,html.uc-master-review.licensed-assets .uc-sector-title{font-family:UCReviewHeading,monospace!important}
+html.uc-master-review.licensed-assets #detail .detailSection p,html.uc-master-review.licensed-assets #detail small,html.uc-master-review.licensed-assets #detail .detailSection h3{font-size:21px;line-height:1.28}
+html.uc-master-review.licensed-assets #detail h2{font-size:25px}
+html.uc-master-review.licensed-assets #detail #difficulty,html.uc-master-review.licensed-assets .uc-benchmark{font-size:19px}
+html.uc-master-review.licensed-assets #domains button span,html.uc-master-review.licensed-assets #skillButtons button{font-size:19px}
+html.uc-master-review.licensed-assets #domainCount,html.uc-master-review.licensed-assets .atlasHeader #count{font-size:16px}
+html.uc-master-review.licensed-assets #detail button{font-size:19px}
+html.uc-master-review.licensed-assets .uc-overview-skill{font-size:18px}
+@media(max-width:600px){html.uc-master-review.licensed-assets #detail .detailSection p,html.uc-master-review.licensed-assets #detail small{font-size:20px}}
+
+html.uc-master-review.licensed-assets .ucCardFace .nodeDescription{font-size:21px;line-height:1.2}html.uc-master-review.licensed-assets .ucCardFace .nodeName{font-size:20px;line-height:1.18}html.uc-master-review.licensed-assets #viewToggle,html.uc-master-review.licensed-assets .viewMenu button{font-size:20px}

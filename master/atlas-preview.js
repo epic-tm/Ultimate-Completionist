@@ -16,6 +16,7 @@ if(localReview){
 
   const frame=document.getElementById('achievement-atlas');frame.hidden=false;const target=new URLSearchParams(location.search).get('achievement');
   const url=new URL('../achievements-v2.html?master-review=1',location.href);
+  if(new URLSearchParams(location.search).get('assets')==='licensed'){url.searchParams.set('assets','licensed');document.querySelector('header span').textContent='Licensed type preview · local only'}
   if(/^(physical|mental|intellectual|creative|technical|practical|communication|convergence)\/[a-z0-9-]{1,80}$/.test(target||''))url.searchParams.set('achievement',target);
   frame.src=url.href;
 }else document.getElementById('blocked').hidden=false;
