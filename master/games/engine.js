@@ -1,9 +1,13 @@
 import {GAMES,MODES,WORLD,SUBDIVISIONS,GEOGRAPHY,KNOWLEDGE,PASSAGES,PRECISION_PASSAGES,FACES} from './game-data.js';
 import {ELEMENTS,MORSE,WEEKDAYS} from './extra-data.js';
+import {capitalAlternatives} from './capital-recall.js';
+export {capitalAnswer,normalizeCapitalAnswer} from './capital-recall.js';
 export const RECORD_KEY='uc.master.games.v1';
 export const SCORE_SCHEMA=1;
 export const WORLD_DATASET_VERSION='world-195-v2';
 export const LEGACY_WORLD_DATASET_VERSION='world-87-v1';
+export const WORLD_CAPITAL_RECALL_VERSION='world-195-capital-recall-v1';
+export const worldEdition=variant=>variant==='Capital recall'?WORLD_CAPITAL_RECALL_VERSION:WORLD_DATASET_VERSION;
 export const WUP_CAPITAL_SOURCE='https://population.un.org/wup/downloads/?tab=Cities';
 export const FLAG_ROSTER_SOURCE='https://www.un.org/en/model-united-nations/un-glance';
 export function variantSlug(label){return String(label).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
@@ -16,7 +20,7 @@ export const choose=(rng,a)=>a[randint(rng,0,a.length-1)];
 export function shuffle(rng,a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=randint(rng,0,i);[b[i],b[j]]=[b[j],b[i]]}return b}
 export function choices(rng,correct,others,count=4){return shuffle(rng,[correct,...shuffle(rng,[...new Set(others)].filter(x=>x!==correct)).slice(0,count-1)])}
 export const randomSeed=()=>globalThis.crypto?.getRandomValues?Array.from(crypto.getRandomValues(new Uint32Array(2))).join('-'):`${Date.now()}-${Math.random()}`;
-export function makeRng({id,variant,level,mode,date}){return seeded(mode==='daily'?`uc-games-v1/${date||UTCday()}/${id}/${variant}/${level}${id==='world'?'/'+WORLD_DATASET_VERSION:''}`:randomSeed())}
+export function makeRng({id,variant,level,mode,date}){return seeded(mode==='daily'?`uc-games-v1/${date||UTCday()}/${id}/${variant}/${level}${id==='world'?'/'+worldEdition(variant):''}`:randomSeed())}
 export const countriesByCode=new Map(WORLD.map(r=>[r.code,r]));
 export const CARDS=Array.from('♠♥♦♣').flatMap((s,si)=>Array.from({length:13},(_,i)=>({label:`${['A','2','3','4','5','6','7','8','9','10','J','Q','K'][i]}${s}`,code:`${i+1}${'SHDC'[si]}`,red:si===1||si===2})));
 export const ARROWS=['↑','→','↓','←'];
@@ -61,6 +65,7 @@ export function worldQuestion(variant,rng,level='normal',excluded=new Set()){
  const capitalWhy=row.note||`${row.capital} is the capital of ${row.name}.`;
  const areaWhy=`${row.name} is in ${row.region}.`;
  if(variant==='Capitals')return{id:row.code,prompt:row.capitalQuestion||`What is the capital of ${row.name}?`,answer:row.capital,options:choices(rng,row.capital,others.map(x=>x.capital),n),why:capitalWhy,source:row.source||WUP_CAPITAL_SOURCE,relatedSource:row.relatedSource};
+ if(variant==='Capital recall')return{id:row.code,prompt:row.capitalQuestion||`What is the capital of ${row.name}?`,answer:row.capital,textAnswer:true,alternatives:capitalAlternatives(row),why:capitalWhy,source:row.source||WUP_CAPITAL_SOURCE,relatedSource:row.relatedSource};
  let prompt,visual,source,why=areaWhy+' '+capitalWhy,relatedSource=row.relatedSource;
  if(variant==='Flags'){
   prompt='Which of these entries uses this flag?';visual={type:'flag',code:row.code};source=FLAG_ROSTER_SOURCE;
@@ -184,7 +189,7 @@ export function typingScore(target,entered,seconds){
  return{correct,total,accuracy:total?Math.round(correct/total*1000)/10:0,wpm:seconds>0?Math.round((correct/5)/(seconds/60)*10)/10:0,complete:b.length===a.length,seconds};
 }
 export function median(values){if(!values.length)return null;const a=[...values].sort((a,b)=>a-b),i=Math.floor(a.length/2);return a.length%2?a[i]:(a[i-1]+a[i])/2}
-export function recordKey(result){const edition=result.id==='world'?(result.contentVersion||(result.schema?LEGACY_WORLD_DATASET_VERSION:WORLD_DATASET_VERSION)):'';return [result.id,result.variant,result.level,result.mode,edition].join('|')}
+export function recordKey(result){const edition=result.id==='world'?(result.contentVersion||(result.schema?LEGACY_WORLD_DATASET_VERSION:worldEdition(result.variant))):'';return [result.id,result.variant,result.level,result.mode,edition].join('|')}
 export function loadRecords(storage){
  try{
  const raw=JSON.parse(storage.getItem(RECORD_KEY)||'[]');

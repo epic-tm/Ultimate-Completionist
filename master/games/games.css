@@ -194,3 +194,34 @@ input::placeholder,textarea::placeholder{color:#a6a6a6;opacity:1}
 .marker-map svg text{text-shadow:none}
 .ear-history{display:grid;gap:4px;margin-top:8px}.ear-history p{margin:0;padding:8px;background:#1f1f1f;border:2px solid #111;box-shadow:inset 1px 1px #555;color:#ddd}.ear-history strong{color:var(--uc-gold)}
 @media(max-width:720px){.browser-footer #private-duel-entry{grid-column:1/-1}}
+
+/* Typed retrieval uses a full-width answer slot, not a row of guesses. */
+.capital-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:18px auto 10px;width:min(100%,580px);min-width:0}
+.capital-label{font-size:21px;color:#ddd}
+.capital-form input{width:100%;min-width:0;font-size:26px;padding:9px 12px;min-height:48px}
+.capital-hint{margin:0;color:var(--uc-muted);font-size:19px;line-height:1.15;overflow-wrap:anywhere}
+.capital-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.capital-actions button{width:100%;min-width:0;white-space:normal;line-height:1.15;padding-inline:8px}
+.capital-feedback{overflow-wrap:anywhere}
+.capital-response{font-size:20px;color:var(--uc-muted);line-height:1.15;margin:6px 0 10px;overflow-wrap:anywhere}
+.capital-explanation{font-size:22px;line-height:1.2;margin:6px 0}
+.capital-references{border-top:1px solid #444;margin-top:10px;padding-top:5px}
+.capital-references summary{min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;padding:10px 0;cursor:pointer;color:#cfddbd;font-size:21px;line-height:1.2}
+.capital-references summary::-webkit-details-marker{display:none}
+.capital-references summary::marker{content:''}
+.capital-references summary::before{content:'';flex:none;width:0;height:0;border-left:8px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.capital-references[open] summary::before{transform:rotate(90deg)}
+.capital-references a{margin:0;min-height:44px;display:inline-flex;align-items:center}
+.capital-alternates{display:block;color:var(--uc-muted);font-size:20px;line-height:1.2;margin:0 0 6px;overflow-wrap:anywhere}
+@media(max-width:720px){
+ .capital-form{margin:12px auto 6px;gap:6px}
+ .capital-form input{font-size:24px;padding:8px 10px}
+ .capital-hint{font-size:18px}
+ .capital-feedback{padding:10px;margin:10px 0}
+ .capital-feedback strong{font-size:23px;line-height:1.18}
+ .capital-explanation{font-size:21px;line-height:1.17}
+ .capital-response{font-size:19px;margin:5px 0 8px}
+ .capital-references{margin-top:7px}
+ .capital-actions{gap:6px}
+ .capital-actions button{font-size:21px}
+}
