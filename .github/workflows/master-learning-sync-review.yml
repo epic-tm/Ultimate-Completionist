@@ -7,7 +7,7 @@ on:
       - 'tests/master-learning-sync-*'
       - '.github/workflows/master-learning-sync-review.yml'
   push:
-    branches: ['review/master-learning-sync-2026-12-28']
+    branches: ['review/master-learning-sync-2026-12-28', 'review/master-learning-sync-compatibility-2026-12-28']
 permissions:
   contents: read
 jobs:

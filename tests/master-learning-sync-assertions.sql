@@ -30,7 +30,8 @@ DO $test$ DECLARE
  games jsonb:='[{"schema":1,"id":"world","variant":"Flags","mode":"practice","level":"normal","metric":"accuracy","value":92.4,"eligible":true,"date":"2026-12-27T23:00:00.000Z"}]';
  recall jsonb:='{"format":"uc-recall-backup-v1","model":"FSRS-6","settings":{"newLimit":20},"decks":[{"id":"deck:fixture","title":"Fixture private deck","description":"Private study","kind":"personal","archived":false}],"cards":[{"id":"card:fixture","deckId":"deck:fixture","front":"Fixture question","back":"Fixture answer","mediaFront":null,"mediaBack":null,"altFront":"","altBack":"","mask":null,"links":{"article":"knowledge.physics.motion","topic":"lc2028:physics:motion"},"tags":["physics"],"createdAt":"2026-12-27T10:00:00.000Z","archived":false,"schedule":{"state":2,"scheduleStatus":"review","cardId":"card:fixture","dueAt":"2026-12-28T10:00:00.000Z","lastReviewAt":"2026-12-27T10:00:00.000Z","stability":1,"difficulty":5,"reps":1,"lapses":0,"scheduledDays":1,"learningStep":0}}],"logs":[{"id":"review:fixture","cardId":"card:fixture","rating":3,"reviewTime":"2026-12-27T10:00:00.000Z","previousState":0,"previousReview":null,"dueAt":"2026-12-28T10:00:00.000Z"}]}';
  ear jsonb:='[{"variant":"intervals","level":"foundation","mode":"practice","date":"2026-12-27","count":10,"correct":8}]';
- result jsonb; x record; recall_null jsonb;
+ strategy jsonb:='[{"dataset":"strategy-v1","variant":"coordinates","level":"foundation","mode":"practice","date":"2026-12-27","count":10,"correct":8},{"dataset":"strategy-v1","variant":"square-colours","level":"challenge","mode":"daily","date":"2026-12-28","count":10,"correct":10},{"dataset":"strategy-v1","variant":"attack-map","level":"foundation","mode":"unlimited","date":"2026-12-28","count":2,"correct":1},{"dataset":"strategy-v1","variant":"mate-in-one","level":"foundation","mode":"practice","date":"2026-12-28","count":10,"correct":9},{"dataset":"strategy-v1","variant":"mate-in-two","level":"challenge","mode":"daily","date":"2026-12-28","count":10,"correct":4}]';
+ result jsonb; x record; recall_null jsonb; current_games jsonb; envelope jsonb;
 BEGIN
  result:=public.uc_learning_state_read('knowledge');
  IF result->>'status'<>'empty' OR result->>'revision'<>'0' OR result->'payload'<>'null'::jsonb THEN RAISE EXCEPTION 'Initial empty snapshot invalid';END IF;
@@ -62,6 +63,23 @@ BEGIN
  END LOOP;
  result:=public.uc_learning_state_write('minigames',1,1,jsonb_build_object('records',games,'earHistory',ear),'10000000-0000-0000-0000-000000000020');
  IF result->>'revision'<>'2' OR public.uc_learning_state_read('minigames')->'payload'->'earHistory'<>ear THEN RAISE EXCEPTION 'Ear Lab optional history round-trip failed';END IF;
+ -- Exact real historical absence, explicitly labelled 87/195 editions and
+ -- new-only Location markers / typed Capital recall, plus Proportions.
+ current_games:=games||jsonb_build_array(
+  games->0||'{"variant":"Capitals","contentVersion":"world-87-v1"}'::jsonb,
+  games->0||'{"variant":"Capitals","contentVersion":"world-195-v2"}'::jsonb,
+  games->0||'{"variant":"Location markers","contentVersion":"world-195-v2"}'::jsonb,
+  games->0||'{"variant":"Capital recall","contentVersion":"world-195-capital-recall-v1","value":83.3}'::jsonb,
+  games->0||'{"id":"maths","variant":"Proportions","value":91.7}'::jsonb);
+ envelope:=jsonb_build_object('records',current_games,'earHistory',ear,'strategyHistory',strategy);
+ result:=public.uc_learning_state_write('minigames',2,1,envelope,'10000000-0000-0000-0000-000000000024');
+ IF result->>'status'<>'ok' OR result->>'revision'<>'3' OR public.uc_learning_state_read('minigames')->'payload'<>envelope THEN RAISE EXCEPTION 'Current versioned minigame envelope failed exact round trip';END IF;
+ result:=public.uc_learning_state_write('minigames',2,1,envelope,'10000000-0000-0000-0000-000000000024');
+ IF result->>'replayed'<>'true' OR result->>'revision'<>'3' THEN RAISE EXCEPTION 'Current versioned minigame exact replay failed';END IF;
+ result:=public.uc_learning_state_write('minigames',3,1,games,'10000000-0000-0000-0000-000000000024');
+ IF result->>'code'<>'mutation_reuse' OR result->>'revision'<>'3' THEN RAISE EXCEPTION 'Minigame mutation reuse allowed';END IF;
+ result:=public.uc_learning_state_write('minigames',2,1,games,'10000000-0000-0000-0000-000000000025');
+ IF result->>'code'<>'stale_revision' OR result->>'revision'<>'3' OR public.uc_learning_state_read('minigames')->'payload'<>envelope THEN RAISE EXCEPTION 'Old minigame array stale write changed current payload';END IF;
  -- Current text-only Recall cards emit occlusionGroup:null; legacy cards omit it.
  recall_null:=jsonb_set(recall,'{cards,0,occlusionGroup}','null'::jsonb);
  result:=public.uc_learning_state_write('recall',1,1,recall_null,'10000000-0000-0000-0000-000000000021');
@@ -81,13 +99,41 @@ BEGIN
   ('paths',1,1,'{"geography":[-1,6]}'),('paths',1,1,'{"constructor":[1]}'),('paths',1,1,'{"geography":[0,0]}'),
   ('academics',1,1,jsonb_set(academics,'{topics,lc2028:physics:motion,attempts,0,score}','99')),
   ('academics',1,1,jsonb_set(academics,'{topics,lc2028:physics:motion,attempts,0,assisted}','"false"')),
-  ('minigames',2,1,jsonb_set(games,'{0,value}','100.1')),
-  ('minigames',2,1,jsonb_set(games,'{0,date}','"2026-02-31T10:00:00.000Z"')),
-  ('minigames',2,1,jsonb_set(games,'{0,mode}','"ranked"')),
-  ('minigames',2,1,jsonb_set(games,'{0,achievement}','"physical/p-run5"')),
-  ('minigames',2,1,jsonb_build_object('records',games,'earHistory',jsonb_set(ear,'{0,correct}','11'))),
-  ('minigames',2,1,jsonb_build_object('records',games,'earHistory',jsonb_set(ear,'{0,date}','"2026-02-31"'))),
-  ('minigames',2,1,jsonb_build_object('records',games,'earHistory',jsonb_set(ear,'{0,mode}','"ranked"'))),
+  ('minigames',3,1,jsonb_set(games,'{0,value}','100.1')),
+  ('minigames',3,1,jsonb_set(games,'{0,date}','"2026-02-31T10:00:00.000Z"')),
+  ('minigames',3,1,jsonb_set(games,'{0,mode}','"ranked"')),
+  ('minigames',3,1,jsonb_set(games,'{0,achievement}','"physical/p-run5"')),
+  ('minigames',3,1,jsonb_build_object('records',games,'earHistory',jsonb_set(ear,'{0,correct}','11'))),
+  ('minigames',3,1,jsonb_build_object('records',games,'earHistory',jsonb_set(ear,'{0,date}','"2026-02-31"'))),
+  ('minigames',3,1,jsonb_build_object('records',games,'earHistory',jsonb_set(ear,'{0,mode}','"ranked"'))),
+  ('minigames',3,1,jsonb_set(envelope,'{records,4,answer}','"raw private answer"')),
+  ('minigames',3,1,jsonb_set(envelope,'{records,4,contentVersion}','"world-195-v2"')),
+  ('minigames',3,1,jsonb_set(envelope,'{records,4,contentVersion}','"world-87-v1"')),
+  ('minigames',3,1,envelope#-'{records,4,contentVersion}'),
+  ('minigames',3,1,jsonb_set(envelope,'{records,4,contentVersion}','null')),
+  ('minigames',3,1,jsonb_set(envelope,'{records,4,contentVersion}','123')),
+  ('minigames',3,1,jsonb_set(envelope,'{records,4,contentVersion}','{}')),
+  ('minigames',3,1,jsonb_set(envelope,'{records,3,contentVersion}','"world-87-v1"')),
+  ('minigames',3,1,envelope#-'{records,3,contentVersion}'),
+  ('minigames',3,1,jsonb_set(envelope,'{records,2,contentVersion}','"world-195-capital-recall-v1"')),
+  ('minigames',3,1,jsonb_set(envelope,'{records,2,contentVersion}','"world-999-future"')),
+  ('minigames',3,1,jsonb_set(envelope,'{records,2,contentVersion}',to_jsonb(repeat('x',65)))),
+  ('minigames',3,1,jsonb_set(envelope,'{records,2,contentVersion}','"<script>"')),
+  ('minigames',3,1,jsonb_set(envelope,'{records,5,contentVersion}','"world-195-v2"')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory,0,rawAnswer}','"private answer"')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory,0,moves}','["e2e4"]')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory,0,rank}','100')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory,0,dataset}','"strategy-v2"')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory,0,variant}','"unknown"')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory,0,count}','0')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory,0,correct}','11')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory,0,date}','"2026-02-31"')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory,0,mode}','"ranked"')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory,0,level}','"normal"')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory}','null')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory}','{}')),
+  ('minigames',3,1,jsonb_set(envelope,'{strategyHistory}',(SELECT jsonb_agg(strategy->0) FROM generate_series(1,101)))),
+  ('minigames',3,1,jsonb_set(envelope,'{unknownField}','true')),
   ('recall',2,1,jsonb_set(recall,'{cards,0,mediaFront}','"data:image/png;base64,abc"')),
   ('recall',2,1,jsonb_set(recall,'{cards,0,mediaBack}','"https://fixture.invalid/media"')),
   ('recall',2,1,jsonb_set(recall_null,'{cards,0,occlusionGroup}','{}')),
@@ -110,7 +156,14 @@ BEGIN
    RAISE EXCEPTION 'Invalid write allowed for namespace %',x.ns;
   EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
  END LOOP;
- IF public.uc_learning_state_read('knowledge')->'payload'<>updated OR public.uc_learning_state_read('recall')->'payload'<>recall_null OR public.uc_learning_state_read('recall')->>'revision'<>'2' THEN RAISE EXCEPTION 'Invalid writes changed accepted state';END IF;
+ IF public.uc_learning_state_read('knowledge')->'payload'<>updated OR public.uc_learning_state_read('recall')->'payload'<>recall_null OR public.uc_learning_state_read('recall')->>'revision'<>'2'
+  OR public.uc_learning_state_read('minigames')->'payload'<>envelope OR public.uc_learning_state_read('minigames')->>'revision'<>'3'
+ THEN RAISE EXCEPTION 'Invalid writes changed accepted state';END IF;
+ -- Old array and old envelope remain wire-compatible after a current write.
+ result:=public.uc_learning_state_write('minigames',3,1,games,'10000000-0000-0000-0000-000000000026');
+ IF result->>'status'<>'ok' OR result->>'revision'<>'4' OR public.uc_learning_state_read('minigames')->'payload'<>games THEN RAISE EXCEPTION 'Legacy minigame array no longer accepted';END IF;
+ result:=public.uc_learning_state_write('minigames',4,1,jsonb_build_object('records',games,'earHistory',ear),'10000000-0000-0000-0000-000000000027');
+ IF result->>'status'<>'ok' OR result->>'revision'<>'5' OR public.uc_learning_state_read('minigames')->'payload'<>jsonb_build_object('records',games,'earHistory',ear) THEN RAISE EXCEPTION 'Legacy Ear envelope no longer accepted';END IF;
  result:=public.uc_learning_state_write('recall',2,1,recall,'10000000-0000-0000-0000-000000000023');
  IF result->>'status'<>'ok' OR result->>'revision'<>'3' OR public.uc_learning_state_read('recall')->'payload'<>recall THEN RAISE EXCEPTION 'Legacy absent group no longer accepted after current null snapshot';END IF;
  BEGIN PERFORM public.uc_learning_state_read('achievements');RAISE EXCEPTION 'Invalid namespace read';EXCEPTION WHEN invalid_parameter_value THEN NULL;END;

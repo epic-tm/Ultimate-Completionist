@@ -15,6 +15,46 @@ const plain=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&(Object.getProt
 const exact=(v,keys)=>plain(v)&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
 const stampOK=v=>typeof v==='string'&&v.length<=80&&Number.isFinite(Date.parse(v));
 const bytes=v=>new TextEncoder().encode(v).length;
+// Fail closed before transport for the exact v1 minigame wire surface.
+// The injected content validator is still mandatory. The SQL validator repeats
+// these checks independently; this helper does not establish trusted scores.
+const baseVariants=Object.freeze({
+ world:['Flags','Capitals','Map','Location markers','Country clues','Subdivisions','Geographic knowledge','Capital recall'],
+ memory:['Digits','Playing cards','Visual patterns','Names & faces','Sequence recall'],
+ maths:['Arithmetic','Estimation','Algebra','Mixed','Calendar calculation','Proportions'],
+ reflex:['Reaction time','Accuracy','Visual tracking','Coordination'],
+ typing:['Speed','Accuracy','Endurance','Custom text'],
+ knowledge:['Mixed','Science','Humanities','Computing & mathematics','Language & arts','Periodic table','Morse code','Article recall']
+});
+const gameModes=['practice','daily','unlimited'];
+const gameKeys=['schema','id','variant','mode','level','metric','value','eligible','date'];
+const historyKeys=['variant','level','mode','date','count','correct'];
+const isoOK=v=>typeof v==='string'&&/^(19[7-9][0-9]|[2-9][0-9]{3})-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;
+const dayOK=v=>typeof v==='string'&&v.length===10&&isoOK(v+'T00:00:00.000Z');
+function validGameRecords(v){
+ return Array.isArray(v)&&v.length<=180&&v.every(r=>{
+  if(!plain(r)||typeof r.id!=='string'||typeof r.variant!=='string'||!Object.hasOwn(baseVariants,r.id)||!baseVariants[r.id].includes(r.variant))return false;
+  const versioned=Object.hasOwn(r,'contentVersion');
+  if(!exact(r,versioned?[...gameKeys,'contentVersion']:gameKeys)||r.schema!==1||!gameModes.includes(r.mode)||!['normal','challenge'].includes(r.level)
+   ||!['score','ms','wpm','accuracy'].includes(r.metric)||!Number.isFinite(r.value)||r.value<0||r.value>1e9||(r.metric==='accuracy'&&r.value>100)||typeof r.eligible!=='boolean'||!isoOK(r.date))return false;
+  if(r.id!=='world')return !versioned;
+  if(r.variant==='Capital recall')return r.contentVersion==='world-195-capital-recall-v1';
+  if(r.variant==='Location markers')return r.contentVersion==='world-195-v2';
+  return !versioned||['world-87-v1','world-195-v2'].includes(r.contentVersion);
+ });
+}
+function validTrainingHistory(v,strategy){
+ const variants=strategy?['coordinates','square-colours','attack-map','mate-in-one','mate-in-two']:['pitch-direction','intervals','triads','pulse-groups'];
+ return Array.isArray(v)&&v.length<=100&&v.every(r=>exact(r,strategy?[...historyKeys,'dataset']:historyKeys)&&(!strategy||r.dataset==='strategy-v1')
+  &&variants.includes(r.variant)&&gameModes.includes(r.mode)&&['foundation','challenge'].includes(r.level)&&dayOK(r.date)
+  &&Number.isInteger(r.count)&&r.count>=1&&r.count<=1000&&Number.isInteger(r.correct)&&r.correct>=0&&r.correct<=r.count);
+}
+function validMinigames(v){
+ if(Array.isArray(v))return validGameRecords(v);
+ return plain(v)&&Object.hasOwn(v,'records')&&Object.keys(v).every(k=>['records','earHistory','strategyHistory'].includes(k))
+  &&validGameRecords(v.records)&&(!Object.hasOwn(v,'earHistory')||validTrainingHistory(v.earHistory,false))
+  &&(!Object.hasOwn(v,'strategyHistory')||validTrainingHistory(v.strategyHistory,true));
+}
 const result=(status,extra={})=>({status,...extra});
 class Problem extends Error{constructor(code){super(code);this.code=code;}}
 const fail=code=>{throw new Problem(code)};
@@ -72,6 +112,7 @@ export function createPrivateLearningSync({releaseEnabled=false,storage,transpor
   nsCheck(ns);const v=safeJSON(payload,LEARNING_NAMESPACES[ns]);
   // Legacy text cards omit occlusionGroup; current text cards emit JSON null. No non-null group can cross this boundary, even with a permissive module validator.
   if(ns==='recall'&&Array.isArray(v.cards)&&v.cards.some(c=>c?.mediaFront!==null||c?.mediaBack!==null||c?.mask!==null||(Object.hasOwn(c,'occlusionGroup')&&c.occlusionGroup!==null)))fail('recall_media_local_only');
+  if(ns==='minigames'&&!validMinigames(v))fail('invalid_payload');
   let ok;try{ok=validators[ns](clone(v))}catch{fail('invalid_payload')}
   if(ok!==true)fail('invalid_payload');return v;
  }

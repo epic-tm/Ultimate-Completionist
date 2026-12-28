@@ -4,6 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {createPrivateLearningSync} from '../review/private-learning-client.mjs';
+import {makeIntegratedFixture} from './master-learning-sync-integrated-fixture.mjs';
 const {PGHOST,PGDATABASE,UC_DISPOSABLE_LEARNING_FIXTURE}=process.env;
 if(PGHOST!=='127.0.0.1'||PGDATABASE!=='uc_review_fixture'||UC_DISPOSABLE_LEARNING_FIXTURE!=='1')throw Error('Refusing non-disposable learning-state database');
 const pg=(await import(process.env.UC_PG_PACKAGE||'pg')).default;
@@ -15,6 +16,7 @@ const recallFixture=JSON.parse(await read('tests/master-learning-sync-recall-v1.
 // The separately reviewed Recall module may be injected into this disposable test, never a production transport.
 let recallValidator=v=>v?.format==='uc-recall-backup-v1'&&v.model==='FSRS-6'&&Array.isArray(v.cards)&&Array.isArray(v.logs)&&Array.isArray(v.decks);
 if(process.env.UC_RECALL_MODULE_ROOT){const moduleRoot=path.resolve(process.env.UC_RECALL_MODULE_ROOT),core=await import(pathToFileURL(path.join(moduleRoot,'core.mjs')).href),vendor=(await import(pathToFileURL(path.join(moduleRoot,'vendor/ts-fsrs-6.0.1.js')).href)).default,scheduler=await core.makeScheduler(vendor);recallValidator=v=>{core.validateState(v,scheduler);return true};assert.ok(recallValidator(recallFixture));console.log('PASS actual Recall FSRS-6 module validator injected into fixture adapter');}
+const integrated=process.env.UC_INTEGRATED_ROOT?await makeIntegratedFixture(process.env.UC_INTEGRATED_ROOT):null;
 assert.ok(candidate.trimEnd().endsWith('ROLLBACK;'));
 const options={statement_timeout:20000};const main=new Client(options),c1=new Client(options),c2=new Client(options),c3=new Client(options);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -68,7 +70,7 @@ try{
  let nextNonce=0;
  const refNonce=()=>('30000000-0000-0000-0000-'+String(++nextNonce).padStart(12,'0'));
  const payload=id=>({bookmarks:[id],milestones:{},last:id});
- const ref=(client,actor)=>{
+ const ref=(client,actor,extraValidators={})=>{
   const raw=new Map();let loseResponse=false;
   async function rpc(req,kind){
    assert.equal(req.ownerId,actor);if(req.signal.aborted)throw Error('aborted fixture');
@@ -82,7 +84,7 @@ try{
    if(kind==='write'&&loseResponse){loseResponse=false;throw Error('fixture simulated post-commit transport failure')}
    return r.rows[0].response;
   }
-  const adapter=createPrivateLearningSync({releaseEnabled:true,nonce:refNonce,validators:{knowledge:v=>Array.isArray(v?.bookmarks)&&v.milestones!==null&&typeof v.last==='string',recall:recallValidator},
+  const adapter=createPrivateLearningSync({releaseEnabled:true,nonce:refNonce,validators:{knowledge:v=>Array.isArray(v?.bookmarks)&&v.milestones!==null&&typeof v.last==='string',recall:recallValidator,...extraValidators},
    storage:{get:k=>raw.get(k)??null,cas:(k,expected,next)=>{if((raw.get(k)??null)!==expected)return false;raw.set(k,next);return true}},
    transport:{identity:async()=>({uid:actor,confirmed:true}),read:req=>rpc(req,'read'),write:req=>rpc(req,'write')}});
   return {adapter,lose:()=>{loseResponse=true}};
@@ -106,6 +108,39 @@ try{
  assert.equal((await x.setLocal('recall',recallFixture)).status,'ok');left.lose();const recallTimeout=await x.push('recall',{confirmUpload:true});assert.equal(recallTimeout.status,'transport_error');const recallReplay=await x.push('recall',{confirmUpload:true});assert.equal(recallReplay.replayed,true);assert.equal(recallReplay.baseRevision,2);assert.equal(recallReplay.mutationId,recallTimeout.pending.mutationId);assert.deepEqual(recallReplay.local,recallFixture);
  const readCurrent=await y.pull('recall');assert.equal(readCurrent.baseRevision,2);assert.deepEqual(readCurrent.local,recallFixture);const forbidden=JSON.parse(JSON.stringify(recallFixture));forbidden.cards[0].occlusionGroup={id:'occlusion:test',count:2,index:1,mode:'all',context:[{x:1,y:1,w:10,h:10}]};assert.equal((await x.setLocal('recall',forbidden)).status,'recall_media_local_only');assert.deepEqual((await x.inspect('recall')).local,recallFixture);
  assert.equal((await z.pull('recall')).status,'empty');const dbRecall=(await main.query("SELECT revision,payload FROM uc_learning.states WHERE member_id=$1 AND namespace='recall'",[id1])).rows[0];assert.equal(Number(dbRecall.revision),2);assert.deepEqual(dbRecall.payload,recallFixture);console.log('PASS Recall legacy/explicit-null snapshots through adapter and actual RPC, exact retry, group rejected, owner isolation, IDs/schedules/logs preserved');
+ if(integrated){
+  // Optional actual content/provider integration on the same disposable fixture.
+  // Never read a browser member state or production connection. Each snapshot
+  // is freshly generated from public content and synthetic practice summaries.
+  const fixtureActor='00000000-0000-0000-0000-000000000001';
+  const baselineOwner=(await main.query('SELECT member_id,namespace,revision,payload FROM uc_learning.states WHERE member_id<>$1 ORDER BY member_id,namespace',[fixtureActor])).rows;
+  const fixtureDevice=ref(c3,fixtureActor,integrated.validators),actual=fixtureDevice.adapter;
+  assert.equal((await actual.enable({ownerId:fixtureActor,consent:true})).status,'enabled');
+  for(const [namespace,payload] of Object.entries(integrated.snapshots)){
+   const before=await actual.pull(namespace);assert.ok(['ok','empty'].includes(before.status),namespace+': '+before.status);
+   const expected=before.baseRevision;assert.equal((await actual.setLocal(namespace,payload)).status,'ok',namespace);
+   // Exact post-commit loss and retry for a versioned minigame snapshot.
+   if(namespace==='minigames'){
+    fixtureDevice.lose();const timeout=await actual.push(namespace,{confirmUpload:true});
+    assert.equal(timeout.status,'transport_error');assert.ok(timeout.pending.mutationId);
+    const replay=await actual.push(namespace,{confirmUpload:true});
+    assert.equal(replay.status,'ok');assert.equal(replay.replayed,true);assert.equal(replay.mutationId,timeout.pending.mutationId);assert.equal(replay.baseRevision,expected+1);
+   }else assert.equal((await actual.push(namespace,{confirmUpload:true})).baseRevision,expected+1,namespace);
+   const persisted=(await main.query('SELECT revision,payload FROM uc_learning.states WHERE member_id=$1 AND namespace=$2',[fixtureActor,namespace])).rows[0];
+   assert.equal(Number(persisted.revision),expected+1);assert.deepEqual(persisted.payload,payload);
+   assert.deepEqual((await actual.pull(namespace)).local,payload);
+   console.log('PASS actual integrated synthetic namespace',namespace,Buffer.byteLength(JSON.stringify(payload))+' bytes');
+  }
+  const textBefore=await actual.inspect('recall');
+  assert.equal((await actual.setLocal('recall',integrated.defaultRecall)).status,'recall_media_local_only');
+  assert.deepEqual((await actual.inspect('recall')).local,textBefore.local);
+  await begin(c3,fixtureActor);
+  try{await assert.rejects(write(c3,'recall',textBefore.baseRevision,integrated.defaultRecall,444),e=>e.code==='22023');}finally{await c3.query('ROLLBACK');}
+  const textStill=(await main.query("SELECT revision,payload FROM uc_learning.states WHERE member_id=$1 AND namespace='recall'",[fixtureActor])).rows[0];
+  assert.equal(Number(textStill.revision),textBefore.baseRevision);assert.deepEqual(textStill.payload,textBefore.local);
+  assert.deepEqual((await main.query('SELECT member_id,namespace,revision,payload FROM uc_learning.states WHERE member_id<>$1 ORDER BY member_id,namespace',[fixtureActor])).rows,baselineOwner);
+  console.log('PASS full actual integrated content IDs, text-only scheduler snapshot, default media refused at both boundaries, exact minigames replay and account isolation:',JSON.stringify(integrated.stats));
+ }
  await step('no historical mutation from actual parallel writes',await read('tests/master-learning-sync-preservation.sql'));
  console.log('PASS: native PostgreSQL two-session first-insert and update races, independent-account writes, and all owner/RLS/payload/security/rollback checks');
 }finally{await Promise.allSettled([c1.end(),c2.end(),c3.end(),main.end()]);}

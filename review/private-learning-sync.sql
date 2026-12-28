@@ -133,7 +133,7 @@ BEGIN
  IF jsonb_typeof(v) IS DISTINCT FROM 'array' THEN RETURN false;END IF;
  IF jsonb_array_length(v)>180 THEN RETURN false;END IF;
  FOR item IN SELECT value FROM jsonb_array_elements(v) LOOP
-  IF NOT uc_learning.keys_exact(item,ARRAY['schema','id','variant','mode','level','metric','value','eligible','date'],ARRAY['schema','id','variant','mode','level','metric','value','eligible','date'])
+  IF NOT uc_learning.keys_exact(item,ARRAY['schema','id','variant','mode','level','metric','value','eligible','date','contentVersion'],ARRAY['schema','id','variant','mode','level','metric','value','eligible','date'])
    OR item->'schema'<>'1'::jsonb OR NOT uc_learning.is_string(item->'id',1,20)
    OR NOT uc_learning.is_string(item->'variant',1,64)
    OR NOT uc_learning.is_string(item->'mode',1,20) OR item->>'mode' NOT IN('practice','daily','unlimited')
@@ -144,13 +144,27 @@ BEGIN
    OR NOT uc_learning.is_bool(item->'eligible') OR NOT uc_learning.is_iso(item->'date')
   THEN RETURN false;END IF;
   IF NOT (CASE item->>'id'
-   WHEN 'world' THEN item->>'variant' IN('Flags','Capitals','Map','Country clues','Subdivisions','Geographic knowledge')
+   WHEN 'world' THEN item->>'variant' IN('Flags','Capitals','Map','Location markers','Country clues','Subdivisions','Geographic knowledge','Capital recall')
    WHEN 'memory' THEN item->>'variant' IN('Digits','Playing cards','Visual patterns','Names & faces','Sequence recall')
-   WHEN 'maths' THEN item->>'variant' IN('Arithmetic','Estimation','Algebra','Mixed','Calendar calculation')
+   WHEN 'maths' THEN item->>'variant' IN('Arithmetic','Estimation','Algebra','Mixed','Calendar calculation','Proportions')
    WHEN 'reflex' THEN item->>'variant' IN('Reaction time','Accuracy','Visual tracking','Coordination')
    WHEN 'typing' THEN item->>'variant' IN('Speed','Accuracy','Endurance','Custom text')
    WHEN 'knowledge' THEN item->>'variant' IN('Mixed','Science','Humanities','Computing & mathematics','Language & arts','Periodic table','Morse code','Article recall')
    ELSE false END) THEN RETURN false;END IF;
+  -- Before 195-entry expansion, World Explorer omitted the edition or used
+  -- an explicit 87-entry label. Preserve those historical rows exactly, but
+  -- do not reinterpret a new-only mode as an old edition. Other games never
+  -- emit contentVersion. Unknown editions remain local until a reviewed schema
+  -- update; no label, raw answer, free text or arbitrary extension is copied.
+  IF item->>'id'='world' THEN
+   IF item->>'variant'='Capital recall' THEN
+    IF item->>'contentVersion' IS DISTINCT FROM 'world-195-capital-recall-v1' THEN RETURN false;END IF;
+   ELSIF item->>'variant'='Location markers' THEN
+    IF item->>'contentVersion' IS DISTINCT FROM 'world-195-v2' THEN RETURN false;END IF;
+   ELSIF item?'contentVersion' AND (NOT uc_learning.is_string(item->'contentVersion',1,64)
+       OR item->>'contentVersion' NOT IN('world-87-v1','world-195-v2')) THEN RETURN false;
+   END IF;
+  ELSIF item?'contentVersion' THEN RETURN false;END IF;
  END LOOP;
  RETURN true;
 END $$;
@@ -175,12 +189,36 @@ BEGIN
  END LOOP;
  RETURN true;
 END $$;
+-- Strategy Arena likewise owns its local score history, with an explicit
+-- dataset and independent UTC day. Only the recorded summary is admitted:
+-- no chess moves, puzzle positions, raw answers, ranking or proof fields.
+CREATE FUNCTION uc_learning.valid_strategy_history(v jsonb) RETURNS boolean
+LANGUAGE plpgsql IMMUTABLE SET search_path='' AS $$
+DECLARE item jsonb;
+BEGIN
+ IF jsonb_typeof(v) IS DISTINCT FROM 'array' THEN RETURN false;END IF;
+ IF jsonb_array_length(v)>100 THEN RETURN false;END IF;
+ FOR item IN SELECT value FROM jsonb_array_elements(v) LOOP
+  IF NOT uc_learning.keys_exact(item,ARRAY['dataset','variant','level','mode','date','count','correct'],ARRAY['dataset','variant','level','mode','date','count','correct'])
+    OR NOT uc_learning.is_string(item->'dataset',1,32) OR item->>'dataset'<>'strategy-v1'
+    OR NOT uc_learning.is_string(item->'variant',1,32) OR item->>'variant' NOT IN('coordinates','square-colours','attack-map','mate-in-one','mate-in-two')
+    OR NOT uc_learning.is_string(item->'level',1,20) OR item->>'level' NOT IN('foundation','challenge')
+    OR NOT uc_learning.is_string(item->'mode',1,20) OR item->>'mode' NOT IN('practice','daily','unlimited')
+    OR NOT uc_learning.is_string(item->'date',10,10) OR NOT uc_learning.is_iso(to_jsonb((item->>'date')||'T00:00:00.000Z'))
+    OR NOT uc_learning.is_int(item->'count',1,1000) OR NOT uc_learning.is_int(item->'correct',0,1000)
+  THEN RETURN false;END IF;
+  IF (item->>'correct')::numeric>(item->>'count')::numeric THEN RETURN false;END IF;
+ END LOOP;
+ RETURN true;
+END $$;
 CREATE FUNCTION uc_learning.valid_minigames(v jsonb) RETURNS boolean
 LANGUAGE plpgsql IMMUTABLE SET search_path='' AS $$
 BEGIN
  IF jsonb_typeof(v)='array' THEN RETURN uc_learning.valid_game_records(v);END IF;
- IF NOT uc_learning.keys_exact(v,ARRAY['records','earHistory'],ARRAY['records']) THEN RETURN false;END IF;
- RETURN uc_learning.valid_game_records(v->'records') AND (NOT(v?'earHistory') OR uc_learning.valid_ear_history(v->'earHistory'));
+ IF NOT uc_learning.keys_exact(v,ARRAY['records','earHistory','strategyHistory'],ARRAY['records']) THEN RETURN false;END IF;
+ RETURN uc_learning.valid_game_records(v->'records')
+  AND (NOT(v?'earHistory') OR uc_learning.valid_ear_history(v->'earHistory'))
+  AND (NOT(v?'strategyHistory') OR uc_learning.valid_strategy_history(v->'strategyHistory'));
 END $$;
 
 CREATE FUNCTION uc_learning.valid_schedule(v jsonb,card_id text) RETURNS boolean

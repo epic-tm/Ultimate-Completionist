@@ -240,3 +240,39 @@ test('Recall legacy absent and current null groups round-trip; all non-null grou
  t.onRead(r=>({...r,revision:3,payload:{cards:[{...current.cards[0],occlusionGroup:{}}]}}));assert.equal((await x.pull('recall')).status,'invalid_remote_payload');assert.equal(s.data.get(LEARNING_STORAGE_PREFIX+a+':recall'),before);assert.equal(t.calls.filter(c=>c.kind==='write').length,count);
  t.onRead(null);assert.equal((await x.setLocal('recall',legacy)).status,'ok');assert.equal((await push(x,'recall')).baseRevision,3);assert.deepEqual(t.records.get(a+':recall').payload,legacy);
 });
+
+test('versioned minigames and separate Strategy history round-trip exactly; forged or unknown fields fail before transport',async()=>{
+ const t=mock(),s=store(),x=build(s,t);await enable(x);
+ const base={schema:1,id:'world',variant:'Capitals',mode:'daily',level:'normal',metric:'accuracy',value:100,eligible:true,date:'2026-12-28T01:00:00.000Z'};
+ const legacy=[base],ear=[{variant:'intervals',level:'foundation',mode:'practice',date:'2026-12-27',count:10,correct:8}];
+ const historical={...base,contentVersion:'world-87-v1'},current={...base,contentVersion:'world-195-v2'},markers={...current,variant:'Location markers'},typed={...base,variant:'Capital recall',contentVersion:'world-195-capital-recall-v1',value:83.3};
+ const proportions={...base,id:'maths',variant:'Proportions',value:91.7};
+ const strategy=['coordinates','square-colours','attack-map','mate-in-one','mate-in-two'].map(variant=>({...ear[0],dataset:'strategy-v1',variant}));
+ const envelope={records:[...legacy,historical,current,markers,typed,proportions],earHistory:ear,strategyHistory:strategy};
+ await x.setLocal('minigames',legacy);assert.equal((await x.pull('minigames')).status,'ready');assert.equal((await push(x,'minigames')).baseRevision,1);assert.deepEqual(t.records.get(a+':minigames').payload,legacy);
+ const oldEnvelope={records:legacy,earHistory:ear};assert.equal((await x.setLocal('minigames',oldEnvelope)).status,'ok');assert.equal((await push(x,'minigames')).baseRevision,2);assert.deepEqual(t.records.get(a+':minigames').payload,oldEnvelope);
+ assert.equal((await x.setLocal('minigames',envelope)).status,'ok');assert.equal((await push(x,'minigames')).baseRevision,3);assert.deepEqual(t.records.get(a+':minigames').payload,envelope);
+ const raw=s.data.get(LEARNING_STORAGE_PREFIX+a+':minigames'),writes=t.calls.filter(c=>c.kind==='write').length;
+ const mutate=(v,k,value)=>({...v,[k]:value});
+ for(const row of [
+  {...typed,answer:'private response'},{...typed,contentVersion:'world-195-v2'},{...typed,contentVersion:null},
+  {...base,id:['world']},{...base,variant:['Capitals']},{...base,variant:'Capital recall'},{...base,variant:'Location markers'},
+  {...typed,contentVersion:123},{...typed,contentVersion:'world-999-future'},{...markers,contentVersion:'world-87-v1'},
+  {...historical,contentVersion:'world-195-capital-recall-v1'},{...proportions,contentVersion:'world-195-v2'},
+  {...base,date:'2026-02-31T01:00:00.000Z'},{...base,value:100.1},{...base,mode:'ranked'}]){
+  assert.equal((await x.setLocal('minigames',{records:[row]})).status,'invalid_payload');
+ }
+ for(const row of [
+  {...strategy[0],rawAnswer:'private'},{...strategy[0],moves:['e2e4']},{...strategy[0],rank:10},{...strategy[0],dataset:'strategy-v2'},
+  {...strategy[0],date:'2026-02-31'},{...strategy[0],correct:11},{...strategy[0],count:0},
+  {...strategy[0],mode:'ranked'},{...strategy[0],level:'normal'},{...strategy[0],variant:'unknown'}]){
+  assert.equal((await x.setLocal('minigames',mutate(envelope,'strategyHistory',[row]))).status,'invalid_payload');
+ }
+ assert.equal((await x.setLocal('minigames',mutate(envelope,'strategyHistory',null))).status,'invalid_payload');
+ assert.equal((await x.setLocal('minigames',mutate(envelope,'strategyHistory',Array(101).fill(strategy[0])))).status,'invalid_payload');
+ assert.equal((await x.setLocal('minigames',mutate(envelope,'rawAnswers',[]))).status,'invalid_payload');
+ assert.equal(s.data.get(LEARNING_STORAGE_PREFIX+a+':minigames'),raw);
+ assert.equal(t.calls.filter(c=>c.kind==='write').length,writes);
+ t.onRead(r=>({...r,revision:4,payload:{records:[{...typed,answer:'private'}]}}));
+ assert.equal((await x.pull('minigames')).status,'invalid_remote_payload');assert.equal(s.data.get(LEARNING_STORAGE_PREFIX+a+':minigames'),raw);
+});
