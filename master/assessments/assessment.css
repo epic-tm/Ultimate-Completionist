@@ -148,3 +148,11 @@ input,textarea,select{min-height:44px;background:#111;border:2px solid #555;padd
  .in-practice .question-box{min-height:145px}
  .in-practice .question-box:has(.large-number){min-height:145px}
 }
+
+/* Original neutral case facts stay legible on narrow screens. */
+.case-context{padding:.65rem .8rem;margin:0 0 .65rem;background:#202020;border-left:3px solid #898989;line-height:1.28;overflow-wrap:anywhere}.case-context p{margin:.35rem 0 0;font:inherit}.case-context summary{cursor:pointer;color:#e5ca73;min-height:44px;display:list-item;padding:.35rem 0}.case-context{font:16px/1.5 system-ui,sans-serif}.case-context p{font:inherit}
+
+.protocol-search{display:grid;gap:3px;margin:0 0 6px}.protocol-search label{font-size:19px;color:#ddd}.protocol-search input{font-size:19px;width:100%}.protocol-search p{font-size:16px;color:#c5c5c5;min-height:20px}
+@media(max-width:850px){.protocol-search{display:none}}
+
+.morse-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:560px}.morse-keypad button{font-size:22px;min-height:44px;background:#393939}.morse-keypad button:hover{background:#565656}

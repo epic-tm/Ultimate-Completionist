@@ -1,3 +1,5 @@
+import {EXTENDED_PROTOCOLS,EXTENDED_PROTOCOL_VERSION,EXTENDED_GENERATOR_VERSION} from './extended-protocols.js';
+export {EXTENDED_PROTOCOL_VERSION,EXTENDED_GENERATOR_VERSION};
 /*
  * Public draft assessment protocols, not approval of any criterion or a secret
  * assessment bank. Separate from production catalogue, claims and saves.
@@ -161,7 +163,8 @@ export const PROTOCOLS=Object.freeze([
  cube('p-cube30','Speedcuber',30),
  cube('p-cube20','The Twenty-Second Barrier',20),
  cube('p-cube10','Beyond the Turn',10),
- cube('p-cube-oh','One Hand, One World',45,true)
+ cube('p-cube-oh','One Hand, One World',45,true),
+ ...EXTENDED_PROTOCOLS.map(p=>define(p.id,p.domain,p.title,{...p,version:EXTENDED_PROTOCOL_VERSION,generatorVersion:EXTENDED_GENERATOR_VERSION}))
 ]);
 const lookup=new Map(PROTOCOLS.map(p=>[p.id,p]));
 export function getProtocol(id){const parts=String(id||'').split('/');if(parts.length>2)return null;const p=lookup.get(parts.at(-1));return p&&(parts.length!==2||parts[0]===p.domain)?p:null}
