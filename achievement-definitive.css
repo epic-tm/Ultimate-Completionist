@@ -87,3 +87,15 @@ dialog#detail[open]{display:flex;flex-direction:column;overflow:hidden;padding:1
 @media(max-width:999px){dialog#detail[open]{height:min(78dvh,710px);max-height:82dvh}#detail .detailHeading #milestoneTitle{font-size:21px}}
 @media(max-height:500px) and (orientation:landscape){dialog#detail[open]{height:86dvh;max-height:92dvh}#detail .detailHeading{padding-bottom:4px}#detail .detailHeading #milestoneTitle{font-size:20px}}
 #nodes .defRootLabel,#nodes .defFinalLabel{font-family:UC-Pixel,monospace!important}
+/* Final WebKit screenshot loop: platform native select painted white on white;
+   replace only native appearance, retaining semantic select and keyboard input. */
+#skillJump{
+ appearance:none!important;-webkit-appearance:none!important;
+ border-radius:0!important;border:2px solid #1b1b1b!important;
+ color:#f4f4f4!important;background:#434343 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1L11 1L6 7Z' fill='%23f4f4f4'/%3E%3C/svg%3E") no-repeat right 11px center!important;
+ background-size:12px 8px!important;padding-right:34px!important;box-shadow:inset 2px 2px #686868;
+}
+#skillJump option{background:#434343;color:#f4f4f4}
+#skillJump:focus-visible{outline:2px solid #ffd977;outline-offset:1px}
+.defWire.outline{stroke-width:var(--wire-outline,7)}
+.defWire.white{stroke-width:var(--wire-white,3)}

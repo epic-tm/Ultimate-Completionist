@@ -33,7 +33,7 @@ function hierarchy(items,d,parents){
 function nodeHeight(n,compact,measured){if(compact||n.virtual)return 52;return Math.max(80,measured?.get(n.id)||80)}
 function geometry(items,d,compact,measured,parents){
  const {root,index,selected}=hierarchy(items,d,parents);
- const w=compact?52:336, gap=compact?14:22, step=w+(compact?24:48);
+ const w=compact?52:336, gap=compact?8:22, step=w+(compact?24:48);
  // Contour packing merges each ordered subtree as close to its predecessor as
  // their actual node rectangles permit. This saves empty leaf-only lanes.
  function pack(node){

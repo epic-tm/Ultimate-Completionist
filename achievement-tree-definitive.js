@@ -92,7 +92,7 @@ function bounds(){
  view.y=graph.height*view.scale<=h-54?(h-54-graph.height*view.scale)/2:clamp(view.y,64-graph.height*view.scale,h-64);
 }
 function apply(){
- scheduled=0;world.style.transform='translate3d('+view.x+'px,'+view.y+'px,0) scale('+view.scale+')';world.style.setProperty('--sector-label-scale',String(Math.max(1,.52/view.scale)));
+ scheduled=0;world.style.transform='translate3d('+view.x+'px,'+view.y+'px,0) scale('+view.scale+')';world.style.setProperty('--sector-label-scale',String(Math.max(1,.52/view.scale)));world.style.setProperty('--wire-outline',String(Math.max(7,1.35/view.scale)));world.style.setProperty('--wire-white',String(Math.max(3,.6/view.scale)));
  $('#zoom').textContent=Math.round(view.scale*100)+'%';positionTooltip();
  $('#minus').disabled=view.scale<=minimumZoom()+.001;$('#plus').disabled=view.scale>=MAX-.001;
 }
