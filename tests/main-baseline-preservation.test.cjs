@@ -11,7 +11,7 @@ const original={
  'achievement-progress.js':'2c1d73159679f51454a8a235fabf4039f8b4bf68a85e93538ef1641051475bd4',
  'achievement-release-policy.js':'6a3c4dec6f2d1e6c5173ba3e9631ff3aa972df51ba9a020ebd9e4516b29bd5a9',
  'achievement-tree-v2.js':'9cbc3ef3232ae5a71290baad0c8863eee89d62018e562d60deccd5b346070e9d',
- 'index.html':'225ca790c82d1e6c60373bdd5b2b3374dcc26267a2601b7c97eec3917da6223a',
+
  'achievements-v2.html':'bf0535a7eceea8ef460389cb58240517b8d21355cee82cdce2dcd2daabd3aee3',
  'profile.js':'6f493a6479518b18e6c97a84b3e6d8be6d95013f4bb00e1128ff7bb37f3a7520',
  'profile.css':'794d74d3526f3a72a4a3883ecba5a6d3223fdcfe4daf97c5f15bdf8d94141573',
@@ -52,6 +52,13 @@ function preservedBytes(file){
  for(const [next,old] of edits){assert.equal(source.split(next).length,2,'Exact reviewed art substitution only: '+file);source=source.replace(next,old)}
  return Buffer.from(source,'utf8');
 }
+// Dashboard markup may change; verify the rest of the approved typography
+// entrypoint byte-for-byte, including sign-in, profile, routes and asset bindings.
+const idx=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const start=idx.indexOf('<main id="quests"'),end=idx.indexOf('</main>',start)+'</main>'.length;
+assert.ok(start>=0&&end>start,'Dashboard entrypoint exists');
+const outside=idx.slice(0,start)+'<!-- reviewed Dashboard markup -->'+idx.slice(end);
+assert.equal(sha(outside.replaceAll('layout-20261229','typography-20261229').replace('portal.js?v=dashboard-layout1','portal.js?v=guest-access1')),'4d5b3c1cf045fcfb687c8b1dc7865f3745a483dc6748194ad3bb72557927ab2a','Non-Dashboard entrypoint preserved');
 for(const [file,expected] of Object.entries(original))assert.equal(sha(preservedBytes(file)),expected,file+' changed beyond art-binding allowance');
 for(const [file,expected] of Object.entries({'index.html':'46373d7b14e81104944743198f612eeddf50059c81e06a1807012c5d298aaa1b','achievements-v2.html':'d1741e6a4d7d7236e74a65433f872b1fe4113bc06f71617304be617b2fe78bea'})){
  const font=fs.readFileSync(path.join(root,file),'utf8').match(/@font-face\s*\{[^}]+\}/g);

@@ -435,3 +435,105 @@
 @media (min-resolution:2.9dppx) and (max-resolution:3.1dppx){
  #quests{--dash-task-detail-tracking:.333333px}
 }
+
+/* Approved Dashboard layout; inherits the native Epic font and V3 row rhythm. */
+#quests .dash-mobile-head,#quests .dash-mobile-tabs{display:none}
+#quests .dash-banner{min-height:112px;margin:0 0 7px;padding:12px 18px}
+#quests .dash-banner h1{margin-bottom:4px}
+#quests .dash-greeting p{margin-bottom:4px}
+#quests .dash-clock{padding:7px 10px}
+#quests .dash-metrics{gap:7px;margin-bottom:8px}
+#quests .dash-metric{min-height:52px;padding:6px 10px;gap:2px}
+#quests .dash-metric>span{line-height:20px}
+#quests .dash-metric strong{line-height:24px}
+#quests .dash-next{border:2px solid #111;box-shadow:inset 2px 2px #686868,inset -2px -2px #161616,0 2px #000;background:#303030;padding:10px 12px}
+#quests .dash-next-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #555;padding-bottom:5px;margin-bottom:7px}
+#quests .dash-next-heading h2{color:#eee;font:var(--dash-heading-size)/var(--dash-heading-line) Epic,monospace;text-align:left;text-shadow:1px 1px #111;margin:0}
+#quests #dNextContext{color:#b4b4b4;font:var(--dash-date-size)/var(--dash-date-line) Epic,monospace;text-shadow:none}
+#quests .dash-next-main{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+#quests .dash-next-copy{min-width:0}
+#quests #dNextTitle{display:block;color:#fff;font:var(--dash-task-title-size)/var(--dash-task-title-line) Epic,monospace;text-shadow:1px 1px #151515;overflow-wrap:anywhere}
+#quests #dNextDetail{color:#b4b4b4;font:var(--dash-task-detail-size)/var(--dash-task-detail-line) Epic,monospace;letter-spacing:var(--dash-task-detail-tracking);margin:var(--dash-task-detail-gap) 0 0;text-shadow:none;overflow-wrap:anywhere}
+#quests #dNextAction,#quests .dash-mobile-head button,#quests .dash-mobile-tabs button{min-height:44px;width:auto;aspect-ratio:auto;font:var(--dash-control-size)/var(--dash-control-line) Epic,monospace;white-space:normal;color:#eee;text-shadow:2px 2px #252525;padding:5px 9px;border:4px solid transparent;border-image:url('assets/java-advancements/button.png') 3 fill stretch;box-shadow:none;background:transparent}
+#quests #dNextAction:hover,#quests #dNextAction:focus-visible,#quests .dash-mobile-head button:hover,#quests .dash-mobile-head button:focus-visible,#quests .dash-mobile-tabs button:hover,#quests .dash-mobile-tabs button:focus-visible,#quests .dash-mobile-tabs button[aria-pressed=true]{border-image-source:url('assets/java-advancements/button_highlighted.png');box-shadow:none;background:transparent}
+#quests .dash-mobile-tabs button[aria-pressed=true]{outline:2px solid #fff;outline-offset:-3px}
+#quests .dash-heat-scroll{min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#555 #191919}
+#quests .dash-heat-scroll #dHeat,#quests .dash-heat-scroll #dHeatMonths{min-width:540px;gap:2px}
+#quests .dash-heat-scroll #dHeatMonths{font-size:11px;height:16px}
+#quests .dash-heat-scroll:focus-visible{outline:2px solid #eee;outline-offset:1px}
+#quests .dash-heat-hint{display:block;color:#b4b4b4;font:var(--dash-task-detail-size)/var(--dash-task-detail-line) Epic,monospace;text-shadow:none;margin-top:6px}
+#quests .dash-heat-cell[data-date]{cursor:pointer}
+#quests .dash-heat-cell.is-inspected{outline:2px solid #fff;outline-offset:-1px}
+#quests .dash-heat-inspect{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px;margin-top:8px;color:#b4b4b4;font:var(--dash-task-detail-size)/var(--dash-task-detail-line) Epic,monospace;text-shadow:none}
+#quests .dash-heat-inspect input{min-height:44px;min-width:0;width:100%;max-width:180px;color-scheme:dark}
+#quests .dash-heat-inspect output{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+@media (max-width:650px){
+ #quests .dash-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);position:relative}
+ #quests .dash-mobile-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px;margin:0;background:#202020;border:2px solid #111;box-shadow:inset 1px 1px #444;padding:0 4px;min-width:0}
+ #quests .dash-mobile-head h1{font:20px/26px Epic,monospace;text-align:center;min-width:0;overflow-wrap:anywhere;color:#f5f5f5;text-shadow:1px 2px #111;margin:0}
+ #quests .dash-mobile-head button{min-height:44px;min-width:50px;padding:3px 6px;font-size:13.333333px;line-height:20px}
+ #quests .dash-mobile-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-width:0}
+ #quests .dash-mobile-tabs button{min-width:0;width:100%;font-size:16.666667px;line-height:24px}
+ #quests .dash-sidebar{display:none}
+ #quests .dash-shell.dash-menu-open .dash-sidebar{display:flex;position:absolute;z-index:10;inset:calc(44px + 8px) 4px auto;max-height:calc(100% - 60px);padding:10px;overflow:auto;gap:8px}
+ #quests .dash-menu-open .dash-brand{display:none}
+ #quests .dash-menu-open .dash-profile{width:100%;min-height:54px}
+ #quests .dash-menu-open .dash-xp{display:grid}
+ #quests .dash-menu-open .dash-directory{display:grid;grid-template-columns:1fr}
+ #quests .dash-menu-open .dash-directory button[data-route=dashboard]{display:flex}
+ #quests .dash-menu-open .dash-sidebar-bottom{display:grid;grid-template-columns:1fr 1fr}
+ #quests .dash-workspace{grid-column:1;grid-row:3;display:flex;flex-direction:column;gap:6px}
+ #quests .dash-banner{min-height:94px;padding:7px 10px;margin:0}
+ #quests .dash-banner h1{margin-bottom:2px}
+ #quests .dash-clock{padding:4px 6px}
+ #quests .dash-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0}
+ #quests .dash-metric{min-height:43px;padding:4px 6px;gap:1px}
+ #quests .dash-metric>span{font-size:10px;line-height:14px}
+ #quests .dash-metric strong{font-size:16.666667px;line-height:21px}
+ #quests .dash-next{padding:7px 8px;width:100%;margin:0}
+ #quests .dash-next-heading{padding-bottom:3px;margin-bottom:5px}
+ #quests .dash-next-main{gap:5px}
+ #quests .dash-next-main button{min-width:58px;padding:3px 6px}
+ #quests .dash-columns,#quests .dash-routine{display:contents}
+ #quests .dash-shell[data-dashboard-view=today] .dash-banner{order:0;flex-shrink:0}
+ #quests .dash-shell[data-dashboard-view=today] .dash-next{order:1;flex-shrink:0}
+ #quests .dash-shell[data-dashboard-view=today] .dash-metrics{order:2;flex-shrink:0}
+ #quests .dash-shell[data-dashboard-view=today] .dash-schedule{order:3;flex-shrink:0}
+ #quests .dash-shell[data-dashboard-view=today] .dash-planning,#quests .dash-shell[data-dashboard-view=today] .dash-activity,#quests .dash-shell[data-dashboard-view=today] .dash-heat{display:none}
+ #quests .dash-shell[data-dashboard-view=plan] .dash-banner,#quests .dash-shell[data-dashboard-view=plan] .dash-metrics,#quests .dash-shell[data-dashboard-view=plan] .dash-routine{display:none}
+ #quests .dash-shell[data-dashboard-view=plan] .dash-planning{display:flex;gap:6px}
+ #quests .dash-shell[data-dashboard-view=activity] .dash-banner,#quests .dash-shell[data-dashboard-view=activity] .dash-metrics,#quests .dash-shell[data-dashboard-view=activity] .dash-next,#quests .dash-shell[data-dashboard-view=activity] .dash-schedule,#quests .dash-shell[data-dashboard-view=activity] .dash-planning{display:none}
+ #quests .dash-shell[data-dashboard-view=activity] .dash-activity,#quests .dash-shell[data-dashboard-view=activity] .dash-heat{display:block}
+}
+@media(max-height:500px) and (orientation:landscape) and (min-width:651px){
+ #quests .dash-shell{grid-template-rows:auto minmax(0,1fr)}
+ #quests .dash-sidebar{grid-column:1;grid-row:1/3}
+ #quests .dash-mobile-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;grid-column:2;grid-row:1;min-width:0}
+ #quests .dash-mobile-tabs button{min-width:0;width:100%;font-size:16.666667px;line-height:24px}
+ #quests .dash-workspace{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:6px}
+ #quests .dash-banner{min-height:75px;padding:5px 10px;margin:0}
+ #quests .dash-metric{min-height:43px;padding:4px 6px}
+ #quests .dash-next{padding:7px 8px}
+ #quests .dash-columns,#quests .dash-routine{display:contents}
+ #quests .dash-shell[data-dashboard-view=today] .dash-banner{order:0;flex-shrink:0}
+ #quests .dash-shell[data-dashboard-view=today] .dash-next{order:1;flex-shrink:0}
+ #quests .dash-shell[data-dashboard-view=today] .dash-metrics{order:2;flex-shrink:0}
+ #quests .dash-shell[data-dashboard-view=today] .dash-schedule{order:3;flex-shrink:0}
+ #quests .dash-shell[data-dashboard-view=today] .dash-planning,#quests .dash-shell[data-dashboard-view=today] .dash-activity,#quests .dash-shell[data-dashboard-view=today] .dash-heat{display:none}
+ #quests .dash-shell[data-dashboard-view=plan] .dash-banner,#quests .dash-shell[data-dashboard-view=plan] .dash-metrics,#quests .dash-shell[data-dashboard-view=plan] .dash-routine{display:none}
+ #quests .dash-shell[data-dashboard-view=activity] .dash-banner,#quests .dash-shell[data-dashboard-view=activity] .dash-metrics,#quests .dash-shell[data-dashboard-view=activity] .dash-next,#quests .dash-shell[data-dashboard-view=activity] .dash-schedule,#quests .dash-shell[data-dashboard-view=activity] .dash-planning{display:none}
+}
+/* Compact mobile banner, as in the approved native preview; the routine footer
+   already names the active time zone so the hero needn't repeat it. */
+@media(max-width:650px){
+ #quests .dash-mobile-tabs{gap:4px}
+ #quests .dash-banner{min-height:76px;padding:4px 7px}
+ #quests .dash-banner h1{font-size:16.666667px;line-height:24px}
+ #quests .dash-greeting p{font-size:13.333333px;line-height:20px;margin-bottom:3px}
+ #quests .dash-clock{padding:4px 5px;min-width:100px}
+ #quests .dash-clock strong{font-size:20px;line-height:25px}
+ #quests .dash-clock span{font-size:13.333333px;line-height:15px}
+ #quests .dash-clock small{display:none}
+ #quests .dash-next-heading h2{line-height:23px}
+ #quests #dNextAction{font-size:13.333333px;line-height:20px;min-width:72px}
+}

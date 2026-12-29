@@ -114,7 +114,7 @@
     if(!date)return;
     if(view!==date)phaseView='auto';view=date;render();
   }
-  window.dashboardChooseDate=date=>{if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>='2020-01-01'&&date<='2099-12-31')choose(date)};
+  window.dashboardChooseDate=date=>{if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>='2020-01-01'&&date<='2099-12-31'){choose(date);window.dashboardSetView?.('today')}};
   get('Calendar').onchange=e=>{if(e.target.validity.valid)choose(e.target.value)};
   get('Today').onclick=()=>choose(day);
   function render(){
@@ -145,7 +145,10 @@
     remind();
     renderList(schedule,false,live,current,completed);
     renderList(current.Dailies,true,live,current,completed);
-    window.dashboardRender?.(structuredClone(data),{day,view,current:structuredClone(current),key});
+    const groupForNext=phase==='streaks'?'Dailies':'Schedule';
+    const candidate=live&&ready?(phase==='streaks'?current.Dailies.find(n=>!done(n)):schedule.find(n=>n!=='Dailies'&&!done(n))):null;
+    const nextTask=candidate?{group:groupForNext,key:id(candidate),label:taskLabel(groupForNext,candidate),detail:taskHint(groupForNext,candidate),destination:destination(groupForNext,candidate)}:null;
+    window.dashboardRender?.(structuredClone(data),{day,view,current:structuredClone(current),key,phase,nextTask});
   }
   function renderList(items,isDaily,live,current,completed){
     const list=isDaily?get('DailyList'):get('List'), taskGroup=isDaily?'Dailies':'Schedule';
@@ -153,7 +156,7 @@
     if(!items.length){const empty=document.createElement('p');empty.className='dash-empty';empty.textContent=live?(isDaily?'No streaks scheduled. Edit to add your own.':'No tasks in this routine. Edit to add one, or choose All.'):'No quests recorded.';list.append(empty)}
     items.forEach((name,index)=>{
       const row=document.createElement('button');
-      row.type='button';row.className=isDaily?'task daily':'task';
+      row.type='button';row.className=isDaily?'task daily':'task';row.dataset.taskKey=id(name);
       const bundle=!isDaily&&name==='Dailies';
       row.setAttribute('role','checkbox');
       row.setAttribute('aria-checked',bundle?completed===current.Dailies.length:done(name));
@@ -242,7 +245,7 @@
     render();
     window.updateProfile?.();
   }
-  window.refreshQuests=()=>{view=day;phaseView='auto';document.getElementById('dWorkspace').scrollTop=0;refresh()};
+  window.refreshQuests=()=>{view=day;phaseView='auto';window.dashboardSetView?.('today');window.dashboardCloseMenu?.();document.getElementById('dWorkspace').scrollTop=0;refresh()};
   root.addEventListener('click',e=>{if(e.target.closest('button'))playClick()});
   function edit(){
     get('Heading').textContent=daily?'Manage streaks':'Manage routines';

@@ -107,7 +107,7 @@ nav a:active{
 @media(max-width:360px){nav{gap:7px;--unit:2px}nav button:before{left:7px}nav button:nth-last-child(-n+2){padding-left:15px}}
 @media(max-height:540px) and (orientation:landscape){nav{gap:5px}}
 </style>
-<link rel="stylesheet" href="quests.css?v=106"><script src="click.js"></script><link rel="stylesheet" href="profile.css?v=116"><link rel="stylesheet" href="study.css?v=099"><link rel="stylesheet" href="dashboard.css?v=typography-20261229"><link rel="stylesheet" href="social.css?v=guest-access1"><style>#menuScene nav>a::before,#menuScene nav>button::before,#menuScene nav>a>svg,#menuScene nav>button>svg,#menuScene nav>a>img,#menuScene nav>button>img{display:none!important}#menuScene nav>a,#menuScene nav>button{padding-inline:6px!important}</style><style>.ucHub{position:fixed;inset:0;visibility:hidden;opacity:0;background:#181818;display:grid;place-items:center;overflow:auto}.ucHub section{width:min(86vw,440px);display:grid;gap:12px;text-align:center}.ucHub button{min-height:44px;aspect-ratio:auto;background:#747474}.ucHub button:before{display:none}.ucHub button:disabled{background:#484848}.ucHub h1{font-size:28px}#menuScene nav>:nth-child(-n+4){grid-column:span 2}#menuScene nav>:nth-child(n+5){grid-column:span 1;min-height:36px}</style><style>
+<link rel="stylesheet" href="quests.css?v=106"><script src="click.js"></script><link rel="stylesheet" href="profile.css?v=116"><link rel="stylesheet" href="study.css?v=099"><link rel="stylesheet" href="dashboard.css?v=layout-20261229"><link rel="stylesheet" href="social.css?v=guest-access1"><style>#menuScene nav>a::before,#menuScene nav>button::before,#menuScene nav>a>svg,#menuScene nav>button>svg,#menuScene nav>a>img,#menuScene nav>button>img{display:none!important}#menuScene nav>a,#menuScene nav>button{padding-inline:6px!important}</style><style>.ucHub{position:fixed;inset:0;visibility:hidden;opacity:0;background:#181818;display:grid;place-items:center;overflow:auto}.ucHub section{width:min(86vw,440px);display:grid;gap:12px;text-align:center}.ucHub button{min-height:44px;aspect-ratio:auto;background:#747474}.ucHub button:before{display:none}.ucHub button:disabled{background:#484848}.ucHub h1{font-size:28px}#menuScene nav>:nth-child(-n+4){grid-column:span 2}#menuScene nav>:nth-child(n+5){grid-column:span 1;min-height:36px}</style><style>
 #cloud{position:fixed!important;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;background:#181818!important;color:#eee;padding:0!important;overflow:auto!important}
 #cloud .settingsHead{position:sticky;top:0;z-index:2;background:#181818;border-bottom:2px solid #444;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(20px,calc((100% - 680px)/2));}
 #cloud .settingsHead h2{margin:0;font-size:26px}#cloud .settingsHead button{width:auto;min-width:100px;margin:0}
@@ -163,8 +163,10 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
 })
 </script>
 <main id="quests" inert aria-hidden="true">
- <section class="dash-shell" aria-label="Dashboard">
-  <aside class="dash-sidebar" aria-label="Dashboard navigation">
+ <section class="dash-shell" aria-label="Dashboard" data-dashboard-view="today">
+  <header class="dash-mobile-head"><button id="dMobileBack" type="button" aria-label="Back to main menu">Back</button><h1>Dashboard</h1><button id="dMenuOpen" type="button" aria-expanded="false" aria-controls="dDirectoryPanel">Menu</button></header>
+  <div class="dash-mobile-tabs" role="group" aria-label="Dashboard sections"><button type="button" data-dashboard-section="today" aria-pressed="true">Today</button><button type="button" data-dashboard-section="plan" aria-pressed="false">Plan</button><button type="button" data-dashboard-section="activity" aria-pressed="false">Activity</button></div>
+  <aside class="dash-sidebar" id="dDirectoryPanel" aria-label="Dashboard navigation">
    <div class="dash-brand">Ultimate<br>Completionist</div>
    <button id="dProfile" class="dash-profile" type="button" data-route="profile">
     <img id="dAvatar" alt="" width="42" height="42">
@@ -189,14 +191,15 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
     <div class="dash-clock"><strong id="dClock">00:00</strong><span id="dDate"></span><small id="dTimezone">Local time</small></div>
    </header>
    <div class="dash-metrics" aria-label="Today's statistics">
-    <div class="dash-metric"><span>Daily completion</span><strong id="dComplete">0 / 0</strong><div class="dash-mini-bar"><i id="dCompleteFill"></i></div></div>
-    <div class="dash-metric"><span>Current streak</span><strong><span class="d-icon dash-flame" data-icon="flame"></span><span id="dStreak">0 days</span></strong></div>
+    <div class="dash-metric"><span>Today's checklist</span><strong id="dComplete">0 / 0</strong><div class="dash-mini-bar"><i id="dCompleteFill"></i></div></div>
+    <div class="dash-metric"><span>Dailies streak</span><strong><span class="d-icon dash-flame" data-icon="flame"></span><span id="dStreak">0 days</span></strong></div>
     <div class="dash-metric" id="dFoundationMetric" hidden><span>Foundation days remaining</span><strong id="dDays">365</strong></div>
    </div>
    <div class="dash-columns">
     <div class="dash-routine">
+     <div class="dash-panel dash-next" id="dNextPanel" role="region" aria-labelledby="dNextHeading"><div class="dash-next-heading"><h2 id="dNextHeading">Next quest</h2><span id="dNextContext"></span></div><div class="dash-next-main"><div class="dash-next-copy"><strong id="dNextTitle">Choose a routine</strong><p id="dNextDetail"></p></div><button id="dNextAction" type="button">Open</button></div></div>
      <div class="dash-panel dash-schedule">
-      <div class="dash-panel-head"><h2>Dailies</h2><button id="qWindows" type="button" aria-label="Configure routine times">Times</button><button id="qEdit" type="button" title="Manage schedule" aria-label="Manage schedule"><span class="d-icon" data-icon="edit"></span>Edit</button></div>
+      <div class="dash-panel-head"><h2>Daily routine</h2><button id="qWindows" type="button" aria-label="Configure routine times">Times</button><button id="qEdit" type="button" title="Manage schedule" aria-label="Manage schedule"><span class="d-icon" data-icon="edit"></span>Edit</button></div>
       <div class="dash-day-line"><label class="picker"><span id="qDate"></span><input type="date" id="qCalendar" aria-label="Choose date" min="2020-01-01" max="2099-12-31"></label><button id="qToday" type="button" hidden>Today</button><span id="qCount" aria-live="polite"></span></div>
       <div class="dash-phase-bar" role="group" aria-label="Routine view"><button type="button" data-phase="morning">Morning</button><button type="button" data-phase="daytime">Daytime</button><button type="button" data-phase="night">Night</button><button type="button" data-phase="all">All</button><button type="button" data-phase="streaks">Streaks</button></div>
       <div class="dash-phase-info"><span id="qPhaseStatus"></span><button type="button" id="qNow">Now</button></div>
@@ -209,15 +212,15 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
       </div>
       <div id="qNote" role="status"></div><div id="qWarning" role="status"></div>
      </div>
-     <div class="dash-panel dash-activity"><div class="dash-panel-head"><h2>Weekly activity</h2><span id="dWeekLabel"></span></div><div id="dWeekActivity" aria-label="Daily completion this week"></div></div>
-     <div class="dash-panel dash-heat"><div class="dash-panel-head"><h2>Activity · past year</h2><span id="dHeatSummary"></span></div><div id="dHeatMonths" aria-hidden="true"></div><div id="dHeat" role="img" aria-label="Daily completion during the past year"></div><div class="dash-heat-legend"><span>Less</span><i></i><i></i><i></i><i></i><i></i><span>More</span></div></div>
+     <div class="dash-panel dash-activity"><div class="dash-panel-head"><h2>Weekly check-ins</h2><span id="dWeekLabel"></span></div><div id="dWeekActivity" aria-label="Dailies streak check-ins this week"></div></div>
+     <div class="dash-panel dash-heat"><div class="dash-panel-head"><h2>Past year</h2><span id="dHeatSummary"></span></div><div class="dash-heat-scroll" id="dHeatScroll" tabindex="0" aria-label="Year of recurring check-ins, scroll horizontally to explore"><div id="dHeatMonths" aria-hidden="true"></div><div id="dHeat" role="img" aria-label="Dailies streak check-ins during the past year"></div></div><small class="dash-heat-hint">Recurring check-ins. Scroll to explore the year.</small><div class="dash-heat-inspect"><label for="dHeatDate">Inspect day</label><input id="dHeatDate" type="date"><output id="dHeatDay" aria-live="polite"></output></div><div class="dash-heat-legend"><span>Less</span><i></i><i></i><i></i><i></i><i></i><span>More</span></div></div>
     </div>
     <div class="dash-planning">
-     <div class="dash-panel"><div class="dash-panel-head"><h2>Top priorities</h2><span id="dPriorityCount">0 / 3</span></div><div id="dPriorities"></div><p id="dPriorityHint">Star a to-do to prioritise it.</p></div>
+     <div class="dash-panel"><div class="dash-panel-head"><h2>Top priorities</h2><span id="dPriorityCount">0 / 3</span></div><div id="dPriorities"></div><p id="dPriorityHint" role="status">Star a to-do to prioritise it.</p></div>
      <div class="dash-panel dash-calendar"><div class="dash-panel-head"><h2 id="dMonthLabel">December 2026</h2><button type="button" id="dPrevMonth" aria-label="Previous month">‹</button><button type="button" id="dNextMonth" aria-label="Next month">›</button></div><div id="dWeekdays" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div id="dCalendar" aria-label="Calendar"></div><div class="dash-calendar-foot"><span><i></i> Completed</span><button type="button" id="dGoToday">Today</button></div></div>
      <div class="dash-panel"><div class="dash-panel-head"><h2>To-do</h2><span id="dTodoCount"></span></div><div id="dTodoList"></div><form id="dTodoForm"><input id="dTodoInput" aria-label="New to-do" maxlength="120" placeholder="Add a task…" required autocomplete="off"><button type="submit" aria-label="Add task">+</button></form><div class="dash-todo-footer"><label for="dDue">Due (optional)</label><input id="dDue" type="date" aria-label="Optional due date"></div></div>
      <div class="dash-panel"><div class="dash-panel-head"><h2>Noticeboard</h2><small id="dNoteStatus"></small></div><textarea id="dNotice" aria-label="Personal reminders" maxlength="2000" rows="3" placeholder="Write a reminder…"></textarea></div>
-     <small id="dPlannerStatus" class="dash-local">To-do, priorities and noticeboard saved on this device.</small>
+     <small id="dPlannerStatus" class="dash-local">To-do, priorities and noticeboard saved on this device. Routine times also use device storage.</small>
     </div>
    </div>
   </div>
@@ -262,7 +265,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
 <label>Today’s result<input maxlength="60" placeholder="Optional result"></label>
 <button>Save</button><button type="button" id="cancelRecord">Cancel</button>
 </form></dialog></main>
-<script src="stats.js"></script><script src="dashboard-routines.js?v=1"></script><script src="quests.js?v=typography-20261229"></script><dialog id="social" aria-labelledby="socialName"><header><h2 id="socialName"></h2><button id="socialClose">Close</button></header><div id="socialContent"></div></dialog><div id="ucTip" hidden></div>
+<script src="stats.js"></script><script src="dashboard-routines.js?v=1"></script><script src="quests.js?v=layout-20261229"></script><dialog id="social" aria-labelledby="socialName"><header><h2 id="socialName"></h2><button id="socialClose">Close</button></header><div id="socialContent"></div></dialog><div id="ucTip" hidden></div>
 
 <main id="profile" inert aria-hidden="true">
 <section>
@@ -302,7 +305,7 @@ for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('cl
   </div>
  </section>
 </main>
-<script src="study.js?v=main-refinement1"></script><script src="social.js?v=release263"></script><script src="sync.js?v=release263"></script><script src="dashboard.js?v=typography-20261229"></script><script src="portal.js?v=guest-access1"></script>
+<script src="study.js?v=main-refinement1"></script><script src="social.js?v=release263"></script><script src="sync.js?v=release263"></script><script src="dashboard.js?v=layout-20261229"></script><script src="portal.js?v=dashboard-layout1"></script>
 <script>
 (() => {
   document.addEventListener('keydown',e=>{if(['Tab','Enter',' ','ArrowUp','ArrowDown'].includes(e.key))document.documentElement.classList.add('keyboard')},true);

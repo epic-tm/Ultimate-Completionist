@@ -77,7 +77,7 @@
       else if(next==='library'||next==='minigames')document.getElementById(next==='library'?'libraryBack':'gamesBack').focus({preventScroll:true});
       else if(next==="study")document.getElementById("sBack").focus({preventScroll:true});
       else if(next==="book")document.getElementById("bookBack").focus({preventScroll:true});
-      else if(next==="quests"){gateway.active(false);document.getElementById("qBack").focus({preventScroll:true})}
+      else if(next==="quests"){gateway.active(false);const mobileBack=document.getElementById("dMobileBack");(mobileBack?.offsetParent?mobileBack:document.getElementById("qBack")).focus({preventScroll:true})}
       else if(next==="profile")document.getElementById("pBack").focus({preventScroll:true});
       else (outgoing===study?studyLink:outgoing===profile?profileLink:outgoing===quests?questLink:link)?.focus({preventScroll:true});
     }finally{
