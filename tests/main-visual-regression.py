@@ -55,7 +55,10 @@ with TemporaryDirectory() as temp:
      p.mouse.move(1,1);p.wait_for_timeout(80)
      assert f.locator('.node[data-id]').count()==counts[domain],domain
      assert f.locator('html').evaluate("e=>e.scrollWidth<=e.clientWidth+1"),(device,domain,'body overflow')
-     assert f.locator('.atlasHeader h1').evaluate("e=>getComputedStyle(e).fontFamily.startsWith('J') && e.scrollWidth<=e.clientWidth+1 && e.scrollHeight<=e.clientHeight+1"),(device,domain,'font/heading clip')
+     assert f.locator('#domainTitle').evaluate("e=>{const r=e.getBoundingClientRect(),h=document.querySelector('#domainHeader').getBoundingClientRect();return getComputedStyle(e).fontFamily.startsWith('J')&&e.scrollWidth<=e.clientWidth+1&&e.scrollHeight<=e.clientHeight+1&&r.top>=h.top-1&&r.bottom<=h.bottom+1}"),(device,domain,'visible title font/clip')
+     assert f.locator('#panel').evaluate("e=>getComputedStyle(e).borderImageSource.includes('/assets/java-advancements/window-visible.png')"),(device,domain,'native silver window')
+     assert f.locator('#domains button[aria-selected=true]').evaluate("e=>getComputedStyle(e).backgroundImage.includes('_selected.png')&&Math.abs(e.getBoundingClientRect().bottom-document.querySelector('#panel').getBoundingClientRect().top)<=5"),(device,domain,'joined active native tab')
+     assert f.locator('.atlasFooter').evaluate("e=>{const f=e.getBoundingClientRect(),s=document.querySelector('#stage').getBoundingClientRect(),b=document.querySelector('#return').getBoundingClientRect();return e.scrollWidth<=e.clientWidth+1&&f.top>=s.bottom-1&&Math.abs(b.x+b.width/2-f.x-f.width/2)<=3&&getComputedStyle(document.querySelector('#start')).borderImageSource.includes('/assets/java-advancements/button.png')}"),(device,domain,'footer overflow/native widgets')
      assert f.locator('#stage').evaluate("e=>getComputedStyle(e).backgroundImage.includes('epic-stone.jpg')"),'exact stone'
      assert f.locator('#domains button').evaluate_all("bs=>bs.every(b=>b.offsetWidth>=44&&b.offsetHeight>=44)"),(device,domain,'undersized tab')
      sizes[domain]={'default_zoom':f.locator('#zoom').inner_text(),'nodes':counts[domain]}
@@ -63,6 +66,13 @@ with TemporaryDirectory() as temp:
      f.locator('#fit').click();p.mouse.move(1,1);p.wait_for_timeout(110)
      sizes[domain]['fit_zoom']=f.locator('#zoom').inner_text()
      p.screenshot(path=str(out/f'{device}-{domain}-fit.png'))
+    # Compact skill control works at every viewport, including the longest
+    # title at narrow size. The title occupies the silver band, not the stone.
+    f.locator('#tab-communication').click()
+    f.locator('#skillJump').select_option('Explanatory Communication')
+    assert f.locator('#domainTitle').inner_text()=='Explanatory Communication'
+    assert f.locator('#domainTitle').evaluate("e=>{const r=e.getBoundingClientRect(),h=document.querySelector('#domainHeader').getBoundingClientRect();return r.top>=h.top-1&&r.bottom<=h.bottom+1}"),(device,'long skill title')
+    p.screenshot(path=str(out/f'{device}-skill.png'))
     # Actual public search and detail, not a local fake achievement set.
     f.locator('#tab-physical').click()
     f.locator('#searchToggle').click()

@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict'),{chromium}=require('playwright'),{spawn}=require('node:child_process');
 const fs=require('node:fs'),catalogue=require('../catalogue-v2.json');const fixture='tests/harness.html';
+const nativeChrome=require('../assets/java-advancements/manifest.json');for(const asset of nativeChrome.files){const actual=require('node:crypto').createHash('sha256').update(fs.readFileSync('assets/java-advancements/'+asset.file)).digest('hex');assert.equal(actual,asset.sha256,'Native chrome asset '+asset.file)}
 fs.writeFileSync(fixture,`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;background:#020202}#portal{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#portal[hidden]{display:none}.gateway-fallback{background-image:radial-gradient(circle,#444 1px,transparent 2px);background-size:61px 83px}iframe{position:relative;width:100vw;height:100vh;border:0}</style><canvas id="portal" aria-hidden="true"></canvas><script src="../gateway.js"></script><script>
 const member=new URLSearchParams(location.search).has('member');window.UC={uid:member?'test-member':'test-founder',self:{role:member?'Member':'Founder',profile:{progress:{entries:{}}}}};window.returnToMenu=()=>{};window.updateProfile=()=>{};window.questStore={snapshot:()=>({records:{}}),today:()=> '2026-12-27'};
 localStorage.setItem('uc-audio','off');localStorage.setItem('uc-core-v1:physical',JSON.stringify({'push-forward':{value:25,date:'2026-12-01'}}));</script><script src="../achievement-release-policy.js"></script><iframe src="../achievements-v2.html"></iframe>`);
@@ -26,28 +27,29 @@ ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()`],{stdio:'ignore
   assert.equal(await g.locator('#action').isVisible(),false);assert.match(await g.locator('#trackingInfo').textContent(),/Sign in/);
   assert.equal(await guestPage.evaluate(()=>document.querySelector('#chart').contentWindow.eval("achievementProgress.set('physical',trees.physical[0],1)")),false);
   assert.equal(await guestPage.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('uc-core-v1:'))),false);
-  assert.deepEqual(guestRequests,[]);assert.deepEqual(guestErrors,[]);await guestPage.close();
+  await g.locator('#close').click();await g.locator('#return').click();await guestPage.locator('#menuScene[aria-hidden="false"]').waitFor({state:'visible'});assert.deepEqual(guestRequests,[]);assert.deepEqual(guestErrors,[]);await guestPage.close();
   const errors=[];const productionRequests=[];page.on('pageerror',e=>errors.push(String(e)));page.on('request',req=>{if(req.url().includes('supabase.co'))productionRequests.push(req.url())});
   await page.goto('http://127.0.0.1:8765/tests/harness.html');const f=page.frameLocator('iframe');
   await f.locator('#tab-physical').click();await f.locator('.node[data-id="p-run1"]').waitFor({state:'attached'});assert.equal(await f.locator('#legacyArchive').isVisible(),false);
-  assert.equal(await f.locator('footer').count(),0);
+  assert.equal(await f.locator('footer.atlasFooter').count(),1);assert.equal(await f.locator('#return').innerText(),'Done');assert.equal(await f.locator('#stage #controls').count(),0);assert.equal(await f.locator('#atlasSidebar').count(),0);assert.equal(await f.locator('#domains').getAttribute('aria-orientation'),'horizontal');
   assert.equal(await f.locator('#searchPanel').isVisible(),false);
   assert.equal(await f.locator('#sound').isVisible(),false);
   assert.equal(await f.locator('#tab-physical').getAttribute('aria-label'),'Physical');
   assert.equal(await f.locator('#tab-physical').getAttribute('aria-selected'),'true');
-  assert.ok(await f.locator('#domains button').evaluateAll(bs=>bs.every(b=>b.offsetWidth>=44&&b.offsetHeight>=44&&b.querySelector('img')?.offsetWidth===32)));
+  assert.ok(await f.locator('#domains button').evaluateAll(bs=>bs.every(b=>{const img=b.querySelector('img'),r=b.getBoundingClientRect(),q=img?.getBoundingClientRect();return b.offsetWidth>=44&&b.offsetHeight>=44&&img?.offsetWidth===32&&Math.abs(q.x+q.width/2-r.x-r.width/2)<=2})));
+  const chrome=await f.locator('body').evaluate(()=>{const box=s=>document.querySelector(s).getBoundingClientRect(),panel=box('#panel'),stage=box('#stage'),tab=box('#domains button[aria-selected=true]'),controls=box('#controls'),footer=box('.atlasFooter'),returnButton=box('#return');return {window:getComputedStyle(document.querySelector('#panel')).borderImageSource,tab:getComputedStyle(document.querySelector('#domains button[aria-selected=true]')).backgroundImage,done:getComputedStyle(document.querySelector('#return')).borderImageSource,zoom:getComputedStyle(document.querySelector('#start')).borderImageSource,tabJoins:Math.abs(tab.bottom-panel.top)<=5,controlsOutside:controls.top>=stage.bottom-1,doneCentered:Math.abs(returnButton.x+returnButton.width/2-footer.x-footer.width/2)<=3,noOverflow:document.documentElement.scrollWidth===document.documentElement.clientWidth}});
+  assert.ok(chrome.window.endsWith('/assets/java-advancements/window-visible.png\")'));assert.ok(chrome.tab.endsWith('/assets/java-advancements/tab_above_middle_selected.png\")'));assert.ok(chrome.done.endsWith('/assets/java-advancements/button.png\")'));assert.ok(chrome.zoom.endsWith('/assets/java-advancements/button.png\")'));assert.ok(chrome.tabJoins&&chrome.controlsOutside&&chrome.doneCentered&&chrome.noOverflow,JSON.stringify(chrome));
   assert.ok((await f.locator('#stage').evaluate(e=>getComputedStyle(e).backgroundImage)).endsWith('/assets/epic-stone.jpg")'));assert.equal(await f.locator('#stage').evaluate(e=>getComputedStyle(e).backgroundSize),'32px 32px');assert.equal(await f.locator('#stage').evaluate(e=>getComputedStyle(e).imageRendering),'pixelated');
   assert.equal(await f.locator('html').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
   assert.equal(await f.locator('html').evaluate(e=>getComputedStyle(e).colorScheme),'normal');
   assert.ok(await page.evaluate(()=>typeof gateway.active==='function'));
   await f.locator('#tab-physical').focus();await f.locator('#tab-physical').press('ArrowRight');assert.equal(await f.locator('#tab-mental').getAttribute('aria-selected'),'true');await f.locator('#tab-mental').press('ArrowLeft');assert.equal(await f.locator('#tab-physical').getAttribute('aria-selected'),'true');
-  await f.locator('#viewToggle').click();assert.equal(await f.locator('#sound').isVisible(),true);assert.equal(await f.locator('#skillJump').isVisible(),viewport.width<1000);await page.screenshot({path:'test-options-'+viewport.width+'.png'});await f.locator('#viewToggle').press('Escape');assert.equal(await f.locator('#sound').isVisible(),false);
+  await f.locator('#viewToggle').click();assert.equal(await f.locator('#sound').isVisible(),true);assert.equal(await f.locator('#skillJump').isVisible(),true);await page.screenshot({path:'test-options-'+viewport.width+'.png'});await f.locator('#viewToggle').press('Escape');assert.equal(await f.locator('#sound').isVisible(),false);
   await f.locator('#searchToggle').click();assert.equal(await f.locator('#findAchievement').isVisible(),true);await f.locator('#searchClose').click();assert.equal(await f.locator('#findAchievement').isVisible(),false);
-  assert.equal(await f.locator('#sidebarSkills').isVisible(),viewport.width>=1000);
+  assert.equal(await f.locator('#sidebarSkills').count(),0);assert.equal(await f.locator('#skillJump option').count(),catalogue.domains.find(d=>d.id==='physical').skills.length+1);
   assert.equal(await f.locator('#difficultyKey,.tierKey,.node[data-tier],.uc-edge.converge').count(),0);
   assert.equal(await f.locator('.uc-column').count(),0);
-  if(viewport.width>=1000)await f.locator('#skillButtons button[data-skill="Endurance"]').click();
-  else await f.locator('#skillJump').selectOption('Endurance');
+  await f.locator('#skillJump').selectOption('Endurance');
   assert.equal(await f.locator('#domainTitle').innerText(),'Endurance');
   assert.equal(await f.locator('#domainCount').innerText(),'0 / '+catalogue.achievements.filter(n=>n.domain==='physical'&&n.skill==='Endurance').length+' earned');
   assert.equal(await f.locator('.node[data-id]').count(),catalogue.achievements.filter(n=>n.domain==='physical'&&n.skill==='Endurance').length);
@@ -61,7 +63,7 @@ ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()`],{stdio:'ignore
   assert.ok(viewport.width>=1000?detail.x>viewport.width/2:detail.y+detail.height>=viewport.height-3);
   await page.screenshot({path:'test-branch-detail-'+viewport.width+'.png'});
   await f.locator('#close').click();
-  if(viewport.width>=1000)await f.locator('#skillButtons button[data-skill=""]').click();else await f.locator('#skillJump').selectOption('');
+  await f.locator('#skillJump').selectOption('');
 
 
   assert.equal(await f.locator('.node[data-id]').count(),catalogue.domains.find(d=>d.id==='physical').count);await f.locator('.node.compact[data-id="p-run1"] img').evaluate(img=>img.decode());const compactStyle=await f.locator('.node.compact[data-id="p-run1"]').evaluate(e=>{const img=e.querySelector('img'),r=img.getBoundingClientRect();return {width:e.offsetWidth,height:e.offsetHeight,iconW:img.naturalWidth,iconH:img.naturalHeight,renderW:img.offsetWidth,renderH:img.offsetHeight,rendering:getComputedStyle(img).imageRendering}});assert.deepEqual(compactStyle,{width:52,height:52,iconW:16,iconH:16,renderW:32,renderH:32,rendering:'pixelated'});await page.screenshot({path:'test-compact-'+viewport.width+'.png'});
