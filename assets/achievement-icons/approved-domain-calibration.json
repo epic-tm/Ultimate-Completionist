@@ -1,0 +1,12 @@
+{
+  "scope": "exact seven owner-approved primary domain artwork bytes; Overview/final separate pending review",
+  "entries": {
+    "root-physical": "a989bef0931f108798688f3e9c714fd5452a1ec7a9031901105c8d2428d5a4f5",
+    "root-mental": "c40e850180b033affc162fdcca8e6001bca525a9b39410692bfaeb9ad0f8d8ea",
+    "root-intellectual": "130e0794e08056dbeee849bf6ee40d4b4d9147e47ea18661b27243bd184286e8",
+    "root-creative": "14e8659bf12220a233aec8def326267856eaaf2ef3ed75b825728285f9b12e24",
+    "root-technical": "8f6a2bec753ad1b705d45fc85448c9dc65e16b4d2d1e3e66321b0da6d8b9ab4d",
+    "root-practical": "b4f69c82b17ae2204ce327e8d0e19603c451538f416f71b5088a20d96511a389",
+    "root-communication": "feb2980fa9f46be7cf511b56281911ea3d756aa24c29505c22c8def2723b0980"
+  }
+}

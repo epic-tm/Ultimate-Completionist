@@ -137,7 +137,7 @@
   root.addEventListener('click',e=>{
     const button=e.target.closest('button');if(!button||button.disabled)return;
     if(typeof playClick==='function')playClick();
-    if(button.id==='sBack'){openLibrary();return}
+    if(button.id==='sBack'){if(history.state?.fromDashboard)returnToMenu();else openLibrary();return}
     if(button.dataset.subject){selectSubject(button.dataset.subject);return}
     if(button.dataset.mode){selectMode(button.dataset.mode);return}
     if(button.dataset.retry){const [m,i]=button.dataset.retry.split(':');mode=m;cursor=Number(i);render();return}
