@@ -1,0 +1,3 @@
+header .galleryLink{color:white;display:inline-block;background:#494949;border:2px solid #d1d1d1;border-right-color:#171717;border-bottom-color:#171717;padding:4px 10px;text-decoration:none}
+header .galleryLink:hover,header .galleryLink:focus-visible{outline:2px solid #f6e8aa;background:#666}
+@media(max-width:600px){header .galleryLink{font-size:12px;padding:3px 8px;line-height:1.2}}

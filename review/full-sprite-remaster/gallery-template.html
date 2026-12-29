@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<title>Ultimate Completionist • Full-art draft contact gallery</title>
+<!--SHARED_FONT-->
+<link rel="stylesheet" href="gallery.css"></head>
+<body>
+<header class="galleryHeader">
+ <div><h1>FULL-ART DRAFT GALLERY</h1><p>541 definitions · 531 UNAPPROVED DRAFT items · 10 approved items · 7 approved domains</p></div>
+ <a class="mcButton" href="index.html">Open draft atlas</a>
+</header>
+<main>
+ <details class="notice" aria-label="Review status" open><summary>OWNER REVIEW ONLY · NOT RELEASE ART</summary><p>Compare the original gray/gold frames, native 16×16 pixels and enlarged nearest-neighbour artwork. Gold is a frame sample, not earned status. Hidden artwork, names and criteria remain concealed. Overview keeps its provisional icon.</p><p id="snapshot"></p></details>
+ <section class="rootSection" aria-label="Approved primary domain artwork"><h2>Seven approved primary domain icons</h2><div id="roots"></div></section>
+ <section class="filterPanel" aria-label="Find artwork">
+  <label for="query">Find by achievement name, ID, domain or skill</label><input id="query" type="search" placeholder="Search catalogue">
+  <div class="selects"><label>Domain<select id="domain"><option value="">All domains</option></select></label><label>Skill<select id="skill"><option value="">All skills</option></select></label><label>Artwork status<select id="status"><option value="">All artwork</option><option value="approved">Approved items</option><option value="draft">Unapproved draft</option><option value="hidden">Hidden (concealed)</option></select></label><label>Per page<select id="pageSize"><option value="36">36</option><option value="60" selected>60</option><option value="120">120</option><option value="541">All 541</option></select></label></div>
+ </section>
+ <div class="pager" aria-label="Gallery pages"><button class="mcButton" id="prev" type="button">Previous</button><span id="results" role="status" aria-live="polite"></span><button class="mcButton" id="next" type="button">Next</button></div>
+ <div id="cards" role="list" aria-label="Achievement sprite contact gallery"></div>
+ <div class="pager bottomPager" aria-label="Gallery pages"><button class="mcButton" id="prevBottom" type="button">Previous</button><span id="bottomResults"></span><button class="mcButton" id="nextBottom" type="button">Next</button></div>
+</main>
+<script src="draft-assets/gallery-data.js"></script><script src="gallery.js"></script>
+</body></html>

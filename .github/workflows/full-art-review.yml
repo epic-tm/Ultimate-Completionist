@@ -1,0 +1,59 @@
+name: Full-art isolated draft review
+on:
+  push:
+    branches:
+      - review/full-sprite-remaster-2026-12-29
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pillow==11.3.0
+      - name: Native sprite integrity and isolated scope
+        run: |
+          python tools/audit-full-art-review.py
+          node tests/full-art-review-contract.test.cjs
+          node tests/sprite-pack.test.cjs
+          node tests/main-baseline-preservation.test.cjs
+          node tests/catalogue-preview-contract.test.cjs
+          node tests/catalogue-balance-layout.test.cjs
+  review-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            playwright: "1.51.0"
+          - engine: webkit
+            playwright: "1.62.0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright==${{ matrix.playwright }}
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Actual read-only full draft atlas and safe contact gallery
+        run: python tests/full-art-review-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-full-art-review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-art-review-${{ matrix.engine }}
+          path: /tmp/uc-full-art-review
+          if-no-files-found: warn
