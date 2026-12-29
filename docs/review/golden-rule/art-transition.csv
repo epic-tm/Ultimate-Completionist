@@ -1,0 +1,578 @@
+prior_id,active_proposal_id,decision,prior_art_status,proposed_art_action,approved_in_preview
+p-run1,p-run1,KEEP,Owner-approved exact sprite,Keep exact owner-approved art,yes
+p-run5,p-run5,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-run10,p-run10,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-half,p-half,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-marathon,p-marathon,KEEP,Owner-approved exact sprite,Keep exact owner-approved art,yes
+p-ultra,p-ultra,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-sub30,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+p-sub20,p-sub20,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-sub17,p-sub17,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-marathon3,p-marathon3,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-swim1,p-swim1,KEEP,Owner-approved exact sprite,Keep exact owner-approved art,yes
+p-strokes,p-strokes,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-ocean,p-ocean,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-cycle100,p-cycle100,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-everest,p-everest,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-triathlon,p-triathlon,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-iron,p-iron,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-push10,p-push10,KEEP,Owner-approved exact sprite,Keep exact owner-approved art,yes
+p-push50,p-push50,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-push100,p-push100,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-pull1,p-pull1,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-pull10,p-pull10,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-pull20,p-pull20,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-onepull,p-onepull,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-muscle1,p-muscle1,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-muscle5,p-muscle5,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-lsit,p-lsit,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-handstand,p-handstand,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-hspu,p-hspu,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-planche,p-planche,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-flag,p-flag,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-onepush,p-onepush,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-pistol,p-pistol,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-deadhang,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+p-splits,p-splits,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-dance,p-dance,KEEP,V2 identity blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+p-gym,p-gym,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-balance,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+p-blackbelt,p-blackbelt,KEEP,V2 identity blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+p-cube,p-cube,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-cube30,p-cube30,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-cube10,p-cube10,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-cubebld,p-cubebld,KEEP,V2 identity blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+p-juggle3,p-juggle3,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-juggle5,p-juggle5,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-card,p-card,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-faro,p-faro,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-pen,p-pen,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-ambidex,p-ambidex,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-type,p-type,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-darts,p-darts-match,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+p-reflex,p-reflex,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-climb,p-climb,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-summit,p-summit,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-sky,p-sky,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-swim100,p-swim100,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-swim-open3,p-swim-open3,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-cycle50,p-cycle50,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-cycle200,p-cycle200,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-sprinttri,p-sprinttri,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-halftri,p-halftri,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-frontlever,p-frontlever,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-bridge,p-bridge,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-dance1,p-dance1,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-martial-grade,p-martial-grade,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-climb-v2,p-climb-v2,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-summit1000,p-summit1000,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-cube-oh,p-cube-oh,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-card-combo,p-card-combo,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-pen-combo,p-pen-combo,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-cube20,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-pi100,m-pi100,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-pi1000,m-pi1000,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-deck,m-deck,KEEP,Owner-approved exact sprite,Keep exact owner-approved art,yes
+m-deck120,m-deck120,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-deck60,m-deck60,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-words,m-words,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-digits,m-digits,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-binary,m-binary,KEEP,V2 identity blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+m-calendar,m-calendar,KEEP,V2 depth blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+m-arithmetic,m-arithmetic,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-bigmath,m-bigmath,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-spatial,m-spatial-applied,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-countries,i-countries,KEEP,Owner-approved exact sprite,Keep exact owner-approved art,yes
+i-flags,i-flags,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-capitals,i-capitals,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-subdivisions,i-geography-olympiad,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-geography,i-geography,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-periodic,i-periodic,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-physics,i-physics,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-science,i-science,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-math,i-math,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-calculus,i-calculus,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-proof,i-proof,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-olympiad,i-olympiad,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-history,i-history,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-literacy,i-literacy,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-philosophy,i-philosophy,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-economics,i-economics,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-chess1000,i-chess1000,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-chess1500,i-chess1500,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-otb,i-otb,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-fide2000,i-fide2000,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-gm,i-gm,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-chessblind,i-chessblind,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-logic,i-puzzle-competition,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-astronomy,i-astronomy,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-biology,i-biology,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-pi500,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-deck300,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-names,m-names,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-delayed,m-delayed,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-calendar10,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-estimate,m-estimate-project,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+m-spatial-build,m-spatial-build,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-digits60,m-digits60,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-deck30,m-deck30,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-map50,i-map50,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-flags50,i-flags50,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-capitals50,i-capitals50,KEEP,V2 depth blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+i-chemistry,i-chemistry,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-data,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-proof-found,i-proof-found,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-linguistic,i-linguistic,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-iol,i-iol,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-media,i-evidence-audit,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-map-inference,i-map-inference,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-fide1600,i-fide1600,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-chess1800,i-chess1800,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-scrabble,i-scrabble,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-scrabble-expert,i-scrabble-expert,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-celestial,i-celestial,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-math-olympiad-hidden,i-math-olympiad-hidden,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-art,c-art,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-portrait,c-portrait,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-character,c-character,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-illustration,c-illustration,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-piano,c-piano,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-perform,c-perform,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-multi,c-multi,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-sing,c-sing,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-live,c-live,KEEP,V2 depth blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+c-song,c-song,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-album,c-album,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-voices,c-voices,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-acting,c-acting,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-writing,c-writing,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-novel,c-novel,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-photo,c-photo,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-design,c-design,KEEP,V2 depth blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+c-craft,c-craft,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-b2,k-b2,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-c1,k-c1,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-poly3,k-poly3,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-poly5,k-poly5,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-morse,k-morse,KEEP,Owner-approved exact sprite,Keep exact owner-approved art,yes
+k-morsespeed,k-morsespeed,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-speech,k-speech,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-public50,k-public-address,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-debate,k-debate,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-teach,k-teach,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-interview,k-interview,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-negotiate,k-negotiation-assessed,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-access,k-access,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-paint,c-paint,KEEP,Owner-approved exact sprite,Keep exact owner-approved art,yes
+c-sculpt,c-sculpt,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-exhibit,c-exhibit,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-sightread,c-sightread,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-listen,c-listen,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-ensemble,c-ensemble,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-grade8,c-grade8,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-diploma,c-diploma,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-improv,c-improv,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-edit,c-edit,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-film,c-film,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-sound,c-sound,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-poem,c-poem,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-script,c-script,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-interface,c-interface,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-voice1,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-a2,k-a2,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-b1,k-b1,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-c2,k-c2,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-interpret,k-interpret,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-morse20,k-morse20,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-improv,k-improv,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-facilitate,k-facilitate,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-explain,k-explain,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-write,k-proposal-used,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-workshop,k-workshop,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-expert,k-expert,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-program,t-program,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-web,t-web,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-languages,t-languages,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-app,t-app,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-open,t-open,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-systems,t-systems,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-pc,t-pc,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-repair,t-repair,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-circuit,t-circuit,KEEP,Owner-approved exact sprite,Keep exact owner-approved art,yes
+t-embedded,t-embedded,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-pcb,t-pcb,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-cad,t-cad,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-mechanism,t-mechanism,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-robot,t-robot,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-data,t-data,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-model,t-model,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-security,t-security,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-automate,t-automate,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-api,t-api,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-database,t-database,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-accessible,t-accessible,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-recovery,t-system-recovery,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+t-release,t-release,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-library,t-library,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-sim,t-sim,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-solder,t-solder,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-fabricate,t-fabricate,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-benchmark,t-benchmark,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-maintainer,t-maintainer,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-meal,r-meal,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-threecourse,r-threecourse,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-baking,r-baking,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-cuisine,r-cuisine,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-knots,r-knots,KEEP,Owner-approved exact sprite,Keep exact owner-approved art,yes
+r-navigation,r-navigation,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-camp,r-camp,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-sew,r-sew,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-diy,r-diy,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-build,r-build,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-grow,r-grow,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-drive,r-drive,KEEP,V2 depth blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+r-bike,r-bike,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-firstaid,r-firstaid,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-water,r-water,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-budget,r-financial-plan,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+r-admin,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-safefood,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-banquet,r-banquet,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-compass,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-orienteer,r-orienteer,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-tools,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-garment,r-garment,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-preserve,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-gardenplan,r-gardenplan,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-cpr,r-cpr,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-prepared,r-readiness-project,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+r-transit,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-repairreuse,r-repairreuse,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-household,r-household-stewardship,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+x-game,x-game,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-science,x-science,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-educator,x-educator,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-expedition,x-expedition,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-invention,x-invention,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-performance,x-performance,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-service,x-service,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-scholar,x-scholar,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-accessibility,x-accessibility,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-documentary,x-documentary,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-citizenscience,x-citizenscience,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-exhibition,x-exhibition,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-rebuild,x-rebuild,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-final,x-final,derived,V2 draft pending owner,Final artwork remains provisional; owner review required,"no, provisional fallback"
+p-row2k,p-row-race,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+p-medley400,p-medley400,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-spoken30,m-spoken30,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-spoken60,m-spoken60,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-pattern,m-visual-memory,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+m-signedsum,m-signedsum,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-watersheds,i-catchment-map,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-titration,i-titration,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-optics,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-probability,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+c-print,c-print,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-comic,c-comic,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-editorial,c-editorial,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-arrange,c-arrange,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-version,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-test,t-regression-quality,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+t-gis,t-gis,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-spreadsheet,t-spreadsheet,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-carcare,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-waterstop,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-foodcontrol,r-foodcontrol,KEEP,V2 identity blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+k-mediation,k-mediator-assessed,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-briefing,k-action-briefing,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-feedback,k-feedback,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-fieldguide,x-fieldguide,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+x-oralarchive,x-oralarchive,KEEP,V2 identity blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+p-longjump,p-longjump,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-badminton-match,p-badminton-match,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-table-tennis,p-table-tennis-match,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+p-topspin,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+p-basketball-play,p-basketball-play,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-kayak,p-kayak,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-kayak-journey,p-kayak-journey,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-date-pairs,m-dates-sport,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+m-abstract-order,m-abstract-order,KEEP,V2 depth blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+m-face50,m-face50,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-words80,m-words80,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-longdigits,m-longdigits,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-multideck,m-multideck,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-binary500,m-binary500,KEEP,V2 identity blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+m-route-recall,m-route-memory-real,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+m-prose-exact,m-prose-exact,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-briefing-memory,m-brief-memory-delivery,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+m-sum-wide,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-sum-cup,m-sum-cup,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-multiply4,m-multiply4,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-multiply8,m-multiply8,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-division,m-division,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-square,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-sqrt,m-sqrt,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-cuberoot,m-root-transfer,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+m-fraccalc,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-percentcalc,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-ratecalc,m-ratecalc,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-unitcalc,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-calendar-speed,m-calendar-speed,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-paperfold,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-netcube,,HANDBOOK-ONLY,V2 unresolved; withdrawn,Archive old art with historical definition; not active,not in proposed tree
+m-mirror,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-perspective,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-crosssection,m-section-visualise,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+m-shadowcast,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-voxelvoid,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-pathvector,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-spatial-packing,m-packing-optimize,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+m-motion-linkage,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-copy-audit,m-record-audit,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+m-visual-inspect,m-quality-inspection,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+m-signal-watch,m-observation-record,REWORK,V2 unresolved; superseded by changed accomplishment,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+m-intent-events,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-interruption,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-constraint-plan,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-plan-revision,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-projection,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-climatology,i-climate-analysis,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-geologicmap,i-geology-crosssection,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-mechanics,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-thermal,i-thermodynamics-mastery,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-orbits,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-spectra,i-spectral-analysis,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-exoplanets,i-exoplanets,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-molecules,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-equilibrium,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-genetics,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-evolution,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-physiology,i-physiology-mastery,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-microbiology,i-microbiology-mastery,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-trigonometry,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-linearalgebra,i-linearalgebra,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-diffeq,i-ode-mastery,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-numbertheory,i-numbertheory-mastery,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-graphtheory,i-graphtheory-mastery,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-statinference,i-statinference,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-formalvalidity,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-archivehistory,i-archivehistory,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-archaeology,i-archaeological-analysis,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-civiccomparison,i-civiccomparison,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-microeconomics,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-ethicstradeoffs,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+i-psychresearch,i-psych-evidence-review,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-culturalanalysis,i-culturalanalysis,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-go-found,i-go-kyu,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+i-go-shodan,i-go-shodan,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+i-bridge,i-bridge,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-perspective,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+c-ink,c-ink,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-collage,c-collage,KEEP,V2 depth blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+c-watercolour,c-watercolour,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-pixel,c-pixel,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-mosaic,c-mosaic,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-anatomy,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+c-choreograph,c-choreograph,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-pantomime,c-pantomime,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-theatre-improv,c-theatre-improv,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-puppet,c-puppet,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-direct,c-direct,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-stage-design,c-stage-design,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-memoir,c-memoir,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-interactive,c-interactive,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-ekphrasis,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+c-copyedit,c-manuscript-editor,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+c-screenplay,c-screenplay,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-exposure,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+c-lightportrait,c-portrait-portfolio,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+c-productphoto,c-product-presentation,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+c-stopmotion,c-stopmotion,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-foley,c-foley,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-docedit,c-docedit,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-ceramic,c-ceramic,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-weave,c-weave,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-embroidery,c-embroidery,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-binding,c-binding,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-origami,c-origami,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-jewellery,c-jewellery,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-costume,c-costume,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-lettering,c-lettering,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-wayfinding,c-wayfinding,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-package,c-package,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-boardgame,c-boardgame,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-terminal,t-terminal,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-offline,t-offline,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-locale,t-locale,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-observability,t-diagnose-system,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+t-formats,t-formats,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-plugins,t-plugins,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-transaction,t-reliable-data-workflow,REWORK,V2 unresolved; superseded by changed accomplishment,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+t-networklab,t-network-system,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+t-virtual,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-permissions,t-role-security,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+t-incident,t-incident,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-digital-preservation,t-digital-preservation,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-meter,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-schematic,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-logic,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-counter,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-pwm,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-calibrate,t-instrument-validation,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+t-logger,t-logger,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-closed-loop,t-feedback-system,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+t-drawings,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-parametric,t-parametric,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-fit,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-mechanism-ratio,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-materials,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-enclosure,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-jig,t-jig,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-tradeoff,t-design-decision,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+t-validation,t-validation,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-etl,t-etl,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-dashboard,t-dashboard,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-experiment,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+t-forecast,t-forecast,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-cluster,t-data-segmentation,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+t-uncertainty,,CONSOLIDATE,V2 unresolved; withdrawn,Archive old art with historical definition; not active,not in proposed tree
+t-audit-data,t-audit-data,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-def-knife,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-allergens,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-pantry,r-food-waste-project,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+r-def-sauce,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-propagate,r-def-propagate,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-def-compost,r-def-compost,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-def-soil,r-soil-restoration,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+r-def-energy,r-resource-saving,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+r-def-waste,r-def-waste,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-def-tripplan,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-relocate,r-def-relocate,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-def-weather,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-shelter,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-multiday,r-def-multiday,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-def-cycling,r-def-cycling,KEEP,V2 identity blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+r-def-drivetheory,r-def-drivetheory,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-def-cyclefix,r-def-cyclefix,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-def-tripaccess,r-accessible-journey,REWORK,V2 unresolved; superseded by changed accomplishment,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+r-def-hazard,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-medlist,,HANDBOOK-ONLY,V2 unresolved; withdrawn,Archive old art with historical definition; not active,not in proposed tree
+r-def-healthvisit,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-remoteaid,r-def-remoteaid,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-def-waterhazard,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-infection,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-carehandover,r-care-competence,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+r-def-payslip,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-insurance,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-consumer,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-contract,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-debt,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-accessplan,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-event,r-def-event,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-def-move,r-def-move,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-def-repairdecision,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+r-def-gardenwater,r-def-gardenwater,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-def-foodscale,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-a1,k-a1,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-translate,k-translation-portfolio,REWORK,V2 unresolved; superseded by changed accomplishment,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-localise,k-localisation-project,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-consecutive,k-consecutive,KEEP,V2 identity blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+k-relay,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-register,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-online-dialogue,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-story-speech,k-story-speech,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-demo-talk,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-poster-talk,k-research-poster,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-panel,k-panel,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-persuasion,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-cross-exam,k-advocacy-assessed,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-summarise,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-reflect,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-minutes,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-transcript,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-question-set,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-email,k-email,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-letter,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-edit,k-factual-editor,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-report,k-evidence-report,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-brief,k-decision-brief,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-faq,k-help-resource,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-release-note,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-reference-page,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-handoff,k-handoff,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-assert,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-deescalate,k-conflict-assessed,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-agenda,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-retrospect,k-retrospect,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-remote-team,k-remote-team,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-intercultural,k-intercultural-project,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-consensus,k-consensus,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-alt-text,k-alt-text,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-chart-desc,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-captions,k-captions,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-audio-desc,k-audio-desc,KEEP,V2 identity blocker,Redraw prior unresolved identity/depth art before owner review,"no, provisional fallback"
+k-accessible-doc,k-accessible-doc,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-easy-read,k-easy-read,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-communication-board,k-aac-design,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-teach-back,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-analogy,,HANDBOOK-ONLY,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-visual-explain,k-visual-learning-resource,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+k-error-explain,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+k-adaptive-teach,k-adaptive-teach,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-kendama,p-kendama,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-martial-mid,p-martial-mid,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-gym-apparatus,p-gym-apparatus,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-team-volleyball,p-team-volleyball,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-official-memory,m-official-memory,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-spoken-brief,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+m-map-memory,m-map-memory,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-estimation,,CONSOLIDATE,V2 draft pending owner,Archive old art with historical definition; not active,not in proposed tree
+c-magic,c-magic,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+c-storybook,c-storybook,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-football,p-football,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-active-mobility,p-active-movement,REWORK,V2 draft pending owner,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+p-skate,p-skate,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-athletics-combined,p-athletics-combined,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-kata,p-kata,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+p-roped-climb,p-roped-climb,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+m-blind-chess,m-blind-chess,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+r-powerboat,r-powerboat,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+k-speech-contest,k-speech-contest,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+t-workflow-migration,t-workflow-migration,KEEP,V2 draft pending owner,Retain V2 draft for individual owner review; not approved,"no, provisional fallback"
+,m-calculation-competition,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,i-theory-grade5,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,i-theory-grade8,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,i-messier110,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,t-ccna,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,t-radio-licence,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-sail-certificate,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,k-braille-literacy,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,k-shorthand100,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-dog-training,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-horse-care,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-beekeeping,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-bike-rebuild,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-laminated-pastry,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-seed-cycle,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,t-open-hardware,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,t-system-admin,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,k-sign-proficiency,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,k-journalism-feature,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,i-world-puzzle-final,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-upholster,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-tile-project,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-cabinetmaking,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-plumbing-training,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,t-cnc-machining,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,t-weld-training,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,t-fpga-system,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,k-competitive-debate,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,k-simultaneous-interpreting,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,m-multiblind-cubes,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-haircut-proficiency,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-food-preservation,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-auto-maintenance,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,r-double-entry,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,t-photogrammetry,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"
+,k-live-reporting,NEW,No prior artwork,Create new native sprite for new achievement ID; never auto-map prior artwork,"no, provisional fallback"

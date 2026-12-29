@@ -1,0 +1,176 @@
+p-sub30|HANDBOOK-ONLY|Later running calibration moved intermediate 5K speed target to Handbook.
+p-deadhang|HANDBOOK-ONLY|Grip endurance drill overlaps climbing and pull-up prerequisites.
+p-balance|HANDBOOK-ONLY|Single stance screening is practice, not independent mastery.
+p-darts|REWORK|180 is recognised but one lucky visit can pass; require independently verified competitive performance.
+p-cube20|CONSOLIDATE|Intermediate scalar time milestone belongs in sub30–sub10 training ladder.
+p-row2k|REWORK|Untimed completion weak; use sanctioned assessed timed race.
+p-table-tennis|REWORK|Rally and serve drills formative; demonstrate complete assessed matches.
+p-topspin|CONSOLIDATE|Spin-return drill belongs under revised table-tennis match proficiency.
+p-active-mobility|REWORK|Isolated holds risk anatomical exclusions; coach-assessed complete controlled movement sequence.
+m-spatial|REWORK|Bespoke rotation score alone weak; validated applied reconstruction.
+m-pi500|CONSOLIDATE|Intermediate pi count belongs between approved 100 and 1000.
+m-deck300|CONSOLIDATE|Five-minute deck step redundant with ten-minute/sub-two-minute anchors.
+m-calendar10|HANDBOOK-ONLY|One-year date task is practice toward Human Calendar.
+m-estimate|REWORK|Factor-two quiz weak; validate against real independently measured project quantities.
+m-pattern|REWORK|Use recognised independently adjudicated visual memory discipline, not bespoke grids.
+m-date-pairs|REWORK|Historical-date memory valid; benchmark recognised competitive format.
+m-route-recall|REWORK|Reconstruct and navigate genuinely unfamiliar safe public route from memory.
+m-briefing-memory|REWORK|Replace fictional triple score with real benign deliverable completed using memorised briefing.
+m-sum-wide|CONSOLIDATE|Addition practice under competitive sum benchmark.
+m-square|HANDBOOK-ONLY|Squaring shortcut within multiplication training.
+m-cuberoot|REWORK|Fresh exact and approximate roots with independent method/transfer.
+m-fraccalc|HANDBOOK-ONLY|Routine fraction drills are foundational numeracy.
+m-percentcalc|HANDBOOK-ONLY|Routine percentage exercises under applied numeracy.
+m-unitcalc|CONSOLIDATE|Conversions under applied proportional reasoning.
+m-paperfold|HANDBOOK-ONLY|Single puzzle format is spatial training.
+m-netcube|HANDBOOK-ONLY|Basic cube nets prerequisite spatial exercise.
+m-mirror|HANDBOOK-ONLY|Reflection quiz belongs in spatial rotation practice.
+m-perspective|HANDBOOK-ONLY|Single observer-position quiz is spatial drill.
+m-crosssection|REWORK|Independent real/design-object cross-section visualisation.
+m-shadowcast|HANDBOOK-ONLY|Synthetic projection variant belongs in section training.
+m-voxelvoid|CONSOLIDATE|Advanced cube inference duplicates Mindcraft spatial construction.
+m-pathvector|CONSOLIDATE|Grid heading drill overlaps real route memory.
+m-spatial-packing|REWORK|Mentally plan and verify improved real packing solution.
+m-motion-linkage|CONSOLIDATE|Gear sequence quiz belongs in technical mechanism learning.
+m-copy-audit|REWORK|Substantial real anonymised dataset audit, correction and independent verification.
+m-visual-inspect|REWORK|Complex real model/design discrepancy audit, independently verified actionable outcome.
+m-signal-watch|REWORK|Complete consented observation supporting actual project decision.
+m-intent-events|HANDBOOK-ONLY|Remembering five prospective commitments is practice, not distinct achievement.
+m-interruption|HANDBOOK-ONLY|Task resumption under interruption is technique.
+m-constraint-plan|CONSOLIDATE|Planning belongs to real logistics/event accomplishment.
+m-plan-revision|CONSOLIDATE|Adaptation is quality element of real event/move planning.
+m-spoken-brief|CONSOLIDATE|Instruction relay overlaps communication teaching/briefing.
+m-estimation|CONSOLIDATE|Strengthen m-estimate, not separate approximation award.
+i-subdivisions|REWORK|Arbitrary partial subdivision count: complete coherent external geography assessment or meaningful official region standard.
+i-logic|REWORK|Five assorted puzzles arbitrary; recognised puzzle competition.
+i-data|CONSOLIDATE|Duplicates technical data-analysis output; retain independent statistical reasoning elsewhere.
+i-media|REWORK|Real substantive public evidence audit, not five-claim worksheet.
+i-watersheds|REWORK|Map real catchment with verified source evidence.
+i-optics|HANDBOOK-ONLY|Chapter optics questions under physics.
+i-probability|HANDBOOK-ONLY|Probability exercise under mathematics/statistics.
+i-projection|HANDBOOK-ONLY|Projection choices constituent GIS/geography skill.
+i-climatology|REWORK|Real regional climate interpretation from authoritative data.
+i-geologicmap|REWORK|Real published site geological cross-section with independent review.
+i-mechanics|HANDBOOK-ONLY|Intro chapter under physics.
+i-thermal|REWORK|Broad independently assessed university thermodynamics.
+i-orbits|HANDBOOK-ONLY|Six orbital problems within physics/astronomy.
+i-spectra|REWORK|Independent real spectral data analysis with uncertainty.
+i-molecules|HANDBOOK-ONLY|Molecule geometry worksheet under chemistry.
+i-equilibrium|HANDBOOK-ONLY|Equilibrium chapter under chemistry.
+i-genetics|HANDBOOK-ONLY|Inheritance exercise suite within biology.
+i-evolution|HANDBOOK-ONLY|Specific scenarios within general biology.
+i-physiology|REWORK|Comprehensive independently assessed human systems subject.
+i-microbiology|REWORK|Broad assessed field or safe real data investigation.
+i-trigonometry|HANDBOOK-ONLY|Single math curriculum chapter.
+i-diffeq|REWORK|Broad independently assessed university ODE subject.
+i-numbertheory|REWORK|Externally anchored broad unfamiliar proof/problem assessment.
+i-graphtheory|REWORK|Broader mathematical field assessment, not eight arbitrary exercises.
+i-formalvalidity|HANDBOOK-ONLY|Propositional formalisation practice for proof/philosophy.
+i-archaeology|REWORK|Interpret real lawful published excavation dataset.
+i-microeconomics|CONSOLIDATE|Policy scenarios within broad economics.
+i-ethicstradeoffs|CONSOLIDATE|Moral dilemmas within philosophical reasoning.
+i-psychresearch|REWORK|Independent real psychology evidence synthesis.
+i-go-found|REWORK|Actual independently established Go grade/rating, not participation.
+c-voice1|HANDBOOK-ONLY|Single voice practice toward approved five imitations.
+c-perspective|HANDBOOK-ONLY|Interior perspective constituent illustration technique.
+c-anatomy|HANDBOOK-ONLY|Six pose studies are formative figure illustration.
+c-ekphrasis|CONSOLIDATE|Inspired poetic sequence within complete original poetry.
+c-copyedit|REWORK|Complete substantial consenting manuscript edit with acceptance.
+c-exposure|HANDBOOK-ONLY|Three exposure effects are camera practice.
+c-lightportrait|REWORK|Complete meaningful reviewed portrait portfolio for actual brief.
+c-productphoto|REWORK|Complete usable original product presentation verified against real brief.
+t-recovery|REWORK|Actual substantial system recovery with predeclared recovery objectives.
+t-version|CONSOLIDATE|Routine pull-request conflict resolution supports release/open contribution.
+t-test|REWORK|Substantial useful regression suite covering meaningful real defects.
+t-observability|REWORK|Actual service instrumentation and independent fault diagnosis.
+t-transaction|REWORK|Complete meaningful multi-user workflow with independently tested invariants.
+t-networklab|REWORK|Functioning isolated multi-service network with verified access/recovery.
+t-virtual|CONSOLIDATE|Environment reproducibility belongs in release/maintainer work.
+t-permissions|REWORK|Actual complete app server-side permission audit across roles.
+t-meter|HANDBOOK-ONLY|Basic multimeter use prerequisite electronics.
+t-schematic|CONSOLIDATE|Schematic constituent circuit/PCB completion.
+t-logic|HANDBOOK-ONLY|Single combinational truth-table exercise.
+t-counter|HANDBOOK-ONLY|Small simulated counter exercise.
+t-pwm|HANDBOOK-ONLY|LED dimming demonstration embedded technique.
+t-calibrate|REWORK|Validate a usable real instrument across reference range and uncertainty.
+t-closed-loop|REWORK|Substantial safe benign feedback-control solution with genuine goal.
+t-drawings|HANDBOOK-ONLY|One dimensioned drawing prerequisite CAD/fabrication.
+t-fit|CONSOLIDATE|Fit tolerance testing belongs in real fabricated part/mechanism.
+t-mechanism-ratio|CONSOLIDATE|Ratio demo duplicates real functional mechanism.
+t-materials|HANDBOOK-ONLY|Material comparison is design-selection exercise.
+t-enclosure|CONSOLIDATE|Prototype enclosure constituent CAD/fabrication/validation.
+t-tradeoff|REWORK|Deliver and validate selected real design after documented trade study.
+t-experiment|CONSOLIDATE|Statistical experimental analysis overlaps actual investigation/statistical reasoning.
+t-cluster|REWORK|Answer real benign data question with grouping validity and limitations.
+t-uncertainty|CONSOLIDATE|Uncertainty budget integral to measurement/investigation.
+r-budget|REWORK|Durable realistic reconciled financial portfolio, not one fictional worksheet.
+r-admin|HANDBOOK-ONLY|Everyday administration checklist practice.
+r-safefood|CONSOLIDATE|Routine packed meal handling part of cooking/food qualification.
+r-compass|HANDBOOK-ONLY|Basic bearings are navigation prerequisite.
+r-tools|HANDBOOK-ONLY|Routine kit assembly is tool practice.
+r-preserve|HANDBOOK-ONLY|Freezing leftovers routine food care.
+r-prepared|REWORK|Verified practiced consented emergency-readiness project.
+r-transit|HANDBOOK-ONLY|Ordinary public transit journey practice.
+r-household|REWORK|Actual consented shared-household stewardship, verified outcomes not simulation.
+r-carcare|HANDBOOK-ONLY|Basic vehicle checks are driving safety prerequisite.
+r-waterstop|HANDBOOK-ONLY|Isolated water shutoff mock-up is important emergency awareness.
+r-def-knife|HANDBOOK-ONLY|Knife cuts foundational culinary technique.
+r-def-allergens|CONSOLIDATE|Allergen adaptation belongs in food safety/dietary meal service.
+r-def-pantry|REWORK|Real measured sustained food-waste reduction with safety.
+r-def-sauce|HANDBOOK-ONLY|Sauce methods within cooking skills.
+r-def-soil|REWORK|Actual restored site with independently verified improvement.
+r-def-energy|REWORK|Actual resource-saving project with comparable measured outcomes.
+r-def-tripplan|HANDBOOK-ONLY|Route card prerequisite for actual hiking/expedition.
+r-def-weather|HANDBOOK-ONLY|Fictional weather decisions practice.
+r-def-shelter|HANDBOOK-ONLY|Tent pitching part of camping achievement.
+r-def-tripaccess|REWORK|Actual validated accessible journey with consenting users/panel.
+r-def-hazard|HANDBOOK-ONLY|Emergency answer simulations practice for first aid.
+r-def-medlist|HANDBOOK-ONLY|Fictional medicine reconciliation safety learning, not clinical credential.
+r-def-healthvisit|HANDBOOK-ONLY|Simulated appointment is self-advocacy exercise, no health disclosure.
+r-def-waterhazard|HANDBOOK-ONLY|Water-risk quiz preparation for recognised water safety.
+r-def-infection|HANDBOOK-ONLY|Routine household hygiene simulation.
+r-def-carehandover|REWORK|Recognised assessed nonclinical support/care skills training.
+r-def-payslip|HANDBOOK-ONLY|Six fictional payslip calculations are employment numeracy practice.
+r-def-insurance|CONSOLIDATE|Fictional insurance comparison within financial independence.
+r-def-consumer|HANDBOOK-ONLY|Invented consumer disputes are literacy learning.
+r-def-contract|HANDBOOK-ONLY|Sample agreements consumer training.
+r-def-debt|CONSOLIDATE|Repayment planning in coherent financial portfolio; no debt incentives.
+r-def-accessplan|CONSOLIDATE|Fictional housing checklist within real move/accessibility logistics.
+r-def-repairdecision|CONSOLIDATE|Product fault/referral largely duplicates actual repair.
+r-def-foodscale|HANDBOOK-ONLY|Recipe scaling prerequisite to actual banquet/meal.
+k-public50|REWORK|Substantive actual independently assessed public speech, not audience size/access.
+k-negotiate|REWORK|Recognised practical assessment or genuinely confirmed viable voluntary agreement.
+k-write|REWORK|Substantial real proposal actually reviewed and useful.
+k-mediation|REWORK|Recognised assessed multi-scenario mediation competence.
+k-briefing|REWORK|Real substantive briefing that enables correct independent audience action.
+k-translate|REWORK|Substantial independent bilingual translation portfolio across texts.
+k-localise|REWORK|Complete actual useful accessible localised workflow.
+k-relay|CONSOLIDATE|One misunderstanding overlaps interpretation/mediation.
+k-register|HANDBOOK-ONLY|Message register exercise core language learning.
+k-online-dialogue|HANDBOOK-ONLY|Single chat planning task normal language practice.
+k-demo-talk|CONSOLIDATE|Demonstration overlap teaching/instructions.
+k-poster-talk|REWORK|Independently judged research poster with evidence defense.
+k-persuasion|CONSOLIDATE|Recommendation speech overlaps proposal/debate.
+k-cross-exam|REWORK|Independent multi-claim formal debate/educational advocacy.
+k-summarise|HANDBOOK-ONLY|One short summary routine listening practice.
+k-reflect|HANDBOOK-ONLY|Listening roleplays interpersonal practice.
+k-minutes|HANDBOOK-ONLY|Simulated meeting minutes routine facilitation technique.
+k-transcript|HANDBOOK-ONLY|Five-minute transcription component of archive/captioning.
+k-question-set|HANDBOOK-ONLY|Clarification conversation basic interview/project skill.
+k-letter|HANDBOOK-ONLY|One fictional complaint foundational writing exercise.
+k-edit|REWORK|Substantial real factual revision accepted by author/audience.
+k-report|REWORK|Real evidence-traceable useful project report.
+k-brief|REWORK|Decision brief actually used by consenting decision-maker.
+k-faq|REWORK|Substantial tested resource resolving real recurrent questions.
+k-release-note|HANDBOOK-ONLY|Simulated routine change notice.
+k-reference-page|CONSOLIDATE|Reference page overlap useful instructions/resource.
+k-assert|HANDBOOK-ONLY|Routine boundary practice scenarios.
+k-deescalate|REWORK|Recognised safe multi-scenario assessed conflict competence.
+k-agenda|CONSOLIDATE|Real agenda and decisions overlap facilitation.
+k-intercultural|REWORK|Real substantial cross-cultural collaboration and mutual understanding.
+k-chart-desc|CONSOLIDATE|Chart descriptions within accessible document/image alternatives.
+k-communication-board|REWORK|Actual independently validated accessibility communication aid, no clinical claims.
+k-teach-back|HANDBOOK-ONLY|Teaching method component.
+k-analogy|HANDBOOK-ONLY|Teaching technique exercises.
+k-visual-explain|REWORK|Complete independently used visual learning resource with measured transfer.
+k-error-explain|CONSOLIDATE|Reasoning correction component of feedback/adaptive teaching.

@@ -1,0 +1,73 @@
+name: Golden Rule catalogue proposal
+on:
+  push:
+    branches:
+      - review/golden-rule-rework-2026-12-29
+      - review/golden-rule-final-calibration-2026-12-29
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce reviewed catalogue projection byte-for-byte
+        run: |
+          python tools/build-golden-rule-rework.py
+          git diff --exit-code -- docs/review/golden-rule/proposal.json review/golden-rule-rework
+      - name: Verify all decisions, history, progression, tier and artwork contracts
+        run: |
+          python tests/golden-rule-proposal.test.py
+          node tests/golden-rule-layout.test.cjs
+          node tests/main-baseline-preservation.test.cjs
+          node tests/sprite-pack.test.cjs
+          node tests/catalogue-preview-contract.test.cjs
+          node tests/catalogue.test.cjs
+          node tests/layout.test.cjs
+      - name: Build owner-review portable source package
+        run: python tools/package-golden-rule-preview.py /tmp/golden-rule-preview.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: golden-rule-owner-preview
+          path: /tmp/golden-rule-preview.zip
+  browsers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            playwright: '1.51.0'
+          - engine: webkit
+            playwright: '1.62.0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned browser engine
+        run: |
+          python -m pip install playwright==${{ matrix.playwright }}
+          python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Verify actual opaque review route, every detail and new/revised guide
+        run: python tests/golden-rule-preview-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/golden-rule-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: golden-rule-${{ matrix.engine }}
+          path: /tmp/golden-rule-evidence
+          if-no-files-found: warn
