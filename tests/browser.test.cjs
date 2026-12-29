@@ -5,12 +5,17 @@ const member=new URLSearchParams(location.search).has('member');window.UC={uid:m
 localStorage.setItem('uc-audio','off');localStorage.setItem('uc-core-v1:physical',JSON.stringify({'push-forward':{value:25,date:'2026-12-01'}}));</script><script src="../achievement-release-policy.js"></script><iframe src="../achievements-v2.html"></iframe>`);
 const choose=async(f,id)=>{if(!await f.locator('#viewOptions').getAttribute('open')&&await f.locator('#viewOptions[open]').count()===0)await f.locator('#viewToggle').click();await f.locator('#'+id).click()};
 const search=async(f,value)=>{if(!await f.locator('#findAchievement').isVisible())await f.locator('#searchToggle').click();await f.locator('#findAchievement').fill(value)};
-const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{stdio:'ignore'});
+const server=spawn('python3',['-c',`from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+class Handler(SimpleHTTPRequestHandler):
+ def translate_path(self,path):
+  if path.startswith('/Ultimate-Completionist/'):path=path[len('/Ultimate-Completionist'):]
+  return super().translate_path(path)
+ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()`],{stdio:'ignore'});
 (async()=>{let browser;try{
- await new Promise(r=>setTimeout(r,700));browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}:{})});
+ await new Promise(r=>setTimeout(r,700));browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
-  const page=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
-  const guestPage=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+  const page=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500,reducedMotion:'reduce'});
+  const guestPage=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500,reducedMotion:'reduce'});
   const guestRequests=[],guestErrors=[];guestPage.on('request',req=>{if(req.url().includes('supabase.co'))guestRequests.push(req.url())});guestPage.on('pageerror',e=>guestErrors.push(String(e)));
   await guestPage.goto('http://127.0.0.1:8765/index.html');
   await guestPage.locator('a[href^="achievements-v2.html"]').waitFor({state:'attached'});
@@ -31,7 +36,7 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   assert.equal(await f.locator('#tab-physical').getAttribute('aria-label'),'Physical');
   assert.equal(await f.locator('#tab-physical').getAttribute('aria-selected'),'true');
   assert.ok(await f.locator('#domains button').evaluateAll(bs=>bs.every(b=>b.offsetWidth>=44&&b.offsetHeight>=44&&b.querySelector('img')?.offsetWidth===32)));
-  assert.equal(await f.locator('#stage').evaluate(e=>getComputedStyle(e).backgroundImage),'none');
+  assert.ok((await f.locator('#stage').evaluate(e=>getComputedStyle(e).backgroundImage)).endsWith('/assets/epic-stone.jpg")'));assert.equal(await f.locator('#stage').evaluate(e=>getComputedStyle(e).backgroundSize),'32px 32px');assert.equal(await f.locator('#stage').evaluate(e=>getComputedStyle(e).imageRendering),'pixelated');
   assert.equal(await f.locator('html').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
   assert.equal(await f.locator('html').evaluate(e=>getComputedStyle(e).colorScheme),'normal');
   assert.ok(await page.evaluate(()=>typeof gateway.active==='function'));
@@ -59,7 +64,7 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   if(viewport.width>=1000)await f.locator('#skillButtons button[data-skill=""]').click();else await f.locator('#skillJump').selectOption('');
 
 
-  assert.equal(await f.locator('.node[data-id]').count(),catalogue.domains.find(d=>d.id==='physical').count);await f.locator('.node.compact[data-id="p-run1"] img').evaluate(img=>img.decode());const compactStyle=await f.locator('.node.compact[data-id="p-run1"]').evaluate(e=>{const img=e.querySelector('img'),r=img.getBoundingClientRect();return {width:e.offsetWidth,height:e.offsetHeight,iconW:img.naturalWidth,iconH:img.naturalHeight,renderW:r.width,renderH:r.height,rendering:getComputedStyle(img).imageRendering}});assert.deepEqual(compactStyle,{width:52,height:52,iconW:16,iconH:16,renderW:32,renderH:32,rendering:'pixelated'});await page.screenshot({path:'test-compact-'+viewport.width+'.png'});
+  assert.equal(await f.locator('.node[data-id]').count(),catalogue.domains.find(d=>d.id==='physical').count);await f.locator('.node.compact[data-id="p-run1"] img').evaluate(img=>img.decode());const compactStyle=await f.locator('.node.compact[data-id="p-run1"]').evaluate(e=>{const img=e.querySelector('img'),r=img.getBoundingClientRect();return {width:e.offsetWidth,height:e.offsetHeight,iconW:img.naturalWidth,iconH:img.naturalHeight,renderW:img.offsetWidth,renderH:img.offsetHeight,rendering:getComputedStyle(img).imageRendering}});assert.deepEqual(compactStyle,{width:52,height:52,iconW:16,iconH:16,renderW:32,renderH:32,rendering:'pixelated'});await page.screenshot({path:'test-compact-'+viewport.width+'.png'});
   assert.equal(await f.locator('.node[data-id="p-run1"] .ucFrame.task').count(),1);
   assert.equal(await f.locator('.node[data-id="p-marathon"] .ucFrame.goal').count(),1);
   assert.equal(await f.locator('.node[data-id="p-sub17"] .ucFrame.challenge').count(),1);
@@ -106,8 +111,8 @@ const server=spawn('python3',['-m','http.server','8765','--bind','127.0.0.1'],{s
   await f.locator('#tab-overview').click();await choose(f,'listView');await search(f,'Game Developer');await f.locator('.listItem').first().click();
   await f.getByRole('button',{name:'Open Technical · Hello World'}).click();assert.equal(await f.locator('#milestoneTitle').innerText(),'Hello World');assert.equal(await f.locator('#tab-overview').getAttribute('aria-selected'),'true');await f.locator('#close').click();
   await f.locator('#tab-overview').click();await choose(f,'listView');await search(f,'The One Who Remained Human');await f.locator('.listItem').first().click();assert.equal(await f.locator('#milestoneTitle').innerText(),'The One Who Remained Human');assert.equal(await f.locator('#action').isVisible(),false);await f.locator('#close').click();
-  await f.locator('#tab-overview').click();assert.equal(await f.locator('.node[data-id]').count(),catalogue.achievements.length);assert.equal(await f.locator('.uc-sector-title').count(),8);assert.equal(await f.locator('#tab-convergence').count(),0);assert.equal(await f.locator('.uc-edge.converge,.node[data-tier]').count(),0);await choose(f,'treeView');await f.locator('#fit').click();await page.waitForTimeout(100);await page.screenshot({path:'test-overview-'+viewport.width+'.png'});const oldZoom=await f.locator('#zoom').innerText();await f.locator('#plus').click();await page.waitForTimeout(100);assert.notEqual(await f.locator('#zoom').innerText(),oldZoom);await f.locator('#fit').click();assert.deepEqual(errors,[]);assert.deepEqual(productionRequests,[]);await page.screenshot({path:'test-'+viewport.width+'.png'});await page.close();
-  const memberPage=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500});
+  await f.locator('#tab-overview').click();assert.equal(await f.locator('.node[data-id]').count(),catalogue.achievements.length);assert.equal(await f.locator('.ucBranchRoot[data-branch^="@"]:not([data-branch*=":"])').count(),7);assert.equal(await f.locator('.uc-edge').count(),await f.locator('.node').count()-1);assert.equal(await f.locator('.uc-edge-outline').count(),await f.locator('.uc-edge').count());assert.equal(await f.locator('.uc-edge').first().evaluate(e=>getComputedStyle(e).stroke),'rgb(255, 255, 255)');assert.equal(await f.locator('.uc-edge-outline').first().evaluate(e=>getComputedStyle(e).stroke),'rgb(17, 17, 17)');assert.equal(await f.locator('#tab-convergence').count(),0);assert.equal(await f.locator('.uc-edge.converge,.node[data-tier]').count(),0);await choose(f,'treeView');await f.locator('#fit').click();await page.waitForTimeout(100);await page.screenshot({path:'test-overview-'+viewport.width+'.png'});const oldZoom=await f.locator('#zoom').innerText();await f.locator('#plus').click();await page.waitForTimeout(100);assert.notEqual(await f.locator('#zoom').innerText(),oldZoom);await f.locator('#fit').click();assert.deepEqual(errors,[]);assert.deepEqual(productionRequests,[]);await page.screenshot({path:'test-'+viewport.width+'.png'});await page.close();
+  const memberPage=await browser.newPage({viewport,isMobile:viewport.width<500,hasTouch:viewport.width<500,reducedMotion:'reduce'});
   const memberRequests=[];memberPage.on('request',req=>{if(req.url().includes('supabase.co'))memberRequests.push(req.url())});
   await memberPage.goto('http://127.0.0.1:8765/tests/harness.html?member=1');const m=memberPage.frameLocator('iframe');
   await m.locator('#tab-physical').click();assert.equal(await m.locator('#legacyArchive').isVisible(),false);await search(m,'First Crossing');await m.locator('.listItem').first().click();assert.equal(await m.locator('#milestoneTitle').innerText(),'First Crossing');await m.locator('#action').click();assert.match(await m.locator('#status').innerText(),/earned/);

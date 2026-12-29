@@ -1,51 +1,55 @@
 'use strict';
-// Exercise the real atlas layout, isolated from the browser and persistence.
+// Real deterministic family-tree geometry, independent of browser and saves.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const repo=path.resolve(__dirname,'..'),catalogue=require('../catalogue-v2.json');
 const js=fs.readFileSync(path.join(repo,'achievement-tree-v2.js'),'utf8');
 const start=js.indexOf('const tierOrder='),end=js.indexOf('let graph=layout()',start);
-assert(start>=0&&end>start,'Atlas layout implementation available');
-const layoutCode=js.slice(start,end);
-function calc(selected,mode,width,items){
- const context={selected,mode,viewport:{clientWidth:width},domInfo:id=>catalogue.domains.find(d=>d.id===id),data:()=>items??catalogue.achievements.filter(n=>selected==='overview'||n.domain===selected),ucAllCategories:catalogue.domains.map(d=>({...d,name:d.label}))};
- vm.createContext(context);
- return vm.runInContext(layoutCode+'\nlayout()',context);
+assert(start>=0&&end>start,'Family-tree layout implementation available');
+function calc(selected,mode,width,items,activeSkill=''){
+ const context={selected,activeSkill,mode,viewport:{clientWidth:width},domInfo:id=>catalogue.domains.find(d=>d.id===id),data:()=>items??catalogue.achievements.filter(n=>selected==='overview'||n.domain===selected),ucAllCategories:catalogue.domains.map(d=>({...d,name:d.label}))};
+ vm.createContext(context);const l=vm.runInContext(js.slice(start,end)+'\nlayout()',context);l.route=e=>vm.runInContext('routeForEdge',context)(l,e);return l;
 }
-function assertGeometry(nodes,layout){
- assert.equal(layout.positions.size,nodes.length,'One position per node');
- assert.equal(layout.bands.length,new Set(nodes.map(x=>x.skill)).size,'One band per populated skill');
- const pts=[...layout.positions.values()];
+function geometry(nodes,layout,overview=false){
+ assert.equal(layout.positions.size,nodes.length,'Every achievement appears once');
+ const pts=[...layout.allPoints.values()];
  for(let i=0;i<pts.length;i++){
-  const p=pts[i];
-  assert(p.x-layout.cardW/2>=0&&p.x+layout.cardW/2<=layout.width&&p.y-p.h/2>=0&&p.y+p.h/2<=layout.height,'Card inside canvas');
-  for(let j=i+1;j<pts.length;j++){
-   const q=pts[j];assert(Math.abs(p.x-q.x)>=layout.cardW||Math.abs(p.y-q.y)>=(p.h+q.h)/2,'No card overlap');
+  const p=pts[i];assert(p.x-p.w/2>=0&&p.x+p.w/2<=layout.width&&p.y-p.h/2>=0&&p.y+p.h/2<=layout.height,'Every node is inside canvas');
+  for(let j=i+1;j<pts.length;j++){const q=pts[j];assert(Math.abs(p.x-q.x)>=(p.w+q.w)/2||Math.abs(p.y-q.y)>=(p.h+q.h)/2,`No node overlap: ${p.node.id}, ${q.node.id}`)}
+ }
+ const parent=new Map(),adj=new Map();
+ for(const e of layout.edges){const a=layout.allPoints.get(e.from),b=layout.allPoints.get(e.to);assert(a&&b&&a!==b,'No dangling edges');
+  assert(!parent.has(e.to),'Exactly one structural parent');parent.set(e.to,e.from);
+  (adj.get(e.from)??(adj.set(e.from,[]),adj.get(e.from))).push(e.to);
+  const route=layout.route(e);assert(route.length>=2,'Every edge has a visible route');for(let i=1;i<route.length;i++){const p=route[i-1],q=route[i];assert(p.x===q.x||p.y===q.y,'All connectors are orthogonal');for(const r of pts){if(r===a||r===b)continue;const hit=p.x===q.x?Math.abs(p.x-r.x)<r.w/2&&Math.min(p.y,q.y)<r.y+r.h/2&&Math.max(p.y,q.y)>r.y-r.h/2:Math.abs(p.y-r.y)<r.h/2&&Math.min(p.x,q.x)<r.x+r.w/2&&Math.max(p.x,q.x)>r.x-r.w/2;assert(!hit,`No connector runs through an unrelated card: ${e.from} -> ${e.to} via ${r.node.id}`)}}
+  if(!e.core&&!e.backbone){
+   const v=e.axis==='up'||e.axis==='down',dir=e.axis==='left'||e.axis==='up'?-1:1;
+   assert(dir*(v?b.y-a.y:b.x-a.x)>=(v?(a.h+b.h)/2:(a.w+b.w)/2)+8,'Short orthogonal progression gutter');
+   if(a.node.kind==='achievement')assert(b.node.links.includes(a.node.id),'Primary achievement parent is an actual documented link');
   }
  }
- for(const n of nodes){const p=layout.positions.get(n.id);assert.equal(p.lane.skill,n.skill);assert.equal(p.lane.discipline,n.discipline||'General');for(const id of n.links||[]){const parent=layout.positions.get(id);if(parent?.lane.skill===p.lane.skill)assert(parent.c<p.c,'Progression links advance left to right')}}
+ const root=overview?'x-final':layout.origin.node.id;
+ const seen=new Set(),walk=id=>{assert(!seen.has(id),'Acyclic tree');seen.add(id);for(const n of adj.get(id)||[])walk(n)};walk(root);
+ assert.equal(seen.size,layout.allPoints.size,'One connected tree includes all achievements and navigation roots');
+ assert.equal(layout.edges.length,layout.allPoints.size-1);
+ for(const n of nodes){const p=layout.positions.get(n.id);assert.equal(p.lane.skill,n.skill);if(overview)assert.equal(p.sector,n.domain)}
 }
 let tested=0;
-for(const d of catalogue.domains)for(const mode of ['compact','expanded'])for(const width of [390,1440]){
+for(const d of catalogue.domains.filter(d=>d.id!=='convergence'))for(const mode of ['compact','expanded'])for(const width of [390,1440]){
  const nodes=catalogue.achievements.filter(n=>n.domain===d.id),l=calc(d.id,mode,width,nodes);
- assertGeometry(nodes,l);tested++;
- if(nodes.length){
-  const larger=nodes.concat(Array.from({length:24},(_,i)=>({...nodes[0],id:'test-extra-'+i})));
-  const grown=calc(d.id,mode,width,larger);assertGeometry(larger,grown);assert(grown.height>l.height,'New nodes reserve more space');
- }
- const expectedW=mode==='compact'?52:336;assert.equal(l.cardW,expectedW);assert.equal(l.cardH,mode==='compact'?52:80);
+ geometry(nodes,l);tested++;
+ const sample=nodes.filter(n=>n.skill===nodes[0].skill);geometry(sample,calc(d.id,mode,width,nodes,nodes[0].skill));
+ const larger=nodes.concat(Array.from({length:24},(_,i)=>({...nodes[0],id:'test-extra-'+i,links:[]})));
+ const grown=calc(d.id,mode,width,larger);geometry(larger,grown);assert(grown.height>=l.height,'New nodes reserve space');
+ assert.equal(l.cardW,mode==='compact'?52:336);assert.equal(l.cardH,mode==='compact'?52:80);
 }
 for(const width of [390,1440])for(const mode of ['compact','expanded']){
- const r=calc('overview',mode,width),nodes=catalogue.achievements;
- assert.equal(r.positions.size,nodes.length);assert.equal(r.sectors.length,8);
- const core=r.sectors.find(s=>s.id==='convergence');
- assert.equal(core.x,r.origin.x);assert.equal(core.y,r.origin.y);
- const pts=[...r.positions.values()];
- for(let i=0;i<pts.length;i++){
-  const p=pts[i];assert(p.x-r.cardW/2>=0&&p.x+r.cardW/2<=r.width&&p.y-p.h/2>=0&&p.y+p.h/2<=r.height);
-  for(let j=i+1;j<pts.length;j++){const q=pts[j];assert(Math.abs(p.x-q.x)>=r.cardW||Math.abs(p.y-q.y)>=(p.h+q.h)/2,'Overview cards do not overlap')}
- }
- for(const n of nodes)assert.equal(r.positions.get(n.id).sector,n.domain);
- for(const a of r.sectors)for(const b of r.sectors)if(a!==b)assert(Math.abs(a.x-b.x)>=(a.width+b.width)/2||Math.abs(a.y-b.y)>=(a.height+b.height)/2,'Separate sectors');
- console.log('Overview',mode,width,r.width,r.height);
+ const l=calc('overview',mode,width),nodes=catalogue.achievements;geometry(nodes,l,true);assert.equal(l.sectors.length,8);
+ const centre=l.positions.get('x-final');assert(centre.x===l.origin.x&&centre.y===l.origin.y,'Derived title at shared origin');
+ for(const a of l.sectors)for(const b of l.sectors)if(a!==b)assert(Math.abs(a.x-b.x)>=(a.width+b.width)/2||Math.abs(a.y-b.y)>=(a.height+b.height)/2,'Domain sector bounds separate');
+ console.log('Overview',mode,width,l.width,l.height);
 }
-console.log('PASS:',tested,'domain/mode/viewport layouts + four full atlas layouts, no overlaps, expandable catalogue');
+const stress=catalogue.achievements.concat(catalogue.achievements.filter(n=>n.domain!=='convergence').flatMap(n=>[1,2,3,4].map(i=>({...n,id:n.id+'-test-extra-'+i,links:n.links.map(id=>id+'-test-extra-'+i)}))));
+geometry(stress,calc('overview','compact',390,stress),true);
+const convergenceGrowth=catalogue.achievements.concat(Array.from({length:31},(_,i)=>({...catalogue.achievements.find(n=>n.kind==='convergence'),id:'convergence-extra-'+i})));
+for(const mode of ['compact','expanded'])geometry(convergenceGrowth,calc('overview',mode,390,convergenceGrowth),true);
+console.log('PASS:',tested,'domain/mode/viewport layouts + skill focus + expanded catalogue + four connected full atlases and',stress.length,'node stress; no node overlap or dangling branch.');

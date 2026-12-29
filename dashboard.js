@@ -77,7 +77,9 @@
   const first=month+'-01',start=calendarStart(first),grid=$('dCalendar');
   $('dMonthLabel').textContent=fmt(first,{month:'long',year:'numeric'});
   grid.replaceChildren();
-  for(let n=0;n<42;n++){
+  const nextMonth=new Date(parse(first));nextMonth.setUTCMonth(nextMonth.getUTCMonth()+1);
+  const cells=7*Math.ceil((nextMonth.getTime()-parse(start))/dayMs/7);
+  for(let n=0;n<cells;n++){
    const date=offset(start,n),r=result(date),inMonth=date.startsWith(month),day=Number(date.slice(8));
    if(!inMonth){grid.append(el('span','dash-date-empty'));continue;}
    const b=taskButton(String(day),fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(r?', '+r.count+' of '+r.total+' dailies complete':''),()=>window.dashboardChooseDate(date));
@@ -140,7 +142,7 @@
   const row=el('div','dash-todo-row'+(t.done?' is-done':''));
   const check=taskButton('',(t.done?'Mark incomplete: ':'Complete: ')+t.text,()=>toggle(t));check.className='dash-todo-check';check.setAttribute('role','checkbox');check.setAttribute('aria-checked',String(t.done));check.append(el('i'));
   const label=el('span','dash-todo-text',t.text);if(t.due&&!short){const due=el('small','',fmt(t.due,{day:'numeric',month:'short'}));if(!t.done&&t.due<meta.day)due.className='overdue';label.append(due)}
-  const pin=taskButton(t.priority?'★':'☆',(t.priority?'Remove priority: ':'Prioritise: ')+t.text,()=>priority(t));pin.className='dash-pin'+(t.priority?' is-pinned':'');pin.setAttribute('aria-pressed',String(t.priority));
+  const pin=taskButton('',(t.priority?'Remove priority: ':'Prioritise: ')+t.text,()=>priority(t));pin.className='dash-pin'+(t.priority?' is-pinned':'');pin.setAttribute('aria-pressed',String(t.priority));pin.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="'+(t.priority?'M7 0h2v3h1v2h6v2h-2v2h-2v2h1v5h-2v-2H9v-1H7v1H5v2H3v-5h1V9H2V7H0V5h6V3h1z':'M7 0h2v3h1v2h6v2h-2v2h-2v2h1v5h-2v-2H9v-1H7v1H5v2H3v-5h1V9H2V7H0V5h6V3h1zM7 4v3H3v1h2v2h1v3h1v-2h2v2h1v-3h1V8h2V7H9V4z')+'"/></svg>';
   row.append(check,label,pin);
   if(!short){const del=taskButton('×','Delete: '+t.text,()=>{planner.todos=planner.todos.filter(x=>x.id!==t.id);savePlanner();renderPlanner();renderCalendar()});del.className='dash-delete';row.append(del);}
   return row;

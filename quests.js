@@ -2,6 +2,28 @@
   const root=document.getElementById('quests');
   const get=id=>document.getElementById('q'+id);
   const dialog=root.querySelector('dialog'), input=dialog.querySelector('input');
+  const phaseRules=window.dashboardRoutines,windowsDialog=get('WindowsDialog');
+  let phaseView='auto',lastAutoPhase='',windowsKey='',windows={...phaseRules.defaults};
+  const phaseNames={morning:'Morning',daytime:'Daytime',night:'Night',all:'All tasks',streaks:'Streaks'};
+  function readWindows(){
+    const next=key+':routine-windows-v1';if(next===windowsKey)return;windowsKey=next;windows={...phaseRules.defaults};
+    try{const saved=JSON.parse(localStorage.getItem(next));if(phaseRules.valid(saved))windows=saved}catch{}
+  }
+  const nowPhase=()=>phaseRules.current(new Date(),timezone(),windows);
+  function selectedPhase(){return phaseView==='auto'?(view===day?nowPhase():'all'):phaseView}
+  const phaseOf=n=>phaseRules.taskPhase(n,config('Schedule',n).phase);
+  function setPhase(next){phaseView=next;render()}
+  window.dashboardShowStreaks=()=>setPhase('streaks');
+  root.querySelectorAll('[data-phase]').forEach(button=>button.onclick=()=>setPhase(button.dataset.phase));
+  get('Now').onclick=()=>{view=day;setPhase('auto');root.querySelector('[data-phase="'+selectedPhase()+'"]').focus({preventScroll:true})};
+  get('Windows').onclick=()=>{readWindows();get('MorningStart').value=windows.morning;get('DaytimeStart').value=windows.daytime;get('NightStart').value=windows.night;get('WindowsError').textContent='';windowsDialog.showModal()};
+  get('WindowsCancel').onclick=()=>windowsDialog.close();
+  get('WindowsForm').onsubmit=e=>{e.preventDefault();const choice={morning:get('MorningStart').value,daytime:get('DaytimeStart').value,night:get('NightStart').value};
+    if(!phaseRules.valid(choice)){get('WindowsError').textContent='Choose morning, daytime and night times in chronological order.';return}
+    try{localStorage.setItem(windowsKey,JSON.stringify(choice))}catch{get('WindowsError').textContent='Device storage unavailable. Times were not saved.';return}
+    windows=choice;windowsDialog.close();phaseView='auto';render();
+  };
+  const destination=(g,n)=>g==='Schedule'?(config(g,n).destination??(n==='Study'?'study':'')):'';
   const routine=['Wake up and hygiene','Stretching','Study','Running','Chess practice','Dailies','Reading','Creative practice','Prepare for tomorrow'];
   const defaults=['Chess puzzles','Wordle','RNGdle','Microsoft Rewards','AniList','Discord channel change'];
   const training=['Rest day','Easy run or walk','Recovery walk','Aerobic practice','Recovery walk','Easy run or walk','Longer easy walk or run'];
@@ -56,7 +78,7 @@
       data.records[crypto.randomUUID()]=entry;
       save();
     },
-    select(next){document.getElementById("pEdit")?.close();record.close();dialog.close();key=next;founder=false;ready=next===guestKey;data={history:{},custom:{}};read();day=today();view=day;window.selectStudyAccount?.(next);refresh()},
+    select(next){document.getElementById("pEdit")?.close();record.close();dialog.close();windowsDialog.close();phaseView='auto';key=next;founder=false;ready=next===guestKey;data={history:{},custom:{}};read();day=today();view=day;window.selectStudyAccount?.(next);refresh()},
     reload(){read();refresh();edit()}
   };
   let view=day;
@@ -90,38 +112,45 @@
   const done=(name,n=0)=>data.history[dateKey(n)]?.includes(id(name))||false;
   function choose(date){
     if(!date)return;
-    view=date;render();
+    if(view!==date)phaseView='auto';view=date;render();
   }
   window.dashboardChooseDate=date=>{if(/^\d{4}-\d{2}-\d{2}$/.test(date)&&date>='2020-01-01'&&date<='2099-12-31')choose(date)};
   get('Calendar').onchange=e=>{if(e.target.validity.valid)choose(e.target.value)};
   get('Today').onclick=()=>choose(day);
   function render(){
     const live=view===day;
-    const current=active();
+    readWindows();const current=active();
+    const phase=selectedPhase();lastAutoPhase=nowPhase();
+    const schedule=phase==='all'?current.Schedule:phase==='streaks'?[]:current.Schedule.filter(n=>n!=='Dailies'&&phaseOf(n)===phase);
+    root.querySelectorAll('[data-phase]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.phase===phase)));
+    get('SchedulePanel').hidden=phase==='streaks';document.getElementById('dStreakPanel').hidden=phase!=='streaks';
+    const ranges={morning:windows.morning+'–'+windows.daytime,daytime:windows.daytime+'–'+windows.night,night:windows.night+'–'+windows.morning};
+    get('PhaseStatus').textContent=!live?(view<day?'Past date · read only':'Future date · preview'):(phaseView==='auto'?'Now: ': '')+phaseNames[phase]+(ranges[phase]?' · '+ranges[phase]:phase==='all'?' · Full checklist':' · Recurring check-ins');
+    get('Now').hidden=!live||phaseView==='auto';get('Now').disabled=get('Now').hidden;get('Windows').disabled=!live||!ready;
     if(ready&&live&&(current.Schedule.length||current.Dailies.length||data.plans?.[day])&&JSON.stringify(data.plans?.[day])!==JSON.stringify(current)){
       data.plans??={};data.plans[day]=current;save();
     }
     const completed=current.Dailies.filter(n=>done(n)).length;
     const complete=n=>n==='Dailies'?completed===current.Dailies.length:done(n);
-    const count=current.Schedule.filter(complete).length;
-    get('Edit').disabled=!live||!ready;
+    const count=schedule.filter(complete).length;
+    get('Edit').disabled=!live||!ready;get('Edit').hidden=phase==='streaks';
     get('EditDailies').disabled=!live||!ready;
     get('Calendar').value=view;
     get('Today').hidden=live;
     get('Date').textContent=dateAt(0).toLocaleDateString('en-IE',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'});
-    get('Count').textContent=count+' / '+current.Schedule.length+' complete';
-    get('Bar').innerHTML='<i class="filled"></i>'.repeat(count)+'<i></i>'.repeat(current.Schedule.length-count);
+    get('Count').textContent=(phase==='streaks'?completed+' / '+current.Dailies.length:count+' / '+schedule.length)+' complete';
+    get('Bar').innerHTML='<i class="filled"></i>'.repeat(count)+'<i></i>'.repeat(schedule.length-count);
     document.getElementById('dDailyCount').textContent=completed+' / '+current.Dailies.length;
     get('Note').textContent=!live?(view>day?'Preview only':data.plans?.[view]?'History · read only':'Earlier check-ins shown on current list'):'Resets at midnight · '+timezone().replaceAll('_',' ');
     remind();
-    renderList(current.Schedule,false,live,current,completed);
+    renderList(schedule,false,live,current,completed);
     renderList(current.Dailies,true,live,current,completed);
     window.dashboardRender?.(structuredClone(data),{day,view,current:structuredClone(current),key});
   }
   function renderList(items,isDaily,live,current,completed){
     const list=isDaily?get('DailyList'):get('List'), taskGroup=isDaily?'Dailies':'Schedule';
     list.replaceChildren();
-    if(!items.length){const empty=document.createElement('p');empty.className='dash-empty';empty.textContent=live?'No quests scheduled. Edit to add your own.':'No quests recorded.';list.append(empty)}
+    if(!items.length){const empty=document.createElement('p');empty.className='dash-empty';empty.textContent=live?(isDaily?'No streaks scheduled. Edit to add your own.':'No tasks in this routine. Edit to add one, or choose All.'):'No quests recorded.';list.append(empty)}
     items.forEach((name,index)=>{
       const row=document.createElement('button');
       row.type='button';row.className=isDaily?'task daily':'task';
@@ -131,7 +160,7 @@
       row.disabled=!live||!ready;
       row.innerHTML='<i aria-hidden="true"></i><span></span>';
       const label=row.querySelector('span');label.className='dash-task-label';
-      label.textContent=taskLabel(taskGroup,name);
+      label.textContent=bundle?'Daily streaks':taskLabel(taskGroup,name);
       const hint=bundle?completed+' / '+current.Dailies.length+' complete':taskHint(taskGroup,name);
       if(founder&&name==='Anki'){
         const deck=document.createElement('span');deck.className='decks';
@@ -148,9 +177,7 @@
           box.title=dateKey(n)+(done(name,n)?' completed':' incomplete');week.append(box);
         }
         label.append(week);
-        const {streak,best,count}=questStats(data,name,view);
-        const metrics=document.createElement('span');metrics.className='detail';
-        metrics.textContent='Best '+best+' · '+count+' logged';label.append(metrics);
+        const {streak}=questStats(data,name,view);
         const result=data.results?.[view+':'+id(name)];
         if(result){const line=document.createElement('span');line.className='detail';line.textContent=result;label.append(line)}
         row.insertAdjacentHTML('beforeend','<strong class="dash-streak-number">'+icon(flame,15)+streak+'</strong>');
@@ -160,7 +187,7 @@
         row.disabled=false;row.classList.add('dash-bundle');row.removeAttribute('role');row.removeAttribute('aria-checked');
         row.querySelector('i').remove();row.insertAdjacentHTML('afterbegin','<span class="dash-bundle-icon" aria-hidden="true">'+icon(flame,18)+'</span>');
         row.insertAdjacentHTML('beforeend','<strong>›</strong>');
-        row.onclick=()=>document.getElementById('dStreakPanel').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+        row.onclick=()=>{setPhase('streaks');root.querySelector('[data-phase=streaks]').focus({preventScroll:true})};
       }else row.onclick=()=>{
         if(today()!==day||view!==day){refresh();return}
         const checked=new Set(data.history[day]);
@@ -173,6 +200,8 @@
         wrap.className='dailyWrap';edit.className='recordButton';edit.type='button';
         edit.textContent='Edit';edit.setAttribute('aria-label','Edit streak and result for '+name);
         edit.onclick=()=>openRecord(name);wrap.append(row,edit);list.append(wrap);
+      }else if(!isDaily&&!bundle&&destination(taskGroup,name)==='study'){
+        const wrap=document.createElement('div'),jump=document.createElement('button');wrap.className='dash-task-wrap';jump.className='dash-task-link';jump.type='button';jump.textContent='Study';jump.setAttribute('aria-label','Open Learning Hall for '+taskLabel(taskGroup,name));jump.onclick=()=>window.openStudy();wrap.append(row,jump);list.append(wrap);
       }else list.append(row);
     });
   }
@@ -209,14 +238,14 @@
   setInterval(remind,30000);remind();
   window.addEventListener('popstate',()=>record.close());
   function refresh(){
-    if(day!==today()){day=today();view=day;record.close();dialog.close();document.getElementById('dWorkspace').scrollTop=0}
+    if(day!==today()){day=today();view=day;phaseView='auto';record.close();dialog.close();windowsDialog.close();document.getElementById('dWorkspace').scrollTop=0}
     render();
     window.updateProfile?.();
   }
-  window.refreshQuests=()=>{view=day;document.getElementById('dWorkspace').scrollTop=0;refresh()};
+  window.refreshQuests=()=>{view=day;phaseView='auto';document.getElementById('dWorkspace').scrollTop=0;refresh()};
   root.addEventListener('click',e=>{if(e.target.closest('button'))playClick()});
   function edit(){
-    get('Heading').textContent=group()+' quests';
+    get('Heading').textContent=daily?'Manage streaks':'Manage routines';
     const container=get('Custom'),g=group();
     container.replaceChildren();
     const items=ordered(g,allNames(g).filter(n=>n!=='Dailies'));
@@ -229,13 +258,16 @@
       details.placeholder='Default: '+(taskHint(g,name)||'No objective');
       const specific=field("Today's objective (optional)",data.questObjectives?.[day]?.[g]?.[id(name)]||'',150);
       specific.placeholder='Override for today only';
+      let phase,dest;
+      const selector=(label,items,value)=>{const l=make('label',label),n=document.createElement('select');for(const [v,t] of items){const option=document.createElement('option');option.value=v;option.textContent=t;n.append(option)}n.value=value;l.append(n);return n};
+      if(g==='Schedule'){phase=selector('Routine',phaseRules.phases.map(p=>[p,phaseNames[p]]),phaseOf(name));dest=selector('Open tool',[['','None'],['study','Learning Hall']],destination(g,name))}
       const weekdays=make('div');weekdays.className='quest-days';
       const checks=[1,2,3,4,5,6,0].map((d,i)=>{const l=document.createElement('label'),n=document.createElement('input');n.type='checkbox';n.checked=!c.days||c.days.includes(d);l.append(n,['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]);weekdays.append(l);return [d,n]});
       const actions=make('div');actions.className='quest-actions';
       const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;actions.append(b);b.onclick=fn;return b};
       button('Save',()=>{const label=title.value.trim();if(!label)return title.focus();data.questObjectives??={};data.questObjectives[day]??={};data.questObjectives[day][g]??={};
         Object.defineProperty(data.questObjectives[day][g],id(name),{value:specific.value.trim(),enumerable:true,configurable:true,writable:true});
-        changeConfig(g,name,{label,details:details.value.trim(),days:checks.filter(([,n])=>n.checked).map(([d])=>d)});edit()});
+        changeConfig(g,name,{label,details:details.value.trim(),days:checks.filter(([,n])=>n.checked).map(([d])=>d),...(g==='Schedule'?{phase:phase.value,destination:dest.value}:{})});edit()});
       button(c.paused?'Resume':'Pause',()=>{changeConfig(g,name,{paused:!c.paused});edit()});
       button(c.archived?'Restore':'Archive',()=>{changeConfig(g,name,{archived:!c.archived});edit()});
       button('Delete',()=>{if(confirm('Remove '+taskLabel(g,name)+' from your routine? Past activity is retained.')){changeConfig(g,name,{deleted:true});edit()}});
@@ -244,7 +276,7 @@
       container.append(box);
     }
   }
-  function openEditor(isDaily){daily=isDaily;get('Details').hidden=false;get('Details').value='';input.value='';input.setCustomValidity('');edit();dialog.showModal()}
+  function openEditor(isDaily){daily=isDaily;get('NewPhaseLabel').hidden=isDaily;get('NewPhase').value=phaseRules.phases.includes(selectedPhase())?selectedPhase():'daytime';get('Details').hidden=false;get('Details').value='';input.value='';input.setCustomValidity('');edit();dialog.showModal()}
   get('Edit').onclick=()=>openEditor(false);get('EditDailies').onclick=()=>openEditor(true);
   get('Close').onclick=()=>dialog.close();
   input.oninput=()=>input.setCustomValidity('');
@@ -262,12 +294,13 @@
       data.instructions??={};
       data.instructions[group()]={...data.instructions[group()],[name]:hint};
     }
+    if(group()==='Schedule'){data.questPrefs??={};data.questPrefs.Schedule??={};Object.defineProperty(data.questPrefs.Schedule,id(name),{value:{...config('Schedule',name),phase:get('NewPhase').value},enumerable:true,writable:true,configurable:true})}
     get('Details').value='';input.value='';save();edit();render();
   };
   get('Back').onclick=()=>returnToMenu();
   root.onkeydown=e=>{if(e.key==='Escape'&&!root.querySelector("dialog[open]"))returnToMenu()};
-  window.addEventListener('popstate',()=>dialog.close());
-  window.addEventListener('storage',e=>{if(e.key===key){read();refresh();edit()}});
+  window.addEventListener('popstate',()=>{dialog.close();windowsDialog.close()});
+  window.addEventListener('storage',e=>{if(e.key===key){read();refresh();edit()}else if(e.key===windowsKey){windowsKey='';readWindows();render()}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-  setInterval(()=>{if(day!==today())refresh()},10000);
+  setInterval(()=>{if(day!==today())refresh();else if(!root.inert&&view===day&&nowPhase()!==lastAutoPhase)render()},10000);
 })();

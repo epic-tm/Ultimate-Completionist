@@ -61,120 +61,247 @@ function showTooltip(anchor,n){
 let current=null,listMode=false,mode='compact',query='';
 try{if(localStorage.getItem('uc-tree-view-v2')==='expanded')mode='expanded'}catch{}
 const domInfo=id=>ucCatalogue.domains.find(d=>d.id===id);
-// A stable chapter map, not a radial scatter plot. Every skill has a band,
-// every discipline has a lane, and every difficulty has its own column.
-// New nodes automatically reserve space instead of overlapping old ones.
-const tierOrder=['I','II','III','IV','V','L']; // Detail classifications remain in the catalogue.
+// A Minecraft-style family tree uses one primary progression parent per node.
+// All remaining progression/convergence links remain in the detail panel.
+// Category roots are navigation, not claimable milestones or prerequisites.
+const tierOrder=['I','II','III','IV','V','L'];
 const navigationCategories=()=>ucAllCategories.filter(d=>d.id!=='convergence');
-function layoutDomain(nodes,d,compact,showSkillHeaders=true,measuredOverride=null){
- const positions=new Map(),hubs=new Map(),bands=[],lanes=[],columns=[];
- const cardW=compact?52:336,cardH=compact?52:80,gapX=compact?28:40,gapY=compact?15:24;
- const measured=measuredOverride||(compact?null:typeof measureExpanded==='function'?measureExpanded(nodes):null);
- const nodeH=n=>compact?52:Math.max(cardH,measured?.get(n.id)??(32+22*Math.ceil((n.title||n.name||'').length/26)+22*Math.ceil((n.desc||n.requirement||'').length/26)));
- const pad=26,labelW=0,stepX=cardW+gapX,stepY=cardH+gapY;
- const skillNames=[...new Set([...(d.skills||[]).map(s=>s.name),...nodes.map(n=>n.skill)])];
- let y=20,first=null,maxDepth=0;
- for(const skill of skillNames){
-  const group=nodes.filter(n=>n.skill===skill);if(!group.length)continue;
-  const byId=new Map(group.map(n=>[n.id,n])),depths=new Map(),visiting=new Set();
-  // Links are suggested progression, not unlock prerequisites. Only the layout uses them.
-  function depth(n){if(depths.has(n.id))return depths.get(n.id);if(visiting.has(n.id))return 0;visiting.add(n.id);const parents=(n.links||[]).map(id=>byId.get(id)).filter(Boolean);const value=parents.length?1+Math.max(...parents.map(depth)):0;visiting.delete(n.id);depths.set(n.id,value);return value}
-  group.forEach(depth);const max=Math.max(...depths.values());maxDepth=Math.max(maxDepth,max);
-  const bandStart=y;hubs.set(skill,{x:pad,y:y+14});y+=showSkillHeaders?32:4;
-  for(const discipline of [...new Set(group.map(n=>n.discipline||'General'))]){
-   const list=group.filter(n=>(n.discipline||'General')===discipline),buckets=Array.from({length:max+1},(_,i)=>list.filter(n=>depths.get(n.id)===i));
-   const laneTop=y,rows=Math.max(...buckets.map(b=>b.length),1);
-   const rowHeights=Array.from({length:rows},(_,row)=>Math.max(cardH,...buckets.map(b=>b[row]?nodeH(b[row]):0)));
-   let offset=26;const centres=rowHeights.map(h=>{const cy=offset+h/2;offset+=h+gapY;return cy});
-   const lane={skill,discipline,top:laneTop,height:offset,mid:laneTop+centres[0]};lanes.push(lane);
-   for(let c=0;c<buckets.length;c++) for(let row=0;row<buckets[c].length;row++){
-    const n=buckets[c][row],p={x:pad+cardW/2+c*stepX,y:laneTop+centres[row],h:nodeH(n),rowH:rowHeights[row],lane,c,row};positions.set(n.id,p);if(!first)first=p;
-   }
-   y+=offset+6;
-  }
-  bands.push({skill,top:bandStart,height:y-bandStart,count:group.length});y+=12;
+const TREE_PAD=24;
+function makeTree(nodes,d,scope=''){
+ const lookup=new Map(nodes.map(n=>[n.id,n])),depths=new Map(),visiting=new Set();
+ function depth(n){if(depths.has(n.id))return depths.get(n.id);if(visiting.has(n.id))return 0;visiting.add(n.id);
+  const parents=(n.links||[]).map(id=>lookup.get(id)).filter(p=>p&&p.skill===n.skill);
+  const value=parents.length?1+Math.max(...parents.map(depth)):0;visiting.delete(n.id);depths.set(n.id,value);return value;
  }
- const width=pad*2+cardW+maxDepth*stepX;
- const origin=first?{x:first.x,y:first.y}:{x:width/2,y:32};
- return {positions,hubs,bands,lanes,columns,width,height:y+pad,origin,cardW,cardH,labelW,pad,stepX,stepY};
+ nodes.forEach(depth);
+ const root={id:'@'+d.id,domain:d.id,label:scope||d.label||d.name,icon:d.icon||d.symbol,kind:'domain',children:[]};
+ const names=[...new Set([...(d.skills||[]).map(s=>s.name),...nodes.map(n=>n.skill)])];
+ const skills=new Map(),items=new Map(nodes.map(n=>[n.id,{...n,children:[],kind:'achievement'}]));
+ for(const name of names){const group=nodes.filter(n=>n.skill===name);if(!group.length)continue;
+  const hub={id:'@'+d.id+':'+name,domain:d.id,skill:name,label:name,icon:(group.find(n=>!n.hidden)?.icon||group.find(n=>!n.hidden)?.symbol||d.icon||d.symbol),kind:'skill',children:[]};
+  skills.set(name,hub);
+  for(const n of group){
+   // Prefer a concrete cross-discipline progression only when there is no
+   // equally direct path within the same discipline. Deepest real parent
+   // wins so milestones do not bypass their intermediate route.
+   const parents=(n.links||[]).map(id=>lookup.get(id)).filter(p=>p&&p.skill===n.skill&&depth(p)<depth(n));
+   parents.sort((a,b)=>depth(b)-depth(a)||Number(b.discipline===n.discipline)-Number(a.discipline===n.discipline));
+   (parents[0]?items.get(parents[0].id):hub).children.push(items.get(n.id));
+  }
+  // Single trunk skills already have a natural entry; no artificial node.
+  if(scope){root.children=hub.children;root.icon=hub.icon;root.skill=scope}
+  else if(hub.children.length===1){root.children.push(hub.children[0]);skills.set(name,hub.children[0])}
+  else root.children.push(hub);
+ }
+ return {root,skills};
 }
-// A full, pannable atlas: skill trees are packed into seven independent
-// sectors arranged around the convergence core. Cards remain upright.
+function tidyTree(tree,compact,measured,axis='right'){
+ const vertical=axis==='up'||axis==='down',flip=axis==='up'||axis==='left',cardW=compact?52:336,cardH=compact?52:80;
+ const nodeHeight=n=>n.kind!=='achievement'?52:compact?52:Math.max(cardH,measured?.get(n.id)??(32+22*Math.ceil((n.title||n.name||'').length/26)+22*Math.ceil((n.desc||n.requirement||'').length/26)));
+ const nodeWidth=n=>n.kind==='achievement'?cardW:52;
+ const sizes=n=>({w:nodeWidth(n),h:nodeHeight(n)});
+ const minGap=compact?12:20,depthGap=compact?16:30;
+ const across=n=>vertical?nodeWidth(n):nodeHeight(n),along=n=>vertical?nodeHeight(n):nodeWidth(n);
+ // Arrange siblings against each other's depth contours. Unlike a lane or
+ // leaf-row grid, differently shaped subtrees can share their empty pockets.
+ const merge=(a,b)=>{for(const [depth,r] of b){const q=a.get(depth);a.set(depth,q?{min:Math.min(q.min,r.min),max:Math.max(q.max,r.max)}:{...r})}};
+ const levelSizes=[];
+ function build(n,depth=0){
+  levelSizes[depth]=Math.max(levelSizes[depth]||0,along(n));
+  const records=[],contour=new Map(),roots=[];
+  for(const child of n.children){const block=build(child,depth+1);let offset=0;
+   if(roots.length){let shift=-Infinity;for(const [column,r] of block.contour){const occupied=contour.get(column);if(occupied)shift=Math.max(shift,occupied.max+minGap-r.min)}offset=Number.isFinite(shift)?shift:0;}
+   for(const r of block.records){r.cross+=offset;records.push(r)}
+   merge(contour,new Map([...block.contour].map(([d,r])=>[d,{min:r.min+offset,max:r.max+offset}])));roots.push(offset);
+  }
+  const centre=roots.length?Math.round((roots[0]+roots[roots.length-1])/2):0;
+  for(const r of records)r.cross-=centre;
+  for(const r of contour.values()){r.min-=centre;r.max-=centre}
+  contour.set(depth,{min:-across(n)/2,max:across(n)/2});records.unshift({node:n,depth,cross:0});
+  return {records,contour};
+ }
+ const {records}=build(tree.root),depths=[];
+ let step=0;for(let i=0;i<levelSizes.length;i++){depths[i]=step+levelSizes[i]/2;step+=levelSizes[i]+depthGap;}
+ const positions=new Map(),anchors=new Map(),allPoints=new Map(),edges=[];
+ for(const r of records){const n=r.node,{w,h}=sizes(n),alongCoord=depths[r.depth]*(flip?-1:1);const p={x:vertical?r.cross:alongCoord,y:vertical?alongCoord:r.cross,w,h,levelHalf:levelSizes[r.depth]/2,rowH:h,c:r.depth,row:r.cross,lane:{skill:n.skill,discipline:n.discipline},node:n};
+  allPoints.set(n.id,p);(n.kind==='achievement'?positions:anchors).set(n.id,p);
+ }
+ // Store a direction per actual edge; the parent and sibling gutter are
+ // shared naturally, and all cards stay upright in every overview direction.
+ for(const r of records)for(const child of r.node.children)edges.push({from:r.node.id,to:child.id,axis});
+ const points=[...allPoints.values()],left=Math.min(...points.map(p=>p.x-p.w/2)),right=Math.max(...points.map(p=>p.x+p.w/2)),top=Math.min(...points.map(p=>p.y-p.h/2)),bottom=Math.max(...points.map(p=>p.y+p.h/2));
+ for(const p of points){p.x=Math.round(p.x-left+TREE_PAD);p.y=Math.round(p.y-top+TREE_PAD)}
+ return {positions,anchors,allPoints,edges,width:Math.ceil(right-left+2*TREE_PAD),height:Math.ceil(bottom-top+2*TREE_PAD),origin:allPoints.get(tree.root.id),cardW,cardH,skills:tree.skills,axis,levelSizes};
+}
+// A shared central spine avoids a single extremely tall fan of unrelated
+// skills. Each naturally sized skill family opens above or below the spine,
+// progressing outward from its own junction. No rectangular lane headings or
+// invented achievement prerequisites. The focused skill view remains the
+// classical tidy tree with its own single root.
+function packDomainTree(tree,compact,measured,axis){
+ if(tree.root.children.length<3)return tidyTree(tree,compact,measured,axis);
+ const vertical=axis==='up'||axis==='down',flip=axis==='up'||axis==='left',sign=flip?-1:1;
+ const positions=new Map(),anchors=new Map(),allPoints=new Map(),edges=[],sectionEnds=[32,32];
+ const root={x:0,y:0,w:52,h:52,node:tree.root,c:0,levelHalf:26};anchors.set(tree.root.id,root);allPoints.set(tree.root.id,root);
+ const toXY=(u,v)=>vertical?{x:v,y:u*sign}:{x:u*sign,y:v};
+ for(const child of tree.root.children){
+  const layout=tidyTree({root:child,skills:new Map()},compact,measured,axis);
+  const uSize=vertical?layout.height:layout.width,vSize=vertical?layout.width:layout.height;
+  const lane=sectionEnds[0]<=sectionEnds[1]?0:1,uStart=sectionEnds[lane],vStart=lane===0?-vSize-24:24;
+  for(const [id,p] of layout.allPoints){
+   const localAlong=vertical?p.y:p.x,u=uStart+(flip?uSize-localAlong:localAlong),v=vStart+(vertical?p.x:p.y);
+   const q={...p,...toXY(u,v)};allPoints.set(id,q);(layout.positions.has(id)?positions:anchors).set(id,q);
+  }
+  edges.push({from:tree.root.id,to:child.id,axis,trunk:true},...layout.edges);
+  sectionEnds[lane]+=uSize-8; // adjoining padded sections share 8 empty pixels
+ }
+ const points=[...allPoints.values()],left=Math.min(...points.map(p=>p.x-p.w/2)),right=Math.max(...points.map(p=>p.x+p.w/2)),top=Math.min(...points.map(p=>p.y-p.h/2)),bottom=Math.max(...points.map(p=>p.y+p.h/2));
+ for(const p of points){p.x=Math.round(p.x-left+TREE_PAD);p.y=Math.round(p.y-top+TREE_PAD)}
+ return {positions,anchors,allPoints,edges,width:Math.ceil(right-left+2*TREE_PAD),height:Math.ceil(bottom-top+2*TREE_PAD),origin:root,cardW:compact?52:336,cardH:compact?52:80,skills:tree.skills,axis};
+}
+function layoutDomain(nodes,d,compact,scope='',measuredOverride=null,axis='right'){
+ const measured=measuredOverride||(compact?null:typeof measureExpanded==='function'?measureExpanded(nodes):null),tree=makeTree(nodes,d,scope);
+ return scope?tidyTree(tree,compact,measured,axis):packDomainTree(tree,compact,measured,axis);
+}
 function layout(){
  const compact=mode==='compact',all=data();
  if(selected!=='overview'){
-  const scoped=typeof activeSkill!=='undefined'&&activeSkill;
-  return layoutDomain(scoped?all.filter(n=>n.skill===scoped):all,domInfo(selected),compact,!scoped);
+  const scope=typeof activeSkill!=='undefined'&&activeSkill||'';
+  return layoutDomain(scope?all.filter(n=>n.skill===scope):all,domInfo(selected),compact,scope);
  }
- const cardW=compact?52:336,cardH=compact?52:80;
- const measured=compact?null:typeof measureExpanded==='function'?measureExpanded(all):null;
- // In Overview compress each skill into a small tree: no discipline rows or
- // duplicated labels. Depth is still determined by actual progression links.
- function overviewSkill(list,skill){
-  const pos=new Map(),lookup=new Map(list.map(n=>[n.id,n])),depths=new Map(),visiting=new Set();
-  function depth(n){if(depths.has(n.id))return depths.get(n.id);if(visiting.has(n.id))return 0;visiting.add(n.id);const parents=(n.links||[]).map(id=>lookup.get(id)).filter(Boolean);const v=parents.length?1+Math.max(...parents.map(depth)):0;visiting.delete(n.id);depths.set(n.id,v);return v}
-  list.forEach(depth);const max=Math.max(0,...depths.values()),buckets=Array.from({length:max+1},(_,i)=>list.filter(n=>depths.get(n.id)===i));
-  const gx=compact?24:40,gy=compact?16:24,pad=14;
-  const heightOf=n=>compact?52:Math.max(80,measured?.get(n.id)??(32+22*Math.ceil((n.title||n.name||'').length/26)+22*Math.ceil((n.desc||n.requirement||'').length/26)));
-  const rows=Math.max(...buckets.map(b=>b.length),1),heights=Array.from({length:rows},(_,i)=>Math.max(cardH,...buckets.map(b=>b[i]?heightOf(b[i]):0)));
-  let oy=28;const centres=heights.map(h=>{const y=oy+h/2;oy+=h+gy;return y});const lane={skill,discipline:'Overview'};
-  for(let c=0;c<buckets.length;c++)for(let row=0;row<buckets[c].length;row++){const n=buckets[c][row];pos.set(n.id,{x:pad+cardW/2+c*(cardW+gx),y:centres[row],h:heightOf(n),rowH:heights[row],lane,c,row})}
-  return {positions:pos,width:pad*2+cardW+max*(cardW+gx),height:oy+4};
+ const cardW=compact?52:336,cardH=compact?52:80,measured=compact?null:typeof measureExpanded==='function'?measureExpanded(all):null;
+ const positions=new Map(),anchors=new Map(),allPoints=new Map(),edges=[],sectors=[];
+ // Seven outward-facing families. Align their actual shared roots toward the
+ // middle; their cards are never rotated. Pack only the sector bounds, not
+ // disconnected skill blocks.
+ const directions=['up','right','right','down','down','left','left'];
+ const categories=navigationCategories();
+ for(let i=0;i<categories.length;i++){
+  const d=categories[i],axis=directions[i],layout=layoutDomain(all.filter(n=>n.domain===d.id),domInfo(d.id),compact,'',measured,axis);
+  sectors.push({id:d.id,name:d.name||d.label,layout,axis,width:layout.width,height:layout.height,x:0,y:0});
  }
- const positions=new Map(),sectors=[],hubs=new Map(),bands=[],lanes=[],columns=[];
- const categories=[...navigationCategories(),...ucAllCategories.filter(d=>d.id==='convergence')];
- for(const d of categories){
-  const nodes=all.filter(n=>n.domain===d.id),skills=[...new Set(nodes.map(n=>n.skill))];
-  if(d.id==='convergence'){
-   // The final title sits at the centre, surrounded by the actual convergence
-   // achievements. Their evidence links remain available in the details panel.
-   const rest=nodes.filter(n=>n.kind!=='final'),final=nodes.find(n=>n.kind==='final');
-   const cols=5,rows=Math.max(3,Math.ceil(nodes.length/cols)|1),w=cardW+(compact?24:40);
-   const maxH=compact?52:Math.max(80,...nodes.map(n=>measured?.get(n.id)??(32+22*Math.ceil((n.title||n.name||'').length/26)+22*Math.ceil((n.desc||n.requirement||'').length/26))));
-   const h=maxH+(compact?22:34),centerCol=Math.floor(cols/2),centerRow=Math.floor(rows/2);
-   const layout={positions:new Map(),width:cols*w+24,height:rows*h+24};
-   const slots=[];for(let row=0;row<rows;row++)for(let c=0;c<cols;c++)if(c!==centerCol||row!==centerRow)slots.push({c,row});
-   slots.sort((a,b)=>Math.hypot(a.c-centerCol,a.row-centerRow)-Math.hypot(b.c-centerCol,b.row-centerRow));
-   const put=(n,c,row)=>layout.positions.set(n.id,{x:12+(c+.5)*w,y:12+(row+.5)*h,h:compact?52:Math.max(80,measured?.get(n.id)??maxH),rowH:maxH,lane:{skill:n.skill,discipline:n.discipline},c,row});
-   rest.forEach((n,i)=>put(n,slots[i].c,slots[i].row));if(final)put(final,centerCol,centerRow);
-   sectors.push({id:d.id,name:d.name||d.label,blocks:[{skill:'',layout,x:0,y:44}],width:layout.width+24,height:layout.height+88,x:0,y:0});continue;
+ const coreNodes=all.filter(n=>n.domain==='convergence'),final=coreNodes.find(n=>n.kind==='final'),rest=coreNodes.filter(n=>n.kind!=='final');
+ // Convergence achievements are organised around the final node, with room
+ // in the four axial streets for the seven outward domain trunks.
+ const maxH=compact?52:Math.max(80,...coreNodes.map(n=>measured?.get(n.id)??(32+22*Math.ceil((n.title||n.name||'').length/26)+22*Math.ceil((n.desc||n.requirement||'').length/26))));
+ const sx=cardW+(compact?18:32),sy=maxH+(compact?18:32);
+ const groups=[[],[],[],[]],groupNames=[...new Set(rest.map(n=>n.skill))];rest.forEach(n=>groups[groupNames.indexOf(n.skill)%4].push(n));
+ const rings=Math.max(2,Math.ceil(Math.sqrt(Math.max(1,...groups.map(g=>g.length)))));
+ const coreW=sx*rings*2+cardW,coreH=sy*rings*2+maxH;
+ const core={id:'convergence',name:'Convergence Core',width:coreW+2*TREE_PAD,height:coreH+2*TREE_PAD,x:0,y:0};
+ const coreSlots=[];
+ for(const [signX,signY] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
+  const quadrant=[];for(let x=1;x<=rings;x++)for(let y=1;y<=rings;y++)quadrant.push([x*signX,y*signY]);
+  quadrant.sort((a,b)=>Math.max(Math.abs(a[0]),Math.abs(a[1]))-Math.max(Math.abs(b[0]),Math.abs(b[1]))||Math.abs(a[0])+Math.abs(a[1])-Math.abs(b[0])-Math.abs(b[1]));
+  coreSlots.push(quadrant);
+ }
+ // Convergence families occupy their own quadrant around the shared title.
+ const slots=new Map();groups.forEach((g,i)=>g.forEach((n,j)=>slots.set(n.id,coreSlots[i][j])));
+ const coreLocal=new Map();
+ function putCore(n,x,y){const p={x,y,w:cardW,h:compact?52:Math.max(80,measured?.get(n.id)??maxH),node:{...n,kind:'achievement'},sector:'convergence',lane:{skill:n.skill,discipline:n.discipline}};coreLocal.set(n.id,p)}
+ rest.forEach((n,i)=>{const [x,y]=slots.get(n.id);putCore(n,x*sx,y*sy)});if(final)putCore(final,0,0);
+ const gaps=compact?24:56;
+ const overlapping=(a,b)=>Math.abs(a.x-b.x)<(a.width+b.width)/2+gaps&&Math.abs(a.y-b.y)<(a.height+b.height)/2+gaps;
+ // Pack sector rectangles from their inward roots, not a rigid ring whose
+ // radius is dictated by the single largest domain. Nearby sectors can
+ // nest against the empty corners of their neighbours. A small angular
+ // cost maintains the broad circular clockwise order without forcing symmetry.
+ const firstChoice=(sector,packed)=>{
+  const i=sectors.indexOf(sector),angle=-Math.PI/2+i*Math.PI*2/sectors.length,vertical=sector.axis==='up'||sector.axis==='down',dir=sector.axis==='up'||sector.axis==='left'?-1:1;
+  const root=sector.layout.origin,offX=root.x-sector.width/2,offY=root.y-sector.height/2,alongSize=vertical?sector.height:sector.width,crossSize=vertical?sector.width:sector.height;
+  const coreAlong=vertical?core.height:core.width,coreCross=vertical?core.width:core.height,rootAlongOffset=vertical?offY:offX,rootCrossOffset=vertical?offX:offY;
+  const firstU=Math.ceil(coreAlong/2+gaps+alongSize/2+dir*rootAlongOffset+1);
+  const idealCross=(vertical?Math.cos(angle):Math.sin(angle))*Math.min(coreCross/2+crossSize/4,compact?200:650);
+  // An optimum rectangle either sits at the nearest allowed coordinate or
+  // touches a separating gutter beside an already packed rectangle. Test
+  // those exact boundaries rather than a giant arbitrary grid search.
+  const us=new Set([firstU]),vs=new Set([Math.round(idealCross),0]);
+  for(const p of packed){const pa=vertical?p.y:p.x,pc=vertical?p.x:p.y,aw=vertical?p.height:p.width,cw=vertical?p.width:p.height;
+   const ad=(aw+alongSize)/2+gaps+2,cd=(cw+crossSize)/2+gaps+2;
+   us.add(Math.ceil(dir*pa+ad+dir*rootAlongOffset));us.add(Math.floor(dir*pa-ad+dir*rootAlongOffset));
+   vs.add(Math.ceil(pc+cd+rootCrossOffset));vs.add(Math.floor(pc-cd+rootCrossOffset));
   }
-  const blocks=skills.map(skill=>{
-   const list=nodes.filter(n=>n.skill===skill);
-   return {skill,layout:overviewSkill(list,skill)};
-  });
-  const area=blocks.reduce((sum,b)=>sum+b.layout.width*b.layout.height,0);
-  const target=Math.max(Math.sqrt(area*1.35),...blocks.map(b=>b.layout.width));
-  let x=0,y=44,rowH=0,w=0;
-  for(const b of blocks){
-   const l=b.layout;
-   if(x&&x+l.width>target){x=0;y+=rowH+8;rowH=0}
-   b.x=x;b.y=y;rowH=Math.max(rowH,l.height);w=Math.max(w,x+l.width);x+=l.width+12;
+  let best=null,bestCost=Infinity;
+  for(const u of us){if(u<firstU)continue;for(const v of vs){
+   if(Math.abs(idealCross)>12&&Math.sign(v)!==Math.sign(idealCross)&&Math.abs(v)>12)continue;
+   const cost=Math.hypot(u,v)+Math.abs(v-idealCross)*.14;if(cost>=bestCost)continue;
+   const candidate={...sector,x:Math.round((vertical?v:dir*u)-offX),y:Math.round((vertical?dir*u:v)-offY),distance:Math.hypot(u,v)};
+   if(packed.some(p=>overlapping(p,candidate)))continue;
+   best=candidate;bestCost=cost;
+  }}
+  if(!best){let u=firstU;do{u+=32;const v=idealCross;best={...sector,x:Math.round((vertical?v:dir*u)-offX),y:Math.round((vertical?dir*u:v)-offY),distance:Math.hypot(u,v)}}while(packed.some(p=>overlapping(p,best)))}
+  return best;
+ };
+ // A deterministic set of clockwise/counterclockwise orderings avoids
+ // penalising whichever domain happens to be packed last. Choose the most
+ // compact radial family silhouette, then tighten each rectangle in place.
+ const variants=[];for(let i=0;i<sectors.length;i++){const order=sectors.slice(i).concat(sectors.slice(0,i));variants.push(order,order.slice().reverse())}
+ variants.push(sectors.slice().sort((a,b)=>a.width*a.height-b.width*b.height),sectors.slice().sort((a,b)=>b.width*b.height-a.width*a.height));
+ let bestPacked=null,bestScore=Infinity;
+ for(const order of variants){const packed=[core];for(const sector of order)packed.push(firstChoice(sector,packed));
+  const outer=packed.slice(1),spanX=Math.max(...packed.map(p=>p.x+p.width/2))-Math.min(...packed.map(p=>p.x-p.width/2)),spanY=Math.max(...packed.map(p=>p.y+p.height/2))-Math.min(...packed.map(p=>p.y-p.height/2));
+  const score=outer.reduce((sum,p)=>sum+p.distance,0)+Math.max(...outer.map(p=>p.distance))*1.6+Math.sqrt(spanX*spanY)*.45;
+  if(score<bestScore){bestScore=score;bestPacked=outer}
+ }
+ for(const sector of sectors){const best=bestPacked.find(p=>p.id===sector.id);sector.x=best.x;sector.y=best.y}
+ const allSectors=[...sectors,core];
+ const left=Math.floor(Math.min(...allSectors.map(s=>s.x-s.width/2)))-TREE_PAD,top=Math.floor(Math.min(...allSectors.map(s=>s.y-s.height/2)))-TREE_PAD;
+ const width=Math.ceil(Math.max(...allSectors.map(s=>s.x+s.width/2))-left+TREE_PAD),height=Math.ceil(Math.max(...allSectors.map(s=>s.y+s.height/2))-top+TREE_PAD);
+ for(const sector of sectors){sector.x-=left;sector.y-=top;sector.left=Math.round(sector.x-sector.width/2);sector.top=Math.round(sector.y-sector.height/2);
+  for(const [id,p] of sector.layout.allPoints){const q={...p,x:p.x+sector.left,y:p.y+sector.top,sector:sector.id};allPoints.set(id,q);(sector.layout.positions.has(id)?positions:anchors).set(id,q)}
+  edges.push(...sector.layout.edges);sector.root=allPoints.get(sector.layout.origin.node.id);
+ }
+ core.x=-left;core.y=-top;core.left=core.x-core.width/2;core.top=core.y-core.height/2;sectors.push(core);
+ for(const [id,p] of coreLocal){const q={...p,x:p.x+core.x,y:p.y+core.y};positions.set(id,q);allPoints.set(id,q)}
+ // Each convergence node connects to the closest already placed node in
+ // its quadrant. Shared root and those conceptual links are layout only.
+ const placedCore=[];
+ for(const n of rest){const q=allPoints.get(n.id),dx=q.x-core.x,dy=q.y-core.y;const axis=Math.abs(dx/sx)>=Math.abs(dy/sy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+  const candidates=placedCore.filter(p=>Math.sign(p.x-core.x)===Math.sign(dx)&&Math.sign(p.y-core.y)===Math.sign(dy)&&(p.x===q.x||p.y===q.y));
+  candidates.sort((a,b)=>Math.hypot(a.x-q.x,a.y-q.y)-Math.hypot(b.x-q.x,b.y-q.y));const p=candidates[0];
+  if(final)edges.push({from:p?.node.id||final.id,to:n.id,axis:p?(p.x===q.x?(q.y>p.y?'down':'up'):(q.x>p.x?'right':'left')):axis,core:true});placedCore.push(q);
+ }
+ if(final)for(const sector of sectors.filter(s=>s!==core))edges.push({from:final.id,to:sector.root.node.id,axis:sector.axis,backbone:true});
+ return {positions,anchors,allPoints,edges,sectors,width,height,origin:{x:core.x,y:core.y},cardW,cardH};
+}
+// Route all visible wires against the same physical rectangles used to
+// paint cards. Ordinary family edges use their shared depth gutter. The
+// seven long overview trunks use a free orthogonal street between cards;
+// no wire may run through an unrelated achievement.
+function routeForEdge(layout,e){
+ const a=layout.allPoints.get(e.from),b=layout.allPoints.get(e.to);if(!a||!b)return [];
+ const vertical=e.axis==='up'||e.axis==='down',dir=e.axis==='left'||e.axis==='up'?-1:1;
+ const along=p=>vertical?p.y:p.x,cross=p=>vertical?p.x:p.y,half=p=>vertical?p.h/2:p.w/2;
+ const start=Math.round(along(a)+dir*half(a)),end=Math.round(along(b)-dir*half(b)),ac=Math.round(cross(a)),bc=Math.round(cross(b));
+ const xy=(u,v)=>vertical?{x:v,y:u}:{x:u,y:v};
+ const direct=mid=>[xy(start,ac),xy(mid,ac),xy(mid,bc),xy(end,bc)];
+ const regular=Math.round(along(a)+dir*((a.levelHalf||half(a))+8)),outer=Math.round(end-dir*12);
+ const usual=direct(e.trunk||e.backbone?outer:regular);
+ if(!e.backbone&&!e.core)return usual;
+ const obstacles=[...layout.allPoints.values()].filter(p=>p!==a&&p!==b);
+ const blocked=(p,q)=>obstacles.some(r=>p.x===q.x?Math.abs(p.x-r.x)<r.w/2+2&&Math.min(p.y,q.y)<r.y+r.h/2+2&&Math.max(p.y,q.y)>r.y-r.h/2-2:Math.abs(p.y-r.y)<r.h/2+2&&Math.min(p.x,q.x)<r.x+r.w/2+2&&Math.max(p.x,q.x)>r.x-r.w/2-2);
+ const clear=pts=>pts.slice(1).every((p,i)=>!blocked(pts[i],p));
+ const low=Math.min(start,end),high=Math.max(start,end),core=layout.sectors?.find(s=>s.id==='convergence');
+ const preferred=e.backbone&&core?Math.round(along(core)+dir*((vertical?core.height:core.width)/2+8)):regular;
+ const candidates=new Set([low+8,high-8,Math.round((start+end)/2),outer,regular,preferred]);
+ for(const r of obstacles){candidates.add(Math.floor(along(r)-half(r)-5));candidates.add(Math.ceil(along(r)+half(r)+5))}
+ const mids=[...candidates].filter(x=>x>=low&&x<=high).sort((a,b)=>Math.abs(a-preferred)-Math.abs(b-preferred));
+ for(const mid of mids){const pts=direct(mid);if(clear(pts))return pts}
+ // Rare obstacles need an additional street. Restrict bends to card gutters
+ // and preserve the direction of travel so branches never backtrack.
+ const crossMids=new Set([ac,bc,Math.round((ac+bc)/2)]);
+ for(const r of obstacles){const h=vertical?r.w/2:r.h/2;crossMids.add(Math.floor(cross(r)-h-5));crossMids.add(Math.ceil(cross(r)+h+5))}
+ const across=[...crossMids].sort((a,b)=>Math.abs(a-ac)+Math.abs(a-bc)-Math.abs(b-ac)-Math.abs(b-bc));
+ let best=null,score=Infinity;
+ const turns=mids.slice().sort((a,b)=>dir*(a-b));
+ for(const m1 of turns){if(blocked(xy(start,ac),xy(m1,ac)))continue;
+  for(const m2 of turns){if(dir*(m2-m1)<0||blocked(xy(m2,bc),xy(end,bc)))continue;
+   for(const v of across){const cost=Math.abs(v-ac)+Math.abs(v-bc)+Math.abs(m1-preferred)*.05;if(cost>=score)continue;
+    const pts=[xy(start,ac),xy(m1,ac),xy(m1,v),xy(m2,v),xy(m2,bc),xy(end,bc)];if(clear(pts)){score=cost;best=pts;break}
+   }
   }
-  sectors.push({id:d.id,name:d.name||d.label,blocks,width:w+24,height:y+rowH+20,x:0,y:0});
  }
- const core=sectors.find(d=>d.id==='convergence'),outer=sectors.filter(d=>d!==core);
- // Increase ring radius only as needed to prevent sectors overlapping. The
- // seven sectors have independent sizes; nobody is forced into equal counts.
- const gap=compact?42:90;
- const overlaps=(a,b)=>Math.abs(a.x-b.x)<(a.width+b.width)/2+gap&&Math.abs(a.y-b.y)<(a.height+b.height)/2+gap;
- let radius=200;
- for(let attempt=0;attempt<400;attempt++,radius+=40){
-  outer.forEach((s,i)=>{const a=-Math.PI/2+i*Math.PI*2/outer.length;s.x=Math.round(radius*Math.cos(a));s.y=Math.round(radius*Math.sin(a))});
-  if(!sectors.some((a,i)=>sectors.slice(i+1).some(b=>overlaps(a,b))))break;
- }
- // Translate all positions to positive canvas coordinates.
- const left=Math.min(...sectors.map(s=>s.x-s.width/2))-35,top=Math.min(...sectors.map(s=>s.y-s.height/2))-35;
- const width=Math.ceil(Math.max(...sectors.map(s=>s.x+s.width/2))-left+35),height=Math.ceil(Math.max(...sectors.map(s=>s.y+s.height/2))-top+35);
- for(const sector of sectors){
-  sector.x-=left;sector.y-=top;sector.left=sector.x-sector.width/2;sector.top=sector.y-sector.height/2;
-  for(const block of sector.blocks){
-   const dx=sector.left+12+block.x,dy=sector.top+block.y;
-   block.label={x:dx+12,y:dy,width:block.layout.width-20};
-   for(const [id,p] of block.layout.positions)positions.set(id,{...p,x:p.x+dx,y:p.y+dy,sector:sector.id,block});
-  }
- }
- return {positions,hubs,bands,lanes,columns,sectors,width,height,origin:{x:-left,y:-top},cardW,cardH,pad:26};
+ return best||usual;
 }
 let graph=layout(),view={x:0,y:0,scale:1},scheduled=0,needsFit=true;
 const MIN=.48,MAX=1.75;
@@ -185,7 +312,7 @@ function bounds(){
  view.y=graph.height*view.scale<=h-54?(h-54-graph.height*view.scale)/2:clamp(view.y,64-graph.height*view.scale,h-64);
 }
 function apply(){
- scheduled=0;world.style.transform='translate3d('+view.x+'px,'+view.y+'px,0) scale('+view.scale+')';world.style.setProperty('--sector-label-scale',String(Math.max(1,.52/view.scale)));
+ scheduled=0;world.style.transform='translate3d('+Math.round(view.x)+'px,'+Math.round(view.y)+'px,0) scale('+view.scale+')';world.style.setProperty('--wire-white',String(Math.max(2,1.15/view.scale)));world.style.setProperty('--wire-outline',String(Math.max(4,2.4/view.scale)));world.classList.toggle('ucFitSmall',view.scale<.4);
  $('#zoom').textContent=Math.round(view.scale*100)+'%';positionTooltip();
  $('#minus').disabled=view.scale<=minimumZoom()+.001;$('#plus').disabled=view.scale>=MAX-.001;
 }
@@ -194,44 +321,33 @@ function focusPoint(p){if(!p)return;const c=center();view.x=c.x-p.x*view.scale;v
 function entryPoint(){return graph.origin}
 function fit(){
  const w=viewport.clientWidth,h=viewport.clientHeight-58;if(w<=0||h<=0){needsFit=true;return}
- // On mobile start at the first unlock rather than the centre of an enormous map.
- if(selected==='overview'){view.scale=Math.min(1,(w-20)/Math.max(1,graph.width),(h-28)/graph.height);focusPoint(entryPoint())}
- else{view.scale=1;
-  // Preserve the skill/discipline labels with the first card on compact phones
-  // when both fit. Expanded intentionally favours the full readable card.
-  const mobile=viewport.clientWidth<600;
-  view.x=mobile?Math.min(12,w/2-graph.origin.x):12;view.y=12;update()}
+ const maxScale=(w-24)/Math.max(1,graph.width),heightScale=(h-24)/graph.height;
+ view.scale=Math.min(1,maxScale,heightScale);focusPoint(entryPoint());needsFit=false;
+}
+function startView(){
+ const w=viewport.clientWidth,h=viewport.clientHeight-58;if(w<=0||h<=0){needsFit=true;return}
+ view.scale=1;
+ if(selected==='overview'){view.scale=w>=1000?.54:1;focusPoint(entryPoint())}
+ else if(mode==='expanded'){
+  view.scale=Math.min(1,(w-20)/graph.cardW);focusPoint(graph.positions.values().next().value||entryPoint());
+ }else{
+  const fitted=Math.min(1,(w-20)/graph.width,(h-20)/graph.height),root=entryPoint(),first=graph.positions.values().next().value||root;
+  if(w>=760&&fitted>=.60){view.scale=fitted>=.98?1:fitted;focusPoint({x:graph.width/2,y:graph.height/2})}
+  else{view.scale=w>=760?.85:1;view.x=16-(root.x-root.w/2)*view.scale;view.y=h/2-(root.y+first.y)/2*view.scale;update()}
+ }
  needsFit=false;
 }
-function minimumZoom(){return selected==='overview'?Math.min(MIN,Math.max(1,viewport.clientWidth-20)/graph.width,Math.max(1,viewport.clientHeight-86)/graph.height):MIN}
+function minimumZoom(){return Math.min(MIN,Math.max(1,viewport.clientWidth-24)/graph.width,Math.max(1,viewport.clientHeight-82)/graph.height)}
 function zoomTo(value,from,to=from){
  const next=clamp(value,minimumZoom(),MAX),ratio=next/view.scale;
  view.x=to.x-(from.x-view.x)*ratio;view.y=to.y-(from.y-view.y)*ratio;view.scale=next;update();
 }
 function center(){return{x:viewport.clientWidth/2,y:(viewport.clientHeight-48)/2}}
 const ns='http://www.w3.org/2000/svg';
-function edge(a,b,kind='normal'){
- if(!a||!b)return;
- const path=document.createElementNS(ns,'path');
- let route;
- if(!a.lane||!b.lane){route='M'+a.x+' '+a.y+' L'+b.x+' '+b.y}
- else{
-  // Endpoints at card edges; horizontal segments run through the gutter,
-  // never along the middle of intermediate cards.
-  const half=graph.cardW/2,ah=a.h/2,bh=b.h/2;
-  if(a.lane===b.lane&&a.row===b.row&&Math.abs(a.c-b.c)===1){
-   const dir=Math.sign(b.x-a.x);route='M'+(a.x+dir*half)+' '+a.y+' H'+(b.x-dir*half);
-  }else if(a.c===b.c&&a.lane===b.lane&&Math.abs(a.row-b.row)===1){
-   const dir=Math.sign(b.y-a.y);route='M'+a.x+' '+(a.y+dir*ah)+' V'+(b.y-dir*bh);
-  }else{
-   const dir=b.x>=a.x?1:-1,ax=a.x+dir*half,bx=b.x-dir*half;
-   const gutter=ax+dir*10,endGutter=bx-dir*10;
-   const bridge=Math.min(a.y-a.rowH/2,b.y-b.rowH/2)-9;
-   route='M'+ax+' '+a.y+' H'+gutter+' V'+bridge+' H'+endGutter+' V'+b.y+' H'+bx;
-  }
- }
- path.setAttribute('d',route);path.setAttribute('class','uc-edge '+kind);wires.append(path);
+function wire(route,kind='normal'){
+ const path=document.createElementNS(ns,'path');path.setAttribute('d',route);path.setAttribute('class','uc-edge '+kind);const outline=path.cloneNode();outline.setAttribute('class','uc-edge-outline');wires.querySelector('.uc-edge-outlines').append(outline);wires.querySelector('.uc-edge-interiors').append(path);
 }
+function edge(e){const points=routeForEdge(graph,e);if(!points.length)return;wire(points.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' '))}
 function panel(className,style,text=''){
  const e=document.createElement('div');e.className=className;Object.assign(e.style,style);e.textContent=text;nodesEl.append(e);return e;
 }
@@ -258,46 +374,26 @@ function renderSkillNavigation(){
  jump.value=activeSkill;
 }
 function render(){
- hideTooltip();graph=layout();world.style.width=graph.width+'px';world.style.height=graph.height+'px';wires.setAttribute('viewBox','0 0 '+graph.width+' '+graph.height);wires.replaceChildren();nodesEl.replaceChildren();
+ hideTooltip();graph=layout();world.style.width=graph.width+'px';world.style.height=graph.height+'px';wires.setAttribute('viewBox','0 0 '+graph.width+' '+graph.height);wires.innerHTML='<g class="uc-edge-outlines"></g><g class="uc-edge-interiors"></g>';nodesEl.replaceChildren();
  const total=totals(),domain=selected==='overview'?total:summary(selected);
  const scoped=activeSkill?data().filter(n=>n.skill===activeSkill&&n.kind!=='final'):null,shown=scoped?{n:scoped.filter(n=>progress(selected,n).complete).length,total:scoped.length}:domain;
  $('#count').textContent=total.n+' / '+total.total;$('#count').setAttribute('aria-label',total.n+' of '+total.total+' achievements');$('#sample').textContent='Player tier '+rank(total.n/total.total);
  $('#domainTitle').textContent=selected==='overview'?'Achievement Atlas':activeSkill||domInfo(selected).label;
  $('#domainCount').textContent=shown.n+' / '+shown.total+' earned';
  $('.domainProgress').setAttribute('aria-valuenow',Math.floor(shown.n/Math.max(1,shown.total)*100));$('.domainProgress i').style.width=(shown.n/Math.max(1,shown.total)*100)+'%';
- renderSkillNavigation();$('#fit small').textContent=selected==='overview'?'Fit':'Start';
- if(selected==='overview'){
-  // Labels sit above each sector and skill block; domain navigation remains
-  // available in the left/top tabs. Only real progression links join cards.
-  for(const sector of graph.sectors){
-   const label=panel('uc-sector-title',{left:sector.x+'px',top:sector.top+'px'},sector.name);label.dataset.sector=sector.id;
-   for(const block of sector.blocks)if(block.skill)panel('uc-overview-skill',{left:block.label.x+'px',top:block.label.y+'px',maxWidth:block.label.width+'px'},block.skill);
-  }
-  // An ordinary orthogonal family-tree backbone joins the core to the seven
-  // domain branches. These are navigation structure, not achievement prerequisites.
-  const core=graph.sectors.find(s=>s.id==='convergence');
-  for(const sector of graph.sectors.filter(s=>s!==core)){
-   const dx=sector.x-core.x,dy=sector.y-core.y,vertical=Math.abs(dy)>Math.abs(dx);
-   const a=vertical?{x:core.x,y:core.y+Math.sign(dy)*core.height/2}:{x:core.x+Math.sign(dx)*core.width/2,y:core.y};
-   const b=vertical?{x:sector.x,y:sector.y-Math.sign(dy)*sector.height/2}:{x:sector.x-Math.sign(dx)*sector.width/2,y:sector.y};
-   const path=document.createElementNS(ns,'path'),mid=vertical?(a.y+b.y)/2:(a.x+b.x)/2;
-   path.setAttribute('d',vertical?`M${a.x} ${a.y} V${mid} H${b.x} V${b.y}`:`M${a.x} ${a.y} H${mid} V${b.y} H${b.x}`);path.setAttribute('class','uc-edge normal');wires.append(path)
-  }
- }else{
-  for(const band of graph.bands){
-   if(activeSkill)continue;
-   const info=data().filter(n=>n.skill===band.skill&&n.kind!=='final'),earned=info.filter(n=>progress(n.domain,n).complete).length;
-   panel('uc-skill-title',{left:graph.pad+'px',top:(band.top+4)+'px'},band.skill+' · '+earned+'/'+info.length);
-  }
-  for(const lane of graph.lanes)panel('uc-lane-label',{left:graph.pad+'px',top:(lane.top+10)+'px'},lane.discipline);
+ renderSkillNavigation();$('#fit small').textContent='Fit';
+ for(const e of graph.edges)edge(e);
+ // Render navigation roots with the original frame and original sprite
+ // renderer. They never acquire achievement IDs or affect completion counts.
+ for(const p of graph.anchors.values()){
+  const n=p.node,b=document.createElement('button');b.type='button';b.className='node compact ucBranchRoot';b.dataset.branch=n.id;b.title=n.label;
+  b.setAttribute('aria-label',(n.kind==='domain'?'Open domain: ':'Focus skill: ')+n.label);
+  b.innerHTML='<span class="ucFrame task" aria-hidden="true">'+pixelIcon(n.icon,'#ddd')+'</span>';
+  if(selected==='overview'&&n.kind==='domain'){b.dataset.axis=graph.sectors.find(s=>s.id===n.domain)?.axis||'right';const text=document.createElement('span');text.className='ucBranchLabel';text.textContent=n.label;b.append(text)}
+  b.onclick=()=>{hideTooltip();playClick();if(selected==='overview')select(n.domain);else if(n.kind==='skill')selectSkill(n.skill);else if(activeSkill)selectSkill('');else startView()};placed(b,p);
  }
-  const linkSet=new Set();
-  for(const n of data()){
+ for(const n of data()){
    const p=graph.positions.get(n.id);if(!p)continue;
-   for(const id of n.links){
-    const target=graph.positions.get(id),related=ucById[id];if(!target||!related||target.lane.skill!==p.lane.skill||target.sector!==p.sector||related.discipline!==n.discipline||n.kind==='convergence')continue;
-    const key=[id,n.id].sort().join(':');if(linkSet.has(key))continue;linkSet.add(key);edge(target,p);
-   }
    const b=document.createElement('button');b.type='button';b.className='node '+status(n)+' '+mode+(n.kind==='convergence'?' convergent':'')+(n.kind==='final'?' ultimate':'');b.dataset.id=n.id;
    const done=progress(n.domain,n).complete,name=visibleName(n,done);
    b.dataset.frame=frameType(n);b.dataset.domain=n.domain;
@@ -310,7 +406,7 @@ function render(){
    b.addEventListener('blur',hideTooltip);
    b.onclick=()=>{hideTooltip();playClick();show(n.id)};placed(b,p);
   }
- renderList();if(needsFit)fit();else update();
+ renderList();if(needsFit)startView();else update();
 }
 function tabs(){
  tablist.replaceChildren();
@@ -381,8 +477,8 @@ function show(id){
  $('#milestoneTitle').textContent=n.name;$('#milestoneTitle').style.color='';$('#detail').dataset.frame=frameType(n);$('#detail').classList.toggle('done',done);$('#difficulty').textContent=(n.tier==='L'?'Legendary':'Tier '+n.tier)+' · '+n.skill;
  $('#requirement').textContent=n.desc;$('#verification').textContent=n.verification;
  $('#prerequisite').textContent=n.description;$('#related').replaceChildren();
- // The map draws same-lane routes only. Both incoming and outgoing
- // cross-lane/domain progression links remain explicit and directly navigable.
+ // The map draws a single primary progression edge per achievement. All
+ // other documented relationships remain explicit and directly navigable.
  const relatedIds=new Set([...(n.links||[]),...ucCatalogue.achievements.filter(a=>a.links?.includes(n.id)).map(a=>a.id)]);
  const related=[...relatedIds].map(id=>ucById[id]).filter(Boolean);
  if(related.length){
@@ -471,7 +567,8 @@ viewport.addEventListener('keydown',e=>{
  else if(e.key==='ArrowDown')view.y-=step;
  else if(e.key==='+'||e.key==='=')zoomTo(view.scale*1.25,center());
  else if(e.key==='-')zoomTo(view.scale/1.25,center());
- else if(e.key==='0')fit();
+ else if(e.key==='0')startView();
+ else if(e.key.toLowerCase()==='f')fit();
  else return;
  e.preventDefault();update();
 });
@@ -487,11 +584,11 @@ nodesEl.addEventListener('focusin',e=>{
 });
 $('#plus').onclick=()=>zoomTo(view.scale*(selected==='overview'&&view.scale<.4?1.6:1.25),center());
 $('#minus').onclick=()=>zoomTo(view.scale/1.25,center());
-$('#fit').onclick=fit;
+$('#fit').onclick=fit;$('#start').onclick=startView;
 let previousSize='';
 const observer=new ResizeObserver(()=>{
  const size=viewport.clientWidth+'x'+viewport.clientHeight;
- if(size!==previousSize){previousSize=size;if(needsFit)fit();else update()}
+ if(size!==previousSize){previousSize=size;if(needsFit)startView();else update()}
 });
 observer.observe(viewport);
 

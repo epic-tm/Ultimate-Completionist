@@ -267,3 +267,64 @@ body,button,input,select,dialog{font-family:J,monospace}
 .uc-overview-skill{font:15px/1.2 J,monospace;overflow:hidden;text-overflow:ellipsis}
 #treeToolbar:has(#skillJump[hidden]){display:none}
 @media(max-width:600px){.atlasHeader h1{letter-spacing:.5px}#detail .detailSection p{font-size:16px}}
+
+/* The supplied stone image is used unchanged, tiled at a crisp integer 2px per source pixel cell
+   (32px tile). The surrounding UI deliberately retains the original UC J font. */
+#stage{background:#777 url('assets/epic-stone.jpg') repeat 0 0/32px 32px;image-rendering:pixelated}
+#stage::before{display:none}
+#viewport{background:none}
+#connections{isolation:isolate}
+#connections .uc-edge{stroke:#fff;stroke-width:var(--wire-white,2);stroke-opacity:1;stroke-linecap:square;stroke-linejoin:miter;shape-rendering:crispEdges}
+.node.ucBranchRoot{cursor:pointer}
+.node.ucBranchRoot .ucFrame{filter:drop-shadow(0 1px #232323)}
+.node.ucBranchRoot:hover,.node.ucBranchRoot:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#controls{background:#171717e8;gap:3px;padding:3px}
+#controls #start{font:14px/1.3 J,monospace;min-width:52px;padding:6px}
+#controls #fit{font:16px/1.2 J,monospace;min-width:64px}
+#controls small{font-size:12px;line-height:1.2}
+/* Maintain safe integer-ish sizes and generous line boxes, without importing
+   or synthesising a replacement font. Inputs on iOS stay at 16px minimum. */
+.atlasHeader h1,#domainTitle,#sidebarDomain,.ucCardFace .nodeName,#detail h2{font-weight:700}
+.atlasHeader h1{font-size:30px;line-height:1.3;letter-spacing:1px;text-shadow:1px 2px #aaa}
+#domainTitle{font-size:22px;line-height:1.3}
+#domainCount{font-size:14px;line-height:1.3}
+#skillJump,#viewToggle,#findAchievement,.viewMenu button,.viewMenu a{font-size:16px;line-height:1.3}
+#detail .detailHeading h2{line-height:1.35;overflow-wrap:anywhere;min-width:0}
+#detail .detailSection p,#detail small{line-height:1.5}
+#domains button{min-width:44px;min-height:44px}
+@media (max-width:999px){
+ #domains{gap:2px;padding:5px 5px 0;min-height:49px;scrollbar-width:none}
+ #domains::-webkit-scrollbar{display:none}
+ #domains button{flex:0 0 max(44px,calc((100vw - 24px)/8));width:max(44px,calc((100vw - 24px)/8));height:44px;min-height:44px}
+ #domains button[aria-selected=true]{height:48px}
+ #domains button .ucItemSprite{width:32px;height:32px}
+ .atlasHeader{min-height:50px;padding:3px max(6px,env(safe-area-inset-right)) 3px max(6px,env(safe-area-inset-left));gap:4px}
+ .atlasHeader h1{font-size:22px}
+ #domainHeader{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:5px 8px}
+ #domainHeader>div:first-child{min-width:0}
+ #domainTitle{font-size:20px}
+ #domainCount{font-size:14px}
+ #viewToggle{min-width:104px;min-height:44px}
+ #skillJump{min-height:44px}
+}
+@media (max-width:350px){.atlasHeader h1{font-size:20px}#domainTitle{font-size:18px}}
+@media (max-height:500px) and (orientation:landscape) and (max-width:999px){
+ .atlasHeader{min-height:48px}.atlasHeader h1{font-size:22px}
+ #domains{min-height:47px}#domains button{flex:0 0 48px;width:48px}
+ #domainHeader{grid-template-columns:minmax(0,1fr) minmax(110px,auto) auto;gap:4px 8px;padding:3px 8px}
+ #treeToolbar{grid-column:2;grid-row:1}#viewOptions{grid-column:3;grid-row:1}
+ #domainHeader .domainProgress{grid-column:1/-1;grid-row:2;height:6px}
+ dialog#detail[open]{max-height:92dvh}
+}
+
+#connections .uc-edge-outline{stroke:#111;stroke-width:var(--wire-outline,4);stroke-opacity:1;fill:none;stroke-linecap:square;stroke-linejoin:miter;shape-rendering:crispEdges}
+
+/* Domain names identify the seven overview roots without a separate legend.
+   At whole-map zoom they yield to the global silhouette. */
+.ucBranchRoot .ucBranchLabel{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);white-space:nowrap;width:auto;padding:2px 5px;background:#242424;color:#fff;border:1px solid #111;font:16px/1.3 J,monospace;text-shadow:1px 1px #111;pointer-events:none;z-index:5}
+.ucFitSmall .ucBranchLabel{display:none}
+.ucFrame .secretIcon{color:#303035;text-shadow:1px 1px #fff}
+
+.ucBranchRoot[data-axis=down] .ucBranchLabel{top:auto;bottom:calc(100% + 2px)}
+.ucBranchRoot[data-axis=right] .ucBranchLabel{top:50%;left:auto;right:calc(100% + 2px);transform:translateY(-50%)}
+.ucBranchRoot[data-axis=left] .ucBranchLabel{top:50%;left:calc(100% + 2px);transform:translateY(-50%)}

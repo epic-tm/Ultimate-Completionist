@@ -1,0 +1,57 @@
+name: Main design refinement
+on:
+  push:
+    branches: ["review/main-design-refinement-2026-12-29"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Catalogue, access, layout and original asset contracts
+        run: |
+          node tests/catalogue.test.cjs
+          node tests/access-transition.test.cjs
+          node tests/layout.test.cjs
+          node tests/main-baseline-preservation.test.cjs
+          node tests/dashboard-routines.test.cjs
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Existing achievement interaction regression
+        run: node tests/browser.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: achievement-interaction-screenshots
+          path: test-*.png
+  visual:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: All real achievement views
+        run: python tests/main-visual-regression.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-tree-review
+      - name: Actual Dashboard interactions
+        run: python tests/dashboard-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-dashboard-review
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: main-refinement-${{ matrix.engine }}
+          path: |
+            /tmp/uc-tree-review
+            /tmp/uc-dashboard-review
