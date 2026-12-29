@@ -1,0 +1,212 @@
+[
+  {
+    "id": "lc2028:maths:quadratic-graphs",
+    "subject": "maths",
+    "strand": "Functions",
+    "title": "Complete the square and sketch quadratics",
+    "goal": "Find turning points, intercepts and range using completed-square form.",
+    "notes": [
+      "For f(x)=ax²+bx+c, a≠0, completing the square gives a(x−h)²+k with h=−b/(2a), k=f(h).",
+      "Vertex (h,k) is a minimum when a>0, maximum when a<0. Axis of symmetry x=h.",
+      "Roots satisfy f(x)=0; the vertex alone does not determine both intercepts. Discriminant b²−4ac predicts real root count."
+    ],
+    "worked": [
+      "f(x)=x²−6x+5=(x−3)²−4.",
+      "Vertex (3,−4), axis x=3 and minimum −4.",
+      "Roots x=1,5; y-intercept 5."
+    ],
+    "guided": {
+      "prompt": "Vertex x-coordinate for f(x)=x²+8x+7?",
+      "hint": "−b/2a.",
+      "solution": "−4.",
+      "answer": -4,
+      "grading": "numeric"
+    },
+    "independent": {
+      "prompt": "Minimum of x²−10x+21?",
+      "hint": "(x−5)²−4.",
+      "solution": "−4.",
+      "answer": -4,
+      "grading": "numeric"
+    },
+    "transfer": {
+      "prompt": "Sketch y=−2(x+1)²+8; give vertex, intercepts and range.",
+      "hint": "Opens downward, solve (x+1)²=4.",
+      "solution": "Vertex (−1,8); roots −3,1; y-intercept 6; range y≤8.",
+      "rubric": [
+        "Vertex",
+        "Both roots",
+        "y intercept 6",
+        "y≤8"
+      ],
+      "grading": "self"
+    },
+    "retention": {
+      "prompt": "Number of real roots of x²+4x+8=0?",
+      "hint": "Discriminant 16−32<0.",
+      "solution": "0.",
+      "answer": 0,
+      "grading": "numeric"
+    },
+    "recall": [
+      {
+        "front": "Vertex x-coordinate?",
+        "back": "−b/(2a)."
+      },
+      {
+        "front": "If a<0, vertex is?",
+        "back": "Maximum."
+      }
+    ],
+    "article": "knowledge.mathematics.functions",
+    "prerequisites": [
+      "lc2028:maths:quadratics"
+    ],
+    "warning": null,
+    "curriculumAlignment": {
+      "section": "5.1 · Functions and complete-square sketches",
+      "pdfPage": 43,
+      "url": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+      "scope": "Partial concept coverage, not the complete curriculum outcome"
+    },
+    "pitfall": "Completing the square changes the constant term; verify the result by expanding."
+  },
+  {
+    "id": "lc2028:physics:resistor-networks",
+    "subject": "physics",
+    "strand": "Electric and magnetic fields and their interactions",
+    "title": "Series and parallel resistor networks",
+    "goal": "Calculate equivalent resistance and predict current and voltage in simple low-voltage circuits.",
+    "notes": [
+      "Series resistors carry the same current; equivalent resistance is their sum. Potential differences add.",
+      "In parallel, branches share potential difference; currents add at a junction. 1/R=Σ1/Rᵢ.",
+      "Apply V=IR to an ohmic resistor at fixed temperature. Use ideal sources and wires only for stated simplified models."
+    ],
+    "worked": [
+      "A 6 V ideal source is connected across 3 Ω and 6 Ω in parallel.",
+      "1/R=1/3+1/6=1/2, so R=2 Ω.",
+      "Branch currents 2 A and 1 A; total 3 A."
+    ],
+    "guided": {
+      "prompt": "Equivalent resistance of 4 Ω and 8 Ω in series?",
+      "hint": "Add.",
+      "solution": "12 Ω.",
+      "answer": 12,
+      "grading": "numeric"
+    },
+    "independent": {
+      "prompt": "Equivalent resistance of two 12 Ω resistors in parallel?",
+      "hint": "Equal branches halve resistance.",
+      "solution": "6 Ω.",
+      "answer": 6,
+      "grading": "numeric"
+    },
+    "transfer": {
+      "prompt": "9 V across 3 Ω series with 6 Ω. Find voltage across 6 Ω.",
+      "hint": "Total 9 Ω, current 1 A.",
+      "solution": "6 V.",
+      "answer": 6,
+      "grading": "numeric"
+    },
+    "retention": {
+      "prompt": "Total current from 12 V ideal source into 6 Ω and 12 Ω parallel?",
+      "hint": "Branch currents 2+1.",
+      "solution": "3 A.",
+      "answer": 3,
+      "grading": "numeric"
+    },
+    "recall": [
+      {
+        "front": "Same quantity in series?",
+        "back": "Current."
+      },
+      {
+        "front": "Same quantity in parallel?",
+        "back": "Potential difference."
+      }
+    ],
+    "article": "knowledge.physics.circuits",
+    "prerequisites": [
+      "lc2028:physics:circuits",
+      "lc2028:physics:charge-resistivity"
+    ],
+    "warning": null,
+    "curriculumAlignment": {
+      "section": "3.3 · Electric circuits, series and parallel",
+      "pdfPage": 24,
+      "url": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+      "scope": "Partial concept coverage, not the complete curriculum outcome"
+    },
+    "pitfall": "Adding parallel resistances directly is incorrect. Equivalent resistance of positive parallel branches is smaller than the smallest branch."
+  },
+  {
+    "id": "lc2028:chemistry:limiting-yield",
+    "subject": "chemistry",
+    "strand": "Nature of matter",
+    "title": "Limiting reagents and percentage yield",
+    "goal": "Use balanced-equation ratios to identify limiting reactant, predicted yield and actual yield percentage.",
+    "notes": [
+      "Convert reactant masses to moles. Compare available n divided by stoichiometric coefficient; smallest value limits reaction.",
+      "Use limiting amount and coefficient to find maximum product. Excess reactant remains in this ideal complete-reaction model.",
+      "Percentage yield=actual/theoretical×100%. Apparent yield above 100% can indicate impurities, wet sample or measurement error."
+    ],
+    "worked": [
+      "For 2Mg+O₂→2MgO, use 0.30 mol Mg and 0.10 mol O₂.",
+      "Compare .30/2=.15 and .10/1=.10; oxygen limits.",
+      "MgO theoretical .20 mol; Mg remaining .30−.20=.10 mol."
+    ],
+    "guided": {
+      "prompt": "In A+2B→C, 0.5 mol A and 0.6 mol B. Maximum mol C?",
+      "hint": "Compare .5 vs .6/2=.3.",
+      "solution": "0.3 mol.",
+      "answer": 0.3,
+      "grading": "numeric"
+    },
+    "independent": {
+      "prompt": "Theoretical 8 g; actual 6 g. Percentage yield?",
+      "hint": "6/8×100.",
+      "solution": "75%.",
+      "answer": 75,
+      "grading": "numeric"
+    },
+    "transfer": {
+      "prompt": "For 2H₂+O₂→2H₂O, 0.40 mol H₂ and 0.30 mol O₂. Find theoretical water amount and excess oxygen.",
+      "hint": "H₂ limits; .20 mol O₂ consumed.",
+      "solution": "0.40 mol H₂O; 0.10 mol O₂ excess.",
+      "rubric": [
+        "0.40 mol",
+        "0.10 mol"
+      ],
+      "grading": "self"
+    },
+    "retention": {
+      "prompt": "Theoretical mass 10 g, actual 8.5 g. Yield percent?",
+      "hint": "8.5/10×100.",
+      "solution": "85%.",
+      "answer": 85,
+      "grading": "numeric"
+    },
+    "recall": [
+      {
+        "front": "Limiting comparison?",
+        "back": "n divided by balanced coefficient."
+      },
+      {
+        "front": "Yield percent formula?",
+        "back": "Actual/theoretical ×100."
+      }
+    ],
+    "article": "knowledge.chemistry.moles",
+    "prerequisites": [
+      "lc2028:chemistry:stoichiometry"
+    ],
+    "warning": null,
+    "curriculumAlignment": {
+      "section": "1.4 · Limiting reagents and yields",
+      "pdfPage": 20,
+      "url": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=20",
+      "scope": "Partial concept coverage, not the complete curriculum outcome"
+    },
+    "pitfall": "Smallest reactant mole amount is not necessarily limiting; compare moles per balanced coefficient."
+  }
+]

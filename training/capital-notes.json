@@ -1,0 +1,186 @@
+{
+  "BI": {
+    "capitalQuestion": "What is Burundi’s political capital?",
+    "clueQuestion": "Which country moved its political capital to Gitega in 2019?",
+    "note": "Gitega became the political capital in 2019; Bujumbura remains the economic capital.",
+    "source": "https://primature.gov.bi/presentation-generale/"
+  },
+  "BJ": {
+    "capitalQuestion": "What is Benin’s official capital?",
+    "clueQuestion": "Which country has Porto-Novo as its official capital and Cotonou as its government seat?",
+    "note": "Porto-Novo is the official capital; Cotonou is the economic centre and seat of government.",
+    "source": "https://benin.bj/en/benin"
+  },
+  "BO": {
+    "capitalQuestion": "What is Bolivia’s constitutional capital?",
+    "clueQuestion": "Which country has Sucre as its constitutional capital and La Paz as its government seat?",
+    "note": "Article 6 of Bolivia’s constitution designates Sucre as capital; La Paz is the seat of government.",
+    "source": "https://www.bcb.gob.bo/webdocs/normativa/CONSTITUCION_POLITICA_DEL_ESTADO.pdf"
+  },
+  "CH": {
+    "capitalQuestion": "Which federal city is Switzerland’s de facto capital?",
+    "clueQuestion": "Which country uses Bern as its federal city and de facto capital?",
+    "note": "Bern is the seat of federal government and de facto capital; Switzerland does not designate a de jure capital.",
+    "source": "https://www.aboutswitzerland.eda.admin.ch/en/political-system"
+  },
+  "CI": {
+    "capitalQuestion": "What is the political capital of Côte d’Ivoire?",
+    "clueQuestion": "Which country has Yamoussoukro as its political capital and Abidjan as its economic centre?",
+    "note": "Yamoussoukro is the political and administrative capital; Abidjan remains the economic capital.",
+    "source": "https://www.onu.diplomatie.gouv.ci/"
+  },
+  "CL": {
+    "capitalQuestion": "What is Chile’s national capital?",
+    "clueQuestion": "Which country has Santiago as its national capital and Valparaíso as the seat of its Congress?",
+    "note": "Santiago is the national capital; the National Congress sits in Valparaíso.",
+    "source": "https://population.un.org/wup/downloads/?tab=Cities"
+  },
+  "EG": {
+    "capitalQuestion": "Which city is Egypt’s constitutional capital?",
+    "clueQuestion": "Which country designates Cairo as its capital under Article 222 of its constitution?",
+    "note": "Cairo is the constitutional capital. Many government institutions operate from the New Administrative Capital.",
+    "source": "https://www.sis.gov.eg/Newvr/Dustor-en001.pdf"
+  },
+  "GQ": {
+    "capitalQuestion": "Which city became Equatorial Guinea’s official capital by decree in January 2026?",
+    "clueQuestion": "Which country declared Ciudad de la Paz its new capital on 2 January 2026?",
+    "note": "Ciudad de la Paz was designated the capital by Decree-Law 1/2026. A one-year government relocation period was provided; Malabo and Bata have continued to host institutions during the transition.",
+    "source": "https://www.guineaecuatorialpress.com/noticias/decreto_ley_por_el_que_se_declara_la_ciudad_de_la_paz_djibloho_capital_de_la_republica_de_guinea_ecuatorial"
+  },
+  "ID": {
+    "capitalQuestion": "What is Indonesia’s current national capital (December 2026)?",
+    "clueQuestion": "Which country is developing Nusantara as a replacement for its current capital, Jakarta?",
+    "note": "Jakarta is the existing national capital. Nusantara is under development; official relocation depends on a presidential decree. The December 2026 parliamentary update still described preparations for the relocation of government personnel.",
+    "source": "https://ikn.go.id/en/posts/nusantara-development-moves-forward-without-hesitation-ikn-authority-affirms-progress-continues"
+  },
+  "IL": {
+    "capitalQuestion": "Which city does Israel designate as its capital?",
+    "clueQuestion": "Which UN member state's Basic Law of 1980 designates Jerusalem as its capital?",
+    "note": "Israeli law designates Jerusalem as its capital. Jerusalem’s international status is disputed; the State of Palestine claims East Jerusalem as its capital. The exercise does not decide the sovereignty question.",
+    "source": "https://main.knesset.gov.il/EN/activity/Documents/BasicLawsPDF/BasicLawJerusalem.pdf",
+    "relatedSource": "https://www.un.org/unispal/en/permanent-status-issues"
+  },
+  "KI": {
+    "capitalQuestion": "What is Kiribati’s capital and government hub?",
+    "clueQuestion": "Which Pacific country has South Tarawa as its capital and government hub?",
+    "note": "South Tarawa is the national capital area. Government offices are distributed among locations including Bairiki, Betio and Bikenibeu.",
+    "source": "https://www.investinkiribati.mtcic.gov.ki/key-advantages-for-investors-in-kiribati/kiribati-at-a-glance"
+  },
+  "KR": {
+    "capitalQuestion": "What is South Korea’s national capital?",
+    "clueQuestion": "Which country has Seoul as its national capital and Sejong as an administrative hub?",
+    "note": "Seoul is the national capital; Sejong hosts many central government functions.",
+    "source": "https://population.un.org/wup/downloads/?tab=Cities"
+  },
+  "LK": {
+    "capitalQuestion": "Which city is the seat of Sri Lanka’s Parliament?",
+    "clueQuestion": "Which country’s Parliament is in Sri Jayawardenepura Kotte?",
+    "note": "Sri Jayawardenepura Kotte is the legislative capital and Parliament’s location. Nearby Colombo has executive, judicial and commercial functions; asking simply for one capital would hide that distinction.",
+    "source": "https://www.parliament.lk/en/visit-parliament/visiting-parliament/how-to-get-here"
+  },
+  "LU": {
+    "capitalQuestion": "What is the capital city of Luxembourg?",
+    "clueQuestion": "Which country has Luxembourg City as its capital?",
+    "note": "The city is also called Luxembourg-Ville; Luxembourg is both the country name and the city’s name.",
+    "source": "https://population.un.org/wup/downloads/?tab=Cities"
+  },
+  "MC": {
+    "capitalQuestion": "What capital is conventionally listed for Monaco, a city-state?",
+    "clueQuestion": "Which sovereign city-state on the Mediterranean coast has its capital conventionally listed as Monaco?",
+    "note": "Monaco is a city-state; UN WUP lists Monaco itself as its capital, not a separate national city.",
+    "source": "https://population.un.org/wup/downloads/?tab=Cities"
+  },
+  "ME": {
+    "capitalQuestion": "What is Montenegro’s constitutional capital?",
+    "clueQuestion": "Which country has Podgorica as its capital and Cetinje as its old royal capital?",
+    "note": "Montenegro’s constitution names Podgorica as the capital and Cetinje as the old royal capital.",
+    "source": "https://wapi.gov.me/download/2489436c-8a43-4c6b-9981-8af44719f19f?version=1.0"
+  },
+  "MY": {
+    "capitalQuestion": "What is Malaysia’s official national capital?",
+    "clueQuestion": "Which country has Kuala Lumpur as its official capital and Putrajaya as its administrative centre?",
+    "note": "Kuala Lumpur is Malaysia’s official capital; Putrajaya is the federal administrative centre.",
+    "source": "https://www.kln.gov.my/web/fin_helsinki/post/federal-territory-day"
+  },
+  "NL": {
+    "capitalQuestion": "What is the constitutional capital of the Netherlands?",
+    "clueQuestion": "Which country has Amsterdam as its capital while the government and Parliament sit in The Hague?",
+    "note": "Amsterdam is the capital; the government and Parliament sit in The Hague.",
+    "source": "https://european-union.europa.eu/principles-countries-history/eu-countries/netherlands_en"
+  },
+  "NR": {
+    "capitalQuestion": "Which district contains the government offices of Naoero (formerly Nauru)?",
+    "clueQuestion": "Which Pacific country has government offices in Yaren district but no official capital?",
+    "note": "Naoero informed the UN of its new name on 26 June 2026. It has no official capital; Yaren district contains government offices.",
+    "source": "https://www.un.org/en/about-us/member-states/naoero",
+    "relatedSource": "https://www.spc.int/digitallibrary/get/9qgs7"
+  },
+  "PS": {
+    "capitalQuestion": "Which city is claimed as the capital of the State of Palestine?",
+    "clueQuestion": "Which UN observer state claims East Jerusalem as its capital?",
+    "note": "The State of Palestine claims East Jerusalem as its capital; Ramallah is an administrative centre. Jerusalem’s international status is disputed. The exercise does not decide the sovereignty question.",
+    "source": "https://www.president.ps/Eng/NewsPage/493162",
+    "relatedSource": "https://www.un.org/unispal/en/permanent-status-issues"
+  },
+  "PW": {
+    "capitalQuestion": "Which settlement contains Palau’s National Capitol?",
+    "clueQuestion": "Which Pacific country moved its government to Ngerulmud in Melekeok State?",
+    "note": "Ngerulmud, in Melekeok State, is the national capital and Capitol location. Koror is the former capital.",
+    "source": "https://www.palaugov.pw/executive-branch/ministries/state/passport-office/"
+  },
+  "SD": {
+    "capitalQuestion": "What is Sudan’s designated national capital?",
+    "clueQuestion": "Which country has Khartoum as its designated national capital?",
+    "note": "Khartoum is listed as the national capital in UN WUP 2025. Actual government operations have been affected by the conflict.",
+    "source": "https://population.un.org/wup/downloads/?tab=Cities"
+  },
+  "SG": {
+    "capitalQuestion": "What is the capital of Singapore, a city-state?",
+    "clueQuestion": "Which sovereign city-state lies at the southern end of the Malay Peninsula?",
+    "note": "Singapore is a city-state and the city and country share the same name.",
+    "source": "https://population.un.org/wup/downloads/?tab=Cities"
+  },
+  "SZ": {
+    "capitalQuestion": "What is Eswatini’s administrative capital?",
+    "clueQuestion": "Which kingdom has Mbabane as its administrative capital and Lobamba as its royal and legislative capital?",
+    "note": "Mbabane is the administrative capital; Lobamba is the royal and legislative capital.",
+    "source": "https://www.sadc.int/member-states/kingdom-eswatini"
+  },
+  "TR": {
+    "capitalQuestion": "What is the capital of Türkiye?",
+    "clueQuestion": "Which country has its capital at Ankara and has territory in both Asia and Europe?",
+    "note": "Ankara is the capital of Türkiye. The UN uses the name Türkiye.",
+    "source": "https://unstats.un.org/unsd/methodology/m49/overview/"
+  },
+  "TV": {
+    "capitalQuestion": "What is Tuvalu’s capital atoll?",
+    "clueQuestion": "Which Pacific country has Funafuti as its capital atoll?",
+    "note": "Funafuti is Tuvalu’s capital atoll.",
+    "source": "https://population.un.org/wup/downloads/?tab=Cities"
+  },
+  "TZ": {
+    "capitalQuestion": "What is Tanzania’s national capital?",
+    "clueQuestion": "Which country has Dodoma as its national capital and Dar es Salaam as its former capital?",
+    "note": "Dodoma is the national capital. Dar es Salaam was the former capital and remains a major commercial centre.",
+    "source": "https://population.un.org/wup/downloads/?tab=Cities"
+  },
+  "VA": {
+    "capitalQuestion": "Which city-state is the territorial seat associated with the Holy See?",
+    "clueQuestion": "Which UN non-member observer state is represented territorially by Vatican City?",
+    "note": "The Holy See is the UN observer. Vatican City State is a distinct sovereign territorial state created to ensure the Holy See’s independence; the exercise uses its flag and location for the observer entry.",
+    "source": "https://www.vaticanstate.va/en/state-and-government/general-informations/",
+    "relatedSource": "https://www.un.org/en/about-us/non-member-states"
+  },
+  "YE": {
+    "capitalQuestion": "What is Yemen’s designated constitutional capital?",
+    "clueQuestion": "Which country has Sana’a as its constitutional capital and designated Aden as a temporary capital?",
+    "note": "Sana’a is the constitutional capital; Aden was designated as the temporary capital of the internationally recognised government.",
+    "source": "https://www.un.int/yemen/about"
+  },
+  "ZA": {
+    "capitalQuestion": "What is South Africa’s administrative capital?",
+    "clueQuestion": "Which country has Pretoria as its administrative capital, Cape Town as its legislative capital and Bloemfontein as its judicial capital?",
+    "note": "Pretoria is the administrative capital, Cape Town the legislative capital and Bloemfontein the judicial capital. The Constitutional Court is in Johannesburg.",
+    "source": "https://www.gov.za/about-sa/south-africa-glance"
+  }
+}

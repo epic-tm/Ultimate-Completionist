@@ -1,0 +1,74 @@
+[
+  {
+    "id": "lc2028:maths:quadratic-graphs:recall:1",
+    "front": "Vertex x-coordinate?",
+    "back": "−b/(2a).",
+    "topicId": "lc2028:maths:quadratic-graphs",
+    "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+    "tags": [
+      "LC 2028",
+      "Mathematics",
+      "Complete the square and sketch quadratics"
+    ]
+  },
+  {
+    "id": "lc2028:maths:quadratic-graphs:recall:2",
+    "front": "If a<0, vertex is?",
+    "back": "Maximum.",
+    "topicId": "lc2028:maths:quadratic-graphs",
+    "sourceUrl": "https://curriculumonline.ie/getmedia/f6f2e822-2b0c-461e-bcd4-dfcde6decc0c/SCSEC25_Maths_syllabus_examination-2015_English.pdf#page=43",
+    "tags": [
+      "LC 2028",
+      "Mathematics",
+      "Complete the square and sketch quadratics"
+    ]
+  },
+  {
+    "id": "lc2028:physics:resistor-networks:recall:1",
+    "front": "Same quantity in series?",
+    "back": "Current.",
+    "topicId": "lc2028:physics:resistor-networks",
+    "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+    "tags": [
+      "LC 2028",
+      "Physics",
+      "Series and parallel resistor networks"
+    ]
+  },
+  {
+    "id": "lc2028:physics:resistor-networks:recall:2",
+    "front": "Same quantity in parallel?",
+    "back": "Potential difference.",
+    "topicId": "lc2028:physics:resistor-networks",
+    "sourceUrl": "https://curriculumonline.ie/getmedia/aec702a9-4818-45f1-917e-497c3a9a2466/SC-PHYSICS-Spec-EN.pdf#page=24",
+    "tags": [
+      "LC 2028",
+      "Physics",
+      "Series and parallel resistor networks"
+    ]
+  },
+  {
+    "id": "lc2028:chemistry:limiting-yield:recall:1",
+    "front": "Limiting comparison?",
+    "back": "n divided by balanced coefficient.",
+    "topicId": "lc2028:chemistry:limiting-yield",
+    "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=20",
+    "tags": [
+      "LC 2028",
+      "Chemistry",
+      "Limiting reagents and percentage yield"
+    ]
+  },
+  {
+    "id": "lc2028:chemistry:limiting-yield:recall:2",
+    "front": "Yield percent formula?",
+    "back": "Actual/theoretical ×100.",
+    "topicId": "lc2028:chemistry:limiting-yield",
+    "sourceUrl": "https://curriculumonline.ie/getmedia/aa7e3dd7-c156-49d2-9b2e-51cbc49c9d7e/SC-Chemistry-Specification-EN.pdf#page=20",
+    "tags": [
+      "LC 2028",
+      "Chemistry",
+      "Limiting reagents and percentage yield"
+    ]
+  }
+]
