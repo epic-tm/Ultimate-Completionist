@@ -69,4 +69,22 @@ test('Proposed projection denies sensitive and unselected records by default, st
  assert.deepEqual(c.publicSummary(owner,null),{scope:'public',records:[]});
  assert.deepEqual(c.publicSummary(owner,{id:'synthetic-owner',authenticated:true}).records,records);
 });
+test('Proposed invite model denies unknown, expired, wrong email, revoked and replayed proof',()=>{
+ const state={invites:{digestA:{id:'fixture',email:'synthetic@example.test',expiresAt:100,usedAt:null},digestB:{id:'fixture2',email:null,expiresAt:100,usedAt:null,revoked:true}}};
+ assert.equal(c.consumeInvite(state,'unknown','synthetic@example.test',0),null);
+ assert.equal(c.consumeInvite(state,'digestA','wrong@example.test',0),null);
+ assert.equal(c.consumeInvite(state,'digestB','synthetic@example.test',0),null);
+ assert.equal(c.consumeInvite(state,'digestA','synthetic@example.test',100),null);
+ assert.deepEqual(c.consumeInvite(state,'digestA','SYNTHETIC@example.test',99),{invitationId:'fixture',email:'synthetic@example.test'});
+ assert.equal(c.consumeInvite(state,'digestA','synthetic@example.test',99),null);
+});
+test('Proposed trusted-identity model denies cross-account, revoked, forged role and self review',()=>{
+ const member={verifiedSession:true,member:{id:'a',status:'active',role:'Member'}},founder={verifiedSession:true,member:{id:'f',status:'active',role:'Founder'}},forged={...member,role:'Founder'};
+ assert(c.accessDecision(null,'public-content'));assert(!c.accessDecision(null,'private-assets','a'));
+ for(const op of ['read-private','write-private','private-assets']){assert(c.accessDecision(member,op,'a'));assert(!c.accessDecision(member,op,'b'));assert(!c.accessDecision(founder,op,'a'))}
+ assert(!c.accessDecision(forged,'issue-invite'));assert(c.accessDecision(founder,'issue-invite'));
+ assert(!c.accessDecision(founder,'review-evidence','f'));assert(c.accessDecision(founder,'review-evidence','a'));assert(!c.accessDecision(member,'review-evidence','b'));
+ assert(!c.accessDecision({...member,member:{...member.member,status:'revoked'}},'read-private','a'));
+ assert(!c.accessDecision({...founder,verifiedSession:false},'manage-members'));
+});
 console.log('PASS',tests.length,'groups; contract fixtures + actual baseline routines/merge. No production calls or real account data.');
