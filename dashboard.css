@@ -98,7 +98,8 @@
 #quests .dash-todo-row .dash-todo-text .overdue{color:#ec9a82}
 #quests .dash-todo-row.is-done .dash-todo-text{text-decoration:line-through;color:#999}
 #quests .dash-todo-row button{min-height:26px;width:26px;min-width:26px;background:none;border:0;box-shadow:none;padding:0;font:18px/1 Epic,monospace;color:#b7b7b7}
-#quests .dash-todo-row .dash-todo-check{width:21px;min-width:21px;color:#eee}
+#quests .dash-todo-row .dash-todo-check{display:flex;align-items:center;gap:6px;flex:1;min-width:0;width:auto;color:#eee;text-align:left;justify-content:flex-start}
+#quests .dash-todo-row .dash-todo-check i{flex:none;margin-inline:2px}
 #quests .dash-todo-check i{display:block;width:17px;height:17px;border:2px solid #101010;background:#1a1a1a;box-shadow:inset 1px 1px #080808,0 1px #656565}
 #quests .dash-todo-check[aria-checked=true] i:after{content:'';display:block;width:13px;height:13px;clip-path:polygon(0 40%,20% 40%,20% 60%,40% 60%,40% 40%,60% 40%,60% 20%,80% 20%,80% 0,100% 0,100% 40%,80% 40%,80% 60%,60% 60%,60% 80%,40% 80%,40% 100%,20% 100%,20% 80%,0 80%);background:var(--d-green)}
 #quests .dash-todo-row .dash-pin.is-pinned{color:var(--d-gold)}
@@ -459,7 +460,8 @@
 #quests .dash-mobile-tabs button[aria-pressed=true]{outline:2px solid #fff;outline-offset:-3px}
 #quests .dash-heat-scroll{min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#555 #191919}
 #quests .dash-heat-scroll #dHeat,#quests .dash-heat-scroll #dHeatMonths{min-width:540px;gap:2px}
-#quests .dash-heat-scroll #dHeatMonths{font-size:11px;height:16px}
+#quests .dash-heat-scroll #dHeatMonths{font-size:12px;line-height:20px;height:22px;align-items:start}
+#quests .dash-heat-scroll #dHeatMonths span{line-height:20px;align-self:start}
 #quests .dash-heat-scroll:focus-visible{outline:2px solid #eee;outline-offset:1px}
 #quests .dash-heat-hint{display:block;color:#b4b4b4;font:var(--dash-task-detail-size)/var(--dash-task-detail-line) Epic,monospace;text-shadow:none;margin-top:6px}
 #quests .dash-heat-cell[data-date]{cursor:pointer}
@@ -536,4 +538,14 @@
  #quests .dash-clock small{display:none}
  #quests .dash-next-heading h2{line-height:23px}
  #quests #dNextAction{font-size:13.333333px;line-height:20px;min-width:72px}
+}
+
+/* Keep the existing 17px visual check and 16px star; enlarge only the
+   nonoverlapping touch zones. The entire task text is the checkbox label. */
+@media(pointer:coarse){
+ #quests .dash-todo-row{gap:4px;padding-block:2px}
+ #quests .dash-todo-row button{min-height:44px;width:44px;min-width:44px}
+ #quests .dash-todo-row .dash-todo-check{min-height:44px;width:auto;min-width:44px}
+ #quests .dash-heat-scroll #dHeatMonths{font-size:13.333333px;line-height:22px;height:24px}
+ #quests .dash-heat-scroll #dHeatMonths span{line-height:22px}
 }

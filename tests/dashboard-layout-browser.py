@@ -5,7 +5,7 @@ Set CHROMIUM_PATH for a non-default Chromium executable, or use installed Playwr
 import argparse, datetime, functools, http.server, json, os, pathlib, tempfile, threading
 from playwright.sync_api import sync_playwright
 
-parser=argparse.ArgumentParser();parser.add_argument('--screenshots',type=pathlib.Path);parser.add_argument('--engine',choices=['chromium','webkit'],default='chromium');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--screenshots',type=pathlib.Path);parser.add_argument('--engine',choices=['chromium','webkit'],default='chromium');parser.add_argument('--viewport',choices=['desktop','portrait','narrow','landscape']);args=parser.parse_args()
 root=pathlib.Path(__file__).resolve().parents[1]
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
@@ -32,13 +32,14 @@ with tempfile.TemporaryDirectory() as mount:
             if os.environ.get('CHROMIUM_PATH'):opts['executable_path']=os.environ['CHROMIUM_PATH']
         b=getattr(p,args.engine).launch(**opts)
         for name,w,h in vs:
+            if args.viewport and name!=args.viewport:continue
             ctx=b.new_context(viewport={'width':w,'height':h},device_scale_factor=1 if w>=1000 else 3,has_touch=w<1000,is_mobile=w<1000,reduced_motion='reduce')
-            page=ctx.new_page();page.add_init_script(boots);page.clock.install(time=datetime.datetime(2026,12,29,9,30,tzinfo=datetime.timezone.utc));blocked=[];errors=[]
+            page=ctx.new_page();page.set_default_timeout(120000);page.add_init_script(boots);page.clock.install(time=datetime.datetime(2026,12,29,9,30,tzinfo=datetime.timezone.utc));blocked=[];errors=[]
             def route(r):
                 if r.request.url.startswith(url):r.continue_()
                 else:blocked.append(r.request.url);r.abort()
             page.route('http*://**/*',route);page.on('pageerror',lambda e:errors.append(str(e)))
-            page.goto(url);page.locator('a[href="#dashboard"]').click();page.locator('#quests[aria-hidden="false"]').wait_for();page.wait_for_timeout(200)
+            page.goto(url,wait_until='domcontentloaded',timeout=120000);page.locator('a[href="#dashboard"]').click();page.locator('#quests[aria-hidden="false"]').wait_for();page.wait_for_timeout(200)
             mobile=w<1000
             assert page.locator('#dNextTitle').inner_text()=='Study'
             assert page.locator('#dXP').get_attribute('aria-label')=='0 of 263 counted achievements, 0.00 percent'

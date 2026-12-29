@@ -146,16 +146,19 @@
   }
   const heat=$('dHeat'),labels=$('dHeatMonths'),end=meta.day,begin=offset(end,-364),base=calendarStart(begin),cols=Math.ceil((parse(end)-parse(base)+dayMs)/dayMs/7);
   heat.style.setProperty('--heat-cols',cols);labels.style.setProperty('--heat-cols',cols);heat.replaceChildren();labels.replaceChildren();
-  let perfect=0,previous='';
+  let perfect=0,previous='';const monthLabels=[];
   for(let i=0;i<cols*7;i++){
    const date=offset(base,i),inRange=date>=begin&&date<=end,r=inRange?result(date):null,cell=el('span','dash-heat-cell');
    if(!inRange)cell.classList.add('dash-heat-empty');
    else {const level=r?Math.ceil(4*r.count/r.total):0;cell.dataset.level=String(level);cell.dataset.date=date;if(r&&r.count===r.total)perfect++;cell.title=date+' · '+(r?r.count+'/'+r.total:'No recorded target');}
    heat.append(cell);
    if(i%7===0){
-    const current=date.slice(0,7);if(current!==previous){const label=el('span','',fmt(date,{month:'short'}));label.style.gridColumn=String(i/7+1);labels.append(label);previous=current;}
+    const current=date.slice(0,7);if(current!==previous){monthLabels.push({date,column:i/7+1});previous=current;}
    }
   }
+  // A partial first or last month may have fewer than three week columns.
+  // Leave that partial label out rather than overlap the neighboring month.
+  for(let i=0;i<monthLabels.length;i++){const {date,column}=monthLabels[i],next=monthLabels[i+1]?.column||cols+1;if(next-column<3)continue;const label=el('span','',fmt(date,{month:'short'}));label.style.gridColumn=String(column);labels.append(label);}
   heat.setAttribute('aria-label','Past 365 days of daily streak completion; '+perfect+' fully completed days');
   $('dHeatSummary').textContent=perfect+(perfect===1?' completed day':' completed days');
   const picker=$('dHeatDate');picker.min=begin;picker.max=end;inspectDay(picker.value>=begin&&picker.value<=end?picker.value:end);
@@ -185,11 +188,17 @@
   t.priority=!t.priority;savePlanner();renderPlanner();
  }
  function makeRow(t,short=false){
-  const row=el('div','dash-todo-row'+(t.done?' is-done':''));
-  const check=taskButton('',(t.done?'Mark incomplete: ':'Complete: ')+t.text,()=>toggle(t));check.className='dash-todo-check';check.setAttribute('role','checkbox');check.setAttribute('aria-checked',String(t.done));check.append(el('i'));
+  const row=el('div','dash-todo-row'+(t.done?' is-done':''));row.dataset.todoId=t.id;
+  // Rerendering a checkbox must not discard keyboard focus. A completed
+  // priority may leave its short list; retain focus on the next active row.
+  const act=(control,fn)=>{const focused=document.activeElement===control;fn();if(focused){
+   const list=$(short?'dPriorities':'dTodoList'),matching=[...list.children].find(r=>r.dataset.todoId===t.id);
+   (matching?.querySelector('.'+control.classList[0])||list.querySelector('.'+control.classList[0])||[...$('dTodoList').children].find(r=>r.dataset.todoId===t.id)?.querySelector('.'+control.classList[0]))?.focus({preventScroll:true});
+  }};
+  const check=taskButton('',(t.done?'Mark incomplete: ':'Complete: ')+t.text,()=>act(check,()=>toggle(t)));check.className='dash-todo-check';check.setAttribute('role','checkbox');check.setAttribute('aria-checked',String(t.done));const mark=el('i');mark.setAttribute('aria-hidden','true');check.append(mark);
   const label=el('span','dash-todo-text',t.text);if(t.due&&!short){const due=el('small','',fmt(t.due,{day:'numeric',month:'short'}));if(!t.done&&t.due<meta.day)due.className='overdue';label.append(due)}
-  const pin=taskButton('',(t.priority?'Remove priority: ':'Prioritise: ')+t.text,()=>priority(t));pin.className='dash-pin'+(t.priority?' is-pinned':'');pin.setAttribute('aria-pressed',String(t.priority));pin.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="'+(t.priority?'M7 0h2v3h1v2h6v2h-2v2h-2v2h1v5h-2v-2H9v-1H7v1H5v2H3v-5h1V9H2V7H0V5h6V3h1z':'M7 0h2v3h1v2h6v2h-2v2h-2v2h1v5h-2v-2H9v-1H7v1H5v2H3v-5h1V9H2V7H0V5h6V3h1zM7 4v3H3v1h2v2h1v3h1v-2h2v2h1v-3h1V8h2V7H9V4z')+'"/></svg>';
-  row.append(check,label,pin);
+  const pin=taskButton('',(t.priority?'Remove priority: ':'Prioritise: ')+t.text,()=>act(pin,()=>priority(t)));pin.className='dash-pin'+(t.priority?' is-pinned':'');pin.setAttribute('aria-pressed',String(t.priority));pin.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="'+(t.priority?'M7 0h2v3h1v2h6v2h-2v2h-2v2h1v5h-2v-2H9v-1H7v1H5v2H3v-5h1V9H2V7H0V5h6V3h1z':'M7 0h2v3h1v2h6v2h-2v2h-2v2h1v5h-2v-2H9v-1H7v1H5v2H3v-5h1V9H2V7H0V5h6V3h1zM7 4v3H3v1h2v2h1v3h1v-2h2v2h1v-3h1V8h2V7H9V4z')+'"/></svg>';
+  check.append(label);row.append(check,pin);
   if(!short){const del=taskButton('×','Delete: '+t.text,()=>{planner.todos=planner.todos.filter(x=>x.id!==t.id);savePlanner();renderPlanner();renderCalendar()});del.className='dash-delete';row.append(del);}
   return row;
  }
