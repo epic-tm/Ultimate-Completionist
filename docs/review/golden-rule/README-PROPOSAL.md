@@ -1,0 +1,57 @@
+# Golden Rule proposal — owner review only
+
+This version is a separate proposal, not a released catalogue or progress migration. The existing 263 counted release records and derived final remain unchanged, and the 540-count previous catalogue and frozen full-sprite draft remain inspectable on their original branches. Run `python tools/build-golden-rule-rework.py` and serve the repository at `/Ultimate-Completionist/`; open `review/golden-rule-rework/`. The isolated preview uses the existing real tree renderer, frame textures, fonts and stone. Ten item and seven primary domain artworks retain their approved bytes; other artwork is explicitly provisional. There is no account, progress mutation or claim mechanism.
+
+## Count and decisions
+
+All 540 prior counted rows evaluated individually: 364 KEEP, 70 REWORK, 68 HANDBOOK-ONLY, 38 CONSOLIDATE. Every KEEP preserves semantic fields exactly. Every materially reworked item receives a new ID and specific original criterion, evidence, and draft learning pathway. There are 36 additional meaningful skills (new-achievements.tsv) chosen for substantive accomplishments and external standards, not quota. Result: 470 counted plus one derived final; 85 physical, 50 mental, 66 intellectual, 70 creative, 64 technical, 58 practical, 62 communication, 15 convergence. These are review counts, not current live progress denominators.
+
+The 70-domain floor remains an aspiration, but the explicit quality constraint means mental (-20), intellectual (-4), technical (-6), practical (-12), and communication (-8) are not artificially topped up. In Mental, genuine mental calculation, competitive memory, multi-format logic, spatial visualisation and transfer remain; mental skills embodied in language, design, navigation, strategy, or safety belong to their substantive accomplishment rather than a second artificial test. Practical includes full tangible construction/repair projects and recognized animal-care and sailing skills, not more routine maintenance tasks. Technical adds full system administration, network proficiency, independent open hardware reproduction, programmable logic, supervised precision manufacturing and radio certification, not a Linux install or tool click. Communication adds Braille, signed-language proficiency, simultaneous interpreting, shorthand, substantive journalism and competitive debate; mere scheduled communication or repeated role-plays are not counted. Intellectual music theory and full deep-sky observation add authentic knowledge progression. Certification alternatives require equivalent independently verified competence, not course attendance. Named standards are external anchors; UC tiers remain estimates and must not be interpreted as endorsements. Some access is location-, age-, cost-, equipment-, or qualification-dependent and requires equivalent routes and review before release. No claim is made that every candidate is safely accessible to every person.
+
+## Version preservation
+
+`proposal.json` includes all 263 original published counted definitions verbatim, the prior 166 historical subset, 28 proposed historical retirements/replacements, all 176 original non-KEEP records, every new active record, parent links, and a per-ID art mapping. The 28 affected published IDs (13 replaced, 15 withdrawn) remain grandfathered historical records. A future release must retain existing achievement history, evidence, title calculations for the applicable historical version, and clear historical vs current version presentation. Do not copy completion automatically from old IDs to materially revised IDs. Do not revoke an old award or overwrite its requirements. No migration, automatic completion or production authorization is supplied here. Future approved implementation needs reviewed idempotent additive migrations, explicit policy for old/new title eligibility and independent regression tests using staging account fixtures. The 106 proposed withdrawals can remain in Handbook or related learning content; the prior records are retained, not deleted. No hidden achievement criteria are disclosed by normal rendered guest details, but as with existing public source, this is not a confidentiality system; genuine secret criteria must eventually be server-side.
+
+## Artwork and learning coverage
+
+Each prior 541 item (including derived final) has an explicit mapping. 364 semantic IDs retained permit relevant prior artwork reuse after its owner review; 70 replacements and 36 new skills require fresh semantic art reviews; 106 old removed nodes and all replaced records remain in archived previous draft. Exact ten approved item mappings and seven roots unchanged. The new/revised 106 inline learning pathways include tailored staged practice and exact evidence, but are **partial draft Handbook outlines**, not comprehensive independently validated guides. Existing retained learning links remain exact where the prior preview provides them. All future claims require fully reviewed assessment protocols and independent evidence standards; no automated awards are implemented.
+
+## Sources and limitations
+
+See `replacements.tsv` and `new-achievements.tsv` for exact sources, requirements and verification. Research used primary standards including Mental Calculation World Cup, WPF GP, ABRSM, Astronomical League, CCNA, ComReg, Irish Sailing, RNIB, NCTJ, WCA, AAT, BHS, Royal Kennel Club, Irish Beekeepers, Park Tool, RHS, OSHWA, Red Hat, Gallaudet, WorldSkills, Skills England, Concern Debates and European Commission interpreter training. Source standards do not validate UC-proposed difficulty or equivalent thresholds. Subject specialists must review new evidence rubrics. No copyrighted official questions or unauthorized assets have been copied in this work.
+
+## Domain breadth, difficulty, and remaining gaps
+
+| Domain | Count | 70-floor gap | Skill distribution |
+|---|---:|---:|---|
+| Physical | 85 | 0 | Endurance 24; Strength 16; Movement 8; Mobility 3; Combat 4; Dexterity & Precision 16; Reflexes 1; Adventure 8; Racket Sports 2; Team Sports 3 |
+| Mental | 50 | 20 | Memory 27; Mental Calculation 14; Visualisation 6; Attention & Mental Control 3 |
+| Intellectual | 66 | 4 | Geography 12; Science 14; Mathematics 11; Humanities 12; Strategy 17 |
+| Creative | 70 | 0 | Visual Art 15; Music 15; Performance 8; Writing 8; Photography & Film 8; Design 16 |
+| Technical | 64 | 6 | Programming 18; Computing 14; Electronics 9; Engineering 11; Data & Analysis 12 |
+| Practical | 58 | 12 | Cooking 9; Outdoor & Navigation 6; Home & Maintenance 18; Transport 10; Safety & Care 10; Life Administration 5 |
+| Communication | 62 | 8 | Languages 16; Public Speaking 12; Explanatory Communication 8; Interpersonal Communication 11; Professional Writing 7; Accessible Communication 8 |
+| Convergence | 15 | n/a | Creation & Engineering 3; Knowledge & Expression 6; Capability & Service 3; Creation & Expression 3 |
+
+| Domain | I | II | III | IV | V | Legendary |
+|---|---:|---:|---:|---:|---:|---:|
+| Physical | 6 | 14 | 23 | 21 | 14 | 7 |
+| Mental | 0 | 7 | 19 | 8 | 12 | 4 |
+| Intellectual | 2 | 8 | 27 | 18 | 7 | 4 |
+| Creative | 5 | 10 | 39 | 8 | 7 | 1 |
+| Technical | 2 | 8 | 30 | 20 | 3 | 1 |
+| Practical | 2 | 13 | 32 | 9 | 2 | 0 |
+| Communication | 3 | 6 | 27 | 18 | 6 | 2 |
+| Convergence | 0 | 0 | 0 | 5 | 9 | 1 |
+
+Reassessment of every one of 70 materially changed rows altered 26 proposed tiers; 44 retained their prior tier after review. All 36 additional tier rationales are explicit. `tier-reassessment.tsv` and `new-tier-reasons.tsv` record the exact rationale for each. Existing retained definition tiers remain byte-equivalent in semantic fields; this avoids silently shifting historical awards. A possible future **separate owner-approved tier-only** correction is to review whether 100-digit pi recall belongs at I rather than II, using actual beginner training data; don't change its threshold, currently accepted tier, or award history silently. No new Tier I for Mental was forced. A substantial verified personal cognitive accomplishment is more important than a weak entry badge. Handbook can provide many easier progression exercises without counting them, and future specialist consultation should seek accessible meaningful Mental entry skills before reconsidering the floor.
+
+The Mental gap is deepest because memory/calculation are already well represented; further variants, small quiz tasks, attention exercises and mental-health routines are rejected. Multi-blind WCA's independent five-cube attempt is a genuine missing integrated memory event, not another practice count. Future areas worth researching are naturalistic prospective-memory accomplishments, real spatial reasoning and authentic vigilance performance that do not require a clinical, hazardous or profession-only setup. In Practical, further expansion should focus on nonredundant tangible self-reliance, authentic community logistics, household craft, benign horticulture and supervised services beyond the existing full project and assessed qualification scope. Avoid treating every job credential or ordinary chore as counted. Technical should explore substantial benign scientific instrumentation, assistive device design and real software/physical engineering integration only when demonstrably distinct from existing criteria. Communication should investigate actual communication artifacts and independently assessed performance (including accessibility) rather than one-email or one-roleplay badges. Intellectual should prioritize durable underrepresented knowledge disciplines rather than more chess ratings or quizzes. These suggestions are discovery areas, not accepted future counted items.
+
+One actual review projection link correction: `t-data` uses the prior chosen `t-etl` parent; the inverse `t-etl → t-data` link made the renderer's same-skill parent graph cyclic. The inverse was removed only from this projection, with conceptual relation still visible by the renderer's reverse-link display. Canonical and frozen prior proposal data remain exact.
+
+## Exact artwork transition (V2 ledger reconciliation)
+
+`art-transition.csv` reconciles all prior 541 IDs (including derived final) and all 36 brand-new IDs. The 364 retained semantic records include the exact 10 owner-approved item sprites, 337 V2 drafts with no unresolved item-specific blocker noted in the frozen V2 ledger (still **not owner-approved**), and 17 V2 unresolved records. The seven separately owner-approved domain emblems are unchanged; skill/subroot artwork and Overview/final art remain provisional.
+
+Of the 24 V2 unresolved items, 10 retained identity blockers are `p-dance`, `p-blackbelt`, `p-cubebld`, `m-binary`, `m-binary500`, `r-foodcontrol`, `r-def-cycling`, `k-consecutive`, `k-audio-desc`, `x-oralarchive`; seven retained depth blockers are `m-calendar`, `m-abstract-order`, `i-capitals50`, `c-live`, `c-design`, `c-collage`, `r-drive`. Four are materially reworked: `m-signal-watch`→`m-observation-record`, `t-transaction`→`t-reliable-data-workflow`, `r-def-tripaccess`→`r-accessible-journey`, `k-translate`→`k-translation-portfolio`; three are withdrawn: `m-netcube`, `t-uncertainty`, `r-def-medlist`. The 106 materially changed/new IDs require new individually reviewed sprites; the four revised unresolved records are included in those 106, not added a second time. No unapproved V2 draft is loaded in the 470 preview. No art is relabelled owner-approved merely because its semantic record is retained.

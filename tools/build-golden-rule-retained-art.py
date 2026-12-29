@@ -1,0 +1,28 @@
+"""Combine frozen 470 semantics only with exact retained V2 pixels; never change release files."""
+import argparse,csv,hashlib,html,json,pathlib,subprocess,shutil
+from PIL import Image
+R=pathlib.Path(__file__).resolve().parents[1];O=R/'review/golden-rule-art';A=O/'draft-assets';S=R/'review/golden-rule-rework';P=json.loads((R/'docs/review/golden-rule/proposal.json').read_text());nodes={n['id']:n for n in P['activeRecords']}
+parser=argparse.ArgumentParser();parser.add_argument('frozen_v2',type=pathlib.Path);arg=parser.parse_args();V=arg.frozen_v2.resolve();assert subprocess.check_output(['git','-C',str(V),'rev-parse','HEAD'],text=True).strip()=='10838d04fe63c4fc5b9bad2b3e8e444696805956'
+V=V/'review/full-sprite-remaster/draft-assets';source=json.loads((V/'manifest.json').read_text());assert source['source_metadata_sha256']=='16562acda06ef2d5bf8c45c234530b9697dfacca1cfb709c7ab105fb83c38769'
+approved={n['id'] for n in json.loads((R/'assets/achievement-icons/manifest.json').read_text())['entries']};keep={m['proposedId'] for m in P['artMapping'] if m['disposition']=='KEEP'};assert len(keep)==364 and len(approved)==10 and approved<=keep
+rows={r['active_proposal_id']:r for r in csv.DictReader((R/'docs/review/golden-rule/art-transition.csv').open()) if r['active_proposal_id']};assert len(rows)==471
+keys=('requirement','verification','kind','hidden','counts');pending={};entries={};(A/'items').mkdir(parents=True,exist_ok=True)
+for i in sorted(keep-approved):
+ r=source['entries'][i];n=nodes[i];assert r['id']==i and r['domain']==n['domain'] and all(r['semantic'][k]==n[k] for k in keys)
+ src=V/'items'/f'{i}.png';assert hashlib.sha256(src.read_bytes()).hexdigest()==r['sha256'];im=Image.open(src);assert im.size==(16,16) and im.mode=='RGBA';assert set(im.getchannel('A').getdata())<={0,255}
+ dst=A/'items'/src.name;shutil.copyfile(src,dst);entries[i]={**r,'src':f'review/golden-rule-art/draft-assets/items/{i}.png','reviewStatus':'unresolved-identity' if rows[i]['prior_art_status']=='V2 identity blocker' else 'unresolved-depth' if rows[i]['prior_art_status']=='V2 depth blocker' else 'pending-owner-review'}
+assert {f.stem for f in (A/'items').glob('*.png')}==set(entries) and len(entries)==354
+for i in sorted(nodes.keys()-keep):
+ n=nodes[i];pending[i]={'id':i,'domain':n['domain'],'semantic':{k:n[k] for k in keys},'status':'derived-final-pending' if i=='x-final' else 'new-art-pending'}
+assert len(pending)==107 and sum(x['status']=='new-art-pending' for x in pending.values())==106
+# Original status marker, not a new achievement artwork: a silver/gold hourglass.
+rows_px=['................','................','...##########...','...#wwwwwwww#...','....#wwwwww#....','.....#wyyw#.....','......#yy#......','.......##.......','.......##.......','......#yy#......','.....#yyyy#.....','....#yyyyyy#....','...#wwwwwwww#...','...##########...','................','................'];colors={'.':(0,0,0,0),'#':(31,28,25,255),'w':(177,178,180,255),'y':(198,154,70,255)};im=Image.new('RGBA',(16,16));im.putdata([colors[c] for row in rows_px for c in row]);im.save(A/'art-pending.png',optimize=True)
+ph=hashlib.sha256((A/'art-pending.png').read_bytes()).hexdigest();pack={'status':'isolated-golden-rule-art-review','sourceBranchCommit':'10838d04fe63c4fc5b9bad2b3e8e444696805956','sourceMetadataSHA256':source['source_metadata_sha256'],'proposalCount':470,'approvedItems':sorted(approved),'entries':entries,'pending':pending,'pendingMarker':{'src':'review/golden-rule-art/draft-assets/art-pending.png','sha256':ph},'counts':{'approved':10,'draftPendingOwner':337,'draftUnresolvedIdentity':10,'draftUnresolvedDepth':7,'pendingNewOrReworked':106,'derivedFinalPending':1}}
+assert sum(r['reviewStatus']=='pending-owner-review' for r in entries.values())==337 and sum(r['reviewStatus']=='unresolved-identity' for r in entries.values())==10 and sum(r['reviewStatus']=='unresolved-depth' for r in entries.values())==7
+(A/'manifest.json').write_text(json.dumps(pack,ensure_ascii=False,indent=2)+'\n');(A/'draft-pack.js').write_text('// Exact stable-ID retained V2 review-only mappings.\nwindow.ucGoldenRetainedArt='+json.dumps(pack,ensure_ascii=False,separators=(',',':'))+';\n')
+htmltext=(S/'index.html').read_text().replace('Golden Rule proposal','Golden Rule + retained V2 art review').replace('GOLDEN RULE REVIEW · 470 COUNTED','470 GOLDEN RULE · RETAINED ART REVIEW').replace('Read-only · 263 historical records preserved · 10 approved items / 7 domain icons · others provisional','Read-only · 10 approved / 354 retained drafts (17 unresolved) / 106 pending · 7 approved domains').replace('Read-only achievement catalogue proposal','Read-only retained-art achievement catalogue proposal')
+htmltext=htmltext.replace('&lt;script src=&quot;achievement-sprites.js?v=1&quot;&gt;&lt;/script&gt;','&lt;script src=&quot;achievement-sprites.js?v=1&quot;&gt;&lt;/script&gt;&lt;script src=&quot;review/golden-rule-art/draft-assets/draft-pack.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;review/golden-rule-art/combined-resolver.js&quot;&gt;&lt;/script&gt;')
+htmltext=htmltext.replace('&lt;script src=&quot;review/golden-rule-rework/review-details.js&quot;&gt;&lt;/script&gt;','&lt;script src=&quot;review/golden-rule-rework/review-details.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;review/golden-rule-art/combined-details.js&quot;&gt;&lt;/script&gt;')
+assert 'combined-resolver.js' in htmltext and 'combined-details.js' in htmltext and '354 retained drafts' in htmltext
+(O/'index.html').write_text(htmltext)
+print('PASS: 364 exact retained IDs (10 approved + 354 V2 drafts), 106 material new IDs and derived final art pending, exact 7 approved roots unchanged.')

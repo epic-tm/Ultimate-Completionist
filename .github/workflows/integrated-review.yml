@@ -1,0 +1,103 @@
+name: Integrated platform review
+on:
+  push:
+    branches: ["review/integrated-platform-2026-12-29"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm exact canonical and proposal boundaries
+        run: |
+          node tests/integrated-review-contract.test.cjs
+          node tests/catalogue.test.cjs
+          node tests/access-transition.test.cjs
+          node tests/layout.test.cjs
+          node tests/main-baseline-preservation.test.cjs
+          node tests/dashboard-routines.test.cjs
+          node tests/sprite-pack.test.cjs
+          node tests/catalogue-preview-contract.test.cjs
+          node tests/catalogue-balance-layout.test.cjs
+          python tests/golden-rule-proposal.test.py --integrated
+          node tests/golden-rule-layout.test.cjs
+          python tests/golden-rule-retained-art-contract.py --integrated
+          python tools/build-golden-rule-rework.py
+          git diff --exit-code -- docs/review/golden-rule/proposal.json review/golden-rule-rework
+          python tools/package-golden-rule-preview.py /tmp/golden-rule.zip
+          python tools/package-golden-rule-retained-art.py /tmp/golden-rule-art.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isolated-proposal-packages
+          path: |
+            /tmp/golden-rule.zip
+            /tmp/golden-rule-art.zip
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            playwright: '1.51.0'
+            suite: active
+          - engine: webkit
+            playwright: '1.62.0'
+            suite: active
+          - engine: chromium
+            playwright: '1.51.0'
+            suite: proposals
+          - engine: webkit
+            playwright: '1.62.0'
+            suite: proposals
+          - engine: chromium
+            playwright: '1.51.0'
+            suite: integration
+          - engine: webkit
+            playwright: '1.62.0'
+            suite: integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==${{ matrix.playwright }}
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Canonical achievement and Dashboard regressions
+        if: matrix.suite == 'active'
+        run: |
+          python tests/main-visual-regression.py --engine ${{ matrix.engine }} --screenshots /tmp/evidence/tree
+          python tests/dashboard-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/evidence/dashboard-baseline
+          python tests/dashboard-typography-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/evidence/dashboard-font
+          python tests/dashboard-layout-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/evidence/dashboard-layout
+          python tests/dashboard-accessibility-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/evidence/dashboard-touch
+      - name: Isolated proposal detail, art and no-claim checks
+        if: matrix.suite == 'proposals'
+        run: |
+          python tests/catalogue-preview-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/evidence/balance
+          python tests/golden-rule-preview-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/evidence/golden-rule
+          python tests/golden-rule-retained-art-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/evidence/retained-art
+      - name: Cross-surface workflow and unchanged local records
+        if: matrix.suite == 'integration'
+        run: python tests/integrated-review-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/evidence/integration
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integrated-${{ matrix.engine }}-${{ matrix.suite }}
+          path: /tmp/evidence
+          if-no-files-found: warn
