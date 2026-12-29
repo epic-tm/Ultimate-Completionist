@@ -67,6 +67,11 @@ const domInfo=id=>ucCatalogue.domains.find(d=>d.id===id);
 const tierOrder=['I','II','III','IV','V','L'];
 const navigationCategories=()=>ucAllCategories.filter(d=>d.id!=='convergence');
 const TREE_PAD=24;
+// The supplied standard frame is a 44px visible image in a 52px box;
+// challenge frames occupy the full box. Java's reference is approximately
+// 44/32 horizontally and 38/32 vertically. Keep the 52px click/frame size
+// and establish matching 60px horizontal and 54px vertical pitches.
+const COMPACT_PAD=12,COMPACT_X=8,COMPACT_Y=2,COMPACT_FAMILY=12;
 function makeTree(nodes,d,scope=''){
  const lookup=new Map(nodes.map(n=>[n.id,n])),depths=new Map(),visiting=new Set();
  function depth(n){if(depths.has(n.id))return depths.get(n.id);if(visiting.has(n.id))return 0;visiting.add(n.id);
@@ -95,12 +100,12 @@ function makeTree(nodes,d,scope=''){
  }
  return {root,skills};
 }
-function tidyTree(tree,compact,measured,axis='right'){
+function tidyTree(tree,compact,measured,axis='right',pad=compact?COMPACT_PAD:TREE_PAD){
  const vertical=axis==='up'||axis==='down',flip=axis==='up'||axis==='left',cardW=compact?52:336,cardH=compact?52:80;
  const nodeHeight=n=>n.kind!=='achievement'?52:compact?52:Math.max(cardH,measured?.get(n.id)??(32+22*Math.ceil((n.title||n.name||'').length/26)+22*Math.ceil((n.desc||n.requirement||'').length/26)));
  const nodeWidth=n=>n.kind==='achievement'?cardW:52;
  const sizes=n=>({w:nodeWidth(n),h:nodeHeight(n)});
- const minGap=compact?12:20,depthGap=compact?16:30;
+ const minGap=compact?(vertical?COMPACT_X:COMPACT_Y):20,depthGap=compact?(vertical?COMPACT_Y:COMPACT_X):30;
  const across=n=>vertical?nodeWidth(n):nodeHeight(n),along=n=>vertical?nodeHeight(n):nodeWidth(n);
  // Arrange siblings against each other's depth contours. Unlike a lane or
  // leaf-row grid, differently shaped subtrees can share their empty pockets.
@@ -123,15 +128,15 @@ function tidyTree(tree,compact,measured,axis='right'){
  const {records}=build(tree.root),depths=[];
  let step=0;for(let i=0;i<levelSizes.length;i++){depths[i]=step+levelSizes[i]/2;step+=levelSizes[i]+depthGap;}
  const positions=new Map(),anchors=new Map(),allPoints=new Map(),edges=[];
- for(const r of records){const n=r.node,{w,h}=sizes(n),alongCoord=depths[r.depth]*(flip?-1:1);const p={x:vertical?r.cross:alongCoord,y:vertical?alongCoord:r.cross,w,h,levelHalf:levelSizes[r.depth]/2,rowH:h,c:r.depth,row:r.cross,lane:{skill:n.skill,discipline:n.discipline},node:n};
+ for(const r of records){const n=r.node,{w,h}=sizes(n),alongCoord=depths[r.depth]*(flip?-1:1);const p={x:vertical?r.cross:alongCoord,y:vertical?alongCoord:r.cross,w,h,levelHalf:levelSizes[r.depth]/2,levelGap:depthGap,rowH:h,c:r.depth,row:r.cross,lane:{skill:n.skill,discipline:n.discipline},node:n};
   allPoints.set(n.id,p);(n.kind==='achievement'?positions:anchors).set(n.id,p);
  }
  // Store a direction per actual edge; the parent and sibling gutter are
  // shared naturally, and all cards stay upright in every overview direction.
  for(const r of records)for(const child of r.node.children)edges.push({from:r.node.id,to:child.id,axis});
  const points=[...allPoints.values()],left=Math.min(...points.map(p=>p.x-p.w/2)),right=Math.max(...points.map(p=>p.x+p.w/2)),top=Math.min(...points.map(p=>p.y-p.h/2)),bottom=Math.max(...points.map(p=>p.y+p.h/2));
- for(const p of points){p.x=Math.round(p.x-left+TREE_PAD);p.y=Math.round(p.y-top+TREE_PAD)}
- return {positions,anchors,allPoints,edges,width:Math.ceil(right-left+2*TREE_PAD),height:Math.ceil(bottom-top+2*TREE_PAD),origin:allPoints.get(tree.root.id),cardW,cardH,skills:tree.skills,axis,levelSizes};
+ for(const p of points){p.x=Math.round(p.x-left+pad);p.y=Math.round(p.y-top+pad)}
+ return {positions,anchors,allPoints,edges,width:Math.ceil(right-left+2*pad),height:Math.ceil(bottom-top+2*pad),origin:allPoints.get(tree.root.id),cardW,cardH,skills:tree.skills,axis,levelSizes};
 }
 // A shared central spine avoids a single extremely tall fan of unrelated
 // skills. Each naturally sized skill family opens above or below the spine,
@@ -141,23 +146,24 @@ function tidyTree(tree,compact,measured,axis='right'){
 function packDomainTree(tree,compact,measured,axis){
  if(tree.root.children.length<3)return tidyTree(tree,compact,measured,axis);
  const vertical=axis==='up'||axis==='down',flip=axis==='up'||axis==='left',sign=flip?-1:1;
- const positions=new Map(),anchors=new Map(),allPoints=new Map(),edges=[],sectionEnds=[32,32];
- const root={x:0,y:0,w:52,h:52,node:tree.root,c:0,levelHalf:26};anchors.set(tree.root.id,root);allPoints.set(tree.root.id,root);
+ const localPad=compact?6:TREE_PAD,pad=compact?COMPACT_PAD:TREE_PAD,spineGap=compact?6:24,familyGap=compact?COMPACT_FAMILY:40;
+ const positions=new Map(),anchors=new Map(),allPoints=new Map(),edges=[],sectionEnds=compact?[28,28]:[32,32];
+ const root={x:0,y:0,w:52,h:52,node:tree.root,c:0,levelHalf:26,levelGap:compact?COMPACT_X:30};anchors.set(tree.root.id,root);allPoints.set(tree.root.id,root);
  const toXY=(u,v)=>vertical?{x:v,y:u*sign}:{x:u*sign,y:v};
  for(const child of tree.root.children){
-  const layout=tidyTree({root:child,skills:new Map()},compact,measured,axis);
+  const layout=tidyTree({root:child,skills:new Map()},compact,measured,axis,localPad);
   const uSize=vertical?layout.height:layout.width,vSize=vertical?layout.width:layout.height;
-  const lane=sectionEnds[0]<=sectionEnds[1]?0:1,uStart=sectionEnds[lane],vStart=lane===0?-vSize-24:24;
+  const lane=sectionEnds[0]<=sectionEnds[1]?0:1,uStart=sectionEnds[lane],vStart=lane===0?-vSize-spineGap:spineGap;
   for(const [id,p] of layout.allPoints){
    const localAlong=vertical?p.y:p.x,u=uStart+(flip?uSize-localAlong:localAlong),v=vStart+(vertical?p.x:p.y);
    const q={...p,...toXY(u,v)};allPoints.set(id,q);(layout.positions.has(id)?positions:anchors).set(id,q);
   }
-  edges.push({from:tree.root.id,to:child.id,axis,trunk:true},...layout.edges);
-  sectionEnds[lane]+=uSize-8; // adjoining padded sections share 8 empty pixels
+  edges.push({from:tree.root.id,to:child.id,axis,trunk:true,gutter:familyGap/2},...layout.edges);
+  sectionEnds[lane]+=uSize+familyGap-2*localPad; // gap measured between actual family edges
  }
  const points=[...allPoints.values()],left=Math.min(...points.map(p=>p.x-p.w/2)),right=Math.max(...points.map(p=>p.x+p.w/2)),top=Math.min(...points.map(p=>p.y-p.h/2)),bottom=Math.max(...points.map(p=>p.y+p.h/2));
- for(const p of points){p.x=Math.round(p.x-left+TREE_PAD);p.y=Math.round(p.y-top+TREE_PAD)}
- return {positions,anchors,allPoints,edges,width:Math.ceil(right-left+2*TREE_PAD),height:Math.ceil(bottom-top+2*TREE_PAD),origin:root,cardW:compact?52:336,cardH:compact?52:80,skills:tree.skills,axis};
+ for(const p of points){p.x=Math.round(p.x-left+pad);p.y=Math.round(p.y-top+pad)}
+ return {positions,anchors,allPoints,edges,width:Math.ceil(right-left+2*pad),height:Math.ceil(bottom-top+2*pad),origin:root,cardW:compact?52:336,cardH:compact?52:80,skills:tree.skills,axis};
 }
 function layoutDomain(nodes,d,compact,scope='',measuredOverride=null,axis='right'){
  const measured=measuredOverride||(compact?null:typeof measureExpanded==='function'?measureExpanded(nodes):null),tree=makeTree(nodes,d,scope);
@@ -184,11 +190,11 @@ function layout(){
  // Convergence achievements are organised around the final node, with room
  // in the four axial streets for the seven outward domain trunks.
  const maxH=compact?52:Math.max(80,...coreNodes.map(n=>measured?.get(n.id)??(32+22*Math.ceil((n.title||n.name||'').length/26)+22*Math.ceil((n.desc||n.requirement||'').length/26))));
- const sx=cardW+(compact?18:32),sy=maxH+(compact?18:32);
+ const pad=compact?COMPACT_PAD:TREE_PAD,sx=cardW+(compact?COMPACT_X:32),sy=maxH+(compact?COMPACT_Y:32);
  const groups=[[],[],[],[]],groupNames=[...new Set(rest.map(n=>n.skill))];rest.forEach(n=>groups[groupNames.indexOf(n.skill)%4].push(n));
  const rings=Math.max(2,Math.ceil(Math.sqrt(Math.max(1,...groups.map(g=>g.length)))));
  const coreW=sx*rings*2+cardW,coreH=sy*rings*2+maxH;
- const core={id:'convergence',name:'Convergence Core',width:coreW+2*TREE_PAD,height:coreH+2*TREE_PAD,x:0,y:0};
+ const core={id:'convergence',name:'Convergence Core',width:coreW+2*pad,height:coreH+2*pad,x:0,y:0};
  const coreSlots=[];
  for(const [signX,signY] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
   const quadrant=[];for(let x=1;x<=rings;x++)for(let y=1;y<=rings;y++)quadrant.push([x*signX,y*signY]);
@@ -200,7 +206,7 @@ function layout(){
  const coreLocal=new Map();
  function putCore(n,x,y){const p={x,y,w:cardW,h:compact?52:Math.max(80,measured?.get(n.id)??maxH),node:{...n,kind:'achievement'},sector:'convergence',lane:{skill:n.skill,discipline:n.discipline}};coreLocal.set(n.id,p)}
  rest.forEach((n,i)=>{const [x,y]=slots.get(n.id);putCore(n,x*sx,y*sy)});if(final)putCore(final,0,0);
- const gaps=compact?24:56;
+ const gaps=compact?12:56;
  const overlapping=(a,b)=>Math.abs(a.x-b.x)<(a.width+b.width)/2+gaps&&Math.abs(a.y-b.y)<(a.height+b.height)/2+gaps;
  // Pack sector rectangles from their inward roots, not a rigid ring whose
  // radius is dictated by the single largest domain. Nearby sectors can
@@ -245,8 +251,8 @@ function layout(){
  }
  for(const sector of sectors){const best=bestPacked.find(p=>p.id===sector.id);sector.x=best.x;sector.y=best.y}
  const allSectors=[...sectors,core];
- const left=Math.floor(Math.min(...allSectors.map(s=>s.x-s.width/2)))-TREE_PAD,top=Math.floor(Math.min(...allSectors.map(s=>s.y-s.height/2)))-TREE_PAD;
- const width=Math.ceil(Math.max(...allSectors.map(s=>s.x+s.width/2))-left+TREE_PAD),height=Math.ceil(Math.max(...allSectors.map(s=>s.y+s.height/2))-top+TREE_PAD);
+ const left=Math.floor(Math.min(...allSectors.map(s=>s.x-s.width/2)))-pad,top=Math.floor(Math.min(...allSectors.map(s=>s.y-s.height/2)))-pad;
+ const width=Math.ceil(Math.max(...allSectors.map(s=>s.x+s.width/2))-left+pad),height=Math.ceil(Math.max(...allSectors.map(s=>s.y+s.height/2))-top+pad);
  for(const sector of sectors){sector.x-=left;sector.y-=top;sector.left=Math.round(sector.x-sector.width/2);sector.top=Math.round(sector.y-sector.height/2);
   for(const [id,p] of sector.layout.allPoints){const q={...p,x:p.x+sector.left,y:p.y+sector.top,sector:sector.id};allPoints.set(id,q);(sector.layout.positions.has(id)?positions:anchors).set(id,q)}
   edges.push(...sector.layout.edges);sector.root=allPoints.get(sector.layout.origin.node.id);
@@ -272,14 +278,31 @@ function routeForEdge(layout,e){
  const a=layout.allPoints.get(e.from),b=layout.allPoints.get(e.to);if(!a||!b)return [];
  const vertical=e.axis==='up'||e.axis==='down',dir=e.axis==='left'||e.axis==='up'?-1:1;
  const along=p=>vertical?p.y:p.x,cross=p=>vertical?p.x:p.y,half=p=>vertical?p.h/2:p.w/2;
- const start=Math.round(along(a)+dir*half(a)),end=Math.round(along(b)-dir*half(b)),ac=Math.round(cross(a)),bc=Math.round(cross(b));
+ // A standard frame has four transparent pixels of padding on every edge.
+ // Route into the visible artwork instead of stopping at the invisible
+ // click box. Challenge frames occupy all 52px, expanded cards stay solid.
+ const paintHalf=p=>p.w===52&&p.h===52&&!(p.node.kind==='achievement'&&(p.node.tier==='L'||p.node.domain==='convergence'))?22:half(p);
+ const start=Math.round(along(a)+dir*paintHalf(a)),end=Math.round(along(b)-dir*paintHalf(b)),ac=Math.round(cross(a)),bc=Math.round(cross(b));
  const xy=(u,v)=>vertical?{x:v,y:u}:{x:u,y:v};
  const direct=mid=>[xy(start,ac),xy(mid,ac),xy(mid,bc),xy(end,bc)];
- const regular=Math.round(along(a)+dir*((a.levelHalf||half(a))+8)),outer=Math.round(end-dir*12);
+ const regular=Math.round(along(a)+dir*((a.levelHalf||half(a))+(a.levelGap??16)/2)),outer=Math.round(end-dir*(e.gutter??12));
  const usual=direct(e.trunk||e.backbone?outer:regular);
  if(!e.backbone&&!e.core)return usual;
  const obstacles=[...layout.allPoints.values()].filter(p=>p!==a&&p!==b);
- const blocked=(p,q)=>obstacles.some(r=>p.x===q.x?Math.abs(p.x-r.x)<r.w/2+2&&Math.min(p.y,q.y)<r.y+r.h/2+2&&Math.max(p.y,q.y)>r.y-r.h/2-2:Math.abs(p.y-r.y)<r.h/2+2&&Math.min(p.x,q.x)<r.x+r.w/2+2&&Math.max(p.x,q.x)>r.x-r.w/2-2);
+ // The same x/y streets are queried many times by the detour search.
+ // Cache their opaque intervals rather than re-scanning every card for
+ // each candidate segment. The two-pixel outline clearance stays exact.
+ const streetX=new Map(),streetY=new Map();
+ function blocked(p,q){
+  const vertical=p.x===q.x,cache=vertical?streetX:streetY,fixed=vertical?p.x:p.y;
+  let intervals=cache.get(fixed);
+  if(!intervals){intervals=[];for(const r of obstacles){const cross=vertical?r.x:r.y,across=vertical?r.w:r.h;if(Math.abs(fixed-cross)>=across/2+2)continue;
+    const along=vertical?r.y:r.x,half=(vertical?r.h:r.w)/2+2;intervals.push([along-half,along+half]);}
+   cache.set(fixed,intervals);
+  }
+  const lo=Math.min(vertical?p.y:p.x,vertical?q.y:q.x),hi=Math.max(vertical?p.y:p.x,vertical?q.y:q.x);
+  return intervals.some(([a,b])=>lo<b&&hi>a);
+ }
  const clear=pts=>pts.slice(1).every((p,i)=>!blocked(pts[i],p));
  const low=Math.min(start,end),high=Math.max(start,end),core=layout.sectors?.find(s=>s.id==='convergence');
  const preferred=e.backbone&&core?Math.round(along(core)+dir*((vertical?core.height:core.width)/2+8)):regular;
@@ -294,16 +317,34 @@ function routeForEdge(layout,e){
  const across=[...crossMids].sort((a,b)=>Math.abs(a-ac)+Math.abs(a-bc)-Math.abs(b-ac)-Math.abs(b-bc));
  let best=null,score=Infinity;
  const turns=mids.slice().sort((a,b)=>dir*(a-b));
- for(const m1 of turns){if(blocked(xy(start,ac),xy(m1,ac)))continue;
-  for(const m2 of turns){if(dir*(m2-m1)<0||blocked(xy(m2,bc),xy(end,bc)))continue;
-   for(const v of across){const cost=Math.abs(v-ac)+Math.abs(v-bc)+Math.abs(m1-preferred)*.05;if(cost>=score)continue;
-    const pts=[xy(start,ac),xy(m1,ac),xy(m1,v),xy(m2,v),xy(m2,bc),xy(end,bc)];if(clear(pts)){score=cost;best=pts;break}
-   }
+ // Filter the fixed start/end street once, then try the shortest across
+ // detours in increasing cost. This avoids re-testing the same rectangle
+ // segments in a cubic turn×turn×street loop on a tightly packed atlas.
+ const sourceTurns=turns.filter(m=>!blocked(xy(start,ac),xy(m,ac))).sort((a,b)=>Math.abs(a-preferred)-Math.abs(b-preferred));
+ const exitTurns=turns.filter(m=>!blocked(xy(m,bc),xy(end,bc)));
+ for(const v of across){
+  const base=Math.abs(v-ac)+Math.abs(v-bc);if(base>=score)break;
+  const exits=exitTurns.filter(m=>!blocked(xy(m,v),xy(m,bc)));if(!exits.length)continue;
+  for(const m1 of sourceTurns){const cost=base+Math.abs(m1-preferred)*.05;if(cost>=score)break;
+   if(blocked(xy(m1,ac),xy(m1,v)))continue;
+   const m2=exits.find(m=>dir*(m-m1)>=0&&!blocked(xy(m1,v),xy(m,v)));if(m2===undefined)continue;
+   score=cost;best=[xy(start,ac),xy(m1,ac),xy(m1,v),xy(m2,v),xy(m2,bc),xy(end,bc)];break;
   }
  }
  return best||usual;
 }
 let graph=layout(),view={x:0,y:0,scale:1},scheduled=0,needsFit=true;
+// Compact geometry is independent of the completion state. Reuse the exact
+// packed family and its routes until its source nodes are replaced by a
+// catalogue refresh. Expanded cards still remeasure when text/fonts change.
+const compactLayoutCache=new Map();
+const compactLayoutKey=()=>selected+'|'+activeSkill;
+function rememberCompact(l,items){if(mode!=='compact')return;const key=compactLayoutKey();compactLayoutCache.delete(key);compactLayoutCache.set(key,{layout:l,items});if(compactLayoutCache.size>16)compactLayoutCache.delete(compactLayoutCache.keys().next().value)}
+rememberCompact(graph,data());
+function currentLayout(){if(mode!=='compact')return layout();const items=data(),key=compactLayoutKey(),record=compactLayoutCache.get(key);
+ if(record&&record.items.length===items.length&&record.items.every((n,i)=>n===items[i])){rememberCompact(record.layout,items);return record.layout}
+ const next=layout();rememberCompact(next,items);return next;
+}
 const MIN=.48,MAX=1.75;
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 function bounds(){
@@ -347,11 +388,27 @@ const ns='http://www.w3.org/2000/svg';
 function wire(route,kind='normal'){
  const path=document.createElementNS(ns,'path');path.setAttribute('d',route);path.setAttribute('class','uc-edge '+kind);const outline=path.cloneNode();outline.setAttribute('class','uc-edge-outline');wires.querySelector('.uc-edge-outlines').append(outline);wires.querySelector('.uc-edge-interiors').append(path);
 }
-function edge(e){const points=routeForEdge(graph,e);if(!points.length)return;wire(points.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' '))}
+function edge(e){const routes=graph.routes??(graph.routes=new Map());let points=routes.get(e);if(!points){points=routeForEdge(graph,e);routes.set(e,points)}if(!points.length)return;wire(points.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' '))}
 function panel(className,style,text=''){
  const e=document.createElement('div');e.className=className;Object.assign(e.style,style);e.textContent=text;nodesEl.append(e);return e;
 }
 function placed(el,p){el.style.left=p.x+'px';el.style.top=p.y+'px';nodesEl.append(el)}
+// With the core packed closer to its domain roots, fixed inward-facing
+// labels could cover a convergence item. Reserve actual measured label
+// space alongside each root, choosing the nearest unoccupied side.
+function placeRootLabels(labels){
+ if(!labels.length)return;const small=world.classList.contains('ucFitSmall');world.classList.remove('ucFitSmall');
+ const occupied=[...graph.allPoints.values()].map(p=>({x:p.x-p.w/2,y:p.y-p.h/2,w:p.w,h:p.h}));
+ for(const {p,b,label} of labels){label.style.visibility='';const w=label.offsetWidth,h=label.offsetHeight,gap=4;
+  const top={x:p.x-w/2,y:p.y-p.h/2-h-gap,w,h},bottom={x:p.x-w/2,y:p.y+p.h/2+gap,w,h};
+  const left={x:p.x-p.w/2-w-gap,y:p.y-h/2,w,h},right={x:p.x+p.w/2+gap,y:p.y-h/2,w,h};
+  const suggested={up:bottom,down:top,left:right,right:left}[b.dataset.axis],choices=[suggested,top,bottom,left,right].filter(Boolean);
+  const clear=r=>r.x>=0&&r.y>=0&&r.x+r.w<=graph.width&&r.y+r.h<=graph.height&&!occupied.some(o=>r.x<o.x+o.w+2&&r.x+r.w+2>o.x&&r.y<o.y+o.h+2&&r.y+r.h+2>o.y);
+  const spot=choices.find(clear);if(!spot){label.style.visibility='hidden';continue}
+  Object.assign(label.style,{left:Math.round(spot.x-p.x+p.w/2)+'px',top:Math.round(spot.y-p.y+p.h/2)+'px',right:'auto',bottom:'auto',transform:'none'});occupied.push(spot);
+ }
+ world.classList.toggle('ucFitSmall',small);
+}
 function totals(){return ucAllCategories.reduce((acc,c)=>{const x=summary(c.id);acc.n+=x.n;acc.total+=x.total;return acc},{n:0,total:0})}
 function skillNames(){return selected==='overview'?[]:[...new Set(data().map(n=>n.skill))]}
 function selectSkill(skill){
@@ -374,7 +431,7 @@ function renderSkillNavigation(){
  jump.value=activeSkill;
 }
 function render(){
- hideTooltip();graph=layout();world.style.width=graph.width+'px';world.style.height=graph.height+'px';wires.setAttribute('viewBox','0 0 '+graph.width+' '+graph.height);wires.innerHTML='<g class="uc-edge-outlines"></g><g class="uc-edge-interiors"></g>';nodesEl.replaceChildren();
+ hideTooltip();graph=currentLayout();world.style.width=graph.width+'px';world.style.height=graph.height+'px';wires.setAttribute('viewBox','0 0 '+graph.width+' '+graph.height);wires.innerHTML='<g class="uc-edge-outlines"></g><g class="uc-edge-interiors"></g>';nodesEl.replaceChildren();
  const total=totals(),domain=selected==='overview'?total:summary(selected);
  const scoped=activeSkill?data().filter(n=>n.skill===activeSkill&&n.kind!=='final'):null,shown=scoped?{n:scoped.filter(n=>progress(selected,n).complete).length,total:scoped.length}:domain;
  $('#count').textContent=total.n+' / '+total.total;$('#count').setAttribute('aria-label',total.n+' of '+total.total+' achievements');$('#sample').textContent='Player tier '+rank(total.n/total.total);
@@ -385,13 +442,14 @@ function render(){
  for(const e of graph.edges)edge(e);
  // Render navigation roots with the original frame and original sprite
  // renderer. They never acquire achievement IDs or affect completion counts.
- for(const p of graph.anchors.values()){
+ const labels=[];for(const p of graph.anchors.values()){
   const n=p.node,b=document.createElement('button');b.type='button';b.className='node compact ucBranchRoot';b.dataset.branch=n.id;b.title=n.label;
   b.setAttribute('aria-label',(n.kind==='domain'?'Open domain: ':'Focus skill: ')+n.label);
   b.innerHTML='<span class="ucFrame task" aria-hidden="true">'+pixelIcon(n.icon,'#ddd')+'</span>';
-  if(selected==='overview'&&n.kind==='domain'){b.dataset.axis=graph.sectors.find(s=>s.id===n.domain)?.axis||'right';const text=document.createElement('span');text.className='ucBranchLabel';text.textContent=n.label;b.append(text)}
+  if(selected==='overview'&&n.kind==='domain'){b.dataset.axis=graph.sectors.find(s=>s.id===n.domain)?.axis||'right';const text=document.createElement('span');text.className='ucBranchLabel';text.textContent=n.label;b.append(text);labels.push({p,b,label:text})}
   b.onclick=()=>{hideTooltip();playClick();if(selected==='overview')select(n.domain);else if(n.kind==='skill')selectSkill(n.skill);else if(activeSkill)selectSkill('');else startView()};placed(b,p);
  }
+ placeRootLabels(labels);if(labels.length&&document.fonts?.status==='loading')document.fonts.ready.then(()=>{if(labels.every(x=>x.b.isConnected))placeRootLabels(labels)});
  for(const n of data()){
    const p=graph.positions.get(n.id);if(!p)continue;
    const b=document.createElement('button');b.type='button';b.className='node '+status(n)+' '+mode+(n.kind==='convergence'?' convergent':'')+(n.kind==='final'?' ultimate':'');b.dataset.id=n.id;

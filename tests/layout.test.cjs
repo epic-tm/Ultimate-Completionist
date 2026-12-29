@@ -23,7 +23,7 @@ function geometry(nodes,layout,overview=false){
   const route=layout.route(e);assert(route.length>=2,'Every edge has a visible route');for(let i=1;i<route.length;i++){const p=route[i-1],q=route[i];assert(p.x===q.x||p.y===q.y,'All connectors are orthogonal');for(const r of pts){if(r===a||r===b)continue;const hit=p.x===q.x?Math.abs(p.x-r.x)<r.w/2&&Math.min(p.y,q.y)<r.y+r.h/2&&Math.max(p.y,q.y)>r.y-r.h/2:Math.abs(p.y-r.y)<r.h/2&&Math.min(p.x,q.x)<r.x+r.w/2&&Math.max(p.x,q.x)>r.x-r.w/2;assert(!hit,`No connector runs through an unrelated card: ${e.from} -> ${e.to} via ${r.node.id}`)}}
   if(!e.core&&!e.backbone){
    const v=e.axis==='up'||e.axis==='down',dir=e.axis==='left'||e.axis==='up'?-1:1;
-   assert(dir*(v?b.y-a.y:b.x-a.x)>=(v?(a.h+b.h)/2:(a.w+b.w)/2)+8,'Short orthogonal progression gutter');
+   assert(dir*(v?b.y-a.y:b.x-a.x)>=(v?(a.h+b.h)/2:(a.w+b.w)/2)+(layout.cardW===52&&v?2:8),'Short orthogonal progression gutter');
    if(a.node.kind==='achievement')assert(b.node.links.includes(a.node.id),'Primary achievement parent is an actual documented link');
   }
  }
@@ -33,6 +33,14 @@ function geometry(nodes,layout,overview=false){
  assert.equal(layout.edges.length,layout.allPoints.size-1);
  for(const n of nodes){const p=layout.positions.get(n.id);assert.equal(p.lane.skill,n.skill);if(overview)assert.equal(p.sector,n.domain)}
 }
+// Pin the actual reference geometry, not an arbitrary smaller zoom.
+const physical=calc('physical','compact',1440),first=physical.positions.get('p-run1'),second=physical.positions.get('p-run5');
+assert.equal(second.x-first.x,60,'Reference horizontal center pitch');
+const standardGap=[...physical.positions.values()].some(a=>[...physical.positions.values()].some(b=>a.x===b.x&&Math.abs(a.y-b.y)===54));
+assert(standardGap,'Reference vertical center pitch');
+const runEdge=physical.edges.find(e=>e.from==='p-run1'&&e.to==='p-run5'),runWire=physical.route(runEdge);
+assert.equal(runWire[0].x-first.x,22,'Line reaches standard frame visible alpha edge');
+assert.equal(second.x-runWire.at(-1).x,22,'Line meets the target standard visible frame');
 let tested=0;
 for(const d of catalogue.domains.filter(d=>d.id!=='convergence'))for(const mode of ['compact','expanded'])for(const width of [390,1440]){
  const nodes=catalogue.achievements.filter(n=>n.domain===d.id),l=calc(d.id,mode,width,nodes);
