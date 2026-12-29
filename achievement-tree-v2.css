@@ -267,3 +267,221 @@ body,button,input,select,dialog{font-family:J,monospace}
 .uc-overview-skill{font:15px/1.2 J,monospace;overflow:hidden;text-overflow:ellipsis}
 #treeToolbar:has(#skillJump[hidden]){display:none}
 @media(max-width:600px){.atlasHeader h1{letter-spacing:.5px}#detail .detailSection p{font-size:16px}}
+
+/* The supplied stone image is used unchanged, tiled at a crisp integer 2px per source pixel cell
+   (32px tile). The surrounding UI deliberately retains the original UC J font. */
+#stage{background:#777 url('assets/epic-stone.jpg') repeat 0 0/32px 32px;image-rendering:pixelated}
+#stage::before{display:none}
+#viewport{background:none}
+#connections{isolation:isolate}
+#connections .uc-edge{stroke:#fff;stroke-width:var(--wire-white,2);stroke-opacity:1;stroke-linecap:square;stroke-linejoin:miter;shape-rendering:crispEdges}
+.node.ucBranchRoot{cursor:pointer}
+.node.ucBranchRoot .ucFrame{filter:drop-shadow(0 1px #232323)}
+.node.ucBranchRoot:hover,.node.ucBranchRoot:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#controls{background:#171717e8;gap:3px;padding:3px}
+#controls #start{font:14px/1.3 J,monospace;min-width:52px;padding:6px}
+#controls #fit{font:16px/1.2 J,monospace;min-width:64px}
+#controls small{font-size:12px;line-height:1.2}
+/* Maintain safe integer-ish sizes and generous line boxes, without importing
+   or synthesising a replacement font. Inputs on iOS stay at 16px minimum. */
+.atlasHeader h1,#domainTitle,#sidebarDomain,.ucCardFace .nodeName,#detail h2{font-weight:700}
+.atlasHeader h1{font-size:30px;line-height:1.3;letter-spacing:1px;text-shadow:1px 2px #aaa}
+#domainTitle{font-size:22px;line-height:1.3}
+#domainCount{font-size:14px;line-height:1.3}
+#skillJump,#viewToggle,#findAchievement,.viewMenu button,.viewMenu a{font-size:16px;line-height:1.3}
+#detail .detailHeading h2{line-height:1.35;overflow-wrap:anywhere;min-width:0}
+#detail .detailSection p,#detail small{line-height:1.5}
+#domains button{min-width:44px;min-height:44px}
+@media (max-width:999px){
+ #domains{gap:2px;padding:5px 5px 0;min-height:49px;scrollbar-width:none}
+ #domains::-webkit-scrollbar{display:none}
+ #domains button{flex:0 0 max(44px,calc((100vw - 24px)/8));width:max(44px,calc((100vw - 24px)/8));height:44px;min-height:44px}
+ #domains button[aria-selected=true]{height:48px}
+ #domains button .ucItemSprite{width:32px;height:32px}
+ .atlasHeader{min-height:50px;padding:3px max(6px,env(safe-area-inset-right)) 3px max(6px,env(safe-area-inset-left));gap:4px}
+ .atlasHeader h1{font-size:22px}
+ #domainHeader{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:5px 8px}
+ #domainHeader>div:first-child{min-width:0}
+ #domainTitle{font-size:20px}
+ #domainCount{font-size:14px}
+ #viewToggle{min-width:104px;min-height:44px}
+ #skillJump{min-height:44px}
+}
+@media (max-width:350px){.atlasHeader h1{font-size:20px}#domainTitle{font-size:18px}}
+@media (max-height:500px) and (orientation:landscape) and (max-width:999px){
+ .atlasHeader{min-height:48px}.atlasHeader h1{font-size:22px}
+ #domains{min-height:47px}#domains button{flex:0 0 48px;width:48px}
+ #domainHeader{grid-template-columns:minmax(0,1fr) minmax(110px,auto) auto;gap:4px 8px;padding:3px 8px}
+ #treeToolbar{grid-column:2;grid-row:1}#viewOptions{grid-column:3;grid-row:1}
+ #domainHeader .domainProgress{grid-column:1/-1;grid-row:2;height:6px}
+ dialog#detail[open]{max-height:92dvh}
+}
+
+#connections .uc-edge-outline{stroke:#111;stroke-width:var(--wire-outline,4);stroke-opacity:1;fill:none;stroke-linecap:square;stroke-linejoin:miter;shape-rendering:crispEdges}
+
+/* Domain names identify the seven overview roots without a separate legend.
+   At whole-map zoom they yield to the global silhouette. */
+.ucBranchRoot .ucBranchLabel{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);white-space:nowrap;width:auto;padding:2px 5px;background:#242424;color:#fff;border:1px solid #111;font:16px/1.3 J,monospace;text-shadow:1px 1px #111;pointer-events:none;z-index:5}
+.ucFitSmall .ucBranchLabel{display:none}
+.ucFrame .secretIcon{color:#303035;text-shadow:1px 1px #fff}
+
+.ucBranchRoot[data-axis=down] .ucBranchLabel{top:auto;bottom:calc(100% + 2px)}
+.ucBranchRoot[data-axis=right] .ucBranchLabel{top:50%;left:auto;right:calc(100% + 2px);transform:translateY(-50%)}
+.ucBranchRoot[data-axis=left] .ucBranchLabel{top:50%;left:calc(100% + 2px);transform:translateY(-50%)}
+
+/* Java advancement window chrome. Native local 1.20.4 border/tab/button
+   pixels surround the actual achievement tree; the original UC J font,
+   supplied stone texture, frames, nodes and progression are untouched. */
+body{
+ --rim:16px;--title-rim:36px;--tab-w:56px;--tab-h:64px;--tab-art-w:56px;--tab-join:8px;
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:0;
+ padding:max(8px,env(safe-area-inset-top)) max(4.7vw,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(4.7vw,env(safe-area-inset-left));
+ min-height:0;min-width:0;background:transparent;
+}
+/* Java blits the 32-pixel tab 28 pixels above the frame: rows 28–31
+   overlap the window’s black/white/silver top bevel at the exact same scale. */
+#domains{grid-column:1;grid-row:1;display:flex;align-items:flex-end;justify-content:flex-start;gap:8px;min-height:var(--tab-h);height:var(--tab-h);padding:0;margin:0 0 calc(-1 * var(--tab-join));max-height:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:transparent;border:0;z-index:5}
+#domains::-webkit-scrollbar{display:none}
+#domains button,#domains button[aria-selected=true]{
+ --tab:url('assets/java-advancements/tab_above_middle.png');
+ flex:0 0 var(--tab-w);width:var(--tab-w);height:var(--tab-h);min-width:44px;min-height:44px;
+ display:grid;place-items:center;justify-content:center;align-content:center;gap:0;padding:0 calc(var(--tab-w) - var(--tab-art-w)) 0 0;position:relative;flex-direction:initial;
+ border:0;border-radius:0;box-shadow:none;background:transparent var(--tab) left bottom / var(--tab-art-w) var(--tab-h) no-repeat;
+ image-rendering:pixelated;color:#333;outline:0;text-shadow:none;
+}
+#domains button:first-child{--tab:url('assets/java-advancements/tab_above_left.png')}
+#domains button[aria-selected=true]{--tab:url('assets/java-advancements/tab_above_middle_selected.png');padding:0 calc(var(--tab-w) - var(--tab-art-w)) var(--tab-join) 0}
+#domains button:first-child[aria-selected=true]{--tab:url('assets/java-advancements/tab_above_left_selected.png')}
+#domains button .ucItemSprite{display:block;width:calc(var(--tab-h) / 2);height:calc(var(--tab-h) / 2);filter:none;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+#domains button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#domains button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+main#panel{
+ grid-column:1;grid-row:2;display:flex;flex-direction:column;position:relative;min-width:0;min-height:0;margin:0;
+ border-style:solid;border-color:transparent;border-width:var(--title-rim) var(--rim) var(--rim);
+ border-image:url('assets/java-advancements/window-visible.png') 18 8 8 8 / 1 stretch;
+ background:transparent;box-shadow:none;image-rendering:pixelated;overflow:visible;
+}
+#domainHeader{
+ position:absolute;top:calc(-1 * var(--title-rim) + 4px);left:0;right:0;height:calc(var(--title-rim) - 8px);min-height:0;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px;margin:0;border:0;box-shadow:none;
+ background:transparent;color:#373737;text-shadow:none;z-index:6;
+}
+#domainHeader>div:first-child{min-width:0;flex:1;display:flex;align-items:baseline;gap:4px;overflow:hidden}
+#domainHeader .windowPrefix{white-space:nowrap;font:18px/1.25 J,monospace}
+#domainTitle{font:18px/1.25 J,monospace;font-weight:400;display:inline;margin:0;white-space:normal;overflow-wrap:anywhere;min-width:0;color:#373737}
+#domainHeader .domainSummary{display:flex;align-items:center;gap:8px;flex:none;min-width:0}
+#domainCount{font:14px/1.25 J,monospace;color:#373737;white-space:nowrap}
+#domainHeader .domainProgress{display:block;flex:none;width:84px;max-width:none;height:6px;margin:0;border:1px solid #555;background:#878787;box-shadow:none;order:0}
+.domainProgress i{box-shadow:none}
+#stage{flex:1;min-height:0;overflow:hidden;position:relative}
+/* The border texture's recessed lip casts a short pixel-aligned shadow on
+   the stone. No gradient, recolour or texture replacement is used. */
+#stage::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;box-shadow:inset 2px 2px #29292970,inset -2px -2px #45454555}
+#searchPanel{padding:5px 6px;background:#c6c6c6;border:0;border-bottom:2px solid #777;z-index:7}
+#searchPanel[hidden]{display:none}
+#findAchievement{min-height:44px;color:white;background:#171717;border:2px solid #777;box-shadow:inset 2px 2px #111;font:16px/1.25 J,monospace}
+#searchClose{min-width:44px;min-height:44px;font:22px/1 J,monospace}
+.atlasFooter.atlasHeader{
+ grid-column:1;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,160px) minmax(0,1fr);grid-template-rows:auto;
+ align-items:center;gap:8px;padding:8px 0 0;margin:0;min-height:0;background:transparent;border:0;box-shadow:none;color:white;text-shadow:1px 2px #222;z-index:20;
+}
+.atlasFooter h1{font-family:J,monospace}
+.controlGroupLeft,.controlGroupRight{display:flex;align-items:center;gap:6px;min-width:0}
+.controlGroupRight{justify-content:flex-end}
+#controls,#stage:has(#detail[open]) #controls{position:static;inset:auto;display:flex;align-items:stretch;gap:4px;min-width:0;background:transparent;border:0;padding:0;z-index:auto;flex:none}
+#controls[hidden]{display:none!important}
+#treeToolbar{position:relative;display:block;min-width:0;max-width:230px;flex:1;margin:0;grid-area:auto}
+#treeToolbar:has(#skillJump[hidden]){display:none}
+#treeToolbar #skillJump{display:block;width:100%;min-width:0;max-width:100%;height:44px;min-height:44px;background:#777;color:white;appearance:auto;padding:3px 4px;font:16px/1.2 J,monospace;text-shadow:1px 2px #222}
+#treeToolbar #skillJump[hidden]{display:none!important}
+#treeToolbar::after{content:"";position:absolute;right:13px;top:17px;width:9px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);pointer-events:none;filter:drop-shadow(1px 1px #333)}
+#treeToolbar #skillJump{appearance:none;-webkit-appearance:none;padding-right:25px;text-overflow:ellipsis}
+.atlasFooter .summary{display:block;font:14px/1.2 J,monospace;white-space:nowrap;text-shadow:1px 2px #111;color:#dedede;margin-right:2px}
+.atlasFooter #count{color:#dedede;font:14px/1.2 J,monospace}
+/* Use the exact native Java widget skin, preserving corner pixels by
+   slicing two source pixels as a four-CSS-pixel border. */
+.atlasFooter button,#treeToolbar #skillJump,.atlasFooter #viewToggle,.viewMenu a,#searchClose{
+ box-sizing:border-box;min-height:44px;border:4px solid transparent;border-image:url('assets/java-advancements/button.png') 2 fill / 1 stretch;
+ border-radius:0;background:transparent;box-shadow:none;color:#fff;text-shadow:2px 2px #393939;image-rendering:pixelated;font:16px/1.25 J,monospace;
+}
+.atlasFooter button:hover,.atlasFooter button:focus-visible,.atlasFooter #viewToggle:hover,.atlasFooter #viewToggle:focus-visible,#treeToolbar #skillJump:focus-visible,.viewMenu a:hover,#searchClose:hover{border-image-source:url('assets/java-advancements/button_highlighted.png');outline:0}
+.atlasFooter button:disabled{border-image-source:url('assets/java-advancements/button_disabled.png');color:#aaa;text-shadow:1px 1px #333}
+.atlasFooter button:focus-visible,.atlasFooter #viewToggle:focus-visible,#treeToolbar #skillJump:focus-visible,#searchClose:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.atlasFooter #return{display:grid;place-items:center;grid-column:2;grid-row:1;width:100%;height:44px;min-width:0;min-height:44px;justify-self:center;padding:3px 8px;color:white;font:18px/1.2 J,monospace;background:transparent;border:4px solid transparent;border-image:url('assets/java-advancements/button.png') 2 fill / 1 stretch;box-shadow:none;text-shadow:2px 2px #393939}
+.atlasFooter #return:hover,.atlasFooter #return:focus-visible{border-image-source:url('assets/java-advancements/button_highlighted.png')}
+#controls button{min-width:44px;min-height:44px;padding:2px 5px;background:transparent;border:4px solid transparent;border-image:url('assets/java-advancements/button.png') 2 fill / 1 stretch;box-shadow:none;text-shadow:2px 2px #393939}
+#controls button:hover,#controls button:focus-visible{border-image-source:url('assets/java-advancements/button_highlighted.png')}
+#controls button:disabled{border-image-source:url('assets/java-advancements/button_disabled.png')}
+#controls #start{font:16px/1.25 J,monospace;min-width:52px;padding:3px 4px}
+#controls #minus,#controls #plus{font:22px/1 J,monospace}
+#controls #fit{min-width:60px;font:16px/1.15 J,monospace;padding:1px 4px}
+#controls small{font:12px/1.15 J,monospace;color:#ececec}
+#searchToggle{padding:3px 8px;min-width:72px}
+#viewOptions{position:relative;grid-area:auto;min-width:0;flex:none}
+#viewToggle{display:flex;align-items:center;justify-content:center;gap:6px;padding:3px 8px;min-width:104px;min-height:44px;height:44px;list-style:none;background:transparent}
+#viewToggle::-webkit-details-marker{display:none}
+.viewMenu{top:auto;bottom:calc(100% + 5px);right:0;max-height:min(65dvh,360px);overflow:auto;background:#202021;border:3px solid #111;box-shadow:inset 2px 2px #767676,inset -2px -2px #383838,0 3px #111;gap:6px;padding:8px}
+.viewMenu .viewSwitch{gap:4px}
+.viewMenu button,.viewMenu a{min-height:44px}
+.viewMenu button[aria-pressed=true]{background:transparent;border-image-source:url('assets/java-advancements/button_highlighted.png');outline:2px solid #fff;outline-offset:-3px}
+@media(max-width:1150px){.atlasFooter .summary{display:none}}
+@media(max-width:900px){
+ body{--rim:12px;--title-rim:27px;--tab-w:44px;--tab-h:48px;--tab-art-w:42px;--tab-join:6px;padding:max(4px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ #domains{gap:2px;height:var(--tab-h);min-height:var(--tab-h);margin-bottom:calc(-1 * var(--tab-join))}
+ #domains button,#domains button[aria-selected=true]{background-size:var(--tab-art-w) var(--tab-h);height:var(--tab-h);width:var(--tab-w);min-width:44px}
+ #domainHeader{top:calc(-1 * var(--title-rim) + 3px);height:calc(var(--title-rim) - 6px);padding:0 1px;gap:4px}
+ #domainHeader .windowPrefix{display:inline;font-size:16px}
+ #panel.ucSkillFocused .windowPrefix{display:none}
+ #domainTitle{font-size:17px;line-height:1.15}
+ #domainHeader .domainSummary{gap:4px}
+ #domainCount{font-size:12px}
+ #domainHeader .domainProgress{display:none}
+ .atlasFooter.atlasHeader{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:4px 5px;padding:5px 0 0}
+ .controlGroupLeft{grid-column:1/-1;grid-row:1;gap:5px;min-width:0}
+ .controlGroupRight{display:contents}
+ #controls{gap:3px}
+ #controls #start{min-width:44px;font-size:14px}
+ #controls #fit{min-width:58px;font-size:15px}
+ #treeToolbar{max-width:none;flex:1;min-width:0}
+ #treeToolbar #skillJump{font-size:16px}
+ .atlasFooter .summary{display:none}
+ .atlasFooter #return{grid-column:2;grid-row:2;min-height:44px;width:100%;font-size:16px}
+ #searchToggle{grid-column:1;grid-row:2;width:100%;min-width:0}
+ #viewOptions{grid-column:3;grid-row:2;width:100%}
+ #viewToggle{width:100%;min-width:0;font-size:15px;gap:4px;padding-inline:3px}
+ .viewMenu{width:min(254px,calc(100vw - 24px))}
+}
+/* When the strip requires horizontal scrolling, its last tab comes flush
+   against the window's right edge. Use the actual Java edge-corner sprite there. */
+@media(max-width:378px){
+ #domains button:last-child{--tab:url('assets/java-advancements/tab_above_right.png');background-position:right bottom;padding-left:calc(var(--tab-w) - var(--tab-art-w));padding-right:0}
+ #domains button:last-child[aria-selected=true]{--tab:url('assets/java-advancements/tab_above_right_selected.png');background-position:right bottom;padding-left:calc(var(--tab-w) - var(--tab-art-w));padding-right:0}
+}
+@media(max-width:350px){
+ #domainHeader .windowPrefix{display:none}
+ #domainHeader .domainProgress{display:none}
+ #domainTitle{font-size:15px}
+ #domainHeader>div:first-child{gap:2px}
+ #domainCount{font-size:12px}
+ #controls #fit{min-width:54px}
+ #treeToolbar #skillJump{font-size:14px;padding-left:1px;padding-right:21px}
+ /* Keep the top bevel at its native 1.5x scale even when a long skill
+    needs a second title line. Extend only the silver interior below it. */
+ #panel.ucLongSkill{padding-top:15px}
+ #panel.ucLongSkill::before{content:"";position:absolute;top:-2px;left:0;right:0;height:17px;background:#c6c6c6;box-shadow:inset 0 -1px #202020;pointer-events:none}
+ #panel.ucLongSkill #domainHeader{height:calc(var(--title-rim) + 9px)}
+ #panel.ucLongSkill #domainTitle{font-size:15px;line-height:1.15}
+ #viewToggle{font-size:14px}
+}
+@media(min-width:720px) and (max-width:900px) and (max-height:500px) and (orientation:landscape){
+ body{--rim:12px;--title-rim:27px;--tab-w:44px;--tab-h:48px}
+ .atlasFooter.atlasHeader{grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr);grid-template-rows:auto;gap:5px;padding-top:5px}
+ .controlGroupLeft{grid-column:1;grid-row:1}
+ .controlGroupRight{display:flex;grid-column:3;grid-row:1;justify-content:flex-end}
+ .atlasFooter #return{grid-column:2;grid-row:1}
+ #searchToggle{width:auto;min-width:72px}
+ #viewOptions{width:auto}
+ #viewToggle{min-width:100px}
+ #domainHeader .windowPrefix{display:inline;font-size:17px}
+ #domainHeader .domainProgress{display:block;width:42px;height:5px}
+}

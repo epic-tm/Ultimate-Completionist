@@ -2,6 +2,37 @@
    Nothing here changes the synced quest schema or sends planner content over the network. */
 (() => {
  const $=id=>document.getElementById(id),root=$('quests');
+ const shell=root.querySelector('.dash-shell'),sections=[...root.querySelectorAll('[data-dashboard-section]')];
+ function closeMenu(){shell.classList.remove('dash-menu-open');$('dMenuOpen').setAttribute('aria-expanded','false')}
+ window.dashboardCloseMenu=closeMenu;
+ function setView(view){
+  if(!['today','plan','activity'].includes(view))return;
+  shell.dataset.dashboardView=view;sections.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dashboardSection===view)));
+  $('dWorkspace').scrollTop=0;closeMenu();
+  if(view==='activity')requestAnimationFrame(()=>{$('dHeatScroll').scrollLeft=$('dHeatScroll').scrollWidth});
+ }
+ window.dashboardSetView=setView;
+ sections.forEach(b=>b.onclick=()=>setView(b.dataset.dashboardSection));
+ $('dMobileBack').onclick=()=>{closeMenu();window.returnToMenu()};
+ $('dMenuOpen').onclick=()=>{const open=shell.classList.toggle('dash-menu-open');$('dMenuOpen').setAttribute('aria-expanded',String(open))};
+ root.addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.classList.contains('dash-menu-open')){closeMenu();$('dMenuOpen').focus();e.stopImmediatePropagation()}},true);
+ $('dDirectoryPanel').addEventListener('click',e=>{if(e.target.closest('button'))closeMenu()});
+ function renderNext(){
+  if(!meta)return;
+  const task=meta.nextTask,live=meta.day===meta.view;
+  $('dNextPanel').hidden=!live;
+  $('dNextHeading').textContent=meta.phase==='streaks'?'Next check-in':'Next quest';
+  $('dNextContext').textContent=meta.phase==='streaks'?'Streaks':({morning:'Morning',daytime:'Daytime',night:'Night',all:'All tasks'})[meta.phase]||'';
+  const action=$('dNextAction');
+  if(task){
+   $('dNextTitle').textContent=task.label;$('dNextDetail').textContent=task.detail||'Continue your checklist.';
+   action.textContent=task.destination==='study'?'Study':'View quest';action.onclick=()=>{if(task.destination==='study'){openStudy();return}const list=$(task.group==='Dailies'?'qDailyList':'qList'),row=[...list.querySelectorAll('[data-task-key]')].find(e=>e.dataset.taskKey===task.key);if(row){row.scrollIntoView({block:'nearest'});row.focus({preventScroll:true})}};
+  }else if(!meta.current?.Schedule?.length&&!meta.current?.Dailies?.length){
+   $('dNextTitle').textContent='Make your own routine';$('dNextDetail').textContent='Add a task when you are ready.';action.textContent='Edit';action.onclick=()=>{root.querySelector('[data-phase=all]').click();$('qEdit').click()};
+  }else{
+   $('dNextTitle').textContent='This view is clear';$('dNextDetail').textContent='Choose another routine whenever useful.';action.textContent='All tasks';action.onclick=()=>root.querySelector('[data-phase=all]').click();
+  }
+ }
  const icons={
   dashboard:'M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z',
   trophy:'M3 1h10v2h3v5h-2v2h-3v1H9v2h4v2H3v-2h4v-2H5v-1H2V8H0V3h3zM2 5v2h2V5zM12 5v2h2V5z',
@@ -44,7 +75,7 @@
   $('dGreeting').textContent='Good '+(hour<12?'morning':hour<18?'afternoon':'evening')+', '+(UC.self?.profile.name||'Guest')+'.';
   $('dTimezone').textContent=tz().replaceAll('_',' ');
   const owner=questStore.founder;
-  $('dFoundation').textContent=owner?'2027 — FOUNDATION':'ULTIMATE COMPLETIONIST';
+  $('dFoundation').textContent=owner?'2027 - FOUNDATION':'ULTIMATE COMPLETIONIST';
   $('dYearProgress').hidden=!owner;$('dFoundationMetric').hidden=!owner;
   const start='2027-01-01' ,end='2028-01-01',span=parse(end)-parse(start);
   const elapsed=Math.max(0,Math.min(span,parse(d)-parse(start)));
@@ -55,12 +86,13 @@
   try{
    const identity=window.dashboardIdentity?.();
    const avatar=$('dAvatar');if(identity&&avatar.getAttribute('src')!==identity.avatar){avatar.onerror=()=>{avatar.onerror=null;avatar.src=identity.fallback};avatar.referrerPolicy='no-referrer';avatar.src=identity.avatar;}
-   if(identity)$('dProfile').title=identity.title+' · Open profile';
-   const domains=categories.map(d=>achievementProgress.summary(d.id)),total=domains.reduce((sum,d)=>sum+d.total,0),earned=domains.reduce((sum,d)=>sum+d.n,0);
+   if(identity)$('dProfile').title=identity.title+' - Open profile';
+   const counted=Object.entries(trees).flatMap(([domain,nodes])=>nodes.filter(n=>n.counts&&n.kind!=='final').map(node=>({domain,node})));
+   const total=counted.length,records=achievementProgress.records(),earned=counted.filter(({domain,node})=>achievementProgress.progress(domain,node,records).complete).length;
    const ratio=total?earned/total:0,tier=Math.max(0,10-Math.floor(10*ratio));
    const scale=['Boundless','Transcendent','Multiversal','Cosmic','Stellar','Planetary','Tectonic','Nuclear','Urban','Superhuman','Human'];
-   $('dTier').textContent='Tier '+tier+' · '+scale[tier];
-   $('dXP').textContent=(ratio*100).toFixed(2)+'%';$('dXPFill').style.width=ratio*100+'%';
+   $('dTier').textContent='Tier '+tier+' - '+scale[tier];
+   $('dXP').textContent=(ratio*100).toFixed(2)+'%';$('dXP').title=earned+' / '+total+' counted achievements';$('dXP').setAttribute('aria-label',earned+' of '+total+' counted achievements, '+(ratio*100).toFixed(2)+' percent');$('dXPFill').style.width=ratio*100+'%';
   }catch{}
  }
  function metrics(){
@@ -77,7 +109,9 @@
   const first=month+'-01',start=calendarStart(first),grid=$('dCalendar');
   $('dMonthLabel').textContent=fmt(first,{month:'long',year:'numeric'});
   grid.replaceChildren();
-  for(let n=0;n<42;n++){
+  const nextMonth=new Date(parse(first));nextMonth.setUTCMonth(nextMonth.getUTCMonth()+1);
+  const cells=7*Math.ceil((nextMonth.getTime()-parse(start))/dayMs/7);
+  for(let n=0;n<cells;n++){
    const date=offset(start,n),r=result(date),inMonth=date.startsWith(month),day=Number(date.slice(8));
    if(!inMonth){grid.append(el('span','dash-date-empty'));continue;}
    const b=taskButton(String(day),fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(r?', '+r.count+' of '+r.total+' dailies complete':''),()=>window.dashboardChooseDate(date));
@@ -92,31 +126,42 @@
  function moveMonth(n){
   const date=new Date(parse(month+'-01'));date.setUTCMonth(date.getUTCMonth()+n);month=iso(date.getTime()).slice(0,7);renderCalendar();
  }
+ function inspectDay(date){
+  const picker=$('dHeatDate');if(!date||date<picker.min||date>picker.max)return;
+  picker.value=date;const r=result(date);$('dHeatDay').textContent=fmt(date,{day:'numeric',month:'short',year:'numeric'})+' - '+(r?r.count+' / '+r.total+' recurring check-ins complete':'No recorded target');
+  for(const cell of $('dHeat').querySelectorAll('[data-date]'))cell.classList.toggle('is-inspected',cell.dataset.date===date);
+ }
+ $('dHeatDate').addEventListener('change',e=>inspectDay(e.target.value));
+ $('dHeat').addEventListener('click',e=>{const cell=e.target.closest('[data-date]');if(cell)inspectDay(cell.dataset.date)});
  function renderActivity(){
   const start=calendarStart(meta.day),week=$('dWeekActivity');week.replaceChildren();
-  $('dWeekLabel').textContent=fmt(start,{day:'numeric',month:'short'})+' – '+fmt(offset(start,6),{day:'numeric',month:'short'});
+  $('dWeekLabel').textContent=fmt(start,{day:'numeric',month:'short'})+' - '+fmt(offset(start,6),{day:'numeric',month:'short'});
   for(let i=0;i<7;i++){
    const date=offset(start,i),r=result(date),p=date>meta.day?null:ratio(date);
    const item=el('div','dash-week-day'),track=el('div','dash-week-track'),fill=el('i');
    track.append(fill);fill.style.height=(p==null?0:p*100)+'%';
-   item.append(el('small','',r&&date<=meta.day?r.count+'/'+r.total:date>meta.day?'–':'0'),track,el('span','',fmt(date,{weekday:'short'})));
+   item.append(el('small','',r&&date<=meta.day?r.count+'/'+r.total:date>meta.day?'-':'0'),track,el('span','',fmt(date,{weekday:'short'})));
    item.title=date+(r?' · '+r.count+'/'+r.total+' complete':' · No check-ins');if(date===meta.day)item.classList.add('is-today');
    week.append(item);
   }
   const heat=$('dHeat'),labels=$('dHeatMonths'),end=meta.day,begin=offset(end,-364),base=calendarStart(begin),cols=Math.ceil((parse(end)-parse(base)+dayMs)/dayMs/7);
   heat.style.setProperty('--heat-cols',cols);labels.style.setProperty('--heat-cols',cols);heat.replaceChildren();labels.replaceChildren();
-  let perfect=0,previous='';
+  let perfect=0,previous='';const monthLabels=[];
   for(let i=0;i<cols*7;i++){
    const date=offset(base,i),inRange=date>=begin&&date<=end,r=inRange?result(date):null,cell=el('span','dash-heat-cell');
    if(!inRange)cell.classList.add('dash-heat-empty');
-   else {const level=r?Math.ceil(4*r.count/r.total):0;cell.dataset.level=String(level);if(r&&r.count===r.total)perfect++;cell.title=date+' · '+(r?r.count+'/'+r.total:'No recorded target');}
+   else {const level=r?Math.ceil(4*r.count/r.total):0;cell.dataset.level=String(level);cell.dataset.date=date;if(r&&r.count===r.total)perfect++;cell.title=date+' · '+(r?r.count+'/'+r.total:'No recorded target');}
    heat.append(cell);
    if(i%7===0){
-    const current=date.slice(0,7);if(current!==previous){const label=el('span','',fmt(date,{month:'short'}));label.style.gridColumn=String(i/7+1);labels.append(label);previous=current;}
+    const current=date.slice(0,7);if(current!==previous){monthLabels.push({date,column:i/7+1});previous=current;}
    }
   }
+  // A partial first or last month may have fewer than three week columns.
+  // Leave that partial label out rather than overlap the neighboring month.
+  for(let i=0;i<monthLabels.length;i++){const {date,column}=monthLabels[i],next=monthLabels[i+1]?.column||cols+1;if(next-column<3)continue;const label=el('span','',fmt(date,{month:'short'}));label.style.gridColumn=String(column);labels.append(label);}
   heat.setAttribute('aria-label','Past 365 days of daily streak completion; '+perfect+' fully completed days');
-  $('dHeatSummary').textContent=perfect+' completed days';
+  $('dHeatSummary').textContent=perfect+(perfect===1?' completed day':' completed days');
+  const picker=$('dHeatDate');picker.min=begin;picker.max=end;inspectDay(picker.value>=begin&&picker.value<=end?picker.value:end);
  }
  function loadPlanner(key){
   const next=key+':dashboard-v1';if(next===plannerKey)return;
@@ -129,29 +174,41 @@
  }
  function savePlanner(){
   try{localStorage.setItem(plannerKey,JSON.stringify(planner));warns='';}catch{warns='Storage unavailable. Planner changes last for this session.';}
-  $('dPlannerStatus').textContent=warns||'To-do, priorities and noticeboard saved on this device.';
+  $('dPlannerStatus').textContent=warns||'To-do, priorities and noticeboard saved on this device. Routine times also use device storage.';
  }
- function toggle(t){t.done=!t.done;savePlanner();renderPlanner();renderCalendar()}
+ function activePins(){return planner.todos.filter(t=>t.priority&&!t.done)}
+ function toggle(t){
+  const losesPin=t.done&&t.priority&&activePins().length>=3;
+  if(losesPin)t.priority=false;
+  t.done=!t.done;savePlanner();renderPlanner();renderCalendar();
+  if(losesPin)$('dPriorityHint').textContent='Task reopened without a priority: three are already active.';
+ }
  function priority(t){
-  if(!t.priority&&planner.todos.filter(t=>t.priority).length>=3){$('dPriorityHint').textContent='Three priorities maximum. Unstar one first.';return;}
+  if(!t.priority&&(t.done||activePins().length>=3)){$('dPriorityHint').textContent=t.done?'Reopen the completed task before prioritising it.':'Three active priorities maximum. Unstar one first.';return;}
   t.priority=!t.priority;savePlanner();renderPlanner();
  }
  function makeRow(t,short=false){
-  const row=el('div','dash-todo-row'+(t.done?' is-done':''));
-  const check=taskButton('',(t.done?'Mark incomplete: ':'Complete: ')+t.text,()=>toggle(t));check.className='dash-todo-check';check.setAttribute('role','checkbox');check.setAttribute('aria-checked',String(t.done));check.append(el('i'));
+  const row=el('div','dash-todo-row'+(t.done?' is-done':''));row.dataset.todoId=t.id;
+  // Rerendering a checkbox must not discard keyboard focus. A completed
+  // priority may leave its short list; retain focus on the next active row.
+  const act=(control,fn)=>{const focused=document.activeElement===control;fn();if(focused){
+   const list=$(short?'dPriorities':'dTodoList'),matching=[...list.children].find(r=>r.dataset.todoId===t.id);
+   (matching?.querySelector('.'+control.classList[0])||list.querySelector('.'+control.classList[0])||[...$('dTodoList').children].find(r=>r.dataset.todoId===t.id)?.querySelector('.'+control.classList[0]))?.focus({preventScroll:true});
+  }};
+  const check=taskButton('',(t.done?'Mark incomplete: ':'Complete: ')+t.text,()=>act(check,()=>toggle(t)));check.className='dash-todo-check';check.setAttribute('role','checkbox');check.setAttribute('aria-checked',String(t.done));const mark=el('i');mark.setAttribute('aria-hidden','true');check.append(mark);
   const label=el('span','dash-todo-text',t.text);if(t.due&&!short){const due=el('small','',fmt(t.due,{day:'numeric',month:'short'}));if(!t.done&&t.due<meta.day)due.className='overdue';label.append(due)}
-  const pin=taskButton(t.priority?'★':'☆',(t.priority?'Remove priority: ':'Prioritise: ')+t.text,()=>priority(t));pin.className='dash-pin'+(t.priority?' is-pinned':'');pin.setAttribute('aria-pressed',String(t.priority));
-  row.append(check,label,pin);
+  const pin=taskButton('',(t.priority?'Remove priority: ':'Prioritise: ')+t.text,()=>act(pin,()=>priority(t)));pin.className='dash-pin'+(t.priority?' is-pinned':'');pin.setAttribute('aria-pressed',String(t.priority));pin.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="'+(t.priority?'M7 0h2v3h1v2h6v2h-2v2h-2v2h1v5h-2v-2H9v-1H7v1H5v2H3v-5h1V9H2V7H0V5h6V3h1z':'M7 0h2v3h1v2h6v2h-2v2h-2v2h1v5h-2v-2H9v-1H7v1H5v2H3v-5h1V9H2V7H0V5h6V3h1zM7 4v3H3v1h2v2h1v3h1v-2h2v2h1v-3h1V8h2V7H9V4z')+'"/></svg>';
+  check.append(label);row.append(check,pin);
   if(!short){const del=taskButton('×','Delete: '+t.text,()=>{planner.todos=planner.todos.filter(x=>x.id!==t.id);savePlanner();renderPlanner();renderCalendar()});del.className='dash-delete';row.append(del);}
   return row;
  }
  function renderPlanner(){
-  const pinned=planner.todos.filter(t=>t.priority).slice(0,3),priorities=$('dPriorities'),list=$('dTodoList');
-  priorities.replaceChildren(...pinned.map(t=>makeRow(t,true)));$('dPriorityCount').textContent=pinned.length+' / 3';$('dPriorityHint').textContent=pinned.length?'':'Star a to-do to prioritise it.';
+  const pinned=activePins().slice(0,3),priorities=$('dPriorities'),list=$('dTodoList');
+  priorities.replaceChildren(...pinned.map(t=>makeRow(t,true)));$('dPriorityCount').textContent=pinned.length+' / 3';$('dPriorityHint').textContent=pinned.length?'':'Star an unfinished to-do to prioritise it.';
   list.replaceChildren(...[...planner.todos].sort((a,b)=>a.done-b.done).map(t=>makeRow(t)));
   if(!planner.todos.length)list.append(el('p','dash-empty','Nothing on your list yet.'));
   $('dTodoCount').textContent=planner.todos.filter(t=>!t.done).length+' open';
-  $('dPlannerStatus').textContent=warns||'To-do, priorities and noticeboard saved on this device.';
+  $('dPlannerStatus').textContent=warns||'To-do, priorities and noticeboard saved on this device. Routine times also use device storage.';
  }
  $('dTodoForm').addEventListener('submit',e=>{
   e.preventDefault();const text=$('dTodoInput').value.trim();if(!text||!meta)return;
@@ -170,7 +227,7 @@
  window.dashboardRender=(next,context)=>{
   data=next;meta=context;loadPlanner(context.key);
   if(lastView!==meta.view||!month){month=meta.view.slice(0,7);lastView=meta.view;}
-  tick();profile();metrics();renderCalendar();renderActivity();renderPlanner();
+  tick();profile();metrics();renderCalendar();renderActivity();renderPlanner();renderNext();
  };
  addEventListener('achievementcatalog',()=>{if(!root.inert)profile()});
  addEventListener('storage',e=>{if(e.key===plannerKey&&meta){plannerKey='';loadPlanner(meta.key);renderCalendar();renderPlanner()}});

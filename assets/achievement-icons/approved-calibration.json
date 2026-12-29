@@ -1,0 +1,15 @@
+{
+  "scope": "exact ten owner-approved blind-guided calibration assets; retain byte-for-byte; semantic changes require explicit review",
+  "entries": {
+    "c-paint": "77271472c4e5d417728c89e8b1c966d07dc1a75b309412cf3de3a721e8522e2e",
+    "i-countries": "b151f9051906923efce78666f70507891261ffa6ef576227d01e9e7651ffd290",
+    "k-morse": "a829def2d3c43ba8bfc119b55fdb161e9fd8df623475473872a67d48cebd865d",
+    "m-deck": "dd6347e01be60942d7ef649477351f613938e56fc94035ab3222f75e0e75c831",
+    "p-marathon": "1f3b02aa91f55085eb9c64bad50d47357bb55f0a631b2174d62612b93992216c",
+    "p-push10": "af6a62f6c52d167182481fcf353c9fae438f2dec00bda0a80e6f3f7799e46cf7",
+    "p-run1": "8e3c17754657f05ac2f9b30e8fed724b30db34b26e5c542462eca3ad23f1c4d2",
+    "p-swim1": "6864d6c6c344a82384955d6431b5067506938dba53f4010ab9363f652bd36c37",
+    "r-knots": "925dba45c74c19743822ab39dcc7d07e6b8ef14e095b014f524fca9828380590",
+    "t-circuit": "a203da88dff8c8749bb1eeb3cfc13855c8bfbc8a82a3162217fe341c5fe58332"
+  }
+}
