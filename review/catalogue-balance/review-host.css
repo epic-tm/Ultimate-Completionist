@@ -1,0 +1,5 @@
+html,body{height:100%;margin:0;background:#111;color:#f0f0f0}body{display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px 12px;border-bottom:3px solid #444;background:#222;color:#efdf9d;font:14px/1.35 J,monospace;text-align:center}
+header strong{font-weight:normal;color:#fff}header span{font-size:12px}
+iframe{flex:1;min-height:0;width:100%;border:0;display:block}
+@media(max-width:600px){header{gap:1px;flex-direction:column;padding:4px 8px}header strong{font-size:13px}header span{font-size:11px}}

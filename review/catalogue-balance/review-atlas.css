@@ -1,0 +1,12 @@
+/* Only the sandboxed review uses these helper styles. Original atlas styles unchanged. */
+#guideBody h3,#guideBody h4{color:#e9dfbc;margin:12px 0 6px}
+#guideBody ol,#guideBody ul{margin:4px 0 10px;padding-left:22px;line-height:1.55}
+#guideBody p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+#guideBody .reviewSources{user-select:text;overflow-wrap:anywhere;font-size:12px}
+#guideBody .reviewGate{border-left:3px solid #e4c676;padding:7px 9px;background:#1a1a1a;color:#e4c676}
+#guideBody #guideBack,#guideBody .reviewGuideBack{display:block;width:100%;min-height:44px;margin:10px 0}
+#domainCount{white-space:nowrap}#domainHeader .domainProgress{display:none}
+#detail .reviewArtwork{color:#bcbcbc;font-size:12px;display:block;padding:4px 0}
+#guideBody .reviewAssessment{margin:8px 0 12px;border:2px solid #666;background:#191919;padding:7px}
+#guideBody .reviewAssessment summary{cursor:pointer;min-height:30px;line-height:1.35;color:#e4c676}
+#guideBody .reviewAssessment summary:focus-visible{outline:2px solid #fff}

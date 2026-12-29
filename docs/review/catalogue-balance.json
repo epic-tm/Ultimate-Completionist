@@ -8613,7 +8613,7 @@
       "id": "c-stopmotion",
       "domain": "creative",
       "skill": "Photography & Film",
-      "discipline": "Stop-motion animation",
+      "discipline": "Animation",
       "title": "Frame by Frame",
       "tier": "V",
       "kind": "skill",
@@ -8632,7 +8632,7 @@
         "https://nationalartsstandards.org/content/visual-arts-introduction"
       ],
       "guide": {
-        "title": "Frame by Frame — Stop-motion animation",
+        "title": "Frame by Frame — Animation",
         "equipment": [
           "animation medium and tools",
           "storyboard",
