@@ -124,8 +124,8 @@
     const schedule=phase==='all'?current.Schedule:phase==='streaks'?[]:current.Schedule.filter(n=>n!=='Dailies'&&phaseOf(n)===phase);
     root.querySelectorAll('[data-phase]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.phase===phase)));
     get('SchedulePanel').hidden=phase==='streaks';document.getElementById('dStreakPanel').hidden=phase!=='streaks';
-    const ranges={morning:windows.morning+'–'+windows.daytime,daytime:windows.daytime+'–'+windows.night,night:windows.night+'–'+windows.morning};
-    get('PhaseStatus').textContent=!live?(view<day?'Past date · read only':'Future date · preview'):(phaseView==='auto'?'Now: ': '')+phaseNames[phase]+(ranges[phase]?' · '+ranges[phase]:phase==='all'?' · Full checklist':' · Recurring check-ins');
+    const ranges={morning:windows.morning+'-'+windows.daytime,daytime:windows.daytime+'-'+windows.night,night:windows.night+'-'+windows.morning};
+    get('PhaseStatus').textContent=!live?(view<day?'Past date - read only':'Future date - preview'):(phaseView==='auto'?'Now: ': '')+phaseNames[phase]+(ranges[phase]?' - '+ranges[phase]:phase==='all'?' - Full checklist':' - Recurring check-ins');
     get('Now').hidden=!live||phaseView==='auto';get('Now').disabled=get('Now').hidden;get('Windows').disabled=!live||!ready;
     if(ready&&live&&(current.Schedule.length||current.Dailies.length||data.plans?.[day])&&JSON.stringify(data.plans?.[day])!==JSON.stringify(current)){
       data.plans??={};data.plans[day]=current;save();
@@ -141,7 +141,7 @@
     get('Count').textContent=(phase==='streaks'?completed+' / '+current.Dailies.length:count+' / '+schedule.length)+' complete';
     get('Bar').innerHTML='<i class="filled"></i>'.repeat(count)+'<i></i>'.repeat(schedule.length-count);
     document.getElementById('dDailyCount').textContent=completed+' / '+current.Dailies.length;
-    get('Note').textContent=!live?(view>day?'Preview only':data.plans?.[view]?'History · read only':'Earlier check-ins shown on current list'):'Resets at midnight · '+timezone().replaceAll('_',' ');
+    get('Note').textContent=!live?(view>day?'Preview only':data.plans?.[view]?'History - read only':'Earlier check-ins shown on current list'):'Resets at midnight - '+timezone().replaceAll('_',' ');
     remind();
     renderList(schedule,false,live,current,completed);
     renderList(current.Dailies,true,live,current,completed);
@@ -251,7 +251,7 @@
     const items=ordered(g,allNames(g).filter(n=>n!=='Dailies'));
     for(const [index,name] of items.entries()){
       const c=config(g,name),box=document.createElement('details'),head=document.createElement('summary');
-      box.className='quest-setting';head.textContent=taskLabel(g,name)+(c.archived?' · Archived':c.paused?' · Paused':'');box.append(head);
+      box.className='quest-setting';head.textContent=taskLabel(g,name)+(c.archived?' - Archived':c.paused?' - Paused':'');box.append(head);
       const make=(tag,label)=>{const n=document.createElement(tag);if(label)n.textContent=label;box.append(n);return n};
       const field=(label,value,max)=>{const l=make('label',label),n=document.createElement('input');n.value=value;n.maxLength=max;l.append(n);return n};
       const title=field('Display name',taskLabel(g,name),48),details=field('Objective',savedHint(g,name)||'',150);

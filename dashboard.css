@@ -101,7 +101,6 @@
 #quests .dash-todo-row .dash-todo-check{width:21px;min-width:21px;color:#eee}
 #quests .dash-todo-check i{display:block;width:17px;height:17px;border:2px solid #101010;background:#1a1a1a;box-shadow:inset 1px 1px #080808,0 1px #656565}
 #quests .dash-todo-check[aria-checked=true] i:after{content:'';display:block;width:13px;height:13px;clip-path:polygon(0 40%,20% 40%,20% 60%,40% 60%,40% 40%,60% 40%,60% 20%,80% 20%,80% 0,100% 0,100% 40%,80% 40%,80% 60%,60% 60%,60% 80%,40% 80%,40% 100%,20% 100%,20% 80%,0 80%);background:var(--d-green)}
-#quests .dash-todo-row .dash-pin{font-family:system-ui,sans-serif}
 #quests .dash-todo-row .dash-pin.is-pinned{color:var(--d-gold)}
 #quests #dPriorityHint,#quests .dash-empty{font:13px/1.35 Epic,monospace;color:#a8a8a8;margin:3px 0 0}
 #quests #dPriorityHint:empty{display:none}
@@ -305,4 +304,134 @@
  #quests .dash-columns{grid-template-columns:1fr}
  #quests .dash-phase-bar{grid-template-columns:repeat(5,minmax(0,1fr))}
  #quests #qDailyList{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Dashboard typography and vertical rhythm, approved against the real native
+   3x phone and desktop views. Epic is the unchanged embedded main font (the
+   same bytes as Achievements' J). Keep the glyph proportions and natural
+   title spacing; support copy alone has one extra physical pixel of tracking
+   on 3x screens. No transform, faux bold or replacement font. */
+#quests{
+ --dash-heading-size:20px;--dash-heading-line:28px;
+ --dash-greeting-size:30px;--dash-greeting-line:40px;
+ --dash-caption-size:16px;--dash-caption-line:22px;
+ --dash-name-size:20px;--dash-name-line:28px;
+ --dash-profile-caption-size:16px;--dash-profile-caption-line:22px;
+ --dash-clock-size:30px;--dash-clock-line:40px;
+ --dash-clock-caption-size:16px;--dash-clock-caption-line:22px;
+ --dash-nav-size:20px;--dash-nav-line:26px;
+ --dash-settings-size:16px;--dash-settings-line:22px;
+ --dash-metric-caption-size:16px;--dash-metric-caption-line:22px;
+ --dash-metric-size:20px;--dash-metric-line:28px;
+ --dash-control-size:16px;--dash-control-line:22px;
+ --dash-phase-size:16px;--dash-phase-line:22px;
+ --dash-date-size:16px;--dash-date-line:20px;
+ --dash-task-title-size:20px;--dash-task-title-line:24px;
+ --dash-task-detail-size:16px;--dash-task-detail-line:22px;
+ --dash-task-detail-gap:1px;--dash-task-detail-tracking:normal;
+ --dash-task-padding:4px 8px;
+ --dash-note-size:16px;--dash-note-line:20px;
+ --dash-planner-size:16px;--dash-planner-line:22px;
+ --dash-small-ui-size:16px;--dash-small-ui-line:22px;
+ font-family:Epic,monospace;font-size:20px;line-height:28px;
+ letter-spacing:0;font-stretch:normal;font-synthesis:none;-webkit-text-size-adjust:100%;
+}
+#quests .dash-brand{font-size:20px;line-height:26px;letter-spacing:0}
+#quests .dash-greeting p{font-size:var(--dash-caption-size);line-height:var(--dash-caption-line);letter-spacing:0}
+#quests .dash-banner h1{font-size:var(--dash-greeting-size);line-height:var(--dash-greeting-line);letter-spacing:0}
+#quests .dash-clock strong{font-size:var(--dash-clock-size);line-height:var(--dash-clock-line)}
+#quests .dash-clock span,#quests .dash-clock small{font-size:var(--dash-clock-caption-size);line-height:var(--dash-clock-caption-line)}
+#quests .dash-profile strong{font-size:var(--dash-name-size);line-height:var(--dash-name-line)}
+#quests .dash-profile small{font-size:var(--dash-profile-caption-size);line-height:var(--dash-profile-caption-line);text-shadow:none}
+#quests .dash-xp{font-size:13px;line-height:18px}
+#quests .dash-directory button,#quests #qBack{font-size:var(--dash-nav-size);line-height:var(--dash-nav-line)}
+#quests #qSync{font-size:var(--dash-settings-size);line-height:var(--dash-settings-line)}
+#quests .dash-panel-head{margin-bottom:6px;gap:6px}
+#quests .dash-panel-head h2,#quests .dash-streak-head h3{font-size:var(--dash-heading-size);line-height:var(--dash-heading-line)}
+#quests .dash-metric>span,#quests .dash-panel-head>span,#quests .dash-panel-head>small{font-size:var(--dash-metric-caption-size);line-height:var(--dash-metric-caption-line);text-shadow:none}
+#quests .dash-metric strong{font-size:var(--dash-metric-size);line-height:var(--dash-metric-line);text-shadow:1px 1px #111}
+#quests .dash-day-line,#quests .dash-phase-info{font-size:var(--dash-date-size);line-height:var(--dash-date-line);text-shadow:none}
+#quests .dash-day-line{margin-bottom:4px}
+#quests .dash-phase-bar{margin:5px 0 4px;gap:4px}
+#quests .dash-phase-bar button{font-size:var(--dash-phase-size);line-height:var(--dash-phase-line)}
+#quests .dash-phase-info{margin:0 0 4px}
+#quests #qNow,#quests .dash-panel-head button,#quests #qToday,#quests #dGoToday,#quests .dash-task-link{font-size:var(--dash-control-size);line-height:var(--dash-control-line)}
+#quests #qBar{margin:4px 0 5px}
+#quests #qList{gap:3px}
+#quests #qList .task,#quests #qDailyList .daily{font-size:var(--dash-task-title-size);line-height:28px;min-height:44px;padding:var(--dash-task-padding)}
+#quests .task .dash-task-label{font-size:var(--dash-task-title-size);line-height:28px;text-shadow:1px 1px #151515}
+#quests #qList .task .dash-task-label,#quests #qDailyList .daily .dash-task-label{line-height:var(--dash-task-title-line);letter-spacing:normal}
+#quests .task .detail,#quests #qList .task .detail,#quests #qDailyList .detail{font-size:var(--dash-task-detail-size);line-height:var(--dash-task-detail-line);text-shadow:none}
+#quests #qList .task .detail,#quests #qDailyList .daily .detail{margin-top:var(--dash-task-detail-gap);letter-spacing:var(--dash-task-detail-tracking)}
+#quests .dash-task-link{min-height:44px;line-height:20px}
+#quests #qNote,#quests #qWarning{font-size:var(--dash-note-size);line-height:var(--dash-note-line);text-shadow:none}
+#quests #qNote{margin-top:5px}
+#quests .dash-week-pips{margin:3px 0!important}
+#quests #qDailyList .recordButton{font-size:var(--dash-small-ui-size);line-height:var(--dash-small-ui-line)}
+#quests .dash-todo-row .dash-todo-text,#quests #dCalendar button,#quests #dTodoForm input,#quests #dNotice{font-size:var(--dash-planner-size);line-height:var(--dash-planner-line)}
+#quests .dash-todo-row .dash-todo-text small,#quests #dPriorityHint,#quests .dash-empty{font-size:var(--dash-planner-size);line-height:var(--dash-planner-line);text-shadow:none}
+#quests .dash-calendar-foot,#quests #dWeekdays,#quests .dash-local{font-size:var(--dash-small-ui-size);line-height:var(--dash-small-ui-line);text-shadow:none}
+
+@media (max-width:650px){
+ #quests{
+  --dash-caption-size:10px;--dash-caption-line:14px;
+  --dash-greeting-size:20px;--dash-greeting-line:26px;
+  --dash-name-size:16.666667px;--dash-name-line:22px;
+  --dash-profile-caption-size:10px;--dash-profile-caption-line:14px;
+  --dash-clock-size:23.333333px;--dash-clock-line:30px;
+  --dash-clock-caption-size:10px;--dash-clock-caption-line:14px;
+  --dash-nav-size:13.333333px;--dash-nav-line:20px;
+  --dash-settings-size:13.333333px;--dash-settings-line:20px;
+  --dash-metric-caption-size:13.333333px;--dash-metric-caption-line:20px;
+  --dash-control-size:16.666667px;--dash-control-line:24px;
+  --dash-phase-size:13.333333px;--dash-phase-line:20px;
+  --dash-date-size:13.333333px;--dash-date-line:20px;
+  --dash-task-title-size:16.666667px;--dash-task-title-line:20px;
+  --dash-task-detail-size:13.333333px;--dash-task-detail-line:19px;
+  --dash-task-detail-gap:2px;--dash-task-padding:3px 6px;
+  --dash-note-size:13.333333px;--dash-note-line:20px;
+  --dash-planner-size:16.666667px;--dash-planner-line:24px;
+  --dash-small-ui-size:13.333333px;--dash-small-ui-line:20px;
+ }
+ #quests .dash-phase-bar{gap:3px}
+ #quests .dash-phase-info{min-height:18px;margin-bottom:4px}
+ #quests .dash-local{line-height:18px}
+}
+@media (max-width:370px){
+ /* Keep the native Streaks label intact in WebKit; the short All tab can
+    donate its unused width without shrinking any glyph or touch target. */
+ #quests .dash-phase-bar{gap:2px;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.9fr) minmax(0,1.1fr)}
+}
+@media (pointer:coarse){
+ #quests .dash-phase-bar button,#quests .dash-panel-head button,#quests .dash-task-link,#quests #qNow,#quests #qToday,#quests #dGoToday{min-height:44px}
+}
+/* Short landscape keeps the same compact native type without clipping the
+   existing directory. Retain the original layout and all controls. */
+@media (max-height:500px) and (orientation:landscape) and (min-width:651px){
+ #quests{
+  --dash-caption-size:10px;--dash-caption-line:14px;
+  --dash-greeting-size:20px;--dash-greeting-line:26px;
+  --dash-name-size:16.666667px;--dash-name-line:22px;
+  --dash-profile-caption-size:10px;--dash-profile-caption-line:14px;
+  --dash-clock-size:23.333333px;--dash-clock-line:28px;
+  --dash-clock-caption-size:10px;--dash-clock-caption-line:14px;
+  --dash-nav-size:13.333333px;--dash-nav-line:20px;
+  --dash-settings-size:13.333333px;--dash-settings-line:20px;
+  --dash-metric-caption-size:13.333333px;--dash-metric-caption-line:20px;
+  --dash-metric-line:24px;
+  --dash-phase-size:13.333333px;--dash-phase-line:20px;
+  --dash-date-size:13.333333px;--dash-date-line:20px;
+  --dash-task-title-size:16.666667px;--dash-task-title-line:20px;
+  --dash-task-detail-size:13.333333px;--dash-task-detail-line:19px;
+  --dash-task-detail-gap:2px;--dash-task-padding:3px 6px;
+  --dash-note-size:13.333333px;--dash-note-line:18px;
+ }
+ #quests .dash-banner h1{margin:0}
+ #quests .dash-clock{padding:4px 8px}
+ #quests .dash-profile{min-height:54px}
+ #quests .dash-directory{gap:3px;min-width:0}
+ #quests .dash-directory button,#quests #qBack,#quests #qSync{min-width:0;gap:4px;padding-inline:5px}
+}
+@media (min-resolution:2.9dppx) and (max-resolution:3.1dppx){
+ #quests{--dash-task-detail-tracking:.333333px}
 }

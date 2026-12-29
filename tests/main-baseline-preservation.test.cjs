@@ -42,10 +42,11 @@ const treeArtOnly=[
 ];
 const packVersion=sha(fs.readFileSync(path.join(root,'assets/achievement-icons/manifest.json'))).slice(0,16);
 const scriptPair='<script src="achievement-sprite-pack.js?v='+packVersion+'"></script><script src="achievement-sprites.js?v=1"></script>';
+const dashboardTypographyCacheOnly=['dashboard.css','dashboard.js','quests.js'].map(file=>[file+'?v=typography-20261229',file+'?v=main-refinement1']);
 const profileSizes='#profile .event .ucAchievementSprite{width:32px;height:32px;flex:none}#profile .domainList .ucAchievementRootSprite{width:16px;height:16px;flex:none}';
 function preservedBytes(file){
  const bytes=fs.readFileSync(path.join(root,file));
- const edits=file==='profile.js'?profileArtOnly:file==='achievement-tree-v2.js'?treeArtOnly:file==='index.html'?[[scriptPair,''],[profileSizes,'']]:file==='achievements-v2.html'?[[scriptPair,'']]:[];
+ const edits=file==='profile.js'?profileArtOnly:file==='achievement-tree-v2.js'?treeArtOnly:file==='index.html'?[[scriptPair,''],[profileSizes,''],...dashboardTypographyCacheOnly]:file==='achievements-v2.html'?[[scriptPair,'']]:[];
  if(!edits.length)return bytes;
  let source=bytes.toString('utf8');
  for(const [next,old] of edits){assert.equal(source.split(next).length,2,'Exact reviewed art substitution only: '+file);source=source.replace(next,old)}

@@ -44,7 +44,7 @@
   $('dGreeting').textContent='Good '+(hour<12?'morning':hour<18?'afternoon':'evening')+', '+(UC.self?.profile.name||'Guest')+'.';
   $('dTimezone').textContent=tz().replaceAll('_',' ');
   const owner=questStore.founder;
-  $('dFoundation').textContent=owner?'2027 — FOUNDATION':'ULTIMATE COMPLETIONIST';
+  $('dFoundation').textContent=owner?'2027 - FOUNDATION':'ULTIMATE COMPLETIONIST';
   $('dYearProgress').hidden=!owner;$('dFoundationMetric').hidden=!owner;
   const start='2027-01-01' ,end='2028-01-01',span=parse(end)-parse(start);
   const elapsed=Math.max(0,Math.min(span,parse(d)-parse(start)));
@@ -55,11 +55,11 @@
   try{
    const identity=window.dashboardIdentity?.();
    const avatar=$('dAvatar');if(identity&&avatar.getAttribute('src')!==identity.avatar){avatar.onerror=()=>{avatar.onerror=null;avatar.src=identity.fallback};avatar.referrerPolicy='no-referrer';avatar.src=identity.avatar;}
-   if(identity)$('dProfile').title=identity.title+' · Open profile';
+   if(identity)$('dProfile').title=identity.title+' - Open profile';
    const domains=categories.map(d=>achievementProgress.summary(d.id)),total=domains.reduce((sum,d)=>sum+d.total,0),earned=domains.reduce((sum,d)=>sum+d.n,0);
    const ratio=total?earned/total:0,tier=Math.max(0,10-Math.floor(10*ratio));
    const scale=['Boundless','Transcendent','Multiversal','Cosmic','Stellar','Planetary','Tectonic','Nuclear','Urban','Superhuman','Human'];
-   $('dTier').textContent='Tier '+tier+' · '+scale[tier];
+   $('dTier').textContent='Tier '+tier+' - '+scale[tier];
    $('dXP').textContent=(ratio*100).toFixed(2)+'%';$('dXPFill').style.width=ratio*100+'%';
   }catch{}
  }
@@ -96,12 +96,12 @@
  }
  function renderActivity(){
   const start=calendarStart(meta.day),week=$('dWeekActivity');week.replaceChildren();
-  $('dWeekLabel').textContent=fmt(start,{day:'numeric',month:'short'})+' – '+fmt(offset(start,6),{day:'numeric',month:'short'});
+  $('dWeekLabel').textContent=fmt(start,{day:'numeric',month:'short'})+' - '+fmt(offset(start,6),{day:'numeric',month:'short'});
   for(let i=0;i<7;i++){
    const date=offset(start,i),r=result(date),p=date>meta.day?null:ratio(date);
    const item=el('div','dash-week-day'),track=el('div','dash-week-track'),fill=el('i');
    track.append(fill);fill.style.height=(p==null?0:p*100)+'%';
-   item.append(el('small','',r&&date<=meta.day?r.count+'/'+r.total:date>meta.day?'–':'0'),track,el('span','',fmt(date,{weekday:'short'})));
+   item.append(el('small','',r&&date<=meta.day?r.count+'/'+r.total:date>meta.day?'-':'0'),track,el('span','',fmt(date,{weekday:'short'})));
    item.title=date+(r?' · '+r.count+'/'+r.total+' complete':' · No check-ins');if(date===meta.day)item.classList.add('is-today');
    week.append(item);
   }
