@@ -1,0 +1,32 @@
+/* A selected training game opens its actual legacy mode options without a
+   second server browser. Game engines and result records are unmodified. */
+@font-face{font-family:Epic;src:url('assets/Epic-main.ttf') format('truetype');font-display:swap}
+#browser-page .list-top,#browser-page .server-list,#browser-page .browser-footer,#browser-page .under-note{display:none!important}
+#browser-page .server-browser{display:block;width:min(620px,100%);margin:0 auto}
+#browser-page .lobby{display:block!important;background:#242424;border:2px solid #0a0704;box-shadow:inset 2px 2px #4f4538,inset -2px -2px #0f0b09;padding:16px;font:15px/1.5 Epic,monospace}
+#browser-page .lobby .mobile-back{display:none!important}
+#browser-page .lobby h2,#browser-page .lobby h3{font-family:Epic,monospace;font-weight:400;text-shadow:1px 2px #111}
+#browser-page .lobby h2{font-size:21px}
+#browser-page .lobby h3{font-size:15px;margin-top:12px}
+#browser-page .lobby-desc,#browser-page .mode-caption,#browser-page .variant-caption,#browser-page .no-multiplayer{font:14px/1.5 system-ui,sans-serif}
+#browser-page .best-row{font:14px/1.3 Epic,monospace}
+#browser-page .lobby button:not([disabled]){font:14px/1.3 Epic,monospace;min-height:44px;background:transparent;border:4px solid transparent;border-image:url('../assets/java-advancements/button.png') 4 fill / 1 stretch;box-shadow:none;text-shadow:1px 2px #222;color:#fff}
+#browser-page .lobby button[aria-pressed=true],#browser-page .lobby button:hover,#browser-page .lobby button:focus-visible{border-image-source:url('../assets/java-advancements/button_highlighted.png');color:#fff7ce}
+#browser-page .lobby .join{min-height:52px;font-size:16px}
+#browser-page .variant-select{font:15px/1.3 Epic,monospace}
+@media(max-width:720px){#browser-page .lobby{padding:10px}#browser-page .lobby .mode-options button{font-size:12px;padding:4px}#browser-page .lobby h2{font-size:18px}}
+/* Review-only training additions: control sizing, no new visual language. */
+#browser-page .lobby .training-note{margin:12px 0;padding:10px;border:2px solid #625840;background:#1a1713;font:14px/1.45 system-ui,sans-serif}
+#browser-page .lobby .training-note p{margin:6px 0 0;color:#ddd;overflow-wrap:anywhere}
+#browser-page .lobby #world-region,#browser-page .lobby #memory-length,#browser-page .lobby #memory-time{width:100%;min-height:44px;font:16px/1.2 system-ui,sans-serif}
+#browser-page .lobby label[for^=memory-]{display:block;margin-top:8px;font:14px/1.3 system-ui,sans-serif}
+
+/* Equal emphasis prevents a self-marking bias toward the success button. */
+#session-content .training-rating{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#session-content .training-rating button{width:100%;min-height:48px;white-space:normal}
+#session-content .training-rating button:nth-child(3){grid-column:1/-1}
+
+.memory-correction{margin-top:12px;padding:8px 10px;background:#1a1a1a;border:2px solid #444}
+.memory-correction summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:#d9e8c8;font-size:21px}
+.memory-correction-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #555;padding:8px 0;font-size:20px;overflow-wrap:anywhere}
+.memory-correction-row img{image-rendering:pixelated}
