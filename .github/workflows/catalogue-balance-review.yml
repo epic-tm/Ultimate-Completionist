@@ -1,0 +1,77 @@
+name: Catalogue balance review
+on:
+  push:
+    branches:
+      - review/catalogue-balance-2026-12-29
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Preserve released catalogue and existing access, layout and dashboard contracts
+        run: |
+          node tests/catalogue.test.cjs
+          node tests/access-transition.test.cjs
+          node tests/layout.test.cjs
+          node tests/main-baseline-preservation.test.cjs
+          node tests/dashboard-routines.test.cjs
+      - name: Verify the full candidate family-tree geometry
+        run: node tests/catalogue-balance-layout.test.cjs
+      - name: Install existing browser regression dependency
+        run: npm install --no-save --ignore-scripts playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - name: Existing achievement interaction regression
+        run: node tests/browser.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: released-catalogue-interaction-evidence
+          path: test-*.png
+          if-no-files-found: warn
+  browser-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            playwright: "1.51.0"
+          # The existing main design workflow documents the runner crash
+          # with WebKit 1.51 and the independently passing 1.62 engine.
+          - engine: webkit
+            playwright: "1.62.0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned browser driver
+        run: python -m pip install playwright==${{ matrix.playwright }}
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Review every candidate domain against the actual guest atlas
+        run: python tests/catalogue-balance-review.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-balance-review
+      - name: Verify unchanged released achievement views
+        run: python tests/main-visual-regression.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-released-tree
+      - name: Verify unchanged Dashboard interactions
+        run: python tests/dashboard-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-released-dashboard
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalogue-balance-${{ matrix.engine }}
+          path: |
+            /tmp/uc-balance-review
+            /tmp/uc-released-tree
+            /tmp/uc-released-dashboard
+          if-no-files-found: warn
