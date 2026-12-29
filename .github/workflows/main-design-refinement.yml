@@ -34,15 +34,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        include:
+          - engine: chromium
+            playwright: "1.51.0"
+          # 1.51.0 WebKit repeatedly crashed on this runner before assertions.
+          # 1.62.0 passed the same complete smoke and visual suite locally.
+          - engine: webkit
+            playwright: "1.62.0"
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      DEBUG: pw:browser
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install playwright==1.51.0
+      - run: python -m pip install playwright==${{ matrix.playwright }}
       - run: python -m playwright install --with-deps ${{ matrix.engine }}
       - name: All real achievement views
         run: python tests/main-visual-regression.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-tree-review
