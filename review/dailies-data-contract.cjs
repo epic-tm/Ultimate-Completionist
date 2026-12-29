@@ -55,6 +55,23 @@
   const records=Object.values(owner.records||{}).filter(r=>r&&allowed.has(r.metric)&&selected.has(r.metric)&&!sensitive.has(r.metric)&&Number.isFinite(r.value)&&r.value>0).map(({metric,value})=>({metric,value}));
   return {scope:'public',records}
  }
- const api=Object.freeze({dayAt,isDay,offsetDay,nextReference,resolveNext,activateNext,dayView,best,publicSummary});
+ // Review-only authorization model: identities come from a TRUSTED server session,
+// never from the browser body. A real DB transaction must lock/consume tokens.
+ function consumeInvite(model,digest,email,now){
+  const inv=model.invites[digest],normalized=String(email||'').trim().toLowerCase();
+  if(!inv||inv.revoked||inv.usedAt!==null||!Number.isFinite(now)||!Number.isFinite(inv.expiresAt)||now>=inv.expiresAt)return null;
+  if(inv.email&&inv.email!==normalized)return null;
+  inv.usedAt=now;return {invitationId:inv.id,email:normalized}
+ }
+ function accessDecision(identity,operation,targetId){
+  if(operation==='public-content')return true;
+  if(!identity?.verifiedSession||!identity?.member||identity.member.status!=='active')return false;
+  const member=identity.member;
+  if(['read-private','write-private','private-assets'].includes(operation))return member.id===targetId;
+  if(['issue-invite','revoke-invite','manage-members'].includes(operation))return member.role==='Founder';
+  if(operation==='review-evidence')return ['Founder','Admin','Verifier'].includes(member.role)&&member.id!==targetId;
+  return false
+ }
+ const api=Object.freeze({consumeInvite,accessDecision,dayAt,isDay,offsetDay,nextReference,resolveNext,activateNext,dayView,best,publicSummary});
  if(typeof module==='object'&&module.exports)module.exports=api;else root.ucDailiesContract=api;
 })(typeof window==='object'?window:globalThis);
