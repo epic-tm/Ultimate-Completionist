@@ -9,6 +9,11 @@ ROOT=Path(__file__).resolve().parents[1]
 P=json.loads((ROOT/'docs/review/catalogue-balance.json').read_text())
 C=json.loads((ROOT/'catalogue-v2.json').read_text())
 nodes={x['id']:x for x in C['achievements']+P['additions']}
+M=json.loads((ROOT/'assets/achievement-icons/manifest.json').read_text())
+mapped={n['id']:n for n in M['entries']};roots={n['domain']:n for n in M['roots']}
+assert len(mapped)==10 and len(roots)==7 and 'overview' not in roots
+def check_sprite(loc,record):
+ loc.wait_for(state='attached');r=loc.evaluate('async e=>{await e.decode();return [e.naturalWidth,e.naturalHeight,getComputedStyle(e).imageRendering,e.getAttribute("src")]}');assert r==[16,16,'pixelated','assets/achievement-icons/'+record['file']+'?v='+record['sha256'][:16]],r
 args=argparse.ArgumentParser();args.add_argument('--engine',choices=['chromium','webkit'],default='chromium');args.add_argument('--screenshots',type=Path,required=True);a=args.parse_args();a.screenshots.mkdir(parents=True,exist_ok=True)
 class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
@@ -37,12 +42,19 @@ with TemporaryDirectory() as temp:
     assert f.evaluate("""()=>{try{localStorage.getItem('uc-audio');return false}catch(e){return e.name==='SecurityError'}}""")
     assert f.evaluate("""()=>{try{parent.document.body;return false}catch(e){return e.name==='SecurityError'}}""")
     assert f.evaluate("new URL('assets/achievement-icons/items/p-run1.png',document.baseURI).pathname")== '/Ultimate-Completionist/assets/achievement-icons/items/p-run1.png'
+    for domain,r in roots.items():
+     check_sprite(frame.locator('#tab-'+domain+' .ucAchievementRootSprite'),r);check_sprite(frame.locator('.ucBranchRoot[data-branch="@'+domain+'"] .ucAchievementRootSprite'),r)
+    assert not frame.locator('#tab-overview .ucAchievementRootSprite').count()
+    assert not frame.locator('.node[data-id="x-final"] .ucAchievementSprite').count()
     assert f.evaluate("achievementProgress.canTrack()===false && achievementProgress.set('physical',{},1)===false && typeof UC==='undefined'")
     for domain in ['overview','physical','mental','intellectual','creative','technical','practical','communication']:
      frame.locator('#tab-'+domain).click();count=len(nodes) if domain=='overview' else P['metrics']['proposed'][domain]['count']
      assert frame.locator('.node[data-id]').count()==count,(device,domain)
      assert frame.locator('html').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
      assert 'definitions' in frame.locator('#domainCount').inner_text()
+     if domain in roots:check_sprite(frame.locator('.ucBranchRoot[data-branch="@'+domain+'"] .ucAchievementRootSprite'),roots[domain])
+     for id,r in mapped.items():
+      if domain=='overview' or nodes[id]['domain']==domain:check_sprite(frame.locator('.node[data-id="'+id+'"] .ucAchievementSprite'),r)
      page.screenshot(path=str(a.screenshots/f'{device}-{domain}.png'))
     for id in ['p-run1','p-row2k','m-blind-chess','i-molecules','c-stopmotion','t-version','r-def-move','k-email']:
      n=nodes[id];frame.locator('#tab-'+n['domain']).click();frame.locator('#searchToggle').click();frame.locator('#findAchievement').fill(n['title'])
@@ -51,6 +63,7 @@ with TemporaryDirectory() as temp:
      assert frame.locator('#verification').inner_text()==n['verification']
      assert not frame.locator('#action').is_visible()
      assert frame.locator('.reviewArtwork').is_visible()
+     assert frame.locator('.reviewArtwork').inner_text()==('Calibrated native artwork' if id in mapped else 'Provisional legacy artwork')
      if id in ['p-run1','p-row2k','c-stopmotion']:
       page.screenshot(path=str(a.screenshots/f'{device}-{id}-detail.png'))
       frame.locator('#guideBtn').click();assert frame.locator('#guideBody').is_visible()

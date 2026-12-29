@@ -28,6 +28,7 @@ jobs:
         run: |
           node tests/catalogue-balance-layout.test.cjs
           node tests/catalogue-preview-contract.test.cjs
+          node tests/sprite-pack.test.cjs
       - name: Install existing browser regression dependency
         run: npm install --no-save --ignore-scripts playwright@1.51.1
       - run: npx playwright install --with-deps chromium
@@ -66,6 +67,8 @@ jobs:
         run: python tests/catalogue-balance-review.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-balance-review
       - name: Inspect runnable sandboxed catalogue and guide review
         run: python tests/catalogue-preview-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-runnable-review
+      - name: Verify approved sprite bindings on actual released main-derived page and profile
+        run: python tests/sprite-pack-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-approved-sprite-review
       - name: Verify unchanged released achievement views
         run: python tests/main-visual-regression.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-released-tree
       - name: Verify unchanged Dashboard interactions
@@ -77,6 +80,7 @@ jobs:
           path: |
             /tmp/uc-balance-review
             /tmp/uc-runnable-review
+            /tmp/uc-approved-sprite-review
             /tmp/uc-released-tree
             /tmp/uc-released-dashboard
           if-no-files-found: warn

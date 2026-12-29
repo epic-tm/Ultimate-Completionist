@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "catalogue_baseline": "1.1-overnight-review",
+  "catalogue_scope": "review-only calibration, not pack completion",
+  "approved_original_count": 10,
+  "entries": [
+    {
+      "id": "c-paint",
+      "domain": "creative",
+      "title": "Colour Theory",
+      "semantic": {
+        "requirement": "Complete an original painting, traditional or digital, that uses intentional colour mixing, values, light and composition to represent a subject or express an idea.",
+        "verification": "Show source file or physical work, colour studies, and intermediate stages. Use a published-before-attempt catalogue rubric: technical control, intentional composition, coherent form, clear artistic intent. Score each 0 (absent), 1 (adequate), or 2 (strong); at least 5/8 points and no zero. Record the assessment outcome; an independent competent assessor or two independent readers apply the recorded rubric. Private review is allowed; no audience popularity or compulsory public upload.",
+        "kind": "skill",
+        "hidden": false,
+        "counts": true
+      },
+      "file": "items/c-paint.png",
+      "sha256": "77271472c4e5d417728c89e8b1c966d07dc1a75b309412cf3de3a721e8522e2e",
+      "subject": "oval wooden artist palette with open thumbhole and red, blue, green and yellow pigment blobs",
+      "provenance": "Original hand-placed native artwork; exact approved blind-guided calibration",
+      "approval": "approved-calibration",
+      "recognition_note": "First blind reviewer recognized all three prior versions as artist palette (confidence 5/style 5); second fresh reviewer earlier selected palette read multicolored ball/globe at true size, enlarged possibly palette, style 2. To improve recognizability rather than overfit one reviewer, retain object but simplify to obvious oval wood plane, four deliberate color blobs and genuine transparent 2x2 thumbhole. Final fresh unlabelled actual-frame micro-review guessed Artist palette, confidence 5/5 and subjective style fit 5/5.",
+      "review": {
+        "guess_at_unlabelled_frame_size": "Artist palette",
+        "confidence": 5,
+        "subjective_minecraft_style_fit": 5
+      }
+    },
+    {
+      "id": "i-countries",
+      "domain": "intellectual",
+      "title": "Cartographer",
+      "semantic": {
+        "requirement": "Identify all 195 countries on an unlabelled world map in one unaided pass, using the catalogue's fixed country list.",
+        "verification": "Use the frozen catalogue map and name key covering the 193 UN member states and two UN observer states, with microstate insets. One unaided pass, 195/195; alternative names defined in key.",
+        "kind": "skill",
+        "hidden": false,
+        "counts": true
+      },
+      "file": "items/i-countries.png",
+      "sha256": "b151f9051906923efce78666f70507891261ffa6ef576227d01e9e7651ffd290",
+      "subject": "folded blue-water geographic paper map",
+      "provenance": "Original hand-placed native artwork; exact approved blind-guided calibration",
+      "approval": "approved-calibration",
+      "recognition_note": "Earlier and crisp/hybrid recognized map confidence 5/style 5; earlier material surface and folded geography more coherent beside dimensional retained items.",
+      "review": null
+    },
+    {
+      "id": "k-morse",
+      "domain": "communication",
+      "title": "Dot Dash",
+      "semantic": {
+        "requirement": "Correctly encode and decode all 26 Latin letters and ten digits in International Morse code from memory.",
+        "verification": "Use ITU-R M.1677-1 character mappings. Test two independent randomised sets in each direction without a reference or decoding tools; all 36 letters and digits correct both directions.",
+        "kind": "skill",
+        "hidden": false,
+        "counts": true
+      },
+      "file": "items/k-morse.png",
+      "sha256": "a829def2d3c43ba8bfc119b55fdb161e9fd8df623475473872a67d48cebd865d",
+      "subject": "handheld radio transceiver with aerial, channel knob, dot-dash display and speaker grille",
+      "provenance": "Original hand-placed native artwork; exact approved blind-guided calibration",
+      "approval": "approved-calibration",
+      "recognition_note": "Earlier/crisp/hybrid all read gold pouch, confidence 2. Replace with handheld radio transceiver, antenna/channel knob, separate dot-and-dash screen marks and speaker grille. Second blind reviewer identified handheld radio confidence 5/style 3, strongly improved recognition but not high style judgment or specific Morse device recognition. Final fresh unlabelled actual-frame micro-review guessed Walkie-talkie, confidence 5/5 and subjective style fit 3/5.",
+      "review": {
+        "guess_at_unlabelled_frame_size": "Walkie-talkie",
+        "confidence": 5,
+        "subjective_minecraft_style_fit": 3
+      }
+    },
+    {
+      "id": "m-deck",
+      "domain": "mental",
+      "title": "Mind Palace",
+      "semantic": {
+        "requirement": "Memorise and accurately recall a freshly shuffled 52-card deck in order, within ten minutes of memorisation.",
+        "verification": "Independent shuffle, start/stop timer, then up to five minutes to reproduce the deck order from memory; exact suit and rank sequence, no notes, repeats or corrections after submission.",
+        "kind": "skill",
+        "hidden": false,
+        "counts": true
+      },
+      "file": "items/m-deck.png",
+      "sha256": "dd6347e01be60942d7ef649477351f613938e56fc94035ab3222f75e0e75c831",
+      "subject": "fanned heart and spade playing cards",
+      "provenance": "Original hand-placed native artwork; exact approved blind-guided calibration",
+      "approval": "approved-calibration",
+      "recognition_note": "Both earlier and crisp/hybrid recognized playing cards confidence 5/style 4; retain crisp clear red and black suits.",
+      "review": null
+    },
+    {
+      "id": "p-marathon",
+      "domain": "physical",
+      "title": "The Marathoner",
+      "semantic": {
+        "requirement": "Finish a marathon (42.195 km).",
+        "verification": "Official marathon result or independently documented 42.195 km measured route and elapsed record for one outing. Walking and safe refreshment stops permitted.",
+        "kind": "skill",
+        "hidden": false,
+        "counts": true
+      },
+      "file": "items/p-marathon.png",
+      "sha256": "1f3b02aa91f55085eb9c64bad50d47357bb55f0a631b2174d62612b93992216c",
+      "subject": "warm gold cast medal with red ribbon and embossed relief",
+      "provenance": "Original hand-placed native artwork; exact approved blind-guided calibration",
+      "approval": "approved-calibration",
+      "recognition_note": "Earlier and hybrid both recognized gold medal confidence 5/style 5; retain hybrid warm material rim per owner calibration.",
+      "review": null
+    },
+    {
+      "id": "p-push10",
+      "domain": "physical",
+      "title": "Push Comes to Shove",
+      "semantic": {
+        "requirement": "Perform 10 consecutive strict push-ups.",
+        "verification": "Uncut side-view video or assessor: hands on ground, straight body, chest touches a consistent fist-height marker, elbows fully straighten, no resting on floor or knee contact.",
+        "kind": "skill",
+        "hidden": false,
+        "counts": true
+      },
+      "file": "items/p-push10.png",
+      "sha256": "af6a62f6c52d167182481fcf353c9fae438f2dec00bda0a80e6f3f7799e46cf7",
+      "subject": "single open-fingered palm-support training glove, left thumb, padded palm and red cuff",
+      "provenance": "Original hand-placed native artwork; exact approved blind-guided calibration",
+      "approval": "approved-calibration",
+      "recognition_note": "Earlier read cyclist/person (confidence 2), crisp/hybrid running person (confidence 3), second reviewer low handle motorcycle (confidence 4), enlarged hurdle/bench style 3. Replace wrong concept entirely with distinctly hand-shaped palm-support training glove. Gloves are an associated bodyweight-training motif, not a required aid or achievement criterion. Final fresh unlabelled actual-frame micro-review guessed Blue glove, confidence 5/5 and subjective style fit 4/5.",
+      "review": {
+        "guess_at_unlabelled_frame_size": "Blue glove",
+        "confidence": 5,
+        "subjective_minecraft_style_fit": 4
+      }
+    },
+    {
+      "id": "p-run1",
+      "domain": "physical",
+      "title": "First Steps",
+      "semantic": {
+        "requirement": "Run 1 km continuously without walking.",
+        "verification": "Track laps or mapped measured route and elapsed activity record. One uninterrupted run; no walking or treadmill distance estimate unless treadmill is calibrated.",
+        "kind": "skill",
+        "hidden": false,
+        "counts": true
+      },
+      "file": "items/p-run1.png",
+      "sha256": "8e3c17754657f05ac2f9b30e8fed724b30db34b26e5c542462eca3ad23f1c4d2",
+      "subject": "low blue road-running shoe",
+      "provenance": "Original hand-placed native artwork; exact approved blind-guided calibration",
+      "approval": "approved-calibration",
+      "recognition_note": "Earlier blind reviewer recognized running shoe, confidence 5, style fit 5, versus crisp/hybrid style 4.",
+      "review": null
+    },
+    {
+      "id": "p-swim1",
+      "domain": "physical",
+      "title": "Waterborne",
+      "semantic": {
+        "requirement": "Swim 1 km continuously without standing, resting on the wall or using flotation aids.",
+        "verification": "Supervised measured pool lengths or organised continuous swim record; permitted push-offs but no resting, standing or flotation assistance. Never swim alone in open water.",
+        "kind": "skill",
+        "hidden": false,
+        "counts": true
+      },
+      "file": "items/p-swim1.png",
+      "sha256": "6864d6c6c344a82384955d6431b5067506938dba53f4010ab9363f652bd36c37",
+      "subject": "horizontal paired blue swimming goggles, nose bridge and outer band tabs",
+      "provenance": "Original hand-placed native artwork; exact approved blind-guided calibration",
+      "approval": "approved-calibration",
+      "recognition_note": "Earlier/ crisp/ hybrid all read headphones, confidence 4. Replace hanging lenses with horizontal connected cyan eye cups, small solid nose bridge and outer strap tabs. Second blind reviewer identified binoculars confidence 4, enlarged blue goggles/binoculars style 4. Better optical-object category than headphones, not a precise swim-goggle identification. Retained as directed. Final fresh unlabelled actual-frame micro-review guessed Blue goggles, confidence 5/5 and subjective style fit 4/5.",
+      "review": {
+        "guess_at_unlabelled_frame_size": "Blue goggles",
+        "confidence": 5,
+        "subjective_minecraft_style_fit": 4
+      }
+    },
+    {
+      "id": "r-knots",
+      "domain": "practical",
+      "title": "All Tied Up",
+      "semantic": {
+        "requirement": "Correctly tie five essential knots from memory: bowline, figure-eight, clove hitch, sheet bend and taut-line hitch, and explain one appropriate general use for each.",
+        "verification": "An observer names five knots in random order; tie each correctly without aids, inspect structure, and describe one ordinary use. Never use as proof of life-safety rigging competency.",
+        "kind": "skill",
+        "hidden": false,
+        "counts": true
+      },
+      "file": "items/r-knots.png",
+      "sha256": "925dba45c74c19743822ab39dcc7d07e6b8ef14e095b014f524fca9828380590",
+      "subject": "knotted hemp rope loop with visible overlapping strands",
+      "provenance": "Original hand-placed native artwork; exact approved blind-guided calibration",
+      "approval": "approved-calibration",
+      "recognition_note": "Earlier read coiled rope confidence 3/style 4; crisp/hybrid read ear-shaped object confidence 3. Retain better recognized coil, no arbitrary churn. Second reviewer looped rope/lasso confidence 3, enlarged cord style 3. Recognized rope family, uncertain specific knot.",
+      "review": null
+    },
+    {
+      "id": "t-circuit",
+      "domain": "technical",
+      "title": "Circuit Breakthrough",
+      "semantic": {
+        "requirement": "Build a battery-powered or isolated educational low-voltage circuit with a sensor or switch input, a control component and an output responding as designed.",
+        "verification": "Reviewed schematic, components and safe prototype; test expected response, off/idle state and component limits using appropriate educational equipment. No live mains work.",
+        "kind": "skill",
+        "hidden": false,
+        "counts": true
+      },
+      "file": "items/t-circuit.png",
+      "sha256": "a203da88dff8c8749bb1eeb3cfc13855c8bfbc8a82a3162217fe341c5fe58332",
+      "subject": "green PCB with steel pins, gold solder pads and red LED",
+      "provenance": "Original hand-placed native artwork; exact approved blind-guided calibration",
+      "approval": "approved-calibration",
+      "recognition_note": "Earlier read circuit board confidence 5/style 5, crisp/hybrid confidence 5/style 4. Retain earlier actual PNG.",
+      "review": null
+    }
+  ],
+  "roots": [
+    {
+      "domain": "physical",
+      "skill": null,
+      "spriteId": "root-physical",
+      "file": "roots/root-physical.png",
+      "sha256": "a989bef0931f108798688f3e9c714fd5452a1ec7a9031901105c8d2428d5a4f5",
+      "subject": "athletic leather trainer",
+      "material_cues": "dark oxblood outer rim, red leather surfaces, cream laces, broad shaded ankle, rubber sole and a pale highlight",
+      "provenance": "Original hand-authored native pixel matrix, no copied reference pixels",
+      "approval": "approved-domain-calibration",
+      "approval_record": "Epic approved final seven primary icons: seems okay, so its good!"
+    },
+    {
+      "domain": "mental",
+      "skill": null,
+      "spriteId": "root-mental",
+      "file": "roots/root-mental.png",
+      "sha256": "c40e850180b033affc162fdcca8e6001bca525a9b39410692bfaeb9ad0f8d8ea",
+      "subject": "anatomical brain",
+      "material_cues": "lobed organic shape in warm pink-burgundy, carved darker folds and bright warm leftward highlights; no head outline or puzzle UI",
+      "provenance": "Original hand-authored native pixel matrix, no copied reference pixels",
+      "approval": "approved-domain-calibration",
+      "approval_record": "Epic approved final seven primary icons: seems okay, so its good!"
+    },
+    {
+      "domain": "intellectual",
+      "skill": null,
+      "spriteId": "root-intellectual",
+      "file": "roots/root-intellectual.png",
+      "sha256": "130e0794e08056dbeee849bf6ee40d4b4d9147e47ea18661b27243bd184286e8",
+      "subject": "substantial bound blue knowledge book",
+      "material_cues": "deep blue leather volume, dark raised left spine with gilt bands, small angular gold corner studs and a thick ivory page block",
+      "provenance": "Original hand-authored native pixel matrix, no copied reference pixels",
+      "approval": "approved-domain-calibration",
+      "approval_record": "Epic approved final seven primary icons: seems okay, so its good!"
+    },
+    {
+      "domain": "creative",
+      "skill": null,
+      "spriteId": "root-creative",
+      "file": "roots/root-creative.png",
+      "sha256": "14e8659bf12220a233aec8def326267856eaaf2ef3ed75b825728285f9b12e24",
+      "subject": "artist paintbrush loaded with ultramarine pigment",
+      "material_cues": "oblique slender varnished warm wood handle, dark rim, bright silver ferrule and large distinctive indigo-blue bristle tip with violet color glint",
+      "provenance": "Original hand-authored native pixel matrix, no copied reference pixels",
+      "approval": "approved-domain-calibration",
+      "approval_record": "Epic approved final seven primary icons: seems okay, so its good!"
+    },
+    {
+      "domain": "technical",
+      "skill": null,
+      "spriteId": "root-technical",
+      "file": "roots/root-technical.png",
+      "sha256": "8f6a2bec753ad1b705d45fc85448c9dc65e16b4d2d1e3e66321b0da6d8b9ab4d",
+      "subject": "square microprocessor with metal pins",
+      "material_cues": "strong near-square dark navy chip, distinct eight gold contacts on each side, cool steel chip bevel and rich green central silicon, no flat generic gear",
+      "provenance": "Original hand-authored native pixel matrix, no copied reference pixels",
+      "approval": "approved-domain-calibration",
+      "approval_record": "Epic approved final seven primary icons: seems okay, so its good!"
+    },
+    {
+      "domain": "practical",
+      "skill": null,
+      "spriteId": "root-practical",
+      "file": "roots/root-practical.png",
+      "sha256": "b4f69c82b17ae2204ce327e8d0e19603c451538f416f71b5088a20d96511a389",
+      "subject": "forged combination wrench",
+      "material_cues": "long angled cool silver spanner with clearly open crescent jaw, dark charcoal lower edge, warm copper-inlaid handle and ring hole",
+      "provenance": "Original hand-authored native pixel matrix, no copied reference pixels",
+      "approval": "approved-domain-calibration",
+      "approval_record": "Epic approved final seven primary icons: seems okay, so its good!"
+    },
+    {
+      "domain": "communication",
+      "skill": null,
+      "spriteId": "root-communication",
+      "file": "roots/root-communication.png",
+      "sha256": "feb2980fa9f46be7cf511b56281911ea3d756aa24c29505c22c8def2723b0980",
+      "subject": "handheld megaphone",
+      "material_cues": "strong flared blue horn with pale glassy enamel rim and clearly distinguishing golden handgrip, directional cold blue shadow and high contrast wide mouth",
+      "provenance": "Original hand-authored native pixel matrix, no copied reference pixels",
+      "approval": "approved-domain-calibration",
+      "approval_record": "Epic approved final seven primary icons: seems okay, so its good!"
+    }
+  ]
+}

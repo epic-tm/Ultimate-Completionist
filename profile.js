@@ -153,8 +153,9 @@
    };
    overlay.src=decorations[frame].startsWith('https://')?decorations[frame]:'https://discord-decoration.art/decorations/'+decorations[frame];
  }
- function emblem(parent,symbol){
-   parent.insertAdjacentHTML('afterbegin',pixelIcon(symbol,'#ffda78'));
+ function emblem(parent,symbol,node=null){
+   const fallback=()=>pixelIcon(symbol,'#ffda78');
+   parent.insertAdjacentHTML('afterbegin',node?ucAchievementSprites.achievement(node,fallback):fallback());
  }
  function titleIcon(label){
    return categories.find(d=>label===d.name+' Master')?.symbol||(label==='Ultimate Completionist'?'crown':'star');
@@ -370,7 +371,7 @@
      if(item){
        const {node,d}=item;
        b.classList.add('earned');
-       emblem(seal,artwork[node.id]||node.symbol);
+       emblem(seal,artwork[node.id]||node.symbol,node);
        add('span',node.name,'',b);add('small',d.name,'',b);
      }else add('span',visitor?'Empty':'Add trophy','',b);
      return b;
@@ -451,7 +452,7 @@
    add('h3','Achievements by domain','',domainList);
    for(const x of domains){
      const b=add('button','','domain',domainList);
-     b.insertAdjacentHTML('beforeend',pixelIcon(categories.find(d=>d.id===x.id)?.symbol||'star','#bbbbbb'));
+     b.insertAdjacentHTML('beforeend',ucAchievementSprites.navigation(x.id,null,()=>pixelIcon(categories.find(d=>d.id===x.id)?.symbol||'star','#bbbbbb')));
      add('span',x.name,'',b);
      add('span',x.n+'/'+x.total,'domainCount',b);
      add('b','','',add('i','','',b)).style.width=x.ratio*100+'%';
@@ -540,7 +541,7 @@
    const events=[];
    for(const d of [...ucAllCategories,...ucArchiveCategories])for(const item of (d.name.endsWith(' (legacy)')?ucLegacyTrees[d.id]:trees[d.id])){
      const p=viewedProgress(d.id,item,data);
-     if(item.kind!=='final'&&p.complete&&p.date)events.push([p.date,item.name,'Achievement / '+d.name,artwork[item.id]||item.symbol]);
+     if(item.kind!=='final'&&p.complete&&p.date)events.push([p.date,item.name,'Achievement / '+d.name,artwork[item.id]||item.symbol,item]);
    }
    metrics.forEach(([title],i)=>{
      let best;
@@ -556,9 +557,9 @@
    }
    add('h3','Journey history');
    if(!events.length)add('small','Earn an achievement, log a result or reach a 7-day streak to begin.');
-   for(const [day,title,label,symbol] of events.sort((a,b)=>b[0].localeCompare(a[0]))){
+   for(const [day,title,label,symbol,item] of events.sort((a,b)=>b[0].localeCompare(a[0]))){
      const row=add('div','','event');
-     emblem(row,symbol);
+     emblem(row,symbol,item);
      add('small',label+' / '+day,'',add('div',title,'',row));
    }
  }

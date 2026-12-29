@@ -10,7 +10,7 @@ const loadProgress=()=>achievementProgress.reconcile();
 const data=()=>selected==='overview'?Object.values(trees).flat():trees[selected]||[];
 const byId=id=>data().find(n=>n.id===id);
 const status=n=>progress(n.domain,n).complete?'done':'ready';
-const iconFor=n=>pixelIcon(n.symbol,n.color);
+const iconFor=n=>ucAchievementSprites.achievement(n,()=>pixelIcon(n.symbol,n.color));
 // Original UC artwork: tier I–II task, III–V goal, Legendary/core challenge.
 const frameType=n=>n.tier==='L'||n.kind==='convergence'||n.kind==='final'?'challenge': ['III','IV','V'].includes(n.tier)?'goal':'task';
 const frameFor=(n,done)=>'<span class="ucFrame '+frameType(n)+(done?' earned':'')+'" aria-hidden="true">'+(n.hidden&&!done?'<i class="secretIcon">?</i>':iconFor(n))+'</span>';
@@ -439,7 +439,7 @@ function render(){
  const labels=[];for(const p of graph.anchors.values()){
   const n=p.node,b=document.createElement('button');b.type='button';b.className='node compact ucBranchRoot';b.dataset.branch=n.id;b.title=n.label;
   b.setAttribute('aria-label',(n.kind==='domain'?'Open domain: ':'Focus skill: ')+n.label);
-  b.innerHTML='<span class="ucFrame task" aria-hidden="true">'+pixelIcon(n.icon,'#ddd')+'</span>';
+  b.innerHTML='<span class="ucFrame task" aria-hidden="true">'+ucAchievementSprites.navigation(n.domain,n.kind==='skill'?n.skill:null,()=>pixelIcon(n.icon,'#ddd'))+'</span>';
   if(selected==='overview'&&n.kind==='domain'){b.dataset.axis=graph.sectors.find(s=>s.id===n.domain)?.axis||'right';const text=document.createElement('span');text.className='ucBranchLabel';text.textContent=n.label;b.append(text);labels.push({p,b,label:text})}
   b.onclick=()=>{hideTooltip();playClick();if(selected==='overview')select(n.domain);else if(n.kind==='skill')selectSkill(n.skill);else if(activeSkill)selectSkill('');else startView()};placed(b,p);
  }
@@ -463,7 +463,7 @@ function render(){
 function tabs(){
  tablist.replaceChildren();
  for(const cat of [{id:'overview',name:'Overview',symbol:'star'},...navigationCategories()]){
-  const b=document.createElement('button');b.type='button';b.dataset.domain=cat.id;b.id='tab-'+cat.id;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');b.innerHTML=pixelIcon(cat.id==='convergence'?'cube':cat.symbol,'#ddd')+'<span></span>';b.querySelector('span').textContent=cat.name;b.setAttribute('aria-label',cat.name);b.title=cat.name;b.onclick=()=>select(cat.id);tablist.append(b)
+  const b=document.createElement('button');b.type='button';b.dataset.domain=cat.id;b.id='tab-'+cat.id;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');b.innerHTML=ucAchievementSprites.navigation(cat.id,null,()=>pixelIcon(cat.id==='convergence'?'cube':cat.symbol,'#ddd'))+'<span></span>';b.querySelector('span').textContent=cat.name;b.setAttribute('aria-label',cat.name);b.title=cat.name;b.onclick=()=>select(cat.id);tablist.append(b)
  }updateTabs()
 }
 function updateTabs(){for(const b of tablist.querySelectorAll('button')){b.setAttribute('aria-selected',String(b.dataset.domain===selected));b.tabIndex=b.dataset.domain===selected?0:-1}$('#panel').setAttribute('aria-labelledby','tab-'+selected);

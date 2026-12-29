@@ -48,9 +48,18 @@ show=function(id){
  const link=$('#guideBtn');link.hidden=hidden;link.removeAttribute('target');
  link.onclick=e=>{e.preventDefault();ucReviewOpenGuide(ucById[id]||n)};
  let mark=ucReviewDetails.querySelector('.reviewArtwork');if(!mark){mark=document.createElement('small');mark.className='reviewArtwork';$('#status').after(mark)}
- mark.textContent=window.ucAchievementSprites?.status(n)==='mapped'?'Calibrated native artwork':'Provisional legacy artwork';
+ const artStatus=window.ucAchievementSprites?.status(n);mark.textContent=artStatus==='mapped'?'Calibrated native artwork':artStatus==='load-error'?'Approved art unavailable · provisional fallback':'Provisional legacy artwork';
 };
 // Keep Done inside the isolated preview, never navigate to account surface.
 returnToMenu=function(){select('overview')};
 $('#legacyArchive').hidden=true;
 ucReviewLabel();
+// A failed approved image must not be presented as newly calibrated art.
+// The shared resolver restores the provisional original; review text follows.
+document.addEventListener('error',event=>{
+ const id=event.target?.dataset?.ucSpriteKey;
+ if(id&&id===current){
+  const mark=ucReviewDetails.querySelector('.reviewArtwork');
+  if(mark)mark.textContent='Approved art unavailable · provisional fallback';
+ }
+},true);

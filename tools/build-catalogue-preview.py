@@ -25,7 +25,12 @@ assert 'review-details.js' in shell
 pack=ROOT/'achievement-sprite-pack.js'; resolver=ROOT/'achievement-sprites.js'
 assert pack.exists()==resolver.exists(), 'Sprite pack and resolver must be integrated together'
 if pack.exists():
- shell=shell.replace('<script src="achievement-tree-v2.js?v=java-window1"></script>', '<script src="achievement-sprite-pack.js"></script><script src="achievement-sprites.js"></script><script src="achievement-tree-v2.js?v=java-window1"></script>')
+ # Integrated released HTML already loads the versioned pair. Do not initialize twice.
+ has_pack='achievement-sprite-pack.js' in shell; has_resolver='achievement-sprites.js' in shell
+ assert has_pack==has_resolver, 'Versioned public sprite scripts must be paired'
+ if not has_pack:
+  shell=shell.replace('<script src="achievement-tree-v2.js?v=java-window1"></script>', '<script src="achievement-sprite-pack.js"></script><script src="achievement-sprites.js"></script><script src="achievement-tree-v2.js?v=java-window1"></script>')
+ assert shell.count('achievement-sprite-pack.js')==1 and shell.count('achievement-sprites.js')==1
  # Exact optional stable-ID resolver seam is owned by sprite infrastructure.
  assert 'ucAchievementSprites' in (ROOT/'achievement-tree-v2.js').read_text(), 'Use approved integrated stable-ID tree resolver' 
 shell=shell.replace('<script src="click.js"></script>','<link rel="stylesheet" href="review/catalogue-balance/review-atlas.css"><script src="click.js"></script>')
@@ -47,5 +52,5 @@ host='''<!doctype html>
 <noscript>JavaScript is required to view the tree. No account or progress data is used.</noscript>
 </body></html>
 '''
-if pack.exists():host=host.replace('Artwork provisional','Mixed calibrated and provisional artwork')
+if pack.exists():host=host.replace('Artwork provisional','10 approved items / 7 domain icons · others provisional')
 (OUT/'index.html').write_text(host)
