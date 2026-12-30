@@ -49,7 +49,7 @@ with tempfile.TemporaryDirectory() as mount:
             page.locator('#library[aria-hidden=false]').wait_for()
             assert page.locator('#library [data-founder-lock]').is_disabled()
             assert page.locator("#library button[onclick='openStudy()']").is_visible()
-            assert not page.locator('#learningReleaseOpen').count()
+            assert page.locator('#learningReleaseOpen').is_visible()
             activate(page.locator('#libraryBack'))
             page.locator('#menuScene nav a[href="#minigames"]').wait_for(state='visible')
             for hash_,root_id,route_path,back_key in [('#minigames','#trainingReleaseOpen','training/index.html','minigames')]:

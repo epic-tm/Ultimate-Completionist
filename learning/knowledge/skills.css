@@ -1,0 +1,30 @@
+/* Private Foundation practice, inherits the original book/chrome styles. */
+.paper .cardistry-settings,.paper .cardistry-attempts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.paper .cardistry-field{display:flex;flex-direction:column;gap:4px;min-width:0;font:inherit}
+.paper .cardistry-field select{width:100%;min-width:0;max-width:100%;padding:7px 4px;min-height:44px}
+.paper .cardistry-attempts{grid-template-columns:1fr}
+.paper .cardistry-attempts .cardistry-field{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center}
+.paper .cardistry-refs{display:grid;gap:6px;margin:8px 0}
+.paper .cardistry-order{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0}
+.paper .cardistry-order>div{display:grid;grid-template-columns:1fr;gap:3px;flex:1;max-width:145px}
+.paper .cardistry-packet{display:block;padding:7px 3px;text-align:center;border:2px solid #392e24;box-shadow:2px 2px 0 #392e24;font-size:12px}
+.paper .packet-a{background:#e2c28e;color:#292016}.paper .packet-b{background:#b3cae0;color:#1c2938}
+.paper .cardistry-arrow{font-size:23px}
+.paper .cardistry-history{border-top:1px solid #9a8a6c;margin:12px 0;padding-top:6px}
+.paper #cardistry-save{min-height:44px;max-width:100%}
+@media(max-width:350px){.paper .cardistry-settings{grid-template-columns:1fr}}
+.paper .cardistry-attempts .cardistry-field{grid-template-columns:88px minmax(0,1fr)}
+@media(max-width:550px){.paper .cardistry-settings .cardistry-field:nth-child(3),.paper .cardistry-settings .cardistry-field:nth-child(4){grid-column:1/-1}}
+.paper .f2l-model{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:520px;margin:12px auto}
+.paper .f2l-face{min-width:0;background:#332b21;padding:6px;color:#fff;text-align:center;border:2px solid #211b13}
+.paper .f2l-face-title{display:block;font-size:12px;margin-bottom:4px}
+.paper .f2l-face-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.paper .f2l-sticker{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:1px solid #211b13;font:600 12px system-ui,sans-serif;line-height:1;color:#14110e}
+.paper .sticker-U{background:#efd44d}.paper .sticker-D{background:#f2eee4}.paper .sticker-F{background:#439b59}.paper .sticker-B{background:#477fc4;color:white}.paper .sticker-R{background:#c64f47;color:white}.paper .sticker-L{background:#eb984d}
+.paper .f2l-target{border:3px solid #161616;outline:1px solid white;outline-offset:-3px}
+.paper .f2l-controls{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.paper .f2l-controls button,.paper #f2l-save,.paper #f2l-case,.paper #f2l-drill{min-height:44px;max-width:100%}
+.paper .f2l-refs{display:grid;gap:6px;margin:8px 0}
+.paper .f2l-attempt-row{display:grid;grid-template-columns:48px minmax(0,2fr) minmax(0,1fr);gap:5px;margin:7px 0;align-items:center}
+.paper .f2l-attempt-row input,.paper .f2l-attempt-row select{min-width:0;width:100%;min-height:44px;font-size:13px;padding:4px}
+@media(max-width:550px){.paper .f2l-model{grid-template-columns:repeat(2,minmax(0,1fr))}.paper .f2l-attempt-row{grid-template-columns:42px minmax(0,1fr)}.paper .f2l-attempt-row input{grid-column:2}}
