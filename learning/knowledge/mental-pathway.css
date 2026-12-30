@@ -1,0 +1,19 @@
+/* A book-local interactive chapter; preserve the V3 parchment and typography. */
+.paper .md-barriers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.paper .md-barriers button,.paper .md-transfer button,.paper #md-build,.paper #md-clear{min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.35;padding:9px 10px;font:600 14px/1.35 system-ui,sans-serif}
+.paper .md-barriers button{background:#e5d4ad;color:#352b1e;border:2px solid #aa9566;box-shadow:inset 1px 1px #f7e9c8;text-align:left}
+.paper .md-barriers button[aria-pressed=true]{background:#5b486e;border-color:#31273d;color:#fff4d8;box-shadow:inset 1px 1px #a695b6}
+.paper .md-barriers button:focus-visible,.paper .md-transfer button:focus-visible,.paper .md-field :focus-visible{outline:3px solid #405b74;outline-offset:3px}
+.paper .md-feedback{background:#e7d8b2;border-left:3px solid #837342;padding:10px 12px;font:14px/1.5 system-ui,sans-serif;margin:8px 0}
+.paper .md-feedback:empty{display:none}
+.paper .md-plan-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.paper .md-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:#3e3022;font:600 14px/1.4 system-ui,sans-serif}
+.paper .md-field input,.paper .md-field select{display:block;width:100%;min-width:0;max-width:100%;font-size:16px}
+.paper .md-plan{margin:12px 0;padding:14px 15px;background:#d9e0ca;border:2px solid #65754c;color:#26351e;overflow-wrap:anywhere}
+.paper .md-plan h4,.paper .md-transfer h4,.paper .md-evidence h4{font:600 16px/1.4 system-ui,sans-serif;color:inherit;margin:0 0 7px}
+.paper .md-plan p{margin:7px 0}
+.paper .md-transfer,.paper .md-evidence,.paper .md-reflections details{padding:12px 14px;border:1px solid #b6a075;background:#e8d8ae;margin:10px 0;overflow-wrap:anywhere}
+.paper .md-transfer-answer{background:#f4e8ca;border-left:3px solid #86764a;margin:12px 0 0;padding:12px}
+.paper .md-reflections summary{min-height:44px;padding:8px 0;font:600 15px/1.45 system-ui,sans-serif;cursor:pointer}
+.paper .md-plan[hidden],.paper .md-transfer-answer[hidden]{display:none!important}
+@media(max-width:600px){.paper .md-plan-fields,.paper .md-barriers{grid-template-columns:minmax(0,1fr)}}
