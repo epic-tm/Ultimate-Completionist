@@ -127,7 +127,7 @@ async function recall(){
   select.value=deck;select.onchange=()=>{deck=select.value;history.replaceState(null,'',safeUrl('recall',deck?{deck}:{}));try{storage.setItem('lastBook',JSON.stringify({view:'recall',search:location.search}))}catch{}current=null;shown=false;draw()};
   const counts=paragraph(matching(state,filter()).length+' cards · '+queue.due.length+' due · '+queue.allowedNew.length+' new available · remaining new-card limit today '+queue.remaining,'recall-count');
   const top=el('div',{class:'recall-filter'},[select,b('Refresh due',()=>{current=null;shown=false;draw()})]),content=[];
-  if(current){content.push(el('article',{class:'recall-card'},[el('h3',{text:current.front}),paragraph('Answer aloud or on paper before revealing. A personal rating is not a verified test.'),
+  if(current){content.push(el('article',{class:'recall-card'},[el('h3',{text:current.front}),
    ...(shown?[el('div',{class:'recall-answer',text:current.back})]:[b('Show answer',()=>{shown=true;draw()},{class:'primary'})])]));
    if(shown){
     const previewsBy=previews(scheduler,current),names=['Forgot','Hard','Remembered','Easy'];
@@ -140,6 +140,7 @@ async function recall(){
    }
   }else if(queue.queue.length)content.push(b('Start review ›',start,{class:'primary'}));
   else content.push(paragraph('Nothing is due in this deck right now. Return later for a genuine scheduled review; new card limits are deliberately bounded.'));
+  if(!current)content.push(el('details',{class:'recall-tutorial'},[el('summary',{text:'Recall tutorial'}),paragraph('Answer aloud or on paper before revealing. Choose Forgot if you could not recall the answer, or Remembered if you could. Advanced ratings optionally let you distinguish Hard and Easy. Your personal rating schedules the next review; it is not a verified test.')]));
   replace(panel,top,counts,el('p',{role:'status',text:message||'Your own ratings determine the next due date.'}),...content);
  }
  draw();

@@ -53,7 +53,11 @@ with sync_playwright() as pw:
   def review(link,prefix,count):
    tap(link);expect(p.get_by_label('Choose Recall deck')).to_be_visible();state=get(KEY);assert len(state['cards'])==231 and len({x['id'] for x in state['cards']})==231
    assert len([x for x in state['cards'] if x['id'].startswith(prefix)])==count
-   tap(p.get_by_role('button',name=re.compile('Start review')));assert p.locator('.recall-answer').count()==0 and p.locator('[data-rating]').count()==0 and p.locator('#recall-rating-mode').count()==0;tap(p.get_by_role('button',name='Show answer'));assert p.locator('[data-rating]').evaluate_all('(xs)=>xs.map(x=>x.dataset.rating)')==['1','3'];tap(p.locator('[data-rating="1"]'))
+   help=p.locator('.recall-tutorial');expect(help.locator('summary')).to_be_visible();assert not help.locator('p').is_visible()
+   tap(help.locator('summary'));expect(help.locator('p')).to_contain_text('it is not a verified test');assert help.locator('p').is_visible() and get(KEY)==state
+   shot('recall-tutorial-'+prefix.split('.')[1],help);tap(help.locator('summary'))
+   tap(p.get_by_role('button',name=re.compile('Start review')));assert p.locator('.recall-answer').count()==0 and p.locator('[data-rating]').count()==0 and p.locator('#recall-rating-mode').count()==0 and help.count()==0;assert p.locator('.recall-card p').count()==0
+   tap(p.get_by_role('button',name='Show answer'));assert p.locator('[data-rating]').evaluate_all('(xs)=>xs.map(x=>x.dataset.rating)')==['1','3'] and p.locator('.recall-card p').count()==0 and help.count()==0;tap(p.locator('[data-rating="1"]'))
    st=get(KEY);log=st['logs'][-1];assert log['cardId'].startswith(prefix) and log['rating']==1
    due=next(x for x in st['cards'] if x['id']==log['cardId'])['schedule']['dueAt'];p.reload();expect(p.get_by_label('Choose Recall deck')).to_be_visible();assert get(KEY)['logs'][-1]==log;assert next(x for x in get(KEY)['cards'] if x['id']==log['cardId'])['schedule']['dueAt']==due;shot('recall-'+prefix.split('.')[1])
    return log
@@ -127,7 +131,8 @@ with sync_playwright() as pw:
    def rate_set():return p.locator('[data-rating]').evaluate_all('(xs)=>xs.map(x=>x.dataset.rating)')
    def reveal():
     tap(p.get_by_role('button',name=re.compile('Start review')));assert p.locator('[data-rating]').count()==0
-    tap(p.get_by_role('button',name='Show answer'))
+    assert p.locator('.recall-tutorial').count()==0 and p.locator('.recall-card p').count()==0
+    tap(p.get_by_role('button',name='Show answer'));assert p.locator('.recall-tutorial').count()==0 and p.locator('.recall-card p').count()==0
    def submit(r):
     n=len(get(KEY)['logs']);tap(p.locator(f'[data-rating="{r}"]'));st=get(KEY);assert len(st['logs'])==n+1 and st['logs'][-1]['rating']==r
     log=st['logs'][-1];assert next(x for x in st['cards'] if x['id']==log['cardId'])['schedule']['dueAt']==log['dueAt']

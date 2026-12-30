@@ -109,3 +109,6 @@ body[data-mode=book] .reader select{color-scheme:light;appearance:none;-webkit-a
 body[data-mode=book] .reader .recall-rating{margin:12px 0 7px}
 body[data-mode=book] .reader .recall-rating-mode{min-height:44px;background:transparent;color:#634519;text-shadow:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:8px 0;justify-content:flex-start}
 body[data-mode=book] .reader .recall-rating-mode:hover{background:#e8d2a8;color:#382815}
+/* Help is optional on the Recall landing page; no instructional text in active cards. */
+body[data-mode=book] .reader .recall-tutorial{margin-top:8px}
+body[data-mode=book] .reader .recall-tutorial summary{color:#634519;font:14px/1.35 var(--pixel);min-height:44px;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
