@@ -1,5 +1,5 @@
-/* This review is deliberately UI-only; if catalogue or profile changes are
-   approved in a later stage, replace this review-specific guard explicitly. */
+/* Profile visual integration was explicitly requested in this review. Pin the
+   reviewed profile files directly; all unrelated catalogue/data/route checks remain. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.join(__dirname,'..');
@@ -13,9 +13,9 @@ const original={
  'achievement-tree-v2.js':'9cbc3ef3232ae5a71290baad0c8863eee89d62018e562d60deccd5b346070e9d',
 
  'achievements-v2.html':'bf0535a7eceea8ef460389cb58240517b8d21355cee82cdce2dcd2daabd3aee3',
- 'profile.js':'6f493a6479518b18e6c97a84b3e6d8be6d95013f4bb00e1128ff7bb37f3a7520',
- 'profile.css':'794d74d3526f3a72a4a3883ecba5a6d3223fdcfe4daf97c5f15bdf8d94141573',
- 'social.js':'c06f7d11cf5188322c440e178560fdcc0ce5bbf6caa5c261f3378fe81bc4f834',
+ 'profile.js':'9eade1d58dd7cc7a016b7c474af456de79a96eab5a803e15130e4f403cc5c894',
+ 'profile.css':'4f1a7eeec691685ce0a25631a9e96e51d8634982234b17cf42f1521d9ba26942',
+ 'social.js':'ab41c68f7c37ed40a070d7c2b8fa7d1b35bd92f8eb5a1428f0bf0609c167b7fe',
  'social.css':'9da0fe6a939741bcb32c0c9e7393d37fbf9635f42b637b5c11212c3a1b6d6596',
  'sync.js':'de4c4fca2e0fbb8f325af1fd0fc6d6e1e12679cb3c925356e220d514274779a9',
  'ui-frames/challenge-earned.png':'fd1d7c1e4b3ffac3b1a5f1f6c76a2b512194cf2eb7137fb10a9a9a2ce496b233',
@@ -25,17 +25,7 @@ const original={
  // Menu proposal: exact reviewed original 17-layer grayscale gateway code.
  'gateway.js':'92f1779242ecc2385f5460b73ea53414fa1e13fe11f2c518ff1e017a21b1e6a3'
 };
-// Profile remains byte-identical except these six art-only stable-ID binding
-// substitutions. Reverse precisely those reviewed substitutions and compare
-// the original hash; this still fails any data, profile layout or sync change.
-const profileArtOnly=[
- ["function emblem(parent,symbol,node=null){\n   const fallback=()=>pixelIcon(symbol,'#ffda78');\n   parent.insertAdjacentHTML('afterbegin',node?ucAchievementSprites.achievement(node,fallback):fallback());","function emblem(parent,symbol){\n   parent.insertAdjacentHTML('afterbegin',pixelIcon(symbol,'#ffda78'));"],
- ["emblem(seal,artwork[node.id]||node.symbol,node);","emblem(seal,artwork[node.id]||node.symbol);"],
- ["ucAchievementSprites.navigation(x.id,null,()=>pixelIcon(categories.find(d=>d.id===x.id)?.symbol||'star','#bbbbbb'))","pixelIcon(categories.find(d=>d.id===x.id)?.symbol||'star','#bbbbbb')"],
- ["events.push([p.date,item.name,'Achievement / '+d.name,artwork[item.id]||item.symbol,item]);","events.push([p.date,item.name,'Achievement / '+d.name,artwork[item.id]||item.symbol]);"],
- ["for(const [day,title,label,symbol,item] of events.sort","for(const [day,title,label,symbol] of events.sort"],
- ["emblem(row,symbol,item);","emblem(row,symbol);"]
-];
+// The user-authorized profile candidate is pinned by exact digests above.
 const treeArtOnly=[
  ["const iconFor=n=>ucAchievementSprites.achievement(n,()=>pixelIcon(n.symbol,n.color));","const iconFor=n=>pixelIcon(n.symbol,n.color);"],
  ["ucAchievementSprites.navigation(n.domain,n.kind==='skill'?n.skill:null,()=>pixelIcon(n.icon,'#ddd'))","pixelIcon(n.icon,'#ddd')"],
@@ -46,10 +36,11 @@ const scriptPair='<script src="achievement-sprite-pack.js?v='+packVersion+'"></s
 const dashboardTypographyCacheOnly=['dashboard.css','dashboard.js','quests.js'].map(file=>[file+'?v=typography-20261229',file+'?v=main-refinement1']);
 // Reviewed Settings icon is preserved through the existing dynamic status label.
 const settingsLabelOnly=[["($('qSyncLabel')||status).textContent=label.includes('Retry')?'Settings - Retry':'Settings';","status.textContent=label.includes('Retry')?'Settings - Retry':'Settings';"]];
+const profileReviewCache=[['profile.css?v=profile-main-review1','profile.css?v=116'],['profile.js?v=profile-main-review1','profile.js?v=release263'],['social.js?v=profile-main-review1','social.js?v=release263']];
 const profileSizes='#profile .event .ucAchievementSprite{width:32px;height:32px;flex:none}#profile .domainList .ucAchievementRootSprite{width:16px;height:16px;flex:none}';
 function preservedBytes(file){
  const bytes=fs.readFileSync(path.join(root,file));
- const edits=file==='profile.js'?profileArtOnly:file==='achievement-tree-v2.js'?treeArtOnly:file==='sync.js'?settingsLabelOnly:file==='index.html'?[[scriptPair,''],[profileSizes,''],...dashboardTypographyCacheOnly]:file==='achievements-v2.html'?[[scriptPair,'']]:[];
+ const edits=file==='achievement-tree-v2.js'?treeArtOnly:file==='sync.js'?settingsLabelOnly:file==='index.html'?[[scriptPair,''],[profileSizes,''],...dashboardTypographyCacheOnly]:file==='achievements-v2.html'?[[scriptPair,'']]:[];
  if(!edits.length)return bytes;
  let source=bytes.toString('utf8');
  for(const [next,old] of edits){assert.equal(source.split(next).length,2,'Exact reviewed art substitution only: '+file);source=source.replace(next,old)}
@@ -77,6 +68,7 @@ const reviewedProfileLabel='>Profile</a></nav>';
 assert.equal(outside.split(reviewedProfileLabel).length,2,"Exact reviewed Profile label");outside=outside.replace(reviewedProfileLabel,'>Player Profile</a></nav>');
 const reviewedDashboardFocusCache=[["dashboard.css?v=dashboard-focus-v3", "dashboard.css?v=dashboard-touch1"], ["dashboard.js?v=dashboard-focus-v3", "dashboard.js?v=dashboard-touch1"], ["quests.js?v=dashboard-focus-v3", "quests.js?v=layout-20261229"], ["portal.js?v=dashboard-focus-v3", "portal.js?v=dashboard-layout1"], ["sync.js?v=dashboard-focus-v3", "sync.js?v=release263"]];
 for(const [next,old] of reviewedDashboardFocusCache){assert.equal(outside.split(next).length,2,'Exact reviewed Dashboard release cache tag: '+next);outside=outside.replace(next,old)}
+for(const [next,old] of profileReviewCache){assert.equal(outside.split(next).length,2,'Exact reviewed profile cache tag');outside=outside.replace(next,old)}
 assert.equal(sha(outside.replaceAll('dashboard-touch1','typography-20261229').replaceAll('layout-20261229','typography-20261229').replace('portal.js?v=dashboard-layout1','portal.js?v=guest-access1')),'4d5b3c1cf045fcfb687c8b1dc7865f3745a483dc6748194ad3bb72557927ab2a','Non-Dashboard entrypoint preserved');
 const setTestStatus=new Function('$','status','label',settingsLabelOnly[0][0]);
 const iconAndLabel={textContent:'unchanged icon wrapper'},labelSpan={textContent:''};
@@ -89,4 +81,4 @@ for(const [file,expected] of Object.entries({'index.html':'46373d7b14e8110494474
  assert.equal(font.length,1,file+' has extra font definitions');assert.equal(sha(font[0]),expected,file+' original font changed');
 }
 assert.equal(sha(fs.readFileSync(path.join(root,'assets/epic-stone.jpg'))),'66ba9284384aaa0a88b761443d01fcc40a2c72374ca47d4cce20b6d4888251d9','Exact owner stone texture');
-console.log('PASS: original embedded font definitions, four frames, catalogue, progress, entrypoints, renderer and profile except exact reviewed icon bindings, sync, gateway and exact user stone verified byte-for-byte.');
+console.log('PASS: original embedded font definitions, four frames, catalogue, progress, entrypoints, renderer and reviewed profile, sync, gateway and exact user stone verified byte-for-byte.');
