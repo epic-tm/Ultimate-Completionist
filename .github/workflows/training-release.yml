@@ -1,0 +1,58 @@
+name: Training release regression
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node tests/main-baseline-preservation.test.cjs
+          node tests/training-release-public-scope.test.cjs
+          npm --prefix training test
+  browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            playwright: '1.51.0'
+          - engine: webkit
+            playwright: '1.62.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==${{ matrix.playwright }}
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Real main guest navigation and return routes
+        run: python tests/training-release-hub-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-training-hubs
+      - name: Public Training gameplay and local records
+        env:
+          TRAINING_QA_DIR: /tmp/uc-release-training
+        run: python training/tests/browser-release.py ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: training-release-${{ matrix.engine }}
+          path: |
+            /tmp/uc-training-hubs
+            /tmp/uc-release-training
+          if-no-files-found: warn

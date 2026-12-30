@@ -39,7 +39,11 @@ with tempfile.TemporaryDirectory() as mount:
                 if r.request.url.startswith(url):r.continue_()
                 else:blocked.append(r.request.url);r.abort()
             page.route('http*://**/*',route);page.on('pageerror',lambda e:errors.append(str(e)))
-            page.goto(url,wait_until='domcontentloaded',timeout=120000);page.locator('a[href="#dashboard"]').click();page.locator('#quests[aria-hidden="false"]').wait_for();page.wait_for_timeout(200)
+            # The shell preloads the public catalogue iframe during startup. Wait
+            # for local assets and fonts before the real user click so entry
+            # actionability is not racing that initial load. Navigation and
+            # all existing assertions remain unchanged.
+            page.goto(url,wait_until='load',timeout=120000);page.evaluate('document.fonts.ready');page.locator('a[href="#dashboard"]').click();page.locator('#quests[aria-hidden="false"]').wait_for();page.wait_for_timeout(200)
             mobile=w<1000
             assert page.locator('#dNextTitle').inner_text()=='Study'
             assert page.locator('#dXP').get_attribute('aria-label')=='0 of 263 counted achievements, 0.00 percent'
