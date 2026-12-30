@@ -363,7 +363,7 @@
    urlEditor(photo,'avatar','Avatar image URL',avatarActions);
    button(avatarActions,'Decoration ›',()=>{photo.hidden=true;decorationPage.hidden=false;options();});
    for(const args of [['Avatar size','avatarSize',72,160,2],['Image zoom','avatarZoom',100,220,5],['Horizontal position','avatarX',0,100,1],['Vertical position','avatarY',0,100,1]])slider(photo,...args);
-   add('small','Height is a target and can expand to fit your identity. Size and crop stay on this device.','profileDeviceNotice',photo);
+   add('small','Avatar size and crop stay on this device.','profileDeviceNotice',photo);
    button(decorationPage,'‹ Back to avatar',()=>{decorationPage.hidden=true;photo.hidden=false},'profileTextAction');
    const current=add('p','','profileCurrentDecoration',decorationPage),search=inputField(decorationPage,'Search decorations','','80','search'),group=add('select','','',decorationPage);
    group.setAttribute('aria-label','Decoration category');group.add(new Option('All existing collections','all'));for(const [g,items] of Object.entries(collections))group.add(new Option(g+' · '+Object.keys(items).length,g));

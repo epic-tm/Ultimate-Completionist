@@ -55,6 +55,7 @@ with sync_playwright() as pw:
    assert abs(nav['y']-rank_grid['y'])<=2 and abs(nav['x']+nav['width']-rank_grid['x'])<=2,(device,nav,rank_grid)
   else:
    assert abs(nav['y']-(rank_grid['y']+rank_grid['height']))<=2,(device,nav,rank_grid)
+  assert p.locator('#ucMembers').evaluate('(e)=>getComputedStyle(e).whiteSpace')=='nowrap'
   assert p.locator('.profileEditAction').get_attribute('aria-label')=='Edit Profile'
   p.get_by_role('button',name='Completionist',exact=True).click();assert p.locator('.profileSummary>.pGrid').is_visible();assert p.locator('.profileSummary>.pGrid').inner_text()==stats;assert p.locator('.profileSummary>.xp').is_visible();assert p.locator('.domainList').count()==1;assert p.locator('.radar').count()==1;p.get_by_role('button',name='Hall of Fame',exact=True).click();assert p.locator('.shelf').count()>=1;p.locator('#pBack').click()
   # Public viewing, with real legacy text, actual server-provided reason shape and fixture posts.

@@ -13,8 +13,8 @@ const original={
  'achievement-tree-v2.js':'9cbc3ef3232ae5a71290baad0c8863eee89d62018e562d60deccd5b346070e9d',
 
  'achievements-v2.html':'bf0535a7eceea8ef460389cb58240517b8d21355cee82cdce2dcd2daabd3aee3',
- 'profile.js':'a592ac1fe70e30c0534022d442ed4db411b64635fefa46481ab714ecba57a2f4',
- 'profile-layout.css':'30de8d549dc22f6a28969f3ed30d9132b71a5e92165dfae96d6720c0ccf77f6c',
+ 'profile.js':'10e0b6a778243bc6852c0ae8997f388e13003268e7c5e91744b099e8b7b82078',
+ 'profile-layout.css':'e186a1b814483398d8926bfc3ec9a16c7460ad1ebc901c361f2e32a4bf3521db',
  'profile.css':'b16a48c9996058b4b2faba2fc64af73d483e74f17b1bf95d1967454bf853d106',
  'social.js':'c3b44e52bd0b4373d4deab9025b73de47b20537e7c1d745ee0c5cf4d070b4e4c',
  'uc-afm.js':'4ea877f6b8d7431e9d61e07273e41010451e1b667115064f76f2f448aaab2a9d',
@@ -38,7 +38,7 @@ const scriptPair='<script src="achievement-sprite-pack.js?v='+packVersion+'"></s
 const dashboardTypographyCacheOnly=['dashboard.css','dashboard.js','quests.js'].map(file=>[file+'?v=typography-20261229',file+'?v=main-refinement1']);
 // Reviewed Settings icon is preserved through the existing dynamic status label.
 const settingsLabelOnly=[["($('qSyncLabel')||status).textContent=label.includes('Retry')?'Settings - Retry':'Settings';","status.textContent=label.includes('Retry')?'Settings - Retry':'Settings';"]];
-const profileReviewCache=[['profile.css?v=profile-afm2','profile.css?v=116'],['profile.js?v=profile-editorial1','profile.js?v=release263'],['social.js?v=profile-atmosphere1','social.js?v=release263']];
+const profileReviewCache=[['profile.css?v=profile-afm2','profile.css?v=116'],['profile.js?v=profile-editorial2','profile.js?v=release263'],['social.js?v=profile-atmosphere1','social.js?v=release263']];
 const profileSizes='#profile .event .ucAchievementSprite{width:32px;height:32px;flex:none}#profile .domainList .ucAchievementRootSprite{width:16px;height:16px;flex:none}';
 function preservedBytes(file){
  const bytes=fs.readFileSync(path.join(root,file));
@@ -71,7 +71,7 @@ assert.equal(outside.split(reviewedProfileLabel).length,2,"Exact reviewed Profil
 const reviewedDashboardFocusCache=[["dashboard.css?v=dashboard-focus-v3", "dashboard.css?v=dashboard-touch1"], ["dashboard.js?v=dashboard-focus-v3", "dashboard.js?v=dashboard-touch1"], ["quests.js?v=dashboard-focus-v3", "quests.js?v=layout-20261229"], ["portal.js?v=dashboard-focus-v3", "portal.js?v=dashboard-layout1"], ["sync.js?v=dashboard-focus-v3", "sync.js?v=release263"]];
 for(const [next,old] of reviewedDashboardFocusCache){assert.equal(outside.split(next).length,2,'Exact reviewed Dashboard release cache tag: '+next);outside=outside.replace(next,old)}
 const reviewedAFMScript='<script src="uc-afm.js?v=2"></script>';assert.equal(outside.split(reviewedAFMScript).length,2,'Exact reviewed AFM script binding');outside=outside.replace(reviewedAFMScript,'');
-const reviewedCompactProfileStyle='<link rel="stylesheet" href="profile-layout.css?v=3">';assert.equal(outside.split(reviewedCompactProfileStyle).length,2,"Exact profile composition stylesheet");outside=outside.replace(reviewedCompactProfileStyle,'');
+const reviewedCompactProfileStyle='<link rel="stylesheet" href="profile-layout.css?v=4">';assert.equal(outside.split(reviewedCompactProfileStyle).length,2,"Exact profile composition stylesheet");outside=outside.replace(reviewedCompactProfileStyle,'');
 for(const [next,old] of profileReviewCache){assert.equal(outside.split(next).length,2,'Exact reviewed profile cache tag');outside=outside.replace(next,old)}
 assert.equal(sha(outside.replaceAll('dashboard-touch1','typography-20261229').replaceAll('layout-20261229','typography-20261229').replace('portal.js?v=dashboard-layout1','portal.js?v=guest-access1')),'4d5b3c1cf045fcfb687c8b1dc7865f3745a483dc6748194ad3bb72557927ab2a','Non-Dashboard entrypoint preserved');
 const setTestStatus=new Function('$','status','label',settingsLabelOnly[0][0]);

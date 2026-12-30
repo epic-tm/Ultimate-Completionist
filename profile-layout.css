@@ -420,3 +420,20 @@
 #profile .profilePostByline > small {flex:none;max-width:45%;margin-left:auto;text-align:right;font-size:11px;line-height:1.35}
 #profile .profileMainPin {border-left:2px solid color-mix(in srgb,var(--profile-accent) 35%,transparent)}
 #profile .profileMainPin .ucCard {gap:9px}
+
+/* Final visual QA: keep toolbar labels on one line and editor actions compact. */
+#profile header #pBack,#profile header #ucMembers {white-space:nowrap;overflow-wrap:normal;word-break:normal;padding-inline:8px}
+#profile .profileSummary .pGrid>div:first-child {color:var(--profile-accent)}
+#profile .profileBio .playerIdDetails {margin:14px 0 0;text-align:left;border-top:1px solid #ffffff0f;padding-top:5px}
+#profile .profileBio .playerIdDetails summary {display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+#profile .profileBio .playerIdDetails summary::after {content:"›";font-size:17px;color:#a8afba}
+#profile .profileBio .playerIdDetails[open] summary::after {transform:rotate(90deg)}
+#profile .wardrobe.profileEditorPanel {border-radius:13px;border-color:#ffffff21}
+#profile .profileEditorFooter button {width:auto;min-width:100px;flex:0 0 auto;border-radius:6px}
+#profile .profileEditorFooter small {min-width:0}
+#profile .profileEditorActions button {border-radius:6px}
+@media(max-width:759px) {
+  #profile header #pBack,#profile header #ucMembers {font-size:12px;padding-inline:5px}
+  #profile .wardrobe.profileEditorPanel {border-radius:12px 12px 0 0}
+  #profile .profileEditorFooter button {min-width:0;flex:1}
+}
