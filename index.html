@@ -126,7 +126,20 @@ nav a:active{
 #cloud .settingsTabs button[aria-pressed="true"],.ucAdminTabs button[aria-pressed="true"]{background:#383838!important;box-shadow:inset 0 -3px #eee}
 #cloud .settingsBody{margin-top:8px}#cloud .settingsSection[data-inactive="true"],.ucAdminSection[hidden],.ucEmojiAdminGrid [hidden],.ucTitleAdminGrid [hidden]{display:none!important}
 .ucAdminSection{display:grid;gap:12px}.ucEmojiAdminGrid,.ucTitleAdminGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.ucEmojiAdminGrid>div{border:1px solid #555;padding:8px;flex-wrap:wrap}.ucEmojiAdminGrid .ucEmoji{width:28px!important;height:28px!important}
-</style><style>.ucItemSprite{display:inline-block;width:24px;height:24px;object-fit:contain;image-rendering:pixelated;vertical-align:middle}.seal .ucItemSprite{width:32px;height:32px}#profile .event .ucAchievementSprite{width:32px;height:32px;flex:none}#profile .domainList .ucAchievementRootSprite{width:16px;height:16px;flex:none}</style></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
+</style><style>.ucItemSprite{display:inline-block;width:24px;height:24px;object-fit:contain;image-rendering:pixelated;vertical-align:middle}.seal .ucItemSprite{width:32px;height:32px}#profile .event .ucAchievementSprite{width:32px;height:32px;flex:none}#profile .domainList .ucAchievementRootSprite{width:16px;height:16px;flex:none}</style><style id="menu-mobile-refinement">
+#menuScene nav>:is(a,button):not(:disabled):active{filter:brightness(.91)!important;box-shadow:inset 2px 3px #0007,inset -2px -2px #ffffff42}
+@media (max-width:540px), (max-height:540px) and (orientation:landscape){
+ #menuScene nav{grid-auto-rows:44px;gap:8px}
+ #menuScene nav>a,#menuScene nav>button{aspect-ratio:auto;min-height:44px;height:44px;align-self:stretch;text-align:center;padding-block:0;white-space:nowrap}
+ #menuScene nav>a::after{inset:0}
+}
+@media (max-width:540px) and (orientation:portrait){
+ #menuScene nav{width:min(86vw,440px)}
+}
+@media (max-height:540px) and (orientation:landscape){
+ #menuScene nav{gap:6px}
+}
+</style></head><body><canvas id="portal" aria-label="Animated monochrome portal"></canvas><div id="error">WebGL is unavailable. Enable hardware acceleration or try another browser.</div><script src="gateway.js"></script><div id="menuScene"><div id="logo"><img src="epics-completionist.webp" alt="Epic’s Completionist" width="2048" height="858"><div id="splash">Beyond Infinity!</div></div><script>const splashes=["Beyond Infinity!", "The Epicverse awaits!", "One achievement at a time!", "Remember your dailies!", "Also try chess!", "Just one more Anki card!", "Become everything!", "Part I: Foundation!", "Skill issue? Skill tree!", "Some achievements are hidden!", "The embodiment of everything!", "Ephy was here!", "100% is only the beginning!"];const splash=document.getElementById('splash');
 function splashFor(day){
  const specials={
   '1-1':'A new chapter begins!',
@@ -146,7 +159,7 @@ function refreshSplash(){
 }
 refreshSplash()
 addEventListener('pageshow',e=>{if(e.persisted)refreshSplash()})
-</script><nav aria-label="Main menu"><a href="#dashboard">Dashboard</a><a href="achievements-v2.html?v=guest-access1">Achievements</a><a href="#library">Library</a><a href="#minigames">Minigames</a><button id="menuSettings" type="button">Settings</button><a href="#profile">Player Profile</a></nav><footer><span>Epic’s Completionist v0.10.0</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" data-src="achievements-v2.html?v=guest-access1" inert aria-hidden="true"></iframe>
+</script><nav aria-label="Main menu"><a href="#dashboard">Dashboard</a><a href="achievements-v2.html?v=guest-access1">Achievements</a><a href="#library">Library</a><a href="#minigames">Minigames</a><button id="menuSettings" type="button">Settings</button><a href="#profile">Profile</a></nav><footer><span>Epic’s Completionist v0.10.0</span><span>2027</span></footer></div><iframe id="chart" title="Achievement chart" data-src="achievements-v2.html?v=guest-access1" inert aria-hidden="true"></iframe>
 <script>
 for(const entry of document.querySelectorAll('nav a'))entry.addEventListener('click',e=>{
  if(entry.getAttribute('aria-disabled')==='true'){e.preventDefault();return}

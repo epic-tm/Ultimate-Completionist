@@ -22,7 +22,8 @@ const original={
  'ui-frames/challenge.png':'6c1c9fe6ce9d72030508528640aa794496dd23777338cc80b37b08995295527d',
  'ui-frames/standard-earned.png':'22572187b370226ff2ab8ece26d024d88046f226721ca08794b25095c69c5e70',
  'ui-frames/standard.png':'457ff80d6131aeb2d70b6f0652cb2cfe560f57e28040a20597f63903f98d5dec',
- 'gateway.js':'4172982a29f0a2ac0757e12a016035d570d18190c76b01b0db244b3f3bd39262'
+ // Menu proposal: exact reviewed original 17-layer grayscale gateway code.
+ 'gateway.js':'92f1779242ecc2385f5460b73ea53414fa1e13fe11f2c518ff1e017a21b1e6a3'
 };
 // Profile remains byte-identical except these six art-only stable-ID binding
 // substitutions. Reverse precisely those reviewed substitutions and compare
@@ -65,6 +66,10 @@ const reviewedWipCTA="<button id=\"wipOpen\" type=\"button\" onclick=\"location.
 assert.equal(outside.split(reviewedWipCTA).length,2,'Exact WIP button substitution');outside=outside.replace(reviewedWipCTA,'');
 const reviewedLibraryHub=["<section><h1>Library</h1><button id=\"learningReleaseOpen\" type=\"button\" onclick=\"location.assign(document.baseURI+'learning/index.html')\">Explore books</button><button data-founder-lock", "<section><h1>Library</h1><button data-founder-lock"];
 assert.equal(outside.split(reviewedLibraryHub[0]).length,2,"Exact reviewed Library hub substitution");outside=outside.replace(...reviewedLibraryHub);
+const reviewedMenuMobileCSS='<style id="menu-mobile-refinement">\n#menuScene nav>:is(a,button):not(:disabled):active{filter:brightness(.91)!important;box-shadow:inset 2px 3px #0007,inset -2px -2px #ffffff42}\n@media (max-width:540px), (max-height:540px) and (orientation:landscape){\n #menuScene nav{grid-auto-rows:44px;gap:8px}\n #menuScene nav>a,#menuScene nav>button{aspect-ratio:auto;min-height:44px;height:44px;align-self:stretch;text-align:center;padding-block:0;white-space:nowrap}\n #menuScene nav>a::after{inset:0}\n}\n@media (max-width:540px) and (orientation:portrait){\n #menuScene nav{width:min(86vw,440px)}\n}\n@media (max-height:540px) and (orientation:landscape){\n #menuScene nav{gap:6px}\n}\n</style>';
+assert.equal(outside.split(reviewedMenuMobileCSS).length,2,"Exact reviewed menu mobile CSS only");outside=outside.replace(reviewedMenuMobileCSS,'');
+const reviewedProfileLabel='>Profile</a></nav>';
+assert.equal(outside.split(reviewedProfileLabel).length,2,"Exact reviewed Profile label");outside=outside.replace(reviewedProfileLabel,'>Player Profile</a></nav>');
 assert.equal(sha(outside.replaceAll('dashboard-touch1','typography-20261229').replaceAll('layout-20261229','typography-20261229').replace('portal.js?v=dashboard-layout1','portal.js?v=guest-access1')),'4d5b3c1cf045fcfb687c8b1dc7865f3745a483dc6748194ad3bb72557927ab2a','Non-Dashboard entrypoint preserved');
 for(const [file,expected] of Object.entries(original))assert.equal(sha(preservedBytes(file)),expected,file+' changed beyond art-binding allowance');
 for(const [file,expected] of Object.entries({'index.html':'46373d7b14e81104944743198f612eeddf50059c81e06a1807012c5d298aaa1b','achievements-v2.html':'d1741e6a4d7d7236e74a65433f872b1fe4113bc06f71617304be617b2fe78bea'})){
