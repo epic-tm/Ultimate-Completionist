@@ -1,0 +1,192 @@
+/* Original chiseled timber, shelves, leather and paper. No imported artwork. */
+:root{--room-ink:#432b19;--room-light:#f6dfa3;--room-text:#f9edcf;--pixel:Epic,monospace}
+body{background-color:#30231d;background-image:repeating-linear-gradient(0deg,#0000 0 62px,#100b0960 62px 65px),repeating-linear-gradient(90deg,#0000 0 126px,#100b093d 126px 129px);color:var(--room-text)}
+body,.brand,.kicker,.intro p,.book-cover,.tag,.book-choice small,.shelf-return,footer{font-family:var(--pixel);font-weight:400}
+body .window{background:#211913;border:0;border-bottom:5px solid #6f4a2d;box-shadow:0 3px #110c09;padding:10px max(16px,env(safe-area-inset-left));position:relative;min-height:60px}
+.window .brand{margin-left:auto;margin-right:auto;color:#f1ddba}.window .brand span{color:#c4a06b}
+.shelf-return,.resume-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#58402a;border:2px solid #b68b53;box-shadow:inset -2px -2px #382819;color:#ffe8b7;text-decoration:none;padding:7px 12px;font-size:15px}
+.shelf-return{display:none}.shelf-return span{padding-left:12px}.resume-link{margin-top:12px}
+body:not([data-view=home]) .shelf-return{display:inline-flex}
+body:not([data-view=home]) .window .back{display:none}
+body:not([data-view=home]) .intro{display:none}
+main{max-width:1120px;padding:24px 24px 32px}
+.layout{display:block}.shelf{display:none}
+.intro{text-align:center;margin:0 auto 20px;max-width:none;padding:8px 0}
+.intro h1{font-size:clamp(28px,4.2vw,42px);letter-spacing:1px;color:#ffe6ad;text-shadow:3px 4px #130e0a}
+.intro p{max-width:none;color:#dac4a1;font-size:16px}
+.kicker{color:#e2af6a;font-size:13px;letter-spacing:3px}
+.reader{background:none;border:0;box-shadow:none;padding:0}
+.book-cover{border:0;display:block;text-align:center;padding:11px 16px 14px;margin:0;color:#ead1a2}
+.book-cover h2{color:#ffe3ac;margin:0 0 5px}
+.book-cover p{font-size:14px;color:#d9c39d;line-height:1.55}
+.book-cover .tag{display:inline-block;background:#493320;border:2px solid #795533;color:#f1d5a5;margin-top:7px}
+body[data-mode=shelf] .reader{background:#190f09;border:9px solid #4d301b;box-shadow:0 0 0 3px #21150f,0 0 0 7px #80542d,inset 0 0 0 3px #93643a,0 12px 0 #120b07;padding:12px 15px 20px}
+body[data-mode=shelf] .book-cover{background:#704822;border:3px solid #a87b45;box-shadow:inset 0 -4px #3a2416,0 3px #0e0906;max-width:100%;margin-bottom:5px;padding:10px}
+body[data-mode=shelf] .book-cover h2{text-shadow:2px 2px #382010}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch;padding:0;border:0;box-shadow:none;background:repeating-linear-gradient(90deg,#382217 0 40px,#332015 40px 42px,#43291a 42px 83px,#25170f 83px 86px);border-left:7px solid #926136;border-right:7px solid #603b22}
+.book-choice{position:relative;justify-content:flex-end;align-items:center;min-width:0;padding:16px 12px 23px;margin:0;border:0;border-bottom:18px solid #92613a;box-shadow:inset 0 -6px #4e301d,0 3px 0 #2b190e;color:#ffe9bb;background:linear-gradient(180deg,#10090690,#0000 30%,#0002 75%,#140b07a0)}
+.book-choice:hover{border-bottom:18px solid #ad794b;background:linear-gradient(180deg,#10090690,#0000 30%,#0002 75%,#140b07a0)}
+.book-choice:after{content:'';position:absolute;left:0;right:0;bottom:-12px;height:4px;background:#c08a51;pointer-events:none}
+.book-art{width:min(100%,160px);height:188px;min-height:188px;justify-content:center;gap:7px;margin:0 8px 0 0;padding:14px 12px 14px 22px;box-shadow:5px 2px #d1b987,8px 5px #40271a,inset 3px 3px #e6d09e55,inset -3px -3px #180f0b77;border-left:9px solid #302219;border-top:3px solid #bc9c66;border-bottom:3px solid #302219;border-right:3px solid #302219;border-radius:1px;transition:transform .16s ease,filter .16s}
+.book-art::before{inset:8px 7px 8px 9px;border:2px solid #dbb87876;box-shadow:inset 0 0 0 2px #1a100c66}
+.book-art::after{right:-7px;width:5px}
+.book-emblem{border:0;padding:0;line-height:1;display:grid;place-items:center;position:relative}
+.book-emblem img{width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(2px 3px #21180e80)}
+.book-art strong{font-size:17px;line-height:1.32;color:#fff4d6}
+.book-choice small{font:13px/1.48 var(--pixel);color:#e1c89d;min-height:39px;margin:9px 0 0;max-width:235px;text-shadow:1px 2px #160e09}
+.book-choice:hover .book-art,.book-choice:focus-visible .book-art{transform:translateY(-7px) rotate(-1deg);outline:2px solid #ffe4a3;filter:brightness(1.13)}
+.book-choice:active .book-art{transform:translateY(-12px) scale(1.025)}
+body[data-view=home] .book-choice:nth-child(3n){border-right:4px solid #25170e}
+body[data-mode=book] main{max-width:1000px}
+body[data-mode=book] .reader{position:relative;padding:26px clamp(18px,4vw,47px) 36px;background:linear-gradient(90deg,#cfb17a 0,#e9d3a6 2%,#faedd0 7%,#f8ebd0 90%,#e0c596 98%,#c2a371 100%);color:#33261a;border:7px solid #6c472b;border-left:17px solid #53341f;box-shadow:0 0 0 3px #22140c,5px 7px #c5aa78,8px 11px #4b2d1b,0 16px 20px #170e0a;animation:open-book .22s ease-out;transform-origin:left center;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@keyframes open-book{from{opacity:.55;transform:translateX(-5px) scaleX(.985)}to{opacity:1;transform:none}}
+body[data-mode=book] .book-cover{font-family:var(--pixel);color:#382815;border-bottom:3px double #957444;margin-bottom:16px;padding:4px 0 14px}
+body[data-mode=book] .book-cover h2{color:#53371d;font-size:clamp(24px,4vw,31px)}
+body[data-mode=book] .book-cover p{color:#5d472d}
+body[data-mode=book] .book-cover .tag{background:#dec598;color:#493317;border-color:#a88b58}
+body[data-mode=book] .reader>a{font-family:var(--pixel);color:#634519}
+body[data-mode=book] .paper{background:transparent;border:0;padding:8px 0;color:#33261a}
+body[data-mode=book] .paper section,body[data-mode=book] .pathway-panel{background:#fffae7a0;border-color:#b9a176;border-top-color:#90703f}
+body[data-mode=book] .reader h2,body[data-mode=book] .reader h3,body[data-mode=book] .reader h4{font-family:var(--pixel)}
+body[data-mode=book] .ac-box{background:#fffaeaa0;color:#36291b;border-color:#bea681}
+body[data-mode=book] .ac-box h3,body[data-mode=book] .ac-lesson-head h2{color:#614420}
+body[data-mode=book] .ac-breadcrumb,body[data-mode=book] .ac-label-chip,body[data-mode=book] .ac-meta,body[data-mode=book] .ac-detail,body[data-mode=book] .recall-count{font-family:var(--pixel);color:#644a2c}
+body[data-mode=book] .ac-label-chip{border-color:#a48b61}
+body[data-mode=book] .cm-flow li{background:#e8d2a8;color:#4c351d}
+body[data-mode=book] .cm-flow span{color:#6b5131}
+body[data-mode=book] .ac-pitfall{background:#ead2a7;color:#412d1b;border-left-color:#9c7240}
+body[data-mode=book] .ac-rec-card{background:#f9edd3;border-color:#ba9b69}
+body[data-mode=book] a{color:#25486a}
+body[data-mode=book] .window a,body[data-mode=book] footer a{color:#f3d9a9}
+body[data-mode=book] .recall-card{background:#fffaf0;border-color:#b2996c}
+body[data-mode=book] .recall-filter select,body[data-mode=book] .reader button,body[data-mode=book] .reader summary,body[data-mode=book] .pathway-progress,body[data-mode=book] .reader [role=status]{font-family:var(--pixel)}
+body[data-mode=book] .reader button{font-size:14px}
+body[data-mode=book] .reader button:focus-visible,body[data-mode=book] .reader a:focus-visible{outline-color:#535f83}
+body[data-mode=book] .reader .paper .f2l-face{display:block}
+footer{color:#d7bf98;border-color:#66482c;font-size:12px;line-height:1.6}
+@media(max-width:780px){
+ main{padding:18px 13px 26px}.window{gap:8px}.window .brand{font-size:12px}.window .brand span{display:none}.window .shelf-return{font-size:12px;padding:7px 8px;white-space:nowrap}
+ .intro{padding:3px 0;margin-bottom:15px}.intro p{font-size:13px}.intro h1{font-size:29px}
+ body[data-mode=shelf] .reader{padding:7px 5px 9px;border-width:5px}
+ body[data-mode=shelf] .book-cover{padding:7px 5px}.book-cover h2{font-size:20px}.book-cover p{font-size:12px}.book-cover .tag{font-size:11px;margin-top:5px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));border-left-width:4px;border-right-width:4px}
+ .book-choice{padding:10px 6px 12px;border-bottom-width:14px;min-height:180px}.book-choice:hover{border-bottom-width:14px}.book-choice:after{bottom:-9px;height:3px}
+ .book-art{width:min(100%,128px);height:141px;min-height:141px;padding:9px 6px 9px 10px;border-left-width:6px;gap:4px;margin-right:5px}
+ .book-art::before{inset:5px 4px 5px 5px;border-width:1px}.book-emblem img{width:48px;height:48px}.book-art strong{font-size:14px}.book-choice small{font-size:11px;min-height:32px;line-height:1.42;margin:8px 1px 0}
+ body[data-view=home] .book-choice:nth-child(3n){border-right:0}
+ body[data-mode=book] .reader{padding:14px 11px 20px;border-width:4px;border-left-width:9px}
+ body[data-mode=book] .book-cover{padding-bottom:10px;margin-bottom:10px}
+ body[data-mode=book] .book-cover p{font-size:13px}body[data-mode=book] .paper section,body[data-mode=book] .pathway-panel{padding:11px}
+}
+@media(max-width:350px){main{padding:12px 9px 24px}.book-choice{padding-inline:3px}.book-art{width:min(100%,108px);height:136px;min-height:136px}.book-art strong{font-size:13px}.book-choice small{font-size:10px}.book-emblem img{width:38px;height:38px}body[data-mode=book] .reader{padding:10px 8px 16px}.window .brand{font-size:11px}}
+@media(prefers-reduced-motion:reduce){body[data-mode=book] .reader{animation:none}.book-choice .book-art{transition:none}.book-choice:hover .book-art,.book-choice:active .book-art{transform:none}}
+/* Keep both full shelves in a standard desktop window; keep reader space generous. */
+@media(min-width:781px){
+ body[data-view=home] main{padding-top:17px}
+ body[data-view=home] .intro{padding:0;margin-bottom:15px}
+ body[data-view=home] .book-cover{padding:7px 10px 9px}
+ body[data-view=home] .book-cover .tag{display:none}
+ body[data-view=home] .book-choice{padding-top:13px;padding-bottom:15px}
+ body[data-view=home] .book-art{height:166px;min-height:166px;width:148px}
+ body[data-view=home] .book-emblem img{width:48px;height:48px}
+ body[data-view=home] .book-choice small{font-size:13px;min-height:34px;margin-top:8px}
+}
+.book-choice[data-kind=skills] .book-art{--leather:#804a43}
+/* A compact shelf sign, not an extra action; book covers themselves are the links. */
+body[data-view=home] .book-cover{background:#5b381d;border-width:2px;padding:7px 8px;box-shadow:inset 0 -3px #3a2416,0 3px #0e0906}
+body[data-view=home] .book-cover .tag{display:none}
+body[data-view=home] .book-cover h2{font-size:21px;margin:0 0 3px}
+body[data-view=home] .book-cover p{margin:0;font-size:12px}
+@media(max-width:780px){body[data-view=home] .book-choice small{min-height:48px}body[data-view=home] .book-cover h2{font-size:18px}}
+/* A natural endpoint to long reading pages; never overlays learning controls. */
+.bottom-shelf-return{display:none}
+body[data-mode=book] .bottom-shelf-return{display:flex;width:fit-content;margin:0 auto 18px;align-items:center;justify-content:center;min-height:44px;background:#58402a;border:2px solid #b68b53;box-shadow:inset -2px -2px #382819;color:#ffe8b7;text-decoration:none;padding:7px 12px;font:14px/1.35 var(--pixel)}
+/* Mental plan actions must retain the owner's exact interface font despite legacy ID shorthands. */
+body[data-mode=book] .reader #md-build,body[data-mode=book] .reader #md-clear{font-family:var(--pixel)}
+/* Native answer/select controls on parchment use a light native palette and a legible text face. */
+body[data-mode=book] .reader select{color-scheme:light;appearance:none;-webkit-appearance:none;background-color:#fdf8ed;background-image:linear-gradient(45deg,transparent 50%,#695337 50%),linear-gradient(135deg,#695337 50%,transparent 50%);background-position:calc(100% - 15px) center,calc(100% - 10px) center;background-size:5px 5px;background-repeat:no-repeat;color:#26221b;font:400 16px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:44px;height:48px;padding:8px 26px 8px 10px;text-overflow:ellipsis}
+/* Recall is two-choice by default; the four-rating workflow is optional. */
+body[data-mode=book] .reader .recall-rating{margin:12px 0 7px}
+body[data-mode=book] .reader .recall-rating-mode{min-height:44px;background:transparent;color:#634519;text-shadow:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:8px 0;justify-content:flex-start}
+body[data-mode=book] .reader .recall-rating-mode:hover{background:#e8d2a8;color:#382815}
+/* Help is optional on the Recall landing page; no instructional text in active cards. */
+body[data-mode=book] .reader .recall-tutorial{margin-top:8px}
+body[data-mode=book] .reader .recall-tutorial summary{color:#634519;font:14px/1.35 var(--pixel);min-height:44px;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
+/* A study session is a single uncluttered parchment page, not the deck overview. */
+body[data-view=recall] .recall-options{margin-top:14px;border-top:1px solid #bca588;padding-top:5px}
+body[data-view=recall] .reader .recall-rating-mode[aria-pressed=true]{background:#e8d2a8;border:1px solid #a48b61;padding:8px 10px;text-decoration:none}
+body[data-view=recall] .reader .recall-rating-mode::after{content:" · Off"}
+body[data-view=recall] .reader .recall-rating-mode[aria-pressed=true]::after{content:" · On"}
+body[data-view=recall][data-recall-state=active] .window,
+body[data-view=recall][data-recall-state=finished] .window,
+body[data-view=recall][data-recall-state=active] .book-cover,
+body[data-view=recall][data-recall-state=finished] .book-cover,
+body[data-view=recall][data-recall-state=active] footer,
+body[data-view=recall][data-recall-state=finished] footer{display:none}
+body[data-view=recall][data-recall-state=active] main,
+body[data-view=recall][data-recall-state=finished] main{max-width:740px;padding:24px 20px}
+body[data-view=recall][data-recall-state=active] .reader,
+body[data-view=recall][data-recall-state=finished] .reader{padding:18px 26px 26px}
+.recall-study{display:flex;flex-direction:column;gap:14px;min-width:0}
+body[data-view=recall] .reader .recall-exit{align-self:flex-start;border:0;background:transparent;color:#634519;text-shadow:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:8px 0}
+body[data-view=recall] .reader .recall-exit:hover{color:#382815;background:#e8d2a8}
+body[data-view=recall][data-recall-state=active] .recall-card{background:transparent;border:0;margin:0;padding:16px 8px;min-height:0;text-align:center;overflow-wrap:anywhere}
+body[data-view=recall][data-recall-state=active] .recall-card h3{font-family:Epic,system-ui,sans-serif;font-size:clamp(21px,4vw,27px);line-height:1.45;margin:0;color:#392a16}
+body[data-view=recall][data-recall-state=active] .recall-answer{border-top:2px solid #bca588;padding-top:20px;margin-top:20px;font:600 clamp(18px,3vw,23px)/1.5 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+body[data-view=recall][data-recall-state=active] .recall-rating{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body[data-view=recall][data-recall-state=active] .reader .recall-rating button,
+body[data-view=recall][data-recall-state=active] .reader .recall-reveal{min-height:54px;font-size:16px;overflow-wrap:anywhere}
+body[data-view=recall][data-recall-state=active] .reader .recall-reveal{width:100%}
+body[data-view=recall] .recall-finished{text-align:center;padding:24px 8px}
+body[data-view=recall] .recall-finished h2{color:#53371d;font-size:clamp(24px,4vw,31px)}
+body[data-view=recall] .recall-finished .primary{min-height:48px}
+@media(max-width:780px){
+ body[data-view=recall][data-recall-state=active] main,body[data-view=recall][data-recall-state=finished] main{padding:15px 12px 20px}
+ body[data-view=recall][data-recall-state=active] .reader,body[data-view=recall][data-recall-state=finished] .reader{padding:12px 12px 18px}
+ .recall-study{gap:9px}
+ body[data-view=recall][data-recall-state=active] .recall-card{padding:15px 5px}
+ body[data-view=recall][data-recall-state=active] .recall-answer{padding-top:15px;margin-top:15px}
+ body[data-view=recall][data-recall-state=active] .reader .recall-rating button,body[data-view=recall][data-recall-state=active] .reader .recall-reveal{font-size:15px}
+}
+body[data-view=recall] .reader .recall-ready{font:22px/1.35 var(--pixel);color:#53371d;margin:20px 0 15px}
+body[data-view=recall] .reader .recall-options>summary{color:#634519;font:14px/1.35 var(--pixel);min-height:44px;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
+/* Maintain a stable upper-middle reading position between question and answer;
+   mute decorative wall lines during active study only. */
+body[data-view=recall][data-recall-state=active],
+body[data-view=recall][data-recall-state=finished]{background:#30231d}
+body[data-view=recall][data-recall-state=active] main,
+body[data-view=recall][data-recall-state=finished] main{padding-top:clamp(24px,20vh,180px)}
+/* Programmatic focus announces static text; actual controls retain focus rings. */
+#recall-question:focus,#recall-answer:focus,#recall-finished:focus{outline:none}
+@media(max-width:780px){
+ body[data-view=recall][data-recall-state=active] main,body[data-view=recall][data-recall-state=finished] main{padding-top:clamp(15px,12vh,104px)}
+}
+/* Review-only ergonomic alternate: short cards center around the upper half,
+   with the same top anchor before/after reveal and natural document scroll. */
+body[data-view=recall][data-recall-state=active] main,
+body[data-view=recall][data-recall-state=finished] main{padding-top:clamp(20px,calc(46vh - 165px),250px)}
+@media(max-width:780px){
+ body[data-view=recall][data-recall-state=active] main,body[data-view=recall][data-recall-state=finished] main{padding-top:clamp(15px,calc(47vh - 150px),240px)}
+}
+/* Wide-short phone: four advanced actions fit one row; simple remains two. */
+@media(min-width:650px) and (max-height:480px){
+ body[data-view=recall][data-recall-state=active] main,body[data-view=recall][data-recall-state=finished] main{padding-top:clamp(10px,4vh,20px)}
+ body[data-view=recall][data-recall-state=active] .recall-study{gap:8px}
+ body[data-view=recall][data-recall-state=active] .recall-card{padding:10px 8px}
+ body[data-view=recall][data-recall-state=active] .recall-answer{padding-top:10px;margin-top:10px}
+ body[data-view=recall][data-recall-state=active] .recall-rating.recall-rating-advanced{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Experimental desktop placement only; mobile keeps centered approved-review candidate.
+   Logical DOM reading/focus order still puts question and answer before action. */
+@media(min-width:1000px) and (hover:hover) and (pointer:fine){
+ body[data-view=recall][data-recall-state=active] main{padding-top:24px}
+ body[data-view=recall][data-recall-state=active] .recall-exit{order:0}
+ body[data-view=recall][data-recall-state=active] .recall-reveal,
+ body[data-view=recall][data-recall-state=active] .recall-rating{order:1}
+ body[data-view=recall][data-recall-state=active] .recall-card{order:2}
+ body[data-view=recall][data-recall-state=active] #recall-error{order:3}
+}
+
+/* WIP-only spacing: optional settings controls remain outside active study. */
+body[data-view=recall] .reader .recall-options #recall-rating-mode{margin-right:12px}
