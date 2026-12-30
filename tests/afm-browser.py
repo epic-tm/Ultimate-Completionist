@@ -41,6 +41,8 @@ with sync_playwright() as pw:
   assert p.evaluate('''()=>{let m=ucAFM.marker;return ucAFM.decode('').mode==='afm'&&ucAFM.decode('legacy').mode==='legacy'&&ucAFM.decode(m+'hello').source==='hello'&&ucAFM.encode('hello','afm')===m+'hello'&&ucAFM.encode('  legacy  ','legacy')==='  legacy  '&&ucAFM.maxSourceLength('afm')===2000-m.length&&(()=>{try{ucAFM.encode('x'.repeat(2001),'afm');return false}catch{return true}})()&&!window.marked}''')
   r=render(':: __Original underline__\n  preserved  ',None);assert r.locator('u').inner_text()=='Original underline';assert r.locator('.ucAFMAlign').evaluate('(e)=>getComputedStyle(e).textAlign')=='center';assert 'preserved' in r.inner_text()
   assert render('<!--uc-afm:v1-->\nhello',None).get_attribute('data-afm-mode')=='afm'
+  assert p.evaluate("()=>ucAFM.maxSourceLength('afm',4000)===4000-ucAFM.marker.length&&ucAFM.encode('x'.repeat(3983),'afm',4000).length===4000&&(()=>{try{ucAFM.encode('x'.repeat(3984),'afm',4000);return false}catch{return true}})()")
+  p.evaluate('''()=>{const out=document.querySelector('#out');out.replaceChildren();const source='a'.repeat(3973)+' **bold**';ucAFM.render(out,ucAFM.encode(source,'afm',4000),{limit:4000})}''');assert p.locator('#out strong').inner_text()=='bold'
   # The explicit raw editor mode is used even if a literal marker is present.
   assert render('<!--uc-afm:v1-->\ntext','legacy').get_attribute('data-afm-mode')=='legacy'
   r=render('Hello\nworld\n\n__bold__ and *italic* _italic two_ and ~~strike~~ _**nested**_')

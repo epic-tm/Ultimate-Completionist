@@ -129,14 +129,15 @@ const Marked = module.exports.Marked;
 const MARKER='<!--uc-afm:v1-->\n', LIMIT=2000;
 const validMode=mode=>mode==='legacy'?'legacy':'afm';
 const sourceOf=value=>typeof value==='string'?value:String(value??'');
-const maxSourceLength=mode=>LIMIT-(validMode(mode)==='afm'?MARKER.length:0);
+const limitOf=limit=>limit===4000?4000:LIMIT;
+const maxSourceLength=(mode,limit=LIMIT)=>limitOf(limit)-(validMode(mode)==='afm'?MARKER.length:0);
 function decode(stored){
   const value=sourceOf(stored);
   return value.startsWith(MARKER)?{source:value.slice(MARKER.length),mode:'afm'}:{source:value,mode:value?'legacy':'afm'};
 }
-function encode(raw,mode='afm'){
+function encode(raw,mode='afm',limit=LIMIT){
   raw=sourceOf(raw);mode=validMode(mode);
-  if(Array.from(raw).length>maxSourceLength(mode))throw new RangeError('Bio exceeds the 2000-character saved limit.');
+  if(Array.from(raw).length>maxSourceLength(mode,limit))throw new RangeError('Text exceeds the '+limitOf(limit)+'-character saved limit.');
   return raw&&mode==='afm'?MARKER+raw:raw;
 }
 const escape=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch]);
@@ -400,7 +401,7 @@ function render(parent,input,options={}){
   if(!value.source)return root;
   // Persisted RPC max is 2000 Unicode code points; keep malformed remote data
   // bounded as well, but never silently truncate editor source on encode.
-  if(Array.from(value.source).length>LIMIT){root.textContent=value.source;return root}
+  if(Array.from(value.source).length>maxSourceLength(value.mode,options.limit)){root.textContent=value.source;return root}
   try{
     const template=parent.ownerDocument.createElement('template');
     template.innerHTML=parsers[value.mode].parse(normalizeLists(value.source));
