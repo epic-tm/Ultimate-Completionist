@@ -76,7 +76,7 @@
  document.addEventListener('scroll',()=>$('ucTip').hidden=true,true);
  function name(n,m){
   n.replaceChildren();n.classList.add('ucNameInline');const label=make(n,'span',m?.name||'Guest','ucNameText');label.title=m?.name||'Guest';
-  if(m?.reason){const b=make(n,'span','','ucCheck');b.innerHTML="<svg aria-label=\"Verified\" role=\"img\" viewBox=\"0 0 48 48\" style=\"display:block;width:.76em;height:.76em;flex:none;transform:translateY(.04em)\"><path d=\"M24 2 30 8 38 7 40 15 46 18 42 25 46 32 38 35 37 43 29 41 24 47 18 41 10 43 9 35 2 32 6 25 2 18 9 14 10 7 18 8Z\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"1.5\"/><path d=\"m13 24 7 7 15-15\" fill=\"none\" stroke=\"#181818\" stroke-width=\"5\" stroke-linejoin=\"miter\"/></svg>";tip(b,m.reason)}
+  if(m?.reason){const b=make(n,'span','','ucCheck');b.style.background='transparent';b.innerHTML="<svg aria-label=\"Verified\" role=\"img\" viewBox=\"0 0 48 48\" style=\"display:block;width:.76em;height:.76em;flex:none;transform:translateY(.04em)\"><path d=\"M24 2 30 8 38 7 40 15 46 18 42 25 46 32 38 35 37 43 29 41 24 47 18 41 10 43 9 35 2 32 6 25 2 18 9 14 10 7 18 8Z\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"1.5\"/><path d=\"m13 24 7 7 15-15\" fill=\"none\" stroke=\"#181818\" stroke-width=\"5\" stroke-linejoin=\"miter\"/></svg>";tip(b,m.reason)}
  }
  function titleBadge(n,t){
   n.replaceChildren();n.classList.add('ucAwardTitle');
@@ -96,8 +96,11 @@
  $('socialClose').onclick=()=>modal.close();
  modal.onclose=()=>{document.body.append($('ucTip'));view++;content.replaceChildren();$('ucTip').hidden=true};
  async function refresh(){
-  self=await api('self');window.refreshFeatureLocks?.();if(window.questStore?.key==='uc-quests-v1:'+user.id)questStore.setFounder(founder());await loadEmojis().catch(console.warn);
-  const ranking=await api('directory');self.rank=ranking.find(m=>m.id===user.id&&m.score)?.place;
+  const current=epoch,uid=user?.id;
+  const guard=()=>{if(current!==epoch||uid!==user?.id)throw Error('Account changed. Please reopen.')};
+  const next=await api('self');guard();
+  self=next;window.refreshFeatureLocks?.();if(window.questStore?.key==='uc-quests-v1:'+uid)questStore.setFounder(founder());await loadEmojis().catch(console.warn);guard();
+  const ranking=await api('directory');guard();self.rank=ranking.find(m=>m.id===uid&&m.score)?.place;
   window.applyMember?.(self);name($('dProfile').querySelector('strong'),me());
   $('ucID').textContent=playerID(me())?'Player ID · '+playerID(me()):'Player ID unavailable';$('ucPublic').hidden=false;$('ucAdmin').hidden=!admin();
   $('ucReview').hidden=!eligibleEvidence();$('ucReview').textContent=eligibleReview()?'Evidence & reviews':'My achievement evidence';
@@ -108,16 +111,81 @@
   queueMicrotask(()=>{if(!self)window.applyMember?.(null)});name($('dProfile').querySelector('strong'),null);
   if(user)try{await refresh()}catch(e){$('ucID').textContent=e.message}
  }
+ // The current RPC replaces all profile fields; omitted editor fields must
+ // round-trip from authenticated self, not from local preview/form defaults.
+ const appearanceFields=['region','avatar','banner','frame'];
+ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+ async function saveProfile(changes={},expectedUid=user?.id){
+  if(!user||!me()||me().id!==user.id||expectedUid!==user.id)throw Error('Account changed. Please reopen.');
+  const current=epoch,uid=user.id,profile=me(),allowed=['name','status','bio','appearance','titleId'];
+  const guard=()=>{if(current!==epoch||user?.id!==uid)throw Error('Account changed. Please reopen.')};
+  if(!changes||typeof changes!=='object'||Array.isArray(changes)||Object.keys(changes).some(k=>!allowed.includes(k)))throw Error('Unsupported profile change.');
+  const appearance={};
+  for(const key of appearanceFields)if(own(profile.appearance||{},key))appearance[key]=profile.appearance[key];
+  const payload={value:profile.name,status:profile.status,bio:profile.bio,appearance};
+  let changed=false;
+  for(const [key,field,limit] of [['name','value',32],['status','status',80],['bio','bio',2000]])if(own(changes,key)){
+   const raw=changes[key];
+   if(typeof raw!=='string')throw Error('Invalid '+key+'.');
+   const value=key==='name'?raw.trim():raw;
+   if(Array.from(value).length>limit||(key==='name'&&!value))throw Error('Invalid '+key+'.');
+   if(payload[field]!==value){payload[field]=value;changed=true}
+  }
+  if(own(changes,'appearance')){
+   const a=changes.appearance;
+   if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).some(k=>!appearanceFields.includes(k)))throw Error('Unsupported profile appearance.');
+   for(const key of Object.keys(a)){
+    const val=a[key];
+    if(typeof val!=='string')throw Error('Invalid '+key+'.');
+    if((key==='avatar'||key==='banner')&&val&&!url(val))throw Error('Use a direct HTTPS image link.');
+    if(key==='region'&&!/^([A-Z]{2})?$/.test(val))throw Error('Invalid country or region.');
+    if(key==='frame'&&(!val||Array.from(val).length>100))throw Error('Invalid decoration.');
+    if(val!==(appearance[key]??(key==='frame'?'None':''))){appearance[key]=val;changed=true}
+   }
+  }
+  let equipChanged=false;
+  if(own(changes,'titleId')){
+   const id=changes.titleId;
+   if(id!==null&&!(typeof id==='string'&&(self.titles||[]).some(t=>t.id===id)))throw Error('Title unavailable.');
+   equipChanged=id!==(profile.title?.id||null)
+  }
+  // Validate both requests before writing. The RPC has no atomic combined
+  // save+equip operation; refresh after a partial success before retrying.
+  let saved=false;
+  try{
+   if(changed){guard();await api('save',payload);saved=true}
+   if(equipChanged){guard();await api('equip',{id:changes.titleId});saved=true}
+  }finally{if(saved){guard();await refresh();guard()}}
+  return true
+ }
  function edit(p,draft){
   if(!me())return ()=>true;
-  const block=make(p,'div','','socialBody');
+  const uid=user.id,block=make(p,'div','','socialBody');
   const dn=field(block,'Public display name',me().name,32),status=field(block,'Status',me().status,80),bio=editor(block,'Public bio',me().bio,2000);
+  const initial={name:dn.value,status:status.value,bio:bio.value};
   picker(block,status);make(block,'small','Your name, status, bio and selected images will be public.');
   return async region=>{
    if(!dn.value.trim()){dn.focus();return false}
-   const appearance={region,avatar:url(draft.avatar),banner:url(draft.banner),frame:draft.frame||'None'};
-   await api('save',{value:dn.value.trim(),status:status.value.trim(),bio:bio.value.trim(),appearance});await refresh();return true
+   const changes={appearance:{region,avatar:url(draft.avatar),banner:url(draft.banner),frame:draft.frame||'None'}};
+   for(const [key,input] of [['name',dn],['status',status],['bio',bio]])if(input.value!==initial[key])changes[key]=input.value;
+   return saveProfile(changes,uid)
   }
+ }
+ const pendingPins=new Set();
+ async function togglePostPin(id,expectedUid=user?.id){
+  const uid=user?.id,current=epoch;
+  if(!uid||me()?.id!==uid||expectedUid!==uid)throw Error('Account changed. Please reopen.');
+  if(typeof id!=='string'||!me().posts?.some(post=>post.id===id&&post.author===uid))throw Error('Your post is unavailable.');
+  const key=uid+':'+id;
+  if(pendingPins.has(key))throw Error('Post pin is already updating.');
+  pendingPins.add(key);
+  try{
+   await api('pin',{id});
+   if(current!==epoch||user?.id!==uid)throw Error('Account changed. Please reopen.');
+   await refresh();
+   if(current!==epoch||user?.id!==uid)throw Error('Account changed. Please reopen.');
+   return me().posts?.find(post=>post.id===id)?.pinned??false
+  }finally{pendingPins.delete(key)}
  }
  function itemName(c){return ucFindAchievement(c.domain,c.item)?.name||c.item}
  function posts(p,m){
@@ -243,7 +311,7 @@
    const {error}=await db.auth.updateUser({password:password.value});if(error)throw error;p.replaceChildren();make(p,'p','Your new password is active.')
   })
  });
- window.UC={publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,formatted,mine,name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:async id=>{await api('equip',{id});await refresh()}};
+ window.UC={publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,saveProfile,profileTextEditor:editor,profileEmojiPicker:picker,profileEmojiText:emojiText,togglePostPin,formatted,mine,name,identity:name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:id=>saveProfile({titleId:id})};
  addEventListener('load',()=>{const id=location.pathname.match(/\/([0-9]{6})\/?$/)?.[1]||new URLSearchParams(location.search).get('member');if(id&&(/^[0-9]{1,6}$/.test(id)||/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))handle(async()=>{await window.connectUC();await visit(id)})()})
 })();
 
