@@ -254,3 +254,169 @@
   #profile #identity > .ucAvatarStatus {max-width:calc(50% - var(--size)/2 - 22px);font-size:11px;padding:4px 6px}
   #profile .profileEditorTabs {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* PROFILE / editorial composition
+   One artwork-led identity, one information rail, a quiet reading surface.
+   The profile deliberately uses a readable humanist UI font; the game's
+   achievement interfaces retain their established pixel typography. */
+#profile {
+  --p-font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --p-muted: #a7adb7;
+  --p-line: #ffffff13;
+  --p-panel: rgba(15,18,24,.82);
+  --p-gutter: 22px;
+}
+#profile > section {width: min(calc(100% - 36px),1180px);padding-block:14px;gap:12px}
+#profile header:has(#ucMembers) {font-family:var(--p-font);grid-template-columns:104px minmax(0,1fr) 104px}
+#profile header:has(#ucMembers) h1 {font-family:var(--p-font);font-weight:600;font-size:17px;letter-spacing:-.02em;text-shadow:none}
+#profile header #pBack,#profile header #ucMembers {
+  font:500 13px/1.3 var(--p-font);color:#e2e4e9;background:#080a0ebd;border-color:#ffffff20;
+  border-radius:8px;min-height:36px;
+}
+#profile #pScroll {
+  background:rgba(5,7,11,.81);border-color:#ffffff15;border-radius:17px;
+  scrollbar-color:#ffffff30 transparent;box-shadow:0 20px 70px #0007;
+}
+#profile .profileSummary {font-family:var(--p-font)}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary {
+  grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity {
+  --size:var(--profile-avatar-size,112px);
+  --height:max(var(--profile-banner-height,220px),calc(var(--size) + 84px));
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  min-height:var(--height);padding:13px 20px 14px;gap:7px;isolation:isolate;
+}
+#profile #pScroll .profileSummary #identity .sky {
+  position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:16px 16px 0 0;
+  background:url(assets/profile-horizon.webp) center/cover no-repeat, url(profile-night.svg) center/cover no-repeat #10141c;
+  z-index:0;
+}
+#profile #identity .sky::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,#05070a0a 0%,#05070a38 46%,#0304079c 100%);
+}
+#profile #identity > .portrait {
+  position:relative;align-self:center;flex:none;transform:none;width:var(--size);margin:0;
+  box-shadow:0 0 0 3px #030407aa,0 0 0 4px #ffffff28,0 5px 25px #0008;
+}
+#profile #pScroll .profileSummary #identity > div.profileIdentityMeta:not(.sky):not(.portrait) {
+  position:relative;display:grid;align-content:center;justify-items:center;gap:3px;
+  flex:none;padding:0;max-width:min(100%,560px);width:auto;min-height:0;
+  margin:0;text-align:center;z-index:2;
+}
+#profile #identity .founder-name.ucNameInline {
+  font-family:var(--p-font);font-size:clamp(21px,2.1vw,27px);font-weight:650;line-height:1.15;
+  letter-spacing:-.035em;text-shadow:0 2px 8px #000a;color:#fff;
+}
+#profile #identity #titleBadge {
+  font:500 12px/1.35 var(--p-font);letter-spacing:.015em;min-height:25px;padding:3px 8px;
+  border-radius:5px!important;background:#02030775!important;max-width:100%;
+  color:#ededf2;text-shadow:0 1px 5px #0006;
+}
+#profile #identity #titleBadge.ucAwardTitle {color:var(--award-color)!important;background:color-mix(in srgb,var(--award-color) 13%,#05070c)!important}
+#profile #identity>.ucAvatarStatus {
+  left:calc(50% + var(--size)/2 + 15px);top:calc(50% - 52px);bottom:auto;
+  font:500 12px/1.4 var(--p-font);padding:6px 10px;border-color:#ffffff28;
+  background:#090c12d9;box-shadow:0 3px 18px #0005;border-radius:9px;
+}
+#profile #identity>.ucAvatarStatus::before,#profile #identity>.ucAvatarStatus::after {background:#0b0e13;border-color:#ffffff28}
+#profile #identity .sky .profileEditAction {border-radius:8px;right:12px;top:12px;background:#090c12bd;border-color:#ffffff35}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs {
+  align-self:stretch;border:0;border-bottom:1px solid var(--p-line);
+  background:#10141cc9;padding:0 8px;grid-template-columns:repeat(3,minmax(0,1fr));
+}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs button {
+  font:550 13px/1.4 var(--p-font);min-height:52px;color:#aab1bd;padding:8px 4px;
+  border:0;
+}
+#profile #pTabs button[aria-pressed=true] {color:var(--profile-accent);background:#ffffff04}
+#profile #pTabs button::after,#profile #pTabs button[aria-pressed=true]::after,#profile #pTabs button:hover::after {
+  left:50%;transform:translateX(-50%);width:0;height:2px;border-radius:2px 2px 0 0;
+}
+#profile #pTabs button[aria-pressed=true]::after,#profile #pTabs button:hover::after {width:32px}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) .profileSummary>.pGrid {
+  border:0;border-bottom:1px solid var(--p-line);background:#10141cc9;padding:8px 14px;
+  align-items:center;
+}
+#profile .profileSummary>.pGrid>div {font:600 16px/1.2 var(--p-font);color:#f3f4f6;letter-spacing:-.025em}
+#profile .profileSummary>.pGrid>div+div {border-color:#ffffff10}
+#profile .profileSummary>.pGrid small {font:500 11px/1.3 var(--p-font);color:#a7adb7;letter-spacing:0;margin-top:3px}
+#profile .profileSummary>.pGrid [role=button]:hover {background:#ffffff09;border-radius:5px}
+#profile .profileCompletionNav button {font:500 12px/1.3 var(--p-font);min-height:42px}
+#profile.profileMain #pContent,#profile.profileActivity #pContent {font-family:var(--p-font);padding:20px 22px 24px}
+#profile .profileMainCanvas {grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:22px}
+#profile .profileBio,#profile .profileMainPin,#profile .profileMainPosts .ucCard,#profile.profileActivity .ucCard {
+  background:var(--p-panel);border:0;border-radius:10px;padding:16px;box-shadow:0 3px 12px #0002;
+}
+#profile .profileMainPin {gap:8px}
+#profile .profileMainPin .ucCard {background:transparent;box-shadow:none;padding:0;border:0}
+#profile .profileBio > h3,#profile .profilePostHead > h3,#profile .profileMainPin > h3 {
+  font:600 14px/1.3 var(--p-font);color:#e9edf4;letter-spacing:-.015em;border:0;margin:0 0 12px;padding:0;
+}
+#profile .profileMainPin > h3 {color:#b4bdcb;font-size:11px;font-weight:600;letter-spacing:.035em;text-transform:uppercase;margin-bottom:3px}
+#profile .profilePostHead {min-height:29px;padding:0 2px;gap:8px}
+#profile .profilePostHead > h3 {margin:0}
+#profile .profilePostHead .profileTextAction {font:500 12px/1.5 var(--p-font);min-height:30px;color:#aab2bd}
+#profile .profileMainPosts {gap:11px}
+#profile .profileMainCanvas .ucText,#profile.profileActivity .ucText,#profile .profileMainCanvas .ucAFM {
+  font-family:var(--p-font);font-size:14px;line-height:1.65;letter-spacing:0;color:#e3e5e9;
+}
+#profile .profileMainCanvas .ucCard small,#profile .profileMainCanvas small {font:400 12px/1.5 var(--p-font);color:#a8afba}
+#profile .profilePostByline {font:600 13px/1.3 var(--p-font);gap:9px;color:#edf0f5}
+#profile .profilePostByline .portrait {width:34px}
+#profile .profileBio .profileCountry {
+  font:500 12px/1.5 var(--p-font);color:#a9b0ba;background:#ffffff04;border:0;
+  border-radius:5px;padding:7px 9px;margin-bottom:14px;
+}
+#profile .playerIdDetails {font:500 12px/1.5 var(--p-font);margin-top:13px;color:#a8afba}
+#profile .playerIdDetails summary {min-height:30px}
+#profile .profileMainPosts > small {border:none;background:var(--p-panel);padding:14px}
+#profile .profileEditorPanel {font-family:var(--p-font)}
+#profile .profileEditorPanel button,#profile .profileEditorPanel input,#profile .profileEditorPanel select,#profile .profileEditorPanel label,#profile .profileEditorPanel textarea {font-family:var(--p-font)}
+#profile .profileEditorTabs button {font-size:12px}
+.profileEditorPreview .profilePreviewHero {position:relative;isolation:isolate;overflow:hidden;border-radius:10px;min-height:var(--preview-banner-height,130px);background:#11151c}
+.profileEditorPreview .profilePreviewBanner {position:absolute;inset:0;width:100%;height:100%;max-height:none;background:url(assets/profile-horizon.webp) center/cover no-repeat, url(profile-night.svg) center/cover no-repeat #10141c;border-radius:0}
+.profileEditorPreview .profilePreviewBanner::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent,#0304079c);pointer-events:none}
+.profileEditorPreview .profilePreviewIdentity {position:relative;z-index:2;min-height:var(--preview-banner-height,130px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px;background:none;border:0;border-radius:0}
+.profileEditorPreview .profilePreviewIdentity>.portrait {position:relative;inset:auto;transform:none;flex:none}
+.profileEditorPreview .profilePreviewName {font:650 17px/1.2 var(--p-font);text-shadow:0 1px 5px #000a}
+.profileEditorPreview .profilePreviewTitle {font:500 11px/1.3 var(--p-font)}
+.profileEditorPreview .profilePreviewIdentity>.ucAvatarStatus {top:14px;left:calc(50% + 45px);max-width:calc(50% - 50px);font:500 10px/1.3 var(--p-font);padding:4px 6px}
+.profileEditorPreview .profilePreviewAbout {font:500 11px/1.5 var(--p-font);margin-top:7px;padding:9px 10px;color:#a8afba;border-radius:6px;background:#070a10bf}
+@media(max-width:759px) {
+  #profile > section {width:calc(100% - 14px);padding-block:7px;gap:8px}
+  #profile header:has(#ucMembers) {grid-template-columns:72px minmax(0,1fr) 72px}
+  #profile header:has(#ucMembers) h1 {font-size:15px}
+  #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary {grid-template-columns:minmax(0,1fr)}
+  #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity {
+    --size:calc(var(--profile-avatar-size,112px)*.7727);
+    --height:max(calc(var(--profile-banner-height,220px)*.78),calc(var(--size) + 76px));
+    padding:13px 8px;gap:5px;
+  }
+  #profile #identity .founder-name.ucNameInline {font-size:23px}
+  #profile #identity #titleBadge {min-height:23px;font-size:11px}
+  #profile #identity > .ucAvatarStatus {position:relative;inset:auto;max-width:90%;margin-top:2px;padding:4px 8px;font-size:11px;border:0;background:#03040791;box-shadow:none}
+  #profile #identity > .ucAvatarStatus::before,#profile #identity > .ucAvatarStatus::after {display:none}
+  #profile:is(.profileMain,.profileCompletionist,.profileActivity) .profileSummary>.pGrid {grid-column:1;grid-row:2;border:0;padding:10px 6px 8px}
+  #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs {grid-row:3;padding:0 3px}
+  #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs button {min-height:45px}
+  #profile .profileSummary>.pGrid>div {font-size:14px}
+  #profile .profileSummary>.pGrid small {font-size:11px}
+  #profile.profileMain #pContent,#profile.profileActivity #pContent {padding:12px}
+  #profile .profileMainCanvas {grid-template-columns:minmax(0,1fr);gap:12px}
+  #profile .profileBio,#profile .profileMainPin,#profile .profileMainPosts .ucCard,#profile.profileActivity .ucCard {padding:13px}
+  #profile .profileMainPin .ucCard {padding:0}
+  #profile .profileEditorTabs button {font-size:12px}
+}
+@media(pointer:coarse) {
+  #profile header #pBack,#profile header #ucMembers {min-height:44px}
+}
+
+/* Feed metadata sits on one line; the pinned post is a distinct card, not a card inside a card. */
+#profile .profileMainPosts .profilePostHead {margin-bottom:1px}
+#profile .profilePostByline > .ucNameInline {flex:1;min-width:0;max-width:100%;overflow-wrap:anywhere}
+#profile .profilePostByline .ucCheck {width:13px!important;height:13px!important;flex-basis:13px!important}
+#profile .profilePostByline > small {flex:none;max-width:45%;margin-left:auto;text-align:right;font-size:11px;line-height:1.35}
+#profile .profileMainPin {border-left:2px solid color-mix(in srgb,var(--profile-accent) 35%,transparent)}
+#profile .profileMainPin .ucCard {gap:9px}

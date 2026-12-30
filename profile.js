@@ -310,8 +310,8 @@
    const draft={...prefs,...initialAppearance,founder:questStore.founder},originalAppearance={region:draft.region||'',avatar:draft.avatar||'',banner:draft.banner||'',background:draft.background||'',frame:draft.frame||'None'};
    const nextPresentation=presentation(draft),initialPresentation=JSON.stringify(nextPresentation);
    let titleId=m?.title?.id||null,selectedTitle=titleId;const pinChanges=new Map();
-   const layout=add('div','','profileEditorLayout',panel),preview=add('div','','profileEditorPreview',layout),previewCover=add('div','','profilePreviewBanner',preview),previewIdentity=add('div','','profilePreviewIdentity',preview),previewMeta=add('div','','profilePreviewMeta',previewIdentity);
-   const previewName=add('span','','profilePreviewName',previewMeta),previewRegion=add('small','','',previewMeta),previewTitle=add('span','','profilePreviewTitle',previewMeta);
+   const layout=add('div','','profileEditorLayout',panel),preview=add('div','','profileEditorPreview',layout),previewHero=add('div','','profilePreviewHero',preview),previewCover=add('div','','profilePreviewBanner',previewHero),previewIdentity=add('div','','profilePreviewIdentity',previewHero),previewMeta=add('div','','profilePreviewMeta',previewIdentity);
+   const previewName=add('span','','profilePreviewName',previewMeta),previewRegion=add('div','','profilePreviewAbout',preview),previewTitle=add('span','','profilePreviewTitle',previewMeta);
    const config=add('div','','profileEditorConfig',layout),nav=add('div','','profileEditorTabs',config),pages=add('div','','profileEditorPages',config);
    const keys=['Avatar','Banner','Background','Status','Bio','Pinned','Colour'],sections={};let section='Avatar';
    for(const name of keys){const button=add('button',name,'',nav);button.type='button';button.setAttribute('aria-pressed',String(name===section));const page=add('div','','profileEditorPage',pages);page.hidden=name!==section;sections[name]={button,page};button.onclick=()=>openSection(name)}
@@ -325,7 +325,7 @@
      const bg=backgroundURL(draft.background);if(bg!==previewBackgroundSource){previewBackgroundSource=bg;preview.querySelector(':scope > .profilePreviewBackdrop')?.remove();if(bg){const image=picture(preview,'profilePreviewBackdrop',bg);preview.prepend(image)}}
      if(previewBannerSource!==draft.banner){previewBannerSource=draft.banner;previewCover.replaceChildren();if(draft.banner)picture(previewCover,'',draft.banner)}
      imageTransform(previewCover.querySelector('img'),nextPresentation.bannerZoom,nextPresentation.bannerX,nextPresentation.bannerY);
-     previewCover.style.setProperty('--preview-banner-height',Math.max(76,Math.round(nextPresentation.bannerHeight*.44))+'px');
+     previewHero.style.setProperty('--preview-banner-height',Math.max(120,Math.round(nextPresentation.bannerHeight*.65))+'px');
      if(!previewPortrait){previewPortrait=avatar(previewIdentity,settings());previewIdentity.prepend(previewPortrait);previewAvatarSource=draft.avatar;previewFrame=draft.frame}
      if(previewAvatarSource!==draft.avatar){previewAvatarSource=draft.avatar;const mask=previewPortrait.querySelector('.profileFaceMask');mask.replaceChildren();picture(mask,'face',draft.avatar,draft.founder?original:neutral)}
      imageTransform(previewPortrait.querySelector('.face'),nextPresentation.avatarZoom,nextPresentation.avatarX,nextPresentation.avatarY);
@@ -358,12 +358,12 @@
      wrap.hidden=true;
      return input
    }
-   function sliderValue(key){const v=nextPresentation[key],mobile=matchMedia('(max-width:759px)').matches;return key==='avatarSize'&&mobile?Math.round(v*.7727)+' px (desktop '+v+')':key==='bannerHeight'&&mobile?Math.round(v*.55)+' px (desktop '+v+')':v+(/Size|Height/.test(key)?' px':'%')}
+   function sliderValue(key){const v=nextPresentation[key],mobile=matchMedia('(max-width:759px)').matches;return key==='avatarSize'&&mobile?Math.round(v*.7727)+' px (desktop '+v+')':key==='bannerHeight'&&mobile?Math.round(v*.78)+' px target (desktop '+v+')':v+(/Size|Height/.test(key)?' px':'%')}
    function slider(parent,label,key,min,max,step){const row=add('label','','profileSlider',parent),name=add('span',label,'',row),out=add('output',sliderValue(key),'',row),input=add('input','','',row);input.type='range';input.min=min;input.max=max;input.step=step;input.value=nextPresentation[key];input.setAttribute('aria-label',label);input.oninput=()=>{nextPresentation[key]=+input.value;out.textContent=sliderValue(key);updatePreview()};return input}
    urlEditor(photo,'avatar','Avatar image URL',avatarActions);
    button(avatarActions,'Decoration ›',()=>{photo.hidden=true;decorationPage.hidden=false;options();});
    for(const args of [['Avatar size','avatarSize',72,160,2],['Image zoom','avatarZoom',100,220,5],['Horizontal position','avatarX',0,100,1],['Vertical position','avatarY',0,100,1]])slider(photo,...args);
-   add('small','Size and crop are device-only until public appearance storage supports them.','profileDeviceNotice',photo);
+   add('small','Height is a target and can expand to fit your identity. Size and crop stay on this device.','profileDeviceNotice',photo);
    button(decorationPage,'‹ Back to avatar',()=>{decorationPage.hidden=true;photo.hidden=false},'profileTextAction');
    const current=add('p','','profileCurrentDecoration',decorationPage),search=inputField(decorationPage,'Search decorations','','80','search'),group=add('select','','',decorationPage);
    group.setAttribute('aria-label','Decoration category');group.add(new Option('All existing collections','all'));for(const [g,items] of Object.entries(collections))group.add(new Option(g+' · '+Object.keys(items).length,g));
@@ -383,7 +383,7 @@
    add('small','Existing decorations load from their established sources. Unavailable artwork cannot be newly selected; your saved selection is retained.','profileDeviceNotice',decorationPage);
    const bannerActions=add('div','','profileEditorActions',bannerPage);urlEditor(bannerPage,'banner','Header banner URL',bannerActions);
    for(const args of [['Banner height','bannerHeight',180,360,5],['Image zoom','bannerZoom',100,200,5],['Horizontal position','bannerX',0,100,1],['Vertical position','bannerY',0,100,1]])slider(bannerPage,...args);
-   add('small','Size and crop are device-only until public appearance storage supports them.','profileDeviceNotice',bannerPage);
+   add('small','Height is a target and can expand to fit your identity. Size and crop stay on this device.','profileDeviceNotice',bannerPage);
    const backgroundPage=sections.Background.page,backgroundActions=add('div','','profileEditorActions',backgroundPage);urlEditor(backgroundPage,'background','Profile background URL',backgroundActions);
    add('small','Independent of your header banner. Reset restores the Completionist background. This image is public when signed in.','profileDeviceNotice',backgroundPage);
    const statusMain=add('div','','',statusPage),countryPage=add('div','','',statusPage),titlePage=add('div','','',statusPage);countryPage.hidden=titlePage.hidden=true;
@@ -657,12 +657,12 @@
      if(!postList.length)return;
      // Uses the same account-backed post renderer and exact stored source.
      UC.publicPosts(parent,{...m,posts:postList});for(const card of parent.querySelectorAll('.ucCard')){if(card.querySelector(':scope > .profilePostByline'))continue;
-       const byline=document.createElement('div');byline.className='profilePostByline';avatar(byline,{avatar:viewedPrefs().avatar,founder:!!m?.founder});const who=add('span',m?.name||'Member','',byline);card.prepend(byline);
+       const byline=document.createElement('div');byline.className='profilePostByline';avatar(byline,{avatar:viewedPrefs().avatar,founder:!!m?.founder});const who=add('span',m?.name||'Member','',byline);(UC.identity||UC.name)(who,m);const date=card.querySelector(':scope > small');if(date)byline.append(date);card.prepend(byline);
      }
    }
-   if(pinned.length){const pin=add('div','','profileMainPin',posts);add('h3','Pinned','',pin);display(pinned.slice(0,1),pin)}
-   const head=add('div','','profilePostHead',posts);add('h3','Recent activity','',head);const all=add('button','View all →','profileTextAction',head);all.onclick=()=>{tab=2;render();scroll.scrollTop=0};
-   display(recent,posts);if(!recent.length)add('small','No recent posts.','',posts);if(!details.hidden)bio.append(details)
+   const head=add('div','','profilePostHead',posts);add('h3','Activity','',head);const all=add('button','View all →','profileTextAction',head);all.onclick=()=>{tab=2;render();scroll.scrollTop=0};
+   if(pinned.length){const pin=add('div','','profileMainPin',posts);display(pinned.slice(0,1),pin)}
+   display(recent,posts);if(!rows.length)add('small','No activity yet.','',posts);if(!details.hidden)bio.append(details)
  }
  window.showMemberProfile=m=>{visitor=m.id===UC.uid?null:m;tab=0;completionTab=0;statGroup=0;openProfile();render();scroll.scrollTop=0};
  function render(){
