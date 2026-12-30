@@ -245,7 +245,19 @@
     render();
     window.updateProfile?.();
   }
-  window.refreshQuests=()=>{view=day;phaseView='auto';window.dashboardSetView?.('today');window.dashboardCloseMenu?.();document.getElementById('dWorkspace').scrollTop=0;refresh()};
+  window.refreshQuests=(context)=>{
+    const workspace=document.getElementById('dWorkspace');
+    const resume=context?.key===key&&context?.day===today();
+    if(!resume){view=day;phaseView='auto';window.dashboardSetView?.('today');workspace.scrollTop=0}
+    window.dashboardCloseMenu?.();refresh();
+    if(resume&&Number.isFinite(context.scrollTop))workspace.scrollTop=context.scrollTop;
+    if(!resume||!context.focus)return null;
+    const focus=context.focus;
+    if(focus.id){const target=document.getElementById(focus.id);return root.contains(target)?target:null}
+    if(focus.taskKey)return [...get('List').querySelectorAll('.dash-task-wrap')].find(w=>w.querySelector('[data-task-key]')?.dataset.taskKey===focus.taskKey)?.querySelector('.dash-task-link')||null;
+    if(focus.route)return [...root.querySelectorAll('[data-route]')].find(b=>b.dataset.route===focus.route)||null;
+    return null;
+  };
   root.addEventListener('click',e=>{if(e.target.closest('button'))playClick()});
   function edit(){
     get('Heading').textContent=daily?'Manage streaks':'Manage routines';

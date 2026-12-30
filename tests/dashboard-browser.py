@@ -52,13 +52,13 @@ with tempfile.TemporaryDirectory() as mount:
             page.locator('#qDaytimeStart').fill('10:00');page.get_by_role('button',name='Save times',exact=True).click();assert page.locator('[data-phase=morning]').get_attribute('aria-pressed')=='true'
             page.locator('[data-phase=all]').click();page.get_by_role('button',name='Open Learning Hall for Study',exact=True).click();page.locator('#study[aria-hidden="false"]').wait_for();assert page.locator('#sTopicHeader').is_visible();page.locator('#sBack').click();page.locator('#quests[aria-hidden="false"]').wait_for()
             page.locator('#qCalendar').fill(yesterday);assert page.locator('[data-phase=all]').get_attribute('aria-pressed')=='true';assert page.locator('#qList .task').first.is_disabled();assert page.locator('#qList .task').first.get_attribute('aria-checked')=='true';page.locator('#qToday').click();assert page.locator('[data-phase=morning]').get_attribute('aria-pressed')=='true'
-            if w<1000:page.locator('[data-dashboard-section=plan]').click()
+            page.locator('[data-dashboard-section=plan]').click()
             page.locator('#dTodoInput').fill('New planning task');page.locator('#dTodoForm button').click();assert page.get_by_text('New planning task',exact=True).is_visible()
             stored=page.evaluate('key=>JSON.parse(localStorage.getItem(key))',key);assert 'study' in stored['history'][now];assert 'wake up and hygiene' in stored['history'][yesterday];assert stored['plans'][yesterday]==fixture['plans'][yesterday]
             # Local account-key switch rehearses state isolation without auth or remote saves.
             page.evaluate("()=>{questStore.select('uc-quests-v1:member-fixture');questStore.setReady()}");assert page.locator('#qList .task').count()==0;assert not page.get_by_text('New planning task',exact=True).is_visible();assert page.locator('[data-phase=daytime]').get_attribute('aria-pressed')=='true'
             page.evaluate('k=>questStore.select(k)',key);assert page.locator('[data-phase=morning]').get_attribute('aria-pressed')=='true';assert page.get_by_text('New planning task',exact=True).is_visible()
-            if w<1000:page.locator('[data-dashboard-section=today]').click()
+            page.locator('[data-dashboard-section=today]').click()
             # Auto phase moves during the day; history survives midnight, including offline.
             page.clock.set_system_time(datetime.datetime(2026,12,29,10,1,tzinfo=datetime.timezone.utc));page.clock.fast_forward(11000);assert page.locator('[data-phase=daytime]').get_attribute('aria-pressed')=='true'
             page.clock.set_system_time(datetime.datetime(2026,12,30,0,1,tzinfo=datetime.timezone.utc));page.clock.fast_forward(11000);assert page.locator('[data-phase=night]').get_attribute('aria-pressed')=='true';assert page.locator('#qCalendar').input_value()=='2026-12-30'

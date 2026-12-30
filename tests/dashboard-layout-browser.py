@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory() as mount:
             page.locator('#qList .task[data-task-key=study]').click();assert page.locator('#dNextTitle').inner_text()=='Running';page.locator('#dNextAction').click();assert page.locator('#qList .task[data-task-key=running]').evaluate('e=>document.activeElement===e')
             # Schedule completion changes the checklist, never historical streak.
             assert page.locator('#dStreak').inner_text()=='1 day'
-            if mobile:page.locator('[data-dashboard-section=plan]').tap()
+            (page.locator('[data-dashboard-section=plan]').tap() if mobile else page.locator('[data-dashboard-section=plan]').click())
             screenshot(page,'plan-'+name)
             assert page.locator('#dPriorityCount').inner_text()=='3 / 3'
             for label in ('Read history','Practise cardistry','Review the seven-domain catalogue'):
@@ -76,9 +76,9 @@ with tempfile.TemporaryDirectory() as mount:
             assert next(t for t in stored['todos'] if t['id']=='p4')['done']
             page.locator('#dCalendar [data-date="2026-12-28"]').click()
             assert page.locator('#qList .task').first.is_disabled() and not page.locator('#dNextPanel').is_visible()
-            if mobile:assert page.locator('[data-dashboard-section=today]').get_attribute('aria-pressed')=='true'
+            assert page.locator('[data-dashboard-section=today]').get_attribute('aria-pressed')=='true'
             page.locator('#qToday').click();assert page.locator('#dNextTitle').inner_text()=='Running'
-            if mobile:page.locator('[data-dashboard-section=activity]').tap();assert not page.locator('#dTodoForm').is_visible()
+            (page.locator('[data-dashboard-section=activity]').tap() if mobile else page.locator('[data-dashboard-section=activity]').click());assert not page.locator('#dTodoForm').is_visible()
             page.locator('#dHeat [data-date="2026-12-28"]').scroll_into_view_if_needed()
             cell=page.locator('#dHeat [data-date="2026-12-28"]')
             (cell.tap() if mobile else cell.click())

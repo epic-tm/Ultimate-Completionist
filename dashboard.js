@@ -16,7 +16,17 @@
  $('dMobileBack').onclick=()=>{closeMenu();window.returnToMenu()};
  $('dMenuOpen').onclick=()=>{const open=shell.classList.toggle('dash-menu-open');$('dMenuOpen').setAttribute('aria-expanded',String(open))};
  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&shell.classList.contains('dash-menu-open')){closeMenu();$('dMenuOpen').focus();e.stopImmediatePropagation()}},true);
- $('dDirectoryPanel').addEventListener('click',e=>{if(e.target.closest('button'))closeMenu()});
+ let restoreSettingsMenu=false;
+ $('dDirectoryPanel').addEventListener('click',e=>{
+  const button=e.target.closest('button');if(!button)return;
+  // Settings opens a modal before the menu closes. Restore its visible mobile disclosure on close.
+  if(button.id==='qSync')restoreSettingsMenu=!root.inert&&$('dMenuOpen').getClientRects().length>0;
+  closeMenu();
+ });
+ $('cloud').addEventListener('close',()=>{
+  if(restoreSettingsMenu&&!root.inert&&$('dMenuOpen').getClientRects().length)$('dMenuOpen').focus({preventScroll:true});
+  restoreSettingsMenu=false;
+ });
  function renderNext(){
   if(!meta)return;
   const task=meta.nextTask,live=meta.day===meta.view;
@@ -41,6 +51,7 @@
   player:'M5 1h6v6H5zM4 9h8v2h2v4H2v-4h2z',
   game:'M3 4h10v2h2v7h-3v-2H4v2H1V6h2zM4 6v2H2v1h2v2h1V9h2V8H5V6zM10 7v2h2V7zM13 9v2h1V9z',
   back:'M7 2v3H4v2H2v2h2v2h3v3l-7-6zM6 7h10v2H6z',
+  gear:'M6 0h4v2h2V1h2v1h1v2h-1v2h2v4h-2v2h1v2h-1v1h-2v-1h-2v2H6v-2H4v1H2v-1H1v-2h1v-2H0V6h2V4H1V2h1V1h2v1h2zM6 6h4v4H6z',
   flame:'M7 0h2v2h2v3h1v2h1V5h1v4h1v3h-2v2h-2v1H5v-1H3v-2H2V7h2V5h1v3h1V4h1zM7 9v2H6v3h4v-3H9V9z',
   edit:'M10 1h3v2h2v3h-2v2h-2v2H9v2H7v2H2v-5h2V7h2V5h2V3h2zM4 11v1h2v-2H4z'
  };

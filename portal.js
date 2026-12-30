@@ -6,7 +6,7 @@
   const quests=document.getElementById("quests"), questLink=menu.querySelector('a[href="#dashboard"]');
   const study=document.getElementById('study'),studyLink=menu.querySelector('a[href="#study"]');
   const profile=document.getElementById("profile"),profileLink=menu.querySelector('a[href="#profile"]');
-  let ready=false, shown='menu', desired='menu', running=false, domain=null;
+  let ready=false, shown='menu', desired='menu', running=false, domain=null, dashboardReturn=null;
   const restricted=next=>next==='book';
   const access=()=>window.ucAchievementRelease.achievements(window.UC);
   // Old embedded catalogue documents still call this compatibility name.
@@ -56,6 +56,15 @@
       }
       if(restricted(next)&&!access()){desired='menu';return}
       const outgoing=scene(shown),incoming=scene(next),ms=reduced.matches?0:320;
+      // In-app child scenes should return to the exact Dashboard activity,
+      // not restart it. Session/active-day guard lives in refreshQuests.
+      let returnFocus=null;
+      if(shown==='quests'&&next!=='quests'){
+        const active=document.activeElement,wrap=active?.closest?.('.dash-task-wrap'),task=wrap?.querySelector('[data-task-key]');
+        const focus=quests.contains(active)?(active.id?{id:active.id}:active.matches('.dash-task-link')&&task?{taskKey:task.dataset.taskKey}:active.dataset.route?{route:active.dataset.route}:null):null;
+        dashboardReturn=next==='menu'?null:{child:next,key:window.questStore?.key,day:window.questStore?.today(),scrollTop:document.getElementById('dWorkspace').scrollTop,focus};
+      }
+      if(next==='menu')dashboardReturn=null;
       gateway.active(true);gateway.travel(!reduced.matches);
       outgoing.inert=true;outgoing.setAttribute('aria-hidden','true');
       await fade(outgoing,1,0,ms);
@@ -66,7 +75,7 @@
       else if(next==='study')refreshStudy();
       else if(next==='menu')refreshSplash();
       else if(next==='library'||next==='minigames'){}
-      else if(next==="quests")refreshQuests();
+      else if(next==="quests"){const context=dashboardReturn;dashboardReturn=null;returnFocus=refreshQuests(context)}
       else try{if(domain){chart.contentWindow.select(domain);domain=null}chart.contentWindow.refreshProgress()}catch{}
       visible(incoming,true);incoming.inert=true;
       gateway.travel(false);
@@ -77,7 +86,16 @@
       else if(next==='library'||next==='minigames')document.getElementById(next==='library'?'libraryBack':'gamesBack').focus({preventScroll:true});
       else if(next==="study")document.getElementById("sBack").focus({preventScroll:true});
       else if(next==="book")document.getElementById("bookBack").focus({preventScroll:true});
-      else if(next==="quests"){gateway.active(false);const mobileBack=document.getElementById("dMobileBack");(mobileBack?.offsetParent?mobileBack:document.getElementById("qBack")).focus({preventScroll:true})}
+      else if(next==="quests"){
+        gateway.active(false);
+        const mobileBack=document.getElementById("dMobileBack"),menuOpen=document.getElementById("dMenuOpen");
+        const fallback=mobileBack?.offsetParent?mobileBack:document.getElementById("qBack");
+        // A returned mobile sidebar trigger is hidden because refresh closes the menu.
+        // Restore its visible disclosure button, not Back to the main menu.
+        const target=returnFocus?.getClientRects().length&&!returnFocus.disabled?returnFocus:
+          returnFocus?.closest('.dash-sidebar')&&menuOpen?.getClientRects().length&&!menuOpen.disabled?menuOpen:fallback;
+        target.focus({preventScroll:true});
+      }
       else if(next==="profile")document.getElementById("pBack").focus({preventScroll:true});
       else (outgoing===study?studyLink:outgoing===profile?profileLink:outgoing===quests?questLink:link)?.focus({preventScroll:true});
     }finally{
@@ -98,7 +116,9 @@
   window.openProfile=()=>navigate("profile");
   window.openQuests=()=>navigate("quests");
   window.openChart=id=>{if(chart.contentWindow?.location?.pathname?.endsWith('/achievements.html')){ready=false;chart.src=chart.dataset.src;}if(typeof id==='string'){domain=id;if(ready&&shown==='chart'){chart.contentWindow.select(id);domain=null}}navigate('chart')};
-  window.returnToMenu=()=>navigate(history.state?.fromDashboard&&shown!=='quests'?'quests':'menu');
+  // Profile Back can normalize history.state; retain the direct child origin
+  // separately without changing unrelated nested or fresh menu navigation.
+  window.returnToMenu=()=>navigate((history.state?.fromDashboard||dashboardReturn?.child===shown)&&shown!=='quests'?'quests':'menu');
   addEventListener('popstate',()=>change(route()));
   addEventListener('hashchange',()=>change(route()));
   updateAccess();
