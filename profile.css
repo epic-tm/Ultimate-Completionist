@@ -445,8 +445,8 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
 #profile #pTabs button[aria-pressed=true]{color:var(--profile-accent);background:transparent;box-shadow:none}
 #profile #pTabs button::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:3px;background:var(--profile-accent);transition:all .3s ease;pointer-events:none}
 #profile #pTabs button[aria-pressed=true]::after,#profile #pTabs button:hover::after{left:0;width:100%;height:3px;bottom:0}
-#profile.profileMain .profileSummary>.pGrid,#profile.profileMain .profileSummary>.xp,#profile.profileActivity .profileSummary>.pGrid,#profile.profileActivity .profileSummary>.xp{display:none!important}
-#profile.profileCompletionist .profileSummary>.pGrid{grid-column:1;grid-row:2;background:#080808;border:1px solid #252525;margin:0}
+#profile.profileMain .profileSummary>.xp,#profile.profileActivity .profileSummary>.xp{display:none!important}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) .profileSummary>.pGrid{grid-column:1;grid-row:2;background:#080808;border:1px solid #252525;margin:0}
 #profile.profileCompletionist .profileSummary>.xp{grid-column:1;grid-row:3;background:#080808;border:1px solid #252525}
 #profile.profileCompletionist .profileSummary>.xp strong{color:var(--profile-accent);text-shadow:none}
 #profile.profileCompletionist .profileSummary>.xp .track div{background:var(--profile-accent);box-shadow:none}
@@ -572,12 +572,23 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
  .profilePreviewIdentity{padding-top:38px;min-height:100px}
  #profile .profilePostHead h3{font-size:16px}
 }
-#profile .profileEditorPage .profileBioToolbar{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;background:#0b0b0b;border:1px solid #303030;border-radius:4px;padding:3px}
-#profile .profileEditorPage .profileBioToolbar button{background:transparent;border:1px solid transparent;box-shadow:none;padding:5px;min-width:0;min-height:44px;display:grid;place-items:center;color:#aab8ca;width:auto}
-#profile .profileEditorPage .profileBioToolbar button svg{width:24px;height:24px;max-height:none;margin:0;filter:none}
-#profile .profileEditorPage .profileBioToolbar button:disabled{opacity:.42}
-#profile .profileEditorPage .profileBioToolbar button:focus-visible,#profile .profileEditorPage .profileBioToolbar button:hover{border-color:#626262;outline:1px solid white;outline-offset:-1px}
-@media(max-width:350px){#profile .profileEditorPage .profileBioToolbar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Identical compact icon tools in the bio editor and Activity composer. */
+:is(#profile,#social) .ucEditor .ucRichToolbar,#profile .profileEditorPage .ucEditor .ucRichToolbar{display:grid;grid-template-columns:repeat(8,40px);width:max-content;max-width:100%;gap:0;align-items:center;justify-content:flex-start;background:#0b0b0b;border:1px solid #303030;border-radius:4px;padding:2px;box-sizing:border-box;min-width:0}
+:is(#profile,#social) .ucEditor .ucRichToolbar .ucRichTool,#profile .profileEditorPage .ucEditor .ucRichToolbar .ucRichTool{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;min-width:40px;min-height:40px;padding:4px;margin:0;background:transparent;border:1px solid transparent;box-shadow:none;text-shadow:none;color:#b9c3cf;box-sizing:border-box}
+:is(#profile,#social) .ucEditor .ucRichToolbar .ucRichTool svg,#profile .profileEditorPage .ucEditor .ucRichToolbar .ucRichTool svg{width:18px;height:18px;max-height:none;margin:0;filter:none;pointer-events:none}
+:is(#profile,#social) .ucRichToolbar .ucRichTool[hidden]{display:none!important}
+:is(#profile,#social) .ucRichToolbar .ucRichTool:is(:focus-visible,:hover),#profile .profileEditorPage .ucRichToolbar .ucRichTool:is(:focus-visible,:hover){border-color:#626262;outline:1px solid #ddd;outline-offset:-1px;background:#1a1b1e}
+:is(#profile,#social) .ucRichEditor .ucEmojiPicker>summary{display:none}
+:is(#profile,#social) .ucRichEditor .ucEmojiPicker:not([open]){display:none}
+:is(#profile,#social) .ucRichPreview[hidden]{display:none}
+@media(max-width:350px){:is(#profile,#social) .ucEditor .ucRichToolbar,#profile .profileEditorPage .ucEditor .ucRichToolbar{grid-template-columns:repeat(6,40px)}}
+#profile .ucRichEditor .ucPublish{justify-self:end;width:auto;min-width:112px;min-height:40px;padding:6px 12px}
+:is(#profile,#social) .ucPostActions{justify-content:flex-end;gap:4px}
+:is(#profile,#social) .ucPostActions .ucPostAction{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;min-width:40px;min-height:40px;padding:4px;background:transparent;border:1px solid transparent;box-shadow:none;text-shadow:none;color:#b9c3cf;box-sizing:border-box}
+:is(#profile,#social) .ucPostActions .ucPostAction svg{width:18px;height:18px;max-height:none;margin:0;filter:none;pointer-events:none}
+:is(#profile,#social) .ucPostActions .ucPostAction:is(:hover,:focus-visible){border-color:#626262;outline:1px solid #ddd;outline-offset:-1px;background:#1a1b1e}
+#profile #identity #titleBadge:not(.ucAwardTitle)>img.ucItemSprite{width:20px!important;height:20px!important;object-fit:contain;flex:0 0 20px;margin:0!important;box-shadow:none!important;border:0!important;background:none!important}
+
 #profile .profileEditorPanel .profileEditorClose{position:absolute;top:3px;right:9px;min-height:44px;width:44px;padding:0;background:transparent;border:0;box-shadow:none;font-size:23px;color:#aaa;text-shadow:none}
 /* social.css also contains the old five-tab layout; the newer primary tabs
    explicitly own these scoped selectors regardless of stylesheet order. */
@@ -586,3 +597,27 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
 #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity{grid-template-columns:minmax(0,1fr)}
 #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity .sky{min-height:0}
 @media(max-width:759px){#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs button{font-size:14px}}
+/* Profile biography: one safe AniList-compatible renderer for preview and display. */
+:is(#profile,#social) .profileBioMode{display:grid;grid-template-columns:1fr minmax(0,1.3fr);gap:8px;align-items:center;margin:0 0 12px;color:#ddd;font-size:14px}
+:is(#profile,#social) .profileBioMode select{width:100%;min-width:0;background:#111;border:1px solid #555;color:#fff;padding:6px;min-height:44px;font:inherit}
+:is(#profile,#social) .profileBioMode small{grid-column:1/-1;margin:0;line-height:1.45}
+:is(#profile,#social) .ucAFM{white-space:normal;overflow-wrap:anywhere;line-height:1.55;min-width:0;max-width:100%;letter-spacing:.045em;font-size:16px}
+:is(#profile,#social) .ucAFM p,:is(#profile,#social) .ucAFM .ucAFMAlign{margin:0 0 .65em;line-height:inherit;min-width:0}
+:is(#profile,#social) .ucAFM p:last-child,:is(#profile,#social) .ucAFM .ucAFMAlign:last-child{margin-bottom:0}
+:is(#profile,#social) .ucAFM :is(h1,h2,h3,h4,h5){padding:0;border:0;margin:.8em 0 .35em;font-weight:400;line-height:1.3;text-shadow:none;letter-spacing:inherit}
+:is(#profile,#social) .ucAFM h1{font-size:1.65em}:is(#profile,#social) .ucAFM h2{font-size:1.4em}:is(#profile,#social) .ucAFM h3{font-size:1.2em}:is(#profile,#social) .ucAFM h4{font-size:1.05em}:is(#profile,#social) .ucAFM h5{font-size:.9em}
+:is(#profile,#social) .ucAFM :is(ul,ol){padding-inline-start:1.4em;margin:.4em 0 .65em}
+:is(#profile,#social) .ucAFM li>p{margin:0}:is(#profile,#social) .ucAFM li>:is(ul,ol){margin:.2em 0}
+:is(#profile,#social) .ucAFM blockquote{margin:.5em 0;padding:4px 10px;border-left:3px solid #666;font-style:italic;color:#ccc}
+:is(#profile,#social) .ucText.ucAFM img.ucAFMImage{display:inline-block;max-width:calc(100% - 4px);max-height:none;height:auto;vertical-align:baseline;object-fit:contain;margin:2px;box-shadow:none}
+:is(#profile,#social) .ucAFM a{color:var(--profile-accent,#fff);text-underline-offset:2px}
+:is(#profile,#social) .ucAFM .ucAFMColorText{color:var(--profile-accent,#fff)}
+:is(#profile,#social) .ucAFM :is(pre,code){font-family:ui-monospace,monospace;font-size:.88em;letter-spacing:0;background:#191919;color:#e9e9e9;border-radius:3px}
+:is(#profile,#social) .ucAFM code{padding:1px 3px}:is(#profile,#social) .ucAFM pre{overflow:auto;max-width:100%;padding:10px;white-space:pre;margin:.5em 0}
+:is(#profile,#social) .ucAFM pre code{padding:0;white-space:inherit;font-size:inherit}
+:is(#profile,#social) .ucAFM hr{border:0;border-top:1px solid #474747;margin:1em 0}
+:is(#profile,#social) .ucAFM .ucAFMSpoiler,:is(#profile,#social) .ucAFM .ucAFMVideo{max-width:100%;margin:.5em 0;min-width:0}
+:is(#profile,#social) .ucAFM .ucAFMSpoiler summary,:is(#profile,#social) .ucAFM .ucAFMMediaLoad{cursor:pointer;min-height:44px;padding:8px 10px;border:1px solid #555;background:#181818;color:#ddd;font:inherit;line-height:1.4}
+:is(#profile,#social) .ucAFM .ucAFMSpoilerBody{padding:8px 10px;border:1px solid #333;border-top:0}
+:is(#profile,#social) .ucAFM .ucAFMVideo :is(iframe,video){display:block;width:100%;max-width:100%;aspect-ratio:16/9;border:0;background:#000}
+:is(#profile,#social) .ucAFM .ucAFMVideo video{height:auto;max-height:420px;object-fit:contain}

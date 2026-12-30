@@ -57,15 +57,31 @@
    emojiText(node,str.slice(pos)||(!str?'\u00a0':''))
   }
  }
- function editor(p,name,value,limit){
-  const box=make(p,'div','','ucEditor'),label=make(box,'label',name),bar=row(box),area=make(box,'textarea'),preview=make(box,'div');
-  area.value=value;area.maxLength=limit;area.rows=4;area.setAttribute('aria-label',name);
-  for(const [text,start,end] of [['B','**','**'],['I','*','*'],['U','__','__'],['Spoiler','||','||'],['Link','[','](https://)'],['Image','![','](https://)'],['H','# ',''],['Centre',':: ','']]){
-   button(bar,text,()=>{let a=area.selectionStart,b=area.selectionEnd;area.setRangeText(start+area.value.slice(a,b)+end,a,b,'end');area.focus();area.dispatchEvent(new Event('input'))})
-  }
-  area.oninput=()=>{preview.replaceChildren();if(area.value)formatted(preview,area.value);label.textContent=name+' · '+area.value.length+'/'+limit};
-  picker(box,area);area.oninput();return area
+ const richIcons={"bold":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><text x=\"12\" y=\"19\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"24\" font-weight=\"bold\" fill=\"currentColor\">B</text></svg>","italic":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><text x=\"12\" y=\"19\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"24\" font-weight=\"bold\" font-style=\"italic\" fill=\"currentColor\">I</text></svg>","underline":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><text x=\"12\" y=\"16\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"20\" font-weight=\"bold\" fill=\"currentColor\">U</text><path d=\"M5 21h14\"/></svg>","strike":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><text x=\"12\" y=\"19\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"24\" font-weight=\"bold\" fill=\"currentColor\">S</text><path d=\"M2 12h20\"/></svg>","spoiler":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3l18 18M3 12c2-3 5-6 9-6 4 0 7 3 9 6-1 2-3 4-5 5M8 17c-2-1-4-3-5-5m6-4 6 6m-5-4a3 3 0 0 0 4 4\"/></svg>","heading":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><text x=\"12\" y=\"19\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-size=\"24\" font-weight=\"bold\" fill=\"currentColor\">H</text></svg>","link":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 15l4-6m-5-1 3-3a5 5 0 0 1 7 7l-3 3m-8-6-3 3a5 5 0 0 0 7 7l3-3\"/></svg>","image":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><circle cx=\"8\" cy=\"9\" r=\"1.5\" fill=\"currentColor\"/><path d=\"m3 17 5-4 3 3 5-6 5 5\"/></svg>","youtube":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"m10 9 6 3-6 3Z\" fill=\"#22232e\" stroke=\"none\"/></svg>","video":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\" fill=\"currentColor\" stroke=\"none\"/><path d=\"m16 10 5-4v12l-5-4z\" fill=\"currentColor\" stroke=\"none\"/></svg>","ordered":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5h12M9 12h12M9 19h12\"/><text x=\"4\" y=\"7\" text-anchor=\"middle\" font-size=\"7\" font-family=\"sans-serif\" stroke=\"none\" fill=\"currentColor\">1</text><text x=\"4\" y=\"14\" text-anchor=\"middle\" font-size=\"7\" font-family=\"sans-serif\" stroke=\"none\" fill=\"currentColor\">2</text><text x=\"4\" y=\"21\" text-anchor=\"middle\" font-size=\"7\" font-family=\"sans-serif\" stroke=\"none\" fill=\"currentColor\">3</text></svg>","bullet":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 5h12M9 12h12M9 19h12\"/><circle cx=\"4\" cy=\"5\" r=\"1.4\" fill=\"currentColor\"/><circle cx=\"4\" cy=\"12\" r=\"1.4\" fill=\"currentColor\"/><circle cx=\"4\" cy=\"19\" r=\"1.4\" fill=\"currentColor\"/></svg>","center":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4h10M3 9h18M7 14h10M3 19h18\"/></svg>","quote":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h7v7c0 3-2 6-5 6l-1-3c2 0 3-1 3-3H3zM14 6h7v7c0 3-2 6-5 6l-1-3c2 0 3-1 3-3h-4z\" fill=\"currentColor\" stroke=\"none\"/></svg>","code":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18\"/></svg>","emoji":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M7 14c2 3 8 3 10 0\"/><circle cx=\"9\" cy=\"9\" r=\"1\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"9\" r=\"1\" fill=\"currentColor\"/></svg>"};
+ const richLabels={bold:'Bold',italic:'Italic',underline:'Underline (legacy only)',strike:'Strikethrough',spoiler:'Spoiler',heading:'Heading',link:'Insert link',image:'Insert image',youtube:'Insert YouTube',video:'Insert video',ordered:'Numbered list',bullet:'Bullet list',center:'Center',quote:'Quote',code:'Code',emoji:'Custom emojis'};
+ // One composer and rendering contract for Bio, Activity and legacy profile tools.
+ function richEditor(p,name,stored,limit,options={}){
+  const original=stored||'',decoded=window.ucAFM.decode(original),initialMode=decoded.mode;let mode=initialMode;
+  const box=make(p,'div','','ucEditor ucRichEditor');let modeSelect,modeHint;
+  if(options.modeChooser){const modeLabel=make(box,'label','Formatting ','profileBioMode');modeSelect=make(modeLabel,'select');modeSelect.setAttribute('aria-label','Bio formatting');for(const [v,t] of [['legacy','UC legacy'],['afm','AniList Markdown']])modeSelect.append(new Option(t,v));modeSelect.value=mode;modeHint=make(modeLabel,'small','','profileDeviceNotice')}
+  const label=make(box,'label',name),bar=make(box,'div','','ucRichToolbar'),area=make(box,'textarea'),preview=make(box,'div','','ucRichPreview');bar.setAttribute('role','group');bar.setAttribute('aria-label','Formatting tools');
+  area.value=decoded.source;const initial=area.value;area.rows=4;area.setAttribute('aria-label',name);
+  const buttons=new Map();let emojiPanel;
+  function insert(before,after=''){const a=area.selectionStart,b=area.selectionEnd;area.setRangeText(before+area.value.slice(a,b)+after,a,b,'end');area.focus();area.dispatchEvent(new Event('input'))}
+  function listInsert(numbered){const a=area.selectionStart,b=area.selectionEnd,raw=area.value.slice(a,b)||'text',prefix=a>0&&area.value[a-1]!=='\n'?'\n':'';const lines=raw.split('\n').map((line,i)=>(numbered?(i+1)+'. ':'- ')+line);area.setRangeText(prefix+lines.join('\n'),a,b,'end');area.focus();area.dispatchEvent(new Event('input'))}
+  const actions={bold:()=>insert('**','**'),italic:()=>insert('*','*'),underline:()=>insert('__','__'),strike:()=>insert('~~','~~'),spoiler:()=>mode==='afm'?insert('~!','!~'):insert('||','||'),heading:()=>insert('# '),link:()=>insert('[','](https://)'),image:()=>insert('img220(',')'),youtube:()=>insert('youtube(',')'),video:()=>insert('webm(',')'),ordered:()=>listInsert(true),bullet:()=>listInsert(false),center:()=>insert('~~~','~~~'),quote:()=>insert('> '),code:()=>insert('`','`'),emoji:()=>{if(emojiPanel){emojiPanel.open=!emojiPanel.open;buttons.get('emoji').setAttribute('aria-expanded',String(emojiPanel.open));if(emojiPanel.open)emojiPanel.querySelector('input')?.focus()}}};
+  for(const key of Object.keys(richIcons)){const b=make(bar,'button','','ucRichTool');b.type='button';b.innerHTML=richIcons[key];b.setAttribute('aria-label',richLabels[key]);b.title=richLabels[key];b.onclick=actions[key];b.addEventListener('pointerdown',e=>{if(key!=='emoji'&&e.pointerType==='mouse')e.preventDefault()});buttons.set(key,b)}
+  picker(box,area);emojiPanel=box.querySelector('.ucEmojiPicker');buttons.get('emoji').setAttribute('aria-expanded','false');
+  const refreshPreview=()=>{preview.replaceChildren();if(area.value)window.ucAFM.render(preview,area.value,{mode,emojiText,limit});preview.hidden=!area.value;const max=window.ucAFM.maxSourceLength(mode,limit);area.maxLength=max;label.textContent=name+' · '+Array.from(area.value).length+'/'+max;const underline=buttons.get('underline');underline.disabled=underline.hidden=mode==='afm';if(modeHint)modeHint.textContent=mode==='afm'?'__text__ is bold.':'Legacy underline is preserved; switch to AniList for its bold syntax.'};
+  area.oninput=refreshPreview;if(modeSelect)modeSelect.onchange=()=>{mode=modeSelect.value;refreshPreview()};
+  area.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const key={b:'bold',i:'italic',u:'underline'}[e.key.toLowerCase()];if(key&&!buttons.get(key)?.disabled){e.preventDefault();buttons.get(key).click()}});refreshPreview();
+  const changed=()=>area.value!==initial||mode!==initialMode;
+  return {input:area,preview,changed,value:()=>changed()?window.ucAFM.encode(area.value,mode,limit):original};
  }
+ function editor(p,name,value,limit){return richEditor(p,name,value,limit).input}
+ function profileBioField(p,stored){return richEditor(p,'Public bio',stored,2000)}
+ // Historical posts keep their established renderer, new marked posts share the bio parser.
+ function postText(p,stored){if(typeof stored==='string'&&stored.startsWith(window.ucAFM.marker))window.ucAFM.render(p,stored,{emojiText,limit:4000});else formatted(p,stored||'')}
  function tip(node,text){
   if(!text)return;
   node.tabIndex=0;node.setAttribute('aria-label',text);
@@ -161,13 +177,13 @@
  function edit(p,draft){
   if(!me())return ()=>true;
   const uid=user.id,block=make(p,'div','','socialBody');
-  const dn=field(block,'Public display name',me().name,32),status=field(block,'Status',me().status,80),bio=editor(block,'Public bio',me().bio,2000);
-  const initial={name:dn.value,status:status.value,bio:bio.value};
+  const dn=field(block,'Public display name',me().name,32),status=field(block,'Status',me().status,80),bio=profileBioField(block,me().bio);
+  const initial={name:dn.value,status:status.value};
   picker(block,status);make(block,'small','Your name, status, bio and selected images will be public.');
   return async region=>{
    if(!dn.value.trim()){dn.focus();return false}
    const changes={appearance:{region,avatar:url(draft.avatar),banner:url(draft.banner),frame:draft.frame||'None'}};
-   for(const [key,input] of [['name',dn],['status',status],['bio',bio]])if(input.value!==initial[key])changes[key]=input.value;
+   for(const [key,input] of [['name',dn],['status',status]])if(input.value!==initial[key])changes[key]=input.value;if(bio.changed())changes.bio=bio.value();
    return saveProfile(changes,uid)
   }
  }
@@ -188,23 +204,25 @@
   }finally{pendingPins.delete(key)}
  }
  function itemName(c){return ucFindAchievement(c.domain,c.item)?.name||c.item}
+ const postActionIcons={pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 3 6 6-4 1-3 5-1 4-8-8 4-1 5-3 1-4ZM9 15l-6 6"/></svg>',unpin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 3 6 6-4 1-2 3M5 11l4-1 2-1M9 15l-6 6M3 3l18 18"/></svg>',delete:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 14h10l1-14M10 11v6m4-6v6"/></svg>'};
+ function postAction(p,label,kind,fn){const b=button(p,label,fn);b.innerHTML=postActionIcons[kind];b.className='ucPostAction';b.setAttribute('aria-label',label);b.title=label;return b}
  function posts(p,m){
   if(!m.posts.length)make(p,'p','No posts yet.');
   for(const post of m.posts){
    const card=make(p,'article','','ucCard');
    make(card,'small',(post.pinned?'Pinned · ':'')+new Date(post.created).toLocaleDateString('en-IE',{dateStyle:'medium'}));
-   formatted(card,post.body);
-   const actions=row(card);
+   postText(card,post.body);
+   const actions=row(card);actions.classList.add('ucPostActions');
    const redraw=async()=>{if(m.id===user?.id)await refresh();if(modal.open)await visit(m.id)};
-   if(m.id===user?.id)button(actions,post.pinned?'Unpin':'Pin',async()=>{await api('pin',{id:post.id});await redraw()});
-   if(admin()||m.id===user?.id)button(actions,'Delete',async()=>{if(confirm('Delete this post?')){await api('remove',{id:post.id});await redraw()}})
+   if(m.id===user?.id)postAction(actions,post.pinned?'Unpin':'Pin',post.pinned?'unpin':'pin',async()=>{await api('pin',{id:post.id});await redraw()});
+   if(admin()||m.id===user?.id)postAction(actions,'Delete','delete',async()=>{if(confirm('Delete this post?')){await api('remove',{id:post.id});await redraw()}})
   }
  }
  function mine(p){
   const box=make(p,'div','','socialBody');
   if(!me()){make(box,'p','Sign in from Dashboard → Account to publish.');button(box,'Find members',directory);return}
-  const a=editor(box,'Public post','',4000);
-  button(box,'Publish',async()=>{if(!a.value.trim())return a.focus();await api('post',{value:a.value});await refresh()});
+  const draft=richEditor(box,'Public post','',4000);
+  const publish=button(box,'Publish',async()=>{if(!draft.input.value.trim())return draft.input.focus();await api('post',{value:draft.value()});await refresh()});publish.className='ucPublish';draft.preview.before(publish);
   posts(box,me())
  }
  async function visit(id){
@@ -272,7 +290,7 @@
    if(founder()&&id!==user.id)button(card,'Edit public profile',async()=>{
     const member=await api('profile',{id}),panel=page('Edit '+member.name),a=member.appearance||{};
     button(panel,'‹ Administration',manage);
-    const dn=field(panel,'Display name',member.name,32),status=field(panel,'Status',member.status||'',80),bio=editor(panel,'Public bio',member.bio||'',2000);
+    const dn=field(panel,'Display name',member.name,32),status=field(panel,'Status',member.status||'',80),bio=profileBioField(panel,member.bio);
     picker(panel,status);
     const avatar=field(panel,'Avatar image URL',a.avatar||'',2000,'url'),banner=field(panel,'Banner image URL',a.banner||'',2000,'url');
     const region=field(panel,'Country code (blank = International)',a.region||'',2),frame=field(panel,'Decoration name',a.frame||'None',100);
@@ -281,7 +299,7 @@
     button(panel,'Save member profile',async()=>{
       const value=dn.value.trim(),r=region.value.trim().toUpperCase();
       if(!value||r&&!/^[A-Z]{2}$/.test(r)||avatar.value&&!url(avatar.value)||banner.value&&!url(banner.value))throw Error('Use a name, valid HTTPS image URLs and optional two-letter country code.');
-      await action('editMember',{id,value,status:status.value.trim(),bio:bio.value.trim(),appearance:{...a,avatar:url(avatar.value),banner:url(banner.value),region:r,frame:frame.value.trim()||'None'},target:equipped.value||null});
+      await action('editMember',{id,value,status:status.value.trim(),bio:bio.value(),appearance:{...a,avatar:url(avatar.value),banner:url(banner.value),region:r,frame:frame.value.trim()||'None'},target:equipped.value||null});
     })
    });
    if(m.role!=='Founder'){
@@ -311,7 +329,7 @@
    const {error}=await db.auth.updateUser({password:password.value});if(error)throw error;p.replaceChildren();make(p,'p','Your new password is active.')
   })
  });
- window.UC={publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,saveProfile,profileTextEditor:editor,profileEmojiPicker:picker,profileEmojiText:emojiText,togglePostPin,formatted,mine,name,identity:name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:id=>saveProfile({titleId:id})};
+ window.UC={publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,saveProfile,profileTextEditor:editor,richEditor,postText,profileEmojiPicker:picker,profileEmojiText:emojiText,togglePostPin,formatted,mine,name,identity:name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:id=>saveProfile({titleId:id})};
  addEventListener('load',()=>{const id=location.pathname.match(/\/([0-9]{6})\/?$/)?.[1]||new URLSearchParams(location.search).get('member');if(id&&(/^[0-9]{1,6}$/.test(id)||/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))handle(async()=>{await window.connectUC();await visit(id)})()})
 })();
 

@@ -52,6 +52,10 @@ jobs:
         run: python tests/sprite-pack-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-sprites
       - name: Real profile integration, verified badge and safe picker
         run: python tests/profile-main-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-profile-main
+      - name: AniList Markdown parser compatibility and safe rendering
+        run: python tests/afm-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-afm
+      - name: Shared compact Bio and Activity editor
+        run: python tests/profile-rich-editor-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-rich-editor
       - name: Dashboard regression and accessibility
         run: |
           python tests/dashboard-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-dashboard
@@ -72,4 +76,6 @@ jobs:
             /tmp/uc-accessibility
             /tmp/uc-navigation
             /tmp/uc-profile-main
+            /tmp/uc-afm
+            /tmp/uc-rich-editor
           if-no-files-found: warn
