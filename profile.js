@@ -269,7 +269,7 @@
    };search.oninput=draw;draw();closeButton();
  }
  const summary=add('div','','profileSummary',scroll);
- scroll.insertBefore(summary,body);summary.append(identity);summary.after(tabRoot);const completionNav=add('div','','profileCompletionNav',scroll);tabRoot.after(completionNav);
+ scroll.insertBefore(summary,body);summary.append(identity);summary.append(tabRoot);const completionNav=add('div','','profileCompletionNav',scroll);summary.after(completionNav);
  const completionButtons=['Overview','Hall of Fame','Statistics','History'].map((name,i)=>{const b=add('button',name,'',completionNav);b.type='button';b.onclick=()=>{completionTab=i;render();scroll.scrollTop=0};return b});
  const banner=add('div','','sky',identity);
  const edit=add('button','Edit Profile','profileEditAction',banner);edit.type='button';
@@ -277,20 +277,23 @@
  info.classList.add('profileIdentityMeta');info.replaceChildren();
  const playerName=add('span','Guest','founder-name',info);
  playerName.style.cssText='display:inline-flex;align-items:center;gap:.22em;line-height:1.15';
- const locationLabel=add('small','','',info),playerIdLabel=add('small','','',info),badge=add('button','','',info);playerIdLabel.id='profilePlayerId';playerIdLabel.hidden=true;const details=add('details','','playerIdDetails',info);add('summary','Profile details','',details);details.append(playerIdLabel);
+ const locationLabel=add('small','','profileCountry'),playerIdLabel=add('small','','',info),badge=add('button','','',info);playerIdLabel.id='profilePlayerId';playerIdLabel.hidden=true;const details=add('details','','playerIdDetails',info);add('summary','Profile details','',details);details.append(playerIdLabel);
  badge.id='titleBadge';badge.title='Equip title';badge.onclick=showTitles;
  face.remove();identity.prepend(banner);
  window.dashboardIdentity=()=>({avatar:prefs.avatar||(questStore.founder?original:neutral),fallback:questStore.founder?original:neutral,title:titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist'});
+ function backgroundURL(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&value.length<=2000?u.href:''}catch{return ''}}
+ let backdropSource;
  function refreshHeader(data){
    const settings=viewedPrefs(),m=visitor||UC.self?.profile,p=presentation(settings);
    root.style.setProperty('--profile-accent',readableAccent(p.accent));identity.style.setProperty('--profile-avatar-size',p.avatarSize+'px');identity.style.setProperty('--profile-banner-height',p.bannerHeight+'px');
+   const bg=backgroundURL(settings.background);if(bg!==backdropSource){backdropSource=bg;root.querySelector(':scope > .profileBackdrop')?.remove();if(bg){const image=picture(root,'profileBackdrop',bg);image.setAttribute('aria-hidden','true');root.prepend(image)}}
    banner.querySelector('img')?.remove();
    imageTransform(picture(banner,'',settings.banner),p.bannerZoom,p.bannerX,p.bannerY);
    identity.querySelector('.portrait')?.remove();
    info.before(avatar(identity,{...settings,founder:visitor?m.founder:questStore.founder}));
    const code=visitor?(settings.region||''):country().value;
    const flag=code?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):'🌐';
-   locationLabel.textContent=flag+' '+(visitor?(Array.from(country().options).find(o=>o.value===code)?.text||'International'):(country().selectedOptions[0]?.text||'International'));
+   locationLabel.textContent='Country · '+flag+' '+(visitor?(Array.from(country().options).find(o=>o.value===code)?.text||'International'):(country().selectedOptions[0]?.text||'International'));
    const publicTitle=visitor&&(historicalTitle(settings.title,data,visitor.progress?.entries||{})||(window.ucAchievementRelease.flags.cataloguePublish&&(categories.some(d=>settings.title===d.name+' Master'&&viewedSummary(d.id,data).ratio===1)||settings.title==='The One Who Remained Human'&&ucAllCategories.every(d=>viewedSummary(d.id,data).ratio===1))));
    badge.textContent=visitor?(publicTitle?settings.title:'Ultimate Completionist'):(titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist');
    (UC.identity||UC.name)(playerName,m);const id=UC.playerID(m);details.hidden=!id;playerIdLabel.hidden=!id;playerIdLabel.textContent=id?'Player ID · '+id:'';
@@ -304,21 +307,22 @@
  edit.onclick=()=>{if(visitor){const link=new URL(UC.playerID(visitor),document.baseURI).href;navigator.clipboard.writeText(link).catch(()=>prompt('Profile link',link));return}
    openPanel('Edit Profile');panel.classList.add('profileEditorPanel');const closeEditor=add('button','×','profileEditorClose',panel);closeEditor.type='button';closeEditor.setAttribute('aria-label','Close editor');closeEditor.onclick=()=>panel.close();
    const uid=UC.uid,m=UC.self?.profile,initialAppearance=m?.appearance||prefs;
-   const draft={...prefs,...initialAppearance,founder:questStore.founder},originalAppearance={region:draft.region||'',avatar:draft.avatar||'',banner:draft.banner||'',frame:draft.frame||'None'};
+   const draft={...prefs,...initialAppearance,founder:questStore.founder},originalAppearance={region:draft.region||'',avatar:draft.avatar||'',banner:draft.banner||'',background:draft.background||'',frame:draft.frame||'None'};
    const nextPresentation=presentation(draft),initialPresentation=JSON.stringify(nextPresentation);
    let titleId=m?.title?.id||null,selectedTitle=titleId;const pinChanges=new Map();
    const layout=add('div','','profileEditorLayout',panel),preview=add('div','','profileEditorPreview',layout),previewCover=add('div','','profilePreviewBanner',preview),previewIdentity=add('div','','profilePreviewIdentity',preview),previewMeta=add('div','','profilePreviewMeta',previewIdentity);
    const previewName=add('span','','profilePreviewName',previewMeta),previewRegion=add('small','','',previewMeta),previewTitle=add('span','','profilePreviewTitle',previewMeta);
    const config=add('div','','profileEditorConfig',layout),nav=add('div','','profileEditorTabs',config),pages=add('div','','profileEditorPages',config);
-   const keys=['Avatar','Banner','Status','Bio','Pinned','Colour'],sections={};let section='Avatar';
+   const keys=['Avatar','Banner','Background','Status','Bio','Pinned','Colour'],sections={};let section='Avatar';
    for(const name of keys){const button=add('button',name,'',nav);button.type='button';button.setAttribute('aria-pressed',String(name===section));const page=add('div','','profileEditorPage',pages);page.hidden=name!==section;sections[name]={button,page};button.onclick=()=>openSection(name)}
    function openSection(name){section=name;for(const [k,{button,page}] of Object.entries(sections)){button.setAttribute('aria-pressed',String(k===name));page.hidden=k!==name}if(name==='Pinned')drawPins();preview.hidden=(name==='Bio'||name==='Pinned')&&matchMedia('(max-width:600px)').matches;updatePreview()}
    const avatarPage=sections.Avatar.page,bannerPage=sections.Banner.page,statusPage=sections.Status.page,bioPage=sections.Bio.page,pinPage=sections.Pinned.page,colourPage=sections.Colour.page;
    const photo=add('div','','',avatarPage),decorationPage=add('div','','',avatarPage);decorationPage.hidden=true;
    const avatarActions=add('div','','profileEditorActions',photo);
-   let previewPortrait,previewStatus,previewBannerSource,previewAvatarSource,previewFrame;
+   let previewPortrait,previewStatus,previewBackgroundSource,previewBannerSource,previewAvatarSource,previewFrame;
    const settings=()=>({...draft,profilePresentation:nextPresentation});
    function updatePreview(){
+     const bg=backgroundURL(draft.background);if(bg!==previewBackgroundSource){previewBackgroundSource=bg;preview.querySelector(':scope > .profilePreviewBackdrop')?.remove();if(bg){const image=picture(preview,'profilePreviewBackdrop',bg);preview.prepend(image)}}
      if(previewBannerSource!==draft.banner){previewBannerSource=draft.banner;previewCover.replaceChildren();if(draft.banner)picture(previewCover,'',draft.banner)}
      imageTransform(previewCover.querySelector('img'),nextPresentation.bannerZoom,nextPresentation.bannerX,nextPresentation.bannerY);
      previewCover.style.setProperty('--preview-banner-height',Math.max(76,Math.round(nextPresentation.bannerHeight*.44))+'px');
@@ -328,7 +332,7 @@
      if(previewFrame!==draft.frame){previewFrame=draft.frame;decorate(previewPortrait,draft.frame)}
      previewPortrait.style.width=Math.max(50,Math.round(nextPresentation.avatarSize*.56))+'px';
      previewName.replaceChildren();(UC.identity||UC.name)(previewName,m?{...m,name:displayName?.value||m.name}:null);
-     const code=draft.region||'',found=Array.from(country().options).find(o=>o.value===code);previewRegion.textContent=(code?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):'🌐')+' '+(found?.text||'International');
+     const code=draft.region||'',found=Array.from(country().options).find(o=>o.value===code);previewRegion.textContent='Country · '+(code?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):'🌐')+' '+(found?.text||'International');
      previewTitle.replaceChildren();const t=(UC.self?.titles||[]).find(t=>t.id===selectedTitle);if(t)UC.titleBadge(previewTitle,t);else previewTitle.textContent='Ultimate Completionist';
      previewStatus?.remove();const st=statusInput?.value??m?.status;if(st){UC.statusBubble(previewIdentity,st);previewStatus=previewIdentity.querySelector('.ucAvatarStatus')}
      preview.style.setProperty('--profile-accent',readableAccent(nextPresentation.accent));
@@ -380,6 +384,8 @@
    const bannerActions=add('div','','profileEditorActions',bannerPage);urlEditor(bannerPage,'banner','Header banner URL',bannerActions);
    for(const args of [['Banner height','bannerHeight',180,360,5],['Image zoom','bannerZoom',100,200,5],['Horizontal position','bannerX',0,100,1],['Vertical position','bannerY',0,100,1]])slider(bannerPage,...args);
    add('small','Size and crop are device-only until public appearance storage supports them.','profileDeviceNotice',bannerPage);
+   const backgroundPage=sections.Background.page,backgroundActions=add('div','','profileEditorActions',backgroundPage);urlEditor(backgroundPage,'background','Profile background URL',backgroundActions);
+   add('small','Independent of your header banner. Reset restores the Completionist background. This image is public when signed in.','profileDeviceNotice',backgroundPage);
    const statusMain=add('div','','',statusPage),countryPage=add('div','','',statusPage),titlePage=add('div','','',statusPage);countryPage.hidden=titlePage.hidden=true;
    let displayName=null,statusInput=null,bioInput=null;
    const initialFields={};
@@ -645,7 +651,7 @@
  function mainProfile(){
    const m=visitor||UC.self?.profile;
    const layout=add('div','','profileMainCanvas'),bio=add('aside','','profileBio',layout),posts=add('div','','profileMainPosts',layout);
-   add('h3','About me','',bio);if(m?.bio)window.ucAFM.render(bio,m.bio,{emojiText:UC.profileEmojiText});else add('small',visitor?'No bio yet.':m?'Add a bio in Edit profile.':'Sign in to customize your profile.','',bio);
+   add('h3','About me','',bio);bio.append(locationLabel);if(m?.bio)window.ucAFM.render(bio,m.bio,{emojiText:UC.profileEmojiText});else add('small',visitor?'No bio yet.':m?'Add a bio in Edit profile.':'Sign in to customize your profile.','',bio);
    const rows=Array.isArray(m?.posts)?m.posts:[],pinned=rows.filter(p=>p.pinned),recent=rows.filter(p=>!p.pinned).slice(0,3);
    function display(postList,parent){
      if(!postList.length)return;
@@ -656,7 +662,7 @@
    }
    if(pinned.length){const pin=add('div','','profileMainPin',posts);add('h3','Pinned','',pin);display(pinned.slice(0,1),pin)}
    const head=add('div','','profilePostHead',posts);add('h3','Recent activity','',head);const all=add('button','View all →','profileTextAction',head);all.onclick=()=>{tab=2;render();scroll.scrollTop=0};
-   display(recent,posts);if(!recent.length)add('small','No recent posts.','',posts);if(!details.hidden)body.append(details)
+   display(recent,posts);if(!recent.length)add('small','No recent posts.','',posts);if(!details.hidden)bio.append(details)
  }
  window.showMemberProfile=m=>{visitor=m.id===UC.uid?null:m;tab=0;completionTab=0;statGroup=0;openProfile();render();scroll.scrollTop=0};
  function render(){
@@ -694,7 +700,7 @@
    if(next!==key){if(visitor?.id===UC.uid)visitor=null;panel.close();dialog.close();tab=0;completionTab=0;published=''}
    key=next;
    try{prefs=JSON.parse(localStorage.getItem(key)||(s?.role==='Founder'&&localStorage.getItem('uc-profile-v1'))||'{}')}catch{prefs={}}
-   prefs={...s?.profile.progress?.presentation,...prefs,...s?.profile.appearance};
+   prefs={...s?.profile.progress?.presentation,...prefs,...s?.profile.appearance};if(s?.profile&&!Object.prototype.hasOwnProperty.call(s.profile.appearance||{},'background'))delete prefs.background;
    country().value=prefs.region??(s?.role==='Founder'?localStorage.getItem('uc-region')||'':'');
    render();window.refreshAccountDashboard?.();
  };

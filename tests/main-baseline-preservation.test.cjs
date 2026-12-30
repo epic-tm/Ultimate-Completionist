@@ -13,10 +13,10 @@ const original={
  'achievement-tree-v2.js':'9cbc3ef3232ae5a71290baad0c8863eee89d62018e562d60deccd5b346070e9d',
 
  'achievements-v2.html':'bf0535a7eceea8ef460389cb58240517b8d21355cee82cdce2dcd2daabd3aee3',
- 'profile.js':'cea5cf8da9f2239b06a0fd43c2b4a30b93a1de26a899264caaa46e6671e39b88',
- 'profile-layout.css':'9cc7df1965c58c2f2790e01aedce54f815999d1dbcc561f9494868fd6733f21e',
+ 'profile.js':'4d8e21d340f4e3871b98f519453358fa06d4f7918f72179df087b1abc6b96b9e',
+ 'profile-layout.css':'33795a864060e9189b57da2e3178a87fe0b773413637087d76057492c5205d70',
  'profile.css':'b16a48c9996058b4b2faba2fc64af73d483e74f17b1bf95d1967454bf853d106',
- 'social.js':'b5d83a37e758030d8496af3c36694f7476040f3de0597a1f7b49bc2dc735ec91',
+ 'social.js':'4dad601d7a1ad449bc96dbb2c56d165b82927e617538a1f50c87cd8a24a85066',
  'uc-afm.js':'4ea877f6b8d7431e9d61e07273e41010451e1b667115064f76f2f448aaab2a9d',
  'social.css':'9da0fe6a939741bcb32c0c9e7393d37fbf9635f42b637b5c11212c3a1b6d6596',
  'sync.js':'de4c4fca2e0fbb8f325af1fd0fc6d6e1e12679cb3c925356e220d514274779a9',
@@ -38,7 +38,7 @@ const scriptPair='<script src="achievement-sprite-pack.js?v='+packVersion+'"></s
 const dashboardTypographyCacheOnly=['dashboard.css','dashboard.js','quests.js'].map(file=>[file+'?v=typography-20261229',file+'?v=main-refinement1']);
 // Reviewed Settings icon is preserved through the existing dynamic status label.
 const settingsLabelOnly=[["($('qSyncLabel')||status).textContent=label.includes('Retry')?'Settings - Retry':'Settings';","status.textContent=label.includes('Retry')?'Settings - Retry':'Settings';"]];
-const profileReviewCache=[['profile.css?v=profile-afm2','profile.css?v=116'],['profile.js?v=profile-layout1','profile.js?v=release263'],['social.js?v=profile-afm2','social.js?v=release263']];
+const profileReviewCache=[['profile.css?v=profile-afm2','profile.css?v=116'],['profile.js?v=profile-atmosphere1','profile.js?v=release263'],['social.js?v=profile-atmosphere1','social.js?v=release263']];
 const profileSizes='#profile .event .ucAchievementSprite{width:32px;height:32px;flex:none}#profile .domainList .ucAchievementRootSprite{width:16px;height:16px;flex:none}';
 function preservedBytes(file){
  const bytes=fs.readFileSync(path.join(root,file));
@@ -71,7 +71,7 @@ assert.equal(outside.split(reviewedProfileLabel).length,2,"Exact reviewed Profil
 const reviewedDashboardFocusCache=[["dashboard.css?v=dashboard-focus-v3", "dashboard.css?v=dashboard-touch1"], ["dashboard.js?v=dashboard-focus-v3", "dashboard.js?v=dashboard-touch1"], ["quests.js?v=dashboard-focus-v3", "quests.js?v=layout-20261229"], ["portal.js?v=dashboard-focus-v3", "portal.js?v=dashboard-layout1"], ["sync.js?v=dashboard-focus-v3", "sync.js?v=release263"]];
 for(const [next,old] of reviewedDashboardFocusCache){assert.equal(outside.split(next).length,2,'Exact reviewed Dashboard release cache tag: '+next);outside=outside.replace(next,old)}
 const reviewedAFMScript='<script src="uc-afm.js?v=2"></script>';assert.equal(outside.split(reviewedAFMScript).length,2,'Exact reviewed AFM script binding');outside=outside.replace(reviewedAFMScript,'');
-const reviewedCompactProfileStyle='<link rel="stylesheet" href="profile-layout.css?v=1">';assert.equal(outside.split(reviewedCompactProfileStyle).length,2,"Exact profile composition stylesheet");outside=outside.replace(reviewedCompactProfileStyle,'');
+const reviewedCompactProfileStyle='<link rel="stylesheet" href="profile-layout.css?v=2">';assert.equal(outside.split(reviewedCompactProfileStyle).length,2,"Exact profile composition stylesheet");outside=outside.replace(reviewedCompactProfileStyle,'');
 for(const [next,old] of profileReviewCache){assert.equal(outside.split(next).length,2,'Exact reviewed profile cache tag');outside=outside.replace(next,old)}
 assert.equal(sha(outside.replaceAll('dashboard-touch1','typography-20261229').replaceAll('layout-20261229','typography-20261229').replace('portal.js?v=dashboard-layout1','portal.js?v=guest-access1')),'4d5b3c1cf045fcfb687c8b1dc7865f3745a483dc6748194ad3bb72557927ab2a','Non-Dashboard entrypoint preserved');
 const setTestStatus=new Function('$','status','label',settingsLabelOnly[0][0]);
