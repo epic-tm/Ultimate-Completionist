@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>Training · Ultimate Completionist</title><link rel="icon" type="image/png" href="assets/world.png"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="design.css"><link rel="stylesheet" href="games.css"><link rel="stylesheet" href="server-config.css">
+</head>
+<body>
+<a class="skip-main" href="#main">Skip to minigames</a>
+<header class="stone header">
+  <div class="topbar"><a class="uc-button back-link" href="index.html">‹ Server list</a><div class="brand">ULTIMATE COMPLETIONIST</div><button id="sound-preference" type="button" aria-pressed="false" title="Toggle original menu clicks">Sound: Off</button></div>
+  <h1>Play Minigames</h1><p class="subtitle">Real skills. Device-local practice.</p>
+</header>
+<main id="main" tabindex="-1">
+ <div id="browser-page">
+  <div class="list-top"><span>SELECT GAME</span><span class="local-status">● LOCAL PLAY</span></div>
+  <div class="server-browser" id="browser">
+   <ul aria-label="Game list" id="server-list" class="server-list" role="list"></ul>
+   <section id="lobby" class="uc-panel lobby" aria-label="Selected game options"></section>
+  </div>
+  <div class="browser-footer"><button id="show-records">Personal records</button><a class="uc-button" href="../index.html#minigames">Back to Completionist</a><button type="button" class="mobile-configure" id="configure">Choose mode ›</button></div>
+  <p class="under-note">Single-player training · Scores on this device only · No live players, ranking or multiplayer yet.</p>
+ </div>
+ <section id="play-page" hidden></section>
+ <section id="record-page" hidden aria-labelledby="record-heading"></section>
+</main>
+<footer class="stone footer"><span>MINIGAMES</span><a href="sources.html" target="_blank" rel="noopener">Sources &amp; limitations</a><span>LOCAL TRAINING</span></footer>
+<script src="audio.js"></script><script type="module" src="games.js"></script>
+</body></html>
