@@ -57,14 +57,22 @@
    emojiText(node,str.slice(pos)||(!str?'\u00a0':''))
   }
  }
- function editor(p,name,value,limit){
+ function editor(p,name,value,limit,bioMode=null){
   const box=make(p,'div','','ucEditor'),label=make(box,'label',name),bar=row(box),area=make(box,'textarea'),preview=make(box,'div');
   area.value=value;area.maxLength=limit;area.rows=4;area.setAttribute('aria-label',name);
-  for(const [text,start,end] of [['B','**','**'],['I','*','*'],['U','__','__'],['Spoiler','||','||'],['Link','[','](https://)'],['Image','![','](https://)'],['H','# ',''],['Centre',':: ','']]){
+  const controls=[['B','**','**'],['I','*','*'],['U','__','__'],['Spoiler',bioMode==='afm'?'~!':'||',bioMode==='afm'?'!~':'||'],['Link','[','](https://)'],['Image','![','](https://)'],['H','# ',''],['Centre',bioMode?'~~~':':: ',bioMode?'~~~':'']];
+  for(const [text,start,end] of controls.filter(c=>bioMode!=='afm'||c[0]!=='U')){
    button(bar,text,()=>{let a=area.selectionStart,b=area.selectionEnd;area.setRangeText(start+area.value.slice(a,b)+end,a,b,'end');area.focus();area.dispatchEvent(new Event('input'))})
   }
-  area.oninput=()=>{preview.replaceChildren();if(area.value)formatted(preview,area.value);label.textContent=name+' · '+area.value.length+'/'+limit};
+  area.oninput=()=>{preview.replaceChildren();if(area.value){if(bioMode)window.ucAFM.render(preview,area.value,{mode:bioMode,emojiText});else formatted(preview,area.value)}label.textContent=name+' · '+area.value.length+'/'+limit};
   picker(box,area);area.oninput();return area
+ }
+ // Administrative/legacy entrypoints retain the stored bio mode and exact text
+ // when unrelated profile data changes. Only the owner's Bio tab switches modes.
+ function profileBioField(p,stored){
+  const original=stored||'',decoded=window.ucAFM.decode(original),input=editor(p,'Public bio',decoded.source,window.ucAFM.maxSourceLength(decoded.mode),decoded.mode),initial=input.value;
+  make(p,'small',decoded.mode==='afm'?'AniList Markdown':'UC legacy formatting');
+  return {input,changed:()=>input.value!==initial,value:()=>input.value===initial?original:window.ucAFM.encode(input.value,decoded.mode)};
  }
  function tip(node,text){
   if(!text)return;
@@ -161,13 +169,13 @@
  function edit(p,draft){
   if(!me())return ()=>true;
   const uid=user.id,block=make(p,'div','','socialBody');
-  const dn=field(block,'Public display name',me().name,32),status=field(block,'Status',me().status,80),bio=editor(block,'Public bio',me().bio,2000);
-  const initial={name:dn.value,status:status.value,bio:bio.value};
+  const dn=field(block,'Public display name',me().name,32),status=field(block,'Status',me().status,80),bio=profileBioField(block,me().bio);
+  const initial={name:dn.value,status:status.value};
   picker(block,status);make(block,'small','Your name, status, bio and selected images will be public.');
   return async region=>{
    if(!dn.value.trim()){dn.focus();return false}
    const changes={appearance:{region,avatar:url(draft.avatar),banner:url(draft.banner),frame:draft.frame||'None'}};
-   for(const [key,input] of [['name',dn],['status',status],['bio',bio]])if(input.value!==initial[key])changes[key]=input.value;
+   for(const [key,input] of [['name',dn],['status',status]])if(input.value!==initial[key])changes[key]=input.value;if(bio.changed())changes.bio=bio.value();
    return saveProfile(changes,uid)
   }
  }
@@ -272,7 +280,7 @@
    if(founder()&&id!==user.id)button(card,'Edit public profile',async()=>{
     const member=await api('profile',{id}),panel=page('Edit '+member.name),a=member.appearance||{};
     button(panel,'‹ Administration',manage);
-    const dn=field(panel,'Display name',member.name,32),status=field(panel,'Status',member.status||'',80),bio=editor(panel,'Public bio',member.bio||'',2000);
+    const dn=field(panel,'Display name',member.name,32),status=field(panel,'Status',member.status||'',80),bio=profileBioField(panel,member.bio);
     picker(panel,status);
     const avatar=field(panel,'Avatar image URL',a.avatar||'',2000,'url'),banner=field(panel,'Banner image URL',a.banner||'',2000,'url');
     const region=field(panel,'Country code (blank = International)',a.region||'',2),frame=field(panel,'Decoration name',a.frame||'None',100);
@@ -281,7 +289,7 @@
     button(panel,'Save member profile',async()=>{
       const value=dn.value.trim(),r=region.value.trim().toUpperCase();
       if(!value||r&&!/^[A-Z]{2}$/.test(r)||avatar.value&&!url(avatar.value)||banner.value&&!url(banner.value))throw Error('Use a name, valid HTTPS image URLs and optional two-letter country code.');
-      await action('editMember',{id,value,status:status.value.trim(),bio:bio.value.trim(),appearance:{...a,avatar:url(avatar.value),banner:url(banner.value),region:r,frame:frame.value.trim()||'None'},target:equipped.value||null});
+      await action('editMember',{id,value,status:status.value.trim(),bio:bio.value(),appearance:{...a,avatar:url(avatar.value),banner:url(banner.value),region:r,frame:frame.value.trim()||'None'},target:equipped.value||null});
     })
    });
    if(m.role!=='Founder'){

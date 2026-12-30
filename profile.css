@@ -445,8 +445,8 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
 #profile #pTabs button[aria-pressed=true]{color:var(--profile-accent);background:transparent;box-shadow:none}
 #profile #pTabs button::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:3px;background:var(--profile-accent);transition:all .3s ease;pointer-events:none}
 #profile #pTabs button[aria-pressed=true]::after,#profile #pTabs button:hover::after{left:0;width:100%;height:3px;bottom:0}
-#profile.profileMain .profileSummary>.pGrid,#profile.profileMain .profileSummary>.xp,#profile.profileActivity .profileSummary>.pGrid,#profile.profileActivity .profileSummary>.xp{display:none!important}
-#profile.profileCompletionist .profileSummary>.pGrid{grid-column:1;grid-row:2;background:#080808;border:1px solid #252525;margin:0}
+#profile.profileMain .profileSummary>.xp,#profile.profileActivity .profileSummary>.xp{display:none!important}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) .profileSummary>.pGrid{grid-column:1;grid-row:2;background:#080808;border:1px solid #252525;margin:0}
 #profile.profileCompletionist .profileSummary>.xp{grid-column:1;grid-row:3;background:#080808;border:1px solid #252525}
 #profile.profileCompletionist .profileSummary>.xp strong{color:var(--profile-accent);text-shadow:none}
 #profile.profileCompletionist .profileSummary>.xp .track div{background:var(--profile-accent);box-shadow:none}
@@ -586,3 +586,27 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
 #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity{grid-template-columns:minmax(0,1fr)}
 #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity .sky{min-height:0}
 @media(max-width:759px){#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs button{font-size:14px}}
+/* Profile biography: one safe AniList-compatible renderer for preview and display. */
+#profile .profileBioMode{display:grid;grid-template-columns:1fr minmax(0,1.3fr);gap:8px;align-items:center;margin:0 0 12px;color:#ddd;font-size:14px}
+#profile .profileBioMode select{width:100%;min-width:0;background:#111;border:1px solid #555;color:#fff;padding:6px;min-height:44px;font:inherit}
+#profile .profileBioMode small{grid-column:1/-1;margin:0;line-height:1.45}
+#profile .ucAFM{white-space:normal;overflow-wrap:anywhere;line-height:1.55;min-width:0;max-width:100%;letter-spacing:.045em;font-size:16px}
+#profile .ucAFM p,#profile .ucAFM .ucAFMAlign{margin:0 0 .65em;line-height:inherit;min-width:0}
+#profile .ucAFM p:last-child,#profile .ucAFM .ucAFMAlign:last-child{margin-bottom:0}
+#profile .ucAFM :is(h1,h2,h3,h4,h5){padding:0;border:0;margin:.8em 0 .35em;font-weight:400;line-height:1.3;text-shadow:none;letter-spacing:inherit}
+#profile .ucAFM h1{font-size:1.65em}#profile .ucAFM h2{font-size:1.4em}#profile .ucAFM h3{font-size:1.2em}#profile .ucAFM h4{font-size:1.05em}#profile .ucAFM h5{font-size:.9em}
+#profile .ucAFM :is(ul,ol){padding-inline-start:1.4em;margin:.4em 0 .65em}
+#profile .ucAFM li>p{margin:0}#profile .ucAFM li>:is(ul,ol){margin:.2em 0}
+#profile .ucAFM blockquote{margin:.5em 0;padding:4px 10px;border-left:3px solid #666;font-style:italic;color:#ccc}
+#profile .ucText.ucAFM img.ucAFMImage{display:inline-block;max-width:calc(100% - 4px);max-height:none;height:auto;vertical-align:baseline;object-fit:contain;margin:2px;box-shadow:none}
+#profile .ucAFM a{color:var(--profile-accent,#fff);text-underline-offset:2px}
+#profile .ucAFM .ucAFMColorText{color:var(--profile-accent,#fff)}
+#profile .ucAFM :is(pre,code){font-family:ui-monospace,monospace;font-size:.88em;letter-spacing:0;background:#191919;color:#e9e9e9;border-radius:3px}
+#profile .ucAFM code{padding:1px 3px}#profile .ucAFM pre{overflow:auto;max-width:100%;padding:10px;white-space:pre;margin:.5em 0}
+#profile .ucAFM pre code{padding:0;white-space:inherit;font-size:inherit}
+#profile .ucAFM hr{border:0;border-top:1px solid #474747;margin:1em 0}
+#profile .ucAFM .ucAFMSpoiler,#profile .ucAFM .ucAFMVideo{max-width:100%;margin:.5em 0;min-width:0}
+#profile .ucAFM .ucAFMSpoiler summary,#profile .ucAFM .ucAFMMediaLoad{cursor:pointer;min-height:44px;padding:8px 10px;border:1px solid #555;background:#181818;color:#ddd;font:inherit;line-height:1.4}
+#profile .ucAFM .ucAFMSpoilerBody{padding:8px 10px;border:1px solid #333;border-top:0}
+#profile .ucAFM .ucAFMVideo :is(iframe,video){display:block;width:100%;max-width:100%;aspect-ratio:16/9;border:0;background:#000}
+#profile .ucAFM .ucAFMVideo video{height:auto;max-height:420px;object-fit:contain}
