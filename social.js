@@ -159,7 +159,7 @@
     if(val!==(appearance[key]??(key==='frame'?'None':''))){appearance[key]=val;changed=true}
    }
   }
-  if(JSON.stringify(appearance,null,1).length>6000)throw Error('Profile image links are too long together. Use shorter URLs.');
+  if(own(changes.appearance||{},'background')&&JSON.stringify(appearance).length+2*Object.keys(appearance).length>6000)throw Error('Profile image links are too long together. Use shorter URLs.');
   let equipChanged=false;
   if(own(changes,'titleId')){
    const id=changes.titleId;
