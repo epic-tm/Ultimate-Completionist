@@ -1,0 +1,3043 @@
+[
+  [
+    {
+      "id": "universal:atlas-capitals-v1",
+      "title": "World capitals",
+      "description": "195 role-qualified capital prompts."
+    },
+    [
+      {
+        "id": "atlas.capital.v1.ie",
+        "front": "What is the capital of Ireland?",
+        "back": "Dublin",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "IE"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.gb",
+        "front": "What is the capital of United Kingdom?",
+        "back": "London",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "GB"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.fr",
+        "front": "What is the capital of France?",
+        "back": "Paris",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "FR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.es",
+        "front": "What is the capital of Spain?",
+        "back": "Madrid",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "ES"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.pt",
+        "front": "What is the capital of Portugal?",
+        "back": "Lisbon",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "PT"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.de",
+        "front": "What is the capital of Germany?",
+        "back": "Berlin",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "DE"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.it",
+        "front": "What is the capital of Italy?",
+        "back": "Rome",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "IT"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.no",
+        "front": "What is the capital of Norway?",
+        "back": "Oslo",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "NO"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.se",
+        "front": "What is the capital of Sweden?",
+        "back": "Stockholm",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "SE"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.fi",
+        "front": "What is the capital of Finland?",
+        "back": "Helsinki",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "FI"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.dk",
+        "front": "What is the capital of Denmark?",
+        "back": "Copenhagen",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "DK"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.pl",
+        "front": "What is the capital of Poland?",
+        "back": "Warsaw",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "PL"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.cz",
+        "front": "What is the capital of Czechia?",
+        "back": "Prague",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "CZ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.at",
+        "front": "What is the capital of Austria?",
+        "back": "Vienna",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "AT"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ch",
+        "front": "Which federal city is Switzerland’s de facto capital?",
+        "back": "Bern — Bern is the seat of federal government and de facto capital; Switzerland does not designate a de jure capital.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "CH"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.gr",
+        "front": "What is the capital of Greece?",
+        "back": "Athens",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "GR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.nl",
+        "front": "What is the constitutional capital of the Netherlands?",
+        "back": "Amsterdam — Amsterdam is the capital; the government and Parliament sit in The Hague.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "NL"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.be",
+        "front": "What is the capital of Belgium?",
+        "back": "Brussels",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "BE"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.hu",
+        "front": "What is the capital of Hungary?",
+        "back": "Budapest",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "HU"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ro",
+        "front": "What is the capital of Romania?",
+        "back": "Bucharest",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "RO"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ua",
+        "front": "What is the capital of Ukraine?",
+        "back": "Kyiv",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "UA"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.hr",
+        "front": "What is the capital of Croatia?",
+        "back": "Zagreb",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "HR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.rs",
+        "front": "What is the capital of Serbia?",
+        "back": "Belgrade",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "RS"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.is",
+        "front": "What is the capital of Iceland?",
+        "back": "Reykjavík",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "IS"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ee",
+        "front": "What is the capital of Estonia?",
+        "back": "Tallinn",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "EE"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.lv",
+        "front": "What is the capital of Latvia?",
+        "back": "Riga",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "LV"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.lt",
+        "front": "What is the capital of Lithuania?",
+        "back": "Vilnius",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "LT"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ca",
+        "front": "What is the capital of Canada?",
+        "back": "Ottawa",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "CA"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.us",
+        "front": "What is the capital of United States?",
+        "back": "Washington, D.C.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "US"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mx",
+        "front": "What is the capital of Mexico?",
+        "back": "Mexico City",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "MX"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.gt",
+        "front": "What is the capital of Guatemala?",
+        "back": "Guatemala City",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "GT"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.cu",
+        "front": "What is the capital of Cuba?",
+        "back": "Havana",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "CU"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.jm",
+        "front": "What is the capital of Jamaica?",
+        "back": "Kingston",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "JM"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.pa",
+        "front": "What is the capital of Panama?",
+        "back": "Panama City",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "PA"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.cr",
+        "front": "What is the capital of Costa Rica?",
+        "back": "San José",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "CR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.br",
+        "front": "What is the capital of Brazil?",
+        "back": "Brasília",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "South America",
+          "BR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ar",
+        "front": "What is the capital of Argentina?",
+        "back": "Buenos Aires",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "South America",
+          "AR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.cl",
+        "front": "What is Chile’s national capital?",
+        "back": "Santiago — Santiago is the national capital; the National Congress sits in Valparaíso.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "South America",
+          "CL"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.pe",
+        "front": "What is the capital of Peru?",
+        "back": "Lima",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "South America",
+          "PE"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.co",
+        "front": "What is the capital of Colombia?",
+        "back": "Bogotá",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "South America",
+          "CO"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ec",
+        "front": "What is the capital of Ecuador?",
+        "back": "Quito",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "South America",
+          "EC"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.uy",
+        "front": "What is the capital of Uruguay?",
+        "back": "Montevideo",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "South America",
+          "UY"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.py",
+        "front": "What is the capital of Paraguay?",
+        "back": "Asunción",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "South America",
+          "PY"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.jp",
+        "front": "What is the capital of Japan?",
+        "back": "Tokyo",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "JP"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.kr",
+        "front": "What is South Korea’s national capital?",
+        "back": "Seoul — Seoul is the national capital; Sejong hosts many central government functions.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "KR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.cn",
+        "front": "What is the capital of China?",
+        "back": "Beijing",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "CN"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mn",
+        "front": "What is the capital of Mongolia?",
+        "back": "Ulaanbaatar",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "MN"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.in",
+        "front": "What is the capital of India?",
+        "back": "New Delhi",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "IN"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.pk",
+        "front": "What is the capital of Pakistan?",
+        "back": "Islamabad",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "PK"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bd",
+        "front": "What is the capital of Bangladesh?",
+        "back": "Dhaka",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "BD"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.np",
+        "front": "What is the capital of Nepal?",
+        "back": "Kathmandu",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "NP"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.th",
+        "front": "What is the capital of Thailand?",
+        "back": "Bangkok",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "TH"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.vn",
+        "front": "What is the capital of Vietnam?",
+        "back": "Hanoi",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "VN"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ph",
+        "front": "What is the capital of Philippines?",
+        "back": "Manila",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "PH"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.kh",
+        "front": "What is the capital of Cambodia?",
+        "back": "Phnom Penh",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "KH"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.la",
+        "front": "What is the capital of Laos?",
+        "back": "Vientiane",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "LA"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mm",
+        "front": "What is the capital of Myanmar?",
+        "back": "Nay Pyi Taw",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "MM"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bt",
+        "front": "What is the capital of Bhutan?",
+        "back": "Thimphu",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "BT"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.kz",
+        "front": "What is the capital of Kazakhstan?",
+        "back": "Astana",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "KZ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.uz",
+        "front": "What is the capital of Uzbekistan?",
+        "back": "Tashkent",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "UZ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.kg",
+        "front": "What is the capital of Kyrgyzstan?",
+        "back": "Bishkek",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "KG"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sa",
+        "front": "What is the capital of Saudi Arabia?",
+        "back": "Riyadh",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "SA"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.om",
+        "front": "What is the capital of Oman?",
+        "back": "Muscat",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "OM"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ae",
+        "front": "What is the capital of United Arab Emirates?",
+        "back": "Abu Dhabi",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "AE"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.jo",
+        "front": "What is the capital of Jordan?",
+        "back": "Amman",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "JO"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.iq",
+        "front": "What is the capital of Iraq?",
+        "back": "Baghdad",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "IQ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ir",
+        "front": "What is the capital of Iran?",
+        "back": "Tehran",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "IR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.eg",
+        "front": "Which city is Egypt’s constitutional capital?",
+        "back": "Cairo — Cairo is the constitutional capital. Many government institutions operate from the New Administrative Capital.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "EG"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ma",
+        "front": "What is the capital of Morocco?",
+        "back": "Rabat",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "MA"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.dz",
+        "front": "What is the capital of Algeria?",
+        "back": "Algiers",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "DZ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.tn",
+        "front": "Name the capital of the North African country bordering Algeria and Libya.",
+        "back": "Tunis",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "TN"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ng",
+        "front": "What is the capital of Nigeria?",
+        "back": "Abuja",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "NG"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.gh",
+        "front": "What is the capital of Ghana?",
+        "back": "Accra",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "GH"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ke",
+        "front": "What is the capital of Kenya?",
+        "back": "Nairobi",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "KE"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.et",
+        "front": "What is the capital of Ethiopia?",
+        "back": "Addis Ababa",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "ET"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.tz",
+        "front": "What is Tanzania’s national capital?",
+        "back": "Dodoma — Dodoma is the national capital. Dar es Salaam was the former capital and remains a major commercial centre.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "TZ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ug",
+        "front": "What is the capital of Uganda?",
+        "back": "Kampala",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "UG"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.rw",
+        "front": "What is the capital of Rwanda?",
+        "back": "Kigali",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "RW"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sn",
+        "front": "What is the capital of Senegal?",
+        "back": "Dakar",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "SN"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.na",
+        "front": "What is the capital of Namibia?",
+        "back": "Windhoek",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "NA"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bw",
+        "front": "What is the capital of Botswana?",
+        "back": "Gaborone",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "BW"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.zm",
+        "front": "What is the capital of Zambia?",
+        "back": "Lusaka",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "ZM"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.zw",
+        "front": "What is the capital of Zimbabwe?",
+        "back": "Harare",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "ZW"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mg",
+        "front": "What is the capital of Madagascar?",
+        "back": "Antananarivo",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "MG"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.au",
+        "front": "What is the capital of Australia?",
+        "back": "Canberra",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "AU"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.nz",
+        "front": "What is the capital of New Zealand?",
+        "back": "Wellington",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "NZ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.pg",
+        "front": "What is the capital of Papua New Guinea?",
+        "back": "Port Moresby",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "PG"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ad",
+        "front": "What is the capital of Andorra?",
+        "back": "Andorra la Vella",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "AD"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.af",
+        "front": "What is the capital of Afghanistan?",
+        "back": "Kabul",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "AF"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ag",
+        "front": "What is the capital of Antigua and Barbuda?",
+        "back": "Saint John's",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "AG"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.al",
+        "front": "What is the capital of Albania?",
+        "back": "Tirana",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "AL"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.am",
+        "front": "What is the capital of Armenia?",
+        "back": "Yerevan",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "AM"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ao",
+        "front": "What is the capital of Angola?",
+        "back": "Luanda",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "AO"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.az",
+        "front": "What is the capital of Azerbaijan?",
+        "back": "Baku",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "AZ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ba",
+        "front": "What is the capital of Bosnia and Herzegovina?",
+        "back": "Sarajevo",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "BA"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bb",
+        "front": "What is the capital of Barbados?",
+        "back": "Bridgetown",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "BB"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bf",
+        "front": "What is the capital of Burkina Faso?",
+        "back": "Ouagadougou",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "BF"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bg",
+        "front": "What is the capital of Bulgaria?",
+        "back": "Sofia",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "BG"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bh",
+        "front": "What is the capital of Bahrain?",
+        "back": "Manama",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "BH"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bi",
+        "front": "What is Burundi’s political capital?",
+        "back": "Gitega — Gitega became the political capital in 2019; Bujumbura remains the economic capital.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "BI"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bj",
+        "front": "What is Benin’s official capital?",
+        "back": "Porto-Novo — Porto-Novo is the official capital; Cotonou is the economic centre and seat of government.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "BJ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bn",
+        "front": "What is the capital of Brunei?",
+        "back": "Bandar Seri Begawan",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "BN"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bo",
+        "front": "What is Bolivia’s constitutional capital?",
+        "back": "Sucre — Article 6 of Bolivia’s constitution designates Sucre as capital; La Paz is the seat of government.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "South America",
+          "BO"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bs",
+        "front": "What is the capital of Bahamas?",
+        "back": "Nassau",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "BS"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.by",
+        "front": "What is the capital of Belarus?",
+        "back": "Minsk",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "BY"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.bz",
+        "front": "What is the capital of Belize?",
+        "back": "Belmopan",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "BZ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.cd",
+        "front": "What is the capital of Democratic Republic of the Congo?",
+        "back": "Kinshasa",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "CD"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.cf",
+        "front": "What is the capital of Central African Republic?",
+        "back": "Bangui",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "CF"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.cg",
+        "front": "What is the capital of Republic of the Congo?",
+        "back": "Brazzaville",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "CG"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ci",
+        "front": "What is the political capital of Côte d’Ivoire?",
+        "back": "Yamoussoukro — Yamoussoukro is the political and administrative capital; Abidjan remains the economic capital.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "CI"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.cm",
+        "front": "What is the capital of Cameroon?",
+        "back": "Yaoundé",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "CM"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.cv",
+        "front": "What is the capital of Cabo Verde?",
+        "back": "Praia",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "CV"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.cy",
+        "front": "What is the capital of Cyprus?",
+        "back": "Nicosia",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "CY"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.dj",
+        "front": "Name the capital of the small Horn of Africa country bordering Eritrea, Ethiopia and Somalia.",
+        "back": "Djibouti",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "DJ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.dm",
+        "front": "What is the capital of Dominica?",
+        "back": "Roseau",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "DM"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.do",
+        "front": "What is the capital of Dominican Republic?",
+        "back": "Santo Domingo",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "DO"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.er",
+        "front": "What is the capital of Eritrea?",
+        "back": "Asmara",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "ER"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.fj",
+        "front": "What is the capital of Fiji?",
+        "back": "Suva",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "FJ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.fm",
+        "front": "What is the capital of Federated States of Micronesia?",
+        "back": "Palikir",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "FM"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ga",
+        "front": "What is the capital of Gabon?",
+        "back": "Libreville",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "GA"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.gd",
+        "front": "What is the capital of Grenada?",
+        "back": "Saint George's",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "GD"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ge",
+        "front": "What is the capital of Georgia?",
+        "back": "Tbilisi",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "GE"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.gm",
+        "front": "What is the capital of Gambia?",
+        "back": "Banjul",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "GM"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.gn",
+        "front": "What is the capital of Guinea?",
+        "back": "Conakry",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "GN"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.gq",
+        "front": "Which city became Equatorial Guinea’s official capital by decree in January 2026?",
+        "back": "Ciudad de la Paz — Ciudad de la Paz was designated the capital by Decree-Law 1/2026. A one-year government relocation period was provided; Malabo and Bata have continued to host institutions during the transition.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "GQ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.gw",
+        "front": "Name the capital of the Atlantic coastal country between Senegal and Guinea.",
+        "back": "Bissau",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "GW"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.gy",
+        "front": "What is the capital of Guyana?",
+        "back": "Georgetown",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "South America",
+          "GY"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.hn",
+        "front": "What is the capital of Honduras?",
+        "back": "Tegucigalpa",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "HN"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ht",
+        "front": "What is the capital of Haiti?",
+        "back": "Port-au-Prince",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "HT"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.id",
+        "front": "What is Indonesia’s current national capital (December 2026)?",
+        "back": "Jakarta — Jakarta is the existing national capital. Nusantara is under development; official relocation depends on a presidential decree. The December 2026 parliamentary update still described preparations for the relocation of government personnel.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "ID"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.il",
+        "front": "Which city does Israel designate as its capital?",
+        "back": "Jerusalem — Israeli law designates Jerusalem as its capital. Jerusalem’s international status is disputed; the State of Palestine claims East Jerusalem as its capital. The exercise does not decide the sovereignty question.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "IL"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ki",
+        "front": "What is Kiribati’s capital and government hub?",
+        "back": "South Tarawa — South Tarawa is the national capital area. Government offices are distributed among locations including Bairiki, Betio and Bikenibeu.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "KI"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.km",
+        "front": "What is the capital of Comoros?",
+        "back": "Moroni",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "KM"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.kn",
+        "front": "What is the capital of Saint Kitts and Nevis?",
+        "back": "Basseterre",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "KN"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.kp",
+        "front": "What is the capital of North Korea?",
+        "back": "Pyongyang",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "KP"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.kw",
+        "front": "What is the capital of Kuwait?",
+        "back": "Kuwait City",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "KW"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.lb",
+        "front": "What is the capital of Lebanon?",
+        "back": "Beirut",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "LB"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.lc",
+        "front": "What is the capital of Saint Lucia?",
+        "back": "Castries",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "LC"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.li",
+        "front": "What is the capital of Liechtenstein?",
+        "back": "Vaduz",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "LI"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.lk",
+        "front": "Which city is the seat of Sri Lanka’s Parliament?",
+        "back": "Sri Jayawardenepura Kotte — Sri Jayawardenepura Kotte is the legislative capital and Parliament’s location. Nearby Colombo has executive, judicial and commercial functions; asking simply for one capital would hide that distinction.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "LK"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.lr",
+        "front": "What is the capital of Liberia?",
+        "back": "Monrovia",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "LR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ls",
+        "front": "What is the capital of Lesotho?",
+        "back": "Maseru",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "LS"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.lu",
+        "front": "What is the capital city of Luxembourg?",
+        "back": "Luxembourg City — The city is also called Luxembourg-Ville; Luxembourg is both the country name and the city’s name.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "LU"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ly",
+        "front": "What is the capital of Libya?",
+        "back": "Tripoli",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "LY"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mc",
+        "front": "Name the conventional capital of the Mediterranean city-state bordered by France.",
+        "back": "Monaco — Monaco is a city-state; UN WUP lists Monaco itself as its capital, not a separate national city.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "MC"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.md",
+        "front": "What is the capital of Moldova?",
+        "back": "Chișinău",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "MD"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.me",
+        "front": "What is Montenegro’s constitutional capital?",
+        "back": "Podgorica — Montenegro’s constitution names Podgorica as the capital and Cetinje as the old royal capital.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "ME"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mh",
+        "front": "What is the capital of Marshall Islands?",
+        "back": "Majuro",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "MH"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mk",
+        "front": "What is the capital of North Macedonia?",
+        "back": "Skopje",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "MK"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ml",
+        "front": "What is the capital of Mali?",
+        "back": "Bamako",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "ML"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mr",
+        "front": "What is the capital of Mauritania?",
+        "back": "Nouakchott",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "MR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mt",
+        "front": "What is the capital of Malta?",
+        "back": "Valletta",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "MT"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mu",
+        "front": "What is the capital of Mauritius?",
+        "back": "Port Louis",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "MU"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mv",
+        "front": "What is the capital of Maldives?",
+        "back": "Malé",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "MV"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mw",
+        "front": "What is the capital of Malawi?",
+        "back": "Lilongwe",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "MW"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.my",
+        "front": "What is Malaysia’s official national capital?",
+        "back": "Kuala Lumpur — Kuala Lumpur is Malaysia’s official capital; Putrajaya is the federal administrative centre.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "MY"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.mz",
+        "front": "What is the capital of Mozambique?",
+        "back": "Maputo",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "MZ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ne",
+        "front": "What is the capital of Niger?",
+        "back": "Niamey",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "NE"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ni",
+        "front": "What is the capital of Nicaragua?",
+        "back": "Managua",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "NI"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.nr",
+        "front": "Which district contains the government offices of Naoero (formerly Nauru)?",
+        "back": "Yaren district — Naoero informed the UN of its new name on 26 June 2026. It has no official capital; Yaren district contains government offices.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "NR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ps",
+        "front": "Which city is claimed as the capital of the State of Palestine?",
+        "back": "East Jerusalem — The State of Palestine claims East Jerusalem as its capital; Ramallah is an administrative centre. Jerusalem’s international status is disputed. The exercise does not decide the sovereignty question.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "PS"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.pw",
+        "front": "Which settlement contains Palau’s National Capitol?",
+        "back": "Ngerulmud — Ngerulmud, in Melekeok State, is the national capital and Capitol location. Koror is the former capital.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "PW"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.qa",
+        "front": "What is the capital of Qatar?",
+        "back": "Doha",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "QA"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ru",
+        "front": "What is the capital of Russia?",
+        "back": "Moscow",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "RU"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sb",
+        "front": "What is the capital of Solomon Islands?",
+        "back": "Honiara",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "SB"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sc",
+        "front": "What is the capital of Seychelles?",
+        "back": "Victoria",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "SC"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sd",
+        "front": "What is Sudan’s designated national capital?",
+        "back": "Khartoum — Khartoum is listed as the national capital in UN WUP 2025. Actual government operations have been affected by the conflict.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "SD"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sg",
+        "front": "Name the capital of the island city-state immediately south of the Malay Peninsula.",
+        "back": "Singapore — Singapore is a city-state and the city and country share the same name.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "SG"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.si",
+        "front": "What is the capital of Slovenia?",
+        "back": "Ljubljana",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "SI"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sk",
+        "front": "What is the capital of Slovakia?",
+        "back": "Bratislava",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "SK"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sl",
+        "front": "What is the capital of Sierra Leone?",
+        "back": "Freetown",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "SL"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sm",
+        "front": "Name the capital of the small independent republic entirely surrounded by Italy (not the Holy See).",
+        "back": "San Marino",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "SM"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.so",
+        "front": "What is the capital of Somalia?",
+        "back": "Mogadishu",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "SO"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sr",
+        "front": "What is the capital of Suriname?",
+        "back": "Paramaribo",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "South America",
+          "SR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ss",
+        "front": "What is the capital of South Sudan?",
+        "back": "Juba",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "SS"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.st",
+        "front": "Name the capital of the two-main-island country in the Gulf of Guinea, west of Gabon.",
+        "back": "São Tomé",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "ST"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sv",
+        "front": "What is the capital of El Salvador?",
+        "back": "San Salvador",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "SV"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sy",
+        "front": "What is the capital of Syria?",
+        "back": "Damascus",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "SY"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.sz",
+        "front": "What is Eswatini’s administrative capital?",
+        "back": "Mbabane — Mbabane is the administrative capital; Lobamba is the royal and legislative capital.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "SZ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.td",
+        "front": "What is the capital of Chad?",
+        "back": "N’Djamena",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "TD"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.tg",
+        "front": "What is the capital of Togo?",
+        "back": "Lomé",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "TG"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.tj",
+        "front": "What is the capital of Tajikistan?",
+        "back": "Dushanbe",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "TJ"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.tl",
+        "front": "What is the capital of Timor-Leste?",
+        "back": "Dili",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "TL"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.tm",
+        "front": "What is the capital of Turkmenistan?",
+        "back": "Ashgabat",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "TM"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.to",
+        "front": "What is the capital of Tonga?",
+        "back": "Nukuʻalofa",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "TO"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.tr",
+        "front": "What is the capital of Türkiye?",
+        "back": "Ankara — Ankara is the capital of Türkiye. The UN uses the name Türkiye.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "TR"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.tt",
+        "front": "What is the capital of Trinidad and Tobago?",
+        "back": "Port of Spain",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "TT"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.tv",
+        "front": "What is Tuvalu’s capital atoll?",
+        "back": "Funafuti — Funafuti is Tuvalu’s capital atoll.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "TV"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.va",
+        "front": "Which city-state is the territorial seat associated with the Holy See?",
+        "back": "Vatican City — The Holy See is the UN observer. Vatican City State is a distinct sovereign territorial state created to ensure the Holy See’s independence; the exercise uses its flag and location for the observer entry.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Europe",
+          "VA"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.vc",
+        "front": "What is the capital of Saint Vincent and the Grenadines?",
+        "back": "Kingstown",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "North America",
+          "VC"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ve",
+        "front": "What is the capital of Venezuela?",
+        "back": "Caracas",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "South America",
+          "VE"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.vu",
+        "front": "What is the capital of Vanuatu?",
+        "back": "Port Vila",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "VU"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ws",
+        "front": "What is the capital of Samoa?",
+        "back": "Apia",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Oceania",
+          "WS"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.ye",
+        "front": "What is Yemen’s designated constitutional capital?",
+        "back": "Sana'a — Sana’a is the constitutional capital; Aden was designated as the temporary capital of the internationally recognised government.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Asia",
+          "YE"
+        ]
+      },
+      {
+        "id": "atlas.capital.v1.za",
+        "front": "What is South Africa’s administrative capital?",
+        "back": "Pretoria — Pretoria is the administrative capital, Cape Town the legislative capital and Bloemfontein the judicial capital. The Constitutional Court is in Johannesburg.",
+        "links": {
+          "guide": "skill.geography"
+        },
+        "tags": [
+          "World Atlas",
+          "Africa",
+          "ZA"
+        ]
+      }
+    ]
+  ],
+  [
+    {
+      "id": "universal:ja-starter-v1",
+      "title": "Japanese · First meeting",
+      "description": "8 starter prompts; listening/production need authentic communication."
+    },
+    [
+      {
+        "id": "lang.ja.intro.v1.1",
+        "front": "First meeting: how do you open a polite introduction?",
+        "back": "はじめまして。 (hajimemashite) — a first-meeting greeting.",
+        "links": {
+          "guide": "planned.language.japanese"
+        },
+        "tags": [
+          "Japanese",
+          "First introduction"
+        ]
+      },
+      {
+        "id": "lang.ja.intro.v1.2",
+        "front": "How do you say “I’m [name]” politely?",
+        "back": "[名前]です。 ([name] desu)",
+        "links": {
+          "guide": "planned.language.japanese"
+        },
+        "tags": [
+          "Japanese",
+          "First introduction"
+        ]
+      },
+      {
+        "id": "lang.ja.intro.v1.3",
+        "front": "Say “I’m from Ireland.”",
+        "back": "アイルランドから来ました。 (Airurando kara kimashita)",
+        "links": {
+          "guide": "planned.language.japanese"
+        },
+        "tags": [
+          "Japanese",
+          "First introduction"
+        ]
+      },
+      {
+        "id": "lang.ja.intro.v1.4",
+        "front": "Ask someone’s name politely.",
+        "back": "お名前は？ (onamae wa?)",
+        "links": {
+          "guide": "planned.language.japanese"
+        },
+        "tags": [
+          "Japanese",
+          "First introduction"
+        ]
+      },
+      {
+        "id": "lang.ja.intro.v1.5",
+        "front": "Ask a speaker to repeat.",
+        "back": "もう一度お願いします。 (mō ichido onegaishimasu)",
+        "links": {
+          "guide": "planned.language.japanese"
+        },
+        "tags": [
+          "Japanese",
+          "First introduction"
+        ]
+      },
+      {
+        "id": "lang.ja.intro.v1.6",
+        "front": "What does から indicate after a place?",
+        "back": "Origin/source, “from.”",
+        "links": {
+          "guide": "planned.language.japanese"
+        },
+        "tags": [
+          "Japanese",
+          "First introduction"
+        ]
+      },
+      {
+        "id": "lang.ja.intro.v1.7",
+        "front": "What is the function of です in a simple name introduction?",
+        "back": "Polite sentence ending with a noun or description.",
+        "links": {
+          "guide": "planned.language.japanese"
+        },
+        "tags": [
+          "Japanese",
+          "First introduction"
+        ]
+      },
+      {
+        "id": "lang.ja.intro.v1.8",
+        "front": "How do you read は when it is this topic particle?",
+        "back": "wa, not ha.",
+        "links": {
+          "guide": "planned.language.japanese"
+        },
+        "tags": [
+          "Japanese",
+          "First introduction"
+        ]
+      }
+    ]
+  ],
+  [
+    {
+      "id": "universal:ga-starter-v1",
+      "title": "Irish · Meeting people",
+      "description": "8 starter prompts; listening/production need authentic communication."
+    },
+    [
+      {
+        "id": "lang.ga.intro.v1.1",
+        "front": "Politely greet one person.",
+        "back": "Dia duit.",
+        "links": {
+          "guide": "planned.language.irish"
+        },
+        "tags": [
+          "Irish",
+          "Meeting people"
+        ]
+      },
+      {
+        "id": "lang.ga.intro.v1.2",
+        "front": "Reply to “Dia duit.”",
+        "back": "Dia is Muire duit.",
+        "links": {
+          "guide": "planned.language.irish"
+        },
+        "tags": [
+          "Irish",
+          "Meeting people"
+        ]
+      },
+      {
+        "id": "lang.ga.intro.v1.3",
+        "front": "You meet someone named Aoife; ask her name rather than guessing it.",
+        "back": "Cad is ainm duit? (Also Cén t-ainm atá ort? or Cá hainm atá ort?)",
+        "links": {
+          "guide": "planned.language.irish"
+        },
+        "tags": [
+          "Irish",
+          "Meeting people"
+        ]
+      },
+      {
+        "id": "lang.ga.intro.v1.4",
+        "front": "Say that your name is Niall.",
+        "back": "Is mise Niall. (Or Niall is ainm dom.)",
+        "links": {
+          "guide": "planned.language.irish"
+        },
+        "tags": [
+          "Irish",
+          "Meeting people"
+        ]
+      },
+      {
+        "id": "lang.ga.intro.v1.5",
+        "front": "Ask a friend how they are.",
+        "back": "Conas tá tú? (Munster; Connacht and Ulster alternatives also valid.)",
+        "links": {
+          "guide": "planned.language.irish"
+        },
+        "tags": [
+          "Irish",
+          "Meeting people"
+        ]
+      },
+      {
+        "id": "lang.ga.intro.v1.6",
+        "front": "Say “I am fine, thank you.”",
+        "back": "Tá mé go maith, go raibh maith agat.",
+        "links": {
+          "guide": "planned.language.irish"
+        },
+        "tags": [
+          "Irish",
+          "Meeting people"
+        ]
+      },
+      {
+        "id": "lang.ga.intro.v1.7",
+        "front": "Ask “And you?”",
+        "back": "Agus tú féin?",
+        "links": {
+          "guide": "planned.language.irish"
+        },
+        "tags": [
+          "Irish",
+          "Meeting people"
+        ]
+      },
+      {
+        "id": "lang.ga.intro.v1.8",
+        "front": "Ask someone to repeat what they said.",
+        "back": "Abair é sin arís, le do thoil. (Say it again, please.)",
+        "links": {
+          "guide": "planned.language.irish"
+        },
+        "tags": [
+          "Irish",
+          "Meeting people"
+        ]
+      }
+    ]
+  ],
+  [
+    {
+      "id": "universal:fil-starter-v1",
+      "title": "Filipino · First meeting",
+      "description": "10 starter prompts; listening/production need authentic communication."
+    },
+    [
+      {
+        "id": "lang.fil.intro.v1.1",
+        "front": "Ask one friend how they are.",
+        "back": "Kumusta ka? (You may also encounter the informal spelling Kamusta.)",
+        "links": {
+          "guide": "planned.language.filipino"
+        },
+        "tags": [
+          "Filipino",
+          "First meeting and repair"
+        ]
+      },
+      {
+        "id": "lang.fil.intro.v1.2",
+        "front": "Greet a teacher respectfully and ask how they are.",
+        "back": "Kumusta po kayo?",
+        "links": {
+          "guide": "planned.language.filipino"
+        },
+        "tags": [
+          "Filipino",
+          "First meeting and repair"
+        ]
+      },
+      {
+        "id": "lang.fil.intro.v1.3",
+        "front": "Tell a new classmate your name is Lira.",
+        "back": "Ako si Lira. (Literally: I [personal name marker] Lira.)",
+        "links": {
+          "guide": "planned.language.filipino"
+        },
+        "tags": [
+          "Filipino",
+          "First meeting and repair"
+        ]
+      },
+      {
+        "id": "lang.fil.intro.v1.4",
+        "front": "Ask a friend what their name is.",
+        "back": "Ano ang pangalan mo?",
+        "links": {
+          "guide": "planned.language.filipino"
+        },
+        "tags": [
+          "Filipino",
+          "First meeting and repair"
+        ]
+      },
+      {
+        "id": "lang.fil.intro.v1.5",
+        "front": "Ask an unfamiliar adult their name respectfully.",
+        "back": "Ano po ang pangalan ninyo? (Ano po ang pangalan n’yo? is a common shortened form.)",
+        "links": {
+          "guide": "planned.language.filipino"
+        },
+        "tags": [
+          "Filipino",
+          "First meeting and repair"
+        ]
+      },
+      {
+        "id": "lang.fil.intro.v1.6",
+        "front": "Reply that you are fine, then thank your friend.",
+        "back": "Mabuti naman, salamat. (Okay lang is another natural reply if you are just okay.)",
+        "links": {
+          "guide": "planned.language.filipino"
+        },
+        "tags": [
+          "Filipino",
+          "First meeting and repair"
+        ]
+      },
+      {
+        "id": "lang.fil.intro.v1.7",
+        "front": "Thank a teacher respectfully.",
+        "back": "Salamat po.",
+        "links": {
+          "guide": "planned.language.filipino"
+        },
+        "tags": [
+          "Filipino",
+          "First meeting and repair"
+        ]
+      },
+      {
+        "id": "lang.fil.intro.v1.8",
+        "front": "Tell a teacher that you did not understand.",
+        "back": "Hindi ko po naintindihan.",
+        "links": {
+          "guide": "planned.language.filipino"
+        },
+        "tags": [
+          "Filipino",
+          "First meeting and repair"
+        ]
+      },
+      {
+        "id": "lang.fil.intro.v1.9",
+        "front": "Ask a speaker politely to repeat what they said.",
+        "back": "Puwede po bang ulitin? (Pakiulit po is another short request.)",
+        "links": {
+          "guide": "planned.language.filipino"
+        },
+        "tags": [
+          "Filipino",
+          "First meeting and repair"
+        ]
+      },
+      {
+        "id": "lang.fil.intro.v1.10",
+        "front": "Why might you say kayo to one person instead of ka?",
+        "back": "Kayo is plural “you” and can also respectfully address one person; po is a separate politeness marker.",
+        "links": {
+          "guide": "planned.language.filipino"
+        },
+        "tags": [
+          "Filipino",
+          "First meeting and repair"
+        ]
+      }
+    ]
+  ],
+  [
+    {
+      "id": "universal:mental-next-ten-v1",
+      "title": "Mental development · Next 10 minutes",
+      "description": "4 concepts; no diagnostic or mastery claim."
+    },
+    [
+      {
+        "id": "knowledge.psychology.next-ten.recall.1",
+        "front": "What is the difference between a goal and an observable first move? Give an example.",
+        "back": "A goal describes an outcome; a first move is a specific action you can begin now, such as opening one worked example and writing its formula. Choose a feasible cue for it.",
+        "links": {
+          "article": "knowledge.psychology.next-ten"
+        },
+        "tags": [
+          "Mental development"
+        ]
+      },
+      {
+        "id": "knowledge.psychology.next-ten.recall.2",
+        "front": "How can you make a useful if–then plan when notifications are distracting?",
+        "back": "Name an actual situation and action: after I sit down, I open the first exercise and silence non-essential alerts for the block. Keep necessary contacts/resources available; this is optional and adjustable.",
+        "links": {
+          "article": "knowledge.psychology.next-ten"
+        },
+        "tags": [
+          "Mental development"
+        ]
+      },
+      {
+        "id": "knowledge.psychology.next-ten.recall.3",
+        "front": "What should you do when you notice you drifted or a genuine need interrupts you?",
+        "back": "Return to the next visible first move when that is feasible, or deliberately stop to address rest, urgency or another important responsibility. A lapse is not a reason to punish yourself or restart a streak.",
+        "links": {
+          "article": "knowledge.psychology.next-ten"
+        },
+        "tags": [
+          "Mental development"
+        ]
+      },
+      {
+        "id": "knowledge.psychology.next-ten.recall.4",
+        "front": "What is better evidence of learning than screen time or reading completion?",
+        "back": "Try retrieval or a fresh application without looking, check the reasoning against feedback, and revisit later. One correct answer or self-mark does not prove broad or lasting mastery.",
+        "links": {
+          "article": "knowledge.psychology.next-ten"
+        },
+        "tags": [
+          "Mental development"
+        ]
+      }
+    ]
+  ],
+  [
+    {
+      "id": "universal:lc2028:maths:quadratic-graphs",
+      "title": "Complete the square and sketch quadratics · concepts",
+      "description": "2 concept prompts, separate from independent problem practice."
+    },
+    [
+      {
+        "id": "lc2028:maths:quadratic-graphs:recall:1",
+        "front": "Vertex x-coordinate?",
+        "back": "−b/(2a).",
+        "links": {
+          "topic": "lc2028:maths:quadratic-graphs"
+        },
+        "tags": [
+          "LC 2028",
+          "Mathematics",
+          "Complete the square and sketch quadratics"
+        ]
+      },
+      {
+        "id": "lc2028:maths:quadratic-graphs:recall:2",
+        "front": "If a<0, vertex is?",
+        "back": "Maximum.",
+        "links": {
+          "topic": "lc2028:maths:quadratic-graphs"
+        },
+        "tags": [
+          "LC 2028",
+          "Mathematics",
+          "Complete the square and sketch quadratics"
+        ]
+      }
+    ]
+  ],
+  [
+    {
+      "id": "universal:lc2028:physics:resistor-networks",
+      "title": "Series and parallel resistor networks · concepts",
+      "description": "2 concept prompts, separate from independent problem practice."
+    },
+    [
+      {
+        "id": "lc2028:physics:resistor-networks:recall:1",
+        "front": "Same quantity in series?",
+        "back": "Current.",
+        "links": {
+          "topic": "lc2028:physics:resistor-networks"
+        },
+        "tags": [
+          "LC 2028",
+          "Physics",
+          "Series and parallel resistor networks"
+        ]
+      },
+      {
+        "id": "lc2028:physics:resistor-networks:recall:2",
+        "front": "Same quantity in parallel?",
+        "back": "Potential difference.",
+        "links": {
+          "topic": "lc2028:physics:resistor-networks"
+        },
+        "tags": [
+          "LC 2028",
+          "Physics",
+          "Series and parallel resistor networks"
+        ]
+      }
+    ]
+  ],
+  [
+    {
+      "id": "universal:lc2028:chemistry:limiting-yield",
+      "title": "Limiting reagents and percentage yield · concepts",
+      "description": "2 concept prompts, separate from independent problem practice."
+    },
+    [
+      {
+        "id": "lc2028:chemistry:limiting-yield:recall:1",
+        "front": "Limiting comparison?",
+        "back": "n divided by balanced coefficient.",
+        "links": {
+          "topic": "lc2028:chemistry:limiting-yield"
+        },
+        "tags": [
+          "LC 2028",
+          "Chemistry",
+          "Limiting reagents and percentage yield"
+        ]
+      },
+      {
+        "id": "lc2028:chemistry:limiting-yield:recall:2",
+        "front": "Yield percent formula?",
+        "back": "Actual/theoretical ×100.",
+        "links": {
+          "topic": "lc2028:chemistry:limiting-yield"
+        },
+        "tags": [
+          "LC 2028",
+          "Chemistry",
+          "Limiting reagents and percentage yield"
+        ]
+      }
+    ]
+  ]
+]
