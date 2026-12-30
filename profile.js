@@ -208,7 +208,7 @@
    if(src)img.src=src;else if(fallback)img.src=fallback;else img.remove();
    return img;
  }
- const defaultPresentation={avatarSize:132,avatarZoom:100,avatarX:50,avatarY:50,bannerHeight:260,bannerZoom:100,bannerX:50,bannerY:25,accent:'#FFFFFF'};
+ const defaultPresentation={avatarSize:112,avatarZoom:100,avatarX:50,avatarY:50,bannerHeight:220,bannerZoom:100,bannerX:50,bannerY:25,accent:'#FFFFFF'};
  function presentation(settings={}){
    const raw=settings.profilePresentation||{},out={...defaultPresentation};
    const bounds={avatarSize:[72,160],avatarZoom:[100,220],avatarX:[0,100],avatarY:[0,100],bannerHeight:[180,360],bannerZoom:[100,200],bannerX:[0,100],bannerY:[0,100]};
@@ -272,9 +272,9 @@
  scroll.insertBefore(summary,body);summary.append(identity);summary.after(tabRoot);const completionNav=add('div','','profileCompletionNav',scroll);tabRoot.after(completionNav);
  const completionButtons=['Overview','Hall of Fame','Statistics','History'].map((name,i)=>{const b=add('button',name,'',completionNav);b.type='button';b.onclick=()=>{completionTab=i;render();scroll.scrollTop=0};return b});
  const banner=add('div','','sky',identity);
- const edit=add('button','Edit Profile','',banner);
+ const edit=add('button','Edit Profile','profileEditAction',banner);edit.type='button';
  const info=identity.querySelector('div');
- info.replaceChildren();
+ info.classList.add('profileIdentityMeta');info.replaceChildren();
  const playerName=add('span','Guest','founder-name',info);
  playerName.style.cssText='display:inline-flex;align-items:center;gap:.22em;line-height:1.15';
  const locationLabel=add('small','','',info),playerIdLabel=add('small','','',info),badge=add('button','','',info);playerIdLabel.id='profilePlayerId';playerIdLabel.hidden=true;const details=add('details','','playerIdDetails',info);add('summary','Profile details','',details);details.append(playerIdLabel);
@@ -491,7 +491,7 @@
    summary.querySelector('.xp')?.remove();
    grid([['Tier',power+' - '+scale[power]],['Streak',duration(a.run)],['Global rank',(visitor?visitor.rank:UC.self?.rank)?'#'+(visitor?visitor.rank:UC.self.rank):'Unranked']],summary);
    const rank=summary.querySelector('.pGrid')?.lastElementChild;
-   if(rank){rank.onclick=UC.directory;rank.tabIndex=0;rank.setAttribute('role','button');rank.onkeydown=e=>{if(e.key==='Enter')UC.directory()};rank.title='Browse members and verified achievements'}
+   if(rank){rank.onclick=UC.directory;rank.tabIndex=0;rank.setAttribute('role','button');rank.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();UC.directory()}};rank.title='Browse members and verified achievements'}
    summary.firstChild.title=earned+' / '+total+' achievement stages. Every 10% advances one tier.';
    const xp=add('div','','xp',summary);
    const pct=100*earned/total;
@@ -662,7 +662,7 @@
  function render(){
    root.classList.toggle('public-view',!!visitor);
    root.classList.toggle('profileMain',tab===0);root.classList.toggle('profileCompletionist',tab===1);root.classList.toggle('profileActivity',tab===2);
-   edit.textContent=visitor?'Copy Profile Link':'Edit Profile';badge.disabled=false;badge.tabIndex=visitor?-1:0;badge.setAttribute('aria-disabled',String(!!visitor));tabs.forEach(b=>b.hidden=false);
+   edit.textContent=visitor?'Copy Profile Link':'Edit Profile';edit.setAttribute('aria-label',edit.textContent);edit.title=edit.textContent;badge.disabled=false;badge.tabIndex=visitor?-1:0;badge.setAttribute('aria-disabled',String(!!visitor));tabs.forEach(b=>b.hidden=false);
    const data=visitor?{daily:visitor.progress?.daily||{},records:visitor.progress?.records||{}}:questStore.snapshot();
    if(!visitor)achievementProgress.reconcile(data.records);
    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));completionNav.hidden=tab!==1;completionButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===completionTab));

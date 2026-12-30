@@ -42,6 +42,17 @@ with sync_playwright() as pw:
    if device in ['desktop','mobile']:
     p.evaluate('document.fonts.ready');p.mouse.move(1,1);p.screenshot(path=str(OUT/f'{device}-{label}.png'))
   assert p.locator('#pTabs button').all_inner_texts()==['Main','Completionist','Activity'];assert p.locator('.profileSummary>.pGrid').is_visible();stats=p.locator('.profileSummary>.pGrid').inner_text();assert 'Tier' in stats and 'Streak' in stats and 'Global rank' in stats;widths=p.locator('#pTabs button').evaluate_all('(xs)=>xs.map(x=>x.getBoundingClientRect().width)');assert max(widths)-min(widths)<2 and abs(sum(widths)-p.locator('#pTabs').bounding_box()['width'])<=4,widths;shot('guest-main')
+  # Shared compact identity and stats: side by side at desktop/tablet widths,
+  # contiguous stacked rows at narrow widths. Preserve the editable sizes.
+  header=p.locator('#identity').bounding_box();meta=p.locator('.profileIdentityMeta').bounding_box();rank_grid=p.locator('.profileSummary>.pGrid').bounding_box();cover=p.locator('#identity .sky').bounding_box()
+  assert abs(cover['height']-(220 if w>=760 else 121))<=3,(device,cover)
+  assert p.locator('#identity').evaluate('(e)=>getComputedStyle(e).backgroundColor')=='rgb(0, 0, 0)'
+  if w>=760:
+   assert rank_grid['y']<header['y']+header['height'] and rank_grid['x']>=meta['x']+meta['width']-3,(device,meta,rank_grid)
+   assert abs(rank_grid['y']+rank_grid['height']-(header['y']+header['height']))<25,(device,header,rank_grid)
+  else:
+   assert abs(rank_grid['y']-(header['y']+header['height']))<=2,(device,header,rank_grid)
+  assert p.locator('.profileEditAction').get_attribute('aria-label')=='Edit Profile'
   p.get_by_role('button',name='Completionist',exact=True).click();assert p.locator('.profileSummary>.pGrid').is_visible();assert p.locator('.profileSummary>.pGrid').inner_text()==stats;assert p.locator('.profileSummary>.xp').is_visible();assert p.locator('.domainList').count()==1;assert p.locator('.radar').count()==1;p.get_by_role('button',name='Hall of Fame',exact=True).click();assert p.locator('.shelf').count()>=1;p.locator('#pBack').click()
   # Public viewing, with real legacy text, actual server-provided reason shape and fixture posts.
   member={'id':'fixture-member','player_id':42,'name':'Fixture player','reason':'Verified fixture','founder':False,'bio':':: __Original underline__\n  preserved  ','status':'Synthetic status','appearance':{'region':'IE','avatar':'https://fixture.invalid/avatar.svg','banner':'https://fixture.invalid/banner.svg','frame':'Fortnite Victory Crown'},'title':{'id':'award-a','name':'Fixture title','detail':'Example earned title','color':'#f29ba2'},'posts':[{'id':'p-a','author':'fixture-member','body':'A pinned post **bold**','pinned':True,'created':'2026-12-26T12:00:00Z'},{'id':'p-b','author':'fixture-member','body':'Another post','pinned':False,'created':'2026-12-25T12:00:00Z'}],'progress':{'entries':{},'daily':{},'records':{}},'verified':[]}
