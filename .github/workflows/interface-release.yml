@@ -55,6 +55,7 @@ jobs:
           python tests/dashboard-typography-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-typography
           python tests/dashboard-layout-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-layout
           python tests/dashboard-accessibility-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-accessibility
+          python tests/dashboard-navigation-browser.py --engine ${{ matrix.engine }} --output /tmp/uc-navigation
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -66,4 +67,5 @@ jobs:
             /tmp/uc-typography
             /tmp/uc-layout
             /tmp/uc-accessibility
+            /tmp/uc-navigation
           if-no-files-found: warn

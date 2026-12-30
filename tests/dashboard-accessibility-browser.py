@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as mount:
             # all existing assertions remain unchanged.
             page.goto(url,wait_until='load',timeout=120000);page.evaluate('document.fonts.ready');page.locator('a[href="#dashboard"]').click();page.locator('#quests[aria-hidden="false"]').wait_for();page.wait_for_timeout(200)
             mobile=w<1000
-            if mobile:page.locator('[data-dashboard-section=plan]').tap()
+            (page.locator('[data-dashboard-section=plan]').tap() if mobile else page.locator('[data-dashboard-section=plan]').click())
             row=page.locator('#dTodoList [data-todo-id=p3]')
             checkbox=row.get_by_role('checkbox',name='Complete: Read history')
             assert checkbox.locator('.dash-todo-text').inner_text()=='Read history'
@@ -67,7 +67,7 @@ with tempfile.TemporaryDirectory() as mount:
             (pin.tap() if mobile else pin.click())
             assert row.get_by_role('checkbox',name='Complete: Read history').get_attribute('aria-checked')=='false'
             assert row.get_by_role('button',name='Prioritise: Read history').is_visible()
-            if mobile:page.locator('[data-dashboard-section=activity]').tap()
+            (page.locator('[data-dashboard-section=activity]').tap() if mobile else page.locator('[data-dashboard-section=activity]').click())
             page.locator('#dHeatScroll').scroll_into_view_if_needed()
             page.locator('#dHeatScroll').evaluate('e=>e.scrollLeft=e.scrollWidth')
             labels=page.locator('#dHeatMonths').evaluate("""e=>{const r=e.getBoundingClientRect(),labels=[...e.children].map(c=>{const range=document.createRange();range.selectNodeContents(c);const b=range.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom}});return {top:r.top,bottom:r.bottom,labels}}""")

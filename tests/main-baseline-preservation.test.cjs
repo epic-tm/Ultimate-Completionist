@@ -44,10 +44,12 @@ const treeArtOnly=[
 const packVersion=sha(fs.readFileSync(path.join(root,'assets/achievement-icons/manifest.json'))).slice(0,16);
 const scriptPair='<script src="achievement-sprite-pack.js?v='+packVersion+'"></script><script src="achievement-sprites.js?v=1"></script>';
 const dashboardTypographyCacheOnly=['dashboard.css','dashboard.js','quests.js'].map(file=>[file+'?v=typography-20261229',file+'?v=main-refinement1']);
+// Reviewed Settings icon is preserved through the existing dynamic status label.
+const settingsLabelOnly=[["($('qSyncLabel')||status).textContent=label.includes('Retry')?'Settings - Retry':'Settings';","status.textContent=label.includes('Retry')?'Settings - Retry':'Settings';"]];
 const profileSizes='#profile .event .ucAchievementSprite{width:32px;height:32px;flex:none}#profile .domainList .ucAchievementRootSprite{width:16px;height:16px;flex:none}';
 function preservedBytes(file){
  const bytes=fs.readFileSync(path.join(root,file));
- const edits=file==='profile.js'?profileArtOnly:file==='achievement-tree-v2.js'?treeArtOnly:file==='index.html'?[[scriptPair,''],[profileSizes,''],...dashboardTypographyCacheOnly]:file==='achievements-v2.html'?[[scriptPair,'']]:[];
+ const edits=file==='profile.js'?profileArtOnly:file==='achievement-tree-v2.js'?treeArtOnly:file==='sync.js'?settingsLabelOnly:file==='index.html'?[[scriptPair,''],[profileSizes,''],...dashboardTypographyCacheOnly]:file==='achievements-v2.html'?[[scriptPair,'']]:[];
  if(!edits.length)return bytes;
  let source=bytes.toString('utf8');
  for(const [next,old] of edits){assert.equal(source.split(next).length,2,'Exact reviewed art substitution only: '+file);source=source.replace(next,old)}
@@ -64,13 +66,23 @@ const reviewedTrainingHub=["<main id=\"minigames\" class=\"ucHub\" inert aria-hi
 assert.equal(outside.split(reviewedTrainingHub[0]).length,2,'Exact reviewed Training hub substitution');outside=outside.replace(...reviewedTrainingHub);
 const reviewedWipCTA="<button id=\"wipOpen\" type=\"button\" onclick=\"location.assign(document.baseURI+'wip/index.html')\">Work in Progress</button>";
 assert.equal(outside.split(reviewedWipCTA).length,2,'Exact WIP button substitution');outside=outside.replace(reviewedWipCTA,'');
+const reviewedAcademicsLabel=['<button id="libraryAcademics" onclick="openStudy()">Academics</button>','<button onclick="openStudy()">Learning Hall</button>'];
+assert.equal(outside.split(reviewedAcademicsLabel[0]).length,2,'Exact reviewed Academics hub label');outside=outside.replace(...reviewedAcademicsLabel);
+assert.equal(idx.split('<span class="d-icon" data-icon="gear"></span><span id="qSyncLabel">Settings</span>').length,2,'Settings visible icon and independent label');
 const reviewedLibraryHub=["<section><h1>Library</h1><button id=\"learningReleaseOpen\" type=\"button\" onclick=\"location.assign(document.baseURI+'learning/index.html')\">Explore books</button><button data-founder-lock", "<section><h1>Library</h1><button data-founder-lock"];
 assert.equal(outside.split(reviewedLibraryHub[0]).length,2,"Exact reviewed Library hub substitution");outside=outside.replace(...reviewedLibraryHub);
 const reviewedMenuMobileCSS='<style id="menu-mobile-refinement">\n#menuScene nav>:is(a,button):not(:disabled):active{filter:brightness(.91)!important;box-shadow:inset 2px 3px #0007,inset -2px -2px #ffffff42}\n@media (max-width:540px), (max-height:540px) and (orientation:landscape){\n #menuScene nav{grid-auto-rows:44px;gap:8px}\n #menuScene nav>a,#menuScene nav>button{aspect-ratio:auto;min-height:44px;height:44px;align-self:stretch;text-align:center;padding-block:0;white-space:nowrap}\n #menuScene nav>a::after{inset:0}\n}\n@media (max-width:540px) and (orientation:portrait){\n #menuScene nav{width:min(86vw,440px)}\n}\n@media (max-height:540px) and (orientation:landscape){\n #menuScene nav{gap:6px}\n}\n</style>';
 assert.equal(outside.split(reviewedMenuMobileCSS).length,2,"Exact reviewed menu mobile CSS only");outside=outside.replace(reviewedMenuMobileCSS,'');
 const reviewedProfileLabel='>Profile</a></nav>';
 assert.equal(outside.split(reviewedProfileLabel).length,2,"Exact reviewed Profile label");outside=outside.replace(reviewedProfileLabel,'>Player Profile</a></nav>');
+const reviewedDashboardFocusCache=[["dashboard.css?v=dashboard-focus-v3", "dashboard.css?v=dashboard-touch1"], ["dashboard.js?v=dashboard-focus-v3", "dashboard.js?v=dashboard-touch1"], ["quests.js?v=dashboard-focus-v3", "quests.js?v=layout-20261229"], ["portal.js?v=dashboard-focus-v3", "portal.js?v=dashboard-layout1"], ["sync.js?v=dashboard-focus-v3", "sync.js?v=release263"]];
+for(const [next,old] of reviewedDashboardFocusCache){assert.equal(outside.split(next).length,2,'Exact reviewed Dashboard release cache tag: '+next);outside=outside.replace(next,old)}
 assert.equal(sha(outside.replaceAll('dashboard-touch1','typography-20261229').replaceAll('layout-20261229','typography-20261229').replace('portal.js?v=dashboard-layout1','portal.js?v=guest-access1')),'4d5b3c1cf045fcfb687c8b1dc7865f3745a483dc6748194ad3bb72557927ab2a','Non-Dashboard entrypoint preserved');
+const setTestStatus=new Function('$','status','label',settingsLabelOnly[0][0]);
+const iconAndLabel={textContent:'unchanged icon wrapper'},labelSpan={textContent:''};
+setTestStatus(()=>labelSpan,iconAndLabel,'Retry');assert.equal(labelSpan.textContent,'Settings - Retry');assert.equal(iconAndLabel.textContent,'unchanged icon wrapper');
+setTestStatus(()=>labelSpan,iconAndLabel,'Offline');assert.equal(labelSpan.textContent,'Settings');assert.equal(iconAndLabel.textContent,'unchanged icon wrapper');
+setTestStatus(()=>null,iconAndLabel,'Retry');assert.equal(iconAndLabel.textContent,'Settings - Retry','Cached old markup still supported');
 for(const [file,expected] of Object.entries(original))assert.equal(sha(preservedBytes(file)),expected,file+' changed beyond art-binding allowance');
 for(const [file,expected] of Object.entries({'index.html':'46373d7b14e81104944743198f612eeddf50059c81e06a1807012c5d298aaa1b','achievements-v2.html':'d1741e6a4d7d7236e74a65433f872b1fe4113bc06f71617304be617b2fe78bea'})){
  const font=fs.readFileSync(path.join(root,file),'utf8').match(/@font-face\s*\{[^}]+\}/g);
