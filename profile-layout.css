@@ -1,0 +1,185 @@
+/* Profile composition. Loaded after social.css so shared UI rules do not
+   accidentally change the scale of this page. The game views remain untouched. */
+#profile {
+  --p-surface: #000;
+  --p-line: #222;
+  --p-muted: #a4a4a4;
+  --p-body: 14px;
+  --p-meta: 12px;
+  --p-heading: 16px;
+  --p-gutter: 16px;
+  font-size: var(--p-body);
+  text-shadow: none;
+}
+#profile > section {width: min(calc(100% - 24px), 1120px); gap: 8px; padding-block: 10px}
+#profile header:has(#ucMembers) {display: grid; grid-template-columns: 90px minmax(0,1fr) 90px; gap: 8px; margin: 0}
+#profile header:has(#ucMembers) h1 {font-size: 19px; line-height: 1.25; text-shadow: 1px 1px #000}
+#profile header #pBack, #profile header #ucMembers {
+  min-height: 36px; width: auto; min-width: 0; padding: 4px 10px; font-size: 13px;
+  color: #ddd; background: #080808; border: 1px solid #444;
+  box-shadow: none; text-shadow: none;
+}
+#profile #pScroll {gap: 8px; scrollbar-color: #444 #000}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: 0;
+  background: var(--p-surface); border: 1px solid var(--p-line);
+  min-width: 0; box-shadow: none; isolation: isolate;
+}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity {
+  --size: var(--profile-avatar-size,112px);
+  --height: var(--profile-banner-height,220px);
+  display: grid; grid-template-columns: minmax(0,1fr);
+  grid-template-rows: var(--height) auto; align-items: start;
+  padding: 0 var(--p-gutter) 10px;
+  background: #000; border: 0; box-shadow: none; overflow: visible;
+  margin: 0; min-width: 0; min-height: calc(var(--height) + var(--size)/2 + 20px);
+}
+#profile #pScroll .profileSummary #identity .sky {
+  margin-inline: calc(-1 * var(--p-gutter)); border-bottom: 1px solid #222;
+  height: 100%; min-height: 0;
+}
+#profile #identity .portrait {box-shadow: 0 0 0 4px #000}
+#profile #pScroll .profileSummary #identity > div.profileIdentityMeta:not(.sky):not(.portrait) {
+  grid-column: 1; grid-row: 2; width: 100%; max-width: 100%; min-width: 0;
+  padding: 9px 0 0 calc(var(--size) + 15px); margin: 0;
+  display: grid; justify-items: start; gap: 3px; align-content: start; line-height: 1.3;
+}
+#profile #identity .founder-name.ucNameInline {
+  font-size: 24px; line-height: 1.2; max-width: 100%; min-width: 0;
+}
+#profile #identity .founder-name .ucCheck {width: 20px!important; height: 20px!important; flex-basis: 20px!important}
+#profile #identity .profileIdentityMeta > small {font-size: var(--p-meta); color: var(--p-muted); margin: 0; letter-spacing: 0; text-shadow: none}
+#profile #identity #titleBadge {
+  width: fit-content; max-width: 100%; min-height: 26px; margin: 0; padding: 3px 0;
+  font-size: 13px; font-weight: normal; line-height: 1.3;
+  background: transparent!important; border: 0!important; box-shadow: none!important;
+  text-shadow: none; overflow-wrap: anywhere;
+}
+#profile #identity #titleBadge[aria-disabled=true] {cursor: default}
+#profile #identity #titleBadge svg {filter: none}
+#profile #identity>.ucAvatarStatus {
+  left: calc(var(--p-gutter) + var(--size) + 15px);
+  top: auto; bottom: calc(100% - var(--height) + 9px);
+  max-width: min(250px,calc(100% - var(--size) - 2*var(--p-gutter) - 28px));
+  min-height: 0; padding: 6px 10px; font-size: 13px; line-height: 1.3;
+  background: #080808; color: #eee; border: 1px solid #444; border-radius: 9px;
+  box-shadow: 0 2px 6px #0008;
+}
+#profile #identity>.ucAvatarStatus:before {left: -16px; top: 4px}
+#profile #identity>.ucAvatarStatus:after {left: -10px; top: 12px}
+#profile #identity .ucAvatarStatus .ucEmoji {width: 1.15em!important; height: 1.15em!important}
+#profile #identity .sky .profileEditAction {
+  top: 8px; right: 8px; width: 36px; height: 36px; min-height: 36px;
+  padding: 0; font-size: 0; color: #fff; background: #000c; border: 1px solid #656565;
+  border-radius: 5px; box-shadow: none; text-shadow: none;
+}
+#profile #identity .sky .profileEditAction::after {
+  content: '✎'; font: 20px/1 system-ui,sans-serif;
+}
+#profile.public-view #identity .sky .profileEditAction::after {content: '↗'}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) .profileSummary>.pGrid {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0;
+  grid-column: 1; grid-row: 2; margin: 0; padding: 8px 8px 11px;
+  align-items: stretch; position: relative; z-index: 1; background: #000;
+  border: 0; box-shadow: none; min-width: 0;
+}
+#profile .profileSummary>.pGrid > div {
+  padding: 0 5px; font-size: 15px; line-height: 1.3; min-width: 0;
+  overflow-wrap: anywhere; text-shadow: none; border: 0;
+}
+#profile .profileSummary>.pGrid > div+div {border-left: 1px solid #303030}
+#profile .profileSummary>.pGrid > div:nth-child(2)::before {width: 9px; height: 11px; margin-right: 4px}
+#profile .profileSummary>.pGrid small {font-size: 11px; color: var(--p-muted); line-height: 1.4; margin-top: 3px; text-shadow: none}
+#profile .profileSummary>.pGrid [role=button] {cursor: pointer}
+#profile .profileSummary>.pGrid [role=button]:focus-visible {outline: 1px solid var(--profile-accent); outline-offset: -2px}
+#profile.profileCompletionist .profileSummary>.xp {
+  grid-column: 1/-1; grid-row: 3; background: #000; border: 0; border-top: 1px solid var(--p-line);
+  margin: 0; padding: 7px var(--p-gutter) 10px;
+  grid-template-columns: minmax(0,1fr) auto;
+}
+#profile .profileSummary>.xp span,#profile .profileSummary>.xp strong {font-size: 13px}
+#profile .profileSummary>.xp .track {height: 8px; border: 0; background: #252525; box-shadow: none}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs {
+  background: #000; border: 1px solid var(--p-line);
+}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs button {
+  min-height: 40px; font-size: 13px; letter-spacing: 0; box-shadow: none;
+  border-bottom-width: 2px; outline-offset: -2px;
+}
+#profile #pTabs button::after,#profile #pTabs button[aria-pressed=true]::after,#profile #pTabs button:hover::after {height: 2px}
+#profile .profileCompletionNav {gap: 0; padding: 0}
+#profile .profileCompletionNav button {background: transparent; border: 0; border-bottom: 2px solid transparent; min-height: 36px; font-size: 12px}
+#profile .profileCompletionNav button[aria-pressed=true] {border-color: var(--profile-accent)}
+#profile.profileMain #pContent,#profile.profileActivity #pContent {
+  background: transparent; border: 0; padding: 0 0 12px; min-width: 0;
+}
+#profile .profileMainCanvas {grid-template-columns: minmax(0, 2fr) minmax(0,3fr); gap: 12px; align-items: start}
+#profile .profileBio,#profile .profileMainPin,#profile .profileMainPosts .ucCard,#profile.profileActivity .ucCard {
+  background: #000; border: 1px solid var(--p-line); border-radius: 3px;
+  box-shadow: none; padding: 12px; min-width: 0;
+}
+#profile .profileBio > h3,#profile .profilePostHead > h3,#profile .profileMainPin > h3 {
+  font-size: var(--p-heading); line-height: 1.3; font-weight: normal; letter-spacing: 0;
+  margin: 0 0 8px; padding: 0; color: #eee; border: 0; white-space: normal;
+}
+#profile .profilePostHead > h3 {margin: 0}
+#profile .profileMainPosts {gap: 8px; min-width: 0}
+#profile .profilePostHead {background: #000; padding: 4px 12px; border: 1px solid var(--p-line); min-height: 40px; gap: 6px}
+#profile .profilePostHead .profileTextAction {font-size: 12px; min-height: 32px}
+#profile .profileMainPin {gap: 6px}
+#profile .profileMainPin .ucCard {border: 0; padding: 0; box-shadow: none}
+#profile .profilePostByline {font-size: 13px; gap: 8px}
+#profile .profilePostByline .portrait {width: 32px}
+#profile :is(.profileMainCanvas,#pContent>.socialBody) .ucCard {gap: 8px}
+#profile :is(.profileMainCanvas,#pContent>.socialBody) .ucText,
+#profile .profileEditorPage .ucRichPreview .ucText {
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size: 14px; letter-spacing: 0; line-height: 1.55; text-shadow: none;
+}
+#profile .profileMainCanvas small,#profile.profileActivity #pContent small {font-size: 12px; text-shadow: none; color: var(--p-muted)}
+#profile .profileMainPosts > small {background: #000; border: 1px solid var(--p-line); padding: 12px}
+#profile .playerIdDetails {font-size: 12px; margin-block: 8px 0}
+#profile .playerIdDetails summary {min-height: 36px}
+#profile.profileActivity #pContent>.socialBody {max-width: none; margin: 0; gap: 8px}
+#profile.profileActivity #pContent>.socialBody .ucEditor {background: #000; border: 1px solid var(--p-line); padding: 12px; font-size: var(--p-body)}
+#profile .profileEditorPanel>h2 {font-size: 18px; padding: 12px 16px}
+#profile .profileEditorPage .profileEditorField {font-size: 13px; margin-bottom: 10px}
+#profile .profileEditorPage .profileSlider {font-size: 13px; margin-bottom: 10px}
+#profile .profileEditorPage .ucEditor textarea,#profile.profileActivity .ucEditor textarea {
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size: 14px;
+  line-height: 1.5; border: 1px solid #555; background: #090909;
+}
+@media(min-width: 760px) {
+  #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary {
+    grid-template-columns: minmax(0, 57fr) minmax(0,43fr);
+  }
+  #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity {grid-column: 1/-1; grid-row: 1; padding-bottom: 14px}
+  #profile #pScroll .profileSummary #identity > div.profileIdentityMeta:not(.sky):not(.portrait) {max-width: 56%; min-height: calc(var(--size)/2 + 4px)}
+  #profile:is(.profileMain,.profileCompletionist,.profileActivity) .profileSummary>.pGrid {
+    grid-column: 2; grid-row: 1; align-self: end; margin: 0 12px 13px 0; padding: 8px 0; background: transparent;
+  }
+}
+@media(max-width: 759px) {
+  #profile {--p-gutter: 12px}
+  #profile > section {width: calc(100% - 12px); padding-block: 6px; gap: 6px}
+  #profile header:has(#ucMembers) {grid-template-columns: 68px minmax(0,1fr) 68px; gap: 4px}
+  #profile header:has(#ucMembers) h1 {font-size: 15px}
+  #profile header #pBack,#profile header #ucMembers {font-size: 12px; min-height: 40px; padding-inline: 5px}
+  #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity {
+    --size: calc(var(--profile-avatar-size,112px)*.7727);
+    --height: calc(var(--profile-banner-height,220px)*.55);
+    padding-bottom: 5px;
+  }
+  #profile #pScroll .profileSummary #identity > div.profileIdentityMeta:not(.sky):not(.portrait) {padding: 8px 0 0 calc(var(--size) + 12px)}
+  #profile #identity .founder-name.ucNameInline {font-size: 21px}
+  #profile #identity .profileIdentityMeta > small {font-size: 11px}
+  #profile #identity #titleBadge {font-size: 11px}
+  #profile .profileSummary>.pGrid > div {font-size: 13px}
+  #profile .profileSummary>.pGrid small {font-size: 10px}
+  #profile .profileMainCanvas {grid-template-columns: minmax(0,1fr); gap: 8px}
+  #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs button {min-height: 44px}
+}
+@media(pointer: coarse) {
+  #profile #identity .sky .profileEditAction {width: 44px; height: 44px; min-height: 44px}
+  #profile header #pBack,#profile header #ucMembers {min-height: 44px}
+}
