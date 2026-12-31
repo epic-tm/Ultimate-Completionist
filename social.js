@@ -129,7 +129,7 @@
  }
  // The current RPC replaces all profile fields; omitted editor fields must
  // round-trip from authenticated self, not from local preview/form defaults.
- const appearanceFields=['region','avatar','banner','frame'];
+ const appearanceFields=['region','avatar','banner','background','frame'];
  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
  async function saveProfile(changes={},expectedUid=user?.id){
   if(!user||!me()||me().id!==user.id||expectedUid!==user.id)throw Error('Account changed. Please reopen.');
@@ -153,12 +153,13 @@
    for(const key of Object.keys(a)){
     const val=a[key];
     if(typeof val!=='string')throw Error('Invalid '+key+'.');
-    if((key==='avatar'||key==='banner')&&val&&!url(val))throw Error('Use a direct HTTPS image link.');
+    if((key==='avatar'||key==='banner'||key==='background')&&val&&(!url(val)||Array.from(val).length>2000))throw Error('Use a direct HTTPS image link.');
     if(key==='region'&&!/^([A-Z]{2})?$/.test(val))throw Error('Invalid country or region.');
     if(key==='frame'&&(!val||Array.from(val).length>100))throw Error('Invalid decoration.');
     if(val!==(appearance[key]??(key==='frame'?'None':''))){appearance[key]=val;changed=true}
    }
   }
+  if(own(changes.appearance||{},'background')&&JSON.stringify(appearance).length+2*Object.keys(appearance).length>6000)throw Error('Profile image links are too long together. Use shorter URLs.');
   let equipChanged=false;
   if(own(changes,'titleId')){
    const id=changes.titleId;
