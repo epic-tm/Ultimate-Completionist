@@ -397,3 +397,17 @@
 #profile .profileMainProgress:not(.profileFirstReveal) .radar svg,#profile .profileMainProgress:not(.profileFirstReveal) .profileMiniTrack span{animation:none}
 #profile .profileFirstReveal::before{content:"";position:absolute;inset:4px;pointer-events:none;z-index:2;background:linear-gradient(180deg,transparent 0 46%,#dce8f418 50%,transparent 54%);animation:ucScreenSweep .65s ease-out both}
 @keyframes ucScreenSweep{from{transform:translateY(-80%);opacity:.9}to{transform:translateY(80%);opacity:0}}
+/* Pin the instrument rail to the chassis itself, not the legacy identity grid. */
+#profile #pScroll .profileSummary #identity>div.playerIdDetails:not(.sky):not(.portrait){position:absolute;inset:3px auto auto 12px;grid-area:auto;display:flex;align-items:center;width:max-content;max-width:calc(100% - 150px);height:23px;padding:0;margin:0;gap:7px;line-height:1;overflow:visible}
+#profile #pScroll .profileSummary #identity>div.playerIdDetails[hidden]{display:none}
+#profile #identity .profileBarcode{display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;overflow:hidden;padding:0 2px}
+#profile #identity .profileBarcode svg{display:block;position:static;width:100%;height:100%;margin:0;transform:none;max-height:100%}
+#profile #pScroll .profileSummary #identity>.pGrid>div:first-child{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;justify-items:center;column-gap:4px;padding-block:2px}
+#profile #pScroll .profileSummary #identity>.pGrid>div:first-child>.profileTierInsignia{grid-column:1;grid-row:1/3;position:static;width:30px;height:30px;margin:0;transform:none;align-self:center;justify-self:end}
+#profile #pScroll .profileSummary #identity>.pGrid>div:first-child>.profileTierValue{grid-column:2;grid-row:1;align-self:end}
+#profile #pScroll .profileSummary #identity>.pGrid>div:first-child>small{grid-column:2;grid-row:2;align-self:start;margin:4px 0 0}
+@media(max-width:759px){
+ #profile #pScroll .profileSummary #identity>div.playerIdDetails:not(.sky):not(.portrait){left:6px;gap:4px;max-width:calc(100% - 124px)}
+ #profile #pScroll .profileSummary #identity>.pGrid>div:first-child{grid-template-columns:24px minmax(0,1fr);column-gap:2px}
+ #profile #pScroll .profileSummary #identity>.pGrid>div:first-child>.profileTierInsignia{width:24px;height:24px}
+}
