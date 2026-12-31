@@ -1,0 +1,40 @@
+name: Profile review screenshots
+on:
+  pull_request:
+    paths:
+      - 'profile.js'
+      - 'profile.css'
+      - 'profile-layout.css'
+      - 'social.js'
+      - 'social.css'
+      - 'tests/profile-*.py'
+      - '.github/workflows/profile-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  profile:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        device: [desktop, mobile]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.62.0
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Profile visual and functionality regression
+        run: python tests/profile-main-browser.py --engine ${{ matrix.engine }} --device-group ${{ matrix.device }} --screenshots /tmp/uc-profile-main
+      - name: Shared rich editor regression
+        if: matrix.device == 'desktop'
+        run: python tests/profile-rich-editor-browser.py --engine ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chassis-profile-${{ matrix.engine }}-${{ matrix.device }}
+          path: /tmp/uc-profile-main/

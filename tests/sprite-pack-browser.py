@@ -149,7 +149,9 @@ with TemporaryDirectory() as mount:
             page.screenshot(path=str(out/f'{device}-profile-domain-art.png'))
             page.get_by_role('button',name='Hall of Fame',exact=True).click()
             shelf=page.locator('#pContent .shelf button')
-            assert shelf.count()==6
+            assert shelf.count()==7
+            assert shelf.nth(6).inner_text()=='Empty'
+            assert shelf.nth(6).locator('.ucAchievementSprite').count()==0
             for j,id in enumerate(ids):check_image(shelf.nth(j).locator('.ucAchievementSprite'),id,32)
             if current['id'] in mapped:check_image(shelf.nth(4).locator('.ucAchievementSprite'),current['id'],32)
             else:fallback(shelf.nth(4))
