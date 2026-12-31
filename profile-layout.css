@@ -412,3 +412,6 @@
  #profile #pScroll .profileSummary #identity>.pGrid>div:first-child>.profileTierInsignia{width:24px;height:24px}
 }
 #profile .year #pHeat button.heatCell{pointer-events:auto;cursor:pointer;touch-action:manipulation}
+/* The legacy profile stylesheet gives every SVG a large vertical margin.
+   Instrument glyphs are fixed-size artwork, not content charts. */
+#profile #identity .profileTierInsignia svg,#profile #identity .profileSocialIcon svg{display:block;margin:0;max-height:100%;padding:0;overflow:visible}
