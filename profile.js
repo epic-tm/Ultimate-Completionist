@@ -367,7 +367,7 @@
    openPanel('Edit Profile');panel.classList.add('profileEditorPanel');const closeEditor=add('button','×','profileEditorClose',panel);closeEditor.type='button';closeEditor.setAttribute('aria-label','Close editor');closeEditor.onclick=()=>panel.close();
    const uid=UC.uid,m=UC.self?.profile,initialAppearance=m?.appearance||prefs;
    const draft={...prefs,...initialAppearance,founder:questStore.founder},originalAppearance={region:draft.region||'',avatar:draft.avatar||'',banner:draft.banner||'',background:draft.background||'',frame:draft.frame||'None'};
-   const nextPresentation=presentation(draft),initialPresentation=JSON.stringify(nextPresentation),nextMusic={...(draft.profileMusic||{})};
+   const nextPresentation=presentation(draft),initialPresentation=JSON.stringify(nextPresentation),nextMusic={track:'',artist:'',link:'',cover:'',placement:'off',...(draft.profileMusic||{})},initialMusic=JSON.stringify(nextMusic);
    let titleId=m?.title?.id||null,selectedTitle=titleId;const pinChanges=new Map();
    const layout=add('div','','profileEditorLayout',panel),preview=add('div','','profileEditorPreview',layout),previewHero=add('div','','profilePreviewHero',preview),previewCover=add('div','','profilePreviewBanner',previewHero),previewIdentity=add('div','','profilePreviewIdentity',previewHero),previewMeta=add('div','','profilePreviewMeta',previewIdentity);
    const previewName=add('span','','profilePreviewName',previewMeta),previewRegion=add('div','','profilePreviewAbout',preview),previewTitle=add('span','','profilePreviewTitle',previewMeta);
@@ -421,8 +421,7 @@
    function slider(parent,label,key,min,max,step){const row=add('label','','profileSlider',parent),name=add('span',label,'',row),out=add('output',sliderValue(key),'',row),input=add('input','','',row);input.type='range';input.min=min;input.max=max;input.step=step;input.value=nextPresentation[key];input.setAttribute('aria-label',label);input.oninput=()=>{nextPresentation[key]=+input.value;out.textContent=sliderValue(key);updatePreview()};return input}
    urlEditor(photo,'avatar','Avatar image URL',avatarActions);
    button(avatarActions,'Decoration ›',()=>{photo.hidden=true;decorationPage.hidden=false;options();});
-   for(const args of [['Image zoom','avatarZoom',100,220,5],['Horizontal position','avatarX',0,100,1],['Vertical position','avatarY',0,100,1]])slider(photo,...args);
-   add('small','Adjust the image crop.','profileDeviceNotice',photo);
+   const avatarCrop=add('details','','profileCrop',photo);add('summary','Adjust crop','',avatarCrop);for(const args of [['Image zoom','avatarZoom',100,220,5],['Horizontal position','avatarX',0,100,1],['Vertical position','avatarY',0,100,1]])slider(avatarCrop,...args);
    button(decorationPage,'‹ Back to avatar',()=>{decorationPage.hidden=true;photo.hidden=false},'profileTextAction');
    const current=add('p','','profileCurrentDecoration',decorationPage),search=inputField(decorationPage,'Search decorations','','80','search'),group=add('select','','',decorationPage);
    group.setAttribute('aria-label','Decoration category');group.add(new Option('All existing collections','all'));for(const [g,items] of Object.entries(collections))group.add(new Option(g+' · '+Object.keys(items).length,g));
@@ -441,8 +440,7 @@
    search.oninput=()=>{pageNo=0;options()};group.onchange=()=>{pageNo=0;search.value='';options()};
    add('small','Existing decorations load from their established sources. Unavailable artwork cannot be newly selected; your saved selection is retained.','profileDeviceNotice',decorationPage);
    const bannerActions=add('div','','profileEditorActions',bannerPage);urlEditor(bannerPage,'banner','Header banner URL',bannerActions);
-   for(const args of [['Image zoom','bannerZoom',100,200,5],['Horizontal position','bannerX',0,100,1],['Vertical position','bannerY',0,100,1]])slider(bannerPage,...args);
-   add('small','Adjust the image crop.','profileDeviceNotice',bannerPage);
+   const bannerCrop=add('details','','profileCrop',bannerPage);add('summary','Adjust crop','',bannerCrop);for(const args of [['Image zoom','bannerZoom',100,200,5],['Horizontal position','bannerX',0,100,1],['Vertical position','bannerY',0,100,1]])slider(bannerCrop,...args);
    const backgroundPage=sections.Background.page,backgroundActions=add('div','','profileEditorActions',backgroundPage);urlEditor(backgroundPage,'background','Profile background URL',backgroundActions);
    add('small','Independent of your header banner. Reset restores the Completionist background. This image is public when signed in.','profileDeviceNotice',backgroundPage);
    const statusMain=add('div','','',statusPage),countryPage=add('div','','',statusPage),titlePage=add('div','','',statusPage);countryPage.hidden=titlePage.hidden=true;
@@ -462,7 +460,7 @@
    function drawCountries(){countryList.replaceChildren();const q=qCountry.value.toLowerCase().trim();for(const opt of Array.from(country().options).filter(o=>o.text.toLowerCase().includes(q)||o.value.toLowerCase().includes(q))){const b=button(countryList,opt.text,()=>{draft.region=opt.value;drawCountries();updatePreview()});b.setAttribute('aria-pressed',String((draft.region||'')===opt.value))}}
    qCountry.oninput=drawCountries;
    button(titlePage,'‹ Back to status',()=>{titlePage.hidden=true;statusMain.hidden=false},'profileTextAction');const qTitle=inputField(titlePage,'Search awarded titles','','80','search'),titleList=add('div','','profilePickerList',titlePage);
-   function drawTitles(){titleList.replaceChildren();const q=qTitle.value.toLowerCase().trim();if('default title'.includes(q)){const b=button(titleList,'Default title',()=>{selectedTitle=null;drawTitles();updatePreview()});b.setAttribute('aria-pressed',String(selectedTitle===null))}for(const t of (UC.self?.titles||[]).filter(t=>String(t.name).toLowerCase().includes(q))){const b=button(titleList,'',()=>{selectedTitle=t.id;drawTitles();updatePreview()});const visual=add('span','','',b);UC.titleBadge(visual,t);b.setAttribute('aria-pressed',String(selectedTitle===t.id))}add('small','Achievement titles remain in the title picker on your profile header.','',titleList)}
+   function drawTitles(){titleList.replaceChildren();const q=qTitle.value.toLowerCase().trim();if('default title'.includes(q)){const b=button(titleList,'Default title',()=>{selectedTitle=null;drawTitles();updatePreview()});b.setAttribute('aria-pressed',String(selectedTitle===null))}for(const t of (UC.self?.titles||[]).filter(t=>String(t.name).toLowerCase().includes(q))){const b=button(titleList,'',()=>{selectedTitle=t.id;drawTitles();updatePreview()});const visual=add('span','','',b);UC.titleBadge(visual,t);b.setAttribute('aria-pressed',String(selectedTitle===t.id))}add('small','Achievement titles are available in the profile title picker.','',titleList)}
    qTitle.oninput=drawTitles;
    function drawPins(){pinPage.replaceChildren();if(!m){add('small','Sign in to pin a post.','',pinPage);return}add('small','Choose any existing post to pin or unpin. Changes apply only on Save; Cancel discards them. Create new content in Activity.','',pinPage);
      for(const post of UC.self?.profile?.posts||[]){const item=add('div','','profilePinRow',pinPage),desired=pinChanges.has(post.id)?pinChanges.get(post.id):!!post.pinned;UC.postText(item,post.body);add('small',desired!==!!post.pinned?(desired?'Will pin on Save':'Will unpin on Save'):(post.pinned?'Currently pinned':'Not pinned'),'',item);button(item,desired?'Unpin on Save':'Pin on Save',()=>{const next=!desired;if(next===!!post.pinned)pinChanges.delete(post.id);else pinChanges.set(post.id,next);drawPins()})}
@@ -502,7 +500,7 @@
      Object.assign(nextMusic,{track:track.value.trim(),artist:artist.value.trim(),link:musicLink.value.trim(),cover:coverLink.value.trim(),placement:placement.value});
      const nextSocials={};for(const [label,input] of Object.entries(socialInputs)){if(input.value.trim()&&!backgroundURL(input.value.trim())){alert('Social links must use HTTPS.');return}if(input.value.trim())nextSocials[label]=input.value.trim()}
      const extrasChange={};if(JSON.stringify(nextPresentation)!==initialPresentation)extrasChange.profilePresentation=nextPresentation;
-     if(JSON.stringify(nextMusic)!==JSON.stringify(draft.profileMusic||{}))extrasChange.profileMusic=nextMusic;
+     if(JSON.stringify(nextMusic)!==initialMusic)extrasChange.profileMusic=nextMusic;
      if(JSON.stringify(nextSocials)!==JSON.stringify(draft.profileSocials||{}))extrasChange.profileSocials=nextSocials;
      if(m&&Object.keys(extrasChange).length){changes.appearance={...changes.appearance,profileExtras:JSON.stringify({...extras(m.appearance),...extrasChange})}}
      submit.disabled=true;
@@ -529,9 +527,8 @@
    const earned=[...ucAllCategories.flatMap(d=>trees[d.id].filter(n=>n.kind!=='final'&&viewedProgress(d.id,n,data).complete).map(node=>({node,d,id:d.id+'/'+node.id}))),...ucArchiveCategories.flatMap(d=>ucLegacyTrees[d.id].filter(n=>viewedProgress(d.id,n,data).complete).map(node=>({node,d,id:d.id+'/'+node.id})))];
    const slots=Array.from({length:7},(_,i)=>earned.find(x=>x.id===viewedPrefs().slots?.[i]));
    if(compact){spotlight(data,parent,slots.filter(Boolean));return}
-   if(compact){const head=add('div','','profileSectionHead',parent);add('h3','Showcase','',head);const view=add('button','View all','profileTextAction',head);view.onclick=()=>{tab=1;completionTab=1;render();scroll.scrollTop=0}}
-   else{add('h3','Hall of Fame  /  '+earned.length+' earned','',parent);if(!visitor)add('small','Choose up to seven completed achievements to display.','',parent)}
-   const shelf=add('div','','shelf'+(compact?' profileShowcaseSlots':''),parent);
+   add('h3','Hall of Fame  /  '+earned.length+' earned','',parent);if(!visitor)add('small','Choose up to seven completed achievements to display.','',parent);
+   const shelf=add('div','','shelf',parent);
    function tile(parent,item){
      const b=add('button','','',parent);b.type='button';b.setAttribute('aria-label',item?item.node.name:'Add trophy');
      const stand=add('span','','stand',b);
@@ -546,7 +543,6 @@
      return b;
    }
    slots.forEach((item,i)=>{
-     if(compact&&visitor&&!item)return;
      tile(shelf,item).onclick=()=>{
        if(visitor&&!item)return;
        openPanel(item?item.node.name:'Choose a trophy');
@@ -568,7 +564,7 @@
        closeButton();
      };
    });
-   if(compact&&visitor&&!slots.some(Boolean))add('small','No achievements showcased yet.','profileEmpty',parent);
+
  }
  function renderSummary(data){
    refreshHeader(data);
@@ -582,7 +578,7 @@
    summary.querySelector('.pGrid')?.remove();
    summary.querySelector('.xp')?.remove();
    grid([['Tier',power+' - '+scale[power]],['Streak',duration(a.run)],['Global rank',(visitor?visitor.rank:UC.self?.rank)?'#'+(visitor?visitor.rank:UC.self.rank):'Unranked']],identity);
-   const tier=summary.querySelector('.pGrid')?.firstElementChild;if(tier)tier.prepend(tierInsignia(power));
+   const tier=summary.querySelector('.pGrid')?.firstElementChild;if(tier){const label=tier.querySelector('small');tier.replaceChildren(tierInsignia(power));const value=add('span',power+' - '+scale[power],'profileTierValue',tier);tier.append(label)}
    const rank=summary.querySelector('.pGrid')?.lastElementChild;
    if(rank){rank.onclick=UC.directory;rank.tabIndex=0;rank.setAttribute('role','button');rank.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();UC.directory()}};rank.title='Browse members and verified achievements'}
    summary.firstChild.title=earned+' / '+total+' achievement stages. Every 10% advances one tier.';
@@ -636,7 +632,6 @@
      b.setAttribute('aria-disabled',String(!allowed));b.onclick=()=>go(x.id);if(!allowed)b.tabIndex=-1;
    }
    const year=add('div','','year');
-   add('h3','Dailies / Past year','',year);
    heatmap(a,year);
  }
  function heatmap(a,parent=body){
@@ -755,7 +750,7 @@
    if(existing){for(const [label,step] of [['Move earlier',-1],['Move later',1]]){const b=add('button',label,'',form);b.type='button';b.onclick=()=>{const rows=gallery(),i=rows.findIndex(x=>x.id===existing.id),other=i+step;if(other>=0&&other<rows.length){[rows[i],rows[other]]=[rows[other],rows[i]];persist(rows)}}}const remove=add('button','Remove favourite','',form);remove.type='button';remove.onclick=()=>{if(confirm('Remove '+existing.name+'?'))persist(gallery().filter(x=>x.id!==existing.id))}}
    form.onsubmit=e=>{e.preventDefault();if(!name.value.trim())return;if([art.value,link.value].some(v=>v.trim()&&!backgroundURL(v.trim()))){alert('Use HTTPS links.');return}const item={id:existing?.id||crypto.randomUUID(),name:name.value.trim(),category:category.value,cover:art.value.trim(),link:link.value.trim()};let rows=gallery();if(!existing&&rows.length>=40){alert('Gallery supports up to 40 entries.');return}galleryCategory=item.category;persist(existing?rows.map(x=>x.id===item.id?item:x):[...rows,item])};
  }
- function favourites(parent){const holder=add('section','','profileFavourites',parent),head=add('div','','profileSectionHead',holder);add('h3','Favourites','',head);if(!visitor){const create=add('button','+ Add','profileTextAction',head);create.onclick=()=>galleryEditor()}
+ function favourites(parent){const holder=add('div','','profileFavourites',parent),head=add('div','','profileSectionHead',holder);add('h3','Favourites','',head);if(!visitor){const create=add('button','+ Add','profileTextAction',head);create.onclick=()=>galleryEditor()}
    const nav=add('div','','profileGalleryCategories',holder),rail=add('div','','profileFavouriteRail',holder);
    function draw(){rail.replaceChildren();const rows=gallery().filter(x=>x.category===galleryCategory);for(const b of nav.children)b.setAttribute('aria-pressed',String(b.textContent===galleryCategory));
      if(!rows.length){add('small','No '+galleryCategory.toLowerCase()+' favourites yet.','profileEmpty',rail);return}
@@ -818,7 +813,7 @@
  window.memberPortrait=avatar;
  window.applyMember=s=>{
    const next='uc-profile-v1:'+(UC.uid||'guest-v2');
-   if(next!==key){if(visitor?.id===UC.uid)visitor=null;panel.close();dialog.close();tab=0;completionTab=0;published=''}
+   if(next!==key){activityDay='';spotlightIndex=0;heatYear=null;galleryCategory='Series';if(visitor?.id===UC.uid)visitor=null;panel.close();dialog.close();tab=0;completionTab=0;published=''}
    key=next;
    try{prefs=JSON.parse(localStorage.getItem(key)||(s?.role==='Founder'&&localStorage.getItem('uc-profile-v1'))||'{}')}catch{prefs={}}
    prefs={...s?.profile.progress?.presentation,...prefs,...s?.profile.appearance,...extras(s?.profile.appearance)};if(s?.profile&&!Object.prototype.hasOwnProperty.call(s.profile.appearance||{},'background'))delete prefs.background;
