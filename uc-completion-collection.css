@@ -1,0 +1,50 @@
+/* Quiet secondary navigation; native completed achievement frames. */
+#profile .profileCompletionNav{display:flex;align-items:center;justify-content:flex-start;gap:2px;max-width:100%;width:fit-content;padding:3px;margin:2px 0 7px;border:1px solid #585858;border-radius:6px;box-shadow:inset 0 0 0 2px #111,inset 0 0 0 4px #343434;background:radial-gradient(circle,#ffffff14 .35px,transparent .6px) 0 0/3px 3px,#222}
+#profile .profileCompletionNav[hidden]{display:none!important}
+#profile .profileCompletionNav button,#profile .profileCompletionNav button[aria-pressed=false]{position:relative;width:auto;flex:0 1 auto;min-width:108px;min-height:40px;padding:4px 13px 5px;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;text-shadow:none;color:#979797;font:italic 800 17px/1.1 "UC V12 Barlow",Arial,sans-serif;letter-spacing:.025em;text-transform:uppercase;filter:none;-webkit-tap-highlight-color:transparent}
+#profile .profileCompletionNav button[aria-selected=true]{color:#e6e6e6;font-weight:800;background:#171717!important;box-shadow:inset 0 1px #4e4e4e!important}
+#profile .profileCompletionNav button[aria-selected=true]::after{content:"";position:absolute;inset:auto 5px 1px;height:2px;background:var(--profile-accent,#c2c2c2)}
+#profile .profileCompletionNav button:hover{color:#e6e6e6;outline:none}
+#profile .profileCompletionNav button:focus-visible{outline:2px solid #eee;outline-offset:-3px}
+#profile .v5CompletionProgress{display:none!important}
+#profile #pContent .ucCollection{color:#c2c2c2;font:400 14px/1.4 var(--uc-ui-font,"UC UI Body",sans-serif);text-shadow:none;min-width:0;padding:11px;border:1px solid #606060;border-radius:9px;box-shadow:inset 0 0 0 2px #101010,inset 0 0 0 4px #343434;background:radial-gradient(circle,#ffffff14 .35px,transparent .6px) 0 0/3px 3px,#202020}
+#profile #pContent .ucCollectionHead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 2px}
+#profile #pContent .ucCollectionHead h2{text-align:left;font:italic 800 clamp(18px,2.1vw,24px)/1.15 "UC V12 Barlow",Arial,sans-serif;letter-spacing:.015em;text-transform:uppercase;color:#c2c2c2;margin:0}
+#profile .ucCollectionTotal{font-size:clamp(12px,1.4vw,16px);font-variant-numeric:tabular-nums;white-space:nowrap}
+#profile .ucCollectionNote,#profile .ucCollectionNotice{font-size:12px;color:#a6a6a6;margin:0 0 8px;line-height:1.45}
+#profile .ucCollectionNotice{color:#c2c2c2;margin:10px 0}
+#profile .ucCollectionSurface,#profile .ucCollectionVerified{border:1px solid #4d4d4d;border-radius:5px;padding:0 12px;box-shadow:inset 0 1px 0 #080808,inset 0 -1px 0 #222;background:radial-gradient(circle,#ffffff09 .35px,transparent .6px) 0 0/3px 3px,linear-gradient(135deg,transparent 0 27%,#27272766 27% 32%,transparent 32% 71%,#27272766 71% 75%,transparent 75%),#171717}
+#profile .ucCollectionGroup{padding:10px 0;min-width:0}
+#profile .ucCollectionGroup+.ucCollectionGroup{border-top:1px solid #090909;box-shadow:inset 0 1px #3b3b3b}
+#profile .ucCollectionGroupHead{display:flex;align-items:center;gap:8px;min-width:0}
+#profile #pContent .ucCollectionGroup h3,#profile #pContent .ucCollectionVerified h3{font:600 16px/1.3 var(--uc-ui-font,"UC UI Body",sans-serif);color:#e1e1e1;margin:0;padding:0;text-shadow:none;text-transform:none}
+#profile .ucCollectionCross{font-size:11px;color:#aaa}
+#profile .ucCollectionCount{margin-left:auto;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#profile .ucCollectionIcons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 1px}
+#profile .ucCollection .ucCollectionFrame{display:grid;place-items:center;min-height:52px;width:52px;height:52px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;text-shadow:none;flex:none;filter:none;-webkit-tap-highlight-color:transparent}
+#profile .ucCollectionNativeFrame{width:52px;height:52px;display:grid;place-items:center;background:url(ui-frames/standard.png) center/52px 52px no-repeat;image-rendering:pixelated}
+#profile .ucCollectionFrame[data-frame=challenge] .ucCollectionNativeFrame{background-image:url(ui-frames/challenge.png)}
+#profile .ucCollectionFrame[data-frame=legendary] .ucCollectionNativeFrame{background-image:url(ui-frames/challenge.png)}
+#profile .ucCollectionNativeFrame :is(img,svg){display:block;width:32px!important;height:32px!important;max-width:none;max-height:none;margin:0;image-rendering:pixelated;filter:none!important;box-shadow:none!important}
+#profile .ucCollectionFrame:focus-visible,#profile .ucCollectionFrame:hover{outline:2px solid #e8edf0;outline-offset:1px}
+#profile .ucCollectionVerified{margin-top:10px;padding-block:10px}
+#profile .ucCollectionVerified .ucCollectionNote{margin:2px 0 4px}
+#profile #pContent .ucCollectionTooltip{position:fixed;z-index:500;width:min(336px,calc(100vw - 16px));min-height:80px;display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:12px;padding:13px 15px;background:#222;box-shadow:inset 0 0 0 3px #090909,inset 0 0 0 6px #b78a39,inset 0 0 0 8px #303033;clip-path:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 2px,calc(100% - 4px) 2px,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 8px),calc(100% - 2px) calc(100% - 8px),calc(100% - 2px) calc(100% - 4px),calc(100% - 6px) calc(100% - 4px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 6px),0 calc(100% - 6px),0 6px,4px 6px,4px 2px,8px 2px);pointer-events:none;color:#eee;font:400 14px/1.4 var(--uc-ui-font,"UC UI Body",sans-serif);text-shadow:none}
+#profile #pContent .ucCollectionTooltip[hidden]{display:none!important}
+#profile .ucCollectionTooltipIcon{width:48px;height:48px;display:grid;place-items:center}
+#profile .ucCollectionTooltipIcon :is(img,svg){width:48px!important;height:48px!important;max-height:none;max-width:none;margin:0;image-rendering:pixelated;filter:none!important}
+#profile .ucCollectionTipName{font:600 16px/1.2 var(--uc-ui-font,"UC UI Body",sans-serif);color:#ffdc62;overflow-wrap:anywhere}
+#profile .ucCollectionTipCopy p{margin:3px 0;font-size:13px;overflow-wrap:anywhere}
+#profile .ucCollectionTipCopy .ucCollectionTipMeta{font-size:11px;color:#c2c2c2;margin:3px 0 0;text-shadow:none;overflow-wrap:anywhere}
+@media(max-width:500px){#profile .profileCompletionNav{gap:2px;padding-inline:3px;margin-bottom:5px}#profile .profileCompletionNav button{font-size:15px;min-width:94px;padding-inline:10px}#profile #pContent .ucCollection{padding:8px}#profile .ucCollectionSurface,#profile .ucCollectionVerified{padding-inline:9px}#profile .ucCollectionGroup{padding-block:8px}#profile .ucCollectionIcons{gap:4px;margin-top:6px}#profile #pContent .ucCollectionGroup h3{font-size:14px}#profile .ucCollectionCount{font-size:13px}#profile .ucCollectionCross{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#profile .profileCompletionNav button,#profile .ucCollection *{transition:none!important;animation:none!important}}
+#profile .ucLegacyManagement{max-height:65dvh;overflow:auto;min-width:0}
+#profile .ucLegacyManagement .statNav{display:flex;flex-wrap:wrap;gap:4px}
+#profile .ucLegacyManagement .statNav button{flex:1;font-size:12px}
+#profile .profileEditorTabs.ucCompletionManagementTabs{grid-template-columns:repeat(7,minmax(0,1fr))}
+#profile .ucCompletionLegacy{margin-top:12px;padding:8px 10px;border:1px solid #494949;border-radius:5px;color:#c2c2c2;background:#202020;font:400 13px/1.4 var(--uc-ui-font,sans-serif)}
+#profile .ucCompletionLegacy>summary{cursor:pointer;min-height:28px;padding-block:6px;outline-offset:3px}
+#profile .ucLegacyControls{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+#profile .ucLegacyControls>button{width:auto;min-height:36px;font:500 13px/1.2 var(--uc-ui-font,sans-serif);padding:5px 9px}
+#profile .ucLegacyDisplay{min-width:0;overflow-wrap:anywhere}
+@media(max-width:759px){#profile .profileEditorTabs.ucCompletionManagementTabs{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{build}=require('../uc-completion-collection.js');
+const cat=JSON.parse(fs.readFileSync(path.join(__dirname,'../achievement-data-v2.js'),'utf8').split('\n')[0].replace(/^const ucCatalogue=/,'').replace(/;$/,'')).achievements;
+const canonical=cat.filter(x=>x.counts===true&&!x.retired&&x.kind!=='final'),id=x=>x.domain+'/'+x.id;let tests=0;
+function eq(a,b){assert.deepEqual(a,b);tests++}
+const complete=new Set(['physical/p-run1','physical/p-run5','physical/p-run10','physical/p-half']);
+const states=canonical.map(x=>({id:id(x),complete:complete.has(id(x)),date:complete.has(id(x))?'2026-12-20':null}));
+const options={available:true,partial:false,events:[]};let m=build(cat,states,options,'2026-12-31');
+eq(m.total,263);eq(m.domainTotal,250);eq(m.groups[7].total,13);eq(m.earned,4);eq(m.groups[0].total,71);eq(m.groups[0].earned.map(x=>x.id),[...complete]);eq(m.groups[0].earned.every(x=>x.date==='2026-12-20'),true);
+for(const g of m.groups.slice(1))eq(g.earned.length,0);
+m=build(cat,states.slice(0,-1),options,'2026-12-31');eq(m.known,false);eq(m.earned,0);
+m=build(cat,states,{available:false},'2026-12-31');eq(m.known,false);eq(m.earned,0);
+const verify={id:'physical/p-sub17',verified:true,source:'verified',date:'2026-12-31',verifiedAt:'2026-12-31'};
+m=build(cat,states,{...options,events:[verify]},'2026-12-31');eq(m.earned,4);eq(m.verifiedOnly.length,1);eq(m.verifiedOnly[0].tier,'L');eq(m.verifiedOnly[0].date,null);eq(m.verifiedOnly[0].verifiedAt,'2026-12-31');
+m=build(cat,states,{available:true,partial:true,events:[verify]},'2026-12-31');eq(m.known,false);eq(m.earned,0);eq(m.verifiedOnly.length,1);
+const all=canonical.map(x=>({id:id(x),complete:true,date:'2026-12-31'}));m=build([...cat,canonical[0]],all,options,'2026-12-31');eq(m.earned,263);eq(m.groups[7].earned.length,13);eq(m.groups.flatMap(g=>g.earned).filter(x=>x.tier==='L').length,canonical.filter(x=>x.tier==='L').length);
+const invalid=states.map(x=>({...x,date:x.complete?'2026-02-30':null}));m=build(cat,invalid,options,'2026-12-31');eq(m.earned,4);eq(m.groups[0].earned.every(x=>x.date===null),true);
+m=build(cat,states.map(x=>({...x,date:'2027-01-01'})),{...options,events:[{...verify,date:'2027-01-01',verifiedAt:'2027-01-01'}]},'2026-12-31');eq(m.groups[0].earned.every(x=>x.date===null),true);eq(m.verifiedOnly.length,0);
+m=build(cat,states,{...options,events:[{id:'physical/p-run1',verified:true,source:'recorded',date:'2026-12-20'}]},'2026-12-31');eq(m.groups[0].earned.find(x=>x.id==='physical/p-run1').verifiedAt,null);
+console.log(tests+' exact catalogue collection assertions PASS');

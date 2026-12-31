@@ -13,11 +13,23 @@ const original={
  'achievement-tree-v2.js':'9cbc3ef3232ae5a71290baad0c8863eee89d62018e562d60deccd5b346070e9d',
 
  'achievements-v2.html':'bf0535a7eceea8ef460389cb58240517b8d21355cee82cdce2dcd2daabd3aee3',
- 'profile.js':'5e56736cdfdf479e85c08cbc2a5cc59192d40ba2f82511d9a610901220b221af',
+ 'uc-completion-overview.js':'7cf240826c1e498bffa39fe91745d1a1cce90b5425028d451f141e40c6b3af95',
+ 'uc-completion-overview.css':'0775cabe9a702554a813df291a1366b1c1df09dda4b316cacbd4306180680b2e',
+ 'uc-completion-collection.js':'c9fc236c6ad60ba4d72a7e11bf4a8b6c917571df4bda62bfafce5dd16db9666f',
+ 'uc-completion-collection.css':'2beb9f6b4c45bacffd7b6b272140a5bf0ac8f8937b2b9d08455889044352ac96',
+ 'assets/profile-identity/verified.png':'e278bb9b619a852f9f5873e946d4281a4810ff5e66b06beec627a4819482dd6f',
+ 'profile-activity.css':'610083c804776782518022f6fbd311cc3e8f7ff47dc8d9875aca57054c5976b0',
+ 'profile-activity.js':'341bbab5b1d389e56d27e77e0e31703eb20c3f901483acc1615d243ff09dca76',
+ 'profile-heatmap.css':'2281d81d59d4af5f585676889c8af1f6c111ec90ccd024febe900c8cb4167da9',
+ 'profile-heatmap.js':'9f3dc3ea8fa80df1bd7ffa8caf52af06bcc5531f1500ec6a4664e91aa2210e54',
+ 'profile-spotlight.css':'cc0050e491ef22b7f4ce57a061f6423f47353faa9a37a29b2ebfaee7e9a29f2c',
+ 'profile-spotlight.js':'b3fbf0702b269150b110dc0e60df66c97cb76dbf3c0ef131f988c5acba867cfd',
+ 'uc-recorded-display.js':'dabe9d37305ed20b995bcec4d0d42dcb75fcefe9e9c4c20c5189a436cbdb7003',
+ 'profile.js':'8749efcf94b13db7a31088ae5acc5e2bd572e34437ebaa16192d6010347b10cf',
  'profile.css':'98f8522f9df4f110051bdbe95c0803cf9ae6c9d39fa627dbd719378932c5f65b',
- 'social.js':'66db0ba444ac6a021635a00c242a7e826d8fdedc3c7bc8bce82138aa7f86e8d5',
+ 'social.js':'1d910c6c6eac9495983896bb97b1901221f8d368f7006d3e0e0c3809c8722469',
  'uc-afm.js':'88d04c04b6a20373d8827f25663f5352ca02aab13989cd88be2d5525a18096da',
- 'social.css':'9da0fe6a939741bcb32c0c9e7393d37fbf9635f42b637b5c11212c3a1b6d6596',
+ 'social.css':'d43749021503d3b9d9f7f1125aa267f6419f6d9a16064314245d7ba0b344415d',
  'sync.js':'de4c4fca2e0fbb8f325af1fd0fc6d6e1e12679cb3c925356e220d514274779a9',
  'ui-frames/challenge-earned.png':'fd1d7c1e4b3ffac3b1a5f1f6c76a2b512194cf2eb7137fb10a9a9a2ce496b233',
  'ui-frames/challenge.png':'6c1c9fe6ce9d72030508528640aa794496dd23777338cc80b37b08995295527d',
@@ -25,16 +37,16 @@ const original={
  'ui-frames/standard.png':'457ff80d6131aeb2d70b6f0652cb2cfe560f57e28040a20597f63903f98d5dec',
  'profile-chassis.css':'d007656bf22f98c87e5f7e22e0b99fa0e4290ccb71bc51f05ce327d78cfc0a14',
  'profile-chassis.js':'912022fe71326bb4fe2cfade87466cad44a9748f7a915bc52b7c8bc10a922577',
- 'profile-completion.css':'3d4e131620838f04a02cfcba8ca794a7aceff4c05436cbd90a34a94f4c044cce',
+ 'profile-completion.css':'d036e6dae9de99b5097ef7040f7e799f20ce84d938d547328b7546c8b9a84995',
  'profile-completion.js':'17c415c5585960487ac23cb996565574fda34140be11e52e4de99c7d9094e091',
  'profile-correction.css':'0585775e15451b97ff574ed6d322d281911f89d620dfa6d5a3590aaf0b7aaa07',
- 'profile-header-refinement.css':'c548e7fa1be114767791d8ada34e80176bec64e0a40bc3b0ff3afaa4307a4553',
+ 'profile-header-refinement.css':'60ddbd307e31b50d63f6619733b58aa1700c065272e8ae3020cd212d8857a66e',
  'profile-nav-density.css':'1fb9b6d6eaa975e11ab1e756885837fb03eff0192bdc178d6eed7d9a3a9e17a4',
  'profile-navigation.css':'531a012682d58ed16e3331cfb1ee12d497b53f7bfe8f1f6841624fa73b137f56',
  'profile-navigation.js':'847ffe54d317a1e3eb4e996398d9db96cac3bb3e1d007b3606350fe2393b8e6d',
  'profile-region.js':'e5df46227c54200d1b95387ebdff1c43b7c911c27a0c81e90423e49d79f601a1',
  'uc-biography.css':'1125abfea809a05dc5b3c18e7c34064c590c69a6c7af1a29178e0102fbea8d25',
- 'uc-biography.js':'f361ee8ec2b7f5c31373275f7cb6ed0f2b966f5d17e2d9a32c74ce474d79276e',
+ 'uc-biography.js':'b04a90127d667484505f90524e3fcac60f79f71d15add96573465417bd9a17b7',
  'uc-body-typography.css':'6318918c568af9f37600ea6015333efacca4baeed86f81e66f015cd824065594',
  'assets/profile-v12/IBM-Plex-Sans-OFL.txt':'7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da',
  'assets/profile-v12/plex-regular.woff':'d79ba3f015c49c455c5ae6eef0f694834e9a9847a7a457d11187fd93dd2e9e11',
@@ -115,7 +127,7 @@ const scriptPair='<script src="achievement-sprite-pack.js?v='+packVersion+'"></s
 const dashboardTypographyCacheOnly=['dashboard.css','dashboard.js','quests.js'].map(file=>[file+'?v=typography-20261229',file+'?v=main-refinement1']);
 // Reviewed Settings icon is preserved through the existing dynamic status label.
 const settingsLabelOnly=[["($('qSyncLabel')||status).textContent=label.includes('Retry')?'Settings - Retry':'Settings';","status.textContent=label.includes('Retry')?'Settings - Retry':'Settings';"]];
-const profileReviewCache=[['profile.css?v=profile-release-20261231','profile.css?v=116'],['profile.js?v=profile-release-20261231','profile.js?v=release263'],['social.js?v=profile-release-20261231','social.js?v=release263']];
+const profileReviewCache=[['social.css?v=completion-release-verified-20261231','social.css?v=guest-access1'],['profile.css?v=profile-release-20261231','profile.css?v=116'],['profile.js?v=completion-release-20261231','profile.js?v=release263'],['social.js?v=completion-release-20261231','social.js?v=release263']];
 const profileSizes='#profile .event .ucAchievementSprite{width:32px;height:32px;flex:none}#profile .domainList .ucAchievementRootSprite{width:16px;height:16px;flex:none}';
 function preservedBytes(file){
  const bytes=fs.readFileSync(path.join(root,file));
@@ -148,7 +160,7 @@ assert.equal(outside.split(reviewedProfileLabel).length,2,"Exact reviewed Profil
 const reviewedDashboardFocusCache=[["dashboard.css?v=dashboard-focus-v3", "dashboard.css?v=dashboard-touch1"], ["dashboard.js?v=dashboard-focus-v3", "dashboard.js?v=dashboard-touch1"], ["quests.js?v=dashboard-focus-v3", "quests.js?v=layout-20261229"], ["portal.js?v=dashboard-focus-v3", "portal.js?v=dashboard-layout1"], ["sync.js?v=dashboard-focus-v3", "sync.js?v=release263"]];
 for(const [next,old] of reviewedDashboardFocusCache){assert.equal(outside.split(next).length,2,'Exact reviewed Dashboard release cache tag: '+next);outside=outside.replace(next,old)}
 const reviewedAFMScript='<script src="uc-afm.js?v=profile-release-20261231"></script>';assert.equal(outside.split(reviewedAFMScript).length,2,'Exact reviewed AFM script binding');outside=outside.replace(reviewedAFMScript,'');
-for(const binding of ['<link rel="stylesheet" href="profile-chassis.css?v=profile-release-20261231">', '<link rel="stylesheet" href="profile-navigation.css?v=profile-release-nav-tapfix-20261231">', '<link rel="stylesheet" href="profile-correction.css?v=profile-release-20261231">', '<link rel="stylesheet" href="profile-completion.css?v=profile-release-20261231">', '<link rel="stylesheet" href="uc-body-typography.css?v=body-noto-v2">', '<link rel="stylesheet" href="profile-nav-density.css?v=profile-release-20261231">', '<link rel="stylesheet" href="profile-header-refinement.css?v=profile-release-20261231">', '<link rel="stylesheet" href="uc-biography.css?v=profile-release-20261231">', '<script src="uc-biography.js?v=profile-release-20261231"></script>', '<script src="profile-completion.js?v=profile-release-20261231"></script>', '<script src="profile-region.js?v=profile-release-20261231"></script>', '<script src="profile-chassis.js?v=profile-release-20261231"></script>', '<script src="profile-navigation.js?v=profile-release-20261231"></script>']){assert.equal(outside.split(binding).length,2,'Exact released profile binding');outside=outside.replace(binding,'')}
+for(const binding of ['<link rel="stylesheet" href="profile-spotlight.css?v=profile-progression-release-20261231">','<link rel="stylesheet" href="profile-heatmap.css?v=profile-progression-release-20261231">','<link rel="stylesheet" href="profile-activity.css?v=profile-activity-release-20261231">','<script src="uc-recorded-display.js?v=profile-progression-release-20261231"></script>','<script src="profile-spotlight.js?v=profile-progression-release-20261231"></script>','<script src="profile-heatmap.js?v=profile-progression-release-20261231"></script>','<script src="profile-activity.js?v=profile-activity-release-20261231"></script>','<link rel="stylesheet" href="uc-completion-overview.css?v=completion-release-20261231">','<link rel="stylesheet" href="uc-completion-collection.css?v=completion-release-white-20261231">','<script src="uc-completion-overview.js?v=completion-release-20261231"></script>','<script src="uc-completion-collection.js?v=completion-release-20261231"></script>','<link rel="stylesheet" href="profile-chassis.css?v=profile-release-20261231">', '<link rel="stylesheet" href="profile-navigation.css?v=profile-release-nav-tapfix-20261231">', '<link rel="stylesheet" href="profile-correction.css?v=profile-release-20261231">', '<link rel="stylesheet" href="profile-completion.css?v=profile-progression-release-20261231">', '<link rel="stylesheet" href="uc-body-typography.css?v=body-noto-v2">', '<link rel="stylesheet" href="profile-nav-density.css?v=profile-release-20261231">', '<link rel="stylesheet" href="profile-header-refinement.css?v=completion-release-verified22-20261231">', '<link rel="stylesheet" href="uc-biography.css?v=profile-release-20261231">', '<script src="uc-biography.js?v=profile-activity-release-20261231"></script>', '<script src="profile-completion.js?v=profile-release-20261231"></script>', '<script src="profile-region.js?v=profile-release-20261231"></script>', '<script src="profile-chassis.js?v=profile-release-20261231"></script>', '<script src="profile-navigation.js?v=profile-release-20261231"></script>']){assert.equal(outside.split(binding).length,2,'Exact released profile binding');outside=outside.replace(binding,'')}
 for(const [next,old] of profileReviewCache){assert.equal(outside.split(next).length,2,'Exact reviewed profile cache tag');outside=outside.replace(next,old)}
 assert.equal(sha(outside.replaceAll('dashboard-touch1','typography-20261229').replaceAll('layout-20261229','typography-20261229').replace('portal.js?v=dashboard-layout1','portal.js?v=guest-access1')),'4d5b3c1cf045fcfb687c8b1dc7865f3745a483dc6748194ad3bb72557927ab2a','Non-Dashboard entrypoint preserved');
 const setTestStatus=new Function('$','status','label',settingsLabelOnly[0][0]);

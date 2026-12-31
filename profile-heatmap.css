@@ -1,0 +1,85 @@
+/* Approved recessed annual record; textures are confined to this component. */
+#profile .profileCorrectionHeatmap.ucHeatmapHost{display:block;min-width:0;min-height:0;padding:0;background:transparent;border:0}
+#profile .ucHeatmap{
+ --heat-accent:var(--profile-accent,#c2c2c2);--heat-ui:var(--uc-ui-font,"Noto Sans",Arial,sans-serif);
+ box-sizing:border-box;min-width:0;width:100%;margin:0;padding:3px;border:2px solid #676767;
+ border-radius:12px;background:#282828;box-shadow:inset 0 0 0 1px #343434,0 1px 0 #111;
+ color:#c2c2c2;font:400 12px/1.3 var(--heat-ui);text-shadow:none
+}
+#profile .ucHeatBezel{display:grid;gap:7px;min-width:0;padding:7px 10px 6px;border:2px solid #101010;border-radius:8px;
+ background:radial-gradient(circle,#ffffff14 0 .30px,transparent .60px) 0 0/2.5px 2.5px,#222;
+ box-shadow:inset 0 0 0 1px #393939}
+#profile .ucHeatHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;min-width:0}
+#profile .ucHeatTitle{font:italic 800 clamp(24px,2.4vw,36px)/1 "UC V12 Barlow",Arial,sans-serif;margin:0;padding:0;color:#c2c2c2;text-shadow:none;-webkit-text-stroke:0;letter-spacing:.015em}
+#profile .ucHeatYearbar{display:flex;gap:8px;align-items:center;min-width:0}
+#profile .ucHeatAnnual{display:grid;place-items:center;box-sizing:border-box;min-height:30px;padding:5px 16px;white-space:nowrap;position:relative;color:#bcbcbc;font:700 12px/1.2 var(--heat-ui);letter-spacing:.025em;isolation:isolate}
+#profile .ucHeatAnnual:before{content:'';position:absolute;inset:0;background:#141414;border:1px solid #575757;transform:skewX(-19deg);z-index:-1}
+#profile .ucHeatYear{
+ appearance:auto;min-width:82px;min-height:32px;padding:4px 8px;box-sizing:border-box;
+ font:500 15px/1.2 var(--heat-ui);color:#c2c2c2;background:#171717;border:1px solid #686868;border-radius:4px;
+ text-shadow:none;letter-spacing:normal
+}
+#profile .ucHeatScreen{isolation:isolate;position:relative;display:grid;gap:8px;min-width:0;padding:10px 12px 8px;overflow:hidden;border:4px solid #0e0e0e;border-radius:6px;box-shadow:inset 0 0 0 1px #2b2b2b;
+ background:repeating-linear-gradient(0deg,#00000026 0 2px,transparent 2px 6px),
+ linear-gradient(125deg,#181818 0 30%,#111 30% 71%,#181818 71% 100%)}
+#profile .ucHeatScroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#464646 #111;min-width:0}
+#profile .ucHeatCalendar{display:grid;grid-template-columns:32px repeat(var(--weeks),minmax(0,1fr));grid-template-rows:17px repeat(7,auto);gap:3px;position:relative;min-width:0;align-items:center;text-align:left}
+#profile .ucHeatMonth{font:400 12px/1.1 var(--heat-ui);color:#a7a7a7;text-shadow:none;white-space:nowrap;pointer-events:none;align-self:start}
+#profile .ucHeatDayLabel{font:400 11px/1.15 var(--heat-ui);color:#949494;letter-spacing:0;text-shadow:none;white-space:nowrap}
+#profile .ucHeatBlank{display:block;width:100%;aspect-ratio:1;pointer-events:none}
+#profile .ucHeatmap button.ucHeatCell{
+ display:block;position:relative;width:100%;height:auto;min-width:0;min-height:0;max-height:24px;
+ aspect-ratio:1;box-sizing:border-box;padding:0;margin:0;border:0;border-radius:1.5px;
+ background:repeating-linear-gradient(0deg,#00000028 0 2px,transparent 2px 5px),var(--cell-colour,#303030)!important;
+ box-shadow:none!important;text-shadow:none!important;transform:none!important;translate:none!important;filter:none!important;outline:none;
+ cursor:pointer;touch-action:manipulation;--cell-colour:#303030
+}
+#profile .ucHeatmap button.ucHeatCell:before,#profile .ucHeatmap button.ucHeatCell:after{content:none!important}
+#profile .ucHeatmap button.ucHeatCell[data-level="1"],#profile .ucHeatLegendChip[data-level="1"]{--cell-colour:color-mix(in srgb,var(--heat-accent) 30%,#252525)}
+#profile .ucHeatmap button.ucHeatCell[data-level="2"],#profile .ucHeatLegendChip[data-level="2"]{--cell-colour:color-mix(in srgb,var(--heat-accent) 50%,#252525)}
+#profile .ucHeatmap button.ucHeatCell[data-level="3"],#profile .ucHeatLegendChip[data-level="3"]{--cell-colour:color-mix(in srgb,var(--heat-accent) 72%,#252525)}
+#profile .ucHeatmap button.ucHeatCell[data-level="4"],#profile .ucHeatLegendChip[data-level="4"]{--cell-colour:var(--heat-accent)}
+#profile .ucHeatmap button.ucHeatCell[data-level="unknown"]{--cell-colour:#242424;opacity:.65}
+#profile .ucHeatmap button.ucHeatCell:disabled{opacity:.35;cursor:default}
+#profile .ucHeatmap button.ucHeatCell:is(:hover,:focus-visible):not(:disabled){outline:1px solid #eee;outline-offset:-1px;z-index:2}
+#profile .ucHeatInfo,#profile .ucHeatDaybar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#profile .ucHeatSummary,#profile .ucHeatDetails{font:400 12px/1.3 var(--heat-ui);color:#aaa;text-shadow:none;overflow-wrap:anywhere;min-width:0}
+#profile .ucHeatLegend{display:flex;gap:4px;align-items:center;white-space:nowrap;font:400 11px/1 var(--heat-ui);color:#a7a7a7;flex:none}
+#profile .ucHeatLegendChip{width:11px;height:11px;display:inline-block;background:var(--cell-colour,#303030)}
+#profile .ucHeatDaybar{border-top:1px solid #303030;padding-top:5px;min-height:25px;box-sizing:border-box}
+#profile .ucHeatmap button.ucHeatOpen{display:inline-flex;align-items:center;justify-content:center;aspect-ratio:auto;width:auto;min-width:0;min-height:32px;padding:4px 9px;border:1px solid #585858;border-radius:3px;background:#202020;box-shadow:none;text-shadow:none;letter-spacing:0;font:500 11px/1.1 var(--heat-ui);color:#d2d2d2;white-space:nowrap}
+#profile .ucHeatmap button.ucHeatOpen[hidden]{display:none}
+#profile .ucHeatmap button.ucHeatOpen:before,#profile .ucHeatmap button.ucHeatOpen:after{content:none!important}
+#profile .ucHeatFooter{display:flex;align-items:center;justify-content:center;gap:12px;color:#8e8e8e;text-align:center;white-space:nowrap;letter-spacing:.23em;font:600 10px/1.2 var(--heat-ui);padding:2px 3px}
+#profile .ucHeatFooter:before,#profile .ucHeatFooter:after{content:'';flex:1;min-width:0;height:3px;background:repeating-linear-gradient(90deg,#565656 0 4px,transparent 4px 8px)}
+#profile .ucHeatScan{position:absolute;inset:0;pointer-events:none;z-index:4;display:none;background:linear-gradient(100deg,transparent 36%,#ffffff0d 44%,#ffffff4d 49%,#ffffff0d 54%,transparent 62%);transform:translateX(-100%);opacity:0}
+#profile .ucHeatAnimating .ucHeatScan{display:block;animation:ucHeatSweep .60s ease-out both}
+#profile .ucHeatAnimating .ucHeatCell[data-level="1"],#profile .ucHeatAnimating .ucHeatCell[data-level="2"],#profile .ucHeatAnimating .ucHeatCell[data-level="3"],#profile .ucHeatAnimating .ucHeatCell[data-level="4"]{animation:ucHeatIlluminate .34s .23s ease-out both}
+@keyframes ucHeatSweep{0%{opacity:0;transform:translateX(-100%)}12%{opacity:.65}75%{opacity:.45}100%{opacity:0;transform:translateX(100%)}}
+@keyframes ucHeatIlluminate{0%{opacity:.30}100%{opacity:1}}
+@media(max-width:759px),(max-height:540px) and (orientation:landscape){
+ #profile .ucHeatBezel{padding:5px 6px;gap:5px}
+ #profile .ucHeatScreen{padding:6px 6px 5px;gap:6px;border-width:3px}
+ #profile .ucHeatCalendar{min-width:var(--calendar-min);grid-template-columns:27px repeat(var(--weeks),minmax(0,1fr));gap:3px}
+ #profile .ucHeatDayLabel{position:sticky;left:0;z-index:3;background:#171717;padding:2px 0;font-size:10px;box-shadow:2px 0 #171717}
+ #profile .ucHeatMonth{font-size:11px}
+ #profile .ucHeatTitle{font-size:24px}
+ #profile .ucHeatYearbar{gap:5px}
+ #profile .ucHeatAnnual{font-size:9px;min-height:27px;padding:4px 9px}
+ #profile .ucHeatYear{min-width:66px;min-height:32px;font-size:12px;padding:3px 4px}
+ #profile .ucHeatInfo{flex-wrap:wrap;gap:5px}
+ #profile .ucHeatSummary,#profile .ucHeatDetails{font-size:11px}
+ #profile .ucHeatLegend{font-size:10px;gap:3px}
+ #profile .ucHeatLegendChip{width:10px;height:10px}
+ #profile .ucHeatFooter{gap:5px;font-size:8px;letter-spacing:.14em}
+ #profile .ucHeatmap button.ucHeatOpen{min-height:36px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){#profile .ucHeatmap .ucHeatScan{display:none!important;animation:none!important}#profile .ucHeatmap .ucHeatCell{animation:none!important}}
+/* Hover/tap details never shift the surrounding mechanical frame. */
+#profile .ucHeatDaybar{min-height:38px}
+@media(max-width:759px),(max-height:540px) and (orientation:landscape){#profile .ucHeatDaybar{min-height:42px}}
+/* On touch screens, reserve a continuous sticky weekday rail and give the
+   scrollable cells a little more room for deliberate taps. */
+@media(max-width:759px),(max-height:540px) and (orientation:landscape){
+ #profile .ucHeatDayLabel{height:100%;align-self:stretch;display:flex;align-items:center;box-sizing:border-box;box-shadow:3px 0 #171717,0 3px #171717,0 -3px #171717}
+}

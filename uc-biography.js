@@ -1,55 +1,61 @@
-/* Biography-only, versioned AniList-compatible extension. Activity remains unchanged.
- * The existing bio RPC stores at most 2,000 Unicode code points; no new DB fields.
+/* Shared versioned AniList-compatible biography and public-post editor.
+ * Separate 2,000/4,000 Unicode codepoint limits and semantic format markers.
  * No server/account changes or music controls. New formats opt in only on save. */
 (function(){
 'use strict';
 const LIMIT=2000, MARKERS={afm:'<!--uc-bio:v1:afm-->\n',legacy:'<!--uc-bio:v1:legacy-->\n'};
+const POST_MARKERS={afm:'<!--uc-post:v1:afm-->\n',legacy:'<!--uc-post:v1:legacy-->\n'};
+const markerOf=kind=>kind==='post'?POST_MARKERS:MARKERS, limitOf=kind=>kind==='post'?4000:LIMIT;
 const escapeAttr=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-function decode(stored){
+function decode(stored,kind='bio'){
   stored=String(stored||'');
-  for(const [mode,marker] of Object.entries(MARKERS))if(stored.startsWith(marker))return {mode,source:stored.slice(marker.length),extended:true};
+  for(const [mode,marker] of Object.entries(markerOf(kind)))if(stored.startsWith(marker))return {mode,source:stored.slice(marker.length),extended:true};
   return {...ucAFM.decode(stored),extended:false};
 }
-function encode(source,mode,extended){
-  if(!extended)return ucAFM.encode(source,mode,LIMIT);
+function encode(source,mode,extended,kind='bio'){
+  const limit=limitOf(kind);if(!extended)return ucAFM.encode(source,mode,limit);
   if(!source)return '';
-  const out=MARKERS[mode]+source;
-  if(Array.from(out).length>LIMIT)throw RangeError('Biography exceeds the 2,000-character saved limit.');
+  const out=markerOf(kind)[mode]+source;
+  if(Array.from(out).length>limit)throw RangeError((kind==='post'?'Post':'Biography')+' exceeds the '+limit.toLocaleString('en-IE')+'-character saved limit.');
   return out;
 }
 function render(parent,stored,options={}){
-  const v=decode(stored);
+  const kind=options.kind==='post'?'post':'bio',limit=limitOf(kind),v=decode(stored,kind);
   // Long/malformed stored values remain text; the old parser isn't fed a larger budget.
-  if(Array.from(String(stored||'')).length>LIMIT){const el=parent.ownerDocument.createElement('div');el.className='ucText ucAFM';el.textContent=String(stored);parent.append(el);return el}
-  if(!v.extended)return ucAFM.render(parent,stored,options);
-  return ucAFM.render(parent,v.source,{...options,mode:v.mode,biography:true,limit:LIMIT});
+  if(Array.from(String(stored||'')).length>limit){const el=parent.ownerDocument.createElement('div');el.className='ucText ucAFM';el.textContent=String(stored);parent.append(el);return el}
+  if(!v.extended)return ucAFM.render(parent,stored,{...options,limit});
+  return ucAFM.render(parent,v.source,{...options,mode:v.mode,biography:true,limit});
 }
 function https(raw){try{const u=new URL(String(raw).trim());return u.protocol==='https:'&&u.hostname&&!u.username&&!u.password?u.href:''}catch{return ''}}
 function editor(host,stored,opts={}){
-  const doc=host.ownerDocument,original=String(stored||''),initial=decode(original);
+  const doc=host.ownerDocument,kind=opts.kind==='post'?'post':'bio',limit=limitOf(kind),isPost=kind==='post',original=String(stored||''),initial=decode(original,kind);
   let mode=initial.mode,extended=initial.extended,selection=[0,0],activeOption=null;
   const add=(parent,tag,text='',cls='')=>{const el=doc.createElement(tag);if(text)el.textContent=text;if(cls)el.className=cls;parent.append(el);return el};
-  const box=add(host,'div','','ucBiographyEditor'),label=add(box,'label','Biography','ucBiographyLabel'),bar=add(box,'div','','ucBiographyTools');
-  bar.setAttribute('role','group');bar.setAttribute('aria-label','Biography formatting tools');
+  const box=add(host,'div','','ucBiographyEditor'+(isPost?' ucPostEditor':'')),label=add(box,'label',isPost?(opts.label||'Public post'):'Biography','ucBiographyLabel'),bar=add(box,'div','','ucBiographyTools');
+  bar.setAttribute('role','group');bar.setAttribute('aria-label',isPost?'Post formatting tools':'Biography formatting tools');
   const controls=add(box,'div','','ucBiographyOptions');controls.hidden=true;
-  const area=add(box,'textarea');area.value=initial.source;area.rows=5;area.setAttribute('aria-label','Public bio');area.spellcheck=true;
-  const count=add(box,'small','','ucBiographyCount'),previewLabel=add(box,'p','Live preview','ucBiographyPreviewLabel'),preview=add(box,'div','','ucBiographyPreview');preview.setAttribute('role','region');preview.setAttribute('aria-label','Biography live preview');
+  const area=add(box,'textarea');area.value=initial.source;area.rows=isPost?2:5;area.setAttribute('aria-label',isPost?(opts.label||'Public post'):'Public bio');area.placeholder=isPost?(opts.placeholder||'Write something…'):'';area.spellcheck=true;
+  const count=add(box,'small','','ucBiographyCount'),previewLabel=add(box,isPost?'button':'p',isPost?'Preview':'Live preview','ucBiographyPreviewLabel'),preview=add(box,'div','','ucBiographyPreview');preview.setAttribute('role','region');preview.setAttribute('aria-label',isPost?'Post live preview':'Biography live preview');
+  let previewOpen=!isPost;
+  if(isPost){previewLabel.type='button';previewLabel.setAttribute('aria-expanded','false');previewLabel.onclick=()=>{previewOpen=!previewOpen;previewLabel.setAttribute('aria-expanded',String(previewOpen));refresh()};preview.hidden=true}
   const format=add(box,'details','','ucBiographySyntax');add(format,'summary','Markdown options');const modeLabel=add(format,'label','Formatting '),modeSelect=add(modeLabel,'select');modeSelect.setAttribute('aria-label','Bio formatting');for(const [v,t] of [['legacy','UC legacy'],['afm','AniList Markdown']])modeSelect.append(new Option(t,v));modeSelect.value=mode;
   add(format,'small','Original syntax is retained unless you change the mode. New biography formatting is saved as a versioned extension.');
   const emojiHost=add(box,'div','','ucBiographyEmoji');emojiHost.hidden=true;opts.emojiPicker?.(emojiHost,area);const emojiDetails=emojiHost.querySelector('details');
-  const note=add(box,'small','Select text before applying formatting. Images use direct HTTPS URLs; GIF and PNG quality is preserved.','ucBiographyNote');
+  const note=add(box,'small','Select text before applying formatting. Images use direct HTTPS URLs; GIF and PNG quality is preserved.','ucBiographyNote');if(isPost){note.hidden=true;format.hidden=true}
   function keep(){selection=[area.selectionStart,area.selectionEnd]}
   for(const event of ['select','keyup','pointerup','blur','input'])area.addEventListener(event,keep);
   function range(){const [a,b]=selection;return {a,b,raw:area.value.slice(a,b)}}
   function replace(value,from,to,innerStart=null,innerEnd=null){
-    if(Array.from(area.value.slice(0,from)+value+area.value.slice(to)).length>maximum()) {count.textContent='Biography is full. Shorten text before applying this format.';return false}
-    area.setRangeText(value,from,to,'end');if(innerStart!==null)area.setSelectionRange(from+innerStart,from+innerEnd);area.focus();keep();refresh();return true
+    if(Array.from(area.value.slice(0,from)+value+area.value.slice(to)).length>maximum()) {count.textContent=(isPost?'Post':'Biography')+' is full. Shorten text before applying this format.';return false}
+    area.setRangeText(value,from,to,'end');if(innerStart!==null)area.setSelectionRange(from+innerStart,from+innerEnd);area.focus();keep();if(isPost)area.dispatchEvent(new Event('input',{bubbles:true}));else refresh();return true
   }
   function wrap(before,after,extension=false){const {a,b,raw}=range();const old=extended;if(extension)extended=true;const selected=raw||'text';const ok=replace(before+selected+after,a,b,before.length,before.length+selected.length);if(!ok)extended=old;return ok}
-  function maximum(){return extended?LIMIT-MARKERS[mode].length:ucAFM.maxSourceLength(mode,LIMIT)}
+  function maximum(){return extended?limit-markerOf(kind)[mode].length:ucAFM.maxSourceLength(mode,limit)}
   function refresh(){
     area.maxLength=maximum();count.textContent=Array.from(area.value).length+' / '+maximum()+' characters';preview.replaceChildren();
-    if(area.value)try{render(preview,encode(area.value,mode,extended),{emojiText:opts.emojiText})}catch{preview.textContent=area.value}
+    if(isPost){area.style.height='auto';area.style.height=Math.min(260,Math.max(64,area.scrollHeight))+'px';previewLabel.hidden=!area.value;count.hidden=!area.value;preview.hidden=!previewOpen||!area.value}
+    if(preview.hidden)return;
+    if(area.value)try{const v=encode(area.value,mode,extended,kind);if(isPost&&typeof opts.renderLegacy==='function'&&!extended)opts.renderLegacy(preview,v);else render(preview,v,{emojiText:opts.emojiText,kind})}catch{preview.textContent=area.value}
     else add(preview,'small','Your biography appears here.','ucBiographyEmpty');
   }
   function closeOptions(){controls.hidden=true;controls.replaceChildren();if(activeOption)activeOption.setAttribute('aria-expanded','false');activeOption=null}
@@ -70,7 +76,7 @@ function editor(host,stored,opts={}){
   tool('Text size','Aa',b=>openOptions(b,p=>{const sel=choice(p,'Text size',[['small','Small'],['normal','Normal'],['large','Large'],['xlarge','Extra large']],'normal');apply(p,()=>wrap('<span data-uc-bio-size="'+sel.value+'">','</span>',true))}),true);
   tool('Text alignment','≡',b=>openOptions(b,p=>{const sel=choice(p,'Text alignment',[['left','Left'],['center','Center'],['right','Right'],['justify','Justified']],'left');apply(p,()=>{const {a,b,raw}=range();const value='\n\n<div align="'+sel.value+'">\n'+(raw||'text')+'\n</div>\n\n';return replace(value,a,b)})}),true);
   tool('Text colour','●',b=>openOptions(b,p=>{const c=field(p,'Custom text colour','color','#ffffff');apply(p,()=>wrap('<span data-uc-bio-color="'+c.value+'">','</span>',true))}),true);
-  tool('Profile Accent','A✦',()=>wrap('<span data-uc-bio-color="accent">','</span>',true)).classList.add('ucBioAccentTool');
+  tool('Profile Accent',isPost?'● Accent':'A✦',()=>wrap('<span data-uc-bio-color="accent">','</span>',true)).classList.add('ucBioAccentTool');
   const linkTool=tool('Hyperlink','',b=>openOptions(b,p=>{const link=field(p,'Link URL','url','https://');apply(p,error=>{const u=https(link.value);if(!u){error.textContent='Use an HTTPS URL.';return false}const {a,b,raw}=range();return replace('['+(raw||'Link')+'](<'+u+'>)',a,b)})}),true);
   const linkSvg=doc.createElementNS('http://www.w3.org/2000/svg','svg');linkSvg.setAttribute('viewBox','0 0 24 24');linkSvg.setAttribute('aria-hidden','true');linkSvg.setAttribute('width','18');linkSvg.setAttribute('height','18');linkSvg.setAttribute('fill','none');linkSvg.setAttribute('stroke','currentColor');linkSvg.setAttribute('stroke-width','2');linkSvg.setAttribute('stroke-linecap','round');const linkPath=doc.createElementNS('http://www.w3.org/2000/svg','path');linkPath.setAttribute('d','M10 15l4-6m-5-1 3-3a5 5 0 0 1 7 7l-3 3m-8-6-3 3a5 5 0 0 0 7 7l3-3');linkSvg.append(linkPath);linkTool.append(linkSvg);
   tool('Image','▧',b=>openOptions(b,p=>{
@@ -99,7 +105,7 @@ function editor(host,stored,opts={}){
   function setAccent(accent){if(/^#[0-9a-f]{6}$/i.test(accent))box.style.setProperty('--uc-biography-accent',accent)}
   setAccent(opts.accent||'#ffffff');refresh();
   const changed=()=>area.value!==initial.source||mode!==initial.mode||extended!==initial.extended;
-  return {input:area,preview,changed,value:()=>changed()?encode(area.value,mode,extended):original,setAccent};
+  return {input:area,preview,changed,value:()=>changed()?encode(area.value,mode,extended,kind):original,setAccent};
 }
-window.ucBiography=Object.freeze({decode,encode,render,editor});
+window.ucBiography=Object.freeze({decode,encode,render,editor,isPost:value=>Object.values(POST_MARKERS).some(m=>String(value||'').startsWith(m))});
 })();

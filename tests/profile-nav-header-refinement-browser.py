@@ -91,7 +91,7 @@ with sync_playwright() as pw:
    p.mouse.move(1,1);nav.scroll_into_view_if_needed();p.wait_for_function("document.querySelector('#pTabs').getAnimations({subtree:true}).every(a=>a.playState!=='running')",timeout=3000)
    states[name]=check(i);shot(name)
    b=states[name]['buttons'][i];t=states[name]['tab'];label=b['label'];im=Image.open(OUT/f'{device}-{name}.png').convert('RGB');crop=im.crop((int(label[0]-t[0]),int(label[1]-t[1]),int(label[0]-t[0]+label[2]),int(label[1]-t[1]+label[3]))); pixels=list(crop.getdata());assert sum(max(rgb)<45 for rgb in pixels)>max(6,len(pixels)*.04),(device,name,'dark selected lettering not visible');assert sum(rgb==(194,194,194) for rgb in pixels)>max(6,len(pixels)*.15),(device,name,'neutral selected plate recoloured by native tap tint')
-   if i==1:assert p.locator('.domainList').count()==1 and p.locator('#pTabs + .v5CompletionProgress').is_visible() and p.locator('.v5CompletionProgress strong').inner_text()=='0.00%'
+   if i==1:assert p.locator('.ucOverviewRow').count()==7 and p.locator('.ucOverviewRadar').count()==1 and not p.locator('.v5CompletionProgress').is_visible() and p.locator('.ucOverviewBig').inner_text()=='0.00%'
    else:assert not p.locator('.v5CompletionProgress').is_visible()
    if i==0:assert p.locator('.profileBio').count()==1
    
