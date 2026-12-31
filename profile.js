@@ -1,7 +1,7 @@
 (()=>{
  const root=document.querySelector('#profile'),body=root.querySelector('#pContent'),scroll=root.querySelector('#pScroll');
  const tabRoot=root.querySelector('#pTabs'),dialog=root.querySelector('dialog'),form=dialog.querySelector('form');
- tabRoot.replaceChildren();const tabs=['Main','Completionist','Activity'].map(label=>{const b=document.createElement('button');b.type='button';b.textContent=label;tabRoot.append(b);return b});
+ tabRoot.replaceChildren();const tabs=['Main','Completionist','Lists','Activity'].map(label=>{const b=document.createElement('button');b.type='button';b.textContent=label;tabRoot.append(b);return b});
  const [value,date]=form.querySelectorAll('input');
  const today=()=>visitor?.progress?.today||questStore.today();
  let tab=0,completionTab=0,metric,visitor=null;
@@ -208,14 +208,17 @@
    if(src)img.src=src;else if(fallback)img.src=fallback;else img.remove();
    return img;
  }
- const defaultPresentation={avatarSize:112,avatarZoom:100,avatarX:50,avatarY:50,bannerHeight:160,bannerZoom:100,bannerX:50,bannerY:25,accent:'#FFFFFF'};
+ const defaultPresentation={avatarSize:140,avatarZoom:100,avatarX:50,avatarY:50,bannerHeight:220,bannerZoom:100,bannerX:50,bannerY:25,accent:'#FFFFFF',surface:'#101014',opacity:90,blur:4,radius:14,nameStyle:'Default'};
  function presentation(settings={}){
    const raw=settings.profilePresentation||{},out={...defaultPresentation};
-   const bounds={avatarSize:[72,160],avatarZoom:[100,220],avatarX:[0,100],avatarY:[0,100],bannerHeight:[120,360],bannerZoom:[100,200],bannerX:[0,100],bannerY:[0,100]};
+   const bounds={avatarSize:[72,160],avatarZoom:[100,220],avatarX:[0,100],avatarY:[0,100],bannerHeight:[120,360],bannerZoom:[100,200],bannerX:[0,100],bannerY:[0,100],opacity:[50,100],blur:[0,20],radius:[0,24]};
    for(const [k,[min,max]] of Object.entries(bounds))if(Number.isFinite(raw[k]))out[k]=Math.max(min,Math.min(max,raw[k]));
    if(/^#[0-9a-f]{6}$/i.test(raw.accent||''))out.accent=raw.accent.toUpperCase();
+   if(/^#[0-9a-f]{6}$/i.test(raw.surface||''))out.surface=raw.surface.toUpperCase();
+   if(['Default','Condensed','Editorial','Soft gradient'].includes(raw.nameStyle))out.nameStyle=raw.nameStyle;
    return out;
  }
+ function theme(element,p){const rgb=[1,3,5].map(i=>parseInt(p.surface.slice(i,i+2),16));const dark=rgb.map(v=>Math.min(v,65));element.style.setProperty('--profile-surface-rgb',dark.join(','));element.style.setProperty('--profile-opacity',p.opacity/100);element.style.setProperty('--profile-blur',p.blur+'px');element.style.setProperty('--profile-radius',p.radius+'px');element.style.setProperty('--profile-accent',readableAccent(p.accent));element.dataset.nameStyle=p.nameStyle}
  function readableAccent(hex){
    const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),lum=a=>a.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0),contrast=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
    let c=rgb(hex),h=hex;while(contrast(lum(c),lum([37,37,37]))<4.55){c=c.map(v=>Math.min(255,Math.ceil(v+(255-v)*.08)));h='#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};return h;
@@ -268,6 +271,17 @@
      if(!list.children.length)add('p','No matching titles','',list);
    };search.oninput=draw;draw();closeButton();
  }
+ const navHeader=root.querySelector(':scope > section > header'),back=root.querySelector('#pBack'),members=root.querySelector('#ucMembers');
+ navHeader.classList.add('profileGlobalNav');navHeader.querySelector('h1')?.remove();back.textContent='UC';back.setAttribute('aria-label','Back to main menu');back.title='Main menu';
+ const links=add('nav','','profileGlobalLinks',navHeader);links.setAttribute('aria-label','Main navigation');const routes=[['Achievements',()=>openChart()],['Dailies',()=>openQuests()],['Library',()=>openLibrary()],['Minigames',()=>openMinigames()]];
+ for(const [label,go] of routes){const b=add('button',label,'',links);b.type='button';b.onclick=go}
+ const searchWrap=add('div','','profileGlobalSearch',navHeader),search=add('input','','',searchWrap),suggestions=add('div','','profileSearchResults',searchWrap);search.type='search';search.placeholder='Search';search.setAttribute('aria-label','Search Ultimate Completionist');suggestions.hidden=true;
+ const destinations=[...routes,...['Main','Completionist','Lists','Activity'].map((name,i)=>[name,()=>{tab=i;render();scroll.scrollTop=0}]),['Members',()=>UC.directory()],...categories.map(d=>[d.name,()=>openChart(d.id)])];
+ const matches=()=>destinations.filter(([name])=>name.toLowerCase().includes(search.value.trim().toLowerCase())).slice(0,9);
+ function choose(fn){search.value='';suggestions.hidden=true;fn()}
+ search.oninput=()=>{suggestions.replaceChildren();if(!search.value.trim()){suggestions.hidden=true;return}for(const [label,fn] of matches()){const b=add('button',label,'',suggestions);b.type='button';b.onclick=()=>choose(fn)}if(!suggestions.children.length){const b=add('button','Search members','',suggestions);b.onclick=()=>choose(()=>UC.directory())}suggestions.hidden=false};
+ search.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();suggestions.hidden=true;search.blur()}if(e.key==='Enter'){e.preventDefault();choose(matches()[0]?.[1]||(()=>UC.directory()))}};navHeader.addEventListener('focusout',e=>{if(!searchWrap.contains(e.relatedTarget))suggestions.hidden=true});
+ navHeader.append(members);
  const summary=add('div','','profileSummary',scroll);
  scroll.insertBefore(summary,body);summary.append(identity);summary.append(tabRoot);const completionNav=add('div','','profileCompletionNav',scroll);summary.after(completionNav);
  const completionButtons=['Overview','Hall of Fame','Statistics','History'].map((name,i)=>{const b=add('button',name,'',completionNav);b.type='button';b.onclick=()=>{completionTab=i;render();scroll.scrollTop=0};return b});
@@ -278,7 +292,7 @@
  const playerName=add('span','Guest','founder-name',info);
  playerName.style.cssText='display:inline-flex;align-items:center;gap:.22em;line-height:1.15';
  const locationLabel=add('small','','profileCountry'),playerIdLabel=add('small','','',info),badge=add('button','','',info);playerIdLabel.id='profilePlayerId';playerIdLabel.hidden=true;const details=add('details','','playerIdDetails',info);add('summary','Profile details','',details);details.append(playerIdLabel);
- const compactAbout=add('details','','profileCompactAbout',summary);tabRoot.before(compactAbout);add('summary','About me','',compactAbout);const compactAboutBody=add('div','','profileCompactAboutBody',compactAbout);compactAbout.hidden=true;
+
  badge.id='titleBadge';badge.title='Equip title';badge.onclick=showTitles;
  face.remove();identity.prepend(banner);
  window.dashboardIdentity=()=>({avatar:prefs.avatar||(questStore.founder?original:neutral),fallback:questStore.founder?original:neutral,title:titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist'});
@@ -286,7 +300,7 @@
  let backdropSource;
  function refreshHeader(data){
    const settings=viewedPrefs(),m=visitor||UC.self?.profile,p=presentation(settings);
-   root.style.setProperty('--profile-accent',readableAccent(p.accent));identity.style.setProperty('--profile-avatar-size',p.avatarSize+'px');identity.style.setProperty('--profile-banner-height',p.bannerHeight+'px');
+   theme(root,p);identity.style.setProperty('--profile-avatar-size',p.avatarSize+'px');identity.style.setProperty('--profile-banner-height',p.bannerHeight+'px');
    const bg=backgroundURL(settings.background);if(bg!==backdropSource){backdropSource=bg;root.querySelector(':scope > .profileBackdrop')?.remove();if(bg){const image=picture(root,'profileBackdrop',bg);image.setAttribute('aria-hidden','true');root.prepend(image)}}
    banner.querySelector('img')?.remove();
    imageTransform(picture(banner,'',settings.banner),p.bannerZoom,p.bannerX,p.bannerY);
@@ -309,12 +323,12 @@
    openPanel('Edit Profile');panel.classList.add('profileEditorPanel');const closeEditor=add('button','×','profileEditorClose',panel);closeEditor.type='button';closeEditor.setAttribute('aria-label','Close editor');closeEditor.onclick=()=>panel.close();
    const uid=UC.uid,m=UC.self?.profile,initialAppearance=m?.appearance||prefs;
    const draft={...prefs,...initialAppearance,founder:questStore.founder},originalAppearance={region:draft.region||'',avatar:draft.avatar||'',banner:draft.banner||'',background:draft.background||'',frame:draft.frame||'None'};
-   const nextPresentation=presentation(draft),initialPresentation=JSON.stringify(nextPresentation);
+   const nextPresentation=presentation(draft),initialPresentation=JSON.stringify(nextPresentation),nextMusic={...(draft.profileMusic||{})};
    let titleId=m?.title?.id||null,selectedTitle=titleId;const pinChanges=new Map();
    const layout=add('div','','profileEditorLayout',panel),preview=add('div','','profileEditorPreview',layout),previewHero=add('div','','profilePreviewHero',preview),previewCover=add('div','','profilePreviewBanner',previewHero),previewIdentity=add('div','','profilePreviewIdentity',previewHero),previewMeta=add('div','','profilePreviewMeta',previewIdentity);
    const previewName=add('span','','profilePreviewName',previewMeta),previewRegion=add('div','','profilePreviewAbout',preview),previewTitle=add('span','','profilePreviewTitle',previewMeta);
    const config=add('div','','profileEditorConfig',layout),nav=add('div','','profileEditorTabs',config),pages=add('div','','profileEditorPages',config);
-   const keys=['Avatar','Banner','Background','Status','Bio','Pinned','Colour'],sections={};let section='Avatar';
+   const keys=['Avatar','Banner','Background','Status','Bio','Pinned','Colour','Music'],sections={};let section='Avatar';
    for(const name of keys){const button=add('button',name,'',nav);button.type='button';button.setAttribute('aria-pressed',String(name===section));const page=add('div','','profileEditorPage',pages);page.hidden=name!==section;sections[name]={button,page};button.onclick=()=>openSection(name)}
    function openSection(name){section=name;for(const [k,{button,page}] of Object.entries(sections)){button.setAttribute('aria-pressed',String(k===name));page.hidden=k!==name}if(name==='Pinned')drawPins();preview.hidden=(name==='Bio'||name==='Pinned')&&matchMedia('(max-width:600px)').matches;updatePreview()}
    const avatarPage=sections.Avatar.page,bannerPage=sections.Banner.page,statusPage=sections.Status.page,bioPage=sections.Bio.page,pinPage=sections.Pinned.page,colourPage=sections.Colour.page;
@@ -336,7 +350,7 @@
      const code=draft.region||'',found=Array.from(country().options).find(o=>o.value===code);previewRegion.textContent='Country · '+(code?String.fromCodePoint(...[...code].map(c=>127397+c.charCodeAt(0))):'🌐')+' '+(found?.text||'International');
      previewTitle.replaceChildren();const t=(UC.self?.titles||[]).find(t=>t.id===selectedTitle);if(t)UC.titleBadge(previewTitle,t);else previewTitle.textContent='Ultimate Completionist';
      previewStatus?.remove();const st=statusInput?.value??m?.status;if(st){UC.statusBubble(previewIdentity,st);previewStatus=previewIdentity.querySelector('.ucAvatarStatus')}
-     preview.style.setProperty('--profile-accent',readableAccent(nextPresentation.accent));
+     theme(preview,nextPresentation);
    }
    function button(parent,text,fn,cls=''){const b=add('button',text,cls,parent);b.type='button';b.onclick=fn;return b}
    function inputField(parent,label,value,max=2000,type='text'){const wrap=add('label',label,'profileEditorField',parent),input=add('input','','',wrap);input.type=type;input.maxLength=max;input.value=value||'';input.setAttribute('aria-label',label);return input}
@@ -359,7 +373,7 @@
      wrap.hidden=true;
      return input
    }
-   function sliderValue(key){const v=nextPresentation[key],mobile=matchMedia('(max-width:759px)').matches;return key==='avatarSize'&&mobile?Math.round(v*.82)+' px (desktop '+v+')':key==='bannerHeight'&&mobile?Math.round(v*.72)+' px target (desktop '+v+')':v+(/Size|Height/.test(key)?' px':'%')}
+   function sliderValue(key){const v=nextPresentation[key],mobile=matchMedia('(max-width:759px)').matches;return key==='avatarSize'&&mobile?Math.round(v*.74)+' px (desktop '+v+')':key==='bannerHeight'&&mobile?Math.round(v*.62)+' px target (desktop '+v+')':v+(/Size|Height|blur|radius/.test(key)?' px':'%')}
    function slider(parent,label,key,min,max,step){const row=add('label','','profileSlider',parent),name=add('span',label,'',row),out=add('output',sliderValue(key),'',row),input=add('input','','',row);input.type='range';input.min=min;input.max=max;input.step=step;input.value=nextPresentation[key];input.setAttribute('aria-label',label);input.oninput=()=>{nextPresentation[key]=+input.value;out.textContent=sliderValue(key);updatePreview()};return input}
    urlEditor(photo,'avatar','Avatar image URL',avatarActions);
    button(avatarActions,'Decoration ›',()=>{photo.hidden=true;decorationPage.hidden=false;options();});
@@ -408,7 +422,7 @@
    qTitle.oninput=drawTitles;
    function drawPins(){pinPage.replaceChildren();if(!m){add('small','Sign in to pin a post.','',pinPage);return}add('small','Choose any existing post to pin or unpin. Changes apply only on Save; Cancel discards them. Create new content in Activity.','',pinPage);
      for(const post of UC.self?.profile?.posts||[]){const item=add('div','','profilePinRow',pinPage),desired=pinChanges.has(post.id)?pinChanges.get(post.id):!!post.pinned;UC.postText(item,post.body);add('small',desired!==!!post.pinned?(desired?'Will pin on Save':'Will unpin on Save'):(post.pinned?'Currently pinned':'Not pinned'),'',item);button(item,desired?'Unpin on Save':'Pin on Save',()=>{const next=!desired;if(next===!!post.pinned)pinChanges.delete(post.id);else pinChanges.set(post.id,next);drawPins()})}
-     button(pinPage,'Open Activity to create a post',()=>{if(confirm('Leave the editor? Unsaved edits are discarded.')){panel.close();tab=2;render();scroll.scrollTop=0}})
+     button(pinPage,'Open Activity to create a post',()=>{if(confirm('Leave the editor? Unsaved edits are discarded.')){panel.close();tab=3;render();scroll.scrollTop=0}})
    }
    const choices=[['White','#FFFFFF'],['Gold','#F1C778'],['Rose','#F49AB4'],['Coral','#F18D88'],['Violet','#B5A2F5'],['Blue','#8AB7FB'],['Cyan','#75D4E5'],['Mint','#8CD7B1']];
    add('h3','Profile accent','',colourPage);const swatches=add('div','','profileAccentChoices',colourPage);
@@ -416,13 +430,23 @@
    function accent(value){if(!/^#[0-9a-f]{6}$/i.test(value))return;nextPresentation.accent=value.toUpperCase();hex.value=nextPresentation.accent;native.value=value.toLowerCase();for(const el of swatches.children)el.setAttribute('aria-pressed',String(el.dataset.colour===nextPresentation.accent));updatePreview()}
    for(const [name,value] of choices){const b=button(swatches,name,()=>accent(value));b.dataset.colour=value;b.style.setProperty('--swatch',value);b.setAttribute('aria-pressed',String(nextPresentation.accent===value))}
    hex.onchange=()=>accent(hex.value.trim());native.oninput=()=>accent(native.value);button(colourPage,'Reset to white',()=>accent('#FFFFFF'),'profileTextAction');add('small','Colour is device-only until public appearance storage supports it.','profileDeviceNotice',colourPage);
-   const actions=add('div','','profileEditorFooter',panel);add('small','Existing public fields save to your account. Size, crop and accent stay on this device.','',actions);
+   const themeHeading=add('h3','Theme','',colourPage);
+   const surface=add('input','','',add('label','Base colour','profileEditorField',colourPage));surface.type='color';surface.value=nextPresentation.surface.toLowerCase();surface.setAttribute('aria-label','Profile base colour');surface.oninput=()=>{nextPresentation.surface=surface.value;updatePreview()};
+   slider(colourPage,'Container opacity','opacity',50,100,5);slider(colourPage,'Wallpaper blur','blur',0,20,1);slider(colourPage,'Corner radius','radius',0,24,2);
+   const nameStyle=add('select','','',add('label','Name style','profileEditorField',colourPage));nameStyle.setAttribute('aria-label','Name style');for(const style of ['Default','Condensed','Editorial','Soft gradient'])nameStyle.add(new Option(style,style));nameStyle.value=nextPresentation.nameStyle;nameStyle.onchange=()=>{nextPresentation.nameStyle=nameStyle.value;updatePreview()};
+   const musicPage=sections.Music.page;
+   const track=inputField(musicPage,'Track',nextMusic.track||'',120),artist=inputField(musicPage,'Artist',nextMusic.artist||'',120),musicLink=inputField(musicPage,'Track link (HTTPS)',nextMusic.link||'',2000,'url'),coverLink=inputField(musicPage,'Artwork link (HTTPS)',nextMusic.cover||'',2000,'url');
+   const placement=add('select','','',add('label','Placement','profileEditorField',musicPage));placement.setAttribute('aria-label','Music placement');for(const [v,t] of [['off','Hidden'],['bio','Inside biography'],['standalone','Above biography and showcase']])placement.add(new Option(t,v));placement.value=nextMusic.placement||'off';
+   add('small','Optional pinned track, not live listening data. Opens the linked music service; no autoplay. Saved on this device.','profileDeviceNotice',musicPage);
+   const actions=add('div','','profileEditorFooter',panel);add('small','Existing public fields save to your account. Theme, crop, name style and music stay on this device.','',actions);
    button(actions,'Cancel',()=>panel.close());const submit=button(actions,'Save',async()=>{
      if(Object.values(fieldStates).some(f=>!f.valid)){alert('Check the image links before saving.');return}
      if(m&&UC.uid!==uid){alert('Account changed. Reopen the editor.');panel.close();return}
      const appearance={};for(const k of Object.keys(originalAppearance)){const value=draft[k]||(k==='frame'?'None':'');if(value!==originalAppearance[k])appearance[k]=value}
      const changes={};if(Object.keys(appearance).length)changes.appearance=appearance;
      if(m){for(const [key,input] of [['name',displayName],['status',statusInput]])if(input&&input.value!==initialFields[key])changes[key]=input.value;if(bioInput?.changed()){try{changes.bio=bioInput.value()}catch(e){alert(e.message);return}}if(selectedTitle!==titleId)changes.titleId=selectedTitle}
+     if([musicLink.value,coverLink.value].some(v=>v.trim()&&!backgroundURL(v.trim()))){alert('Music and artwork links must use HTTPS.');return}
+     Object.assign(nextMusic,{track:track.value.trim(),artist:artist.value.trim(),link:musicLink.value.trim(),cover:coverLink.value.trim(),placement:placement.value});
      submit.disabled=true;
      try{
        if(m&&Object.keys(changes).length)await UC.saveProfile(changes,uid);
@@ -432,7 +456,7 @@
          if(!post)throw Error('A selected post is no longer available.');
          if(!!post.pinned!==desired)await UC.togglePostPin(id,uid);
        }
-       prefs={...prefs,...(!m?appearance:{}),profilePresentation:nextPresentation};
+       prefs={...prefs,...(!m?appearance:{}),profilePresentation:nextPresentation,profileMusic:nextMusic};
        if(m)Object.assign(prefs,UC.self?.profile?.appearance||{});
        country().value=prefs.region||'';
        try{localStorage.setItem(key,JSON.stringify(prefs))}catch{alert('Device-specific profile settings will last for this session only.')}
@@ -443,14 +467,14 @@
    updatePreview();
  };
 
- function showcases(data){
+ function showcases(data,parent=body,compact=false){
    const earned=[...ucAllCategories.flatMap(d=>trees[d.id].filter(n=>n.kind!=='final'&&viewedProgress(d.id,n,data).complete).map(node=>({node,d,id:d.id+'/'+node.id}))),...ucArchiveCategories.flatMap(d=>ucLegacyTrees[d.id].filter(n=>viewedProgress(d.id,n,data).complete).map(node=>({node,d,id:d.id+'/'+node.id})))];
    const slots=Array.from({length:6},(_,i)=>earned.find(x=>x.id===viewedPrefs().slots?.[i]));
-   add('h3','Hall of Fame  /  '+earned.length+' earned');
-   if(!visitor)add('small','Choose up to six completed achievements to display.');
-   const shelf=add('div','','shelf');
+   if(compact){const head=add('div','','profileSectionHead',parent);add('h3','Showcase','',head);const view=add('button','View all','profileTextAction',head);view.onclick=()=>{tab=1;completionTab=1;render();scroll.scrollTop=0}}
+   else{add('h3','Hall of Fame  /  '+earned.length+' earned','',parent);if(!visitor)add('small','Choose up to six completed achievements to display.','',parent)}
+   const shelf=add('div','','shelf'+(compact?' profileShowcaseSlots':''),parent);
    function tile(parent,item){
-     const b=add('button','','',parent);
+     const b=add('button','','',parent);b.type='button';b.setAttribute('aria-label',item?item.node.name:'Add trophy');
      const stand=add('span','','stand',b);
      const seal=add('span',item||visitor?'':'+','seal',stand);
      add('span','','pillar',stand);
@@ -463,6 +487,7 @@
      return b;
    }
    slots.forEach((item,i)=>{
+     if(compact&&visitor&&!item)return;
      tile(shelf,item).onclick=()=>{
        if(visitor&&!item)return;
        openPanel(item?item.node.name:'Choose a trophy');
@@ -484,6 +509,7 @@
        closeButton();
      };
    });
+   if(compact&&visitor&&!slots.some(Boolean))add('small','No achievements showcased yet.','profileEmpty',parent);
  }
  function renderSummary(data){
    refreshHeader(data);
@@ -500,7 +526,7 @@
    const rank=summary.querySelector('.pGrid')?.lastElementChild;
    if(rank){rank.onclick=UC.directory;rank.tabIndex=0;rank.setAttribute('role','button');rank.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();UC.directory()}};rank.title='Browse members and verified achievements'}
    summary.firstChild.title=earned+' / '+total+' achievement stages. Every 10% advances one tier.';
-   const xp=add('div','','xp',summary);tabRoot.before(xp);
+   const xp=add('div','','xp',summary);tabRoot.before(xp);xp.hidden=tab===0;
    const pct=100*earned/total;
    add('span','Ultimate Completion','',xp);
    add('strong',pct.toFixed(2)+'%','',xp);
@@ -508,12 +534,11 @@
    track.title=summary.firstChild.title;track.setAttribute('role','progressbar');track.setAttribute('aria-label','Ultimate Completion');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax','100');track.setAttribute('aria-valuenow',pct.toFixed(2));
    add('div','','',track).style.width=pct+'%';
  }
- function overview(data){
+ function domainRadar(data,parent=body){
    const domains=categories.map(({id,name})=>({id,name,...viewedSummary(id,data)}));
-   const a=activity(data,'Dailies');
    const point=(i,r)=>{const a=i*2*Math.PI/domains.length;return [180+Math.sin(a)*r,113-Math.cos(a)*r]};
    const points=r=>domains.map((x,i)=>point(i,78*(r??x.ratio)).join(',')).join(' ');
-   const radar=add('div','','radar');
+   const radar=add('div','','radar',parent);
    add('h3','Domain mastery','',radar);
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
    const allowed=!visitor&&!!(window.ucAchievementAccess?.()??window.ucFounderAccess?.());
@@ -533,7 +558,13 @@
      g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick()}}}
      svg.append(g);
    });
-   radar.append(svg);
+   radar.append(svg);return radar;
+ }
+ function overview(data){
+   const domains=categories.map(({id,name})=>({id,name,...viewedSummary(id,data)}));
+   const a=activity(data,'Dailies');
+   domainRadar(data);
+   const allowed=!visitor&&!!(window.ucAchievementAccess?.()??window.ucFounderAccess?.()),go=id=>{if(allowed)openChart(id)};
    const domainList=add('div','','domainList');
    add('h3','Achievements by domain','',domainList);
    for(const x of domains){
@@ -623,7 +654,7 @@
    const seconds=Math.round(v);
    return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].slice(seconds>=3600?0:1).map((n,j)=>j?String(n).padStart(2,'0'):n).join(':');
  }
- function historyView(data){
+ function historyEvents(data){
    const events=[];
    for(const d of [...ucAllCategories,...ucArchiveCategories])for(const item of (d.name.endsWith(' (legacy)')?ucLegacyTrees[d.id]:trees[d.id])){
      const p=viewedProgress(d.id,item,data);
@@ -641,34 +672,48 @@
      n=done===total?(Date.parse(day)-last===86400000?n+1:1):0;last=Date.parse(day);
      if([7,14,30,60,90,180,365].includes(n)||n%365===0&&n>365)events.push([day,n+' day streak','Dailies','spark']);
    }
-   add('h3','Journey history');
-   if(!events.length)add('small','Earn an achievement, log a result or reach a 7-day streak to begin.');
-   for(const [day,title,label,symbol,item] of events.sort((a,b)=>b[0].localeCompare(a[0]))){
-     const row=add('div','','event');
-     emblem(row,symbol,item);
-     add('small',label+' / '+day,'',add('div',title,'',row));
-   }
+   return events.sort((a,b)=>b[0].localeCompare(a[0]));
  }
- function mainProfile(){
+ function eventCard(parent,[day,title,label,symbol,item]){const row=add('div','','event',parent);emblem(row,symbol,item);add('small',label+' · '+day,'',add('div',title,'',row));return row}
+ function historyView(data){const events=historyEvents(data);add('h3','Journey history');if(!events.length)add('small','No journey history yet.');for(const e of events)eventCard(body,e)}
+ // New profile collections are deliberately device/account-scoped. No public backend
+ // schema or privacy boundary is changed in this review.
+ const listStatuses=['Planned','In progress','Completed','Dropped'];
+ function collection(){const source=visitor?visitor.progress?.presentation?.lists:prefs.profileLists;return Array.isArray(source)?source.filter(x=>x&&typeof x.name==='string'&&typeof x.id==='string'):[]}
+ function storeCollection(rows,log){prefs={...prefs,profileLists:rows,profileListLog:log?[{...log,date:new Date().toISOString()},...(prefs.profileListLog||[])].slice(0,200):prefs.profileListLog||[]};try{localStorage.setItem(key,JSON.stringify(prefs))}catch{alert('Could not save this device’s lists.')}render()}
+ function listEditor(existing){if(visitor)return;openPanel(existing?'Edit list entry':'Add list entry');const form=add('form','','profileListForm',panel);function field(label,value,max,type='text'){const input=add('input','','',add('label',label,'',form));input.type=type;input.maxLength=max;input.value=value||'';return input}
+   const name=field('Title',existing?.name,120),category=field('Category',existing?.category||'Anime',48),art=field('Cover image (HTTPS, optional)',existing?.cover,2000,'url'),link=field('Link (HTTPS, optional)',existing?.link,2000,'url'),status=add('select','','',add('label','Status','',form));for(const v of listStatuses)status.add(new Option(v,v));status.value=existing?.status||'Planned';
+   const fav=add('input','','',add('label','Favourite','profileFavouriteCheck',form));fav.type='checkbox';fav.checked=!!existing?.favorite;name.required=category.required=true;const saveButton=add('button','Save entry','',form);saveButton.type='submit';const cancel=add('button','Cancel','',form);cancel.type='button';cancel.onclick=()=>panel.close();form.onsubmit=e=>{e.preventDefault();if(!name.value.trim()||!category.value.trim())return;if([art.value,link.value].some(v=>v.trim()&&!backgroundURL(v.trim()))){alert('Use HTTPS links.');return}const item={id:existing?.id||crypto.randomUUID(),name:name.value.trim(),category:category.value.trim(),cover:art.value.trim(),link:link.value.trim(),status:status.value,favorite:fav.checked};panel.close();storeCollection([...collection().filter(x=>x.id!==item.id),item],{name:item.name,category:item.category,status:item.status})};}
+ function listTile(parent,item){const tile=add('div','','profileListTile',parent);const cover=add('div','','profileListCover',tile);if(backgroundURL(item.cover))picture(cover,'',item.cover);else add('span',item.name.slice(0,1).toUpperCase(),'profileListInitial',cover);const title=add('div',item.name,'profileListTitle',tile);title.title=item.name;if(!visitor){const edit=add('button','Edit','profileTextAction',tile);edit.onclick=()=>listEditor(item)}else if(backgroundURL(item.link)){const a=add('a','Open','profileTextAction',tile);a.href=item.link;a.target='_blank';a.rel='noopener noreferrer'}return tile}
+ function favourites(parent){const holder=add('div','','profileFavourites',parent),head=add('div','','profileSectionHead',holder);add('h3','Favourites','',head);if(!visitor){const view=add('button','Manage favourites','profileTextAction',head);view.onclick=()=>{tab=2;render();scroll.scrollTop=0}}
+   const rows=collection().filter(x=>x.favorite),groups=[...new Set(rows.map(x=>x.category))];if(!groups.length){add('small',visitor?'No favourites yet.':'Mark list entries as favourites to display them here.','profileEmpty',holder);return}for(const category of groups){add('h4',category,'',holder);const rail=add('div','','profileFavouriteRail',holder);for(const item of rows.filter(x=>x.category===category))listTile(rail,item)}}
+ function listsView(){const head=add('div','','profileSectionHead');add('h3','Lists','',head);if(!visitor){const create=add('button','Add entry','profileTextAction',head);create.onclick=()=>listEditor();add('small','Lists are saved on this device.','profileDeviceNotice')}
+   const rows=collection();if(!rows.length){add('small','No list entries yet.','profileEmpty');return}const filter=add('input','','profileListSearch');filter.type='search';filter.placeholder='Filter your entries';filter.setAttribute('aria-label','Filter lists');const entries=add('div','','profileListEntries');function draw(){entries.replaceChildren();for(const item of rows.filter(x=>(x.name+' '+x.category+' '+x.status).toLowerCase().includes(filter.value.toLowerCase()))){const tile=listTile(entries,item);add('small',item.category+' · '+item.status+(item.favorite?' · Favourite':''),'',tile);if(!visitor){const remove=add('button','Remove','profileTextAction',tile);remove.onclick=()=>{if(confirm('Remove '+item.name+' from your lists?'))storeCollection(rows.filter(x=>x.id!==item.id))}}}}filter.oninput=draw;draw()}
+ function music(parent,placement){const m=viewedPrefs().profileMusic;if(!m?.track||m.placement!==placement)return;const card=add('div','','profileMusic',parent);if(backgroundURL(m.cover))picture(card,'profileMusicCover',m.cover);const text=add('div','','profileMusicText',card);add('small','Profile track','',text);add('strong',m.track,'',text);if(m.artist)add('small',m.artist,'',text);if(backgroundURL(m.link)){const a=add('a','Listen ↗','',card);a.href=m.link;a.target='_blank';a.rel='noopener noreferrer'}}
+ function mainProfile(data){
    const m=visitor||UC.self?.profile;
-   const layout=add('div','','profileMainCanvas'),bio=add('aside','','profileBio',layout),posts=add('div','','profileMainPosts',layout);
-   add('h3','About me','',bio);bio.append(locationLabel);if(m?.bio)window.ucAFM.render(bio,m.bio,{emojiText:UC.profileEmojiText});else add('small',visitor?'No bio yet.':m?'Add a bio in Edit profile.':'Sign in to customize your profile.','',bio);
-   const rows=Array.isArray(m?.posts)?m.posts:[],pinned=rows.filter(p=>p.pinned),recent=rows.filter(p=>!p.pinned).slice(0,3);
-   function display(postList,parent){
-     if(!postList.length)return;
-     // Uses the same account-backed post renderer and exact stored source.
-     UC.publicPosts(parent,{...m,posts:postList});for(const card of parent.querySelectorAll('.ucCard')){if(card.querySelector(':scope > .profilePostByline'))continue;
-       const byline=document.createElement('div');byline.className='profilePostByline';avatar(byline,{avatar:viewedPrefs().avatar,founder:!!m?.founder});const who=add('span',m?.name||'Member','',byline);(UC.identity||UC.name)(who,m);const date=card.querySelector(':scope > small');if(date)byline.append(date);card.prepend(byline);
-     }
-   }
-   const head=add('div','','profilePostHead',posts);add('h3','Activity','',head);const all=add('button','View all →','profileTextAction',head);all.onclick=()=>{tab=2;render();scroll.scrollTop=0};
-   if(pinned.length){const pin=add('div','','profileMainPin',posts);display(pinned.slice(0,1),pin)}
-   display(recent,posts);if(!rows.length)add('small','No activity yet.','',posts);if(!details.hidden)bio.append(details)
+   music(body,'standalone');
+   const layout=add('div','','profileMainCanvas'),bio=add('aside','','profileBio',layout),side=add('div','','profileProgressSide',layout);
+   bio.setAttribute('aria-label','Biography');if(m?.bio)window.ucAFM.render(bio,m.bio,{emojiText:UC.profileEmojiText});else add('small',visitor?'No bio yet.':m?'Add a bio in Edit profile.':'Sign in to customise your profile.','profileEmpty',bio);
+   music(bio,'bio');const meta=add('div','','profileBioMeta',bio);meta.append(locationLabel);if(!details.hidden)meta.append(details);
+   const showcase=add('div','','profileShowcase',side);showcases(data,showcase,true);
+   const progress=add('div','','profileMainProgress',side);domainRadar(data,progress);
+   const info=add('div','','profileCompletionReadout',progress),domains=categories.map(d=>viewedSummary(d.id,data)),core=viewedSummary('convergence',data),total=domains.reduce((s,x)=>s+x.total,core.total),earned=domains.reduce((s,x)=>s+x.n,core.n),pct=total?earned/total*100:0;
+   add('small','Ultimate completion','',info);add('strong',pct.toFixed(2)+'%','',info);const track=add('div','','profileMiniTrack',info);add('span','','',track).style.width=pct+'%';add('small',domains.reduce((s,x)=>s+x.finished,core.finished)+' achievements unlocked','',info);
+   const view=add('button','View statistics →','profileTextAction',info);view.onclick=()=>{tab=1;completionTab=2;render();scroll.scrollTop=0};
+   const year=add('div','','year profileMainHeat',body);add('h3','Dailies / Past year','',year);heatmap(activity(data,'Dailies'),year);favourites(body);
+ }
+ function activityView(data){const m=visitor||UC.self?.profile,host=add('div','','profileActivityHost');if(visitor)UC.publicPosts(host,{...visitor,posts:visitor.posts||[]});else UC.mine(host);
+   const cards=[...host.querySelectorAll('article.ucCard')],posts=m?.posts||[],rows=cards.map((card,i)=>({node:card,date:posts[i]?.created||'',kind:'Status'}));const timeline=add('div','','profileTimeline',host);const head=add('div','','profileSectionHead',timeline);add('h3','Activity','',head);
+   const filter=add('select','','',head);filter.setAttribute('aria-label','Activity filter');for(const name of ['All','Status','Achievement','Record','List','Dailies'])filter.add(new Option(name,name));const entries=add('div','','profileTimelineEntries',timeline);
+   const events=historyEvents(data);for(const e of events){const kind=e[2].startsWith('Achievement')?'Achievement':e[2]==='Dailies'?'Dailies':'Record';rows.push({node:eventCard(document.createDocumentFragment(),e),date:e[0],kind})}
+   if(!visitor)for(const e of prefs.profileListLog||[]){const node=eventCard(document.createDocumentFragment(),[e.date.slice(0,10),e.name,e.category+' · '+e.status,'star']);rows.push({node,date:e.date,kind:'List'})}
+   rows.sort((a,b)=>String(b.date).localeCompare(String(a.date)));function draw(){entries.replaceChildren();for(const row of rows.filter(r=>filter.value==='All'||r.kind===filter.value))entries.append(row.node);if(!entries.children.length)add('small','No matching activity.','profileEmpty',entries)}filter.onchange=draw;draw();
  }
  window.showMemberProfile=m=>{visitor=m.id===UC.uid?null:m;tab=0;completionTab=0;statGroup=0;openProfile();render();scroll.scrollTop=0};
  function render(){
    root.classList.toggle('public-view',!!visitor);
-   root.classList.toggle('profileMain',tab===0);root.classList.toggle('profileCompletionist',tab===1);root.classList.toggle('profileActivity',tab===2);
+   root.classList.toggle('profileMain',tab===0);root.classList.toggle('profileCompletionist',tab===1);root.classList.toggle('profileLists',tab===2);root.classList.toggle('profileActivity',tab===3);
    edit.textContent=visitor?'Copy Profile Link':'Edit Profile';edit.setAttribute('aria-label',edit.textContent);edit.title=edit.textContent;badge.disabled=false;badge.tabIndex=visitor?-1:0;badge.setAttribute('aria-disabled',String(!!visitor));tabs.forEach(b=>b.hidden=false);
    const data=visitor?{daily:visitor.progress?.daily||{},records:visitor.progress?.records||{}}:questStore.snapshot();
    if(!visitor)achievementProgress.reconcile(data.records);
@@ -676,11 +721,9 @@
    scroll.classList.toggle('overview',tab===1&&completionTab===0);
    renderSummary(data);
    body.replaceChildren();
-   compactAbout.hidden=tab!==1;
-   if(tab===1){const m=visitor||UC.self?.profile;compactAboutBody.replaceChildren(locationLabel);if(m?.bio)window.ucAFM.render(compactAboutBody,m.bio,{emojiText:UC.profileEmojiText});else add('small','No bio yet.','',compactAboutBody);if(!details.hidden)compactAboutBody.append(details)}else compactAboutBody.replaceChildren();
-   if(tab===0)mainProfile();
+   if(tab===0)mainProfile(data);
    else if(tab===1)[overview,showcases,records,historyView][completionTab](data);
-   else if(visitor)UC.publicPosts(body,{...visitor,posts:visitor.posts||[]});else UC.mine(body);
+   else if(tab===2)listsView();else activityView(data);
    if(visitor&&tab===1&&completionTab===0&&visitor.verified?.length){add('h3','Verified achievements');for(const v of visitor.verified)add('div','✓ '+(ucFindAchievement(v.domain,v.item)?.name||v.item),'pLine')}
  }
 
