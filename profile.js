@@ -4,7 +4,7 @@
  tabRoot.replaceChildren();const tabs=['Main','Completionist','Activity'].map(label=>{const b=document.createElement('button');b.type='button';b.textContent=label;tabRoot.append(b);return b});
  const [value,date]=form.querySelectorAll('input');
  const today=()=>visitor?.progress?.today||questStore.today();
- let tab=0,completionTab=0,metric,visitor=null,activityDay="",galleryCategory="Series",spotlightIndex=0,heatYear=null;
+ let tab=0,completionTab=0,metric,visitor=null,activityDay="",galleryCategory="Series",spotlightIndex=0,heatYear=null,motionPlayed=false;
  const metrics=[['Chess rapid','Elo'],['VO2 max','ml/kg/min'],['5 km','seconds',true],['Pi recall','digits'],['3x3 cube','seconds',true],['Typing speed','WPM'],['Marathon','seconds',true],['Strict pull-ups','reps'],['Plank','seconds'],['3x3 average of 5','seconds',true]];
  function add(tag,txt='',cls='',parent=body){
    const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el;
@@ -354,7 +354,7 @@
    locationLabel.textContent='Country · '+flag+' '+(visitor?(Array.from(country().options).find(o=>o.value===code)?.text||'International'):(country().selectedOptions[0]?.text||'International'));
    const publicTitle=visitor&&(historicalTitle(settings.title,data,visitor.progress?.entries||{})||(window.ucAchievementRelease.flags.cataloguePublish&&(categories.some(d=>settings.title===d.name+' Master'&&viewedSummary(d.id,data).ratio===1)||settings.title==='The One Who Remained Human'&&ucAllCategories.every(d=>viewedSummary(d.id,data).ratio===1))));
    badge.textContent=visitor?(publicTitle?settings.title:'Ultimate Completionist'):(titles().find(([name,ok])=>ok&&name===prefs.title)?.[0]||'Ultimate Completionist');
-   (UC.identity||UC.name)(playerName,m);const id=UC.playerID(m);details.hidden=!id;playerIdLabel.hidden=!id;playerIdLabel.textContent=id?'PLAYER '+id:'';drawBarcode(barcode,id);drawSocials(socials,settings.profileSocials);
+   (UC.identity||UC.name)(playerName,m);const id=UC.playerID(m);details.hidden=!id;playerIdLabel.hidden=!id;playerIdLabel.textContent=id?'PLAYER '+id:'';drawBarcode(barcode,id);barcode.tabIndex=id?0:-1;barcode.setAttribute('role','button');barcode.setAttribute('aria-label','Enlarge player barcode');barcode.onclick=()=>{if(!id)return;openPanel('Player '+id);const large=add('div','','profileBarcodeLarge',panel);drawBarcode(large,id);closeButton()};barcode.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();barcode.click()}};drawSocials(socials,settings.profileSocials);
    badge.style.color=m?.title?.color||'';
    if(m?.title)badge.textContent=m.title.name;
    badge.title=visitor?'Equipped title':'Equip title';
@@ -744,7 +744,7 @@
    return Array.isArray(legacy)?legacy.filter(x=>x?.favorite).map(x=>({...x,category:galleryCategories.includes(x.category)?x.category:(['Anime','TV'].includes(x.category)?'Series':'Custom')})):[];
  }
  function galleryEditor(existing){if(visitor)return;openPanel(existing?'Edit favourite':'Add favourite');const uid=UC.uid,form=add('form','','profileListForm',panel);function field(label,value,max,type='text'){const input=add('input','','',add('label',label,'',form));input.type=type;input.maxLength=max;input.value=value||'';return input}
-   const name=field('Title',existing?.name,120),category=add('select','','',add('label','Category','',form));for(const c of galleryCategories)category.add(new Option(c,c));category.value=existing?.category||galleryCategory;const art=field('Artwork URL (optional)',existing?.cover,500,'url'),link=field('Link (optional)',existing?.link,500,'url');name.required=true;
+   const name=field('Title',existing?.name,120),category=add('select','','',add('label','Category','',form));category.setAttribute('aria-label','Category');for(const c of galleryCategories)category.add(new Option(c,c));category.value=existing?.category||galleryCategory;const art=field('Artwork URL (optional)',existing?.cover,500,'url'),link=field('Link (optional)',existing?.link,500,'url');name.required=true;
    const saveButton=add('button','Save favourite','',form);saveButton.type='submit';const cancel=add('button','Cancel','',form);cancel.type='button';cancel.onclick=()=>panel.close();
    async function persist(rows){if(UC.uid!==uid)return;saveButton.disabled=true;try{await saveExtras({profileGallery:rows});panel.close()}catch(e){alert(e.message)}finally{saveButton.disabled=false}}
    if(existing){for(const [label,step] of [['Move earlier',-1],['Move later',1]]){const b=add('button',label,'',form);b.type='button';b.onclick=()=>{const rows=gallery(),i=rows.findIndex(x=>x.id===existing.id),other=i+step;if(other>=0&&other<rows.length){[rows[i],rows[other]]=[rows[other],rows[i]];persist(rows)}}}const remove=add('button','Remove favourite','',form);remove.type='button';remove.onclick=()=>{if(confirm('Remove '+existing.name+'?'))persist(gallery().filter(x=>x.id!==existing.id))}}
@@ -766,9 +766,9 @@
    bio.setAttribute('aria-label','Biography');if(!visitor&&m){const actions=add('div','','profileBioActions',bio);const b=add('button','Edit bio','profileTextAction',actions);b.onclick=()=>openEditor('Bio');const musicButton=add('button','Music','profileTextAction',actions);musicButton.onclick=()=>openEditor('Music')}if(m?.bio)window.ucAFM.render(bio,m.bio,{emojiText:UC.profileEmojiText});else add('small',visitor?'No bio yet.':m?'Add a bio in Edit profile.':'Sign in to customise your profile.','profileEmpty',bio);
    music(bio,'bio');const meta=add('div','','profileBioMeta',bio);meta.append(locationLabel);
    const showcase=add('div','','profileShowcase',side);showcases(data,showcase,true);
-   const progress=add('div','','profileMainProgress',side);domainRadar(data,progress);
+   const progress=add('div','','profileMainProgress'+(!motionPlayed?' profileFirstReveal':''),side);motionPlayed=true;domainRadar(data,progress);
    const info=add('div','','profileCompletionReadout',progress),domains=categories.map(d=>viewedSummary(d.id,data)),core=viewedSummary('convergence',data),total=domains.reduce((s,x)=>s+x.total,core.total),earned=domains.reduce((s,x)=>s+x.n,core.n),pct=total?earned/total*100:0;
-   add('small','Ultimate completion','',info);add('strong',pct.toFixed(2)+'%','',info);const track=add('div','','profileMiniTrack',info);add('span','','',track).style.width=pct+'%';add('small',domains.reduce((s,x)=>s+x.finished,core.finished)+' achievements unlocked','',info);
+   add('small','Total completion','',info);add('strong',pct.toFixed(2)+'%','',info);const track=add('div','','profileMiniTrack',info);add('span','','',track).style.width=pct+'%';add('small',domains.reduce((s,x)=>s+x.finished,core.finished)+' achievements unlocked','',info);
    const view=add('button','View statistics →','profileTextAction',info);view.onclick=()=>{tab=1;completionTab=2;render();scroll.scrollTop=0};
    const year=add('div','','year profileMainHeat',body);heatmap(activity(data,'Dailies'),year);favourites(body);
  }
@@ -780,7 +780,7 @@
    const dayField=add('input','','profileDayFilter',head);dayField.type='date';dayField.setAttribute('aria-label','Filter by date');dayField.value=activityDay;dayField.onchange=()=>{activityDay=dayField.value;draw()};
    rows.sort((a,b)=>String(b.date).localeCompare(String(a.date)));function draw(){entries.replaceChildren();for(const row of rows.filter(r=>(filter.value==='All'||r.kind===filter.value)&&(!dayField.value||String(r.date).slice(0,10)===dayField.value)))entries.append(row.node);if(!entries.children.length)add('small','No matching activity.','profileEmpty',entries)}filter.onchange=draw;draw();
  }
- window.showMemberProfile=m=>{visitor=m.id===UC.uid?null:m;activityDay='';spotlightIndex=0;heatYear=null;tab=0;completionTab=0;statGroup=0;openProfile();render();scroll.scrollTop=0};
+ window.showMemberProfile=m=>{visitor=m.id===UC.uid?null:m;activityDay='';spotlightIndex=0;heatYear=null;motionPlayed=false;tab=0;completionTab=0;statGroup=0;openProfile();render();scroll.scrollTop=0};
  function render(){
    root.classList.toggle('public-view',!!visitor);
    root.classList.toggle('profileMain',tab===0);root.classList.toggle('profileCompletionist',tab===1);root.classList.toggle('profileActivity',tab===2);
@@ -820,7 +820,7 @@
    country().value=prefs.region??(s?.role==='Founder'?localStorage.getItem('uc-region')||'':'');
    render();window.refreshAccountDashboard?.();
  };
- window.refreshProfile=()=>{tabs[0].onclick();achievementCatalog.refresh()};
+ window.refreshProfile=()=>{motionPlayed=false;tabs[0].onclick();achievementCatalog.refresh()};
  window.updateProfile=()=>{if(!root.inert)render();publishProgress()};
  window.addEventListener('achievementcatalog',()=>{if(!root.inert)render()});
  achievementCatalog.refresh();
