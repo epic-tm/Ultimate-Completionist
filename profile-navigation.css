@@ -43,6 +43,9 @@
   border:0;border-radius:0;background:none!important;box-shadow:none!important;
   text-shadow:none!important;filter:none!important;transform:none!important;translate:none!important;
   color:#c2c2c2!important;-webkit-text-fill-color:currentColor!important;outline:none;
+  /* Native mobile tap tint would recolour the authored plate and its glyphs.
+     Retain authored :active preview and keyboard focus instead. */
+  -webkit-tap-highlight-color:transparent;
   transition:color var(--hover-motion) ease;cursor:pointer;
 }
 #profile #pTabs.v5Tabs button::before,#profile #pTabs.v5Tabs button::after{content:none!important}
