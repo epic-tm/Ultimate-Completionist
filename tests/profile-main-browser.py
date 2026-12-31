@@ -60,6 +60,7 @@ with sync_playwright() as pw:
   assert p.locator('.profileBio>h3').count()==0 and p.locator('.profileShowcase').is_visible() and p.locator('.profileMainProgress .radar').is_visible();assert p.locator('.profileMainHeat').count()==1 and p.locator('.profileFavourites').count()==1
   if w>=760:assert abs(p.locator('.profileBio').bounding_box()['height']-p.locator('.profileProgressSide').bounding_box()['height'])<=1 and abs(p.locator('.profileBio').bounding_box()['height']-520)<=1
   p.get_by_role('searchbox',name='Search Ultimate Completionist').fill('lists');p.get_by_role('searchbox',name='Search Ultimate Completionist').press('Enter');assert p.locator('.profileLists').count()==1;p.get_by_role('button',name='Main',exact=True).click()
+  assert p.get_by_role('searchbox',name='Search Ultimate Completionist').bounding_box()['width']>=95
   assert p.locator('#ucMembers').evaluate('(e)=>getComputedStyle(e).whiteSpace')=='nowrap'
   assert p.locator('.profileEditAction').get_attribute('aria-label')=='Edit Profile'
   p.get_by_role('button',name='Completionist',exact=True).click();assert p.locator('#identity>.pGrid').is_visible();assert p.locator('#identity>.pGrid').inner_text()==stats;assert p.locator('.profileSummary>.xp').is_visible();assert p.locator('.domainList').count()==1;assert p.locator('.radar').count()==1;p.get_by_role('button',name='Hall of Fame',exact=True).click();assert p.locator('.shelf').count()>=1;p.locator('#pBack').click()
