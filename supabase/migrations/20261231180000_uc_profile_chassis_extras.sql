@@ -26,6 +26,9 @@ begin
   end if;
   update uc_social.members set name=val,status=p->>'status',bio=p->>'bio',appearance=$new$);
  if updated=definition then raise exception 'Unexpected save validation';end if;
+ definition:=updated;
+ updated:=replace(definition,'where i<=6;','where i<=7;');
+ if updated=definition then raise exception 'Unexpected showcase slot limit';end if;
  execute updated;
 end
 $migration$;
