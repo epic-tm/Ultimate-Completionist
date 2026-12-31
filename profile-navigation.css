@@ -1,0 +1,83 @@
+/* V5: independent mechanical selector within the continuous V4 display. */
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs.v5Tabs{
+  --cut:clamp(7px,.8vw,13px);--groove:clamp(4px,.7vw,10px);--track:clamp(4px,.42vw,6px);
+  --nav-pad:clamp(5px,.5vw,7px);--motion:190ms;--hover-motion:120ms;
+  position:relative;isolation:isolate;display:grid;grid-template-columns:25fr 46fr 29fr;
+  gap:0;align-items:stretch;box-sizing:border-box;min-width:0;
+  padding:var(--nav-pad) var(--nav-pad) calc(var(--nav-pad) + var(--track) + 3px);
+  border:3px solid #606060;border-radius:clamp(10px,1.1vw,15px);
+  box-shadow:inset 0 0 0 3px #303030,inset 0 0 0 7px #111,0 1px 0 #111;
+  background:#202020 radial-gradient(circle,#ffffff14 0 .30px,transparent .60px) 0 0/2.5px 2.5px;
+  overflow:hidden;margin-block:0;min-height:0;
+}
+#profile #pTabs.v5Tabs .v5Mechanism{
+  position:absolute;inset:calc(var(--nav-pad) + 3px);pointer-events:none;z-index:0;
+}
+#profile #pTabs.v5Tabs .v5PlateArea{
+  position:absolute;inset:0 0 calc(var(--track) + 3px);overflow:hidden;
+}
+#profile #pTabs.v5Tabs .v5Plate{
+  position:absolute;inset:0;background:#c2c2c2;--l:0%;--r:25%;--tl:0px;--tr:var(--cut);--bl:0px;--br:calc(-1 * var(--cut));
+  clip-path:polygon(calc(var(--l) + var(--tl)) 0,calc(var(--r) + var(--tr) - var(--groove)) 0,calc(var(--r) + var(--br) - var(--groove)) 100%,calc(var(--l) + var(--bl)) 100%);
+  box-shadow:inset 0 3px #eee,inset 0 -2px #555;
+  transition:clip-path var(--motion) cubic-bezier(.2,.8,.2,1);
+}
+#profile #pTabs.v5Tabs[data-active="1"] .v5Plate{--l:25%;--r:71%;--tl:calc(var(--cut) + var(--groove));--tr:var(--cut);--bl:calc(-1 * var(--cut) + var(--groove));--br:calc(-1 * var(--cut))}
+#profile #pTabs.v5Tabs[data-active="2"] .v5Plate{--l:71%;--r:100%;--tl:calc(var(--cut) + var(--groove));--tr:var(--groove);--bl:calc(-1 * var(--cut) + var(--groove));--br:var(--groove)}
+#profile #pTabs.v5Tabs .v5Track{
+  position:absolute;bottom:0;left:0;right:0;height:var(--track);
+  background:repeating-linear-gradient(125deg,#777 0px 4px,#222 4px 11px);
+  border-block:1px solid #111;
+}
+#profile #pTabs.v5Tabs .v5Indicator{position:absolute;height:100%;top:0;left:0;width:calc(25% - var(--cut) - var(--groove));background:#c2c2c2;box-shadow:inset 0 1px #eee;transition:left var(--motion) cubic-bezier(.2,.8,.2,1),width var(--motion) cubic-bezier(.2,.8,.2,1)}
+#profile #pTabs.v5Tabs[data-active="1"] .v5Indicator{left:calc(25% - var(--cut) + var(--groove));width:calc(46% - var(--groove)*2)}
+#profile #pTabs.v5Tabs[data-active="2"] .v5Indicator{left:calc(71% - var(--cut) + var(--groove));width:calc(29% + var(--cut) - var(--groove))}
+#profile #pTabs.v5Tabs .v5Separator{position:absolute;top:0;bottom:calc(var(--track) + 3px);width:calc(var(--cut)*2 + 2px);left:calc(25% - var(--cut) - 1px);background:#606060;clip-path:polygon(calc(100% - 2px) 0,100% 0,2px 100%,0 100%)}
+#profile #pTabs.v5Tabs .v5Separator.v5Second{left:calc(71% - var(--cut) - 1px)}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs.v5Tabs button{
+  position:relative;isolation:isolate;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:clamp(2px,.3vw,4px);width:100%;min-width:0;margin:0;
+  min-height:clamp(48px,4.2vw,60px);padding:4px 2px;box-sizing:border-box;
+  font:700 clamp(18px,1.75vw,26px)/1.07 "UC V12 Plex",sans-serif;
+  letter-spacing:0;text-transform:uppercase;white-space:nowrap;
+  border:0;border-radius:0;background:none!important;box-shadow:none!important;
+  text-shadow:none!important;filter:none!important;transform:none!important;translate:none!important;
+  color:#c2c2c2!important;-webkit-text-fill-color:currentColor!important;outline:none;
+  /* Native mobile tap tint would recolour the authored plate and its glyphs.
+     Retain authored :active preview and keyboard focus instead. */
+  -webkit-tap-highlight-color:transparent;
+  transition:color var(--hover-motion) ease;cursor:pointer;
+}
+#profile #pTabs.v5Tabs button::before,#profile #pTabs.v5Tabs button::after{content:none!important}
+#profile #pTabs.v5Tabs button .v5Number{font-size:max(10px,.57em);color:#909090;font-weight:700;line-height:1;text-shadow:none}
+#profile #pTabs.v5Tabs button .v5Label,#profile #pTabs.v5Tabs button .v5Number{position:relative;z-index:1;opacity:1}
+#profile #pTabs.v5Tabs button[aria-pressed=true]{color:#111!important}
+#profile #pTabs.v5Tabs button[aria-pressed=true] .v5Number{color:#4f4f4f}
+#profile #pTabs.v5Tabs button .v5Preview{position:absolute;pointer-events:none;z-index:0;inset:3px 0 3px;opacity:0;background:#c2c2c2;transition:opacity var(--hover-motion) ease;
+ clip-path:polygon(0 0,calc(100% + var(--cut) - 3px) 0,calc(100% - var(--cut) - 3px) 100%,0 100%);right:calc(-1 * var(--cut));
+}
+#profile #pTabs.v5Tabs button:nth-of-type(2) .v5Preview{left:calc(-1 * var(--cut));clip-path:polygon(calc(var(--cut)*2 + var(--groove)) 0,calc(100% - var(--groove)) 0,calc(100% - var(--cut)*2 - var(--groove)) 100%,var(--groove) 100%)}
+#profile #pTabs.v5Tabs button:nth-of-type(3) .v5Preview{left:calc(-1 * var(--cut));right:0;clip-path:polygon(calc(var(--cut)*2 + var(--groove)) 0,100% 0,100% 100%,var(--groove) 100%)}
+#profile #pTabs.v5Tabs button:first-of-type .v5Preview{clip-path:polygon(0 0,calc(100% - var(--groove)) 0,calc(100% - var(--cut)*2 - var(--groove)) 100%,0 100%)}
+@media (hover:hover) and (pointer:fine){
+ #profile #pTabs.v5Tabs button[aria-pressed=false]:hover .v5Preview{opacity:.5}
+ #profile #pTabs.v5Tabs button[aria-pressed=false]:hover{color:#fff!important}
+ #profile #pTabs.v5Tabs button[aria-pressed=false]:hover .v5Number{color:#fff}
+}
+#profile #pTabs.v5Tabs button[aria-pressed=false]:active .v5Preview{opacity:.5}
+#profile #pTabs.v5Tabs button[aria-pressed=false]:active{color:#fff!important}
+#profile #pTabs.v5Tabs button[aria-pressed=false]:active .v5Number{color:#fff}
+#profile #pTabs.v5Tabs button:focus-visible .v5Label{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:759px),(max-height:540px) and (orientation:landscape){
+ #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs.v5Tabs{--cut:8px;--groove:4px;--nav-pad:5px;border-width:2px;box-shadow:inset 0 0 0 2px #303030,inset 0 0 0 4px #111;border-radius:8px}
+ #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs.v5Tabs button{font-size:clamp(14px,3.8vw,18px);gap:3px;min-height:48px}
+ #profile #pTabs.v5Tabs .v5Plate{box-shadow:inset 0 2px #eee,inset 0 -2px #555}
+ #profile #pTabs.v5Tabs button .v5Number{font-size:max(10px,.57em)}
+}
+@media(prefers-reduced-motion:reduce){#profile #pTabs.v5Tabs :is(.v5Plate,.v5Indicator,.v5Preview,button){transition:none!important}}
+
+/* Preserve the completion-only progress calculation and appearance, below the selector. */
+#profile .v5CompletionProgress[hidden]{display:none!important}
+#profile.profileCompletionist .v5CompletionProgress{background:#080808;border:1px solid #252525}
+#profile.profileCompletionist .v5CompletionProgress strong{color:var(--profile-accent);text-shadow:none}
+#profile.profileCompletionist .v5CompletionProgress .track div{background:var(--profile-accent);box-shadow:none}

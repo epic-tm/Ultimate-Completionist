@@ -1,0 +1,238 @@
+/* V4 universal physical chassis, built as independent casing, display and
+   fixed-size hardware. The existing profile UI is reparented, not redrawn. */
+#profile .v4Chassis{
+ --v4-polymer:#353535;--v4-dark:#151515;--v4-bevel:#676767;--v4-steel:#505050;
+ --v4-grain:radial-gradient(circle,#ffffff12 0 .30px,transparent .60px);
+ --v4-graphic:linear-gradient(135deg,#202020 0 34%,#181818 34% 50%,#202020 50% 70%,#272727 70% 82%,#191919 82% 100%);
+ position:relative;isolation:isolate;min-width:0;box-sizing:border-box;flex:none;
+ display:grid;grid-template-columns:30px minmax(0,1fr) 30px;grid-template-rows:72px minmax(0,1fr) 40px;
+ min-height:840px;padding:13px 10px 10px;gap:7px 5px;
+ border:3px solid #474747;border-radius:33px;
+ box-shadow:0 0 0 1px #111, inset 0 0 0 2px #090909, inset 0 0 0 4px #666, inset 0 0 0 7px #1a1a1a;
+ background-color:var(--v4-polymer);background-image:var(--v4-grain);background-size:2.5px 2.5px;
+}
+#profile .v4Chassis *,#profile .v4Chassis *::before,#profile .v4Chassis *::after{box-sizing:border-box}
+#profile .v4Chassis > [aria-hidden=true]{pointer-events:none;user-select:none}
+#profile .v4Display{
+ grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0;
+ background-color:#202020;background-image:var(--v4-grain),var(--v4-graphic);background-size:2.5px 2.5px,100% 100%;background-repeat:repeat,no-repeat;
+ border:8px solid #0d0d0d;border-radius:19px;box-shadow:0 0 0 1px #6b6b6b,inset 0 0 0 1px #737373;
+ padding:13px 15px 15px;
+}
+#profile .v4Display > *{min-width:0;flex-shrink:0}
+/* Top housing: recessed UC casting with its independent right-hand console. */
+#profile .v4CasingTop{
+ grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:minmax(0,1fr) min(26%,260px);
+ gap:12px;align-items:start;padding-inline:12px;min-width:0;
+}
+#profile .v4BrandPlate{
+ position:relative;display:flex;align-items:center;gap:17px;height:53px;padding:8px 105px 8px 19px;
+ border-radius:12px 0 0 12px;clip-path:polygon(0 0,calc(100% - 23px) 0,100% 23px,100% 100%,0 100%);
+ background:#3a3a3a;border:2px solid #171717;box-shadow:inset 0 0 0 1px #545454;
+ color:#ababab;min-width:0;font:700 12px/1.12 UC V12 Plex,Arial,sans-serif;
+}
+#profile .v4BrandPlate::after{content:'';position:absolute;right:9px;top:-2px;height:32px;width:1px;transform:rotate(-45deg);transform-origin:top;background:#757575}
+#profile .v4Wordmark{font:italic 700 39px/.96 UC V12 Plex,Arial,sans-serif;letter-spacing:-.08em;white-space:nowrap;transform:skewX(-11deg)}
+#profile .v4BrandLabel{display:grid;gap:3px;letter-spacing:.27em;white-space:nowrap}
+#profile .v4TwinSockets{
+ position:absolute;right:72px;top:50%;transform:translateY(-50%);width:59px;height:25px;display:flex;gap:12px;align-items:center;justify-content:center;
+ border:1px solid #606060;border-radius:15px;background:#252525;box-shadow:inset 0 0 0 1px #191919;
+}
+#profile .v4TwinSockets i{width:13px;height:13px;border-radius:50%;background:#101010;border:1.5px solid #6b6b6b}
+#profile .v4Screw{position:relative;display:block;width:17px;height:17px;flex:none;border-radius:50%;background:#373737;border:1px solid #131313;box-shadow:inset 0 0 0 1px #686868}
+#profile .v4Screw::after{content:'';height:1.5px;width:10px;position:absolute;top:7px;left:2px;background:#141414;transform:rotate(-35deg)}
+#profile .v4BrandPlate>.v4Screw{position:absolute;right:29px;top:50%;transform:translateY(-50%)}
+#profile .v4UpperConsole{height:65px;display:grid;gap:6px;grid-template-rows:34px 22px;align-content:start;margin-top:-3px}
+#profile .v4UpperSlots{
+ display:flex;justify-content:center;align-items:center;gap:min(8px,2%);padding:4px 12px;
+ border:2px solid #171717;border-radius:10px 0 0 10px;background-color:#303030;background-image:var(--v4-grain);background-size:2.5px 2.5px;
+}
+#profile .v4UpperSlots i{height:26px;width:10px;border:1px solid #686868;border-radius:5px;background:#101010;box-shadow:inset 1px 1px 2px #090909;flex:none}
+#profile .v4UpperInsertRow{display:grid;grid-template-columns:.75fr 1fr;gap:8px;align-items:center;padding:0 1px;min-width:0}
+#profile .v4AccentInsert{display:block;background:var(--profile-accent,#c2c2c2);border:1px solid #111;border-radius:5px}
+#profile .v4UpperInsertRow .v4AccentInsert{height:17px}
+#profile .v4BrushedInsert{height:22px;border-radius:7px;border:1px solid #777;background:repeating-linear-gradient(0deg,#353535 0 1px,#444 1px 2px,#3c3c3c 2px 3px);box-shadow:inset 0 0 0 3px #1b1b1b,inset 0 0 0 5px #343434}
+#profile .v4RearVent{display:flex;align-items:flex-end;justify-content:center;gap:5px;position:absolute;width:135px;height:20px;top:-21px;left:67%;border:1px solid #666;border-radius:9px 9px 0 0;background:#363636;z-index:-1;box-shadow:inset 0 1px #464646}
+#profile .v4RearVent i{width:4px;height:10px;background:#161616;border-radius:2px 2px 0 0}
+/* Rails extend only in length. Hardware modules retain fixed dimensions. */
+#profile .v4SideLeft,#profile .v4SideRight{grid-row:2;position:relative;min-width:0}
+#profile .v4SideLeft{grid-column:1}
+#profile .v4SideRight{grid-column:3}
+#profile .v4LeftGrip{
+ position:absolute;left:-20px;top:145px;width:39px;height:340px;border:1px solid #696969;border-radius:12px;background:#292929;
+ box-shadow:inset 0 0 0 2px #121212,inset 0 0 0 6px #444;z-index:2;
+}
+#profile .v4GripRecess{position:absolute;inset:10px 12px;background:#0e0e0e;border-radius:7px}
+#profile .v4LeftGrip>.v4AccentInsert{position:absolute;left:12px;right:12px;bottom:15px;height:132px;border:0;border-radius:5px}
+#profile .v4SideSlots{position:absolute;bottom:26px;left:5px;display:grid;gap:7px}
+#profile .v4SideSlots i{width:5px;height:5px;border:1px solid #555;border-radius:50%;background:#161616}
+#profile .v4SidePlate{
+ position:absolute;right:-1px;top:8px;width:19px;height:425px;border:1px solid #181818;border-radius:10px;
+ background:repeating-linear-gradient(0deg,#4a4a4a 0 1px,#555 1px 2px,#4f4f4f 2px 3px);box-shadow:inset 0 0 0 1px #777;
+}
+#profile .v4SidePlateLabel{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;color:#151515;font:700 8px/1 UC V12 Plex,Arial,sans-serif;letter-spacing:.16em}
+#profile .v4SidePlate .v4Screw{position:absolute;bottom:14px;left:3px;width:12px;height:12px;background:#5a5a5a;box-shadow:none}
+#profile .v4SidePlate .v4Screw::after{width:8px;left:1px;top:4px}
+#profile .v4RubberGrip{position:absolute;right:-18px;bottom:95px;width:31px;height:112px;background:repeating-linear-gradient(130deg,#161616 0 3px,#515151 3px 7px,#2a2a2a 7px 8px);border:3px solid #161616;outline:1px solid #626262;clip-path:polygon(0 0,62% 0,100% 14%,100% 86%,62% 100%,0 100%);box-shadow:inset 0 0 0 1px #626262}
+/* Lower moulding: fixed ventilation band, brushed channel and recessed port. */
+#profile .v4CasingBottom{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:17px minmax(64px,160px) minmax(0,1fr) 170px 17px;align-items:center;gap:12px;padding:5px 10px;border-top:2px solid #141414;box-shadow:0 -1px #676767;position:relative}
+#profile .v4LowerSlots{display:flex;align-items:center;gap:3px;min-width:0;overflow:hidden}
+#profile .v4LowerSlots i{width:5px;height:15px;background:#151515;border-radius:3px;border:1px solid #686868;flex:none}
+#profile .v4LowerChannel{height:21px;width:min(100%,440px);justify-self:center;border:1px solid #242424;border-radius:7px;background:repeating-linear-gradient(0deg,#3b3b3b 0 2px,#555 2px 3px,#2e2e2e 3px 4px);box-shadow:inset 0 0 0 2px #303030}
+#profile .v4LowerSocket{height:25px;width:95px;border:1px solid #656565;border-radius:6px;background:#131313;justify-self:start}
+#profile .v4LowerConnector{position:absolute;bottom:-16px;right:133px;width:77px;height:36px;border:2px solid #252525;background-color:#353535;background-image:var(--v4-grain);background-size:2.5px 2.5px;border-radius:2px 2px 1px 1px}
+#profile > section{width:min(calc(100% - 18px),1260px)}
+#profile #pScroll{display:block;padding:24px 12px 24px;min-width:0;overflow:auto;overscroll-behavior:contain}
+#profile #pScroll .v4Display .profileSummary #identity{
+ border:0;border-radius:0;box-shadow:none;background-color:transparent;background-image:none;padding:0 0 8px;
+}
+#profile #pScroll .v4Display .profileSummary #identity::before{inset:0;border-radius:0}
+#profile #pScroll .v4Display #identity .v12RailBrand::before{content:none}
+/* Tablet/mobile display inherits the inner material only. No physical shell,
+   rails, grip, vents, decorative casing, or reserved hardware space. */
+@media(max-width:999px){
+ #profile > section{width:calc(100% - 20px)}
+ #profile #pScroll{padding:0;overflow:auto}
+ #profile .v4Chassis{display:block;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+ #profile .v4Chassis>.v4RearVent,#profile .v4Chassis>.v4CasingTop,#profile .v4Chassis>.v4SideLeft,#profile .v4Chassis>.v4SideRight,#profile .v4Chassis>.v4CasingBottom,#profile .v4Chassis>.v4LowerConnector{display:none!important}
+ #profile .v4Display{display:flex;padding:0;border:0;border-radius:0;box-shadow:none;background-size:2.5px 2.5px,100% 100%}
+ #profile #pScroll .v4Display .profileSummary #identity{padding:6px 0 3px}
+ #profile #pScroll .v4Display .profileSummary #identity::before{inset:0}
+}
+@media(min-width:1000px){#profile #pScroll .v4Display .profileSummary #identity .v12RailBrand{font-size:0}#profile #pScroll .v4Display .profileSummary #identity .v12RailBrand::after{content:'PROFILE';font:700 13px/1.15 UC V12 Plex,Arial,sans-serif;letter-spacing:.21em}}
+
+/* Narrow desktop scales whole, fixed hardware modules together with the casing
+   once by breakpoint. Content length never changes hardware geometry. */
+@media(min-width:1000px) and (max-width:1199px){
+ #profile .v4Chassis{min-height:750px}
+ #profile .v4LeftGrip{height:290px;top:125px}
+ #profile .v4LeftGrip>.v4AccentInsert{height:111px}
+ #profile .v4SidePlate{height:350px}
+ #profile .v4RubberGrip{height:95px;bottom:85px}
+}
+/* The universal display is the backing plane; preserve every actual child
+   panel, content grid, border, tab and control. */
+#profile:is(.profileMain,.profileActivity,.profileCompletionist) #pScroll .v4Display #pContent{background-color:transparent}
+/* A tablet's simplified display has no rails; put progression on its own
+   row at this width so long italic tier names cannot cross engraved dividers. */
+@media(min-width:760px) and (max-width:999px){
+ #profile #pScroll .v4Display .profileSummary #identity .v12IdentityCore{grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:7px}
+}
+@media(min-width:760px) and (max-width:999px){
+ #profile #pScroll .v4Display .profileSummary #identity .v12IdentityInfo{grid-column:1;grid-row:1}
+ #profile #pScroll .v4Display .profileSummary #identity .v12Stats{grid-column:1;grid-row:2}
+}
+@media(min-width:1000px) and (max-width:1199px){
+ /* Keep the condensed long tier fully clear of the divider at the exact
+    smallest full-chassis width, including italic glyph overhang. */
+ #profile #pScroll .v4Display .profileSummary #identity .v12Tier[data-long=true]:not([data-extra-long=true]) .v12StatValue{font-size:calc(var(--v12-value-size)*.61)}
+}
+
+/* Composition correction: compact physical enclosure, distinct materials.
+   The original page controls are reused in the brand moulding. */
+#profile .v4Chassis {
+ --v4-polymer:#2a2a2a;
+ --v4-grain:radial-gradient(circle,#ffffff0a 0 .23px,transparent .52px);
+ --v4-graphic:linear-gradient(135deg,#202020 0 34%,#1d1d1d 34% 50%,#202020 50% 70%,#232323 70% 82%,#1e1e1e 82% 100%);
+ --v4-cast:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='127' height='127' viewBox='0 0 127 127'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .75 0 0 0 0 .75 0 0 0 0 .75 0 0 0 .17 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ grid-template-columns:19px minmax(0,1fr) 19px;grid-template-rows:43px minmax(0,1fr) 31px;
+ min-height:560px;padding:7px 7px 8px;gap:4px;
+ border:1px solid #5b5b5b;border-radius:22px;
+ background-color:var(--v4-polymer);background-image:var(--v4-cast),linear-gradient(165deg,#343434 0,#2b2b2b 19%,#242424 82%,#2d2d2d 100%);background-size:127px 127px,100% 100%;
+ box-shadow:0 2px 6px #000b,inset 0 1px 0 #85858580,inset 1px 0 0 #6668,inset -2px -3px 4px #070707b0;
+}
+#profile .v4Display{
+ border:5px solid #111;border-radius:12px;padding:8px 10px 10px;gap:6px;
+ box-shadow:0 -1px 0 #111,0 1px 0 #58585890,inset 0 2px 5px #0009,inset 0 0 0 1px #5559;
+ background-size:2.5px 2.5px,100% 100%;
+}
+#profile > section{padding-block:3px;gap:0}
+#profile #pScroll{padding:10px 8px 13px}
+#profile #pScroll .v4Display .profileSummary #identity{padding-bottom:4px}
+#profile #pScroll .v4Display .profileSummary #identity::before{opacity:.42}
+#profile .v4CasingTop{grid-template-columns:minmax(0,1fr) min(23%,240px);gap:8px;padding-inline:5px}
+#profile .v4BrandPlate{
+ height:43px;gap:12px;padding:2px 69px 2px 11px;border:1px solid #171717;border-radius:9px 0 0 9px;
+ clip-path:polygon(0 0,calc(100% - 17px) 0,100% 17px,100% 100%,0 100%);
+ background-color:#363636;background-image:var(--v4-cast),linear-gradient(160deg,#454545,#373737 42%,#303030);background-size:127px 127px,100% 100%;
+ box-shadow:inset 0 1px #7779,inset 0 -2px 2px #1a1a1a;
+}
+#profile .v4BrandPlate::after{right:7px;height:24px;background:#7777}
+#profile .v4BrandIdentity{display:flex;align-items:center;gap:7px;flex:none;user-select:none;pointer-events:none}
+#profile .v4Wordmark{font-size:29px;color:#b1b1b1}
+#profile .v4BrandLabel{font-size:9px;gap:2px;letter-spacing:.18em;color:#bebebe}
+#profile .v4TwinSockets{width:37px;height:17px;gap:5px;right:26px;background:#1a1a1a;box-shadow:inset 0 1px 2px #050505;border-color:#545454}
+#profile .v4TwinSockets i{width:9px;height:9px;border-width:1px;background:#070707;box-shadow:inset 0 1px 2px #000}
+#profile .v4BrandPlate>.v4Screw{right:8px;width:13px;height:13px}
+#profile .v4BrandPlate>.v4Screw::after{width:7px;height:1px;left:2px;top:5px}
+#profile .v4PageControl{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:8px;flex:1;min-width:0;margin:0;padding:0}
+#profile .v4PageControl h1{color:#c2c2c2;font:italic 800 17px/1 UC V12 Barlow,UC V12 Plex,Arial,sans-serif;letter-spacing:.10em;text-transform:uppercase;text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#profile .v4PageControl button{
+ width:auto;min-width:0;min-height:29px;height:29px;padding:4px 11px;border:1px solid #111;border-radius:4px;background:linear-gradient(#3c3c3c,#303030);
+ box-shadow:inset 0 1px #7777,inset 0 -1px #222;color:#d4d4d4;font:700 11px/1 UC V12 Plex,Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-shadow:none;
+}
+#profile .v4PageControl button:hover{outline:none;background:#484848;box-shadow:inset 0 1px #8b8b8b}
+#profile .v4PageControl button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#profile .v4PageControl button:active{background:#242424;box-shadow:inset 0 2px 3px #111;filter:none}
+#profile .v4UpperConsole{height:44px;grid-template-rows:22px 16px;gap:4px;margin-top:0}
+#profile .v4UpperSlots{border:1px solid #171717;border-radius:6px 0 0 6px;padding:2px 8px;gap:6px;background-color:#292929;background-image:var(--v4-cast);background-size:127px 127px;box-shadow:inset 0 2px 4px #090909,0 1px #56565680}
+#profile .v4UpperSlots i{height:17px;width:8px;border-color:#555;box-shadow:inset 0 2px 4px #000}
+#profile .v4UpperInsertRow{gap:6px}
+#profile .v4AccentInsert{border-color:#121212;box-shadow:inset 0 1px #ffffff50,inset 0 -2px #0004,0 1px 1px #0008}
+#profile .v4UpperInsertRow .v4AccentInsert{height:14px;border-radius:4px}
+#profile .v4BrushedInsert{
+ height:17px;border-radius:4px;border:1px solid #161616;
+ background-image:repeating-linear-gradient(0deg,#0002 0 1px,#fff2 1px 2px,transparent 2px 3px),linear-gradient(100deg,#535353,#919191 20%,#555 45%,#353535);
+ box-shadow:inset 0 1px 1px #c2c2c280,inset 0 -2px 1px #1119,0 1px #5f5f5f80;
+}
+#profile .v4RearVent{width:108px;height:13px;top:-10px;gap:4px;border:1px solid #4f4f4f;border-radius:6px 6px 0 0;background:#292929;box-shadow:inset 0 1px #7777}
+#profile .v4RearVent i{width:3px;height:7px}
+#profile .v4LeftGrip{
+ left:-12px;top:120px;width:27px;height:252px;border:1px solid #141414;border-radius:9px;
+ background-color:#292929;background-image:var(--v4-cast);background-size:127px 127px;
+ box-shadow:0 2px 3px #000b,inset 0 1px #85858580,inset 0 0 0 3px #454545;
+}
+#profile .v4GripRecess{inset:7px 7px;background:#101010;box-shadow:inset 0 1px 4px #000;border-radius:5px}
+#profile .v4LeftGrip>.v4AccentInsert{left:7px;right:7px;bottom:10px;height:99px;border-radius:4px}
+#profile .v4SideSlots{bottom:19px;left:3px;gap:5px}
+#profile .v4SideSlots i{width:4px;height:4px;box-shadow:inset 0 1px 2px #000}
+#profile .v4SidePlate{
+ right:-1px;top:7px;width:14px;height:345px;border:1px solid #242424;border-radius:7px;
+ background-image:repeating-linear-gradient(0deg,#0002 0 1px,#fff1 1px 2px,transparent 2px 3px),linear-gradient(90deg,#353535,#797979 16%,#ababab 30%,#626262 57%,#353535 100%);
+ box-shadow:0 2px 3px #0009,inset 0 0 0 1px #b0b0b05a;
+}
+#profile .v4SidePlateLabel{font-size:6px;letter-spacing:.13em;color:#101010}
+#profile .v4SidePlate .v4Screw{width:9px;height:9px;left:2px;bottom:9px}
+#profile .v4SidePlate .v4Screw::after{width:5px;top:3px;left:1px;height:1px}
+#profile .v4RubberGrip{width:22px;height:80px;right:-11px;bottom:24px;border:2px solid #161616;outline:1px solid #555;background:repeating-linear-gradient(130deg,#171717 0 3px,#393939 3px 6px,#232323 6px 8px);box-shadow:inset 0 1px 1px #666,0 2px 3px #0009}
+#profile .v4CasingBottom{padding:3px 6px;gap:9px;grid-template-columns:13px minmax(60px,132px) minmax(0,1fr) 131px 13px;border-top:1px solid #141414;box-shadow:0 -1px #6667}
+#profile .v4CasingBottom>.v4Screw{width:13px;height:13px}
+#profile .v4CasingBottom>.v4Screw::after{width:7px;height:1px;left:2px;top:5px}
+#profile .v4LowerSlots{gap:3px}
+#profile .v4LowerSlots i{height:13px;width:4px;border-color:#595959;box-shadow:inset 0 2px 2px #070707}
+#profile .v4LowerChannel{height:18px;border:1px solid #202020;border-radius:5px;background-image:repeating-linear-gradient(0deg,#0006 0 1px,#fff1 1px 2px,transparent 2px 4px),linear-gradient(90deg,#444,#767676 25%,#555 74%,#333);box-shadow:inset 0 1px 1px #aaa7,inset 0 -2px 2px #1119}
+#profile .v4LowerSocket{height:20px;width:76px;border-color:#555;box-shadow:inset 0 2px 4px #000}
+#profile .v4LowerConnector{bottom:-11px;right:97.5px;width:61px;height:28px;border:1px solid #1b1b1b;background-color:#292929;background-image:var(--v4-cast);background-size:127px 127px;box-shadow:0 2px 2px #0007,inset 0 1px #6667}
+@media(min-width:1000px) and (max-width:1199px){
+ #profile .v4Chassis{min-height:490px}
+ #profile .v4LeftGrip{height:221px;top:105px}
+ #profile .v4LeftGrip>.v4AccentInsert{height:86px}
+ #profile .v4SidePlate{height:285px}
+ #profile .v4RubberGrip{height:73px;bottom:20px}
+ #profile .v4BrandIdentity{gap:5px}
+ #profile .v4BrandLabel{font-size:8px;letter-spacing:.12em}
+}
+@media(max-width:999px){
+ #profile > section{padding-block:3px}
+ #profile #pScroll{padding:0}
+ #profile .v4Chassis{display:block;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+ #profile .v4Chassis>.v4CasingTop{display:block!important;padding:0;margin-bottom:4px}
+ #profile .v4BrandPlate{display:block;height:auto;min-height:44px;padding:0;border:0;border-radius:0;clip-path:none;box-shadow:none;background:none}
+ #profile .v4BrandPlate::after,#profile .v4BrandIdentity,#profile .v4TwinSockets,#profile .v4BrandPlate>.v4Screw,#profile .v4UpperConsole{display:none!important}
+ #profile .v4PageControl{min-height:44px;gap:5px}
+ #profile .v4PageControl h1{font-size:17px;letter-spacing:.055em}
+ #profile .v4PageControl button{height:44px;min-height:44px;padding-inline:9px;font-size:12px}
+ #profile .v4Display{display:flex;padding:0;border:0;border-radius:0;box-shadow:none}
+ #profile #pScroll .v4Display .profileSummary #identity{padding-top:2px;padding-bottom:3px}
+}
+#profile .v4CasingTop :is(.v4BrandIdentity,.v4TwinSockets,.v4BrandPlate>.v4Screw,.v4UpperConsole){pointer-events:none;user-select:none}

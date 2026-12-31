@@ -621,3 +621,134 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
 :is(#profile,#social) .ucAFM .ucAFMSpoilerBody{padding:8px 10px;border:1px solid #333;border-top:0}
 :is(#profile,#social) .ucAFM .ucAFMVideo :is(iframe,video){display:block;width:100%;max-width:100%;aspect-ratio:16/9;border:0;background:#000}
 :is(#profile,#social) .ucAFM .ucAFMVideo video{height:auto;max-height:420px;object-fit:contain}
+
+/* Profile Header V12 — graphite device, not a dashboard. Header only. */
+@font-face{font-family:UC V12 Plex;src:url(assets/profile-v12/plex-regular.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:UC V12 Plex;src:url(assets/profile-v12/plex-bold.woff) format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:UC V12 Barlow;src:url(assets/profile-v12/BarlowCondensed-ExtraBoldItalic.ttf) format('truetype');font-style:italic;font-weight:800;font-display:swap}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity{
+ --size:var(--profile-avatar-size,150px);--height:var(--profile-banner-height,200px);--v12-margin:26px;--v12-rail-height:36px;--v12-value-size:40px;
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto var(--height) minmax(calc(var(--size)/2 + 11px),auto) auto auto;gap:0;align-items:start;position:relative;isolation:isolate;
+ padding:14px 20px 8px;overflow:visible;margin:0;border:6px solid #474747;border-radius:22px;box-shadow:0 0 0 1px #636363,inset 0 0 0 2px #0e0e0e,inset 0 0 0 5px #292929;
+ background-color:#202020;background-image:radial-gradient(circle,#ffffff10 0 .25px,transparent .46px),linear-gradient(135deg,#202020 0 48%,#171717 48% 57%,#202020 57% 69%,#272727 69% 81%,#191919 81% 100%);background-size:2.5px 2.5px,100% 100%;
+ font:400 16px/1.3 UC V12 Plex,Arial,sans-serif;color:#c2c2c2;text-shadow:none;box-sizing:border-box;
+}
+#profile #pScroll .profileSummary #identity::before{content:'';position:absolute;inset:5px;border-radius:15px;pointer-events:none;z-index:-1;background:repeating-linear-gradient(130deg,transparent 0 5px,#ffffff08 5px 5.7px,transparent 5.7px 10px);clip-path:polygon(100% 52%,100% 100%,74% 100%,91% 52%)}
+#profile #pScroll .profileSummary #identity :is(.v12Rail,.v12IdentityCore,.v12Footer){grid-column:1;min-width:0;display:flex;position:relative;box-sizing:border-box;z-index:1}
+#profile #pScroll .profileSummary #identity .v12Rail{grid-row:1;margin:0 0 9px;padding:0 31px;min-height:var(--v12-rail-height);border:1.5px solid #555;background:#111;border-radius:32px;align-items:center;justify-content:space-between;gap:12px;box-shadow:inset 0 0 0 1px #252525}
+#profile #pScroll .profileSummary #identity .v12Rail::before,#profile #pScroll .profileSummary #identity .v12Rail::after{content:'';position:absolute;top:50%;transform:translateY(-50%);width:20px;height:20px;border:1.5px solid #777;border-radius:50%;background:#141414;box-shadow:inset 0 0 0 4px #454545;pointer-events:none;box-sizing:border-box}
+#profile #pScroll .profileSummary #identity .v12Rail::before{left:6px}#profile #pScroll .profileSummary #identity .v12Rail::after{right:6px}
+#profile #pScroll .profileSummary #identity .v12RailBrand{color:#c2c2c2;font:700 13px/1.15 UC V12 Plex,Arial,sans-serif;letter-spacing:.21em;text-transform:uppercase;white-space:nowrap;min-width:0}
+#profile #pScroll .profileSummary #identity .v12Rail .v12Edit{font:700 13px/1.1 UC V12 Plex,Arial,sans-serif;text-transform:uppercase;text-align:right;color:#c2c2c2;min-height:34px;width:auto;min-width:0;padding:4px 0;white-space:nowrap;letter-spacing:.02em;position:static;background:none;border:0;box-shadow:none;text-shadow:none;margin:0;aspect-ratio:auto;display:inline-flex;align-items:center;gap:4px}
+#profile #pScroll .profileSummary #identity .v12Rail .v12Edit::before{display:none!important}#profile #pScroll .profileSummary #identity .v12Rail .v12Edit::after{content:'↗';font-weight:700}#profile #pScroll .profileSummary #identity .v12Edit:focus-visible{outline:2px solid #d6d6d6;outline-offset:1px}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity .sky{grid-row:2;grid-column:1;position:relative;margin:0;width:100%;height:100%;min-height:0;overflow:hidden;padding:0;background:#101010;border:0;box-shadow:none;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+#profile #pScroll .profileSummary #identity .sky>img{inset:4px 4px 3px;width:calc(100% - 8px);height:calc(100% - 7px);clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);object-fit:cover}
+#profile #pScroll .profileSummary #identity .sky::after{content:'';position:absolute;height:2px;background:var(--profile-accent,#c2c2c2);bottom:2px;left:12px;right:12px;pointer-events:none}
+#profile #pScroll .profileSummary #identity .sky[hidden]{display:none!important}
+#profile #pScroll .profileSummary #identity.v12NoBanner{--height:0px;grid-template-rows:auto 0 minmax(calc(var(--size) + 10px),auto) auto auto}
+#profile #pScroll .profileSummary #identity>.portrait{grid-row:2;grid-column:1;width:var(--size);margin:0 0 0 var(--v12-margin);align-self:end;justify-self:start;transform:translateY(45%);z-index:3;box-shadow:0 0 0 4px #0d0d0d,0 0 0 6px #626262;background:#101010}
+#profile #pScroll .profileSummary #identity.v12NoBanner>.portrait{grid-row:3;align-self:start;margin-top:3px;transform:none}
+#profile #pScroll .profileSummary #identity>.portrait img.face{image-rendering:auto}
+#profile #pScroll .profileSummary #identity>.ucAvatarStatus{grid-row:3;grid-column:1;align-self:start;position:relative;left:auto;top:auto;margin:0 0 0 calc(var(--v12-margin) + var(--size) + 18px);max-width:min(220px,calc(100% - var(--v12-margin) - var(--size) - 25px));width:max-content;min-width:0;min-height:36px;padding:6px 12px;border:1.5px solid #5b5b5b;border-radius:18px;background:#242424;color:#d7d7d7;font:400 15px/1.28 UC V12 Plex,Arial,sans-serif;box-shadow:none;z-index:2;overflow-wrap:anywhere;box-sizing:border-box}
+#profile #pScroll .profileSummary #identity>.ucAvatarStatus:before,#profile #pScroll .profileSummary #identity>.ucAvatarStatus:after{position:absolute;content:'';pointer-events:none;border:1px solid #676767;background:#242424;border-radius:50%;transform:none;right:auto;bottom:auto}
+#profile #pScroll .profileSummary #identity>.ucAvatarStatus:before{width:9px;height:9px;left:-9px;top:-19px}#profile #pScroll .profileSummary #identity>.ucAvatarStatus:after{width:17px;height:17px;left:5px;top:-13px;z-index:-1}
+#profile #pScroll .profileSummary #identity .ucAvatarStatus .ucEmoji{width:20px!important;height:20px!important}
+#profile #pScroll .profileSummary #identity .v12IdentityCore{grid-row:4;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:13px;margin:0 var(--v12-margin);align-items:start;min-width:0;padding:0 0 10px}
+#profile #pScroll .profileSummary #identity .v12IdentityInfo{display:grid;justify-items:start;align-content:start;gap:4px;position:static;width:auto;max-width:100%;padding:0;min-width:0;line-height:1.16;font:400 14px/1.2 UC V12 Plex,Arial,sans-serif;z-index:1;word-break:normal}
+#profile #pScroll .profileSummary #identity .v12IdentityInfo .founder-name.ucNameInline{display:inline-flex!important;align-items:center!important;gap:7px;line-height:1.12;font:700 36px/1.12 UC V12 Plex,Arial,sans-serif;letter-spacing:-.03em;color:var(--v12-name-colour,#fff);max-width:100%;overflow-wrap:anywhere;white-space:normal;text-shadow:none;min-width:0;margin:0}
+#profile #pScroll .profileSummary #identity .v12IdentityInfo .ucNameText{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#profile #pScroll .profileSummary #identity[data-name-style='Condensed'] .v12IdentityInfo .founder-name{font-family:UC V12 Barlow,Arial,sans-serif;font-style:italic;font-weight:800;letter-spacing:0}
+#profile #pScroll .profileSummary #identity[data-name-style='Editorial'] .v12IdentityInfo .founder-name{font-family:Georgia,serif;font-weight:700;letter-spacing:-.04em}
+#profile #pScroll .profileSummary #identity[data-name-style='Soft gradient'] .v12IdentityInfo .ucNameText{background:linear-gradient(115deg,#fff,var(--v12-name-colour,#c2c2c2));background-clip:text;-webkit-background-clip:text;color:transparent}
+#profile #pScroll .profileSummary #identity .founder-name .ucCheck{flex:0 0 22px!important;width:22px!important;height:22px!important;margin:0!important;align-self:center;transform:none!important}
+#profile #pScroll .profileSummary #identity #titleBadge{margin:0;min-height:26px;max-width:100%;width:fit-content;padding:3px 13px 3px 8px;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);font:400 14px/1.25 UC V12 Plex,Arial,sans-serif;text-align:left;overflow-wrap:anywhere;white-space:normal;text-shadow:none;box-shadow:none!important;border-width:1px!important;display:inline-flex;align-items:center;gap:5px;box-sizing:border-box;min-width:0}
+#profile #pScroll .profileSummary #identity .v12Stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;position:static;width:100%;min-width:0;margin:0;padding:0;background:none;box-shadow:none;border:0;gap:0;z-index:1;text-align:center}
+#profile #pScroll .profileSummary #identity .v12StatCell{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:6px;min-width:0;position:relative;padding:0 8px 1px;box-sizing:border-box;text-align:center;background:none;border:0;color:#c2c2c2;text-shadow:none;font:400 14px/1.1 UC V12 Plex,Arial,sans-serif;min-height:66px}
+#profile #pScroll .profileSummary #identity .v12StatCell+ .v12StatCell::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#131313;box-shadow:1px 0 #515151;pointer-events:none}
+#profile #pScroll .profileSummary #identity .v12StatLine{display:flex;align-items:flex-end;justify-content:center;gap:3px;max-width:100%;min-width:0;white-space:nowrap;height:43px;min-height:43px}
+#profile #pScroll .profileSummary #identity .v12StatValue{font:italic 800 var(--v12-value-size)/1 UC V12 Barlow,Arial,sans-serif;text-transform:uppercase;color:#c2c2c2;letter-spacing:-.02em;text-shadow:none;-webkit-text-stroke:0;white-space:nowrap;min-width:0}
+#profile #pScroll .profileSummary #identity .v12Momentum .v12StatValue{font-size:calc(var(--v12-value-size) * 1.27)}
+#profile #pScroll .profileSummary #identity .v12StatCell[data-long=true] .v12StatValue{font-size:calc(var(--v12-value-size) * .68)}
+#profile #pScroll .profileSummary #identity .v12StatUnit{align-self:flex-end;margin-bottom:3px;font:italic 800 17px/1 UC V12 Barlow,Arial,sans-serif;text-transform:uppercase;color:#c2c2c2;text-shadow:none;-webkit-text-stroke:0}
+#profile #pScroll .profileSummary #identity .v12Stats .v12StatLabel{font:700 12px/1.15 UC V12 Plex,Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#9a9a9a;display:block;margin:0;text-shadow:none;white-space:normal;overflow-wrap:normal}
+#profile #pScroll .profileSummary #identity .v12TierInsignia{display:block;width:40px;height:43px;flex:0 0 40px;align-self:center;margin-right:5px}
+#profile #pScroll .profileSummary #identity .v12TierInsignia svg{display:block;width:100%;height:100%;overflow:visible;margin:0;filter:none;max-height:none}
+#profile #pScroll .profileSummary #identity .v12TierInsignia text{font:700 12px UC V12 Plex,Arial,sans-serif}
+#profile #pScroll .profileSummary #identity .v12Rank{cursor:pointer}#profile #pScroll .profileSummary #identity .v12Rank:focus-visible{outline:2px solid #d6d6d6;outline-offset:2px}
+#profile #pScroll .profileSummary #identity .v12Footer{grid-row:5;margin:0 var(--v12-margin);border-top:3px solid #111;box-shadow:0 -1px #515151;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-top:5px;min-height:31px;color:#c2c2c2}
+#profile #pScroll .profileSummary #identity .v12Metadata{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-left:auto;max-width:100%;min-width:0;font:400 13px/1.2 UC V12 Plex,Arial,sans-serif;color:#c2c2c2}
+#profile #pScroll .profileSummary #identity .v12PublicId{font-weight:700;letter-spacing:.12em;border-left:1px solid #454545;padding-left:10px;white-space:nowrap}
+#profile #pScroll .profileSummary #identity .v12PublicId[hidden],#profile #pScroll .profileSummary #identity .v12Barcode[hidden],#profile #pScroll .profileSummary #identity .v12Socials[hidden]{display:none!important}
+#profile #pScroll .profileSummary #identity .v12Barcode{width:130px;height:21px;display:block;color:#c2c2c2;margin-left:10px;flex:none}
+#profile #pScroll .profileSummary #identity .v12Barcode svg{width:100%;height:100%;display:block;max-height:none;margin:0;filter:none}
+#profile #pScroll .profileSummary #identity .v12Socials{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:wrap}
+#profile #pScroll .profileSummary #identity .v12SocialIcon{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#c2c2c2;min-width:0;flex:none}
+#profile #pScroll .profileSummary #identity .v12SocialIcon svg{width:24px;height:24px;max-height:none;margin:0;filter:none}
+#profile #pScroll .profileSummary #identity .v12SocialIcon:focus-visible,#profile #pScroll .profileSummary #identity .v12SocialOverflow summary:focus-visible{outline:2px solid #ddd;outline-offset:1px}
+#profile #pScroll .profileSummary #identity .v12SocialOverflow{position:relative;display:block;z-index:6}
+#profile #pScroll .profileSummary #identity .v12SocialOverflow summary{min-width:32px;min-height:32px;display:grid;place-items:center;cursor:pointer;list-style:none;font:700 22px/1 UC V12 Plex,sans-serif}
+#profile #pScroll .profileSummary #identity .v12SocialOverflow summary::-webkit-details-marker{display:none}
+#profile #pScroll .profileSummary #identity .v12SocialMenu{position:absolute;bottom:calc(100% + 4px);left:0;min-width:126px;z-index:8;background:#202020;border:1px solid #656565;padding:4px;border-radius:4px;display:grid;gap:2px}
+#profile #pScroll .profileSummary #identity .v12SocialMenu .v12SocialIcon{min-height:36px;width:100%;justify-content:start;padding:4px;gap:6px;font-size:12px}
+@media (max-width:759px){
+ #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity{--size:calc(var(--profile-avatar-size,150px)*.68);--height:calc(var(--profile-banner-height,200px)*.55);--v12-margin:8px;--v12-rail-height:44px;--v12-value-size:27px;border-width:4px;border-radius:14px;padding:8px 9px 6px;grid-template-rows:auto var(--height) minmax(calc(var(--size)/2 + 10px),auto) auto auto;box-shadow:0 0 0 1px #636363,inset 0 0 0 1px #090909,inset 0 0 0 3px #292929}
+ #profile #pScroll .profileSummary #identity::before{inset:3px;border-radius:9px}
+ #profile #pScroll .profileSummary #identity .v12Rail{margin-bottom:6px;padding:0 19px;gap:5px;border-width:1px}
+ #profile #pScroll .profileSummary #identity .v12Rail::before,#profile #pScroll .profileSummary #identity .v12Rail::after{width:12px;height:12px;box-shadow:inset 0 0 0 2px #454545;border-width:1px}#profile #pScroll .profileSummary #identity .v12Rail::before{left:4px}#profile #pScroll .profileSummary #identity .v12Rail::after{right:4px}
+ #profile #pScroll .profileSummary #identity .v12RailBrand{font-size:9px;letter-spacing:.09em}
+ #profile #pScroll .profileSummary #identity .v12Rail .v12Edit{font-size:10px;min-height:44px;white-space:normal;line-height:1.1}
+ #profile #pScroll .profileSummary #identity .sky{clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+ #profile #pScroll .profileSummary #identity .sky>img{inset:3px 3px 2px;width:calc(100% - 6px);height:calc(100% - 5px);clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}
+ #profile #pScroll .profileSummary #identity>.portrait{box-shadow:0 0 0 3px #0d0d0d,0 0 0 4px #626262}
+ #profile #pScroll .profileSummary #identity>.ucAvatarStatus{margin-left:calc(var(--v12-margin) + var(--size) + 12px);max-width:calc(100% - var(--v12-margin) - var(--size) - 16px);min-height:30px;border-radius:14px;padding:4px 7px;font-size:12px;line-height:1.25}
+ #profile #pScroll .profileSummary #identity>.ucAvatarStatus:before{width:7px;height:7px;top:-12px;left:-6px}#profile #pScroll .profileSummary #identity>.ucAvatarStatus:after{width:11px;height:11px;top:-8px;left:5px}
+ #profile #pScroll .profileSummary #identity .ucAvatarStatus .ucEmoji{width:17px!important;height:17px!important}
+ #profile #pScroll .profileSummary #identity .v12IdentityCore{grid-template-columns:minmax(0,1fr);gap:8px;padding-bottom:7px}
+ #profile #pScroll .profileSummary #identity .v12IdentityInfo{gap:4px}
+ #profile #pScroll .profileSummary #identity .v12IdentityInfo .founder-name.ucNameInline{font-size:27px;line-height:1.14;gap:7px}
+ #profile #pScroll .profileSummary #identity .founder-name .ucCheck{flex:0 0 19px!important;width:19px!important;height:19px!important}
+ #profile #pScroll .profileSummary #identity #titleBadge{font-size:12px;min-height:24px;padding-top:2px;padding-bottom:2px}
+ #profile #pScroll .profileSummary #identity .v12StatCell{padding-inline:3px;min-height:54px;gap:4px}
+ #profile #pScroll .profileSummary #identity .v12StatLine{height:32px;min-height:32px;gap:2px}
+ #profile #pScroll .profileSummary #identity .v12TierInsignia{width:25px;height:30px;flex-basis:25px;margin-right:2px}
+ #profile #pScroll .profileSummary #identity .v12StatUnit{font-size:11px;margin-bottom:2px}
+ #profile #pScroll .profileSummary #identity .v12Stats .v12StatLabel{font-size:10px;letter-spacing:.08em}
+ #profile #pScroll .profileSummary #identity .v12Footer{padding-top:4px;min-height:26px;gap:4px;border-top-width:2px}
+ #profile #pScroll .profileSummary #identity .v12Metadata{font-size:11px;gap:6px;margin-left:auto}
+ #profile #pScroll .profileSummary #identity .v12PublicId{padding-left:6px;letter-spacing:.07em}
+ #profile #pScroll .profileSummary #identity .v12Barcode{width:78px;height:15px;margin-left:2px}
+ #profile #pScroll .profileSummary #identity .v12Socials{gap:6px}
+ #profile #pScroll .profileSummary #identity .v12SocialIcon{width:30px;height:30px}
+ #profile #pScroll .profileSummary #identity .v12SocialIcon svg{width:23px;height:23px}
+}
+@media(max-width:350px){#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity{--v12-margin:5px;--v12-value-size:23px;padding-inline:7px}#profile #pScroll .profileSummary #identity .v12RailBrand{font-size:8px;letter-spacing:.06em}#profile #pScroll .profileSummary #identity .v12TierInsignia{width:21px;height:26px;flex-basis:21px;margin-right:1px}#profile #pScroll .profileSummary #identity .v12StatUnit{font-size:10px}#profile #pScroll .profileSummary #identity .v12Metadata{gap:5px}}
+
+#profile #pScroll .profileSummary #identity #titleBadge{position:relative}#profile #pScroll .profileSummary #identity #titleBadge::after{content:'';display:block;position:absolute;right:3.5px;top:-1px;bottom:-1px;width:1px;transform:skewX(-15deg);background:var(--award-color,#626262);opacity:.7;pointer-events:none}
+@media(max-width:759px){#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity.v12NoBanner{--height:0px;grid-template-rows:auto 0 minmax(calc(var(--size) + 10px),auto) auto auto}}
+
+#profile #pScroll .profileSummary #identity .v12Tier[data-extra-long=true] .v12StatValue{font-size:calc(var(--v12-value-size)*.56)}
+#profile #pScroll .profileSummary #identity.v12NoBanner{grid-template-rows:auto 0 minmax(calc(var(--size) + 14px),auto) auto auto}
+@media(max-width:759px){#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity.v12NoBanner{grid-template-rows:auto 0 minmax(calc(var(--size) + 14px),auto) auto auto}}
+
+/* Last-grapheme grouping preserves a genuine 7px badge gap after wrapped names. */
+#profile #pScroll .profileSummary #identity .v12IdentityInfo .founder-name.ucNameInline{display:inline-block!important;width:auto;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#profile #pScroll .profileSummary #identity .v12IdentityInfo .ucNameText{display:inline;overflow:visible;text-overflow:clip;white-space:normal}
+#profile #pScroll .profileSummary #identity .v12NameEnd{display:inline-block;white-space:nowrap;overflow-wrap:normal}
+#profile #pScroll .profileSummary #identity .v12NameTail{display:inline;white-space:nowrap}
+#profile #pScroll .profileSummary #identity .v12NameEnd .ucCheck{vertical-align:middle;display:inline-flex!important;margin-left:7px!important;margin-right:0!important;transform:none!important}
+#profile #pScroll .profileSummary #identity .v12Stats{align-self:start}
+#profile #pScroll .profileSummary #identity .v12StatLine{height:34px;min-height:34px}
+#profile #pScroll .profileSummary #identity .v12TierInsignia{transform:translateY(-4px)}
+#profile #pScroll .profileSummary #identity .ucStatusPreview{display:block;-webkit-line-clamp:unset;max-height:none;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
+#profile #pScroll .profileSummary #identity .v12SocialIcon{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;padding:0!important;aspect-ratio:auto;min-height:0;outline-offset:1px}
+#profile #pScroll .profileSummary #identity .v12SocialIcon::before,#profile #pScroll .profileSummary #identity .v12SocialIcon::after{display:none!important}
+@media(max-width:759px){#profile #pScroll .profileSummary #identity .v12StatLine{height:32px;min-height:32px}#profile #pScroll .profileSummary #identity .v12TierInsignia{transform:none}#profile #pScroll .profileSummary #identity .v12SocialIcon{width:40px;height:40px}#profile #pScroll .profileSummary #identity .v12SocialOverflow summary{min-width:40px;min-height:40px}}
+@media(max-width:350px){#profile #pScroll .profileSummary #identity .v12RailBrand{font-size:9px;letter-spacing:.04em;white-space:normal}}
+
+/* Fixed chamfered recess, independent of user art crop and zoom. */
+#profile #pScroll .profileSummary #identity .sky::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:#101010;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,13px 4px,calc(100% - 13px) 4px,calc(100% - 4px) 13px,calc(100% - 4px) calc(100% - 12px),calc(100% - 13px) calc(100% - 3px),13px calc(100% - 3px),4px calc(100% - 12px),4px 13px,13px 4px)}
+#profile #pScroll .profileSummary #identity .sky::after{z-index:3}
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity.v12NoBanner{--height:0px;grid-template-rows:auto 0 minmax(calc(var(--size) + 22px),auto) auto auto}
+@media(max-width:759px){#profile #pScroll .profileSummary #identity .sky::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,8px 3px,calc(100% - 8px) 3px,calc(100% - 3px) 8px,calc(100% - 3px) calc(100% - 7px),calc(100% - 8px) calc(100% - 2px),8px calc(100% - 2px),3px calc(100% - 7px),3px 8px,8px 3px)}}
+/* Reserve breathing room only when an unusually long status fills the bridge. */
+#profile #pScroll .profileSummary #identity>.ucAvatarStatus{margin-bottom:14px}
