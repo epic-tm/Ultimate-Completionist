@@ -390,3 +390,10 @@
 #profile #identity .founder-name.ucNameInline{min-width:calc(var(--size) + 10px);justify-content:center}
 #profile #identity .profileTierValue{overflow-wrap:normal}
 #profile .profileTimeline .profileSectionHead{flex-wrap:wrap}
+#profile .profileBarcode{cursor:zoom-in}
+#profile .profileBarcode:focus-visible{outline:2px solid white}
+#profile .profileBarcodeLarge{background:white;padding:10px;width:min(100%,360px);margin:12px auto;display:grid;place-items:center}
+#profile .profileBarcodeLarge svg{width:100%;height:auto;shape-rendering:crispEdges}
+#profile .profileMainProgress:not(.profileFirstReveal) .radar svg,#profile .profileMainProgress:not(.profileFirstReveal) .profileMiniTrack span{animation:none}
+#profile .profileFirstReveal::before{content:"";position:absolute;inset:4px;pointer-events:none;z-index:2;background:linear-gradient(180deg,transparent 0 46%,#dce8f418 50%,transparent 54%);animation:ucScreenSweep .65s ease-out both}
+@keyframes ucScreenSweep{from{transform:translateY(-80%);opacity:.9}to{transform:translateY(80%);opacity:0}}
