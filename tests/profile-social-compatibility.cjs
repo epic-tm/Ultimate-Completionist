@@ -83,3 +83,13 @@ test('editor exports existing formatter controls; pin only own current authentic
 });
 
 test('background round trip preserves other public appearance fields',async()=>{const f=fixture();await f.UC.session(f.db,{id:f.initial.id});f.calls.length=0;await f.UC.saveProfile({appearance:{background:'https://example.invalid/background'}});assert.deepEqual(f.calls[0].p.appearance,{...f.initial.appearance,background:'https://example.invalid/background'})});
+test('public cosmetic payload round trips without altering account or legacy appearance',async()=>{
+ const f=fixture();await f.UC.session(f.db,{id:f.initial.id});f.calls.length=0;
+ const profileExtras=JSON.stringify({profileGallery:[{id:'one',name:'Fixture',category:'Series'}],profileMusic:{track:'Fixture track',placement:'bio'}});
+ await f.UC.saveProfile({appearance:{profileExtras}});
+ assert.deepEqual(f.current.appearance,{...f.initial.appearance,profileExtras});
+ assert.equal(f.current.bio,f.initial.bio);
+ await f.UC.saveProfile({appearance:{region:'JP'}});
+ assert.equal(f.current.appearance.profileExtras,profileExtras);
+ let n=f.calls.length;await assert.rejects(f.UC.saveProfile({appearance:{profileExtras:'{"role":"Founder"}'}}),/Invalid profile cosmetics/);assert.equal(f.calls.length,n);
+});
