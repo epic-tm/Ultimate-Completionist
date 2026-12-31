@@ -14,7 +14,7 @@ const original={
 
  'achievements-v2.html':'bf0535a7eceea8ef460389cb58240517b8d21355cee82cdce2dcd2daabd3aee3',
  'profile.js':'d5a7ac771e8ebf4e7996557f0a236dc998714c97b66cd18ed121c50d3927d155',
- 'profile-layout.css':'78e95621a0bf7b0780beec6b9513a686e6dbdb9c9ba6aa9b5ada248460f6798d',
+ 'profile-layout.css':'f1dcbfd42fcf4a1f8ea1c1f09fd96eece046e3ebbef3305f36a380f9d398609a',
  'profile.css':'b16a48c9996058b4b2faba2fc64af73d483e74f17b1bf95d1967454bf853d106',
  'social.js':'c3b44e52bd0b4373d4deab9025b73de47b20537e7c1d745ee0c5cf4d070b4e4c',
  'uc-afm.js':'4ea877f6b8d7431e9d61e07273e41010451e1b667115064f76f2f448aaab2a9d',
@@ -71,7 +71,7 @@ assert.equal(outside.split(reviewedProfileLabel).length,2,"Exact reviewed Profil
 const reviewedDashboardFocusCache=[["dashboard.css?v=dashboard-focus-v3", "dashboard.css?v=dashboard-touch1"], ["dashboard.js?v=dashboard-focus-v3", "dashboard.js?v=dashboard-touch1"], ["quests.js?v=dashboard-focus-v3", "quests.js?v=layout-20261229"], ["portal.js?v=dashboard-focus-v3", "portal.js?v=dashboard-layout1"], ["sync.js?v=dashboard-focus-v3", "sync.js?v=release263"]];
 for(const [next,old] of reviewedDashboardFocusCache){assert.equal(outside.split(next).length,2,'Exact reviewed Dashboard release cache tag: '+next);outside=outside.replace(next,old)}
 const reviewedAFMScript='<script src="uc-afm.js?v=2"></script>';assert.equal(outside.split(reviewedAFMScript).length,2,'Exact reviewed AFM script binding');outside=outside.replace(reviewedAFMScript,'');
-const reviewedCompactProfileStyle='<link rel="stylesheet" href="profile-layout.css?v=6">';assert.equal(outside.split(reviewedCompactProfileStyle).length,2,"Exact profile composition stylesheet");outside=outside.replace(reviewedCompactProfileStyle,'');
+const reviewedCompactProfileStyle='<link rel="stylesheet" href="profile-layout.css?v=7">';assert.equal(outside.split(reviewedCompactProfileStyle).length,2,"Exact profile composition stylesheet");outside=outside.replace(reviewedCompactProfileStyle,'');
 for(const [next,old] of profileReviewCache){assert.equal(outside.split(next).length,2,'Exact reviewed profile cache tag');outside=outside.replace(next,old)}
 assert.equal(sha(outside.replaceAll('dashboard-touch1','typography-20261229').replaceAll('layout-20261229','typography-20261229').replace('portal.js?v=dashboard-layout1','portal.js?v=guest-access1')),'4d5b3c1cf045fcfb687c8b1dc7865f3745a483dc6748194ad3bb72557927ab2a','Non-Dashboard entrypoint preserved');
 const setTestStatus=new Function('$','status','label',settingsLabelOnly[0][0]);

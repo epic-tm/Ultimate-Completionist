@@ -76,7 +76,7 @@
   min-height:34px;max-width:calc(100% - var(--size) - 2*var(--p-gutter) - 16px);
   font-size:13px;white-space:normal;
 }
-#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity > .pGrid {
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity > div.pGrid:not(.profileIdentityMeta) {
   grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-self:end;align-items:center;
   gap:0;margin:0;padding:8px 0;background:none;border:0;box-shadow:none;position:relative;
 }
@@ -183,7 +183,7 @@
   #profile #identity #titleBadge {font-size:12px}
   #profile #identity > .profileEditAction {font-size:12px;min-height:36px;top:calc(var(--height) + 9px)}
   #profile #identity > .ucAvatarStatus {top:calc(var(--height) - 30px);max-width:calc(100% - var(--size) - 2*var(--p-gutter) - 20px);padding:4px 7px;font-size:11px}
-  #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity > .pGrid {
+  #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .profileSummary #identity > div.pGrid:not(.profileIdentityMeta) {
     grid-column:1;grid-row:3;align-self:stretch;border-top:1px solid var(--p-line);padding:10px 0 11px;
   }
   #profile .profileSummary #identity > .pGrid>div {font-size:13px;padding:0 4px}
