@@ -43,7 +43,7 @@ test('title-only validates ownership, no save or extra calls; same value is no-o
 });
 test('explicit empty and leading/trailing whitespace survive; unsupported fields reject without writing',async()=>{
  const f=fixture();await f.UC.session(f.db,{id:f.initial.id});f.calls.length=0;
- for(const change of [{appearance:{accent:'#ffff00'}},{appearance:{avatar:'javascript:alert(1)'}},{appearance:{frame:''}},{reason:'Forged'},{appearance:{region:'invalid'}}])await assert.rejects(f.UC.saveProfile(change));
+ for(const change of [{appearance:{accent:'#ffff00'}},{appearance:{avatar:'javascript:alert(1)'}},{appearance:{background:'http://example.invalid/bg'}},{appearance:{background:'https://name:password@example.invalid/bg'}},{appearance:{frame:''}},{reason:'Forged'},{appearance:{region:'invalid'}}])await assert.rejects(f.UC.saveProfile(change));
  assert.equal(f.calls.length,0);
  await f.UC.saveProfile({status:'',bio:'   new\n '});
  assert.equal(f.current.bio,'   new\n ');assert.equal(f.current.status,'');
@@ -81,3 +81,5 @@ test('editor exports existing formatter controls; pin only own current authentic
  f.calls.length=0;assert.equal(await f.UC.togglePostPin('my-post'),false);
  assert.deepEqual(f.calls.map(x=>x.op),['pin','self','directory']);
 });
+
+test('background round trip preserves other public appearance fields',async()=>{const f=fixture();await f.UC.session(f.db,{id:f.initial.id});f.calls.length=0;await f.UC.saveProfile({appearance:{background:'https://example.invalid/background'}});assert.deepEqual(f.calls[0].p.appearance,{...f.initial.appearance,background:'https://example.invalid/background'})});
