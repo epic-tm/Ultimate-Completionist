@@ -384,3 +384,9 @@
  #profile .profileEditorTabs button{flex:0 0 auto;min-width:73px;padding:8px}
  #profile #pContent .profileSectionHead h3{font-size:18px}
 }
+#profile .year #pHeat{grid-template-rows:repeat(7,var(--cell));grid-auto-columns:var(--cell);gap:3px;margin:0!important}
+#profile .year #pHeat button.heatCell{width:var(--cell);height:var(--cell);aspect-ratio:1}
+#profile #pScroll .profileSummary #identity>div.profileIdentityMeta:not(.sky):not(.portrait){justify-items:start;text-align:left}
+#profile #identity .founder-name.ucNameInline{min-width:calc(var(--size) + 10px);justify-content:center}
+#profile #identity .profileTierValue{overflow-wrap:normal}
+#profile .profileTimeline .profileSectionHead{flex-wrap:wrap}
