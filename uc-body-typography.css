@@ -1,0 +1,68 @@
+/* One universal UI face; exact local variable font declared once selected.
+   Do not reset industrial, achievement-specific or player-styled typography. */
+@font-face{font-family:"UC UI Body";src:url(assets/profile-typography/body.woff) format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--uc-ui-font:"UC UI Body",system-ui,sans-serif}
+/* General copy and labels; preserve player creative content, achievement
+   titles, Barlow display headings, and the original industrial navigation. */
+#profile #pContent{font-family:var(--uc-ui-font);text-shadow:none}
+#profile #pContent :is(.profileCorrectionBio .ucAFM,.ucPost .ucAFM,.ucText){font-family:"UC V12 Plex",Arial,sans-serif}
+#profile #pContent :is(.profileCorrectionGallery,.profileGalleryTabs,.profileFavoriteCategories) :is(button,p,small,label){
+ font-family:var(--uc-ui-font);text-transform:none;text-shadow:none;letter-spacing:normal
+}
+#profile .profileCorrectionBio .profileBioEmpty,#profile .profileCorrectionSlot small,#profile #pContent .profileTextAction{font-family:var(--uc-ui-font);text-transform:none;text-shadow:none}
+#profile #pScroll .profileSummary #identity #titleBadge{font-family:var(--uc-ui-font);font-weight:500;letter-spacing:normal;text-transform:none;text-shadow:none}
+#profile #pScroll .profileSummary #identity>.ucAvatarStatus,
+#profile #pScroll .profileSummary #identity .v12Country{font-family:var(--uc-ui-font);font-weight:400;letter-spacing:normal;text-transform:none;text-shadow:none}
+#profile .profileEditorPanel,.ucRegionLabel{font-family:var(--uc-ui-font);text-shadow:none}
+#profile .profileEditorPanel :is(button,input,select,textarea,label,small,.profilePreviewTitle,.ucAvatarStatus),
+#profile .profileEditorPanel .profileEditorPage .profileEditorField{font-family:var(--uc-ui-font);letter-spacing:normal;text-transform:none;text-shadow:none}
+#profile .profileEditorPanel .profilePreviewName,#profile .profileEditorPanel .ucAFM{font-family:Epic,monospace}
+#profile .profileEditorPanel .profilePreviewTitle{font-weight:500}
+#profile .profileEditorPanel .profileEditorTabs button,#profile .profileEditorPanel .profileEditorFooter button:last-child{font-weight:600}
+#profile .profileEditorPanel .profileEditorPage .ucTitleGlyph{font-family:Epic,"Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.ucRegionLabel{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;vertical-align:middle}
+.ucRegionName{min-width:0;overflow-wrap:anywhere;line-height:1.28}
+#profile .ucRegionLabel .ucRegionIcon,#profile #identity .ucRegionLabel .ucRegionIcon{
+ display:block;width:18px!important;height:14px!important;flex:0 0 18px;object-fit:contain;max-height:none;
+ margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;filter:none;image-rendering:auto;vertical-align:middle
+}
+#profile .ucRegionLabel .ucRegionGlobe,#profile #identity .ucRegionLabel .ucRegionGlobe{width:18px!important;height:18px!important}
+@media(max-width:759px){
+ #profile .ucRegionLabel{gap:4px}
+ #profile .ucRegionLabel .ucRegionIcon,#profile #identity .ucRegionLabel .ucRegionIcon{width:15px!important;height:12px!important;flex-basis:15px}
+ #profile .ucRegionLabel .ucRegionGlobe,#profile #identity .ucRegionLabel .ucRegionGlobe{width:15px!important;height:15px!important}
+}
+/* Real settings and public member controls: normal case and readable weights.
+   Keep the existing layout, button surfaces and all behaviour. */
+#cloud,#social{font-family:var(--uc-ui-font);text-shadow:none}
+#cloud :is(button,input,select,textarea,label,small,p,h2,h3),
+#social :is(button,input,select,textarea,label,small,p,h2,h3){font-family:var(--uc-ui-font);text-shadow:none;text-transform:none;letter-spacing:normal}
+#cloud :is(h2,h3),#social :is(h2,h3){font-weight:600}
+#social .ucAFM{font-family:Epic,monospace}
+#ucTip{font-family:var(--uc-ui-font);font-weight:400;line-height:1.45;letter-spacing:normal;text-transform:none;text-shadow:none}
+#ucTip strong,#ucTip b{font-weight:600}
+/* Achievements keep their Minecraft frames, sprites, headings, names and
+   navigation; only natural-language descriptions use the body family. */
+.ucCardFace .nodeDescription,.node.expanded.ucCardFace .nodeDescription,.ucTooltip .nodeDescription,
+#detail .detailSection p,#detail small{font-family:var(--uc-ui-font);font-weight:400;text-shadow:none;letter-spacing:normal;text-transform:none}
+#detail .detailSection p,#detail small{line-height:1.45}
+#profile .ucSpotlight :is(.ucSpotlightDescription,.ucSpotlightEmpty),
+#profile .ucSpotlightDescription,#profile .ucSpotlightEmpty{font-family:var(--uc-ui-font);text-shadow:none;text-transform:none;letter-spacing:normal}
+/* Catalogue rows intentionally keep their authentic fixed Minecraft frame.
+   The full requirement remains in the existing clickable detail/tooltip;
+   a compact one-line description visibly ellipsizes instead of spilling. */
+#milestoneList .listItem.ucCardFace .nodeDescription{
+ display:block;min-width:0;max-width:100%;font-size:15px;line-height:18px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+#milestoneList .listItem.ucCardFace .ucCardCopy{min-height:0;max-height:100%;gap:2px}
+@media(max-width:759px){
+ #milestoneList .listItem.ucCardFace .nodeDescription{font-size:14px;line-height:18px}
+}
+/* Only a narrow catalogue row may abbreviate its exceptionally long pixel
+   title. Its original typeface/size and the full aria-label/detail stay intact. */
+@media(max-width:759px){
+ #milestoneList .listItem.ucCardFace .nodeName{
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+ }
+}

@@ -144,7 +144,7 @@ with TemporaryDirectory() as mount:
             visitor={'id':'sprite-public-fixture','player_id':42,'name':'Sprite fixture','appearance':{},'progress':{'entries':entries,'presentation':{'slots':slots},'daily':{},'records':{}}}
             page.evaluate("m=>showMemberProfile(m)",visitor)
             page.locator('#profile[aria-hidden="false"]').wait_for()
-            page.get_by_role('button',name='Completionist',exact=True).click()
+            page.get_by_role('tab',name='Completionist',exact=True).click()
             for domain in roots:check_root(page.locator('#pContent .domainList img[data-uc-sprite-key="root-'+domain+'"]'),domain,visible=page.locator('#pContent .domainList').is_visible())
             page.screenshot(path=str(out/f'{device}-profile-domain-art.png'))
             page.get_by_role('button',name='Hall of Fame',exact=True).click()
@@ -177,7 +177,7 @@ with TemporaryDirectory() as mount:
               openProfile();
             }""",{'ids':guest_ids,'entries':entries,'slots':slots})
             page.locator('#profile[aria-hidden="false"]').wait_for()
-            page.get_by_role('button',name='Completionist',exact=True).click()
+            page.get_by_role('tab',name='Completionist',exact=True).click()
             page.get_by_role('button',name='Hall of Fame',exact=True).click()
             check_image(page.locator('#pContent .shelf button').first.locator('.ucAchievementSprite'),ids[0],32)
             page.locator('#pContent .shelf button').nth(1).click()

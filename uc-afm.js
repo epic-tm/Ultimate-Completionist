@@ -371,6 +371,12 @@ function toSafeNode(from,parent,context){
     const image=add('img');image.className='ucAFMImage';image.alt=from.getAttribute('alt')||'';image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
     const explicit=width(from.getAttribute('width'));const size=explicit||(context.mode==='afm'?'220px':'');
     if(size)image.style.width=size;
+    if(context.biography){
+      const h=from.getAttribute('data-uc-bio-height');
+      if(/^\d{1,4}$/.test(h||'')&&Number(h)>=16&&Number(h)<=4096){image.style.height=Number(h)+'px';image.style.objectFit='contain'}
+      const align=from.getAttribute('data-uc-bio-align');
+      if(['left','center','right'].includes(align)){image.classList.add('ucBioImageAligned');image.dataset.bioAlign=align}
+    }
     image.src=src;
     return;
   }
@@ -387,6 +393,15 @@ function toSafeNode(from,parent,context){
   const align=tag==='center'?'center':from.getAttribute('data-uc-afm-align')||(['p','div'].includes(tag)?from.getAttribute('align'):'');
   const el=add(tag==='center'||aligns.has(align)&&tag==='span'?'div':tag);
   if(aligns.has(align)){el.classList.add('ucAFMAlign');el.style.textAlign=align}
+  if(context.biography&&tag==='span'){
+    const color=from.getAttribute('data-uc-bio-color'),size=from.getAttribute('data-uc-bio-size');
+    const space=from.getAttribute('data-uc-bio-space');
+    if(color==='accent')el.classList.add('ucBioProfileAccent');
+    else if(/^#[0-9a-f]{6}$/i.test(color||''))el.style.color=color;
+    if(['small','normal','large','xlarge'].includes(size))el.dataset.bioSize=size;
+    if(from.getAttribute('data-uc-bio-underline')==='1')el.classList.add('ucBioUnderline');
+    if(['small','medium','large'].includes(space)){el.dataset.bioSpace=space;el.setAttribute('aria-hidden','true')}
+  }
   if(tag==='ol'){
     const n=from.getAttribute('start');if(/^\d{1,9}$/.test(n||''))el.start=Number(n);
   }
@@ -401,11 +416,11 @@ function render(parent,input,options={}){
   if(!value.source)return root;
   // Persisted RPC max is 2000 Unicode code points; keep malformed remote data
   // bounded as well, but never silently truncate editor source on encode.
-  if(Array.from(value.source).length>maxSourceLength(value.mode,options.limit)){root.textContent=value.source;return root}
+  if(Array.from(value.source).length>(options.biography===true?limitOf(options.limit):maxSourceLength(value.mode,options.limit))){root.textContent=value.source;return root}
   try{
     const template=parent.ownerDocument.createElement('template');
     template.innerHTML=parsers[value.mode].parse(normalizeLists(value.source));
-    const context={mode:value.mode,emojiText:typeof options.emojiText==='function'?options.emojiText:null,literal:false};
+    const context={mode:value.mode,biography:options.biography===true,emojiText:typeof options.emojiText==='function'?options.emojiText:null,literal:false};
     for(const node of [...template.content.childNodes])toSafeNode(node,root,context);
   }catch(e){root.replaceChildren(parent.ownerDocument.createTextNode(value.source));console.warn('UC bio formatting unavailable',e)}
   return root;

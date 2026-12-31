@@ -1,0 +1,15 @@
+{
+  "font": "Noto Sans variable upright",
+  "official_distribution": "https://github.com/google/fonts/tree/main/ofl/notosans",
+  "upstream": "https://github.com/notofonts/latin-greek-cyrillic",
+  "license": "SIL OFL 1.1",
+  "source_sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+  "runtime_woff_sha256": "3b7436cb228d5ca6cde407b3d1dede7b5dc7c415a32680493c60017e515eb08c",
+  "format_only": "TTF compressed into WOFF; same glyph coverage and variable axes verified",
+  "weights": [
+    400,
+    500,
+    600
+  ],
+  "glyph_coverage": 3094
+}

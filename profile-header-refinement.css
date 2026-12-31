@@ -1,0 +1,44 @@
+/* Owner-approved refinement only: tighter badge, authentic joined thought bubble,
+   slightly taller banner, and italic mechanical tab labels. Existing actions,
+   identity alignment, V5 rail, tracks, dimensions and transitions are unchanged. */
+#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .v4Display .profileSummary #identity:not(.v12NoBanner){
+ --height:calc(var(--profile-banner-height,140px)*1.18);
+}
+@media(max-width:759px){
+ #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .v4Display .profileSummary #identity:not(.v12NoBanner){
+  --height:max(112px,calc(var(--profile-banner-height,140px)*.649));
+ }
+}
+#profile #pScroll .v4Display .profileSummary #identity .v12NameEnd .ucCheck{
+ width:17px!important;height:17px!important;flex:0 0 17px!important;
+ margin-left:6px!important;margin-right:0!important;vertical-align:0.03em;
+ color:#fff!important;transform:none!important;
+}
+#profile #pScroll .v4Display .profileSummary #identity .v12NameEnd .ucCheck svg{
+ width:100%!important;height:100%!important;fill:currentColor;filter:none;
+}
+#profile #pScroll .v4Display .profileSummary #identity>.ucAvatarStatus{
+ --bubble-fill:#19191b;--bubble-edge:transparent;
+ background:var(--bubble-fill);border-color:var(--bubble-edge);border-width:1px;
+ border-radius:22px;box-shadow:none;
+ font-family:var(--uc-ui-font,"Noto Sans",sans-serif);font-weight:400;
+}
+#profile #pScroll .v4Display .profileSummary #identity>.ucAvatarStatus::before{
+ width:9px;height:9px;left:-9px;top:-18px;border:1px solid var(--bubble-edge);background:var(--bubble-fill);
+ box-sizing:border-box;
+}
+#profile #pScroll .v4Display .profileSummary #identity>.ucAvatarStatus::after{
+ width:19px;height:15px;left:8px;top:-10px;background:var(--bubble-fill);
+ border:1px solid var(--bubble-edge);border-bottom:0;border-radius:12px 12px 0 0;
+ box-sizing:border-box;z-index:0;
+}
+#profile #pScroll .v4Display .profileSummary #identity>.ucAvatarStatus .ucStatusPreview{position:relative;z-index:1}
+@media(max-width:759px){
+ #profile #pScroll .v4Display .profileSummary #identity>.ucAvatarStatus{border-radius:18px}
+ #profile #pScroll .v4Display .profileSummary #identity>.ucAvatarStatus::before{width:7px;height:7px;top:-13px;left:-6px}
+ #profile #pScroll .v4Display .profileSummary #identity>.ucAvatarStatus::after{width:15px;height:12px;top:-8px;left:6px}
+}
+#profile #pTabs.v5Tabs button .v5Label{
+ font-family:"UC V12 Barlow",sans-serif;font-weight:800;font-style:italic;
+}
+#profile #pTabs.v5Tabs button .v5Number{font-style:normal}

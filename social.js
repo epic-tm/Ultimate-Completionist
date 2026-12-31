@@ -61,7 +61,7 @@
  const richLabels={bold:'Bold',italic:'Italic',underline:'Underline (legacy only)',strike:'Strikethrough',spoiler:'Spoiler',heading:'Heading',link:'Insert link',image:'Insert image',youtube:'Insert YouTube',video:'Insert video',ordered:'Numbered list',bullet:'Bullet list',center:'Center',quote:'Quote',code:'Code',emoji:'Custom emojis'};
  // One composer and rendering contract for Bio, Activity and legacy profile tools.
  function richEditor(p,name,stored,limit,options={}){
-  const original=stored||'',decoded=window.ucAFM.decode(original),initialMode=decoded.mode;let mode=initialMode;
+  const original=stored||'',bioFormat=options.biography&&window.ucBiography,decoded=bioFormat?bioFormat.decode(original):window.ucAFM.decode(original),initialMode=decoded.mode;let mode=initialMode;
   const box=make(p,'div','','ucEditor ucRichEditor');let modeSelect,modeHint;
   if(options.modeChooser){const modeLabel=make(box,'label','Formatting ','profileBioMode');modeSelect=make(modeLabel,'select');modeSelect.setAttribute('aria-label','Bio formatting');for(const [v,t] of [['legacy','UC legacy'],['afm','AniList Markdown']])modeSelect.append(new Option(t,v));modeSelect.value=mode;modeHint=make(modeLabel,'small','','profileDeviceNotice')}
   const label=make(box,'label',name),bar=make(box,'div','','ucRichToolbar'),area=make(box,'textarea'),preview=make(box,'div','','ucRichPreview');bar.setAttribute('role','group');bar.setAttribute('aria-label','Formatting tools');
@@ -72,14 +72,14 @@
   const actions={bold:()=>insert('**','**'),italic:()=>insert('*','*'),underline:()=>insert('__','__'),strike:()=>insert('~~','~~'),spoiler:()=>mode==='afm'?insert('~!','!~'):insert('||','||'),heading:()=>insert('# '),link:()=>insert('[','](https://)'),image:()=>insert('img220(',')'),youtube:()=>insert('youtube(',')'),video:()=>insert('webm(',')'),ordered:()=>listInsert(true),bullet:()=>listInsert(false),center:()=>insert('~~~','~~~'),quote:()=>insert('> '),code:()=>insert('`','`'),emoji:()=>{if(emojiPanel){emojiPanel.open=!emojiPanel.open;buttons.get('emoji').setAttribute('aria-expanded',String(emojiPanel.open));if(emojiPanel.open)emojiPanel.querySelector('input')?.focus()}}};
   for(const key of Object.keys(richIcons)){const b=make(bar,'button','','ucRichTool');b.type='button';b.innerHTML=richIcons[key];b.setAttribute('aria-label',richLabels[key]);b.title=richLabels[key];b.onclick=actions[key];b.addEventListener('pointerdown',e=>{if(key!=='emoji'&&e.pointerType==='mouse')e.preventDefault()});buttons.set(key,b)}
   picker(box,area);emojiPanel=box.querySelector('.ucEmojiPicker');buttons.get('emoji').setAttribute('aria-expanded','false');
-  const refreshPreview=()=>{preview.replaceChildren();if(area.value)window.ucAFM.render(preview,area.value,{mode,emojiText,limit});preview.hidden=!area.value;const max=window.ucAFM.maxSourceLength(mode,limit);area.maxLength=max;label.textContent=name+' · '+Array.from(area.value).length+'/'+max;const underline=buttons.get('underline');underline.disabled=underline.hidden=mode==='afm';if(modeHint)modeHint.textContent=mode==='afm'?'__text__ is bold.':'Legacy underline is preserved; switch to AniList for its bold syntax.'};
+  const refreshPreview=()=>{preview.replaceChildren();if(area.value){if(bioFormat&&decoded.extended){try{bioFormat.render(preview,bioFormat.encode(area.value,mode,true),{emojiText})}catch{preview.textContent=area.value}}else window.ucAFM.render(preview,area.value,{mode,emojiText,limit})}preview.hidden=!area.value;const max=bioFormat&&decoded.extended?limit-bioFormat.encode('x',mode,true).length+1:window.ucAFM.maxSourceLength(mode,limit);area.maxLength=max;label.textContent=name+' · '+Array.from(area.value).length+'/'+max;const underline=buttons.get('underline');underline.disabled=underline.hidden=mode==='afm';if(modeHint)modeHint.textContent=mode==='afm'?'__text__ is bold.':'Legacy underline is preserved; switch to AniList for its bold syntax.'};
   area.oninput=refreshPreview;if(modeSelect)modeSelect.onchange=()=>{mode=modeSelect.value;refreshPreview()};
   area.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const key={b:'bold',i:'italic',u:'underline'}[e.key.toLowerCase()];if(key&&!buttons.get(key)?.disabled){e.preventDefault();buttons.get(key).click()}});refreshPreview();
   const changed=()=>area.value!==initial||mode!==initialMode;
-  return {input:area,preview,changed,value:()=>changed()?window.ucAFM.encode(area.value,mode,limit):original};
+  return {input:area,preview,changed,value:()=>changed()?(bioFormat&&decoded.extended?bioFormat.encode(area.value,mode,true):window.ucAFM.encode(area.value,mode,limit)):original};
  }
  function editor(p,name,value,limit){return richEditor(p,name,value,limit).input}
- function profileBioField(p,stored){return richEditor(p,'Public bio',stored,2000)}
+ function profileBioField(p,stored){return richEditor(p,'Public bio',stored,2000,{biography:true})}
  // Historical posts keep their established renderer, new marked posts share the bio parser.
  function postText(p,stored){if(typeof stored==='string'&&stored.startsWith(window.ucAFM.marker))window.ucAFM.render(p,stored,{emojiText,limit:4000});else formatted(p,stored||'')}
  function tip(node,text){
