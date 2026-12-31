@@ -27,6 +27,9 @@ jobs:
           node tests/sprite-pack.test.cjs
           node tests/profile-social-compatibility.cjs
           node tests/profile-completion-model.test.cjs
+          node tests/profile-completion-overview.test.cjs
+          node tests/profile-completionist-collection.test.cjs
+          node tests/profile-recorded-display.test.cjs
   browser:
     strategy:
       fail-fast: false
@@ -64,6 +67,9 @@ jobs:
           python tests/profile-biography-browser.py --screenshots /tmp/uc-biography
           python tests/profile-nav-header-refinement-browser.py --screenshots /tmp/uc-profile-nav
           python tests/profile-completion-browser.py --repo . --out /tmp/uc-profile-completion
+          python tests/profile-completion-overview-browser.py
+          python tests/profile-completionist-collection-browser.py --screenshots /tmp/uc-profile-collection
+          UC_SAFE_PROGRESS_OUT=/tmp/uc-profile-safe-progression python tests/profile-safe-main-progression-browser.py
       - name: Dashboard regression and accessibility
         run: |
           python tests/dashboard-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-dashboard
@@ -89,4 +95,7 @@ jobs:
             /tmp/uc-biography
             /tmp/uc-profile-nav
             /tmp/uc-profile-completion
+            /tmp/uc-profile-collection
+            /tmp/uc-profile-overview
+            /tmp/uc-profile-safe-progression
           if-no-files-found: warn

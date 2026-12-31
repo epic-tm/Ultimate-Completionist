@@ -112,7 +112,7 @@ with sync_playwright() as pw:
      p.locator('.ucCompletionAxis').nth(6).focus();p.keyboard.press('Enter');await_num(p,'0.00');assert count(p)=='0 / 24';p.keyboard.press('Enter');await_num(p,'1.52')
    m=mkmember(p,'zero');del m['progress']['entries'];show(p,m);assert num(p)=='—' and count(p)=='—'
    # navigate actual Stats section, then return to Main; no fake routing
-   show(p,mkmember(p,'early'));p.locator('.ucCompletionView').click();assert p.locator('#profile').evaluate('e=>e.classList.contains("profileCompletionist")');assert p.locator('.statNav').is_visible();p.get_by_role('tab',name='Main',exact=True).click();assert p.locator('.ucCompletionV5').count()==1
+   show(p,mkmember(p,'early'));p.locator('.ucCompletionView').click();assert p.locator('#profile').evaluate('e=>e.classList.contains("profileCompletionist")');assert p.locator('.ucOverview').is_visible() and p.locator('.ucOverviewBig').inner_text()=='1.52%' and p.get_by_role('tab',name='Overview',exact=True).get_attribute('aria-selected')=='true';p.get_by_role('tab',name='Main',exact=True).click();assert p.locator('.ucCompletionV5').count()==1
    assert not err and not outside,(w,err,outside);results.append({'width':w,'cases':cases,'errors':err,'external':outside});(OUT/'completion-results.json').write_text(json.dumps(results,indent=2));print(w,'geometry PASS',flush=True);c.close()
  motions=test_motion(browser);(OUT/'completion-motion.json').write_text(json.dumps(motions,indent=2));browser.close()
 s.shutdown()

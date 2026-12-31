@@ -4,7 +4,7 @@
  tabRoot.replaceChildren();const tabs=['Main','Completionist','Activity'].map(label=>{const b=document.createElement('button');b.type='button';b.textContent=label;tabRoot.append(b);return b});
  const [value,date]=form.querySelectorAll('input');
  const today=()=>visitor?.progress?.today||questStore.today();
- let tab=0,completionTab=0,metric,visitor=null,mainSignature=null;
+ let tab=0,completionTab=0,metric,visitor=null,mainSignature=null,collectionView=null,legacyManagement=null,legacySection=null,activityDate=null,spotlightView=null,spotlightSignature=null,heatmapView=null;
  const metrics=[['Chess rapid','Elo'],['VO2 max','ml/kg/min'],['5 km','seconds',true],['Pi recall','digits'],['3x3 cube','seconds',true],['Typing speed','WPM'],['Marathon','seconds',true],['Strict pull-ups','reps'],['Plank','seconds'],['3x3 average of 5','seconds',true]];
  function add(tag,txt='',cls='',parent=body){
    const el=document.createElement(tag);el.className=cls;el.textContent=txt;parent.append(el);return el;
@@ -21,12 +21,14 @@
    let run=0,best=0,last,perfect=0,hits=0,total=0;
    const now=today();
    for(const d of Object.keys(data.daily||data.plans||{}).sort()){
-     if(d>now)continue;
+     if(d>now||!/^20\d\d-\d\d-\d\d$/.test(d)||!Number.isFinite(Date.parse(d))||new Date(d+'T00:00:00Z').toISOString().slice(0,10)!==d)continue;
      const plan=data.plans?.[d],done=n=>data.history?.[d]?.includes(n.toLowerCase());
-     const items=plan?.[type];
-     const size=data.daily?data.daily[d][1]:items?.length;
+     const items=plan?.[type],pair=data.daily?.[d];
+     if(data.daily&&(!Array.isArray(pair)||pair.length!==2||!Number.isInteger(pair[0])||!Number.isInteger(pair[1])||pair[0]<0||pair[1]<pair[0]))continue;
+     if(!data.daily&&!Array.isArray(items))continue;
+     const size=data.daily?pair[1]:items.length;
      if(!size)continue;
-     const n=data.daily?data.daily[d][0]:items.filter(x=>type==='Schedule'&&x==='Dailies'?plan.Dailies.every(done):done(x)).length;
+     const n=data.daily?pair[0]:items.filter(x=>typeof x==='string'&&(type==='Schedule'&&x==='Dailies'?Array.isArray(plan.Dailies)&&plan.Dailies.every(done):done(x))).length;
      days.set(d,[n,size]);hits+=n;total+=size;
      if(d===now&&n<size)continue;
      run=n===size?(Date.parse(d)-last===86400000?run+1:1):0;
@@ -272,7 +274,35 @@
  }
  const summary=add('div','','profileSummary',scroll);
  scroll.insertBefore(summary,body);summary.append(identity);summary.after(tabRoot);const completionNav=add('div','','profileCompletionNav',scroll);tabRoot.after(completionNav);
- const completionButtons=['Overview','Hall of Fame','Statistics','History'].map((name,i)=>{const b=add('button',name,'',completionNav);b.type='button';b.onclick=()=>{completionTab=i;render();scroll.scrollTop=0};return b});
+ completionNav.setAttribute('role','tablist');completionNav.setAttribute('aria-label','Completionist sections');
+ const completionButtons=['Overview','Achievements'].map((name,i)=>{const b=add('button',name,'',completionNav);b.type='button';b.id='ucCompletionTab'+i;b.setAttribute('role','tab');b.setAttribute('aria-controls','ucCompletionPanel');b.onclick=()=>selectCompletionTab(i);b.onkeydown=e=>{let next;if(e.key==='ArrowRight'||e.key==='ArrowLeft')next=1-i;else if(e.key==='Home')next=0;else if(e.key==='End')next=1;else return;e.preventDefault();selectCompletionTab(next);completionButtons[next].focus()};return b});
+ function currentData(){return visitor?{daily:visitor.progress?.daily||{},records:visitor.progress?.records||{}}:questStore.snapshot()}
+ function setCompletionTabs(){completionButtons.forEach((b,i)=>{b.setAttribute('aria-selected',String(i===completionTab));b.tabIndex=i===completionTab?0:-1});}
+ function selectCompletionTab(index){if(tab!==1||!completionButtons[index]||index===completionTab)return;completionTab=index;setCompletionTabs();renderCompletionist(currentData(),visitor||UC.self?.profile)}
+ function destroyCollection(){collectionView?.destroy();collectionView=null}
+ function renderCompletionist(data,m){destroyCollection();body.replaceChildren();const content=add('div','','ucCompletionPanel');content.id='ucCompletionPanel';content.setAttribute('role','tabpanel');content.setAttribute('aria-labelledby',completionButtons[completionTab].id);const catalogue=ucCatalogue.achievements,progression=progressionView(data,m),options={catalogue,states:progression.states,progression,dailies:visitor?visitor.progress?.daily:activity(data,'Dailies').days,dailiesAvailable:visitor?!!visitor.progress?.daily:questStore.ready&&questStore.key==='uc-quests-v1:'+UC.uid,today:today(),accent:presentation(viewedPrefs()).accent,iconFor:(host,node)=>emblem(host,artwork[node.id]||node.symbol,node)};
+ if(completionTab===0){UCCompletionOverview.mount(content,options);legacyDisclosure(content,data,m)}else collectionView=UCCompletionCollection.mount(content,options)}
+ function legacyDisclosure(parent,data,m){
+   const disclose=add('details','','ucCompletionLegacy',parent);add('summary','Existing records & history','',disclose);
+   const controls=add('div','','ucLegacyControls',disclose),host=add('div','','ucLegacyDisplay',disclose);
+   const entries=visitor?.progress?.entries,hasProgress=visitor?!!entries&&typeof entries==='object'&&!Array.isArray(entries):questStore.ready&&questStore.key===(UC.uid?'uc-quests-v1:'+UC.uid:questStore.guestKey);
+   const hasRecords=visitor?metrics.some((_,i)=>results(data,i).length):hasProgress;
+   const hasDaily=visitor?activity(data,'Dailies').days.size>0:hasProgress;
+   const hasHistory=visitor?progressionView(data,m).events.some(e=>e.source==='recorded')||ucArchiveCategories.some(d=>(ucLegacyTrees[d.id]||[]).some(n=>{const p=viewedProgress(d.id,n,data);return p.complete&&p.date})):hasProgress;
+   const slots=Array.isArray(viewedPrefs().slots)&&viewedPrefs().slots.some(Boolean);
+   const choices=[];
+   if(hasProgress&&(!visitor||slots))choices.push(['Hall of Fame',()=>showcases(data,host)]);
+   if(hasRecords)choices.push(['Recorded statistics',()=>records(data,host,draw)]);
+   if(hasProgress&&(!visitor||Object.keys(entries).length))choices.push(['Domain breakdown',()=>overview(data,host,false)]);
+   if(hasHistory||hasRecords||hasDaily)choices.push(['Journey history',()=>historyView(data,host)]);
+   if(hasDaily)choices.push(['Dailies calendar',()=>{add('h3','Dailies / Past year','',host);heatmap(activity(data,'Dailies'),host)}]);
+   if(!visitor&&(window.ucAchievementAccess?.()??window.ucFounderAccess?.()))choices.push(['Browse achievements',()=>{panel.close();openChart()}]);
+   if(!choices.length){disclose.remove();return}
+   function draw(){host.replaceChildren();const selected=choices.find(([name])=>name===legacySection);if(selected)selected[1]();for(const b of controls.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.textContent===legacySection))}
+   for(const [name] of choices){const b=add('button',name,'',controls);b.type='button';b.onclick=()=>{legacySection=name;draw()}}
+   if(choices.some(([name])=>name===legacySection)){disclose.open=true;draw()}
+ }
+
  // Profile Header V12: a single header chassis; the existing body/tabs and editor are unchanged.
  const info=identity.querySelector('div');info.classList.add('v12IdentityInfo');info.replaceChildren();
  const rail=add('span','','v12Rail',identity);add('span','Ultimate Completionist','v12RailBrand',rail);
@@ -326,7 +356,6 @@
    // Keep the final visible grapheme with its real verified badge, even when a
    // long name wraps. This is display-only; the member name remains unchanged.
    const check=playerName.querySelector('.ucCheck'),label=playerName.querySelector('.ucNameText');
-   if(check){check.innerHTML='<svg aria-label="Verified" role="img" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 0.9 15 3.75 19.2 3.5 20.25 7.55 23.65 10 21.75 13.75 22.2 17.9 18.15 19.05 15.5 22.25 12 20.5 8.5 22.25 5.85 19.05 1.8 17.9 2.25 13.75 .35 10 3.75 7.55 4.8 3.5 9 3.75Z M6.55 11.6 8.15 10 10.85 12.7 16.65 6.9 18.25 8.5 10.85 15.9Z"/></svg>';}
    if(check&&label&&label.textContent){const chars=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(label.textContent)].map(x=>x.segment):Array.from(label.textContent);const last=chars.pop();label.textContent=chars.join('');const end=add('span','','v12NameEnd',label);add('span',last,'v12NameTail',end);end.append(check)}
    const id=UC.playerID(m);playerIdLabel.hidden=!id;playerIdLabel.textContent=id?'ID '+id:'';drawHeaderBarcode(id);drawHeaderSocials(settings.profileSocials);
    const raw=settings.profilePresentation||{};identity.dataset.nameStyle=['Default','Condensed','Editorial','Soft gradient'].includes(raw.nameStyle)?raw.nameStyle:'Default';
@@ -347,10 +376,11 @@
    const layout=add('div','','profileEditorLayout',panel),preview=add('div','','profileEditorPreview',layout),previewCover=add('div','','profilePreviewBanner',preview),previewIdentity=add('div','','profilePreviewIdentity',preview),previewMeta=add('div','','profilePreviewMeta',previewIdentity);
    const previewName=add('span','','profilePreviewName',previewMeta),previewRegion=add('small','','',previewMeta),previewTitle=add('span','','profilePreviewTitle',previewMeta);
    const config=add('div','','profileEditorConfig',layout),nav=add('div','','profileEditorTabs',config),pages=add('div','','profileEditorPages',config);
-   const keys=['Avatar','Banner','Status','Biography','Pinned','Colour'],sections={};let section='Avatar';
+   const keys=['Avatar','Banner','Status','Biography','Pinned','Colour',...(m?['Management']:[])],sections={};nav.classList.toggle('ucCompletionManagementTabs',!!m);let section='Avatar';
    for(const name of keys){const button=add('button',name,'',nav);button.type='button';button.setAttribute('aria-pressed',String(name===section));const page=add('div','','profileEditorPage',pages);page.hidden=name!==section;sections[name]={button,page};button.onclick=()=>openSection(name)}
-   function openSection(name){section=name;panel.classList.toggle('ucBiographyEditing',name==='Biography');for(const [k,{button,page}] of Object.entries(sections)){button.setAttribute('aria-pressed',String(k===name));page.hidden=k!==name}if(name==='Pinned')drawPins();preview.hidden=name==='Biography'||name==='Pinned'&&matchMedia('(max-width:600px)').matches;updatePreview()}
+   function openSection(name){section=name;panel.classList.toggle('ucBiographyEditing',name==='Biography');for(const [k,{button,page}] of Object.entries(sections)){button.setAttribute('aria-pressed',String(k===name));page.hidden=k!==name}if(name==='Pinned')drawPins();preview.hidden=name==='Management'||name==='Biography'||name==='Pinned'&&matchMedia('(max-width:600px)').matches;updatePreview()}
    const avatarPage=sections.Avatar.page,bannerPage=sections.Banner.page,statusPage=sections.Status.page,bioPage=sections.Biography.page,pinPage=sections.Pinned.page,colourPage=sections.Colour.page;
+   if(sections.Management){const mg=sections.Management.page;add('p','Manage existing records and trophies separately from the public profile.','',mg);for(const [name,type] of [['Personal records','records'],['Hall of Fame trophies','trophies']]){const b=add('button',name,'',mg);b.type='button';b.onclick=()=>{if(UC.uid===uid&&confirm('Leave the editor? Unsaved edits are discarded.')){panel.close();setTimeout(()=>{if(UC.uid===uid)openLegacyManagement(type)},0)}}}}
    const photo=add('div','','',avatarPage),decorationPage=add('div','','',avatarPage);decorationPage.hidden=true;
    const avatarActions=add('div','','profileEditorActions',photo);
    let previewPortrait,previewStatus,previewBannerSource,previewAvatarSource,previewFrame;
@@ -439,7 +469,7 @@
    qTitle.oninput=drawTitles;
    function drawPins(){pinPage.replaceChildren();if(!m){add('small','Sign in to pin a post.','',pinPage);return}add('small','Choose any existing post to pin or unpin. Changes apply only on Save; Cancel discards them. Create new content in Activity.','',pinPage);
      for(const post of UC.self?.profile?.posts||[]){const item=add('div','','profilePinRow',pinPage),desired=pinChanges.has(post.id)?pinChanges.get(post.id):!!post.pinned;UC.postText(item,post.body);add('small',desired!==!!post.pinned?(desired?'Will pin on Save':'Will unpin on Save'):(post.pinned?'Currently pinned':'Not pinned'),'',item);button(item,desired?'Unpin on Save':'Pin on Save',()=>{const next=!desired;if(next===!!post.pinned)pinChanges.delete(post.id);else pinChanges.set(post.id,next);drawPins()})}
-     button(pinPage,'Open Activity to create a post',()=>{if(confirm('Leave the editor? Unsaved edits are discarded.')){panel.close();tab=2;render();scroll.scrollTop=0}})
+     button(pinPage,'Open Activity to create a post',()=>{if(confirm('Leave the editor? Unsaved edits are discarded.')){panel.close();activityDate=null;tab=2;render();scroll.scrollTop=0}})
    }
    const choices=[['White','#FFFFFF'],['Gold','#F1C778'],['Rose','#F49AB4'],['Coral','#F18D88'],['Violet','#B5A2F5'],['Blue','#8AB7FB'],['Cyan','#75D4E5'],['Mint','#8CD7B1']];
    add('h3','Profile accent','',colourPage);const swatches=add('div','','profileAccentChoices',colourPage);
@@ -474,12 +504,12 @@
    updatePreview();
  };
 
- function showcases(data){
-   const earned=[...ucAllCategories.flatMap(d=>trees[d.id].filter(n=>n.kind!=='final'&&viewedProgress(d.id,n,data).complete).map(node=>({node,d,id:d.id+'/'+node.id}))),...ucArchiveCategories.flatMap(d=>ucLegacyTrees[d.id].filter(n=>viewedProgress(d.id,n,data).complete).map(node=>({node,d,id:d.id+'/'+node.id})))];
+ function showcases(data,parent=body){
+   const earned=[...ucAllCategories.flatMap(d=>trees[d.id].filter(n=>n.kind!=='final'&&viewedProgress(d.id,n,data).complete).map(node=>({node,d,id:d.id+'/'+node.id}))),...ucArchiveCategories.flatMap(d=>(ucLegacyTrees[d.id]||[]).filter(n=>viewedProgress(d.id,n,data).complete).map(node=>({node,d,id:d.id+'/'+node.id})))].filter((x,i,all)=>all.findIndex(y=>y.id===x.id)===i);
    const slots=Array.from({length:6},(_,i)=>earned.find(x=>x.id===viewedPrefs().slots?.[i]));
-   add('h3','Hall of Fame  /  '+earned.length+' earned');
-   if(!visitor)add('small','Choose up to six completed achievements to display.');
-   const shelf=add('div','','shelf');
+   add('h3','Hall of Fame  /  '+earned.length+' current or historical earned','',parent);
+   if(!visitor)add('small','Choose up to six completed achievements to display.','',parent);
+   const shelf=add('div','','shelf',parent);
    function tile(parent,item){
      const b=add('button','','',parent);
      const stand=add('span','','stand',b);
@@ -542,12 +572,12 @@
    add('div','','',track).style.width=pct+'%';
    return {domains,overall:{n:earned,total}};
  }
- function overview(data){
+ function overview(data,parent=body,includeDailies=true){
    const domains=categories.map(({id,name})=>({id,name,...viewedSummary(id,data)}));
    const a=activity(data,'Dailies');
    const point=(i,r)=>{const a=i*2*Math.PI/domains.length;return [180+Math.sin(a)*r,113-Math.cos(a)*r]};
    const points=r=>domains.map((x,i)=>point(i,78*(r??x.ratio)).join(',')).join(' ');
-   const radar=add('div','','radar');
+   const radar=add('div','','radar',parent);
    add('h3','Domain mastery','',radar);
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
    const allowed=!visitor&&!!(window.ucAchievementAccess?.()??window.ucFounderAccess?.());
@@ -568,7 +598,7 @@
      svg.append(g);
    });
    radar.append(svg);
-   const domainList=add('div','','domainList');
+   const domainList=add('div','','domainList',parent);
    add('h3','Achievements by domain','',domainList);
    for(const x of domains){
      const b=add('button','','domain',domainList);
@@ -578,9 +608,7 @@
      add('b','','',add('i','','',b)).style.width=x.ratio*100+'%';
      b.setAttribute('aria-disabled',String(!allowed));b.onclick=()=>go(x.id);if(!allowed)b.tabIndex=-1;
    }
-   const year=add('div','','year');
-   add('h3','Dailies / Past year','',year);
-   heatmap(a,year);
+   if(includeDailies){const year=add('div','','year',parent);add('h3','Dailies / Past year','',year);heatmap(a,year)}
  }
  function heatmap(a,parent=body){
  const heat=add('div','','',parent);heat.id='pHeat';heat.setAttribute('role','img');heat.setAttribute('aria-label','Daily completion over the past year');
@@ -596,24 +624,24 @@
  const extraMetrics=[['10 km','seconds',true],['Half marathon','seconds',true],['Push-ups','reps'],['Dead hang','seconds'],['Resting heart rate','bpm',true],['Chess blitz','Elo'],['Chess bullet','Elo'],['Chess puzzles','rating'],['3x3 average of 12','seconds',true],['Typing accuracy','%'],['Flags identified','count'],['Capitals recalled','count'],['Juggling catches','count'],['Longest cycle','km'],['Longest swim','m'],['Reaction time','ms',true],['Memory test','level'],['Number memory','digits'],['Aim trainer','seconds',true],['Flag quiz','score'],['Pages read','pages'],['Hours studied','hours'],['Chess puzzles solved','count'],['Cubes solved','count'],['Language lessons','count'],['Drawings completed','count'],['Training sessions','count']];
  metrics.push(...extraMetrics);
  let statGroup=0,selectedMetric=0;
- function records(data){
+ function records(data,parent=body,refresh=render){
    const groups=['General','Performance','Minigames','Lifetime'];
    const ids=[[ ],Array.from({length:25},(_,i)=>i),[25,26,27,28,29],[30,31,32,33,34,35,36]];
-   const nav=add('div','','statNav');
-   groups.forEach((g,i)=>{const b=add('button',g,'',nav);b.setAttribute('aria-pressed',i===statGroup);b.onclick=()=>{statGroup=i;selectedMetric=ids[i][0]??0;render()}});
+   const nav=add('div','','statNav',parent);
+   groups.forEach((g,i)=>{const b=add('button',g,'',nav);b.setAttribute('aria-pressed',i===statGroup);b.onclick=()=>{statGroup=i;selectedMetric=ids[i][0]??0;refresh()}});
    const a=activity(data,'Dailies');
    if(statGroup===0){
      const domains=categories.map(d=>viewedSummary(d.id,data));
-     grid([['Achievements unlocked',String(domains.reduce((n,d)=>n+d.finished,viewedSummary('convergence',data).finished))],['Daily quests completed',String([...a.days.values()].reduce((n,r)=>n+r[0],0))],['Perfect days',String(a.perfect)],['Longest streak',duration(a.best)],['Domains mastered',domains.filter(d=>d.ratio===1).length+'/'+domains.length]]);
+     grid([['Achievements unlocked',String(domains.reduce((n,d)=>n+d.finished,viewedSummary('convergence',data).finished))],['Daily quests completed',String([...a.days.values()].reduce((n,r)=>n+r[0],0))],['Perfect days',String(a.perfect)],['Longest streak',duration(a.best)],['Domains mastered',domains.filter(d=>d.ratio===1).length+'/'+domains.length]],parent);
      return;
    }
-   const layout=add('div','','statLayout'),side=add('div','','statSide',layout),detail=add('div','','statDetail',layout);
+   const layout=add('div','','statLayout',parent),side=add('div','','statSide',layout),detail=add('div','','statDetail',layout);
    const bestFor=i=>results(data,i).reduce((b,r)=>!b||better(i,r.value,b.value)?r:b,null);
    if(!ids[statGroup].includes(selectedMetric))selectedMetric=ids[statGroup][0];
    for(const i of ids[statGroup]){
      const b=add('button',metrics[i][0],'',side),best=bestFor(i);
      add('small',best?format(i,best.value):'—','',b);
-     b.setAttribute('aria-pressed',i===selectedMetric);b.onclick=()=>{selectedMetric=i;render()};
+     b.setAttribute('aria-pressed',i===selectedMetric);b.onclick=()=>{selectedMetric=i;refresh()};
    }
    const i=selectedMetric,[title,unit]=metrics[i],rows=results(data,i),best=bestFor(i),latest=rows.at(-1);
    add('h3',title,'',detail);
@@ -630,6 +658,13 @@
    if(!visitor&&statGroup===2)add('small','Manual records until minigames are connected.','',detail);
    if(!visitor&&statGroup===3)add('small','Record your cumulative total, not individual increments.','',detail);
    if(!visitor)add('button','Record result','',detail).onclick=()=>{metric=i;dialog.querySelector('h2').textContent=title+' ('+unit+')';value.value='';value.step='any';value.min='0.001';date.max=date.value=today();dialog.showModal()};
+ }
+ function openLegacyManagement(type){
+   if(visitor||!UC.uid||!UC.self?.profile)return;
+   openPanel(type==='records'?'Personal records':'Hall of Fame trophies');const host=add('div','','ucLegacyManagement',panel);if(type==='records'){
+     statGroup=0;selectedMetric=0;const uid=UC.uid;const draw=()=>{if(!panel.open||UC.uid!==uid)return;host.replaceChildren();records(questStore.snapshot(),host,draw)};legacyManagement=draw;draw();
+   }else showcases(questStore.snapshot(),host);
+   add('button','Done','',panel).onclick=()=>panel.close();panel.addEventListener('close',()=>{legacyManagement=null},{once:true});
  }
  function legacyRecords(data){
    for(const [group,ids] of [['Physical',[2,6,1,7,8]],['Chess and skills',[0,4,9,5,3]]]){
@@ -650,14 +685,14 @@
     }
    }
  }
- const results=(data,i)=>Object.values(data.records||{}).filter(r=>r.metric===i).sort((a,b)=>a.date.localeCompare(b.date));
+ const results=(data,i)=>Object.values(data.records||{}).filter(r=>r&&r.metric===i&&Number.isFinite(Number(r.value))&&dateKey(r.date)).sort((a,b)=>a.date.localeCompare(b.date));
  const better=(i,n,previous)=>metrics[i][2]?n<previous:n>previous;
  function format(i,v){
    if(i!==2&&i!==6)return v+' '+metrics[i][1];
    const seconds=Math.round(v);
    return [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].slice(seconds>=3600?0:1).map((n,j)=>j?String(n).padStart(2,'0'):n).join(':');
  }
- function historyView(data){
+ function historyView(data,parent=body){
    const events=[];
    for(const d of [...ucAllCategories,...ucArchiveCategories])for(const item of (d.name.endsWith(' (legacy)')?ucLegacyTrees[d.id]:trees[d.id])){
      const p=viewedProgress(d.id,item,data);
@@ -675,21 +710,62 @@
      n=done===total?(Date.parse(day)-last===86400000?n+1:1):0;last=Date.parse(day);
      if([7,14,30,60,90,180,365].includes(n)||n%365===0&&n>365)events.push([day,n+' day streak','Dailies','spark']);
    }
-   add('h3','Journey history');
-   if(!events.length)add('small','Earn an achievement, log a result or reach a 7-day streak to begin.');
+   add('h3','Journey history','',parent);
+   if(!events.length)add('small','Earn an achievement, log a result or reach a 7-day streak to begin.','',parent);
    for(const [day,title,label,symbol,item] of events.sort((a,b)=>b[0].localeCompare(a[0]))){
-     const row=add('div','','event');
+     const row=add('div','','event',parent);
      emblem(row,symbol,item);
      add('small',label+' / '+day,'',add('div',title,'',row));
    }
+ }
+
+ // Canonical progression events, read-only (no new activity backend).
+function dateKey(v){if(typeof v!=='string'||!/^20\d\d-\d\d-\d\d$/.test(v))return null;const t=Date.parse(v+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===v?v:null}
+function reviewDate(v){if(typeof v!=='string')return null;if(dateKey(v))return v;if(!dateKey(v.slice(0,10))||!/^20\d\d-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,9})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(v))return null;const t=Date.parse(v);return Number.isFinite(t)?dateKey(new Date(t).toISOString().slice(0,10)):null}
+function progression(candidates,claims,memberId,today){
+ const now=dateKey(today)||new Date().toISOString().slice(0,10),known=new Map(),best=new Map();
+ for(const x of Array.isArray(candidates)?candidates:[]){if(!x||typeof x.id!=='string'||!x.node||x.node.kind==='final'||x.retired||known.has(x.id))continue;known.set(x.id,x)}
+ for(const x of known.values()){const completed=dateKey(x.date);if(x.complete===true&&completed&&completed<=now)best.set(x.id,{id:x.id,domain:x.domain,domainId:x.domainId,item:x.item,name:x.name,description:x.description,node:x.node,date:completed,verified:false,source:'recorded'})}
+ for(const claim of Array.isArray(claims)?claims:[]){
+  const id=claim?.domain+'/'+claim?.item,x=known.get(id),reviewed=reviewDate(claim?.date);
+  // Public profile verified entries are generated by the existing Approved
+  // claims RPC. Do not treat self-reviewed or undated data as independent proof.
+  if(!x||typeof claim.by!=='string'||!claim.by||String(claim.by).toLowerCase()===String(memberId||'').toLowerCase()||!reviewed||reviewed>now)continue;
+  const previous=best.get(id);
+  if(previous){if(!previous.verifiedAt||reviewed<previous.verifiedAt){previous.verified=true;previous.verifiedAt=reviewed;if(previous.source==='verified')previous.date=reviewed}}
+  else best.set(id,{id:x.id,domain:x.domain,domainId:x.domainId,item:x.item,name:x.name,description:x.description,node:x.node,date:reviewed,verified:true,verifiedAt:reviewed,source:'verified'});
+ }
+ return [...best.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
+}
+ function progressionView(data,m=visitor||UC.self?.profile){
+   const entries=m?.progress?.entries;
+   const remoteAvailable=!!entries&&typeof entries==='object'&&!Array.isArray(entries);
+   const ownerReady=!visitor&&!!UC.uid&&m?.id===UC.uid&&questStore.ready&&questStore.key==='uc-quests-v1:'+UC.uid;
+   const verifiedAvailable=Array.isArray(m?.verified),available=!!m&&(ownerReady||remoteAvailable||verifiedAvailable);
+   const candidates=[];
+   const canonical=new Set(ucCatalogue.achievements.filter(a=>a.counts===true&&!a.retired&&a.kind!=='final').map(a=>a.domain+'/'+a.id));
+   for(const d of ucAllCategories)for(const node of trees[d.id]||[]){
+     const id=d.id+'/'+node.id;if(!canonical.has(id)||node.kind==='final')continue;
+     const p=ownerReady?viewedProgress(d.id,node,data):remoteAvailable?achievementProgress.progress(d.id,node,m?.progress?.records||{},entries):{};
+     candidates.push({id,domain:d.name,domainId:d.id,item:node.id,name:node.name,description:node.desc,node,complete:p.complete,date:p.date});
+   }
+   return {available,partial:available&&!ownerReady&&!remoteAvailable,states:candidates,events:m?progression(candidates,m.verified,m.id,today()):[]};
  }
  function refreshCompletion(host,snapshot,m){
    const entries=visitor?.progress?.entries;
    const available=visitor?!!entries&&typeof entries==='object'&&!Array.isArray(entries):!UC.uid||!!UC.self?.profile;
    const memberKey=visitor?('visitor:'+visitor.id):('self:'+(UC.uid||'guest'));
-   UCCompletionV5.mount(host,{memberKey,domains:available?snapshot.domains:[],overall:available?snapshot.overall:null,onViewStatistics:()=>{tab=1;completionTab=2;statGroup=0;selectedMetric=0;render();scroll.scrollTop=0}});
+   UCCompletionV5.mount(host,{memberKey,domains:available?snapshot.domains:[],overall:available?snapshot.overall:null,onViewStatistics:()=>{tab=1;completionTab=0;legacySection=null;statGroup=0;selectedMetric=0;render();scroll.scrollTop=0}});
  }
- function mainProfile(m,completionSnapshot){
+ function destroyMainProgression(){spotlightView?.destroy();spotlightView=null;spotlightSignature=null;heatmapView?.destroy();heatmapView=null}
+ function refreshMainProgression(data,m){
+   const recorded=UCRecordedDisplay.read(progressionView(data,m),ucCatalogue.achievements,today()),accent=presentation(viewedPrefs()).accent,entries=recorded.entries.slice(0,10);
+   const sig=JSON.stringify([UC.uid||null,m?.id||null,recorded.available,accent,entries.map(e=>[e.id,e.date,e.verified,e.verifiedAt,e.name,e.description])]);
+   const spotlightHost=body.querySelector('.profileCorrectionSpotlight'),heatmapHost=body.querySelector('.ucHeatmapHost');
+   if(spotlightHost&&(!spotlightView||sig!==spotlightSignature)){spotlightView?.destroy();spotlightView=ucSpotlight.mount(spotlightHost,{entries,mode:'recent',trust:'recorded',available:recorded.available,accent,iconFor:item=>ucAchievementSprites.achievement(item.node,()=>pixelIcon(artwork[item.node.id]||item.node.symbol,item.node.color||'#ffda78'))});spotlightSignature=sig}
+   if(heatmapHost)heatmapView=UCActivityHeatmap.mount(heatmapHost,{available:recorded.available,partial:false,events:recorded.entries,memberKey:JSON.stringify([UC.uid||null,m?.id||null]),today:today(),accent,onSelect:day=>{activityDate=day;tab=2;render();scroll.scrollTop=0}});
+ }
+ function mainProfile(m,completionSnapshot,data){
    const layout=add('div','','profileMainCanvas profileCorrectionCanvas');
    const columns=add('div','','profileCorrectionColumns',layout);
    const bio=add('aside','','profileBio profileCorrectionBio',columns);
@@ -697,10 +773,11 @@
    if(m?.bio)ucBiography.render(bio,m.bio,{emojiText:UC.profileEmojiText});
    else add('small',visitor?'No bio yet.':m?'Add a bio in Edit profile.':'Sign in to customize your profile.','profileBioEmpty',bio);
    const right=add('div','','profileCorrectionRight',columns);
+   add('div','','profileCorrectionSpotlight',right);
    const host=add('div','','profileCorrectionCompletion ucCompletionHost',right);
    refreshCompletion(host,completionSnapshot,m);
-   // Preserve the actual pinned post from the published Main; no speculative
-   // recent-activity feed or undeployed Spotlight/Favourites controls.
+   add('div','','profileCorrectionHeatmap ucHeatmapHost',layout);refreshMainProgression(data,m);
+   // Preserve the actual pinned post from the published Main.
    const pinned=(Array.isArray(m?.posts)?m.posts:[]).filter(p=>p.pinned).slice(0,1);
    if(pinned.length){
      const pin=add('div','','profileMainPin profileMainPosts',layout);add('h3','Pinned','',pin);
@@ -711,15 +788,19 @@
      }
    }
  }
- window.showMemberProfile=m=>{visitor=m.id===UC.uid?null:m;tab=0;completionTab=0;statGroup=0;openProfile();render();scroll.scrollTop=0};
+ function activityOptions(m,data){
+   const progression=progressionView(data,m);
+   return {member:m,uid:UC.uid,progression:progression.events,progressionAvailable:progression.available,progressionPartial:progression.partial,selectedDay:activityDate,onClearDay:()=>{activityDate=null;render();scroll.scrollTop=0},renderPost:UC.postText,emojiText:UC.profileEmojiText,emojiPicker:UC.profileEmojiPicker,accent:presentation(viewedPrefs()).accent,iconFor:(host,e)=>{if(e.node)emblem(host,artwork[e.node.id]||e.node.symbol,e.node)},legacyTransport:UC.activityLegacyTransport,canModerate:['Founder','Admin'].includes(UC.self?.role),onModeratedMember:next=>{if(visitor?.id===next?.id){visitor=next;render()}}};
+ }
+ window.showMemberProfile=m=>{visitor=m.id===UC.uid?null:m;tab=0;completionTab=0;legacySection=null;activityDate=null;statGroup=0;openProfile();render();scroll.scrollTop=0};
  function render(){
-   root.classList.toggle('public-view',!!visitor);
+   root.classList.toggle('public-view',!!visitor);if(tab===2&&activityDate)body.dataset.selectedActivityDay=activityDate;else delete body.dataset.selectedActivityDay;
    root.classList.toggle('profileMain',tab===0);root.classList.toggle('profileCompletionist',tab===1);root.classList.toggle('profileActivity',tab===2);
    edit.textContent=visitor?'Copy Profile Link':'Edit Profile';badge.disabled=false;badge.tabIndex=visitor?-1:0;badge.setAttribute('aria-disabled',String(!!visitor));tabs.forEach(b=>b.hidden=false);
    const data=visitor?{daily:visitor.progress?.daily||{},records:visitor.progress?.records||{}}:questStore.snapshot();
    if(!visitor)achievementProgress.reconcile(data.records);
-   tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));completionNav.hidden=tab!==1;completionButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===completionTab));
-   scroll.classList.toggle('overview',tab===1&&completionTab===0);
+   tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));completionNav.hidden=tab!==1;setCompletionTabs();
+   scroll.classList.remove('overview');
    const completionSnapshot=renderSummary(data);
    const m=visitor||UC.self?.profile;
    // Routine task refreshes retain the biography's independent scroll and
@@ -728,32 +809,32 @@
    const pinned=(Array.isArray(m?.posts)?m.posts:[]).filter(p=>p.pinned).slice(0,1);
    const v=viewedPrefs(),sig=JSON.stringify([UC.uid||null,!!visitor,m?.id||null,m?.bio||'',m?.name||'',m?.founder||false,v.avatar||'',pinned]);
    const completionHost=body.querySelector('.ucCompletionHost');
-   if(tab===0&&sig===mainSignature&&body.querySelector('.profileCorrectionBio')&&completionHost){refreshCompletion(completionHost,completionSnapshot,m);return}
+   if(tab===0&&sig===mainSignature&&body.querySelector('.profileCorrectionBio')&&completionHost){refreshCompletion(completionHost,completionSnapshot,m);refreshMainProgression(data,m);return}
    mainSignature=tab===0?sig:null;
-   body.replaceChildren();
-   if(tab===0)mainProfile(m,completionSnapshot);
-   else if(tab===1)[overview,showcases,records,historyView][completionTab](data);
-   else if(visitor)UC.publicPosts(body,{...visitor,posts:visitor.posts||[]});else UC.mine(body);
-   if(visitor&&tab===1&&completionTab===0&&visitor.verified?.length){add('h3','Verified achievements');for(const v of visitor.verified)add('div','✓ '+(ucFindAchievement(v.domain,v.item)?.name||v.item),'pLine')}
+   if(tab===2&&body.querySelector('.ucActivityRoot')){UCProfileActivity.mount(body,activityOptions(m,data));return}
+   UCProfileActivity.destroy(body);destroyCollection();destroyMainProgression();body.replaceChildren();
+   if(tab===0)mainProfile(m,completionSnapshot,data);
+   else if(tab===1)renderCompletionist(data,m);
+   else UCProfileActivity.mount(body,activityOptions(m,data));
  }
 
  form.onsubmit=e=>{
    e.preventDefault();
    if(visitor||value.valueAsNumber<=0)return;
    questStore.addRecord({metric,value:value.valueAsNumber,date:date.value});
-   dialog.close();render();
+   dialog.close();render();legacyManagement?.();
  };
  form.querySelector('[type=button]').onclick=()=>dialog.close();
- tabs.forEach((b,i)=>b.onclick=()=>{tab=i;render();scroll.scrollTop=0});
- function leaveProfile(){mainSignature=null;visitor=null;history.replaceState({},'',document.baseURI+'#profile');returnToMenu()}
+ tabs.forEach((b,i)=>b.onclick=()=>{tab=i;activityDate=null;render();scroll.scrollTop=0});
+ function leaveProfile(){UCProfileActivity.destroy(body);destroyCollection();destroyMainProgression();activityDate=null;legacySection=null;mainSignature=null;visitor=null;history.replaceState({},'',document.baseURI+'#profile');returnToMenu()}
  root.querySelector('#pBack').onclick=leaveProfile;
  root.onclick=e=>{if(e.target.closest('button'))playClick()};
  root.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open&&!panel.open)leaveProfile()};
- window.addEventListener('popstate',()=>{dialog.close();panel.close();if(!location.hash.includes('profile')){mainSignature=null;visitor=null}});
+ window.addEventListener('popstate',()=>{dialog.close();panel.close();if(!location.hash.includes('profile')){UCProfileActivity.destroy(body);destroyCollection();destroyMainProgression();activityDate=null;legacySection=null;mainSignature=null;visitor=null}});
  window.memberPortrait=avatar;
  window.applyMember=s=>{
    const next='uc-profile-v1:'+(UC.uid||'guest-v2');
-   if(next!==key){if(visitor?.id===UC.uid)visitor=null;panel.close();dialog.close();tab=0;completionTab=0;published=''}
+   if(next!==key){if(visitor?.id===UC.uid)visitor=null;panel.close();dialog.close();tab=0;completionTab=0;activityDate=null;legacySection=null;published=''}
    key=next;
    try{prefs=JSON.parse(localStorage.getItem(key)||(s?.role==='Founder'&&localStorage.getItem('uc-profile-v1'))||'{}')}catch{prefs={}}
    prefs={...s?.profile.progress?.presentation,...prefs,...s?.profile.appearance};

@@ -107,17 +107,18 @@
 #profile .ucCompletionSystem{
  color:#999;font:700 9px/1.1 var(--completion-ui);text-transform:uppercase;letter-spacing:.13em;white-space:nowrap;
 }
-/* Only the live Completion module ships in the right column; no reserved rows. */
+/* Compact, aligned combined right column. Existing Spotlight remains above;
+   both rows receive only the space needed for meaningful content. */
 @media(min-width:1000px){
- #profile .profileCorrectionColumns:has(.ucCompletionV5){height:clamp(225px,16.3vw,238px)}
- #profile .profileCorrectionRight:has(.ucCompletionV5){grid-template-rows:minmax(0,1fr)}
+ #profile .profileCorrectionColumns:has(.ucCompletionV5){height:calc(10px + clamp(185px,13vw,205px) + clamp(225px,16.3vw,238px))}
+ #profile .profileCorrectionRight:has(.ucCompletionV5){grid-template-rows:clamp(185px,13vw,205px) minmax(0,1fr)}
 }
 @media(min-width:760px) and (max-width:999px){
- #profile .profileCorrectionColumns:has(.ucCompletionV5){height:355px}
- #profile .profileCorrectionRight:has(.ucCompletionV5){grid-template-rows:minmax(0,1fr)}
+ #profile .profileCorrectionColumns:has(.ucCompletionV5){height:calc(10px + 195px + 355px)}
+ #profile .profileCorrectionRight:has(.ucCompletionV5){grid-template-rows:195px minmax(0,1fr)}
 }
 @media(max-width:759px){
- #profile .profileCorrectionRight:has(.ucCompletionV5){grid-template-rows:minmax(355px,auto)}
+ #profile .profileCorrectionRight:has(.ucCompletionV5){grid-template-rows:minmax(195px,auto) minmax(355px,auto)}
 }
 @container ucCompletion (max-width:470px){
  #profile .ucCompletionDisplay{grid-template-columns:minmax(0,1fr);grid-template-rows:144px minmax(0,1fr);padding:4px 6px}

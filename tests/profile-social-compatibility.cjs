@@ -55,7 +55,7 @@ test('partial save success and equip failure refreshes server-visible result for
  assert.deepEqual(f.calls.map(x=>x.op),['save','equip','self','directory']);
  assert.equal(f.UC.self.profile.bio,'new');assert.equal(f.UC.self.profile.title.id,'award-a');
 });
-test('badge source is server reason only; exact approved white rosette and black check',async()=>{
+test('badge source is server reason only; exact supplied white RGBA verification artwork',async()=>{
  const f=fixture();
  const el=()=>({children:[],style:{},classList:{add(){}},replaceChildren(){this.children=[]},append(...nodes){this.children.push(...nodes)}});
  const n=el();
@@ -65,9 +65,12 @@ test('badge source is server reason only; exact approved white rosette and black
  assert.equal(n.children.length,2);
  const badge=n.children[1];
  assert.equal(badge.style.background,'transparent');
- assert.match(badge.innerHTML,/M24 2 30 8 38 7 40 15 46 18 42 25 46 32 38 35 37 43 29 41 24 47 18 41 10 43 9 35 2 32 6 25 2 18 9 14 10 7 18 8Z/);
- assert.match(badge.innerHTML,/fill="#fff"/);
- assert.match(badge.innerHTML,/m13 24 7 7 15-15.*stroke="#181818"/);
+ assert.equal(badge.children.length,1);
+ assert.equal(badge.children[0].src,'assets/profile-identity/verified.png?v=e278bb9b');
+ assert.equal(badge.children[0].alt,'Verified');
+ const png=fs.readFileSync(require.resolve('../assets/profile-identity/verified.png'));
+ assert.equal(require('node:crypto').createHash('sha256').update(png).digest('hex'),'e278bb9b619a852f9f5873e946d4281a4810ff5e66b06beec627a4819482dd6f');
+ assert.equal(png[25],6,'Supplied transparent RGBA PNG preserved');
 });
 
 test('editor exports existing formatter controls; pin only own current authenticated post',async()=>{

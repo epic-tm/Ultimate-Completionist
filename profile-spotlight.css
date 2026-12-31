@@ -1,0 +1,99 @@
+/* V6 mechanical display — fixed casing, moving complete exhibit. */
+#profile .ucSpotlight{--spotlight-accent:var(--profile-accent,#c2c2c2);--spotlight-frame:clamp(36px,3.7vw,52px);--spotlight-phase:0s;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:3px;min-width:0;min-height:0;overflow:hidden;padding:5px 7px;box-sizing:border-box;color:#c2c2c2;background:radial-gradient(circle,#ffffff11 0 .36px,transparent .6px) 0 0/3px 3px,#222;border:1px solid #686868;border-radius:7px;box-shadow:inset 0 0 0 2px #0f0f0f,inset 0 0 0 3px #353535;isolation:isolate;text-shadow:none;text-align:left;font:400 12px/1.2 "UC V12 Plex",Arial,sans-serif}
+#profile .ucSpotlightHeading{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 3px;min-width:0}
+#profile .ucSpotlightHeading h3{margin:0;padding:0;font:italic 800 clamp(16px,1.65vw,24px)/1.03 "UC V12 Barlow",Arial,sans-serif;text-transform:uppercase;white-space:nowrap;letter-spacing:.025em;color:#c2c2c2;text-shadow:none;-webkit-text-stroke:0}
+#profile .ucSpotlightCounter{font:700 12px/1 "UC V12 Plex",Arial,sans-serif;white-space:nowrap;letter-spacing:.03em;color:#b8b8b8;font-variant-numeric:tabular-nums}
+#profile .ucSpotlightViewport{position:relative;min-width:0;min-height:0;overflow:hidden;border:1px solid #606060;border-radius:4px;box-sizing:border-box;background:#151515;box-shadow:inset 0 1px 5px #090909;touch-action:pan-y;cursor:grab}
+#profile .ucSpotlightViewport:focus-visible,#profile .ucSpotlightReading:focus-visible{outline:2px solid #c2c2c2;outline-offset:-2px}
+#profile .ucSpotlightViewport:active{cursor:grabbing}
+#profile .ucSpotlightTrack{display:flex;align-items:stretch;width:100%;height:100%;min-height:0;transition-property:transform;transition-timing-function:cubic-bezier(.25,.7,.25,1);touch-action:pan-y}
+#profile .ucSpotlightTrack.ucSpotlightMoving{will-change:transform}
+#profile .ucSpotlightSlide{display:grid;grid-template-columns:minmax(76px,29%) minmax(0,1fr);flex:0 0 100%;height:100%;min-width:0;min-height:0;box-sizing:border-box;padding:2px 6px 2px 1px;gap:7px;background:repeating-linear-gradient(0deg,#00000000 0px,#00000000 2px,#ffffff05 2px,#ffffff05 3px),radial-gradient(circle,#ffffff09 .32px,transparent .55px) 0 0/3px 3px,linear-gradient(137deg,#292929 0 18%,#161616 18% 68%,#1d1d1d 68% 87%,#171717 87%);user-select:none;overflow:hidden}
+#profile .ucSpotlightExhibit{position:relative;height:100%;min-height:0;min-width:0;isolation:isolate;overflow:visible;border-right:1px solid #080808;box-shadow:1px 0 #343434}
+#profile .ucSpotlightPedestal{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:min(86%,110px);height:23px;border:1px solid #777;border-radius:50% / 42%;background:linear-gradient(180deg,#454545 0 35%,#242424 50%,#080808 90%);box-shadow:0 2px 2px #080808,0 -1px 0 #ffffff22;box-sizing:border-box}
+#profile .ucSpotlightPedestalTop{position:absolute;inset:-1px 1px 7px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#111 0 48%,#4e4e4e 58%,#242424 73%,#555 100%);box-shadow:inset 0 1px 1px #9998}
+#profile .ucSpotlightRing{position:absolute;top:0;left:10%;width:80%;height:13px;border-radius:50%;border:1.5px solid var(--spotlight-accent);background:transparent;box-shadow:0 0 4px var(--spotlight-accent),inset 0 0 3px var(--spotlight-accent);opacity:.88;box-sizing:border-box}
+#profile .ucSpotlightShadow{position:absolute;left:50%;top:4px;width:47%;height:7px;border-radius:50%;background:#000;transform:translateX(-50%);filter:blur(1px);animation:ucSpotlightShadow 4s infinite linear;animation-delay:var(--spotlight-phase)}
+#profile .ucSpotlightCollectible{position:absolute;left:50%;bottom:calc(25px + 8px);width:var(--spotlight-frame);height:var(--spotlight-frame);transform:translate3d(-50%,0,0);animation:ucSpotlightLevitate 4s infinite linear;animation-delay:var(--spotlight-phase);isolation:isolate}
+#profile .ucSpotlightCollectible::after{content:'';position:absolute;bottom:2px;left:12%;width:76%;height:10%;background:var(--spotlight-accent);opacity:.15;filter:blur(2px);animation:ucSpotlightReflection 4s infinite linear;animation-delay:var(--spotlight-phase);pointer-events:none;z-index:2}
+/* Keep the authentic raster front above a separate dark depth layer.
+   A negative-z child in the former isolated face still painted ABOVE its
+   parent's background, obscuring the front and leaving bevel specks. */
+#profile .ucSpotlightCollectible{--spotlight-face:url('ui-frames/standard.png');image-rendering:pixelated}
+#profile .ucSpotlightCollectible.ucSpotlightChallenge{--spotlight-face:url('ui-frames/challenge.png')}
+#profile .ucSpotlightCollectible::before{content:'';position:absolute;inset:0;background:var(--spotlight-face) center/100% 100% no-repeat;transform:translate(2px,2px);z-index:0;filter:brightness(.58);image-rendering:pixelated;pointer-events:none}
+#profile .ucSpotlightFrame{display:grid;place-items:center;position:relative;z-index:1;width:100%;height:100%;background:var(--spotlight-face) center/100% 100% no-repeat;image-rendering:pixelated;filter:none}
+#profile .ucSpotlightFrame::before{content:none}
+#profile .ucSpotlightFrame :is(svg,img,.ucItemSprite){display:block;width:61.5385%!important;height:61.5385%!important;max-width:none!important;max-height:none!important;margin:0!important;grid-area:1/1;align-self:center;justify-self:center;image-rendering:pixelated;filter:none!important;box-shadow:none!important;border:0!important;background:none!important}
+#profile .ucSpotlightCopy{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;min-width:0;align-items:stretch;padding:1px 0;gap:2px}
+#profile .ucSpotlightReading{min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#606060 #171717;overscroll-behavior:contain;touch-action:pan-y;user-select:text;display:flex;flex-direction:column;align-items:flex-start;justify-content:safe center;gap:5px;overflow-wrap:anywhere;padding-right:2px}
+#profile .ucSpotlightMode{flex:none;padding:1px 10px 1px 5px;background:#343434;border-top:1px solid #7773;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%);color:#c2c2c2;font:700 11px/1.1 "UC V12 Plex",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+#profile .ucSpotlightName{flex:none;margin:0;padding:0;color:#c2c2c2;font:italic 800 clamp(18px,1.7vw,25px)/1.04 "UC V12 Barlow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.018em;overflow-wrap:anywhere;text-shadow:none;-webkit-text-stroke:0}
+#profile .ucSpotlightDescription{flex:none;margin:0;padding:0;color:#b5b5b5;font:400 clamp(13px,1.05vw,15px)/1.25 "UC V12 Plex",Arial,sans-serif;overflow-wrap:anywhere;text-shadow:none}
+#profile .ucSpotlightMeta{display:flex;align-items:center;justify-content:space-between;gap:4px;padding-top:2px;border-top:1px solid #525252;border-bottom:1px solid #ffffff05;text-transform:uppercase;font:700 11px/1.1 "UC V12 Plex",Arial,sans-serif;letter-spacing:.09em;color:#c2c2c2;min-width:0;overflow-wrap:anywhere}
+#profile .ucSpotlightMeta time{font-weight:400;font-variant-numeric:tabular-nums;color:#b6b6b6;white-space:nowrap;letter-spacing:0}
+#profile .ucSpotlightFooter{min-width:0;display:grid;grid-template-columns:28px minmax(0,1fr) 28px 28px;align-items:center;gap:2px;justify-content:center;position:relative;background:repeating-linear-gradient(126deg,transparent 0 5px,#9a9a9a25 5px 8px,transparent 8px 12px) center/100% 4px no-repeat}
+#profile .ucSpotlight button{appearance:none;display:grid;place-items:center;min-width:0;width:100%;height:28px;min-height:28px;padding:0;margin:0;border:0;border-radius:2px;background:#222;color:#c2c2c2;box-shadow:none;text-shadow:none;line-height:1;font-family:"UC V12 Plex",Arial,sans-serif;cursor:pointer}
+#profile .ucSpotlight button::before,#profile .ucSpotlight button::after{content:none}
+#profile .ucSpotlightStep,#profile .ucSpotlightPause{font-size:17px;font-weight:700}
+#profile .ucSpotlight button:hover:not(:disabled){background:#404040;color:#fff}
+#profile .ucSpotlight button:focus-visible{outline:2px solid #c2c2c2;outline-offset:-2px}
+#profile .ucSpotlight button:disabled{opacity:.42;cursor:default}
+#profile .ucSpotlightPagination{display:flex;justify-content:center;gap:1px;min-width:0;background:linear-gradient(#222,#222) center/min(100%,260px) 100% no-repeat;padding:0 3px}
+#profile .ucSpotlight .ucSpotlightMarker{flex:1 1 0;max-width:23px;background:transparent;position:relative}
+#profile .ucSpotlight .ucSpotlightMarkerBar{display:block;width:72%;max-width:18px;height:4px;background:#575757;border:0;border-radius:0;box-shadow:none}
+#profile .ucSpotlight .ucSpotlightMarker[aria-current=true] .ucSpotlightMarkerBar{background:#c2c2c2}
+#profile .ucSpotlight .ucSpotlightMarker:hover .ucSpotlightMarkerBar{background:#a0a0a0}
+#profile .ucSpotlightEmpty{height:100%;width:100%;display:flex;align-items:center;justify-content:center;gap:7px;color:#a8a8a8;font:400 12px/1 "UC V12 Plex",Arial,sans-serif;text-align:center;padding:8px;box-sizing:border-box}
+#profile .ucSpotlightEmptyMark{font-size:22px;color:#777}
+#profile .ucSpotlight:has(.ucSpotlightEmpty){grid-template-rows:auto minmax(0,1fr)}
+#profile .ucSpotlightSrOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+/* Samples of a sinusoid (rest, +3 px, rest, -3 px, rest). Each phase
+   is shared by all real and clone slides; nothing restarts on advancement. */
+@keyframes ucSpotlightLevitate{
+  0%{transform:translate3d(-50%,0,0);animation-timing-function:cubic-bezier(.39,.575,.565,1)}
+  25%{transform:translate3d(-50%,-3px,0);animation-timing-function:cubic-bezier(.37,0,.63,1)}
+  75%{transform:translate3d(-50%,3px,0);animation-timing-function:cubic-bezier(.435,0,.61,.425)}
+  100%{transform:translate3d(-50%,0,0)}
+}
+@keyframes ucSpotlightShadow{
+  0%{transform:translateX(-50%) scale(.91);opacity:.48;filter:blur(1.1px);animation-timing-function:cubic-bezier(.39,.575,.565,1)}
+  25%{transform:translateX(-50%) scale(.84);opacity:.38;filter:blur(1.6px);animation-timing-function:cubic-bezier(.37,0,.63,1)}
+  75%{transform:translateX(-50%) scale(1);opacity:.58;filter:blur(.7px);animation-timing-function:cubic-bezier(.435,0,.61,.425)}
+  100%{transform:translateX(-50%) scale(.91);opacity:.48;filter:blur(1.1px)}
+}
+@keyframes ucSpotlightReflection{
+  0%{opacity:.14;animation-timing-function:cubic-bezier(.39,.575,.565,1)}
+  25%{opacity:.08;animation-timing-function:cubic-bezier(.37,0,.63,1)}
+  75%{opacity:.2;animation-timing-function:cubic-bezier(.435,0,.61,.425)}
+  100%{opacity:.14}
+}
+#profile .ucSpotlightSuspended .ucSpotlightCollectible,#profile .ucSpotlightSuspended .ucSpotlightShadow,#profile .ucSpotlightSuspended .ucSpotlightCollectible::after{animation-play-state:paused}
+@media (max-width:759px){#profile .ucSpotlight{--spotlight-frame:52px;min-height:210px;padding:5px 6px;gap:5px}#profile .ucSpotlightHeading h3{font-size:20px}#profile .ucSpotlightSlide{grid-template-columns:minmax(78px,32%) minmax(0,1fr)}#profile .ucSpotlightName{font-size:18px}#profile .ucSpotlightDescription{font-size:13px}#profile .ucSpotlight button{height:32px;min-height:32px}#profile .ucSpotlightFooter{grid-template-columns:32px minmax(0,1fr) 32px 32px}#profile .ucSpotlightMeta{font-size:10px;letter-spacing:.04em}}
+@media (prefers-reduced-motion:reduce){#profile .ucSpotlightCollectible,#profile .ucSpotlightShadow,#profile .ucSpotlightCollectible::after{animation:none!important}#profile .ucSpotlightTrack{transition-duration:0ms!important}}
+#profile .ucSpotlightSingle .ucSpotlightFooter{grid-template-columns:minmax(0,1fr) 32px}
+#profile .ucSpotlightSingle button[hidden]{display:none}
+#profile .ucSpotlightTrust{color:#b6b6b6;font-size:8px;letter-spacing:0;font-weight:400;text-transform:none;white-space:nowrap;margin-left:auto}
+/* Fit vertically without expanding or clipping the approved composition. The
+   52px frame is a 2× native 26px asset; tighten only on very short panels. */
+#profile .ucSpotlightViewport{container-type:size}
+#profile .ucSpotlightCollectible{width:78px;height:78px}
+@container(max-height:117px){#profile .ucSpotlightCollectible{width:52px;height:52px}}
+@container(max-height:92px){#profile .ucSpotlightCollectible{width:26px;height:26px}}
+@container(max-height:78px){#profile .ucSpotlightCollectible{width:26px;height:26px}}
+
+/* Allocate sufficient display height while preserving the approved combined
+   bio/right height and 39:61 columns. Completion remains the next slot. */
+@media(min-width:760px){#profile .profileCorrectionColumns:has(.ucSpotlight){height:clamp(305px,25vw,365px)}#profile .profileCorrectionRight:has(.ucSpotlight){grid-template-rows:minmax(185px,1.8fr) minmax(100px,1fr)}}
+#profile .ucSpotlight button[aria-pressed=false],#profile .ucSpotlight button[aria-pressed=true]{background:#222;box-shadow:none;color:#c2c2c2}
+#profile .ucSpotlight .ucSpotlightMarker{outline:none!important;box-shadow:none!important;border:0!important;clip-path:none;background:transparent}
+#profile .ucSpotlight .ucSpotlightMarker:focus-visible{outline:2px solid #c2c2c2!important}
+
+#profile .ucSpotlightUserPaused .ucSpotlightCollectible,#profile .ucSpotlightUserPaused .ucSpotlightShadow,#profile .ucSpotlightUserPaused .ucSpotlightCollectible::after{animation-play-state:paused}
+/* A visible vertical scrollbar may take a few pixels from the narrowest
+   reading pane; wrap the qualifier and long text rather than overflow. */
+#profile .ucSpotlightReading> :is(.ucSpotlightMode,.ucSpotlightName,.ucSpotlightDescription){max-width:100%;min-width:0;overflow-wrap:anywhere}
+#profile .ucSpotlightMode{white-space:normal}
+/* Preserve whole domain words when the verified-date qualifier shares the
+   narrowest metadata line. If necessary, let metadata use two lines. */
+@media(max-width:350px){#profile .ucSpotlightMeta{flex-wrap:wrap;overflow-wrap:normal;word-break:normal}#profile .ucSpotlightMeta time{margin-left:auto}}

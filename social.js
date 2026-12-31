@@ -81,7 +81,7 @@
  function editor(p,name,value,limit){return richEditor(p,name,value,limit).input}
  function profileBioField(p,stored){return richEditor(p,'Public bio',stored,2000,{biography:true})}
  // Historical posts keep their established renderer, new marked posts share the bio parser.
- function postText(p,stored){if(typeof stored==='string'&&stored.startsWith(window.ucAFM.marker))window.ucAFM.render(p,stored,{emojiText,limit:4000});else formatted(p,stored||'')}
+ function postText(p,stored){if(window.ucBiography?.isPost(stored))window.ucBiography.render(p,stored,{emojiText,kind:'post'});else if(typeof stored==='string'&&stored.startsWith(window.ucAFM.marker))window.ucAFM.render(p,stored,{emojiText,limit:4000});else formatted(p,stored||'')}
  function tip(node,text){
   if(!text)return;
   node.tabIndex=0;node.setAttribute('aria-label',text);
@@ -92,7 +92,7 @@
  document.addEventListener('scroll',()=>$('ucTip').hidden=true,true);
  function name(n,m){
   n.replaceChildren();n.classList.add('ucNameInline');const label=make(n,'span',m?.name||'Guest','ucNameText');label.title=m?.name||'Guest';
-  if(m?.reason){const b=make(n,'span','','ucCheck');b.style.background='transparent';b.innerHTML="<svg aria-label=\"Verified\" role=\"img\" viewBox=\"0 0 48 48\" style=\"display:block;width:.76em;height:.76em;flex:none;transform:translateY(.04em)\"><path d=\"M24 2 30 8 38 7 40 15 46 18 42 25 46 32 38 35 37 43 29 41 24 47 18 41 10 43 9 35 2 32 6 25 2 18 9 14 10 7 18 8Z\" fill=\"#fff\" stroke=\"#aaa\" stroke-width=\"1.5\"/><path d=\"m13 24 7 7 15-15\" fill=\"none\" stroke=\"#181818\" stroke-width=\"5\" stroke-linejoin=\"miter\"/></svg>";tip(b,m.reason)}
+  if(m?.reason){const b=make(n,'span','','ucCheck');b.style.background='transparent';const image=make(b,'img','','ucVerifiedAsset');image.alt='Verified';image.src='assets/profile-identity/verified.png?v=e278bb9b';image.decoding='async';tip(b,m.reason)}
  }
  function titleBadge(n,t){
   n.replaceChildren();n.classList.add('ucAwardTitle');
@@ -186,6 +186,48 @@
    for(const [key,input] of [['name',dn],['status',status]])if(input.value!==initial[key])changes[key]=input.value;if(bio.changed())changes.bio=bio.value();
    return saveProfile(changes,uid)
   }
+ }
+ // Existing social RPC only. Bind the mutation to the exact authenticated session token;
+ // the legacy endpoint has no expectedActor field and the token may otherwise switch in-flight.
+ const pendingActivityActions=new Set();
+ async function activityLegacyTransport(op,p={},expectedUid=user?.id){
+  const current=epoch,uid=user?.id,client=db;
+  const moderator=op==='delete'&&p.profile!==uid&&admin(),owner=p.profile===uid;
+  const guard=()=>{if(!client||client!==db||current!==epoch||!uid||user?.id!==uid||me()?.id!==uid||expectedUid!==uid||(!owner&&(!moderator||!admin())))throw Error('Account changed or action unavailable. Reopen Activity.')};guard();
+  if(!['create','delete','pin'].includes(op)||(!owner&&op!=='delete'))throw Error('Unsupported Activity action.');
+  if(typeof p.profile!=='string'||!p.profile)throw Error('Profile unavailable.');
+  if(op==='create'&&(typeof p.body!=='string'||!p.body.trim()||Array.from(p.body).length>4000))throw Error('Post source is invalid or too long.');
+  const old=owner&&op!=='create'?me().posts?.find(x=>x.id===p.id&&x.author===uid):null;
+  if(owner&&op!=='create'&&!old)throw Error('Your post is unavailable.');
+  if(op==='pin'&&typeof p.pinned!=='boolean')throw Error('Invalid pin request.');
+  const key=uid+':'+(op==='create'?'new':p.profile+':'+p.id);if(pendingActivityActions.has(key))throw Error('Activity action is already updating.');pendingActivityActions.add(key);
+  try{
+   const {data:sessionData,error:sessionError}=await client.auth.getSession();guard();
+   const session=sessionData?.session;if(sessionError||session?.user?.id!==uid||typeof session.access_token!=='string'||!session.access_token)throw Error('Sign in again before changing Activity.');
+   const call=async(op,p)=>{
+    guard();const rpc=client.rpc('uc_social_api',{op,p});
+    if(typeof rpc.setHeader!=='function')throw Error('Account connection cannot safely commit this action. Reconnect.');
+    const {data,error}=await rpc.setHeader('Authorization','Bearer '+session.access_token);guard();
+    if(error)throw Error(error.message);return data;
+   };
+   if(moderator){const target=await call('profile',{id:p.profile});if(target?.id!==p.profile||!target.posts?.some(x=>x.id===p.id&&x.author===p.profile))throw Error('Post unavailable. Reopen Activity.')}
+   if(op==='pin'&&!!old.pinned===p.pinned)return {refreshed:true};
+   const data=await call(op==='create'?'post':op==='delete'?'remove':'pin',op==='create'?{value:p.body}:{id:p.id});
+   if(data!==true)throw Error('Activity action was not confirmed. Reopen Activity before retrying.');
+   if(moderator){
+    let target;try{target=await call('profile',{id:p.profile})}catch(e){guard();return {refreshed:false}}
+    if(target?.id!==p.profile||!Array.isArray(target.posts))return {refreshed:false};
+    if(target.posts.some(x=>x.id===p.id&&x.author===p.profile))throw Error('Post remains available. Reopen Activity before trying again.');
+    return {refreshed:true,member:target};
+   }
+   try{await refresh();guard()}catch(e){guard();return {refreshed:false}}
+   // Legacy pin toggles without CAS. Report the server's actual refreshed
+   // state instead of claiming the requested value or retrying a toggle.
+   const actual=me().posts?.find(x=>x.id===p.id&&x.author===uid);
+   if(op==='pin'&&(!actual||!!actual.pinned!==p.pinned))throw Error('Post changed. Activity refreshed; review the current pin before trying again.');
+   if(op==='delete'&&actual)throw Error('Post remains available. Activity refreshed; review before trying again.');
+   return {refreshed:true};
+  }finally{pendingActivityActions.delete(key)}
  }
  const pendingPins=new Set();
  async function togglePostPin(id,expectedUid=user?.id){
@@ -329,7 +371,7 @@
    const {error}=await db.auth.updateUser({password:password.value});if(error)throw error;p.replaceChildren();make(p,'p','Your new password is active.')
   })
  });
- window.UC={publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,saveProfile,profileTextEditor:editor,richEditor,postText,profileEmojiPicker:picker,profileEmojiText:emojiText,togglePostPin,formatted,mine,name,identity:name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:id=>saveProfile({titleId:id})};
+ window.UC={publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,saveProfile,profileTextEditor:editor,richEditor,postText,profileEmojiPicker:picker,profileEmojiText:emojiText,togglePostPin,activityLegacyTransport,formatted,mine,name,identity:name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:id=>saveProfile({titleId:id})};
  addEventListener('load',()=>{const id=location.pathname.match(/\/([0-9]{6})\/?$/)?.[1]||new URLSearchParams(location.search).get('member');if(id&&(/^[0-9]{1,6}$/.test(id)||/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))handle(async()=>{await window.connectUC();await visit(id)})()})
 })();
 

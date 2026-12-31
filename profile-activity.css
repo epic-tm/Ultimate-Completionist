@@ -1,0 +1,86 @@
+/* AniList-inspired feed, inside the existing mechanical profile chassis.
+ * The personal entries themselves stay matte and untextured. */
+#profile.profileActivity #pScroll .v4Display #pContent{padding:0;border:0;background:transparent;min-width:0}
+#profile #pContent .ucActivityRoot{display:grid;gap:12px;min-width:0;font:400 15px/1.5 var(--uc-ui-font,"Noto Sans",Arial,sans-serif);color:#e4e4e4;letter-spacing:normal;text-shadow:none}
+#profile .ucActivityRoot [hidden]{display:none!important}
+#profile .ucActivityComposer,#profile .ucActivityCard{border-radius:8px;min-width:0;background:#202020;border:1px solid #363636;box-shadow:none;padding:12px;isolation:isolate;position:relative}
+#profile .ucActivityComposer::before,#profile .ucActivityComposer::after,#profile .ucActivityCard::before,#profile .ucActivityCard::after{content:none!important}
+#profile .ucActivityComposer{padding:8px 10px 10px}
+#profile .ucActivityRoot .ucPostEditor{gap:7px;min-width:0;font-size:14px}
+#profile .ucActivityRoot .ucPostEditor .ucBiographyLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#profile .ucActivityRoot .ucBiographyTools{display:flex;flex-wrap:wrap;gap:2px;max-width:100%;padding:2px;background:#242424;border:0;border-radius:4px}
+#profile .ucActivityRoot .ucBiographyTools .ucBiographyTool{display:grid;place-items:center;min-height:40px;height:40px;min-width:40px;width:40px;flex:0 0 40px;aspect-ratio:auto;background:transparent;color:#c5c5c5;border:1px solid transparent;box-shadow:none;text-shadow:none;padding:2px;font:400 19px/1 var(--uc-ui-font);margin:0}
+#profile .ucActivityRoot .ucBiographyTool.ucBiographyBold{font-weight:800}
+#profile .ucActivityRoot .ucBiographyTool.ucBiographyItalic{font-style:italic}
+#profile .ucActivityRoot .ucBiographyTool.ucBioAccentTool{width:auto;min-width:71px;flex:0 0 auto;font-size:14px!important;padding:0 7px;font-weight:600}
+#profile .ucActivityRoot .ucBiographyTool:is(:hover,:focus-visible),#profile .ucActivityRoot .ucBiographyTool[aria-expanded=true]{outline:1px solid #8a8a8a;outline-offset:-1px;background:#303030!important}
+#profile .ucActivityRoot :is(input,textarea,select){background:#1b1b1b;border:1px solid #515151;border-radius:5px;color:#e8e8e8;min-width:0;box-sizing:border-box;font:inherit;padding:9px}
+#profile .ucActivityRoot textarea{display:block;width:100%;min-height:64px;max-height:260px;resize:vertical;overflow:auto;line-height:1.55}
+#profile .ucActivityRoot textarea::placeholder{color:#aeaeae}
+#profile .ucActivityRoot :is(button,input,textarea,select,summary):focus-visible{outline:2px solid #ddd;outline-offset:-1px}
+#profile .ucActivityRoot .ucBiographyOptions{background:#181818;border:1px solid #484848}
+#profile .ucActivityRoot .ucBiographyOptions button,#profile .ucActivityRoot .ucBiographyPreviewLabel{width:auto;aspect-ratio:auto;background:#292929;border:1px solid #515151;border-radius:5px;color:#ddd;box-shadow:none;font:inherit;min-height:36px;padding:5px 10px;text-shadow:none;justify-self:start}
+#profile .ucActivityRoot .ucBiographyOptions button:last-child{justify-self:end}
+#profile .ucActivityRoot .ucBiographyPreview{background:#202020;border:1px solid #414141;max-height:245px}
+#profile .ucActivityRoot .ucBiographyCount{justify-self:end}
+#profile #pContent .ucActivityRoot .ucAFM,#profile #pContent .ucActivityRoot .ucText{font:400 15px/1.55 var(--uc-ui-font);letter-spacing:normal;text-shadow:none;min-width:0;overflow-wrap:anywhere}
+#profile .ucActivityRoot .ucAFM img,#profile .ucActivityRoot .ucText img{image-rendering:auto;filter:none;background:transparent;box-shadow:none}
+#profile .ucActivityRoot .ucAFM img.ucBioImageAligned[data-bio-align=left]{margin-inline:0 auto}
+#profile .ucActivityRoot .ucAFM img.ucBioImageAligned[data-bio-align=center]{margin-inline:auto}
+#profile .ucActivityRoot .ucAFM img.ucBioImageAligned[data-bio-align=right]{margin-inline:auto 0}
+#profile .ucActivityRoot .ucAFM a,#profile .ucActivityRoot .ucText a{color:var(--uc-biography-accent)}
+#profile .ucActivityRoot .ucBiographyPreviewLabel{font-size:12px;min-height:32px}
+#profile .ucActivityComposerFooter{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin-top:8px}
+#profile .ucActivityComposerNote{color:#aaa;font-size:11px;margin-right:auto}
+#profile .ucActivityError{color:#ffb5a9;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#profile .ucActivityError:empty,#profile .ucActivityComposerNote:empty{display:none}
+#profile .ucActivityHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px 2px}
+#profile .ucActivityHeader h2{margin:0;color:#c7c7c7;font:400 15px/1.3 var(--uc-ui-font);letter-spacing:normal;text-transform:none;text-shadow:none}
+#profile .ucActivityRoot :is(.ucActivityQuiet,.ucActivityPrimary){display:inline-flex;align-items:center;justify-content:center;min-height:36px;width:auto;aspect-ratio:auto;border-radius:18px;font:500 13px/1.2 var(--uc-ui-font);padding:7px 15px;text-shadow:none;box-shadow:none}
+#profile .ucActivityRoot .ucActivityQuiet{background:transparent;border:1px solid #505050;color:#d0d0d0}
+#profile .ucActivityRoot .ucActivityPrimary{background:var(--uc-biography-accent,#c2c2c2);border:1px solid transparent;color:#111}
+#profile .ucActivityPrimary:disabled{background:#2b2b2b;color:#aaa;-webkit-text-fill-color:#aaa}
+#profile .ucActivityService{margin:0;font-size:12px;color:#a8a8a8;padding:0 2px}
+#profile .ucActivityFeed{display:grid;gap:10px;min-width:0}
+#profile .ucActivityCardHead{display:flex;gap:9px;align-items:center;min-width:0}
+#profile .ucActivityAvatar{display:grid;place-items:center;position:relative;width:35px;height:35px;flex:0 0 35px;background:#3c4148;border-radius:50%;font-weight:500;overflow:hidden;color:#ddd}
+#profile .ucActivityAvatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:auto}
+#profile .ucActivityNames{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-width:0;flex:1;font-weight:500;line-height:1.3;overflow-wrap:anywhere}
+#profile .ucActivityNames .ucActivityArrow{color:#888}
+#profile .ucActivityAccent{color:var(--uc-biography-accent,#c2c2c2)}
+#profile .ucActivityTime{color:#b4b4b4;font-size:11px;white-space:nowrap;margin-left:auto}
+#profile .ucActivityPin{font:400 10px/1.1 var(--uc-ui-font);color:#999;border:1px solid #555;padding:2px 4px;border-radius:3px}
+#profile .ucActivityCardBody{margin-top:8px;min-width:0;overflow-wrap:anywhere}
+#profile .ucActivityCardBody .ucText{margin:0}
+#profile .ucActivityMenu{flex:0 0 34px;position:relative;margin:0}
+#profile .ucActivityMenu summary{cursor:pointer;list-style:none;background:transparent;border:0;display:grid;place-items:center;color:#bbb;font:500 21px/1 var(--uc-ui-font);height:34px;width:34px;border-radius:4px}
+#profile .ucActivityMenu summary::-webkit-details-marker{display:none}
+#profile .ucActivityMenuChoices{position:absolute;right:0;top:100%;z-index:3;min-width:112px;background:#252525;border:1px solid #555;border-radius:5px;padding:3px;box-shadow:0 4px 12px #0006}
+#profile .ucActivityMenuChoices button{display:block;width:100%;min-height:36px;aspect-ratio:auto;padding:6px 10px;text-align:left;background:transparent;border:0;box-shadow:none;color:#eee;font:400 13px/1.2 var(--uc-ui-font);text-shadow:none}
+#profile .ucActivityMenuChoices button:hover{background:#383838}
+#profile .ucActivity-achievement{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:48px;padding-block:9px}
+#profile .ucActivityAchievementIcon{display:grid;place-items:center;width:42px;height:42px}
+#profile .ucActivityAchievementIcon :is(img,svg){max-width:42px;max-height:42px;width:100%;height:auto;object-fit:contain;image-rendering:pixelated}
+#profile .ucActivityAchievementDescription{min-width:0;overflow-wrap:anywhere;font-weight:400}
+#profile .ucActivityEmpty{padding:20px;text-align:center;margin:0;background:#1a1a1a;border:1px solid #363636;border-radius:7px;color:#aaa;font-size:14px}
+#profile .ucActivityMore{justify-self:center}
+#profile .ucActivityEditHost{margin-top:9px}
+@media(max-width:600px){
+ #profile #pContent .ucActivityRoot{gap:9px;font-size:14px}
+ #profile .ucActivityComposer,#profile .ucActivityCard{padding:8px}
+ #profile .ucActivityCardHead{gap:6px}
+ #profile .ucActivityTime{font-size:11px;white-space:normal;text-align:right;max-width:85px}
+ #profile .ucActivityAvatar{width:30px;height:30px;flex-basis:30px}
+ #profile .ucActivity-achievement{grid-template-columns:34px minmax(0,1fr) auto;gap:6px}
+ #profile .ucActivityAchievementIcon{width:34px;height:34px}
+ #profile .ucActivityAchievementIcon :is(img,svg){max-width:34px;max-height:34px}
+ #profile .ucActivityRoot .ucBiographyTools .ucBiographyTool{min-width:38px;flex-basis:38px;width:38px}
+ #profile .ucActivityRoot .ucBiographyTools .ucBioAccentTool{flex:0 0 auto;min-width:65px;width:auto}
+}
+/* A menu belongs to its card but must remain above neighbouring isolated cards. */
+#profile .ucActivityCard:has(.ucActivityMenu[open]){z-index:5}
+/* Keep the verification qualifier beside the achievement text, never an empty full-width bar. */
+#profile .ucActivityAchievementDescription .ucActivityPin{display:inline-block;width:auto!important;max-width:max-content;white-space:nowrap;border:0;padding:0;margin-inline-start:3px;vertical-align:baseline}
+/* Legacy ucCard selectors remain for compatibility, but Activity is an understated matte feed. */
+#profile #pContent .ucActivityRoot .ucActivityCard.ucCard{background:#202020;border:1px solid #363636;border-radius:8px;box-shadow:none;padding:12px}
+@media(max-width:600px){#profile #pContent .ucActivityRoot .ucActivityCard.ucCard{padding:8px}}
