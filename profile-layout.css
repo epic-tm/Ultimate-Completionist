@@ -411,3 +411,4 @@
  #profile #pScroll .profileSummary #identity>.pGrid>div:first-child{grid-template-columns:24px minmax(0,1fr);column-gap:2px}
  #profile #pScroll .profileSummary #identity>.pGrid>div:first-child>.profileTierInsignia{width:24px;height:24px}
 }
+#profile .year #pHeat button.heatCell{pointer-events:auto;cursor:pointer;touch-action:manipulation}
