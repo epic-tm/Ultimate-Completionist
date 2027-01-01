@@ -128,3 +128,8 @@
  .ucnsEditor .ucnsSwatches{grid-template-columns:repeat(4,minmax(0,1fr));max-width:206px;gap:8px}
  .ucnsEditor .ucnsSwatch{width:33px!important;height:33px!important;min-width:33px!important;min-height:33px!important}
 }
+
+/* Keep the verified badge attached to the last grapheme without an atomic
+   inline-block paint boundary. WebKit otherwise drops the final glyph from
+   a gradient-clipped inline name; keep the existing nowrap and badge gap. */
+#profile #pScroll .profileSummary #identity .v12IdentityInfo .v12NameEnd{display:inline;white-space:nowrap;overflow-wrap:normal}

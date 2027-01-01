@@ -82,6 +82,13 @@ jobs:
         if: matrix.engine == 'chromium'
         timeout-minutes: 8
         run: python tests/profile-account-capability-browser.py --out /tmp/uc-profile-account
+      - name: Real profile social link glyphs, destinations and responsive keyboard overflow
+        if: matrix.engine == 'chromium'
+        timeout-minutes: 8
+        run: |
+          for dev in desktop mobile 360 320; do
+            UC_SOCIAL_DEVICES=$dev timeout --signal=TERM --kill-after=10s 90s python tests/profile-social-links-browser.py --out /tmp/uc-profile-social-links/$dev
+          done
       - name: Dashboard regression and accessibility
         run: |
           python tests/dashboard-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-dashboard
@@ -114,4 +121,5 @@ jobs:
             /tmp/uc-definitive-favourites
             /tmp/uc-biography-original
             /tmp/uc-profile-account
+            /tmp/uc-profile-social-links
           if-no-files-found: warn
