@@ -1,0 +1,60 @@
+{
+  "scope": "Direct profile links; do not imply endorsement or use these marks as product identity. Community vector library license is CC0; individual brand trademark rights and policy remain applicable. Source vector bytes are unmodified; white fill and unchanged proportions in display.",
+  "icons": [
+    {
+      "platform": "Discord",
+      "simple_icons_release": "16.34.0",
+      "source_url": "https://github.com/simple-icons/simple-icons/blob/16.34.0/icons/discord.svg",
+      "source_svg_sha256": "1d364b72c9eaf1fe37d17ca88cd8fb541308dc0f3b09e2ab3b824f380b3493d5",
+      "brand_metadata": {
+        "title": "Discord",
+        "hex": "5865F2",
+        "source": "https://discord.com/branding",
+        "guidelines": "https://discord.com/branding"
+      },
+      "usage": "monochrome, secondary navigational identification of genuine platform destinations only; no endorsement, no standalone product mark",
+      "immutable_source_url": "https://github.com/simple-icons/simple-icons/blob/dde88ab37611285a2bf1a7883c62be7e479794ba/icons/discord.svg"
+    },
+    {
+      "platform": "Spotify",
+      "simple_icons_release": "16.34.0",
+      "source_url": "https://github.com/simple-icons/simple-icons/blob/16.34.0/icons/spotify.svg",
+      "source_svg_sha256": "b9ec9bec7769c35643981586d6ea0d675aaf3871b32f8a291bcac7a87fff0bc1",
+      "brand_metadata": {
+        "title": "Spotify",
+        "hex": "1ED760",
+        "source": "https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo",
+        "guidelines": "https://developer.spotify.com/documentation/general/design-and-branding/#using-our-logo"
+      },
+      "usage": "monochrome, secondary navigational identification of genuine platform destinations only; no endorsement, no standalone product mark",
+      "immutable_source_url": "https://github.com/simple-icons/simple-icons/blob/dde88ab37611285a2bf1a7883c62be7e479794ba/icons/spotify.svg"
+    },
+    {
+      "platform": "GitHub",
+      "simple_icons_release": "16.34.0",
+      "source_url": "https://github.com/simple-icons/simple-icons/blob/16.34.0/icons/github.svg",
+      "source_svg_sha256": "3bf8cceead820aec50d4ee825a3fd02c5a1cd6665cc9cf4cbf3d9c8861a204bb",
+      "brand_metadata": {
+        "title": "GitHub",
+        "hex": "181717",
+        "source": "https://github.com/logos",
+        "guidelines": "https://github.com/logos"
+      },
+      "usage": "monochrome, secondary navigational identification of genuine platform destinations only; no endorsement, no standalone product mark",
+      "immutable_source_url": "https://github.com/simple-icons/simple-icons/blob/dde88ab37611285a2bf1a7883c62be7e479794ba/icons/github.svg"
+    }
+  ],
+  "neutral_fallbacks": {
+    "YouTube": "Neutral video/play symbol; official brand assets require approval, not included. https://www.youtube.com/howyoutubeworks/resources/brand-resources/",
+    "stats.fm": "Neutral trend symbol; official logo consent not established. https://stats.fm/terms",
+    "Other": "Neutral external link symbol.",
+    "mismatched_host": "Neutral external link symbol; display destination hostname alongside accessible label.",
+    "AniList": "Original generic book symbol only; individual external mark rights unconfirmed, no AniList artwork included."
+  },
+  "simple_icons_immutable_commit": "dde88ab37611285a2bf1a7883c62be7e479794ba",
+  "publication_gates": {
+    "AniList": "Neutral fallback only unless separate individual mark authorization confirmed. No AniList vector bytes included.",
+    "YouTube": "Neutral video symbol only until approved brand use.",
+    "stats.fm": "Neutral trend symbol only until written logo consent."
+  }
+}

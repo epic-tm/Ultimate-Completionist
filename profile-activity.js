@@ -65,7 +65,7 @@ function create(parent,initial,memberKey){
  }
  function update(nextOpts){opts=nextOpts;selected=validDay(opts.selectedDay)?opts.selectedDay:null;el.style.setProperty('--uc-biography-accent',accent());updateComposer();draw()}
  function dispose(){alive=false;el.remove();composer=null}
- el.style.setProperty('--uc-biography-accent',accent());say();updateComposer();draw();return {el,memberKey,update,destroy:dispose}
+ el.style.setProperty('--uc-biography-accent',accent());say();updateComposer();draw();return {el,memberKey,update,destroy:dispose,canUpgrade:()=>!busy&&!composer?.input?.value.length&&!el.contains(doc.activeElement)}
 }
 window.UCProfileActivity=Object.freeze({mount,destroy,validDay,dayOf,sorted,legacyEntries});
 })();

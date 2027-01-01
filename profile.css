@@ -752,3 +752,30 @@ nav a .uiGlyph{position:absolute;left:4%;width:18px;height:18px}
 @media(max-width:759px){#profile #pScroll .profileSummary #identity .sky::before{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,8px 3px,calc(100% - 8px) 3px,calc(100% - 3px) 8px,calc(100% - 3px) calc(100% - 7px),calc(100% - 8px) calc(100% - 2px),8px calc(100% - 2px),3px calc(100% - 7px),3px 8px,8px 3px)}}
 /* Reserve breathing room only when an unusually long status fills the bridge. */
 #profile #pScroll .profileSummary #identity>.ucAvatarStatus{margin-bottom:14px}
+
+/* Social link glyphs: true aspect ratios, secondary monochrome identifiers.
+   No rounding, stretching or platform-colored theme backgrounds. */
+#profile #pScroll .profileSummary #identity .v12SocialIcon[data-brand=true]{color:#fff}
+#profile #pScroll .profileSummary #identity .v12SocialIcon svg{width:22px;height:22px;flex:none;display:block;max-width:none;transform:none}
+#profile #pScroll .profileSummary #identity .v12SocialIcon[data-platform="Discord"][data-brand=true] svg{width:25px;height:25px}
+#profile #pScroll .profileSummary #identity .v12Footer:has(.v12SocialOverflow[open]){z-index:7}
+#profile #pScroll .profileSummary #identity .v12SocialMenu{left:0;right:auto;min-width:132px;width:max-content;max-width:min(230px,calc(100vw - 28px));box-sizing:border-box}
+#profile #pScroll .profileSummary #identity .v12SocialMenu .v12SocialIcon{padding:5px 8px!important;min-height:38px;height:auto;gap:8px;align-items:center;box-sizing:border-box;font:400 12px/1.2 var(--uc-ui-font);text-shadow:none;letter-spacing:normal}
+#profile #pScroll .profileSummary #identity .v12SocialMenu .v12SocialIcon span{min-width:0;overflow-wrap:anywhere;line-height:1.2}
+@media(max-width:759px){#profile #pScroll .profileSummary #identity .v12SocialMenu .v12SocialIcon{min-height:44px}}
+
+/* A common optical center for links and metadata; reserve ID/flag/barcode width. */
+#profile #pScroll .profileSummary #identity .v12Footer{align-items:center}
+#profile #pScroll .profileSummary #identity .v12Socials{align-items:center;flex:0 0 auto;flex-wrap:nowrap}
+#profile #pScroll .profileSummary #identity .v12Metadata{align-items:center;flex:0 1 auto}
+#profile #pScroll .profileSummary #identity .v12Socials>:is(a,.v12SocialOverflow){align-self:center}
+#profile #pScroll .profileSummary #identity .v12SocialOverflow summary{width:32px;height:30px;min-width:32px;min-height:30px}
+@media(max-width:759px){
+ #profile #pScroll .profileSummary #identity .v12Socials{gap:5px}
+ #profile #pScroll .profileSummary #identity .v12Metadata{gap:4px}
+ #profile #pScroll .profileSummary #identity .v12Socials>.v12SocialIcon{width:30px;height:40px}
+ #profile #pScroll .profileSummary #identity .v12SocialOverflow summary{width:30px;min-width:30px;height:40px;min-height:40px}
+}
+
+#profile #pScroll .profileSummary #identity .v12SocialMenu{overflow-y:auto;overscroll-behavior:contain;transform:translateX(var(--social-menu-shift,0px));scrollbar-width:thin}
+#profile #pScroll .profileSummary #identity .v12SocialOverflow[data-popup-side=below] .v12SocialMenu{top:calc(100% + 4px);bottom:auto}

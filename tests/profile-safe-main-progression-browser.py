@@ -1,10 +1,68 @@
 """Exact safe Main integration. Synthetic public profile fixture only, no live writes."""
-import copy,json,os,re,threading
+import argparse,copy,json,os,re,threading,subprocess,sys,signal,faulthandler
 from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('UC_SAFE_PROGRESS_OUT',str(ROOT.parent/'evidence'/'safe-main-progression')));OUT.mkdir(exist_ok=True,parents=True)
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('UC_SAFE_PROGRESS_OUT',str(ROOT.parent/'evidence'/'safe-main-progression'))).resolve();OUT.mkdir(exist_ok=True,parents=True)
+VIEWPORTS=[('desktop',1440,900,False,False),('narrow',320,640,True,False),('mobile',390,844,True,False),('reduced',1440,900,False,True)]
+ap=argparse.ArgumentParser();ap.add_argument('--viewport',choices=[v[0] for v in VIEWPORTS],help=argparse.SUPPRESS);a=ap.parse_args()
+def phase(*parts):print('[safe-main]',*parts,flush=True)
+def terminate_viewport(child):
+ # Chromium may start a separate POSIX session. Capture only this timed-out
+ # fixture's descendants and process groups before terminating its driver.
+ if os.name=='posix':
+  rows=subprocess.run(['ps','-eo','pid=,ppid=,pgid='],capture_output=True,text=True,check=True,timeout=5).stdout
+  processes={int(p):(int(pp),int(g)) for p,pp,g in (row.split() for row in rows.splitlines() if row.strip())}
+  descendants={child.pid}
+  while True:
+   expanded=descendants|{p for p,(pp,g) in processes.items() if pp in descendants}
+   if expanded==descendants:break
+   descendants=expanded
+  groups={child.pid}|{g for p,(pp,g) in processes.items() if p in descendants and p==g}
+  phase('terminate isolated descendant groups',len(groups),'processes',len(descendants))
+  def signal_tree(sig):
+   for group in groups:
+    try:os.killpg(group,sig)
+    except ProcessLookupError:pass
+   for pid in descendants:
+    if pid in processes and processes[pid][1] not in groups:
+     try:os.kill(pid,sig)
+     except ProcessLookupError:pass
+  signal_tree(signal.SIGTERM)
+  try:child.wait(timeout=5)
+  except subprocess.TimeoutExpired:pass
+  signal_tree(signal.SIGKILL);child.wait(timeout=5)
+ else:
+  child.terminate()
+  try:child.wait(timeout=5)
+  except subprocess.TimeoutExpired:child.kill();child.wait(timeout=5)
+# Each mandatory viewport has a fresh driver and browser process. The former
+# shared process stopped responding after narrow PASS. A hung viewport is a
+# hard failure, never an omitted case or automatic retry.
+if a.viewport is None:
+ def interrupt(signum,frame):raise KeyboardInterrupt
+ signal.signal(signal.SIGTERM,interrupt)
+ selected=[v[0] for v in VIEWPORTS if not os.environ.get('UC_SAFE_PROGRESS_DEVICES') or v[0] in os.environ['UC_SAFE_PROGRESS_DEVICES'].split(',')]
+ assert selected,'No safe Main viewport selected'
+ (OUT/'safe-main-results.json').unlink(missing_ok=True)
+ collected=[]
+ for dev in selected:
+  result=OUT/f'safe-main-results-{dev}.json';result.unlink(missing_ok=True)
+  cmd=[sys.executable,'-u',str(Path(__file__).resolve()),'--viewport',dev]
+  phase(dev,'start isolated viewport');child=subprocess.Popen(cmd,start_new_session=os.name=='posix')
+  try:code=child.wait(timeout=150)
+  except (subprocess.TimeoutExpired,KeyboardInterrupt):
+   phase(dev,'viewport deadline/interruption; terminate browser process group');terminate_viewport(child)
+   raise SystemExit(f'Safe Main viewport {dev} did not complete successfully')
+  if code!=0:raise SystemExit(f'Safe Main viewport {dev} failed (exit {code})')
+  single=json.loads(result.read_text());assert len(single)==1 and single[0]['device']==dev,(dev,single);collected.extend(single)
+ assert [v['device'] for v in collected]==selected
+ (OUT/'safe-main-results.json').write_text(json.dumps(collected,indent=2))
+ print('PASS',len(collected),'viewports: safe Main recorded Spotlight, canonical Heatmap, date selection, crisp frame and retention.',flush=True);raise SystemExit(0)
+# The supervisor enforces the deadline even if a driver command cannot return;
+# this traceback identifies which Python/Playwright operation was outstanding.
+faulthandler.enable();faulthandler.dump_traceback_later(120,repeat=False)
 class H(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
  def do_GET(self):
@@ -23,11 +81,11 @@ results=[]
 with sync_playwright() as pw:
  kw={'args':['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--mute-audio']}
  if os.environ.get('CHROMIUM_PATH'):kw['executable_path']=os.environ['CHROMIUM_PATH']
- browser=pw.chromium.launch(**kw)
- for device,w,h,touch,reduced in [('desktop',1440,900,False,False),('narrow',320,640,True,False),('mobile',390,844,True,False),('reduced',1440,900,False,True)]:
-  if os.environ.get('UC_SAFE_PROGRESS_DEVICES') and device not in os.environ['UC_SAFE_PROGRESS_DEVICES'].split(','):continue
-  c=browser.new_context(viewport={'width':w,'height':h},device_scale_factor=1,has_touch=touch,is_mobile=touch,reduced_motion='reduce' if reduced else 'no-preference')
-  p=c.new_page();err=[];outside=[];writes=[];p.on('pageerror',lambda e:err.append(str(e)))
+ phase(a.viewport,'launch browser');browser=pw.chromium.launch(**kw);phase(a.viewport,'browser ready')
+ for device,w,h,touch,reduced in VIEWPORTS:
+  if device!=a.viewport:continue
+  phase(device,'create browser context');c=browser.new_context(viewport={'width':w,'height':h},device_scale_factor=1,has_touch=touch,is_mobile=touch,reduced_motion='reduce' if reduced else 'no-preference')
+  p=c.new_page();phase(device,'page ready');err=[];outside=[];writes=[];p.on('pageerror',lambda e:err.append(str(e)))
   def route(r):
    u=r.request.url
    if r.request.method not in ('GET','HEAD'):writes.append([r.request.method,u]);r.abort()
@@ -37,8 +95,8 @@ with sync_playwright() as pw:
    elif u.startswith(('https://','http://')):outside.append(u);r.abort()
    else:r.abort()
   c.route('**/*',route);p.add_init_script("localStorage.setItem('uc-audio','off');window.heatAnimStarts=0;document.addEventListener('animationstart',e=>{if(e.animationName==='ucHeatSweep')window.heatAnimStarts++})")
-  p.goto(base,wait_until='domcontentloaded');p.wait_for_function("!!(window.UC&&window.questStore&&window.openProfile&&window.UCRecordedDisplay)",timeout=10000)
-  p.evaluate(inject,{'m':profile(0),'viewer':uid});spot=p.locator('.ucSpotlight');heat=p.locator('.ucHeatmap');spot.wait_for();heat.wait_for();p.evaluate('document.fonts.ready')
+  phase(device,'navigate');p.goto(base,wait_until='domcontentloaded',timeout=30000);p.wait_for_function("!!(window.UC&&window.questStore&&window.openProfile&&window.UCRecordedDisplay)",timeout=10000)
+  phase(device,'initial Main fixture');p.evaluate(inject,{'m':profile(0),'viewer':uid});spot=p.locator('.ucSpotlight');heat=p.locator('.ucHeatmap');spot.wait_for();heat.wait_for();phase(device,'await document.fonts.ready');p.wait_for_function('()=>document.fonts.ready.then(()=>document.fonts.status==="loaded")',timeout=15000);phase(device,'Main and fonts ready')
   assert spot.locator('.ucSpotlightCounter').inner_text()=='00 / 00' and 'No dated recorded achievements' in spot.locator('.ucSpotlightEmpty').inner_text()
   assert heat.locator('.ucHeatSummary').inner_text()=='Annual activity · 0 recorded completions'
   unknown=profile(0);del unknown['progress']['entries'];unknown['verified']=[{'domain':'physical','item':'p-run1','date':'2026-12-29T12:00:00Z','by':'independent-reviewer'}]
@@ -58,11 +116,11 @@ with sync_playwright() as pw:
   # Routine refresh retains the connected carousel and heatmap; no independent restart.
   p.evaluate("window.__oldSpot=document.querySelector('.ucSpotlight');window.__oldTrack=document.querySelector('.ucSpotlightTrack');window.__oldHeat=document.querySelector('.ucHeatmap');updateProfile()")
   assert p.evaluate("__oldSpot===document.querySelector('.ucSpotlight')&&__oldTrack===document.querySelector('.ucSpotlightTrack')&&__oldHeat===document.querySelector('.ucHeatmap')")
-  spot.scroll_into_view_if_needed();p.mouse.move(1,1);spot.screenshot(path=str(OUT/f'{device}-spotlight-four.png'));heat.scroll_into_view_if_needed();p.wait_for_timeout(700);heat.screenshot(path=str(OUT/f'{device}-heatmap-four.png'))
+  phase(device,'capture Spotlight and Heatmap');spot.scroll_into_view_if_needed();p.mouse.move(1,1);spot.screenshot(path=str(OUT/f'{device}-spotlight-four.png'));heat.scroll_into_view_if_needed();p.wait_for_timeout(700);heat.screenshot(path=str(OUT/f'{device}-heatmap-four.png'));phase(device,'captured Spotlight and Heatmap')
   # Four date-only events become exact Activity date selection. Verify mobile
   # first tap reveals date, desktop keyboard Enter selects, and normal tab resets.
   if not os.environ.get('UC_SAFE_PROGRESS_SKIP_ROUTE'):
-   day=heat.locator('.ucHeatCell[data-date="2026-12-26"]');day.scroll_into_view_if_needed()
+   phase(device,'select Heatmap day and Activity route');day=heat.locator('.ucHeatCell[data-date="2026-12-26"]');day.scroll_into_view_if_needed()
    if touch:day.tap();assert p.locator('#pTabs').get_attribute('data-active')=='0';heat.get_by_role('button',name='View day ›').click()
    else:day.focus();p.keyboard.press('Enter')
    assert p.locator('#pTabs').get_attribute('data-active')=='2'
@@ -70,10 +128,10 @@ with sync_playwright() as pw:
    act=p.locator('.ucActivityRoot');assert act.locator('.ucActivity-achievement').count()==4;assert set(act.locator('.ucActivity-achievement .ucActivityAccent').all_text_contents())==set(titles);assert all(t=='2026-12-26' for t in act.locator('.ucActivity-achievement time').evaluate_all("es=>es.map(e=>e.getAttribute('datetime'))"));assert 'Verified achievement' not in act.locator('.ucActivityFeed').inner_text()
    p.locator('#pContent').screenshot(path=str(OUT/f'{device}-selected-day.png'))
    act.get_by_role('button',name='All activity').click();assert p.locator('#pContent').get_attribute('data-selected-activity-day') is None;assert act.locator('.ucActivity-achievement').count()==5;assert 'Verified achievement' in act.locator('.ucActivityFeed').inner_text()
-   p.locator('#pContent').screenshot(path=str(OUT/f'{device}-all-activity.png'))
+   p.locator('#pContent').screenshot(path=str(OUT/f'{device}-all-activity.png'));phase(device,'captured selected and all Activity')
    p.locator('#pTabs button').nth(0).click();heat.wait_for();p.locator('#pTabs button').nth(2).click();assert p.locator('#pContent').get_attribute('data-selected-activity-day') is None
   # Carousel max10 and manual wrap, reduced motion, genuine challenge white frame.
-  p.evaluate('m=>showMemberProfile(m)',profile(12));spot.scroll_into_view_if_needed();assert spot.locator('.ucSpotlightCounter').inner_text()=='01 / 10' and spot.locator('.ucSpotlightMarker').count()==10
+  phase(device,'carousel max ten and manual wrap');p.evaluate('m=>showMemberProfile(m)',profile(12));spot.scroll_into_view_if_needed();assert spot.locator('.ucSpotlightCounter').inner_text()=='01 / 10' and spot.locator('.ucSpotlightMarker').count()==10
   assert not spot.evaluate("e=>e.classList.contains('ucSpotlightSingle')")
   spot.get_by_role('button',name='Previous achievement').click();p.wait_for_timeout(520);assert spot.locator('.ucSpotlightCounter').inner_text()=='10 / 10';challenge=spot.locator('.ucSpotlightSlide[aria-hidden=false] .ucSpotlightFrame');assert 'ui-frames/challenge.png' in challenge.evaluate('e=>getComputedStyle(e).backgroundImage')
   spot.get_by_role('button',name='Next achievement').click();p.wait_for_timeout(520);assert spot.locator('.ucSpotlightCounter').inner_text()=='01 / 10'
@@ -83,7 +141,10 @@ with sync_playwright() as pw:
   assert not p.evaluate("!!window.UCSpotlightData"),'staged spotlight adapter loaded'
   assert p.evaluate("!document.querySelector('.ucSpotlightEditOptions')")
   assert not err and not writes,(device,err,writes)
-  results.append({'device':device,'geometry':pixel,'validZeroOneFourTen':True,'recordedDateOnly':True,'verifiedReviewNotCounted':True,'selectedDay':not bool(os.environ.get('UC_SAFE_PROGRESS_SKIP_ROUTE')),'retainedConnectedNodes':True,'blockedExternal':len(outside),'blockedWrites':writes,'errors':err});print('PASS',device,flush=True);c.close()
- browser.close()
-(OUT/'safe-main-results.json').write_text(json.dumps(results,indent=2));s.shutdown()
-print('PASS',len(results),'viewports: safe Main recorded Spotlight, canonical Heatmap, date selection, crisp frame and retention.')
+  results.append({'device':device,'geometry':pixel,'validZeroOneFourTen':True,'recordedDateOnly':True,'verifiedReviewNotCounted':True,'selectedDay':not bool(os.environ.get('UC_SAFE_PROGRESS_SKIP_ROUTE')),'retainedConnectedNodes':True,'blockedExternal':len(outside),'blockedWrites':writes,'errors':err});phase(device,'assertions passed; shutting down isolated browser')
+ # Dedicated browser closes its sole context. Keep request interception active
+ # through shutdown; print PASS only after browser and HTTP server have closed.
+ phase(a.viewport,'browser close start');browser.close();phase(a.viewport,'browser close complete')
+phase(a.viewport,'HTTP shutdown start');s.shutdown();phase(a.viewport,'HTTP shutdown complete')
+assert len(results)==1 and results[0]['device']==a.viewport
+(OUT/f'safe-main-results-{a.viewport}.json').write_text(json.dumps(results,indent=2));faulthandler.cancel_dump_traceback_later();print('PASS',a.viewport,flush=True)
