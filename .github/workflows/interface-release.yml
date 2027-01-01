@@ -68,7 +68,9 @@ jobs:
           python tests/profile-biography-browser.py --screenshots /tmp/uc-biography
           python tests/profile-nav-header-refinement-browser.py --screenshots /tmp/uc-profile-nav
           python tests/profile-completion-browser.py --repo . --out /tmp/uc-profile-completion
-          python tests/profile-completion-overview-browser.py
+          for dev in desktop desktop1280 narrow small mobile reduced; do
+            UC_OVERVIEW_DEVICES=$dev UC_OVERVIEW_OUT=/tmp/uc-profile-overview/$dev timeout --signal=TERM --kill-after=10s 90s python tests/profile-completion-overview-browser.py
+          done
           python tests/profile-completionist-collection-browser.py --screenshots /tmp/uc-profile-collection
           UC_SAFE_PROGRESS_OUT=/tmp/uc-profile-safe-progression python tests/profile-safe-main-progression-browser.py
       - name: Definitive profile editor and Favourites account fixture
@@ -81,7 +83,10 @@ jobs:
       - name: Actual session profile account capability and freshness
         if: matrix.engine == 'chromium'
         timeout-minutes: 8
-        run: python tests/profile-account-capability-browser.py --out /tmp/uc-profile-account
+        run: |
+          for dev in desktop mobile narrow tablet; do
+            UC_FULL_DEVICES=$dev timeout --signal=TERM --kill-after=10s 90s python tests/profile-account-capability-browser.py --out /tmp/uc-profile-account/$dev
+          done
       - name: Real profile social link glyphs, destinations and responsive keyboard overflow
         if: matrix.engine == 'chromium'
         timeout-minutes: 8
