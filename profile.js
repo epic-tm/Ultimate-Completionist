@@ -362,147 +362,50 @@
    playerName.style.setProperty('--v12-name-colour',/^#[0-9a-f]{6}$/i.test(raw.nameColor||'')?readableAccent(raw.nameColor):'#FFFFFF');
    badge.style.color=m?.title?.color||'';
    if(m?.title)badge.textContent=m.title.name;
+   badge.hidden=!!m&&!m.title&&badge.textContent==='Ultimate Completionist';
    badge.title=visitor?'Equipped title':'Equip title';
    badge.classList.remove('ucAwardTitle');badge.style.removeProperty('--award-color');if(m?.title)UC.titleBadge(badge,m.title);else emblem(badge,titleIcon(badge.textContent));
    identity.querySelector('.ucAvatarStatus')?.remove();UC.statusBubble(identity,m?.status);
    summary.querySelector('.ucIntro')?.remove();
  }
- edit.onclick=()=>{if(visitor){const link=new URL(UC.playerID(visitor),document.baseURI).href;navigator.clipboard.writeText(link).catch(()=>prompt('Profile link',link));return}
-   openPanel('Edit Profile');panel.classList.add('profileEditorPanel');panel.classList.remove('ucBiographyEditing');const closeEditor=add('button','×','profileEditorClose',panel);closeEditor.type='button';closeEditor.setAttribute('aria-label','Close editor');closeEditor.onclick=()=>panel.close();
-   const uid=UC.uid,m=UC.self?.profile,initialAppearance=m?.appearance||prefs;
-   const draft={...prefs,...initialAppearance,founder:questStore.founder},originalAppearance={region:draft.region||'',avatar:draft.avatar||'',banner:draft.banner||'',frame:draft.frame||'None'};
-   const nextPresentation=presentation(draft),initialPresentation=JSON.stringify(nextPresentation);
-   let titleId=m?.title?.id||null,selectedTitle=titleId;const pinChanges=new Map();
-   const layout=add('div','','profileEditorLayout',panel),preview=add('div','','profileEditorPreview',layout),previewCover=add('div','','profilePreviewBanner',preview),previewIdentity=add('div','','profilePreviewIdentity',preview),previewMeta=add('div','','profilePreviewMeta',previewIdentity);
-   const previewName=add('span','','profilePreviewName',previewMeta),previewRegion=add('small','','',previewMeta),previewTitle=add('span','','profilePreviewTitle',previewMeta);
-   const config=add('div','','profileEditorConfig',layout),nav=add('div','','profileEditorTabs',config),pages=add('div','','profileEditorPages',config);
-   const keys=['Avatar','Banner','Status','Biography','Pinned','Colour',...(m?['Management']:[])],sections={};nav.classList.toggle('ucCompletionManagementTabs',!!m);let section='Avatar';
-   for(const name of keys){const button=add('button',name,'',nav);button.type='button';button.setAttribute('aria-pressed',String(name===section));const page=add('div','','profileEditorPage',pages);page.hidden=name!==section;sections[name]={button,page};button.onclick=()=>openSection(name)}
-   function openSection(name){section=name;panel.classList.toggle('ucBiographyEditing',name==='Biography');for(const [k,{button,page}] of Object.entries(sections)){button.setAttribute('aria-pressed',String(k===name));page.hidden=k!==name}if(name==='Pinned')drawPins();preview.hidden=name==='Management'||name==='Biography'||name==='Pinned'&&matchMedia('(max-width:600px)').matches;updatePreview()}
-   const avatarPage=sections.Avatar.page,bannerPage=sections.Banner.page,statusPage=sections.Status.page,bioPage=sections.Biography.page,pinPage=sections.Pinned.page,colourPage=sections.Colour.page;
-   if(sections.Management){const mg=sections.Management.page;add('p','Manage existing records and trophies separately from the public profile.','',mg);for(const [name,type] of [['Personal records','records'],['Hall of Fame trophies','trophies']]){const b=add('button',name,'',mg);b.type='button';b.onclick=()=>{if(UC.uid===uid&&confirm('Leave the editor? Unsaved edits are discarded.')){panel.close();setTimeout(()=>{if(UC.uid===uid)openLegacyManagement(type)},0)}}}}
-   const photo=add('div','','',avatarPage),decorationPage=add('div','','',avatarPage);decorationPage.hidden=true;
-   const avatarActions=add('div','','profileEditorActions',photo);
-   let previewPortrait,previewStatus,previewBannerSource,previewAvatarSource,previewFrame;
-   const settings=()=>({...draft,profilePresentation:nextPresentation});
-   function updatePreview(){
-     if(previewBannerSource!==draft.banner){previewBannerSource=draft.banner;previewCover.replaceChildren();if(draft.banner)picture(previewCover,'',draft.banner)}
-     imageTransform(previewCover.querySelector('img'),nextPresentation.bannerZoom,nextPresentation.bannerX,nextPresentation.bannerY);
-     previewCover.style.setProperty('--preview-banner-height',Math.max(76,Math.round(nextPresentation.bannerHeight*.44))+'px');
-     if(!previewPortrait){previewPortrait=avatar(previewIdentity,settings());previewIdentity.prepend(previewPortrait);previewAvatarSource=draft.avatar;previewFrame=draft.frame}
-     if(previewAvatarSource!==draft.avatar){previewAvatarSource=draft.avatar;const mask=previewPortrait.querySelector('.profileFaceMask');mask.replaceChildren();picture(mask,'face',draft.avatar,draft.founder?original:neutral)}
-     imageTransform(previewPortrait.querySelector('.face'),nextPresentation.avatarZoom,nextPresentation.avatarX,nextPresentation.avatarY);
-     if(previewFrame!==draft.frame){previewFrame=draft.frame;decorate(previewPortrait,draft.frame)}
-     previewPortrait.style.width=Math.max(50,Math.round(nextPresentation.avatarSize*.56))+'px';
-     previewName.replaceChildren();(UC.identity||UC.name)(previewName,m?{...m,name:displayName?.value||m.name}:null);
-     const code=draft.region||'',found=Array.from(country().options).find(o=>o.value===code);UCProfileRegion(previewRegion,code,found?.text||'International');
-     previewTitle.replaceChildren();const t=(UC.self?.titles||[]).find(t=>t.id===selectedTitle);if(t)UC.titleBadge(previewTitle,t);else previewTitle.textContent='Ultimate Completionist';
-     previewStatus?.remove();const st=statusInput?.value??m?.status;if(st){UC.statusBubble(previewIdentity,st);previewStatus=previewIdentity.querySelector('.ucAvatarStatus')}
-     preview.style.setProperty('--profile-accent',readableAccent(nextPresentation.accent));
-     bioInput?.setAccent(nextPresentation.accent);
-   }
-   function button(parent,text,fn,cls=''){const b=add('button',text,cls,parent);b.type='button';b.onclick=fn;return b}
-   function inputField(parent,label,value,max=2000,type='text'){const wrap=add('label',label,'profileEditorField',parent),input=add('input','','',wrap);input.type=type;input.maxLength=max;input.value=value||'';input.setAttribute('aria-label',label);return input}
-   const fieldStates={};
-   function urlEditor(parent,prop,label,actions){
-     const wrap=add('div','','profileUrlBox',parent),input=inputField(wrap,label,draft[prop],2000,'url'),msg=add('small','','profileInputMessage',wrap);input.placeholder='https://…';let timer;
-     fieldStates[prop]={input,msg,valid:true};
-     function check(){
-       const value=input.value.trim(),state=fieldStates[prop];state.valid=true;msg.textContent='';
-       if(value===originalAppearance[prop]){draft[prop]=originalAppearance[prop];updatePreview();return}
-       let u;try{u=value?new URL(value):null}catch{state.valid=false}
-       if(value&&(!u||u.protocol!=='https:'||u.username||u.password)){state.valid=false;msg.textContent='Use a direct HTTPS image URL.';return}
-       draft[prop]=value;updatePreview();
-       if(value){state.valid=false;msg.textContent='Checking image…';const img=new Image();img.referrerPolicy='no-referrer';
-         img.onload=()=>{if(input.value.trim()===value){state.valid=true;msg.textContent='Image ready.'}};
-         img.onerror=()=>{if(input.value.trim()===value){state.valid=false;msg.textContent='Image unavailable. Check or reset the link.'}};img.src=value}
-     }
-     input.oninput=()=>{clearTimeout(timer);fieldStates[prop].valid=false;msg.textContent='Checking…';timer=setTimeout(check,250)};
-     button(actions,'Change image',()=>{wrap.hidden=false;input.focus()});button(actions,'Reset',()=>{clearTimeout(timer);input.value='';check()});
-     wrap.hidden=true;
-     return input
-   }
-   function sliderValue(key){const v=nextPresentation[key],mobile=matchMedia('(max-width:759px)').matches;return key==='avatarSize'&&mobile?Math.round(v*.68)+' px (desktop '+v+')':key==='bannerHeight'&&mobile?Math.max(95,Math.round(v*.55))+' px (desktop '+v+')':v+(/Size|Height/.test(key)?' px':'%')}
-   function slider(parent,label,key,min,max,step){const row=add('label','','profileSlider',parent),name=add('span',label,'',row),out=add('output',sliderValue(key),'',row),input=add('input','','',row);input.type='range';input.min=min;input.max=max;input.step=step;input.value=nextPresentation[key];input.setAttribute('aria-label',label);input.oninput=()=>{nextPresentation[key]=+input.value;out.textContent=sliderValue(key);updatePreview()};return input}
-   urlEditor(photo,'avatar','Avatar image URL',avatarActions);
-   button(avatarActions,'Decoration ›',()=>{photo.hidden=true;decorationPage.hidden=false;options();});
-   for(const args of [['Avatar size','avatarSize',72,160,2],['Image zoom','avatarZoom',100,220,5],['Horizontal position','avatarX',0,100,1],['Vertical position','avatarY',0,100,1]])slider(photo,...args);
-   add('small','Size and crop are device-only until public appearance storage supports them.','profileDeviceNotice',photo);
-   button(decorationPage,'‹ Back to avatar',()=>{decorationPage.hidden=true;photo.hidden=false},'profileTextAction');
-   const current=add('p','','profileCurrentDecoration',decorationPage),search=inputField(decorationPage,'Search decorations','','80','search'),group=add('select','','',decorationPage);
-   group.setAttribute('aria-label','Decoration category');group.add(new Option('All existing collections','all'));for(const [g,items] of Object.entries(collections))group.add(new Option(g+' · '+Object.keys(items).length,g));
-   group.value=Object.keys(collections).find(k=>Object.hasOwn(collections[k],draft.frame))||'all';
-   const list=add('div','','frames',decorationPage),pager=add('div','','profilePickerPager',decorationPage);let pageNo=0;button(decorationPage,'Retry visible previews',()=>{options();if(previewPortrait)decorate(previewPortrait,draft.frame)},'profileTextAction');
-   function options(){
-     current.textContent='Selected: '+(draft.frame||'None')+' · '+Object.keys(decorations).length+' existing decorations'+(draft.frame&&draft.frame!=='None'&&!Object.hasOwn(decorations,draft.frame)?' · saved historical decoration not in this catalogue; retained':'');
-     list.replaceChildren();pager.replaceChildren();const q=search.value.trim().toLowerCase(),matches=Object.keys(q||group.value==='all'?decorations:collections[group.value]||{}).filter(x=>x.toLowerCase().includes(q)),pages=Math.max(1,Math.ceil(matches.length/24));pageNo=Math.min(pageNo,pages-1);
-     if(pages>1){const prev=button(pager,'Previous',()=>{pageNo--;options()});prev.disabled=pageNo===0;add('span',(pageNo+1)+' / '+pages,'',pager);const next=button(pager,'Next',()=>{pageNo++;options()});next.disabled=pageNo===pages-1}
-     for(const frame of [...(!q||'none'.includes(q)?['None']:[]),...matches.slice(pageNo*24,pageNo*24+24)]){
-       const b=button(list,'',()=>{if(b.disabled)return;draft.frame=frame;current.textContent='Selected: '+frame+' · '+Object.keys(decorations).length+' existing decorations';for(const item of list.children)item.setAttribute('aria-pressed',String(item===b));updatePreview()});
-       avatar(b,{...draft,frame,profilePresentation:defaultPresentation});add('span',frame,'',b);b.setAttribute('aria-pressed',String(frame===(draft.frame||'None')));
-     }
-     if(!matches.length&&q!=='none')add('small','No matches','',list)
-   }
-   search.oninput=()=>{pageNo=0;options()};group.onchange=()=>{pageNo=0;search.value='';options()};
-   add('small','Existing decorations load from their established sources. Unavailable artwork cannot be newly selected; your saved selection is retained.','profileDeviceNotice',decorationPage);
-   const bannerActions=add('div','','profileEditorActions',bannerPage);urlEditor(bannerPage,'banner','Header banner URL',bannerActions);
-   for(const args of [['Banner height','bannerHeight',120,360,5],['Image zoom','bannerZoom',100,200,5],['Horizontal position','bannerX',0,100,1],['Vertical position','bannerY',0,100,1]])slider(bannerPage,...args);
-   add('small','Size and crop are device-only until public appearance storage supports them.','profileDeviceNotice',bannerPage);
-   const statusMain=add('div','','',statusPage),countryPage=add('div','','',statusPage),titlePage=add('div','','',statusPage);countryPage.hidden=titlePage.hidden=true;
-   let displayName=null,statusInput=null,bioInput=null;
-   const initialFields={};
-   if(m){
-     displayName=inputField(statusMain,'Public display name',m.name,32);statusInput=inputField(statusMain,'Status',m.status,80);
-     initialFields.name=displayName.value;initialFields.status=statusInput.value;displayName.oninput=statusInput.oninput=updatePreview;
-     const row=add('div','','profileEditorActions',statusMain);button(row,'Country ›',()=>{statusMain.hidden=true;countryPage.hidden=false;drawCountries()});button(row,'Title ›',()=>{statusMain.hidden=true;titlePage.hidden=false;drawTitles()});
-     UC.profileEmojiPicker(statusMain,statusInput);
-     bioInput=ucBiography.editor(bioPage,m.bio||'',{emojiText:UC.profileEmojiText,emojiPicker:UC.profileEmojiPicker,accent:nextPresentation.accent});
-     add('small','Your bio and selected images are public. Formatting changes are saved only with Save.','profileDeviceNotice',bioPage);
-   }else{
-     add('small','Sign in to edit your public name, status, bio and awarded titles.','',statusMain);button(statusMain,'Country ›',()=>{statusMain.hidden=true;countryPage.hidden=false;drawCountries()});add('small','Sign in to edit your public bio.','',bioPage)
-   }
-   button(countryPage,'‹ Back to status',()=>{countryPage.hidden=true;statusMain.hidden=false},'profileTextAction');const qCountry=inputField(countryPage,'Search country or region','','80','search'),countryList=add('div','','profilePickerList',countryPage);
-   function drawCountries(){countryList.replaceChildren();const q=qCountry.value.toLowerCase().trim();for(const opt of Array.from(country().options).filter(o=>o.text.toLowerCase().includes(q)||o.value.toLowerCase().includes(q))){const b=button(countryList,'',()=>{draft.region=opt.value;drawCountries();updatePreview()});UCProfileRegion(b,opt.value,opt.text);b.setAttribute('aria-pressed',String((draft.region||'')===opt.value))}}
-   qCountry.oninput=drawCountries;
-   button(titlePage,'‹ Back to status',()=>{titlePage.hidden=true;statusMain.hidden=false},'profileTextAction');const qTitle=inputField(titlePage,'Search awarded titles','','80','search'),titleList=add('div','','profilePickerList',titlePage);
-   function drawTitles(){titleList.replaceChildren();const q=qTitle.value.toLowerCase().trim();if('default title'.includes(q)){const b=button(titleList,'Default title',()=>{selectedTitle=null;drawTitles();updatePreview()});b.setAttribute('aria-pressed',String(selectedTitle===null))}for(const t of (UC.self?.titles||[]).filter(t=>String(t.name).toLowerCase().includes(q))){const b=button(titleList,'',()=>{selectedTitle=t.id;drawTitles();updatePreview()});const visual=add('span','','',b);UC.titleBadge(visual,t);b.setAttribute('aria-pressed',String(selectedTitle===t.id))}add('small','Achievement titles remain in the title picker on your profile header.','',titleList)}
-   qTitle.oninput=drawTitles;
-   function drawPins(){pinPage.replaceChildren();if(!m){add('small','Sign in to pin a post.','',pinPage);return}add('small','Choose any existing post to pin or unpin. Changes apply only on Save; Cancel discards them. Create new content in Activity.','',pinPage);
-     for(const post of UC.self?.profile?.posts||[]){const item=add('div','','profilePinRow',pinPage),desired=pinChanges.has(post.id)?pinChanges.get(post.id):!!post.pinned;UC.postText(item,post.body);add('small',desired!==!!post.pinned?(desired?'Will pin on Save':'Will unpin on Save'):(post.pinned?'Currently pinned':'Not pinned'),'',item);button(item,desired?'Unpin on Save':'Pin on Save',()=>{const next=!desired;if(next===!!post.pinned)pinChanges.delete(post.id);else pinChanges.set(post.id,next);drawPins()})}
-     button(pinPage,'Open Activity to create a post',()=>{if(confirm('Leave the editor? Unsaved edits are discarded.')){panel.close();activityDate=null;tab=2;render();scroll.scrollTop=0}})
-   }
-   const choices=[['White','#FFFFFF'],['Gold','#F1C778'],['Rose','#F49AB4'],['Coral','#F18D88'],['Violet','#B5A2F5'],['Blue','#8AB7FB'],['Cyan','#75D4E5'],['Mint','#8CD7B1']];
-   add('h3','Profile accent','',colourPage);const swatches=add('div','','profileAccentChoices',colourPage);
-   const hex=inputField(colourPage,'Custom hex',nextPresentation.accent,7),native=add('input','','',colourPage);native.type='color';native.setAttribute('aria-label','Choose custom colour');native.value=nextPresentation.accent.toLowerCase();
-   function accent(value){if(!/^#[0-9a-f]{6}$/i.test(value))return;nextPresentation.accent=value.toUpperCase();hex.value=nextPresentation.accent;native.value=value.toLowerCase();for(const el of swatches.children)el.setAttribute('aria-pressed',String(el.dataset.colour===nextPresentation.accent));updatePreview()}
-   for(const [name,value] of choices){const b=button(swatches,name,()=>accent(value));b.dataset.colour=value;b.style.setProperty('--swatch',value);b.setAttribute('aria-pressed',String(nextPresentation.accent===value))}
-   hex.onchange=()=>accent(hex.value.trim());native.oninput=()=>accent(native.value);button(colourPage,'Reset to white',()=>accent('#FFFFFF'),'profileTextAction');add('small','Colour is device-only until public appearance storage supports it.','profileDeviceNotice',colourPage);
-   const actions=add('div','','profileEditorFooter',panel);add('small','Existing public fields save to your account. Size, crop and accent stay on this device.','',actions);
-   button(actions,'Cancel',()=>panel.close());const submit=button(actions,'Save',async()=>{
-     if(Object.values(fieldStates).some(f=>!f.valid)){alert('Check the image links before saving.');return}
-     if(m&&UC.uid!==uid){alert('Account changed. Reopen the editor.');panel.close();return}
-     const appearance={};for(const k of Object.keys(originalAppearance)){const value=draft[k]||(k==='frame'?'None':'');if(value!==originalAppearance[k])appearance[k]=value}
-     const changes={};if(Object.keys(appearance).length)changes.appearance=appearance;
-     if(m){for(const [key,input] of [['name',displayName],['status',statusInput]])if(input&&input.value!==initialFields[key])changes[key]=input.value;if(bioInput?.changed()){try{changes.bio=bioInput.value()}catch(e){alert(e.message);return}}if(selectedTitle!==titleId)changes.titleId=selectedTitle}
-     submit.disabled=true;
-     try{
-       if(m&&Object.keys(changes).length)await UC.saveProfile(changes,uid);
-       if(m)for(const [id,desired] of pinChanges){
-         if(UC.uid!==uid)throw Error('Account changed. Please reopen.');
-         const post=UC.self?.profile?.posts?.find(p=>p.id===id);
-         if(!post)throw Error('A selected post is no longer available.');
-         if(!!post.pinned!==desired)await UC.togglePostPin(id,uid);
-       }
-       prefs={...prefs,...(!m?appearance:{}),profilePresentation:nextPresentation};
-       if(m)Object.assign(prefs,UC.self?.profile?.appearance||{});
-       country().value=prefs.region||'';
-       try{localStorage.setItem(key,JSON.stringify(prefs))}catch{alert('Device-specific profile settings will last for this session only.')}
-       panel.close();render();
-     }catch(e){alert(e.message);if(section==='Pinned')drawPins()}finally{submit.disabled=false}
-   });
-   panel.addEventListener('close',()=>{panel.classList.remove('profileEditorPanel','ucBiographyEditing');list.replaceChildren()}, {once:true});
-   updatePreview();
- };
+ // Grouped account editor: expose only fields supported by the existing RPC.
+ const editorState=m=>{const a=m.appearance||{};return {...a,profilePresentation:{...presentation({...prefs,...a})},frame:a.frame||'None',region:a.region||'',avatar:a.avatar||'',banner:a.banner||'',name:m.name||'',status:m.status||'',bio:m.bio||'',titleId:m.title?.id??null,founder:!!m.founder}};
+ const editorTitle=(draft)=> (UC.self?.titles||[]).find(t=>t.id===draft.titleId)||null;
+ function renderEditorPreview(host,draft,variant){
+   host.replaceChildren();const p=presentation(draft),raw=draft.profilePresentation||{};host.style.setProperty('--preview-accent',raw.accent||'#C2C2C2');
+   const effective=k=>draft.imageDrafts?.[k]?.previewUrl||draft[k]||'';
+   const settings={...draft,avatar:effective('avatar'),banner:effective('banner'),profilePresentation:{...p,avatarSize:118}};
+   let ident,meta;
+   if(variant==='title'){ident=add('div','','ucDefTitlePreview',host);avatar(ident,settings);meta=ident}
+   else{const cover=add('div','','ucDefMiniCover',host);const i=picture(cover,'',settings.banner);if(i)i.dataset.ucImagePreview='banner';imageTransform(i,p.bannerZoom,p.bannerX,p.bannerY);ident=add('div','','ucDefMiniIdentity',host);avatar(ident,settings);meta=add('div','','ucDefMiniMeta',ident)}
+   const av=host.querySelector('.profileFaceMask .face');if(av)av.dataset.ucImagePreview='avatar';const name=add('span','','ucDefMiniName',meta);(UC.identity||UC.name)(name,{...UC.self?.profile,name:draft.name||'Guest'});const label=name.querySelector('.ucNameText'),check=name.querySelector('.ucCheck');if(label&&check&&label.textContent){const text=label.textContent,word=text.match(/^(.*\s)(\S{1,8})$/u),chars=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(text)].map(x=>x.segment):Array.from(text),last=word?word[2]:chars.pop();label.textContent=word?word[1]:chars.join('');const tail=add('span','','v12NameEnd',label);add('span',last,'v12NameTail',tail);tail.append(check)}name.style.color=/^#[0-9a-f]{6}$/i.test(raw.nameColor||'')?readableAccent(raw.nameColor):'#FFFFFF';
+   if(variant!=='title'&&draft.status){UC.statusBubble(ident,draft.status);ident.classList.add('ucDefWithStatus')}
+   const t=editorTitle(draft);if(t){const badge=add('span','','ucDefMiniTitle',meta);UC.titleBadge(badge,t)}
+   add('small','Profile preview','ucDefPreviewLabel',host);
+ }
+
+ async function saveDefinitive(d,old,k,uid){
+   if(!uid||UC.uid!==uid||UC.self?.profile?.id!==uid)throw Error('Sign in to save changes to your account.');
+   let changes;
+   if(k==='name'||k==='status')changes={[k]:d[k]};
+   else if(k==='biography')changes={bio:d.bio};
+   else if(k==='title')changes={titleId:d.titleId};
+   else if(['country','decoration','avatar','banner'].includes(k)){const prop=k==='country'?'region':k==='decoration'?'frame':k;changes={appearance:{[prop]:d[prop]}}}
+   else throw Error('This setting is not available.');
+   if(await UC.saveProfile(changes,uid)!==true)throw Error('Account save was not confirmed.');
+   if(UC.uid!==uid||UC.self?.profile?.id!==uid)throw Error('Account changed.');
+   const confirmed=UC.self.profile;
+   const accepted=k==='name'?confirmed.name===d.name.trim():k==='title'?(confirmed.title?.id??null)===d.titleId:k==='status'?confirmed.status===d.status:k==='biography'?confirmed.bio===d.bio:Object.entries(changes.appearance||{}).every(([prop,value])=>(confirmed.appearance?.[prop]??(prop==='frame'?'None':''))===value);
+   if(!accepted)throw Error('The saved value was not confirmed by your account. Your draft is retained.');
+   prefs={...prefs,...confirmed.appearance};country().value=prefs.region||'';render();return editorState(confirmed);
+ }
+ function openDefinitive(start){
+   if(visitor)return;const uid=UC.uid,m=UC.self?.profile;if(!uid||m?.id!==uid){alert('Sign in to edit your public profile.');return}
+   if(panel.open)return;
+   UCDefinitiveEditor.open({panel,profile:m,uid,state:editorState(m),start,capabilities:{account:false,media:false},renderAvatar:(host,d)=>avatar(host,d),isCurrent:()=>UC.uid===uid&&!visitor&&UC.self?.profile?.id===uid,titles:UC.self?.titles||[],countries:Array.from(country().options).map(o=>({value:o.value,text:o.text})),region:UCProfileRegion,titleBadge:UC.titleBadge,emojiText:UC.profileEmojiText,emojiPicker:UC.profileEmojiPicker,renderPreview:renderEditorPreview,save:(draft,old,k)=>saveDefinitive(draft,old,k,uid),manage:kind=>setTimeout(()=>{if(UC.uid===uid)openLegacyManagement(kind)},0)});
+ }
+ edit.onclick=()=>{if(visitor){const link=new URL(UC.playerID(visitor),document.baseURI).href;navigator.clipboard.writeText(link).catch(()=>prompt('Profile link',link));return}openDefinitive()};
+ badge.onclick=()=>openDefinitive('title');
 
  function showcases(data,parent=body){
    const earned=[...ucAllCategories.flatMap(d=>trees[d.id].filter(n=>n.kind!=='final'&&viewedProgress(d.id,n,data).complete).map(node=>({node,d,id:d.id+'/'+node.id}))),...ucArchiveCategories.flatMap(d=>(ucLegacyTrees[d.id]||[]).filter(n=>viewedProgress(d.id,n,data).complete).map(node=>({node,d,id:d.id+'/'+node.id})))].filter((x,i,all)=>all.findIndex(y=>y.id===x.id)===i);
@@ -777,16 +680,7 @@ function progression(candidates,claims,memberId,today){
    const host=add('div','','profileCorrectionCompletion ucCompletionHost',right);
    refreshCompletion(host,completionSnapshot,m);
    add('div','','profileCorrectionHeatmap ucHeatmapHost',layout);refreshMainProgression(data,m);
-   // Preserve the actual pinned post from the published Main.
-   const pinned=(Array.isArray(m?.posts)?m.posts:[]).filter(p=>p.pinned).slice(0,1);
-   if(pinned.length){
-     const pin=add('div','','profileMainPin profileMainPosts',layout);add('h3','Pinned','',pin);
-     UC.publicPosts(pin,{...m,posts:pinned});
-     for(const card of pin.querySelectorAll('.ucCard')){
-       const byline=document.createElement('div');byline.className='profilePostByline';
-       avatar(byline,{avatar:viewedPrefs().avatar,founder:!!m?.founder});add('span',m?.name||'Member','',byline);card.prepend(byline);
-     }
-   }
+
  }
  function activityOptions(m,data){
    const progression=progressionView(data,m);
@@ -805,9 +699,8 @@ function progression(candidates,claims,memberId,today){
    const m=visitor||UC.self?.profile;
    // Routine task refreshes retain the biography's independent scroll and
    // connected animated media. Refresh genuine progress while the public
-   // identity, biography and selected pin have not changed.
-   const pinned=(Array.isArray(m?.posts)?m.posts:[]).filter(p=>p.pinned).slice(0,1);
-   const v=viewedPrefs(),sig=JSON.stringify([UC.uid||null,!!visitor,m?.id||null,m?.bio||'',m?.name||'',m?.founder||false,v.avatar||'',pinned]);
+   // identity and biography have not changed.
+   const v=viewedPrefs(),sig=JSON.stringify([UC.uid||null,!!visitor,m?.id||null,m?.bio||'',m?.name||'',m?.founder||false,v.avatar||'']);
    const completionHost=body.querySelector('.ucCompletionHost');
    if(tab===0&&sig===mainSignature&&body.querySelector('.profileCorrectionBio')&&completionHost){refreshCompletion(completionHost,completionSnapshot,m);refreshMainProgression(data,m);return}
    mainSignature=tab===0?sig:null;
@@ -825,7 +718,7 @@ function progression(candidates,claims,memberId,today){
    dialog.close();render();legacyManagement?.();
  };
  form.querySelector('[type=button]').onclick=()=>dialog.close();
- tabs.forEach((b,i)=>b.onclick=()=>{tab=i;activityDate=null;render();scroll.scrollTop=0});
+ tabs.forEach((b,i)=>b.onclick=()=>{const y=scroll.scrollTop;tab=i;activityDate=null;render();scroll.scrollTop=y});
  function leaveProfile(){UCProfileActivity.destroy(body);destroyCollection();destroyMainProgression();activityDate=null;legacySection=null;mainSignature=null;visitor=null;history.replaceState({},'',document.baseURI+'#profile');returnToMenu()}
  root.querySelector('#pBack').onclick=leaveProfile;
  root.onclick=e=>{if(e.target.closest('button'))playClick()};

@@ -49,8 +49,8 @@ with sync_playwright() as pw:
   ed=p.locator('.ucBiographyEditor');ed.wait_for();area=ed.get_by_label('Public bio')
   assert area.input_value()==fixture_source
   # Cancel preserves raw row and no save RPC; re-open, unchanged Save is no-op.
-  p.get_by_role('button',name='Cancel',exact=True).click();assert p.evaluate('bioFixture.m.bio')==fixture_source
-  p.locator('#identity .v12Edit').click();p.get_by_role('button',name='Biography',exact=True).click();p.locator('.profileEditorFooter button').filter(has_text='Save').click();assert p.evaluate('bioFixture.calls.filter(x=>x.op==="save").length')==0
+  p.get_by_role('button',name='Cancel',exact=True).click();p.get_by_role('button',name='Close Edit Profile').click();assert p.evaluate('bioFixture.m.bio')==fixture_source
+  p.locator('#identity .v12Edit').click();p.get_by_role('button',name='Biography',exact=True).click();assert p.locator('.ucDefApply').is_disabled();p.get_by_role('button',name='Cancel',exact=True).click();p.get_by_role('button',name='Close Edit Profile').click();assert p.evaluate('bioFixture.calls.filter(x=>x.op==="save").length')==0
   p.locator('#identity .v12Edit').click();p.get_by_role('button',name='Biography',exact=True).click();ed=p.locator('.ucBiographyEditor');area=ed.get_by_label('Public bio')
   # Failed extension at persisted length must remain unchanged.
   area.fill('x'*2000);area.evaluate('(e)=>{e.setSelectionRange(0,2000);e.dispatchEvent(new Event("select"))}');ed.get_by_role('button',name='Profile Accent',exact=True).click();assert area.input_value()=='x'*2000
@@ -90,11 +90,10 @@ with sync_playwright() as pw:
    if gifloc.screenshot()!=first:animated=True;break
   assert animated
   snap('editor-media')
-  # Change accent in same editor, return to Biography; semantic source unchanged.
-  p.get_by_role('button',name='Colour',exact=True).click();p.get_by_role('button',name='Mint',exact=True).click();p.get_by_role('button',name='Biography',exact=True).click()
-  assert area.input_value()==full;assert accent.evaluate('e=>getComputedStyle(e).color')=='rgb(140, 215, 177)'
-  p.locator('.profileEditorFooter button').filter(has_text='Save').click();p.wait_for_function("bioFixture.m.bio.startsWith('<!--uc-bio:v1:legacy-->')")
-  assert bio.locator('.ucBioProfileAccent').inner_text()=='Accent text';assert bio.locator('.ucBioProfileAccent').evaluate('e=>getComputedStyle(e).color')=='rgb(140, 215, 177)'
+  # Existing accent is retained; new account-backed accent changes are gated.
+  assert area.input_value()==full;assert accent.evaluate('e=>getComputedStyle(e).color')=='rgb(138, 183, 251)'
+  p.locator('.ucDefApply').click();p.locator('.ucDefEditor[data-editor-page=menu]').wait_for();p.get_by_role('button',name='Close Edit Profile').click();p.wait_for_function("bioFixture.m.bio.startsWith('<!--uc-bio:v1:legacy-->')")
+  assert bio.locator('.ucBioProfileAccent').inner_text()=='Accent text';assert bio.locator('.ucBioProfileAccent').evaluate('e=>getComputedStyle(e).color')=='rgb(138, 183, 251)'
   assert bio.locator('img.ucAFMImage').count()==2
   rects=bio.locator('img.ucAFMImage').evaluate_all('(xs)=>xs.map(e=>{const r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return {left:r.left-p.left,right:p.right-r.right}})')
   assert abs(rects[0]['left']-rects[0]['right'])<2 and abs(rects[1]['right'])<2,rects
@@ -104,10 +103,10 @@ with sync_playwright() as pw:
   assert bio.locator('.ucAFM').evaluate('e=>getComputedStyle(e).fontFamily').startswith('"UC UI Body"')
   # Existing persisted semantic source responds to later accent changes without another bio save.
   public=p.evaluate('bioFixture.m.bio')
-  p.locator('#identity .v12Edit').click();p.get_by_role('button',name='Colour',exact=True).click();p.get_by_role('button',name='Rose',exact=True).click();p.locator('.profileEditorFooter button').filter(has_text='Save').click()
+  p.evaluate("()=>{const k='uc-profile-v1:'+UC.uid;const v=JSON.parse(localStorage.getItem(k)||'{}');v.profilePresentation={...(v.profilePresentation||{}),accent:'#F49AB4'};localStorage.setItem(k,JSON.stringify(v));applyMember(UC.self)}")
   assert bio.locator('.ucBioProfileAccent').evaluate('e=>getComputedStyle(e).color')=='rgb(244, 154, 180)';assert p.evaluate('bioFixture.m.bio')==public
   # No rewrite of existing extension; re-open persisted source.
-  p.locator('#identity .v12Edit').click();p.get_by_role('button',name='Biography',exact=True).click();assert p.locator('.ucBiographyEditor textarea').input_value()==full;p.get_by_role('button',name='Cancel',exact=True).click()
+  p.locator('#identity .v12Edit').click();p.get_by_role('button',name='Biography',exact=True).click();assert p.locator('.ucBiographyEditor textarea').input_value()==full;p.get_by_role('button',name='Cancel',exact=True).click();p.get_by_role('button',name='Close Edit Profile').click()
   # Secure direct parser adversarial fixtures, Activity raw extension remains neutral.
   security=p.evaluate('''()=>{const p=document.createElement('div');document.body.append(p);const raw='<span data-uc-bio-color="url(javascript:alert(1))" style="position:fixed" onclick="alert(1)">bad</span><span data-uc-bio-size="999" data-uc-bio-color="accent">safe</span><img src="data:image/svg+xml,bad" onerror="alert(1)"><script>alert(1)</script><a href="javascript:alert(1)">x</a><img src="file:///secret"><iframe src="https://example.com"></iframe>';ucBiography.render(p,ucBiography.encode(raw,'afm',true));const o={scripts:p.querySelectorAll('script,iframe,[onclick],[onerror]').length,unsafeImages:p.querySelectorAll('img').length,badStyle:p.querySelector('span').getAttribute('style'),badSize:p.querySelector('[data-bio-size]')?.dataset.bioSize||null,accent:p.querySelectorAll('.ucBioProfileAccent').length,unsafeLinks:p.querySelectorAll('a').length};p.replaceChildren();ucAFM.render(p,raw,{mode:'afm'});o.activityAccent=p.querySelectorAll('.ucBioProfileAccent').length;p.remove();return o}''')
   assert security=={'scripts':0,'unsafeImages':0,'badStyle':None,'badSize':None,'accent':1,'unsafeLinks':0,'activityAccent':0},security

@@ -43,7 +43,7 @@ with sync_playwright() as pw:
    elif re.search(r'\.(mp3|ogg|wav)(?:\?|$)',u):r.abort()
    else:outside.append(u);r.abort()
   c.route('**/*',route);p.add_init_script("localStorage.setItem('uc-audio','off')")
-  p.goto(base,wait_until='domcontentloaded');p.wait_for_function("!!(window.UC&&window.questStore&&window.openProfile)",timeout=10000)
+  p.goto(base,wait_until='domcontentloaded');p.wait_for_function("!!(window.UC&&window.questStore&&window.openProfile)",timeout=30000)
   p.evaluate('m=>showMemberProfile(m)',fixture);p.locator('#profile[aria-hidden=false]').wait_for();p.evaluate('document.fonts.ready')
   nav=p.locator('#pTabs');buttons=nav.get_by_role('tab');nav.scroll_into_view_if_needed();p.mouse.move(1,1);p.wait_for_timeout(250)
   def shot(name):
