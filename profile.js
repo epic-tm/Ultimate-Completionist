@@ -394,7 +394,10 @@
    else throw Error('This setting is not available.');
    if(await UC.saveProfile(changes,uid)!==true)throw Error('Account save was not confirmed.');
    if(UC.uid!==uid||UC.self?.profile?.id!==uid)throw Error('Account changed.');
-   prefs={...prefs,...UC.self.profile.appearance};country().value=prefs.region||'';render();return editorState(UC.self.profile);
+   const confirmed=UC.self.profile;
+   const accepted=k==='name'?confirmed.name===d.name.trim():k==='title'?(confirmed.title?.id??null)===d.titleId:k==='status'?confirmed.status===d.status:k==='biography'?confirmed.bio===d.bio:Object.entries(changes.appearance||{}).every(([prop,value])=>(confirmed.appearance?.[prop]??(prop==='frame'?'None':''))===value);
+   if(!accepted)throw Error('The saved value was not confirmed by your account. Your draft is retained.');
+   prefs={...prefs,...confirmed.appearance};country().value=prefs.region||'';render();return editorState(confirmed);
  }
  function openDefinitive(start){
    if(visitor)return;const uid=UC.uid,m=UC.self?.profile;if(!uid||m?.id!==uid){alert('Sign in to edit your public profile.');return}

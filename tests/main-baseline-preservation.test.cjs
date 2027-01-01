@@ -25,7 +25,7 @@ const original={
  'profile-spotlight.css':'cc0050e491ef22b7f4ce57a061f6423f47353faa9a37a29b2ebfaee7e9a29f2c',
  'profile-spotlight.js':'b3fbf0702b269150b110dc0e60df66c97cb76dbf3c0ef131f988c5acba867cfd',
  'uc-recorded-display.js':'dabe9d37305ed20b995bcec4d0d42dcb75fcefe9e9c4c20c5189a436cbdb7003',
- 'profile.js':'1f55c6fa255f3c9ad00eb91462380ad81aa54b4f7673e8b78d2bc5ab18bab102',
+ 'profile.js':'5e00e7f8dfa302bfc76c484ef1272fb06658b1ea38ebe74996bfd74c5c8e011a',
  'profile.css':'98f8522f9df4f110051bdbe95c0803cf9ae6c9d39fa627dbd719378932c5f65b',
  'social.js':'1d910c6c6eac9495983896bb97b1901221f8d368f7006d3e0e0c3809c8722469',
  'uc-afm.js':'88d04c04b6a20373d8827f25663f5352ca02aab13989cd88be2d5525a18096da',
