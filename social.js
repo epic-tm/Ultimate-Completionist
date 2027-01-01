@@ -117,6 +117,7 @@
   const next=await api('self');guard();
   self=next;window.refreshFeatureLocks?.();if(window.questStore?.key==='uc-quests-v1:'+uid)questStore.setFounder(founder());await loadEmojis().catch(console.warn);guard();
   const ranking=await api('directory');guard();self.rank=ranking.find(m=>m.id===uid&&m.score)?.place;
+  await discoverActivity(uid);guard();
   window.applyMember?.(self);name($('dProfile').querySelector('strong'),me());
   $('ucID').textContent=playerID(me())?'Player ID · '+playerID(me()):'Player ID unavailable';$('ucPublic').hidden=false;$('ucAdmin').hidden=!admin();
   $('ucReview').hidden=!eligibleEvidence();$('ucReview').textContent=eligibleReview()?'Evidence & reviews':'My achievement evidence';
@@ -199,6 +200,58 @@
  }
  // Existing social RPC only. Bind the mutation to the exact authenticated session token;
  // the legacy endpoint has no expectedActor field and the token may otherwise switch in-flight.
+ // Discover capability without indefinitely blocking the legacy profile. A slow
+ // verified response may enable Activity later; stale session responses are ignored.
+ let activityCapability=null;
+ function activityAvailable(){return !!activityCapability?.enabled&&activityCapability.client===db&&activityCapability.epoch===epoch&&activityCapability.uid===user?.id&&me()?.id===user?.id}
+ async function discoverActivity(uid){
+  const current=epoch,client=db;
+  if(!client||!uid||user?.id!==uid||me()?.id!==uid)return false;
+  const previous=activityCapability;
+  if(previous?.client===client&&previous.epoch===current&&previous.uid===uid){
+   if(previous.enabled)return true;
+   if(previous.pending||Date.now()<previous.retryAfter)return false;
+  }
+  const result={client,epoch:current,uid,enabled:false,pending:true,retryAfter:0};activityCapability=result;
+  const valid=()=>activityCapability===result&&client===db&&current===epoch&&user?.id===uid&&me()?.id===uid;
+  let softTimer,hardTimer,late=false,controller;
+  const complete=(async()=>{
+   try{
+    let rpc=client.rpc('uc_activity_api',{op:'capabilities',p:{expectedActor:uid}});
+    if(typeof rpc?.abortSignal==='function'){controller=new AbortController();rpc=rpc.abortSignal(controller.signal)}
+    const response=await Promise.race([Promise.resolve(rpc),new Promise(resolve=>{hardTimer=setTimeout(()=>{controller?.abort();resolve(null)},20000)})]);
+    if(!valid())return false;
+    result.enabled=!response?.error&&response?.data?.version===1&&response?.data?.activity===true;
+    if(result.enabled&&late)window.dispatchEvent(new Event('uc:activity-capability'));
+    return result.enabled;
+   }catch{return false}finally{clearTimeout(hardTimer);result.pending=false;result.retryAfter=Date.now()+30000}
+  })();
+  try{return await Promise.race([complete,new Promise(resolve=>{softTimer=setTimeout(()=>{late=true;resolve(false)},2500)})])}finally{clearTimeout(softTimer)}
+ }
+ // Bind every request to the exact authenticated session both client- and server-side.
+ async function activityTransport(op,p={},expectedUid=user?.id){
+  if(!activityAvailable())throw Error('Enhanced Activity is unavailable.');
+  const current=epoch,uid=user?.id,client=db;
+  const guard=()=>{if(!client||client!==db||current!==epoch||!uid||user?.id!==uid||me()?.id!==uid||expectedUid!==uid)throw Error('Account changed. Reopen Activity.');};guard();
+  if(!['list','create','update','delete','pin'].includes(op)||typeof p.profile!=='string'||!p.profile)throw Error('Invalid Activity request.');
+  const {data:sessionData,error:sessionError}=await client.auth.getSession();guard();
+  const session=sessionData?.session;if(sessionError||session?.user?.id!==uid||typeof session.access_token!=='string'||!session.access_token)throw Error('Sign in again before changing Activity.');
+  const rpc=client.rpc('uc_activity_api',{op,p:{...p,expectedActor:uid}});
+  if(typeof rpc.setHeader!=='function')throw Error('Account connection cannot safely commit this action. Reconnect.');
+  const {data,error}=await rpc.setHeader('Authorization','Bearer '+session.access_token);guard();if(error)throw Error(error.message);
+  if(op==='list'){
+   if(!data||!Array.isArray(data.entries)||data.entries.length>100||!(data.next===null||typeof data.next==='object'))throw Error('Activity response unavailable.');
+   return data;
+  }
+  if(op==='delete'){if(data?.deleted!==true)throw Error('Activity deletion was not confirmed. Reopen Activity before retrying.');return data}
+  const e=data?.entry;
+  const same=!!e&&e.id===(op==='create'?p.requestId:p.id)&&e.recipient?.id===p.profile&&e.author?.id===uid&&e.kind===(op==='create'?(uid===p.profile?'post':'message'):p.kind)&&Number.isInteger(e.version)&&e.version>0;
+  if(!same||(op==='create'&&e.body!==p.body)||(op==='update'&&(e.body!==p.body||e.version<=p.version))||(op==='pin'&&(e.pinned!==p.pinned||e.version<=p.version)))throw Error('Activity action was not confirmed. Reopen Activity before retrying.');
+  return data;
+ }
+ async function refreshActivityPosts(uid){
+  const current=epoch,client=db;const guard=()=>{if(!client||client!==db||current!==epoch||user?.id!==uid||me()?.id!==uid)throw Error('Account changed. Reopen Activity.')};guard();await refresh();guard();return true
+ }
  const pendingActivityActions=new Set();
  async function activityLegacyTransport(op,p={},expectedUid=user?.id){
   const current=epoch,uid=user?.id,client=db;
@@ -381,7 +434,7 @@
    const {error}=await db.auth.updateUser({password:password.value});if(error)throw error;p.replaceChildren();make(p,'p','Your new password is active.')
   })
  });
- window.UC={publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,saveProfile,refreshEditorAccount,profileTextEditor:editor,richEditor,postText,profileEmojiPicker:picker,profileEmojiText:emojiText,togglePostPin,activityLegacyTransport,formatted,mine,name,identity:name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:id=>saveProfile({titleId:id})};
+ window.UC={publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,saveProfile,refreshEditorAccount,profileTextEditor:editor,richEditor,postText,profileEmojiPicker:picker,profileEmojiText:emojiText,togglePostPin,activityLegacyTransport,activityTransport,refreshActivityPosts,discoverActivity:()=>discoverActivity(user?.id),get activityAvailable(){return activityAvailable()},formatted,mine,name,identity:name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:id=>saveProfile({titleId:id})};
  addEventListener('load',()=>{const id=location.pathname.match(/\/([0-9]{6})\/?$/)?.[1]||new URLSearchParams(location.search).get('member');if(id&&(/^[0-9]{1,6}$/.test(id)||/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))handle(async()=>{await window.connectUC();await visit(id)})()})
 })();
 
