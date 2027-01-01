@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');const F=require('../uc-favourites.js');
+const id=n=>`10000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
+const e=(i,cover={type:'url',url:'https://example.com/image.png'})=>({id:id(i),name:'Entry '+i,cover,link:''});
+const c=(entries,name='Category')=>[{id:id(999),name,entries}];
+assert.deepEqual(F.normalise(c([e(1)])),c([e(1)]));
+assert.deepEqual(F.normalise(c([e(1,{type:'asset',assetId:id(100),url:'https://example.com/temporary-signed.png'})]))[0].entries[0].cover,{type:'asset',assetId:id(100)});
+assert.equal(F.readable(c([e(1,{type:'asset',assetId:id(100)})])).length,1);
+assert.equal(F.readable(undefined),null);assert.equal(F.readable([{name:'Fake',entries:[]}]),null);
+assert.deepEqual(F.normalise(c([])),c([]));assert.deepEqual(F.normalise([]),[]);
+for(const bad of ['http://example.com/a.png','https://127.0.0.1/p.png','https://localhost/a','https://example.local/a','https://[::1]/a','https://user:pass@host.test/a','data:image/png;base64,abc','javascript:alert(1)','https://example.com/a b','https://art.example.test/a','https://example.com:8443/a','https://example.com/a\\b'])assert.equal(F.safeImageURL(bad),'',bad);
+for(const bad of [{type:'upload'},{type:'asset',assetId:'bad'},{type:'url',url:'https://localhost/a'},null,{type:'url',url:'javascript:alert(1)'}])assert.throws(()=>F.normalise(c([e(1,bad)])));
+assert.equal(F.normalise(c([e(1,{type:'upload'})]),{pending:{[id(1)]:{name:'fixture.png'}}})[0].entries[0].cover.type,'upload');
+assert.throws(()=>F.normalise(c([e(1),e(1)])));assert.throws(()=>F.normalise(c([e(999)])));assert.throws(()=>F.normalise(c([e(1)],'  ')));
+assert.throws(()=>F.normalise(c([{...e(1),name:'\u0000bad'}])));assert.throws(()=>F.normalise(c([{...e(1),link:'javascript:alert(1)'}])));
+assert.deepEqual(F.normalise(c([{...e(1),crop:{x:50,y:0,zoom:2}}]))[0].entries[0].crop,{zoom:2,x:50,y:0});for(const crop of [{x:-1,y:50,zoom:2},{x:50,y:100,zoom:4.01},{x:50,y:NaN,zoom:2},{x:50,y:100,zoom:2,malicious:true}])assert.throws(()=>F.normalise(c([{...e(1),crop}])));
+assert.throws(()=>F.normalise(c(Array.from({length:101},(_,i)=>e(i+1)))));assert.throws(()=>F.normalise(Array.from({length:21},(_,i)=>({id:id(i+1),name:'C',entries:[]}))));
+const extensive=Array.from({length:4},(_,j)=>({id:id(j+900),name:'C'+j,entries:Array.from({length:100},(_,i)=>e(j*100+i+1))}));assert.equal(F.normalise(extensive).flatMap(x=>x.entries).length,400);assert.throws(()=>F.normalise([...extensive,{id:id(950),name:'Extra',entries:[e(800)]}]));
+const reordered=c([e(10),e(1)]);assert.deepEqual(F.normalise(reordered)[0].entries.map(x=>x.id),[id(10),id(1)]);console.log('PASS model: ordering, no fallback, HTTPS and private target safety, immutable asset references, crop validation, 20/100/400 bounds, duplicate IDs');

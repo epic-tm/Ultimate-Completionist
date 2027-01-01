@@ -1,6 +1,6 @@
 /* Approved profile composition correction, private review-only.
    Header geometry retains V12 construction, explicit saved dimensions and crop. */
-#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .v4Display .profileSummary #identity{
+#profile:is(.profileMain,.profileCompletionist,.profileFavourites,.profileActivity) #pScroll .v4Display .profileSummary #identity{
  --v12-margin:16px;--v12-rail-height:30px;--v12-value-size:37px;
  --height:var(--profile-banner-height,140px);--size:var(--profile-avatar-size,118px);
  padding:0 0 3px;grid-template-rows:auto var(--height) minmax(calc(var(--size)/2 + 7px),auto) auto auto;
@@ -16,7 +16,7 @@
 #profile #pScroll .v4Display .profileSummary #identity #titleBadge{min-height:24px;padding-top:2px;padding-bottom:2px}
 #profile #pScroll .v4Display .profileSummary #identity .v12StatCell{min-height:57px;gap:4px}
 #profile #pScroll .v4Display .profileSummary #identity .v12Footer{min-height:27px;padding-top:3px}
-#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .v4Display .profileSummary #identity.v12NoBanner{--height:0px;grid-template-rows:auto 0 minmax(calc(var(--size) + 22px),auto) auto auto}
+#profile:is(.profileMain,.profileCompletionist,.profileFavourites,.profileActivity) #pScroll .v4Display .profileSummary #identity.v12NoBanner{--height:0px;grid-template-rows:auto 0 minmax(calc(var(--size) + 22px),auto) auto auto}
 /* General profile body text; achievement tiles and personal content keep their own visual language. */
 #profile #pContent{font-family:"UC V12 Plex",Arial,sans-serif;line-height:1.35;text-shadow:none}
 #profile #pContent :is(.radar,.year,.domainList,.statDetail,.statChart)>h3,
@@ -39,7 +39,7 @@
 #profile .profileCorrectionSlot small{margin:0;font:400 12px/1.2 "UC V12 Plex",Arial,sans-serif;color:#a8a8a8;text-shadow:none}
 #profile .profileCorrectionHeatmap,#profile .profileCorrectionGallery{min-height:50px}
 @media(max-width:759px){
- #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .v4Display .profileSummary #identity{--size:calc(var(--profile-avatar-size,118px)*.68);--height:max(95px,calc(var(--profile-banner-height,140px)*.55));--v12-margin:8px;--v12-rail-height:42px;--v12-value-size:27px;padding:0 0 3px;grid-template-rows:auto var(--height) minmax(calc(var(--size)/2 + 10px),auto) auto auto}
+ #profile:is(.profileMain,.profileCompletionist,.profileFavourites,.profileActivity) #pScroll .v4Display .profileSummary #identity{--size:calc(var(--profile-avatar-size,118px)*.68);--height:max(95px,calc(var(--profile-banner-height,140px)*.55));--v12-margin:8px;--v12-rail-height:42px;--v12-value-size:27px;padding:0 0 3px;grid-template-rows:auto var(--height) minmax(calc(var(--size)/2 + 10px),auto) auto auto}
  #profile #pScroll .v4Display .profileSummary #identity .v12Rail{padding:0 19px;min-height:42px;margin-bottom:5px}
  #profile #pScroll .v4Display .profileSummary #identity .v12Rail::before,#profile #pScroll .v4Display .profileSummary #identity .v12Rail::after{width:12px;height:12px;box-shadow:inset 0 0 0 2px #454545}
  #profile #pScroll .v4Display .profileSummary #identity .v12Rail .v12Edit{min-height:42px}
@@ -52,7 +52,7 @@
  #profile .profileMainCanvas.profileCorrectionCanvas{gap:8px}
  #profile .profileCorrectionHeatmap,#profile .profileCorrectionGallery{min-height:54px}
 }
-@media(max-width:350px){#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .v4Display .profileSummary #identity{--v12-margin:5px;--v12-value-size:23px}}
+@media(max-width:350px){#profile:is(.profileMain,.profileCompletionist,.profileFavourites,.profileActivity) #pScroll .v4Display .profileSummary #identity{--v12-margin:5px;--v12-value-size:23px}}
 /* Keep previously verified tablet identity and stat separation. */
 @media(min-width:760px) and (max-width:999px){
  #profile #pScroll .v4Display .profileSummary #identity .v12IdentityCore{gap:20px}
@@ -61,13 +61,13 @@
    scroll viewport must not crop the decoration at its left edge. Keep the
    actual saved portrait size/crop and aligned left identity lane intact. */
 @media(max-width:759px){
- #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .v4Display .profileSummary #identity:has(.portrait img.decoration){
+ #profile:is(.profileMain,.profileCompletionist,.profileFavourites,.profileActivity) #pScroll .v4Display .profileSummary #identity:has(.portrait img.decoration){
   --v12-margin:max(8px,calc(var(--size)*.10 + 1px));--v12-original-right:8px;
  }
  #profile #pScroll .v4Display .profileSummary #identity:has(.portrait img.decoration) :is(.v12IdentityCore,.v12Footer){margin-right:var(--v12-original-right)}
 }
 @media(max-width:350px){
- #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .v4Display .profileSummary #identity:has(.portrait img.decoration){
+ #profile:is(.profileMain,.profileCompletionist,.profileFavourites,.profileActivity) #pScroll .v4Display .profileSummary #identity:has(.portrait img.decoration){
   --v12-margin:max(5px,calc(var(--size)*.10 + 1px));--v12-original-right:5px;
  }
 }

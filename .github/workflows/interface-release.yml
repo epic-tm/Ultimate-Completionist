@@ -30,6 +30,7 @@ jobs:
           node tests/profile-completion-overview.test.cjs
           node tests/profile-completionist-collection.test.cjs
           node tests/profile-recorded-display.test.cjs
+          node tests/profile-definitive-favourites-model.test.cjs
   browser:
     strategy:
       fail-fast: false
@@ -70,6 +71,17 @@ jobs:
           python tests/profile-completion-overview-browser.py
           python tests/profile-completionist-collection-browser.py --screenshots /tmp/uc-profile-collection
           UC_SAFE_PROGRESS_OUT=/tmp/uc-profile-safe-progression python tests/profile-safe-main-progression-browser.py
+      - name: Definitive profile editor and Favourites account fixture
+        if: matrix.engine == 'chromium'
+        timeout-minutes: 8
+        run: |
+          python tests/definitive-editor-review-browser.py --out /tmp/uc-definitive-editor
+          UC_FAV_OUT=/tmp/uc-definitive-favourites python tests/profile-favourites-integrated-browser.py
+          UC_BIO_MEDIA_OUT=/tmp/uc-biography-original python tests/profile-biography-original-integrated-browser.py
+      - name: Actual session profile account capability and freshness
+        if: matrix.engine == 'chromium'
+        timeout-minutes: 8
+        run: python tests/profile-account-capability-browser.py --out /tmp/uc-profile-account
       - name: Dashboard regression and accessibility
         run: |
           python tests/dashboard-browser.py --engine ${{ matrix.engine }} --screenshots /tmp/uc-dashboard
@@ -98,4 +110,8 @@ jobs:
             /tmp/uc-profile-collection
             /tmp/uc-profile-overview
             /tmp/uc-profile-safe-progression
+            /tmp/uc-definitive-editor
+            /tmp/uc-definitive-favourites
+            /tmp/uc-biography-original
+            /tmp/uc-profile-account
           if-no-files-found: warn

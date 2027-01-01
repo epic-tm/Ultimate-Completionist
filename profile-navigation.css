@@ -1,5 +1,5 @@
 /* V5: independent mechanical selector within the continuous V4 display. */
-#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs.v5Tabs{
+#profile:is(.profileMain,.profileCompletionist,.profileFavourites,.profileActivity) #pTabs.v5Tabs{
   --cut:clamp(7px,.8vw,13px);--groove:clamp(4px,.7vw,10px);--track:clamp(4px,.42vw,6px);
   --nav-pad:clamp(5px,.5vw,7px);--motion:190ms;--hover-motion:120ms;
   position:relative;isolation:isolate;display:grid;grid-template-columns:25fr 46fr 29fr;
@@ -34,7 +34,7 @@
 #profile #pTabs.v5Tabs[data-active="2"] .v5Indicator{left:calc(71% - var(--cut) + var(--groove));width:calc(29% + var(--cut) - var(--groove))}
 #profile #pTabs.v5Tabs .v5Separator{position:absolute;top:0;bottom:calc(var(--track) + 3px);width:calc(var(--cut)*2 + 2px);left:calc(25% - var(--cut) - 1px);background:#606060;clip-path:polygon(calc(100% - 2px) 0,100% 0,2px 100%,0 100%)}
 #profile #pTabs.v5Tabs .v5Separator.v5Second{left:calc(71% - var(--cut) - 1px)}
-#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs.v5Tabs button{
+#profile:is(.profileMain,.profileCompletionist,.profileFavourites,.profileActivity) #pTabs.v5Tabs button{
   position:relative;isolation:isolate;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;
   gap:clamp(2px,.3vw,4px);width:100%;min-width:0;margin:0;
   min-height:clamp(48px,4.2vw,60px);padding:4px 2px;box-sizing:border-box;
@@ -69,8 +69,8 @@
 #profile #pTabs.v5Tabs button[aria-pressed=false]:active .v5Number{color:#fff}
 #profile #pTabs.v5Tabs button:focus-visible .v5Label{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:759px),(max-height:540px) and (orientation:landscape){
- #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs.v5Tabs{--cut:8px;--groove:4px;--nav-pad:5px;border-width:2px;box-shadow:inset 0 0 0 2px #303030,inset 0 0 0 4px #111;border-radius:8px}
- #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pTabs.v5Tabs button{font-size:clamp(14px,3.8vw,18px);gap:3px;min-height:48px}
+ #profile:is(.profileMain,.profileCompletionist,.profileFavourites,.profileActivity) #pTabs.v5Tabs{--cut:8px;--groove:4px;--nav-pad:5px;border-width:2px;box-shadow:inset 0 0 0 2px #303030,inset 0 0 0 4px #111;border-radius:8px}
+ #profile:is(.profileMain,.profileCompletionist,.profileFavourites,.profileActivity) #pTabs.v5Tabs button{font-size:clamp(14px,3.8vw,18px);gap:3px;min-height:48px}
  #profile #pTabs.v5Tabs .v5Plate{box-shadow:inset 0 2px #eee,inset 0 -2px #555}
  #profile #pTabs.v5Tabs button .v5Number{font-size:max(10px,.57em)}
 }
@@ -81,3 +81,20 @@
 #profile.profileCompletionist .v5CompletionProgress{background:#080808;border:1px solid #252525}
 #profile.profileCompletionist .v5CompletionProgress strong{color:var(--profile-accent);text-shadow:none}
 #profile.profileCompletionist .v5CompletionProgress .track div{background:var(--profile-accent);box-shadow:none}
+
+/* Four-tab mechanical rail is enabled by actual account Favourites availability. */
+#profile #pTabs.v5Tabs[data-count="4"]{grid-template-columns:20fr 31fr 28fr 21fr}
+#profile #pTabs.v5Tabs[data-count="4"] .v5Plate{--l:0%;--r:20%;--tl:0px;--tr:var(--cut);--bl:0px;--br:calc(-1 * var(--cut))}
+#profile #pTabs.v5Tabs[data-count="4"][data-active="1"] .v5Plate{--l:20%;--r:51%;--tl:calc(var(--cut) + var(--groove));--tr:var(--cut);--bl:calc(-1 * var(--cut) + var(--groove));--br:calc(-1 * var(--cut))}
+#profile #pTabs.v5Tabs[data-count="4"][data-active="2"] .v5Plate{--l:51%;--r:79%;--tl:calc(var(--cut) + var(--groove));--tr:var(--cut);--bl:calc(-1 * var(--cut) + var(--groove));--br:calc(-1 * var(--cut))}
+#profile #pTabs.v5Tabs[data-count="4"][data-active="3"] .v5Plate{--l:79%;--r:100%;--tl:calc(var(--cut) + var(--groove));--tr:var(--groove);--bl:calc(-1 * var(--cut) + var(--groove));--br:var(--groove)}
+#profile #pTabs.v5Tabs[data-count="4"] .v5Indicator{width:calc(20% - var(--cut) - var(--groove))}
+#profile #pTabs.v5Tabs[data-count="4"][data-active="1"] .v5Indicator{left:calc(20% - var(--cut) + var(--groove));width:calc(31% - var(--groove)*2)}
+#profile #pTabs.v5Tabs[data-count="4"][data-active="2"] .v5Indicator{left:calc(51% - var(--cut) + var(--groove));width:calc(28% - var(--groove)*2)}
+#profile #pTabs.v5Tabs[data-count="4"][data-active="3"] .v5Indicator{left:calc(79% - var(--cut) + var(--groove));width:calc(21% + var(--cut) - var(--groove))}
+#profile #pTabs.v5Tabs[data-count="4"] .v5Separator{left:calc(20% - var(--cut) - 1px)}
+#profile #pTabs.v5Tabs[data-count="4"] .v5Separator.v5Second{left:calc(51% - var(--cut) - 1px)}
+#profile #pTabs.v5Tabs[data-count="4"] .v5Separator.v5Third{display:block;left:calc(79% - var(--cut) - 1px)}
+#profile #pTabs.v5Tabs[data-count="4"] button:nth-of-type(3) .v5Preview{left:calc(-1 * var(--cut));right:calc(-1 * var(--cut));clip-path:polygon(calc(var(--cut)*2 + var(--groove)) 0,calc(100% - var(--groove)) 0,calc(100% - var(--cut)*2 - var(--groove)) 100%,var(--groove) 100%)}
+#profile #pTabs.v5Tabs[data-count="4"] button:nth-of-type(4) .v5Preview{left:calc(-1 * var(--cut));right:0;clip-path:polygon(calc(var(--cut)*2 + var(--groove)) 0,100% 0,100% 100%,var(--groove) 100%)}
+@media(max-width:759px),(max-height:540px) and (orientation:landscape){#profile #pTabs.v5Tabs[data-count="4"]{--cut:6px;--groove:3px}#profile #pTabs.v5Tabs[data-count="4"] button{font-size:clamp(11px,3.25vw,17px)}}

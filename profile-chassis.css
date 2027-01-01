@@ -112,7 +112,7 @@
 }
 /* The universal display is the backing plane; preserve every actual child
    panel, content grid, border, tab and control. */
-#profile:is(.profileMain,.profileActivity,.profileCompletionist) #pScroll .v4Display #pContent{background-color:transparent}
+#profile:is(.profileMain,.profileActivity,.profileFavourites,.profileCompletionist) #pScroll .v4Display #pContent{background-color:transparent}
 /* A tablet's simplified display has no rails; put progression on its own
    row at this width so long italic tier names cannot cross engraved dividers. */
 @media(min-width:760px) and (max-width:999px){

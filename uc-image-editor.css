@@ -1,0 +1,65 @@
+/* Ordinary inner controls remain graphite and restrained; the shared outer
+   editor provides the mechanical heading, casing and Apply/Cancel footer. */
+.ucImageEditor{--uc-image-surface:#242424;--uc-image-inset:#171717;--uc-image-edge:#444;--uc-image-text:#ddd;--uc-image-muted:#aaa;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;color:var(--uc-image-text);font:400 14px/1.45 var(--uc-ui-font,"Noto Sans",sans-serif);letter-spacing:normal;text-shadow:none;min-width:0;max-width:100%;box-sizing:border-box;}
+.ucImageEditor *, .ucImageEditor *::before,.ucImageEditor *::after{box-sizing:border-box;}
+.ucImageEditor [hidden]{display:none!important;}
+.ucImageEditor .ucImageFile{position:absolute;width:1px!important;height:1px!important;opacity:0;pointer-events:none;clip-path:inset(50%);}
+.ucImageEditor .ucImageSourceActions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+.ucImageEditor button.ucImageSourceButton,.ucImageEditor button.ucImageTextButton{font:500 13px/1.35 var(--uc-ui-font,"Noto Sans",sans-serif)!important;text-transform:none!important;letter-spacing:normal!important;text-shadow:none!important;min-height:44px!important;width:auto!important;min-width:0!important;padding:8px 12px!important;border:1px solid #444!important;border-radius:7px!important;color:#ddd!important;background:#202020!important;box-shadow:none!important;aspect-ratio:auto!important;margin:0!important;}
+.ucImageEditor button.ucImageTextButton{margin-inline-start:auto!important;padding-inline:8px!important;background:transparent!important;border-color:transparent!important;}
+.ucImageEditor button:hover{border-color:#a4a4a4!important;background:#303030!important;}
+.ucImageEditor button:focus-visible,.ucImageEditor input:focus-visible,.ucImageCropStage:focus-visible{outline:2px solid #e0e0e0!important;outline-offset:3px;}
+.ucImageEditor .ucImageURLRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin:0;}
+.ucImageEditor .ucImageURLRow input{width:100%;min-width:0;min-height:44px;padding:8px 12px;background:#1a1a1a;color:#eee;border:1px solid #565656;border-radius:7px;font:inherit;}
+.ucImageEditor .ucImageHint,.ucImageMessage{margin:0;color:var(--uc-image-muted);font:400 12px/1.45 var(--uc-ui-font,"Noto Sans",sans-serif);}
+.ucImageMessage:empty{display:none;}.ucImageEditor[data-error=true] .ucImageMessage{color:#ffa8a8;}
+.ucImageCropStage{position:relative;height:clamp(175px,27vh,245px);overflow:hidden;background:#171717;border:5px solid #171717;border-radius:9px;isolation:isolate;touch-action:none;cursor:grab;user-select:none;}
+.ucImageCropStage.dragging{cursor:grabbing;}
+.ucImageCropStage .ucImageStagePicture{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;display:block;margin:0;border:0;box-shadow:none;filter:none;background:transparent;image-rendering:auto;pointer-events:none;}
+.ucImageCropFrame{position:absolute;border:2px solid #e9e9e9;box-shadow:0 0 0 5000px #08080bb3;z-index:1;pointer-events:none;background:linear-gradient(to right,transparent 32.9%,#fff5 33.2% 33.5%,transparent 33.8% 66.1%,#fff5 66.5% 66.8%,transparent 67.1%),linear-gradient(to bottom,transparent 32.9%,#fff5 33.2% 33.5%,transparent 33.8% 66.1%,#fff5 66.5% 66.8%,transparent 67.1%);}
+.ucImageCropFrame.circle{border-radius:50%;}
+.ucImageEmpty{position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;color:#aaa;}
+.ucImageEditor.dragover .ucImageCropStage{outline:2px solid #fff;outline-offset:-3px;}
+.ucImageCropControls{display:grid;gap:8px;}.ucImageXYRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.ucImageSlider{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;column-gap:5px;align-items:center;margin:0!important;padding:0!important;min-width:0;font:400 13px/1.3 var(--uc-ui-font,"Noto Sans",sans-serif);color:#c3c3c3;}
+.ucImageSlider output{grid-column:2;grid-row:1;color:#c3c3c3;font:inherit;white-space:nowrap;}
+.ucImageEditor .ucImageSlider input[type=range]{grid-column:1/-1;width:100%;min-width:0;appearance:none;-webkit-appearance:none;height:36px;margin:0!important;padding:8px 0!important;cursor:pointer;background:transparent;border:0;box-shadow:none;accent-color:#c2c2c2;}
+.ucImageSlider input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:8px;background:#383838;}
+.ucImageSlider input[type=range]::-moz-range-track{height:10px;border-radius:8px;background:#383838;}
+.ucImageSlider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:#eee;border:1px solid #999;border-radius:50%;margin-top:-5px;}
+.ucImageSlider input[type=range]::-moz-range-thumb{width:20px;height:20px;background:#eee;border:1px solid #999;border-radius:50%;}
+.ucImageSlider input[type=range]:disabled{opacity:.5;cursor:default;}
+.ucImagePreviewHeading{display:flex;align-items:center;justify-content:space-between;font:400 14px/1.4 var(--uc-ui-font,"Noto Sans",sans-serif);color:#d1d1d1;}
+.ucImageLive{min-width:0;overflow:hidden;border-radius:8px;background:#171717;padding:8px;}
+.ucImageMiniWall{position:relative;overflow:hidden;isolation:isolate;padding:4px;border-radius:6px;min-width:0;}
+.ucImageMiniWall.hasWallpaper{padding:14px 12px;background:radial-gradient(circle,#262626 0,#111 75%);}
+.ucImageMiniBackdrop{position:absolute;inset:0;width:100%;height:100%;z-index:-1;}
+.ucImageMiniChassis{position:relative;border:1px solid #626262;background:#202020;background-image:radial-gradient(circle,#fff1 .25px,transparent .46px),linear-gradient(135deg,#202020 0 48%,#171717 48% 57%,#202020 57% 69%,#272727 69% 81%,#191919 81% 100%);background-size:2.5px 2.5px,100% 100%;border-radius:9px;padding:6px;min-width:0;}
+.ucImageMiniRail{display:flex;align-items:center;gap:6px;padding:3px 7px;background:#101010;border:1px solid #565656;border-radius:5px;color:#c2c2c2;line-height:1.2;font-size:10px;}
+.ucImageMiniRail strong{font:800 italic 15px/1 "UC V12 Barlow",sans-serif;}
+.ucImageMiniBanner{position:relative;min-width:0;overflow:hidden;margin:6px 0 0;border-bottom:1px solid #bbb;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);background:#181818;}
+.ucImageMiniBanner img,.ucImageMiniPortrait img:not(.ucImageMiniDecoration),.ucImageMiniArtwork img{display:block;position:absolute;inset:0;width:100%;height:100%;border:0;box-shadow:none;max-width:none;margin:0;}
+.ucImageMiniPerson{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px 4px 4px 63px;min-height:55px;min-width:0;}
+.ucImageMiniPortrait{position:absolute;width:52px;aspect-ratio:1;border-radius:50%;overflow:hidden;left:4px;top:-18px;border:2px solid #141414;background:#303030;}
+.ucImageMiniBanner[hidden]+.ucImageMiniPerson .ucImageMiniPortrait{top:3px;}
+.ucImageMiniDecoration{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.ucImageMiniName{font:700 19px/1.2 var(--uc-ui-font,"Noto Sans",sans-serif);color:white;overflow-wrap:anywhere;}
+.ucImageMiniVerified{width:14px;height:14px;object-fit:contain;order:1;}
+.ucImageMiniTitle{font-size:11px;color:#dbc180;background:#302a22;border:1px solid #8a7952;border-radius:2px;padding:1px 5px;order:2;}
+.ucImageMiniStatus{flex:1 0 100%;font-size:11px;color:#bbb;overflow-wrap:anywhere;order:3;}
+.ucImageMiniArtwork{position:relative;width:min(85px,100%);aspect-ratio:85/115;overflow:hidden;margin:8px auto;border-radius:3px;background:#303030;}
+@media(max-width:550px){.ucImageEditor{gap:7px;}.ucImageCropStage{height:clamp(150px,25vh,208px);}.ucImageSourceActions{gap:5px;}.ucImageEditor .ucImageSourceActions button{padding-inline:7px!important;font-size:12px!important;}.ucImageEditor .ucImageTextButton{margin-inline-start:0!important;}.ucImageSlider{font-size:12px;}.ucImageMiniWall.hasWallpaper{padding:8px;}.ucImageMiniName{font-size:17px;}.ucImageMiniRail small{font-size:8px}.ucImageXYRow{gap:7px;}}
+@media(prefers-reduced-motion:reduce){.ucImageEditor *{transition:none!important;animation:none!important;}}
+
+/* A miniature must match the measured public banner crop, not recrop into
+   a differently shaped thumbnail. Keep the preview compact enough to see. */
+.ucImageLive{max-width:520px;width:100%;margin-inline:auto;}
+.ucImageLive:has(.ucImageMiniWall.hasWallpaper){max-width:380px;}
+.ucImageMiniWall.hasWallpaper{display:grid;align-content:center;}
+#profile .ucImageLive .ucDefMiniIdentity .portrait{width:72px;flex-basis:72px;margin-top:-30px;}
+#profile .ucImageLive .ucDefMiniIdentity>.ucAvatarStatus{left:100px;top:-29px;max-width:calc(100% - 106px);}
+#profile .ucImageLive .ucDefMiniName{font-size:23px;}
+@media(max-width:600px){#profile .ucImageLive .ucDefMiniIdentity .portrait{width:58px;flex-basis:58px;margin-top:-26px;}#profile .ucImageLive .ucDefMiniIdentity>.ucAvatarStatus{left:85px;top:-22px;max-width:calc(100% - 92px);font-size:11px;}#profile .ucImageLive .ucDefMiniName{font-size:20px;}}
+
+/* The dedicated editor already labels this region Live preview. */
+#profile .ucImageLive .ucDefPreviewLabel{display:none;}

@@ -1,0 +1,182 @@
+[
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/ibm-plex-sans/IBMPlexSans_400Regular.ttf",
+    "path": "assets/profile-name-style/modern-400-normal.ttf",
+    "sha256": "8685116dfbcfa639621631c4af0ad62e52ddeb9979acbec0007ccef2e4801a27",
+    "bytes": 218236
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/ibm-plex-sans/IBMPlexSans_400Regular_Italic.ttf",
+    "path": "assets/profile-name-style/modern-400-italic.ttf",
+    "sha256": "e19b5bbc2e981e56a8ddee321146b0a207c3c60a2cb940b4ff7c42c5e6c0718e",
+    "bytes": 233508
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/ibm-plex-sans/IBMPlexSans_700Bold.ttf",
+    "path": "assets/profile-name-style/modern-700-normal.ttf",
+    "sha256": "cf74841e461235ac7205369329b14fd13a126af4c93927f8b287cad9aa6ffaab",
+    "bytes": 218212
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/ibm-plex-sans/IBMPlexSans_700Bold_Italic.ttf",
+    "path": "assets/profile-name-style/modern-700-italic.ttf",
+    "sha256": "e30e413f41fe37e548f52c320f27c96ec47332da61e6175d59f3b5b2eba1ad6b",
+    "bytes": 233508
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/ibm-plex-sans/OFL.txt",
+    "path": "assets/profile-name-style/modern-OFL.txt",
+    "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+    "bytes": 4456
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/lora/Lora_400Regular.ttf",
+    "path": "assets/profile-name-style/classic-400-normal.ttf",
+    "sha256": "7ed00e7c9cdf16ab7e2fd2361fe45d4f0b61263cd60aae398b27b7ee08108827",
+    "bytes": 133888
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/lora/Lora_400Regular_Italic.ttf",
+    "path": "assets/profile-name-style/classic-400-italic.ttf",
+    "sha256": "be627e595184e8afe521f08da0607eee613f1997d423bc8dadc5798995581377",
+    "bytes": 139328
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/lora/Lora_700Bold.ttf",
+    "path": "assets/profile-name-style/classic-700-normal.ttf",
+    "sha256": "7d74015e950c2fb66519c7295b8155621d22200ae2ca2a4c6b43ce3c490cac87",
+    "bytes": 133828
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/lora/Lora_700Bold_Italic.ttf",
+    "path": "assets/profile-name-style/classic-700-italic.ttf",
+    "sha256": "152f87e71f5ddb60d5c57ecd9132807c947e65c42977193c9164e7c5a6690081",
+    "bytes": 140332
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/lora/OFL.txt",
+    "path": "assets/profile-name-style/classic-OFL.txt",
+    "sha256": "1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716",
+    "bytes": 4423
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/playfair-display/PlayfairDisplay_400Regular.ttf",
+    "path": "assets/profile-name-style/elegant-400-normal.ttf",
+    "sha256": "861f838d481d28cbbd4793e45dc02f01d04c81e06ed98ab2779ca152ace9f27b",
+    "bytes": 193380
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/playfair-display/PlayfairDisplay_400Regular_Italic.ttf",
+    "path": "assets/profile-name-style/elegant-400-italic.ttf",
+    "sha256": "40a6afa92220254c2c426ccef129d3615dd19e4c591fbfa997e5f28ebba8302c",
+    "bytes": 177972
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/playfair-display/PlayfairDisplay_700Bold.ttf",
+    "path": "assets/profile-name-style/elegant-700-normal.ttf",
+    "sha256": "4f3b87b5aa297eed5e5a48dbd9941356ca0313d4725b02c29a298cb042b7b31b",
+    "bytes": 193720
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/playfair-display/PlayfairDisplay_700Bold_Italic.ttf",
+    "path": "assets/profile-name-style/elegant-700-italic.ttf",
+    "sha256": "db5737059ff617317aca97e9e35730f8933a2e187c75bbe2deaf45c4d72f5b1d",
+    "bytes": 178436
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/playfair-display/OFL.txt",
+    "path": "assets/profile-name-style/elegant-OFL.txt",
+    "sha256": "566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e",
+    "bytes": 4449
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/barlow-condensed/BarlowCondensed_400Regular.ttf",
+    "path": "assets/profile-name-style/industrial-400-normal.ttf",
+    "sha256": "dd8271eb0ced7add028539113155a99000c1e62dee2dc48a1b2765c00f4862ab",
+    "bytes": 97132
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/barlow-condensed/BarlowCondensed_400Regular_Italic.ttf",
+    "path": "assets/profile-name-style/industrial-400-italic.ttf",
+    "sha256": "bfc0121f9e960bc378c703bd551f31ace062f08608035776533fdb9892af0d41",
+    "bytes": 104244
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/barlow-condensed/BarlowCondensed_700Bold.ttf",
+    "path": "assets/profile-name-style/industrial-700-normal.ttf",
+    "sha256": "53550669f93c07de6221e051905462f862066459eb50148268b5628104a58a30",
+    "bytes": 104316
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/barlow-condensed/BarlowCondensed_700Bold_Italic.ttf",
+    "path": "assets/profile-name-style/industrial-700-italic.ttf",
+    "sha256": "3219b6922fc6d3ff63f553450b8c06902afbffe50174b51cbda8cd9790ab94a2",
+    "bytes": 106364
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/barlow-condensed/OFL.txt",
+    "path": "assets/profile-name-style/industrial-OFL.txt",
+    "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f",
+    "bytes": 4377
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/nunito/Nunito_400Regular.ttf",
+    "path": "assets/profile-name-style/rounded-400-normal.ttf",
+    "sha256": "b0885056b60511b29aa9f69198055fe3bad13e76ec8a9b9e37cd61da7b4ee1e5",
+    "bytes": 132200
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/nunito/Nunito_400Regular_Italic.ttf",
+    "path": "assets/profile-name-style/rounded-400-italic.ttf",
+    "sha256": "8df076e52665fc1b0c603bb50ef33308357b0d79e076aea17af85c4a6b80d8d9",
+    "bytes": 135528
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/nunito/Nunito_700Bold.ttf",
+    "path": "assets/profile-name-style/rounded-700-normal.ttf",
+    "sha256": "ad443e47990c5fc4b263693b3018b7807868263b8c42ccb1115e030158931960",
+    "bytes": 132148
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/nunito/Nunito_700Bold_Italic.ttf",
+    "path": "assets/profile-name-style/rounded-700-italic.ttf",
+    "sha256": "d11741a144b015d237aacbf3079b459b768c70f9c241c5825255b30c1ff8a31e",
+    "bytes": 135392
+  },
+  {
+    "source": "/usr/share/fonts/truetype/artifacts/nunito/OFL.txt",
+    "path": "assets/profile-name-style/rounded-OFL.txt",
+    "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+    "bytes": 4385
+  },
+  {
+    "source": "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
+    "path": "assets/profile-name-style/terminal-400-normal.ttf",
+    "sha256": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2",
+    "bytes": 319624
+  },
+  {
+    "source": "/usr/share/fonts/truetype/liberation/LiberationMono-Italic.ttf",
+    "path": "assets/profile-name-style/terminal-400-italic.ttf",
+    "sha256": "016743fc425a1b61eb349c72c02f3da6a1349d1da7a5d9aded27321397eed955",
+    "bytes": 281608
+  },
+  {
+    "source": "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
+    "path": "assets/profile-name-style/terminal-700-normal.ttf",
+    "sha256": "ddce09ee3483b2d5faf61f0baba8592e76e0ac6dd4ab36683e5334c288bf5eef",
+    "bytes": 308068
+  },
+  {
+    "source": "/usr/share/fonts/truetype/liberation/LiberationMono-BoldItalic.ttf",
+    "path": "assets/profile-name-style/terminal-700-italic.ttf",
+    "sha256": "2ec6f3e5bd9b24c7fb04c229a1ee64f600e4072c03a041c96c2d62974c2ede2c",
+    "bytes": 284184
+  },
+  {
+    "source": "/usr/share/doc/fonts-liberation/copyright",
+    "path": "assets/profile-name-style/terminal-LICENSE.txt",
+    "sha256": "f32df582a2aab128c07b2f7e36e7b928dc5f6bd82657b905c04f91459f9e5cf9",
+    "bytes": 5756
+  }
+]
