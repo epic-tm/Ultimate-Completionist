@@ -1,11 +1,11 @@
 /* Owner-approved refinement only: tighter badge, authentic joined thought bubble,
    slightly taller banner, and italic mechanical tab labels. Existing actions,
    identity alignment, V5 rail, tracks, dimensions and transitions are unchanged. */
-#profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .v4Display .profileSummary #identity:not(.v12NoBanner){
+#profile:is(.profileMain,.profileCompletionist,.profileFavourites,.profileActivity) #pScroll .v4Display .profileSummary #identity:not(.v12NoBanner){
  --height:calc(var(--profile-banner-height,140px)*1.18);
 }
 @media(max-width:759px){
- #profile:is(.profileMain,.profileCompletionist,.profileActivity) #pScroll .v4Display .profileSummary #identity:not(.v12NoBanner){
+ #profile:is(.profileMain,.profileCompletionist,.profileFavourites,.profileActivity) #pScroll .v4Display .profileSummary #identity:not(.v12NoBanner){
   --height:max(112px,calc(var(--profile-banner-height,140px)*.649));
  }
 }

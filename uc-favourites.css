@@ -1,0 +1,100 @@
+/* Dedicated Favourites gallery: personal artwork, no dashboard mechanics. */
+#profile.profileFavourites #pContent{padding:10px 0 16px;border:0;background:transparent;min-width:0}
+#profile .ucFavRoot,#profile .ucFavEditor{font-family:var(--uc-ui-font,"Noto Sans",Arial,sans-serif);font-weight:400;text-shadow:none;color:#d9d9d9;min-width:0}
+#profile .ucFavRoot{display:grid;gap:14px}
+#profile .ucFavCategory{width:auto;margin:0;padding:13px 15px 15px;background:#111;border:1px solid #343434;border-radius:4px;box-shadow:none;min-width:0}
+#profile .ucFavHeading{font-family:inherit;font-weight:600;font-style:normal;letter-spacing:0;text-transform:none;text-shadow:none;font-size:16px;line-height:1.35;color:#e3e3e3;margin:0 0 10px;padding:0}
+#profile .ucFavWall{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;align-items:start}
+#profile .ucFavCard{color:inherit;text-decoration:none;min-width:0;display:grid;gap:5px;text-align:left;overflow-wrap:anywhere;letter-spacing:0}
+#profile .ucFavCard:hover .ucFavName,#profile .ucFavCard:focus-visible .ucFavName{color:var(--profile-accent)}
+#profile .ucFavCard:focus-visible{outline:2px solid var(--profile-accent);outline-offset:3px}
+#profile .ucFavArt{display:block;width:100%;aspect-ratio:3/4;background:#1a1a1a;overflow:hidden;border-radius:3px}
+#profile .ucFavArt img{width:100%;height:100%;object-fit:contain;display:block;image-rendering:auto}
+#profile .ucFavArtMissing{background:#242424;border:1px dashed #464646;box-sizing:border-box}
+#profile .ucFavName{font:400 12px/1.35 var(--uc-ui-font,"Noto Sans",Arial,sans-serif)}
+#profile .ucFavEmpty,#profile .ucFavNotice{font:400 13px/1.5 var(--uc-ui-font,"Noto Sans",Arial,sans-serif);color:#aaa;margin:4px 0}
+#profile .ucFavEditorStage{display:grid;gap:8px;min-width:0}
+#profile .ucFavActions,#profile .ucFavCategoryList{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#profile .ucFavEditor .ucFavButton,#profile .ucFavRoot .ucFavButton{padding:7px 9px;min-width:0;min-height:44px;width:auto;aspect-ratio:auto;font:500 12px/1.25 var(--uc-ui-font,"Noto Sans",Arial,sans-serif);letter-spacing:0;text-transform:none;background:#171717;color:#dedede;border:1px solid #535353;border-radius:3px;box-shadow:none;text-shadow:none;white-space:normal;overflow-wrap:anywhere}
+#profile .ucFavButton:before,#profile .ucFavButton:after{display:none!important}
+#profile .ucFavButton[aria-pressed=true]{border-color:#bcbcbc;background:#292929}
+#profile .ucFavButton:disabled{opacity:.42}
+#profile .ucFavCount{color:#aaa;font:400 11px/1.3 var(--uc-ui-font,"Noto Sans",Arial,sans-serif)}
+#profile .ucFavCategoryEdit{display:grid;gap:8px;min-width:0;padding-top:8px;border-top:1px solid #363636}
+#profile .ucFavField{display:grid;gap:4px;font:400 12px/1.3 var(--uc-ui-font,"Noto Sans",Arial,sans-serif);color:#c3c3c3;min-width:0}
+#profile .ucFavField input{min-height:40px;padding:7px 8px;box-sizing:border-box;width:100%;min-width:0;border:1px solid #4a4a4a;border-radius:3px;background:#111;color:#eee;font:400 14px/1.25 var(--uc-ui-font,"Noto Sans",Arial,sans-serif)}
+#profile .ucFavEditEntries{display:grid;gap:8px}
+#profile .ucFavEntryEdit{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;padding:8px;background:#161616;border:1px solid #363636;border-radius:4px;min-width:0}
+#profile .ucFavEntryFields,#profile .ucFavUpload{display:grid;gap:5px;align-content:start;min-width:0}
+#profile .ucFavUploadLabel{display:grid;place-items:center;min-height:44px;padding:4px;border:1px solid #555;border-radius:3px;background:#181818;font:500 11px/1.3 var(--uc-ui-font,"Noto Sans",sans-serif);text-align:center;cursor:pointer;position:relative}
+#profile .ucFavUploadLabel input{position:absolute;inset:0;opacity:0;width:100%;min-width:0;cursor:pointer}
+#profile .ucFavUploadLabel:focus-within{outline:2px solid #ddd}
+@media(max-width:759px){#profile.profileFavourites #pContent{padding:8px 0 14px}
+ #profile .ucFavRoot{gap:9px}
+ #profile .ucFavCategory{padding:10px}
+ #profile .ucFavWall{grid-template-columns:repeat(auto-fill,minmax(75px,1fr));gap:8px}
+ #profile .ucFavHeading{font-size:14px}
+ #profile .ucFavName{font-size:11px}
+ #profile .ucFavEntryEdit{grid-template-columns:74px minmax(0,1fr);gap:7px;padding:7px}
+}
+/* Links share exactly the ordinary artwork tile geometry; page-level Minecraft
+   anchor chrome must not become gallery chrome. */
+#profile .ucFavWall>a.ucFavCard{display:grid;place-items:start stretch;align-self:start;position:relative;box-sizing:border-box;width:auto;height:auto;min-height:0;aspect-ratio:auto;padding:0;border:0;background:none;box-shadow:none;text-shadow:none;filter:none;translate:none;transform:none;image-rendering:auto}
+#profile .ucFavWall>a.ucFavCard:is(:hover,:active){filter:none;translate:none;box-shadow:none;outline:none}
+#profile .ucFavWall>a.ucFavCard:focus-visible{outline:2px solid var(--profile-accent);outline-offset:3px}
+#profile .ucFavHeading{text-align:left}
+#profile .ucFavEditor .ucFavActions>.ucFavButton{min-width:44px}
+
+/* AniList-inspired artwork-only gallery. The existing profile chassis supplies
+   the mechanical framing; individual categories remain quiet charcoal surfaces. */
+#profile .ucFavRoot{display:grid;gap:16px;min-width:0;width:100%;box-sizing:border-box}
+#profile .ucFavCategory{margin:0;padding:0;border:0;background:transparent;border-radius:0;box-shadow:none;min-width:0}
+#profile .ucFavCategory .ucFavHeading,#profile .ucFavPreviewHead .ucFavHeading{font:500 15px/1.35 var(--uc-ui-font,"Noto Sans",Arial,sans-serif);color:#c9c9c9;letter-spacing:0;text-transform:none;text-shadow:none;margin:0 0 8px;padding:0;text-align:left}
+#profile .ucFavWall{display:grid;grid-template-columns:repeat(auto-fill,85px);grid-auto-rows:auto;justify-content:start;gap:12px;padding:14px;min-width:0;background:#202020;border:0;border-radius:5px;overflow:visible}
+#profile .ucFavTile{position:relative;width:85px;height:115px;min-width:0;isolation:isolate;overflow:visible}
+#profile .ucFavTile:is(:hover,:focus-within,.ucFavRevealed){z-index:5}
+#profile .ucFavTile>.ucFavCard{display:block;position:relative;box-sizing:border-box;width:100%;height:100%;min-height:0;min-width:0;aspect-ratio:auto;margin:0;padding:0;border:0;background:transparent;box-shadow:none;text-shadow:none;filter:none;translate:none;transform:none;image-rendering:auto;cursor:pointer;letter-spacing:0;text-align:left;text-decoration:none;overflow:visible;-webkit-tap-highlight-color:transparent}
+#profile .ucFavTile>.ucFavCard::before,#profile .ucFavTile>.ucFavCard::after{display:none!important}
+#profile .ucFavTile>.ucFavCard:is(:hover,:active){filter:none;translate:none;transform:none;box-shadow:none;outline:none}
+#profile .ucFavTile>.ucFavCard:focus-visible,#profile .ucFavOpen:focus-visible{outline:2px solid var(--profile-accent,#fff);outline-offset:3px}
+#profile .ucFavTile .ucFavArt{display:block;width:100%;height:100%;aspect-ratio:auto;border-radius:4px;overflow:hidden;background:#272727;box-sizing:border-box;transition:opacity 150ms ease}
+#profile .ucFavTile .ucFavArt img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:none;image-rendering:auto}
+#profile .ucFavTile .ucFavArtMissing{border:0;background:#2c2c2c;display:grid;place-items:center;padding:6px}
+#profile .ucFavArtFallback{display:none}
+#profile .ucFavArtMissing .ucFavArtFallback{display:block;color:#b9b9b9;font:500 11px/1.3 var(--uc-ui-font,"Noto Sans",Arial,sans-serif);overflow-wrap:anywhere;max-height:100%;overflow:auto;text-align:center}
+#profile .ucFavTooltip{position:absolute;z-index:6;left:50%;bottom:calc(100% + 8px);width:max-content;max-width:164px;padding:7px 9px;border-radius:4px;background:#333;color:#fff;font:500 11px/1.25 var(--uc-ui-font,"Noto Sans",Arial,sans-serif);text-align:center;overflow-wrap:anywhere;pointer-events:none;opacity:0;visibility:hidden;transform:translateX(calc(-50% + var(--tip-shift,0px))) translateY(3px);transition:opacity 150ms ease,transform 150ms ease,visibility 150ms;box-shadow:0 2px 6px #0005}
+#profile .ucFavTooltip::after{content:"";position:absolute;top:100%;left:clamp(7px,calc(50% - var(--tip-shift,0px)),calc(100% - 7px));transform:translateX(-50%);border:6px solid transparent;border-top-color:#333;border-bottom:0}
+#profile .ucFavTile:is(:focus-within,.ucFavRevealed) .ucFavTooltip{visibility:visible;opacity:1;transform:translateX(calc(-50% + var(--tip-shift,0px)))}
+@media(hover:hover){#profile .ucFavTile:hover .ucFavTooltip{visibility:visible;opacity:1;transform:translateX(calc(-50% + var(--tip-shift,0px)))}#profile .ucFavTile:hover .ucFavArt{opacity:.9}}
+#profile .ucFavOpen{display:none;position:absolute;bottom:0;left:0;right:0;min-height:44px;width:100%;box-sizing:border-box;margin:0;padding:5px 4px;place-items:center;border:0;border-radius:0 0 4px 4px;background:#161616e8;color:#fff;font:500 10px/1.2 var(--uc-ui-font,"Noto Sans",Arial,sans-serif);text-shadow:none;text-decoration:none;box-shadow:none;filter:none;transform:none;translate:none;letter-spacing:0;text-align:center}
+#profile .ucFavOpen::before,#profile .ucFavOpen::after{display:none!important}
+#profile .ucFavRevealed .ucFavOpen{display:grid}
+#profile .ucFavPreviewHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#profile .ucFavPreviewHead .ucFavHeading{margin:0}
+#profile .ucFavRoot .ucFavViewAll{background:none;border:0;padding:0 8px;min-height:36px;color:#bdbdbd;font:500 12px/1.4 var(--uc-ui-font,"Noto Sans",Arial,sans-serif);text-decoration:none}
+#profile .ucFavRoot .ucFavViewAll:hover,#profile .ucFavRoot .ucFavViewAll:focus-visible{color:var(--profile-accent,#fff);text-decoration:underline}
+#profile .profileCorrectionFavourites{width:100%;min-width:0;grid-column:1/-1}
+#profile .ucFavCategoryChoice{display:flex;gap:3px;align-items:center;min-width:0}
+#profile .ucFavEditor .ucFavDrag{touch-action:none;cursor:grab;min-width:44px;min-height:44px;color:#ddd}
+#profile .ucFavEditor .ucFavDrag.ucFavDragging{cursor:grabbing;outline:2px solid var(--profile-accent,#fff)}
+#profile .ucFavEditor .ucFavDrag:focus-visible{outline:2px solid var(--profile-accent,#fff)}
+@media(max-width:759px){#profile .ucFavRoot{gap:12px}#profile .ucFavCategory .ucFavHeading{font-size:14px;margin-bottom:7px}#profile .ucFavWall{grid-template-columns:repeat(auto-fill,minmax(67px,1fr));gap:8px;padding:10px}#profile .ucFavTile{width:100%;height:auto;aspect-ratio:85/115;max-width:85px}#profile .ucFavPreviewHead .ucFavHeading{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#profile .ucFavTooltip,#profile .ucFavTile .ucFavArt{transition:none!important}}
+
+#profile .ucFavEditor .ucFavDrag{font-size:18px;line-height:1}
+#profile .ucFavEditor .ucFavDropTarget{outline:2px solid var(--profile-accent,#fff);outline-offset:1px}
+/* New dedicated editor: concise rows; no legacy permanent navigation or casing. */
+#profile .ucFavEditor .ucFavEntryEdit{grid-template-columns:58px minmax(0,1fr);align-items:start;background:#242424;border:1px solid #393939;border-radius:5px}
+#profile .ucFavEditor .ucFavEntryName{font:500 14px/1.35 var(--uc-ui-font,"Noto Sans",sans-serif);overflow-wrap:anywhere;align-self:start}
+#profile .ucFavEditor .ucFavUpload .ucFavArt{width:58px;height:78px;border:0}
+#profile .ucFavEditor .ucFavUpload .ucFavArt img{width:100%;height:100%;object-fit:cover}
+#profile .ucFavEditor .ucFavEntryFields{gap:6px;min-width:0}
+#profile .ucFavArtworkEditor{display:grid;gap:6px;min-width:0;grid-column:1/-1}
+#profile .ucFavEditor .ucFavNotice{font-size:12px;margin:5px 0 10px}
+#profile .ucFavEditor .ucFavCategoryList{flex-wrap:wrap;gap:5px;max-height:180px;overflow:auto}
+#profile .ucFavEditor .ucFavEntryEdit:has(.ucFavArtworkEditor){grid-template-columns:minmax(0,1fr)}
+#profile .ucFavEditor .ucFavEntryEdit:has(.ucFavArtworkEditor) .ucFavUpload{display:block;width:58px}
+#profile .ucFavInlineArt{width:85px;height:115px;overflow:hidden;border-radius:4px;background:#272727;margin:10px auto}
+#profile .ucFavInlineArt img{display:block;width:100%;height:100%;object-fit:cover}
+#profile .ucFavEditor .ucFavField input{min-height:44px;background:#1a1a1a;border-color:#494949}
+#profile .ucFavEditor .ucFavButton{border-radius:5px}

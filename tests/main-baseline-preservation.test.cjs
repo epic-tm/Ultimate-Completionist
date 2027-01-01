@@ -25,28 +25,28 @@ const original={
  'profile-spotlight.css':'cc0050e491ef22b7f4ce57a061f6423f47353faa9a37a29b2ebfaee7e9a29f2c',
  'profile-spotlight.js':'b3fbf0702b269150b110dc0e60df66c97cb76dbf3c0ef131f988c5acba867cfd',
  'uc-recorded-display.js':'dabe9d37305ed20b995bcec4d0d42dcb75fcefe9e9c4c20c5189a436cbdb7003',
- 'profile.js':'5e00e7f8dfa302bfc76c484ef1272fb06658b1ea38ebe74996bfd74c5c8e011a',
- 'profile.css':'98f8522f9df4f110051bdbe95c0803cf9ae6c9d39fa627dbd719378932c5f65b',
- 'social.js':'1d910c6c6eac9495983896bb97b1901221f8d368f7006d3e0e0c3809c8722469',
- 'uc-afm.js':'88d04c04b6a20373d8827f25663f5352ca02aab13989cd88be2d5525a18096da',
+ 'profile.js':'2d576cfa6f886289fc46f7a563ba85d378a3634b94874141a4a870372c01f6bc',
+ 'profile.css':'8748d91d28d3caac27869d6e050072c77b735db25d526fcdd1671f96bbc3af57',
+ 'social.js':'29e005523ada0e0d05cfb662262eaf14d9b8b0392327c5e3741831a899af457a',
+ 'uc-afm.js':'b83f51f68d04c405cce9786f8b0e83a69014acfe92687ce172432d53fa859aae',
  'social.css':'d43749021503d3b9d9f7f1125aa267f6419f6d9a16064314245d7ba0b344415d',
  'sync.js':'de4c4fca2e0fbb8f325af1fd0fc6d6e1e12679cb3c925356e220d514274779a9',
  'ui-frames/challenge-earned.png':'fd1d7c1e4b3ffac3b1a5f1f6c76a2b512194cf2eb7137fb10a9a9a2ce496b233',
  'ui-frames/challenge.png':'6c1c9fe6ce9d72030508528640aa794496dd23777338cc80b37b08995295527d',
  'ui-frames/standard-earned.png':'22572187b370226ff2ab8ece26d024d88046f226721ca08794b25095c69c5e70',
  'ui-frames/standard.png':'457ff80d6131aeb2d70b6f0652cb2cfe560f57e28040a20597f63903f98d5dec',
- 'profile-chassis.css':'d007656bf22f98c87e5f7e22e0b99fa0e4290ccb71bc51f05ce327d78cfc0a14',
+ 'profile-chassis.css':'9e5031ce3ded552bbf7e2d77672469e23c0bff46bbd48587df4a36602c4ab145',
  'profile-chassis.js':'912022fe71326bb4fe2cfade87466cad44a9748f7a915bc52b7c8bc10a922577',
  'profile-completion.css':'d036e6dae9de99b5097ef7040f7e799f20ce84d938d547328b7546c8b9a84995',
  'profile-completion.js':'17c415c5585960487ac23cb996565574fda34140be11e52e4de99c7d9094e091',
- 'profile-correction.css':'0585775e15451b97ff574ed6d322d281911f89d620dfa6d5a3590aaf0b7aaa07',
- 'profile-header-refinement.css':'60ddbd307e31b50d63f6619733b58aa1700c065272e8ae3020cd212d8857a66e',
- 'profile-nav-density.css':'1fb9b6d6eaa975e11ab1e756885837fb03eff0192bdc178d6eed7d9a3a9e17a4',
- 'profile-navigation.css':'531a012682d58ed16e3331cfb1ee12d497b53f7bfe8f1f6841624fa73b137f56',
- 'profile-navigation.js':'847ffe54d317a1e3eb4e996398d9db96cac3bb3e1d007b3606350fe2393b8e6d',
+ 'profile-correction.css':'a4fa20b4a9cee349c3403da6f04f2500978b9fbc0c7acdbd0ed6209b8f19a1fe',
+ 'profile-header-refinement.css':'9e2377e620136e8858beff50cb0521bff41af6cb2c6b847cf34b783be434dacd',
+ 'profile-nav-density.css':'442217e4197b5c61a329bb1c0d7a7e1833023a126d3707c37922e009feef1580',
+ 'profile-navigation.css':'9428526d1eb85e2d0945dd5f7de6f3b296b625fc487bd061b33426ada3199f63',
+ 'profile-navigation.js':'dcf9e11ab9b6e34c229f2404e3b75affba465e7693a4dfe02e4c83b53bfe153c',
  'profile-region.js':'e5df46227c54200d1b95387ebdff1c43b7c911c27a0c81e90423e49d79f601a1',
  'uc-biography.css':'1125abfea809a05dc5b3c18e7c34064c590c69a6c7af1a29178e0102fbea8d25',
- 'uc-biography.js':'b04a90127d667484505f90524e3fcac60f79f71d15add96573465417bd9a17b7',
+ 'uc-biography.js':'27910fcca9fa2f56c9e6c0859bc9bb302625fc690d86af4773b6acde8c794366',
  'uc-body-typography.css':'6318918c568af9f37600ea6015333efacca4baeed86f81e66f015cd824065594',
  'assets/profile-v12/IBM-Plex-Sans-OFL.txt':'7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da',
  'assets/profile-v12/plex-regular.woff':'d79ba3f015c49c455c5ae6eef0f694834e9a9847a7a457d11187fd93dd2e9e11',
@@ -113,6 +113,49 @@ const original={
  'assets/profile-typography/flags/sh.svg':'7baa3db753a356b72b4f0dda78fc45c6370f3f3aad231032cd87fcc4447b8f2d',
  'assets/profile-typography/flags/gg.svg':'bf5b44c4f98ea29787fdd378e7bb16da8d1abe3f3a982ebfcb0eb53f2fc27cfd',
  'assets/profile-typography/flags/nf.svg':'9933d7b2c4fcd9ccadfaddb44e8b62506ad4502c792f2023fdc5df38393fb1b3',
+ 'assets/profile-name-style/classic-400-italic.ttf':'be627e595184e8afe521f08da0607eee613f1997d423bc8dadc5798995581377',
+ 'assets/profile-name-style/classic-400-normal.ttf':'7ed00e7c9cdf16ab7e2fd2361fe45d4f0b61263cd60aae398b27b7ee08108827',
+ 'assets/profile-name-style/classic-700-italic.ttf':'152f87e71f5ddb60d5c57ecd9132807c947e65c42977193c9164e7c5a6690081',
+ 'assets/profile-name-style/classic-700-normal.ttf':'7d74015e950c2fb66519c7295b8155621d22200ae2ca2a4c6b43ce3c490cac87',
+ 'assets/profile-name-style/classic-OFL.txt':'1d9a970809ac804b582a6ce7f0ebc4e7fefcbfd7ff6299cad35ee656a21be716',
+ 'assets/profile-name-style/elegant-400-italic.ttf':'40a6afa92220254c2c426ccef129d3615dd19e4c591fbfa997e5f28ebba8302c',
+ 'assets/profile-name-style/elegant-400-normal.ttf':'861f838d481d28cbbd4793e45dc02f01d04c81e06ed98ab2779ca152ace9f27b',
+ 'assets/profile-name-style/elegant-700-italic.ttf':'db5737059ff617317aca97e9e35730f8933a2e187c75bbe2deaf45c4d72f5b1d',
+ 'assets/profile-name-style/elegant-700-normal.ttf':'4f3b87b5aa297eed5e5a48dbd9941356ca0313d4725b02c29a298cb042b7b31b',
+ 'assets/profile-name-style/elegant-OFL.txt':'566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e',
+ 'assets/profile-name-style/font-manifest.json':'7d20738eed2a6ead45acaf153f29080f4b6b8666b7c558bd872ad3f63349b690',
+ 'assets/profile-name-style/industrial-400-italic.ttf':'bfc0121f9e960bc378c703bd551f31ace062f08608035776533fdb9892af0d41',
+ 'assets/profile-name-style/industrial-400-normal.ttf':'dd8271eb0ced7add028539113155a99000c1e62dee2dc48a1b2765c00f4862ab',
+ 'assets/profile-name-style/industrial-700-italic.ttf':'3219b6922fc6d3ff63f553450b8c06902afbffe50174b51cbda8cd9790ab94a2',
+ 'assets/profile-name-style/industrial-700-normal.ttf':'53550669f93c07de6221e051905462f862066459eb50148268b5628104a58a30',
+ 'assets/profile-name-style/industrial-OFL.txt':'186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f',
+ 'assets/profile-name-style/modern-400-italic.ttf':'e19b5bbc2e981e56a8ddee321146b0a207c3c60a2cb940b4ff7c42c5e6c0718e',
+ 'assets/profile-name-style/modern-400-normal.ttf':'8685116dfbcfa639621631c4af0ad62e52ddeb9979acbec0007ccef2e4801a27',
+ 'assets/profile-name-style/modern-700-italic.ttf':'e30e413f41fe37e548f52c320f27c96ec47332da61e6175d59f3b5b2eba1ad6b',
+ 'assets/profile-name-style/modern-700-normal.ttf':'cf74841e461235ac7205369329b14fd13a126af4c93927f8b287cad9aa6ffaab',
+ 'assets/profile-name-style/modern-OFL.txt':'7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da',
+ 'assets/profile-name-style/rounded-400-italic.ttf':'8df076e52665fc1b0c603bb50ef33308357b0d79e076aea17af85c4a6b80d8d9',
+ 'assets/profile-name-style/rounded-400-normal.ttf':'b0885056b60511b29aa9f69198055fe3bad13e76ec8a9b9e37cd61da7b4ee1e5',
+ 'assets/profile-name-style/rounded-700-italic.ttf':'d11741a144b015d237aacbf3079b459b768c70f9c241c5825255b30c1ff8a31e',
+ 'assets/profile-name-style/rounded-700-normal.ttf':'ad443e47990c5fc4b263693b3018b7807868263b8c42ccb1115e030158931960',
+ 'assets/profile-name-style/rounded-OFL.txt':'580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65',
+ 'assets/profile-name-style/terminal-400-italic.ttf':'016743fc425a1b61eb349c72c02f3da6a1349d1da7a5d9aded27321397eed955',
+ 'assets/profile-name-style/terminal-400-normal.ttf':'5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2',
+ 'assets/profile-name-style/terminal-700-italic.ttf':'2ec6f3e5bd9b24c7fb04c229a1ee64f600e4072c03a041c96c2d62974c2ede2c',
+ 'assets/profile-name-style/terminal-700-normal.ttf':'ddce09ee3483b2d5faf61f0baba8592e76e0ac6dd4ab36683e5334c288bf5eef',
+ 'assets/profile-name-style/terminal-LICENSE.txt':'f32df582a2aab128c07b2f7e36e7b928dc5f6bd82657b905c04f91459f9e5cf9',
+ 'uc-definitive-decoration.css':'54f8a793d45d66b6b51605b99783e647c4c07bf3192e71764a88cf1ae511300e',
+ 'uc-definitive-decoration.js':'7096216ce90b02222ed6fa59772fc59f54cb460ec4fc89e3c1d24335f14b9a70',
+ 'uc-definitive-editor.css':'e85d7bc5e7d402f4c2cdb7aeff002677ac614375f51c63ac84b7ae4704dd2899',
+ 'uc-definitive-editor.js':'dfa753c2d2072f42b638dd13747395ffc51547d6a638d47a0c2b4ffa66bd0800',
+ 'uc-favourites.css':'42306db6196fa6b9a97b664b0c83c413c1673bf5bfc65b6c1635ffbc5c15fb05',
+ 'uc-favourites.js':'e94117db7692f3d72a983013fa21966d14d2e406f52df741d3841d301f380af8',
+ 'uc-image-editor.css':'6cd829b4c1a8b423fb6b89197cacbc1fa8084fd1e1dfc01abc8c2b5b8d226a5c',
+ 'uc-image-editor.js':'e59dd02575000b1da856b9057bbde0b268b67673421b17496c99b18968961c06',
+ 'uc-profile-name-style.css':'c30ade4ac5bee525e49955cea7443bf74f69cad195bfb8c522ded7fc233ad400',
+ 'uc-profile-name-style.js':'e46a18ac20abea1101d2dc7b5db7498fff73af66f6971045ba92e00a5579f102',
+ 'uc-profile-persistence.js':'6aa3245dffb96f27c1fb2a3537fc24deb6db93d89407bd5ec7c78c318058d668',
+ 'uc-profile-media-client.js':'06a001460ed5575a120d3e080f88aba9efaac93c19dd6db80f08a63ee7d222b6',
  // Menu proposal: exact reviewed original 17-layer grayscale gateway code.
  'gateway.js':'92f1779242ecc2385f5460b73ea53414fa1e13fe11f2c518ff1e017a21b1e6a3'
 };
@@ -127,7 +170,7 @@ const scriptPair='<script src="achievement-sprite-pack.js?v='+packVersion+'"></s
 const dashboardTypographyCacheOnly=['dashboard.css','dashboard.js','quests.js'].map(file=>[file+'?v=typography-20261229',file+'?v=main-refinement1']);
 // Reviewed Settings icon is preserved through the existing dynamic status label.
 const settingsLabelOnly=[["($('qSyncLabel')||status).textContent=label.includes('Retry')?'Settings - Retry':'Settings';","status.textContent=label.includes('Retry')?'Settings - Retry':'Settings';"]];
-const profileReviewCache=[['social.css?v=completion-release-verified-20261231','social.css?v=guest-access1'],['profile.css?v=profile-release-20261231','profile.css?v=116'],['profile.js?v=completion-release-20261231','profile.js?v=release263'],['social.js?v=completion-release-20261231','social.js?v=release263']];
+const profileReviewCache=[['social.css?v=completion-release-verified-20261231','social.css?v=guest-access1'],['profile.css?v=account-review-20270101','profile.css?v=116'],['profile.js?v=account-review-20270101','profile.js?v=release263'],['social.js?v=account-review-20270101','social.js?v=release263']];
 const profileSizes='#profile .event .ucAchievementSprite{width:32px;height:32px;flex:none}#profile .domainList .ucAchievementRootSprite{width:16px;height:16px;flex:none}';
 function preservedBytes(file){
  const bytes=fs.readFileSync(path.join(root,file));
@@ -159,10 +202,10 @@ const reviewedProfileLabel='>Profile</a></nav>';
 assert.equal(outside.split(reviewedProfileLabel).length,2,"Exact reviewed Profile label");outside=outside.replace(reviewedProfileLabel,'>Player Profile</a></nav>');
 const reviewedDashboardFocusCache=[["dashboard.css?v=dashboard-focus-v3", "dashboard.css?v=dashboard-touch1"], ["dashboard.js?v=dashboard-focus-v3", "dashboard.js?v=dashboard-touch1"], ["quests.js?v=dashboard-focus-v3", "quests.js?v=layout-20261229"], ["portal.js?v=dashboard-focus-v3", "portal.js?v=dashboard-layout1"], ["sync.js?v=dashboard-focus-v3", "sync.js?v=release263"]];
 for(const [next,old] of reviewedDashboardFocusCache){assert.equal(outside.split(next).length,2,'Exact reviewed Dashboard release cache tag: '+next);outside=outside.replace(next,old)}
-const reviewedAFMScript='<script src="uc-afm.js?v=profile-release-20261231"></script>';assert.equal(outside.split(reviewedAFMScript).length,2,'Exact reviewed AFM script binding');outside=outside.replace(reviewedAFMScript,'');
-for(const binding of ['<link rel="stylesheet" href="profile-spotlight.css?v=profile-progression-release-20261231">','<link rel="stylesheet" href="profile-heatmap.css?v=profile-progression-release-20261231">','<link rel="stylesheet" href="profile-activity.css?v=profile-activity-release-20261231">','<script src="uc-recorded-display.js?v=profile-progression-release-20261231"></script>','<script src="profile-spotlight.js?v=profile-progression-release-20261231"></script>','<script src="profile-heatmap.js?v=profile-progression-release-20261231"></script>','<script src="profile-activity.js?v=profile-activity-release-20261231"></script>','<link rel="stylesheet" href="uc-completion-overview.css?v=completion-release-20261231">','<link rel="stylesheet" href="uc-completion-collection.css?v=completion-release-white-20261231">','<script src="uc-completion-overview.js?v=completion-release-20261231"></script>','<script src="uc-completion-collection.js?v=completion-release-20261231"></script>','<link rel="stylesheet" href="profile-chassis.css?v=profile-release-20261231">', '<link rel="stylesheet" href="profile-navigation.css?v=profile-release-nav-tapfix-20261231">', '<link rel="stylesheet" href="profile-correction.css?v=profile-release-20261231">', '<link rel="stylesheet" href="profile-completion.css?v=profile-progression-release-20261231">', '<link rel="stylesheet" href="uc-body-typography.css?v=body-noto-v2">', '<link rel="stylesheet" href="profile-nav-density.css?v=profile-release-20261231">', '<link rel="stylesheet" href="profile-header-refinement.css?v=completion-release-verified22-20261231">', '<link rel="stylesheet" href="uc-biography.css?v=profile-release-20261231">', '<script src="uc-biography.js?v=profile-activity-release-20261231"></script>', '<script src="profile-completion.js?v=profile-release-20261231"></script>', '<script src="profile-region.js?v=profile-release-20261231"></script>', '<script src="profile-chassis.js?v=profile-release-20261231"></script>', '<script src="profile-navigation.js?v=profile-release-20261231"></script>']){assert.equal(outside.split(binding).length,2,'Exact released profile binding');outside=outside.replace(binding,'')}
-for(const binding of ['<link rel="stylesheet" href="uc-definitive-editor.css?v=safe-editor-20270101">','<link rel="stylesheet" href="uc-definitive-decoration.css?v=safe-editor-20270101">','<script src="uc-definitive-editor.js?v=safe-editor-20270101"></script>','<script src="uc-definitive-decoration.js?v=safe-editor-20270101"></script>']){assert.equal(outside.split(binding).length,2,'Exact safe editor binding');outside=outside.replace(binding,'')}
-outside=outside.replace('profile.js?v=safe-editor-20270101','profile.js?v=completion-release-20261231');
+const reviewedAFMScript='<script src="uc-afm.js?v=account-review-20270101"></script>';assert.equal(outside.split(reviewedAFMScript).length,2,'Exact reviewed AFM script binding');outside=outside.replace(reviewedAFMScript,'');
+for(const binding of ['<link rel="stylesheet" href="profile-spotlight.css?v=profile-progression-release-20261231">','<link rel="stylesheet" href="profile-heatmap.css?v=profile-progression-release-20261231">','<link rel="stylesheet" href="profile-activity.css?v=profile-activity-release-20261231">','<script src="uc-recorded-display.js?v=profile-progression-release-20261231"></script>','<script src="profile-spotlight.js?v=profile-progression-release-20261231"></script>','<script src="profile-heatmap.js?v=profile-progression-release-20261231"></script>','<script src="profile-activity.js?v=profile-activity-release-20261231"></script>','<link rel="stylesheet" href="uc-completion-overview.css?v=completion-release-20261231">','<link rel="stylesheet" href="uc-completion-collection.css?v=completion-release-white-20261231">','<script src="uc-completion-overview.js?v=completion-release-20261231"></script>','<script src="uc-completion-collection.js?v=completion-release-20261231"></script>','<link rel="stylesheet" href="profile-chassis.css?v=account-review-20270101">', '<link rel="stylesheet" href="profile-navigation.css?v=account-review-20270101">', '<link rel="stylesheet" href="profile-correction.css?v=account-review-20270101">', '<link rel="stylesheet" href="profile-completion.css?v=profile-progression-release-20261231">', '<link rel="stylesheet" href="uc-body-typography.css?v=body-noto-v2">', '<link rel="stylesheet" href="profile-nav-density.css?v=account-review-20270101">', '<link rel="stylesheet" href="profile-header-refinement.css?v=account-review-20270101">', '<link rel="stylesheet" href="uc-biography.css?v=profile-release-20261231">', '<script src="uc-biography.js?v=account-review-20270101"></script>', '<script src="profile-completion.js?v=profile-release-20261231"></script>', '<script src="profile-region.js?v=profile-release-20261231"></script>', '<script src="profile-chassis.js?v=profile-release-20261231"></script>', '<script src="profile-navigation.js?v=account-review-20270101"></script>']){assert.equal(outside.split(binding).length,2,'Exact released profile binding');outside=outside.replace(binding,'')}
+for(const binding of ["<link rel=\"stylesheet\" href=\"uc-favourites.css?v=account-review-20270101\">", "<link rel=\"stylesheet\" href=\"uc-definitive-editor.css?v=account-review-20270101\">", "<link rel=\"stylesheet\" href=\"uc-profile-name-style.css?v=account-review-20270101\">", "<link rel=\"stylesheet\" href=\"uc-image-editor.css?v=account-review-20270101\">", "<link rel=\"stylesheet\" href=\"uc-definitive-decoration.css?v=account-review-20270101\">", "<script src=\"uc-profile-persistence.js?v=account-review-20270101\"></script>", "<script src=\"uc-definitive-editor.js?v=account-review-20270101\"></script>", "<script src=\"uc-profile-name-style.js?v=account-review-20270101\"></script>", "<script src=\"uc-image-editor.js?v=account-review-20270101\"></script>", "<script src=\"uc-definitive-decoration.js?v=account-review-20270101\"></script>", "<script src=\"uc-favourites.js?v=account-review-20270101\"></script>"]){assert.equal(outside.split(binding).length,2,'Exact definitive editor binding');outside=outside.replace(binding,'')}
+for(const binding of ['<script src="uc-profile-media-client.js?v=account-review-20270101"></script>']){assert.equal(outside.split(binding).length,2,'Exact trusted media client binding');outside=outside.replace(binding,'')}
 for(const [next,old] of profileReviewCache){assert.equal(outside.split(next).length,2,'Exact reviewed profile cache tag');outside=outside.replace(next,old)}
 assert.equal(sha(outside.replaceAll('dashboard-touch1','typography-20261229').replaceAll('layout-20261229','typography-20261229').replace('portal.js?v=dashboard-layout1','portal.js?v=guest-access1')),'4d5b3c1cf045fcfb687c8b1dc7865f3745a483dc6748194ad3bb72557927ab2a','Non-Dashboard entrypoint preserved');
 const setTestStatus=new Function('$','status','label',settingsLabelOnly[0][0]);

@@ -122,13 +122,23 @@
   $('ucReview').hidden=!eligibleEvidence();$('ucReview').textContent=eligibleReview()?'Evidence & reviews':'My achievement evidence';
  }
  async function session(client,next){
-  db=client;if(next?.id===user?.id)return;
+  db=client;ensureProfileEditorAdapter();if(next?.id===user?.id)return;
   epoch++;user=next;self=null;window.refreshFeatureLocks?.();modal.close();$('ucReview').hidden=true;$('ucAdmin').hidden=true;$('ucID').textContent='';$('ucPublic').hidden=true;
   queueMicrotask(()=>{if(!self)window.applyMember?.(null)});name($('dProfile').querySelector('strong'),null);
   if(user)try{await refresh()}catch(e){$('ucID').textContent=e.message}
  }
  // The current RPC replaces all profile fields; omitted editor fields must
  // round-trip from authenticated self, not from local preview/form defaults.
+ function ensureProfileEditorAdapter(){
+  if(!db||!window.UCProfilePersistence||window.UCProfileDefinitiveAdapter)return;
+  window.UCProfileDefinitiveAdapter=UCProfilePersistence.create({rpc:async(name,p)=>{
+   if(name!=='uc_profile_editor_api'||!db)throw Error('Profile editor connection unavailable');
+   const current=epoch,client=db,uid=user?.id;const result=await client.rpc(name,p);
+   if(current!==epoch||client!==db||uid!==user?.id)throw Error('Account changed. Please reopen.');
+   return result;
+  },sessionGuard:async uid=>!!user&&user.id===uid&&self?.profile?.id===uid});
+ }
+ async function refreshEditorAccount(uid){if(user?.id!==uid||self?.profile?.id!==uid)return false;await refresh();return user?.id===uid&&self?.profile?.id===uid;}
  const appearanceFields=['region','avatar','banner','frame'];
  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
  async function saveProfile(changes={},expectedUid=user?.id){
@@ -371,7 +381,7 @@
    const {error}=await db.auth.updateUser({password:password.value});if(error)throw error;p.replaceChildren();make(p,'p','Your new password is active.')
   })
  });
- window.UC={publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,saveProfile,profileTextEditor:editor,richEditor,postText,profileEmojiPicker:picker,profileEmojiText:emojiText,togglePostPin,activityLegacyTransport,formatted,mine,name,identity:name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:id=>saveProfile({titleId:id})};
+ window.UC={publishProgress:p=>api("publishProgress",p),publicPosts:posts,playerID,titleBadge,statusBubble,hash,session,edit,saveProfile,refreshEditorAccount,profileTextEditor:editor,richEditor,postText,profileEmojiPicker:picker,profileEmojiText:emojiText,togglePostPin,activityLegacyTransport,formatted,mine,name,identity:name,tip,directory:handle(directory),get self(){return self},get uid(){return user?.id},equip:id=>saveProfile({titleId:id})};
  addEventListener('load',()=>{const id=location.pathname.match(/\/([0-9]{6})\/?$/)?.[1]||new URLSearchParams(location.search).get('member');if(id&&(/^[0-9]{1,6}$/.test(id)||/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)))handle(async()=>{await window.connectUC();await visit(id)})()})
 })();
 

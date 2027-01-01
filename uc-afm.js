@@ -366,8 +366,10 @@ function toSafeNode(from,parent,context){
     return;
   }
   if(tag==='img'){
-    const src=safeURL(from.getAttribute('src'),true);
-    if(!src){text(from.getAttribute('alt')||'[Image unavailable]');return}
+    const asset=from.getAttribute('data-uc-bio-asset'),semantic=asset!==null;
+    const src=semantic?'':safeURL(from.getAttribute('src'),true);
+    const assetAllowed=semantic&&context.biography&&context.canonicalAssets?.has(asset)&&typeof context.assetResolver==='function'&&!from.hasAttribute('src')&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(asset);
+    if(!src&&!assetAllowed){text(from.getAttribute('alt')||'[Image unavailable]');return}
     const image=add('img');image.className='ucAFMImage';image.alt=from.getAttribute('alt')||'';image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
     const explicit=width(from.getAttribute('width'));const size=explicit||(context.mode==='afm'?'220px':'');
     if(size)image.style.width=size;
@@ -377,7 +379,15 @@ function toSafeNode(from,parent,context){
       const align=from.getAttribute('data-uc-bio-align');
       if(['left','center','right'].includes(align)){image.classList.add('ucBioImageAligned');image.dataset.bioAlign=align}
     }
-    image.src=src;
+    if(assetAllowed){
+      // Only a trusted resolver may supply the transient HTTPS source. A hidden
+      // spoiler never constructs this node until opened; no eager asset fetch.
+      Promise.resolve().then(()=>context.assetResolver(asset)).then(raw=>{
+        if(!image.isConnected)return;
+        const u=new URL(String(raw));
+        if(u.protocol!=='https:'||!u.hostname||u.username||u.password)throw Error('Artwork unavailable');image.src=u.href;
+      }).catch(()=>{if(image.isConnected){const note=image.ownerDocument.createElement('span');note.textContent=image.alt||'[Image unavailable]';image.replaceWith(note)}});
+    }else image.src=src;
     return;
   }
   if(tag==='a'){
@@ -420,7 +430,7 @@ function render(parent,input,options={}){
   try{
     const template=parent.ownerDocument.createElement('template');
     template.innerHTML=parsers[value.mode].parse(normalizeLists(value.source));
-    const context={mode:value.mode,biography:options.biography===true,emojiText:typeof options.emojiText==='function'?options.emojiText:null,literal:false};
+    const context={mode:value.mode,biography:options.biography===true,emojiText:typeof options.emojiText==='function'?options.emojiText:null,assetResolver:typeof options.assetResolver==='function'?options.assetResolver:null,canonicalAssets:options.canonicalAssets instanceof Set?options.canonicalAssets:null,literal:false};
     for(const node of [...template.content.childNodes])toSafeNode(node,root,context);
   }catch(e){root.replaceChildren(parent.ownerDocument.createTextNode(value.source));console.warn('UC bio formatting unavailable',e)}
   return root;
