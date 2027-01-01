@@ -143,6 +143,7 @@
  const decorations=Object.assign({},...Object.values(collections));
  function decorate(el,frame){
    el.querySelector('.decoration')?.remove();el.querySelector('.warning')?.remove();
+   const verified=window.UCVerifiedDecorations?.lookup(frame);if(verified){UCVerifiedDecorations.mount(el,verified);return;}
    if(!Object.hasOwn(decorations,frame))return;
    const overlay=add('img','','decoration',el);
    overlay.alt='';overlay.referrerPolicy='no-referrer';overlay.decoding='async';
@@ -425,7 +426,7 @@
  }return true}
  async function saveDefinitive(d,old,k,uid){
    if(!uid||UC.uid!==uid||UC.self?.profile?.id!==uid)throw Error('Sign in to save changes to your account.');
-   const adapter=window.UCProfileDefinitiveAdapter,ext=extById.get(uid);if(!ext||!adapter||extCaps.get(uid)?.account!==true){
+   const adapter=window.UCProfileDefinitiveAdapter,ext=extById.get(uid);if(k==='decoration'&&window.UCVerifiedDecorations?.lookup(d.frame)&&(!ext||!adapter||extCaps.get(uid)?.account!==true))throw Error('Verified decorations require account-linked storage.');if(!ext||!adapter||extCaps.get(uid)?.account!==true){
    let changes;
    if(k==='name'||k==='status')changes={[k]:d[k]};
    else if(k==='biography')changes={bio:d.bio};
