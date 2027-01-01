@@ -1,6 +1,6 @@
 """Real main entry point; synthetic public and authenticated fixtures only.
-No production traffic, no real profile data, no actual decoration artwork."""
-import argparse,json,os,re
+No production traffic or real profile data. Legacy art is fixture-only; reviewed local thumbnails may load."""
+import argparse,hashlib,json,os,re
 from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
@@ -17,6 +17,46 @@ s=ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=str(ROOT)));Thread(tar
 # Synthetic SVGs only; remote image fixture never contacts a third party.
 face='<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" fill="#232323"/><circle cx="64" cy="48" r="25" fill="#bcbcbc"/><path d="M22 124q0-46 42-46t42 46" fill="#bcbcbc"/></svg>'
 deco='<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><circle cx="64" cy="64" r="59" stroke="#fff" stroke-width="4" fill="none"/></svg>'
+
+# Exact 82 pre-update legacy records and all 35 reviewed stable content IDs.
+EXPECTED_LEGACY_SHA256='5d13b55e5ea9efa1e3e92afe6f4388c4881b6923cbcab55df3dbd6aa11ed8e3a'
+EXPECTED_VERIFIED_KEYS=[
+ 'uc-deco:03dd6cb4ebee8ec6f7f97303a78529edef39b6f2ecf9f279ee68511734235967',
+ 'uc-deco:0a9e647aa89b2924788ca3da05d46c14611d9722e1f13d47a876952863e20b69',
+ 'uc-deco:0c17bfb16601a3d97affa95834100dfba100882b921c6bb68a45c0a13bf84060',
+ 'uc-deco:0fe9f273e451f5c8926e098f8cf07708dc73ac8fb1828d9d7a7496c5812b891d',
+ 'uc-deco:17ba7f90f963524aeb282cf5f10220dcff17c4f457b8046874d3b2afed5d6c03',
+ 'uc-deco:1a6f8a4edb36e5ebb624bb2bd3af666834fce6d9f9afd2fbb7000c41679fb6ee',
+ 'uc-deco:2f14d4e1f8bec38bde304fa4032c84d681f9dc90f3404b095b2cecbe7982e3d5',
+ 'uc-deco:37503d7fe11ec1f1ad2dea8b26b6bfcead38d0ab9dbf5d2b3e3ceefb454b948e',
+ 'uc-deco:39bcb5053b8a4ba9f93844692d8d227ee69d80bbb198f55c75f3db10d8592cee',
+ 'uc-deco:39e396cfbbb67f68899b3d68b1edd0f60a5078f0bcbde185320b29b57bb67279',
+ 'uc-deco:41971fdb34e8bb598b0c96e88a5b62a15312f8342b7fad161f4e896084286ec6',
+ 'uc-deco:42be6e24cf84b163e15ca0092796e69e2d1e7cb62d1e2ed98a6442d491d2577d',
+ 'uc-deco:6b46f9a147f9b5dea88e9f0123b88e538c1fda74abb4423786ef51871aff46a5',
+ 'uc-deco:71d7d2c6f0f751e6dbe0ea5be06116be2fd15f59e8847f96a94d93dea5ce95e3',
+ 'uc-deco:764e1c4126ad002a47d531753b8d55509bbd9bb7445c39bd42b144346276d566',
+ 'uc-deco:7781ecb95114f165040bf7ca5ec8f8115569d35486a224c197b1215b9f5a3562',
+ 'uc-deco:7921f66648461e434fbfa77824401a1e06a0590a5f0e0631bec36e538fb8ab80',
+ 'uc-deco:8057f2105572d227695047eff2dba2f3f983294eb1788a41ac3d80db6854c29f',
+ 'uc-deco:8cb3a03de3da8780dd68b05504e0f57609c9c47595293cd7d47e135ee5423eef',
+ 'uc-deco:921790c83cee6241402c64bdfe9fff91f1b7b68640f60d0dc8eb2859dc5d5767',
+ 'uc-deco:9ce8bca0e584f557cf69d6f61deb1a6580eb01eba84c68052de97f773f0ff668',
+ 'uc-deco:9e013d6940952f758a96bc1f787db2e070a4e2aea068ee0d890632a2af63f3cc',
+ 'uc-deco:a4bec3c3b65c2afd3f65a43521d26aaea3bb3c430f224463d7f577ea9330501c',
+ 'uc-deco:a4e97527c5ba63057d6411e5df01f82d2942fb72f50fa4a4e191643380f68637',
+ 'uc-deco:a667d2dd789978dc81b078527cca9536df94f5d5a3acd4cd56e43d4b37371720',
+ 'uc-deco:abe0012e32aba41e84d05a50f42c5ce97144db46a6b0613a46ad1a361a25a668',
+ 'uc-deco:c1a961503f798d13afbbfac294a5d5505dc8e03a02cf7885d92dbf07a0b8132a',
+ 'uc-deco:cf2899ebc15feedc13630f7b69743c704d3ebebdaa4cbc765cf9a2c452fae5a0',
+ 'uc-deco:cf439e64071e7c7055ec1b7fff0d5e2ba3ad7a4a84a443d29afc9a46d1107733',
+ 'uc-deco:d2ae0a4fc5aa426b9f1a1bf2d699a54397b61be33d52753c07cce3894f4348b8',
+ 'uc-deco:d537802812c0cdc7a314f9f464ca357360afc322328bb5034e0a037044de1f1f',
+ 'uc-deco:d72bbe72598b1ff2b03771eaebecacf3b9eb035739791d8c80f705456a0d0a3a',
+ 'uc-deco:e10a4004ea95fc6c04cebd5881f3a960d04083433eca2984c11a05c630519bd6',
+ 'uc-deco:f8e4239a7f533848b7bba846148bd6447cc70bb98542eda1dfd91161da03c9b0',
+ 'uc-deco:fd1cf3b22108ea95b2fb2e4743a04db4291ceb6e5db2d96191842541e46759d8',
+]
 results=[]
 with sync_playwright() as pw:
  kw={}
@@ -60,7 +100,30 @@ with sync_playwright() as pw:
   def choose(name):p.get_by_role('button',name=name,exact=True).click()
   p.locator('#titleBadge').click();p.get_by_label('Search available titles').fill('Another');assert p.locator('.ucDefChoices .ucDefOption').count()==1;shot('awarded-title-picker');p.locator('.ucDefChoices .ucDefOption').click();apply();close();assert 'Another title' in p.locator('#titleBadge').inner_text();assert p.evaluate('profileFixtureCalls.at(-1).titleId')=='award-b'
   menu();assert p.locator('.ucDefRow').evaluate_all('(xs)=>xs.map(x=>x.dataset.setting)')==['name','title','status','country','avatar','decoration','banner','biography'];assert not p.locator('input[type=file]').count();shot('real-editor')
-  choose('Avatar Decoration');assert '82 decoration' in p.locator('.uc-deco-count').inner_text();assert 'Saved decorations' not in p.locator('.uc-deco-filter').inner_text();assert not p.locator('.uc-deco-save').is_visible()
+  choose('Avatar Decoration')
+  # Separate diagnostic assertions: inventory expansion must not weaken legacy-only authorisation.
+  decoration_count=p.locator('.uc-deco-count').inner_text()
+  decoration_filter=p.locator('.uc-deco-filter').inner_text()
+  decoration_save_visible=p.locator('.uc-deco-save').is_visible()
+  print('DECORATION INVENTORY',device,repr(decoration_count),'saved filter present', 'Saved decorations' in decoration_filter,'save visible',decoration_save_visible,flush=True)
+  assert decoration_count=='117 decorations',decoration_count
+  assert p.evaluate('UCDefinitiveDecoration.legacy.length')==82
+  legacy_json=p.evaluate('JSON.stringify(UCDefinitiveDecoration.legacy)')
+  assert hashlib.sha256(legacy_json.encode('utf-8')).hexdigest()==EXPECTED_LEGACY_SHA256
+  assert sorted(p.evaluate('UCDefinitiveDecoration.verified.map(r=>r.key)'))==EXPECTED_VERIFIED_KEYS
+  assert sorted(p.evaluate('UCVerifiedDecorations.records.map(r=>r.key)'))==EXPECTED_VERIFIED_KEYS
+  assert 'Saved decorations' not in decoration_filter
+  assert not decoration_save_visible
+  # Expanded art is preview-only for this legacy account; existing save path must not equip it.
+  frame_before=p.evaluate('UC.self.profile.appearance.frame')
+  writes_before=p.evaluate('profileFixtureCalls.length')
+  p.get_by_label('Search decorations or collections').fill('Blueberry Jam')
+  p.locator('[data-deco-name="Blueberry Jam"]').click()
+  p.wait_for_function("document.querySelector('.uc-deco-status')?.dataset.state==='ready'")
+  assert 'Preview only' in p.locator('.uc-deco-status').inner_text()
+  assert p.locator('.ucDefApply').is_disabled()
+  assert p.evaluate('UC.self.profile.appearance.frame')==frame_before
+  assert p.evaluate('profileFixtureCalls.length')==writes_before
   p.get_by_label('Search decorations or collections').fill('Victory Crown');p.locator('[data-deco-name="Fortnite Victory Crown"]').click();p.wait_for_function("document.querySelector('.uc-deco-status')?.dataset.state==='ready'");shot('legacy-decoration-fixture')
   p.get_by_label('Search decorations or collections').fill('Lunar Flowers');p.locator('[data-deco-name="Lunar Flowers"]').click();p.wait_for_function("document.querySelector('.uc-deco-status')?.dataset.state==='failed'");assert not p.locator('.ucDefApply').is_enabled();shot('unavailable-decoration');p.get_by_role('button',name='Cancel',exact=True).click()
   choose('Display Name');p.locator('.ucDefContent').get_by_label('Display Name',exact=True).fill('Updated fixture');p.evaluate('window.profileFixtureNoop=true');p.locator('.ucDefApply').click();p.locator('.ucDefMessage').filter(has_text='not confirmed').wait_for();assert p.locator('.ucDefContent').get_by_label('Display Name',exact=True).input_value()=='Updated fixture';assert p.evaluate('UC.self.profile.name')=='Fixture player';p.evaluate('window.profileFixtureNoop=false');apply();assert p.evaluate('UC.self.profile.name')=='Updated fixture'
@@ -77,6 +140,6 @@ with sync_playwright() as pw:
   choose('Biography');p.locator('.ucBiographySyntax summary').click();p.get_by_label('Bio formatting').select_option('afm');draft='~~~__Centered title__~~~\nimg47%(https://fixture.invalid/avatar.svg) img47%(https://fixture.invalid/avatar.svg)\nSecond line\n\n- Item\n  - Nested\n\n~!Hidden secret ![Hidden image](https://fixture.invalid/hidden.svg)!~';p.get_by_label('Public bio').fill(draft);assert p.locator('.ucDefContent .ucAFM strong').inner_text()=='Centered title';assert p.locator('.ucDefContent .ucAFM img.ucAFMImage').count()==2;shot('afm-editor');apply();close();assert p.evaluate('profileFixtureCalls.at(-1).bio')==p.evaluate('s=>ucAFM.encode(s,"afm")',draft);assert p.locator('.profileBio .ucAFM strong').inner_text()=='Centered title';assert p.locator('.profileBio .ucAFM ul ul li').inner_text()=='Nested';p.locator('#pScroll').evaluate('(e)=>e.scrollTop=0');shot('afm-profile-header');p.locator('.profileBio').scroll_into_view_if_needed();shot('afm-profile-bio')
   menu();choose('Biography');assert p.get_by_label('Bio formatting').input_value()=='afm';assert p.get_by_label('Public bio').input_value()==draft;p.wait_for_timeout(150);assert not any('fixture.invalid/hidden.svg' in u for u in external);p.get_by_role('button',name='Cancel',exact=True).click();close()
   assert p.locator('#profile').evaluate('e=>e.scrollWidth<=e.clientWidth+1');assert not err,err
-  results.append({'viewport':device,'primary_tabs':True,'completionist_panels_preserved':True,'legacy_bio':True,'verified_server_badge':True,'actual_owned_titles_fixture':True,'legacy_decoration_catalogue':82,'appearance_only_changes':True,'pin_retained_in_activity_only':True,'legacy_only_editor':True,'page_errors':err,'production_requests_made':False});c.close()
+  results.append({'viewport':device,'primary_tabs':True,'completionist_panels_preserved':True,'legacy_bio':True,'verified_server_badge':True,'actual_owned_titles_fixture':True,'legacy_decoration_catalogue':82,'verified_decoration_catalogue':35,'total_decoration_catalogue':117,'appearance_only_changes':True,'pin_retained_in_activity_only':True,'legacy_only_editor':True,'page_errors':err,'production_requests_made':False});c.close()
  b.close()
 (OUT/'profile-main-results.json').write_text(json.dumps(results,indent=2));print(json.dumps(results));s.shutdown()
