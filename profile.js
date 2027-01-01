@@ -448,7 +448,7 @@
    throw Error('Account-linked storage is unavailable. Changes were not saved.');
  }
  async function openDefinitive(start){if(visitor||panel.open)return;const uid=UC.uid,m=UC.self?.profile;if(!uid||m?.id!==uid){alert('Sign in to edit your public profile.');return}const hadAccount=extCaps.get(uid)?.account===true,loaded=await fetchExtension(m,true);if(UC.uid!==uid||visitor||panel.open)return;if(hadAccount&&loaded!==true&&extCaps.get(uid)?.account===true){alert('Account profile storage could not be refreshed. Try again before editing.');return}const progression=progressionView(questStore.snapshot(),m),verified=progression.events.filter(e=>e.verified===true||e.source==='verified');
-   UCDefinitiveEditor.open({panel,profile:m,uid,state:editorState(m),start,capabilities:extCaps.get(uid),bioMedia:editorBioMedia(uid),renderAvatar:(host,d)=>avatar(host,d),isCurrent:()=>UC.uid===uid&&!visitor&&UC.self?.profile?.id===uid,titles:UC.self?.titles||[],countries:Array.from(country().options).map(o=>({value:o.value,text:o.text})),region:UCProfileRegion,titleBadge:UC.titleBadge,emojiText:UC.profileEmojiText,emojiPicker:UC.profileEmojiPicker,renderPreview:renderEditorPreview,socialPlatforms:socialPlatforms.map(([n])=>n),earned:verified,iconFor:(host,e)=>emblem(host,artwork[e.node.id]||e.node.symbol,e.node),save:(draft,old,k)=>saveDefinitive(draft,old,k,uid),manage:kind=>setTimeout(()=>{if(UC.uid===uid)openLegacyManagement(kind)},0)});
+   UCDefinitiveEditor.open({panel,profile:m,uid,state:editorState(m),start,capabilities:extCaps.get(uid),bioMedia:editorBioMedia(uid),renderAvatar:(host,d)=>avatar(host,d),isCurrent:()=>UC.uid===uid&&!visitor&&UC.self?.profile?.id===uid,titles:UC.self?.titles||[],countries:Array.from(country().options).map(o=>({value:o.value,text:o.text})),region:UCProfileRegion,titleBadge:UC.titleBadge,emojiText:UC.profileEmojiText,emojiPicker:UC.profileEmojiPicker,renderPreview:renderEditorPreview,socialPlatforms:socialPlatforms.map(([n])=>n),earned:verified,iconFor:(host,e)=>emblem(host,artwork[e.node.id]||e.node.symbol,e.node),save:(draft,old,k)=>saveDefinitive(draft,old,k,uid),manage:kind=>{if(UC.uid===uid&&!visitor&&!panel.open)openLegacyManagement(kind)}});
  }
  edit.onclick=()=>{if(visitor){const link=new URL(UC.playerID(visitor),document.baseURI).href;navigator.clipboard.writeText(link).catch(()=>prompt('Profile link',link));return}openDefinitive()};
  badge.onclick=()=>openDefinitive('title');
@@ -610,10 +610,11 @@
  }
  function openLegacyManagement(type){
    if(visitor||!UC.uid||!UC.self?.profile)return;
-   openPanel(type==='records'?'Personal records':'Hall of Fame trophies');const host=add('div','','ucLegacyManagement',panel);if(type==='records'){
-     statGroup=0;selectedMetric=0;const uid=UC.uid;const draw=()=>{if(!panel.open||UC.uid!==uid)return;host.replaceChildren();records(questStore.snapshot(),host,draw)};legacyManagement=draw;draw();
+   legacyManagement=null;openPanel(type==='records'?'Personal records':'Hall of Fame trophies');const host=add('div','','ucLegacyManagement',panel);if(type==='records'){
+     statGroup=0;selectedMetric=0;const uid=UC.uid;const draw=()=>{if(!panel.open||UC.uid!==uid||!host.isConnected||host.parentElement!==panel)return;host.replaceChildren();records(questStore.snapshot(),host,draw)};legacyManagement=draw;draw();
+     panel.addEventListener('close',()=>{if(!panel.open&&legacyManagement===draw)legacyManagement=null},{once:true});
    }else showcases(questStore.snapshot(),host);
-   add('button','Done','',panel).onclick=()=>panel.close();panel.addEventListener('close',()=>{legacyManagement=null},{once:true});
+   add('button','Done','',panel).onclick=()=>panel.close();
  }
  function legacyRecords(data){
    for(const [group,ids] of [['Physical',[2,6,1,7,8]],['Chess and skills',[0,4,9,5,3]]]){

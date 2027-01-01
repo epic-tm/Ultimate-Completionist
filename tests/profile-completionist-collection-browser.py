@@ -86,7 +86,12 @@ with sync_playwright() as pw:
    def slots():
     return p.evaluate("JSON.parse(localStorage.getItem('uc-profile-v1:'+UC.uid)).slots")
    original={'metric':0,'value':1234,'date':'2026-12-26'}
-   host=management('Personal records');host.get_by_role('button',name='Performance',exact=True).click()
+   # Native dialog close dispatch is asynchronous. Deliberately accelerate the former
+   # zero-delay legacy handoff timer to force worst-case ordering. The old code
+   # opened the new panel before the previous close event and lost its redraw callback.
+   p.evaluate('''()=>{const panel=document.querySelector('.wardrobe'),timer=window.setTimeout;window.fixtureLegacyClose=[];panel.addEventListener('close',()=>fixtureLegacyClose.push(!!panel.querySelector('.ucLegacyManagement')));window.fixtureRestoreLegacyTimer=()=>{window.setTimeout=timer};window.setTimeout=(fn,ms,...a)=>{if(ms===0&&String(fn).includes('openLegacyManagement')){fn(...a);return 0}return timer(fn,ms,...a)}}''')
+   host=management('Personal records');p.evaluate('fixtureRestoreLegacyTimer()');assert p.evaluate('fixtureLegacyClose[0]===false'), 'previous editor close must finish before the next panel opens';assert p.locator('.wardrobe[open].ucDefEditor').count()==0
+   host.get_by_role('button',name='Performance',exact=True).click()
    assert '1234 Elo' in host.inner_text() and records()['existing']==original
    host.get_by_role('button',name='Record result',exact=True).click();p.locator('#pEdit input').first.fill('1300');p.locator('#pEdit input[type=date]').fill('2026-12-30');p.locator('#pEdit').get_by_role('button',name='Save result').click()
    saved=records();assert len(saved)==2 and saved['existing']==original and {'metric':0,'value':1300,'date':'2026-12-30'} in saved.values();assert p.evaluate('questStore.snapshot().records')==saved
