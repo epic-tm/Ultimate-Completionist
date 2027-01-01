@@ -77,3 +77,6 @@
 #profile .ucDefEditor[data-editor-page=decoration] .uc-deco-head{display:flex!important;justify-content:flex-end!important;align-items:center!important}
 
 #profile #pScroll .profileSummary #identity #titleBadge[hidden]{display:none!important}
+
+/* Attribution only for the equipped metadata-derived decoration name. */
+#profile .ucDefEditor .ucDefRowWithCredit{border-bottom:0}#profile .ucDefDecorationCredit{display:flex;justify-content:flex-end;align-items:center;padding:0 12px 4px;min-height:24px;border-bottom:1px solid #383838}#profile .ucDefDecorationCredit a{display:inline;width:auto;height:auto;min-width:0;min-height:0;aspect-ratio:auto;background:none;border:0;padding:2px 0;box-shadow:none;color:#b4b4b4;font:400 11px/1.35 var(--uc-ui-font);letter-spacing:normal;text-shadow:none;text-decoration:underline;text-underline-offset:2px}#profile .ucDefDecorationCredit a::before,#profile .ucDefDecorationCredit a::after{display:none}#profile .ucDefDecorationCredit a:hover,#profile .ucDefDecorationCredit a:focus-visible{color:#fff}#profile .ucDefDecorationCredit a:focus-visible{outline:2px solid #fff;outline-offset:3px}
