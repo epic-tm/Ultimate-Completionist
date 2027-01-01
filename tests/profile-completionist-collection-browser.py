@@ -73,8 +73,36 @@ with sync_playwright() as pw:
   if dev in ('desktop','mobile'):
    owner=copy.deepcopy(base_member);owner.update(id='fixture-owner',name='Owner fixture',player_id=6)
    p.evaluate('''m=>{const actual=UC;window.UC={...actual,uid:m.id,self:{role:'Member',profile:m,titles:[]},publishProgress:async()=>true};localStorage.setItem('uc-profile-v1:'+m.id,JSON.stringify({slots:['physical/p-run1',null,null,null,null,null]}));localStorage.setItem('uc-quests-v1:'+m.id,JSON.stringify({history:{},custom:{},records:{existing:{metric:0,value:1234,date:'2026-12-26'}}}));questStore.select('uc-quests-v1:'+m.id);questStore.setReady();applyMember(UC.self);showMemberProfile(m)}''',owner)
-   p.locator('#identity .v12Edit').click();p.get_by_role('button',name='Management',exact=True).click();p.get_by_role('button',name='Personal records',exact=True).click();p.locator('.ucLegacyManagement').wait_for();p.get_by_role('button',name='Performance',exact=True).click();assert '1234 Elo' in p.locator('.ucLegacyManagement').inner_text();p.get_by_role('button',name='Record result',exact=True).click();p.locator('#pEdit input').first.fill('1300');p.locator('#pEdit input[type=date]').fill('2026-12-30');p.locator('#pEdit').get_by_role('button',name='Save result').click();assert p.evaluate('Object.values(questStore.snapshot().records).some(x=>x.value===1300&&x.metric===0)');assert '1300 Elo' in p.locator('.ucLegacyManagement').inner_text();p.get_by_role('button',name='Done',exact=True).click()
-   p.locator('#identity .v12Edit').click();p.get_by_role('button',name='Management',exact=True).click();p.get_by_role('button',name='Hall of Fame trophies',exact=True).click();p.locator('.ucLegacyManagement .shelf').wait_for();assert p.locator('.ucLegacyManagement .shelf button').count()==6;assert 'First Steps' in p.locator('.ucLegacyManagement .shelf button').first.inner_text();p.get_by_role('button',name='Done',exact=True).click()
-  assert not err and not outside,(dev,err,outside);results.append({'viewport':dev,'recordedReplay':4,'catalogue':263,'developed':len(selected_ids),'zero':True,'unavailable':True,'headerIdentity':True,'keyboard':True,'touch':w<500,'legendary':True,'undated':True,'convergence':True,'primaryAria':True,'secondaryAria':True,'errors':err,'external':outside});print(dev,'PASS',flush=True);c.close()
+   def management(name):
+    p.locator('#identity .v12Edit').click()
+    editor=p.locator('.ucDefEditor[data-editor-page=menu]');editor.wait_for()
+    editor.get_by_role('button',name=name,exact=True).click()
+    host=p.locator('.ucLegacyManagement');host.wait_for()
+    return host
+   def done():
+    p.get_by_role('button',name='Done',exact=True).click();p.locator('.wardrobe[open]').wait_for(state='hidden')
+   def records():
+    return p.evaluate("JSON.parse(localStorage.getItem('uc-quests-v1:'+UC.uid)).records")
+   def slots():
+    return p.evaluate("JSON.parse(localStorage.getItem('uc-profile-v1:'+UC.uid)).slots")
+   original={'metric':0,'value':1234,'date':'2026-12-26'}
+   host=management('Personal records');host.get_by_role('button',name='Performance',exact=True).click()
+   assert '1234 Elo' in host.inner_text() and records()['existing']==original
+   host.get_by_role('button',name='Record result',exact=True).click();p.locator('#pEdit input').first.fill('1300');p.locator('#pEdit input[type=date]').fill('2026-12-30');p.locator('#pEdit').get_by_role('button',name='Save result').click()
+   saved=records();assert len(saved)==2 and saved['existing']==original and {'metric':0,'value':1300,'date':'2026-12-30'} in saved.values();assert p.evaluate('questStore.snapshot().records')==saved
+   assert '1300 Elo' in host.inner_text();shot('saved-personal-record');done()
+   # Re-select the account's genuine local storage and reopen through the actual grouped editor.
+   p.evaluate('()=>{questStore.select(questStore.key);questStore.setReady();applyMember(UC.self)}')
+   assert p.evaluate('questStore.snapshot().records')==saved
+   host=management('Personal records');host.get_by_role('button',name='Performance',exact=True).click();assert '1300 Elo' in host.inner_text();done()
+   initial=['physical/p-run1',None,None,None,None,None]
+   host=management('Hall of Fame trophies');shelf=host.locator('.shelf');shelf.wait_for();assert shelf.locator('button').count()==6;assert 'First Steps' in shelf.locator('button').first.inner_text();assert slots()==initial;shot('saved-six-slot-hall-of-fame')
+   shelf.locator('button').nth(1).click();p.locator('.wardrobe[open] .shelf').get_by_role('button',name='Finish Line Physical',exact=True).click();p.locator('.wardrobe[open]').wait_for(state='hidden')
+   changed=['physical/p-run1','physical/p-run5',None,None,None,None];assert slots()==changed
+   p.evaluate('()=>applyMember(UC.self)')
+   host=management('Hall of Fame trophies');shelf=host.locator('.shelf');assert shelf.locator('button').count()==6;assert 'First Steps' in shelf.locator('button').first.inner_text();assert 'Finish Line' in shelf.locator('button').nth(1).inner_text();assert slots()==changed;shot('added-trophy-retained')
+   shelf.locator('button').nth(1).click();p.get_by_role('button',name='Remove Finish Line',exact=True).click();p.locator('.wardrobe[open]').wait_for(state='hidden');assert slots()==initial
+   host=management('Hall of Fame trophies');shelf=host.locator('.shelf');assert shelf.locator('button').count()==6;assert 'First Steps' in shelf.locator('button').first.inner_text();assert 'Add trophy' in shelf.locator('button').nth(1).inner_text();assert records()==saved;done()
+  assert not err and not outside,(dev,err,outside);results.append({'viewport':dev,'recordedReplay':4,'catalogue':263,'developed':len(selected_ids),'zero':True,'unavailable':True,'headerIdentity':True,'keyboard':True,'touch':w<500,'legendary':True,'undated':True,'convergence':True,'primaryAria':True,'secondaryAria':True,'legacyManagementPersistence':dev in ('desktop','mobile'),'errors':err,'external':outside});print(dev,'PASS',flush=True);c.close()
  browser.close()
 (out/'collection-results.json').write_text(json.dumps(results,indent=2));s.shutdown()

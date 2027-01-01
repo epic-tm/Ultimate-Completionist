@@ -43,13 +43,21 @@ with tempfile.TemporaryDirectory() as mount:
             def check_overflow():
                 assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth+1'),(label,page.url,'horizontal overflow')
             def snap(name):page.screenshot(path=str(args.screenshots/f'{label}-{name}.png'))
-            page.goto(base+'index.html',wait_until='load');page.evaluate('document.fonts.ready')
-            page.locator('#menuScene nav a[href="#library"]').wait_for()
+            def wait_root_scene(scene_id):
+                # Portal binds the real navigation and preloads an unrelated hidden chart
+                # iframe. Document load waits for that iframe's assets even on Library.
+                # Require the production navigation API, session state, and settled scene.
+                page.wait_for_function("""id=>{const scene=document.getElementById(id);return !!(window.UC&&window.questStore&&window.gateway&&typeof window.openLibrary==='function'&&typeof window.returnToMenu==='function'&&typeof window.refreshFeatureLocks==='function'&&scene&&!scene.inert&&scene.getAttribute('aria-hidden')!=='true'&&getComputedStyle(scene).visibility==='visible')}""",arg=scene_id,timeout=120000)
+                page.evaluate('document.fonts.ready')
+            page.goto(base+'index.html',wait_until='domcontentloaded')
+            wait_root_scene('menuScene')
+            page.locator('#menuScene nav a[href="#library"]').wait_for(state='visible')
             for hash_,root_id,route_path,back_key in [('#library','#learningReleaseOpen','learning/index.html','library')]:
                 if page.url.endswith(hash_):
                     if not page.locator(root_id).is_visible():page.reload(wait_until='domcontentloaded')
                 else:
                     activate(page.locator('#menuScene nav a[href="'+hash_+'"]'))
+                wait_root_scene(back_key)
                 page.locator(root_id).wait_for(state='visible')
                 if hash_=='#library':
                     assert page.locator('#library [data-founder-lock]').is_disabled()
@@ -67,10 +75,12 @@ with tempfile.TemporaryDirectory() as mount:
                 with page.expect_navigation(wait_until='domcontentloaded'):
                     activate(back)
                 assert page.url==base+'index.html'+hash_
+                wait_root_scene(back_key)
                 page.locator(root_id).wait_for(state='visible')
                 assert page.evaluate("localStorage.getItem('uc-release-sentinel')")=='unchanged'
                 assert not page.evaluate("Object.keys(localStorage).some(k=>k.startsWith('uc-core-v1:'))")
                 activate(page.locator('#libraryBack' if back_key=='library' else '#gamesBack'))
+                wait_root_scene('menuScene')
                 page.locator('#menuScene nav a[href="#library"]').wait_for(state='visible')
             assert not errors and not blocked and not bad and not nonget,(label,errors,blocked,bad,nonget)
             results.append({'view':label,'engine':args.engine,'pages':['Library'],'errors':errors,'external':blocked,'http_errors':bad,'nonget':nonget})
