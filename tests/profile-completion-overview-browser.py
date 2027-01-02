@@ -3,7 +3,7 @@ import copy,json,os,re,threading
 from pathlib import Path
 from functools import partial
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,TimeoutError as PlaywrightTimeoutError
 ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get('UC_OVERVIEW_OUT','/tmp/uc-profile-overview'));OUT.mkdir(parents=True,exist_ok=True)
 class H(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
@@ -33,7 +33,9 @@ with sync_playwright() as pw:
  for device,w,h,touch,reduced in [('desktop',1440,900,False,False),('desktop1280',1280,800,False,False),('narrow',320,640,True,False),('small',360,800,True,False),('mobile',390,844,True,False),('reduced',1440,900,False,True)]:
   if os.environ.get('UC_OVERVIEW_DEVICES') and device not in os.environ['UC_OVERVIEW_DEVICES'].split(','):continue
   c=browser.new_context(viewport={'width':w,'height':h},device_scale_factor=1,has_touch=touch,is_mobile=touch,reduced_motion='reduce' if reduced else 'no-preference')
-  p=c.new_page();err=[];outside=[];p.on('pageerror',lambda e:err.append(str(e)))
+  p=c.new_page();err=[];outside=[];load_failures=[];p.on('pageerror',lambda e:err.append(str(e)))
+  p.on('requestfailed',lambda req:load_failures.append({'url':req.url,'failure':req.failure}) if req.url.startswith(base) and not re.search(r'\.(mp3|ogg|wav)(?:\?|$)',req.url) else None)
+  p.on('response',lambda res:load_failures.append({'url':res.url,'httpStatus':res.status}) if res.url.startswith(base) and res.status>=400 else None)
   def route(r):
    u=r.request.url
    if u.startswith(base) and r.request.method=='GET' and not re.search(r'\.(mp3|ogg|wav)(?:\?|$)',u):r.continue_()
@@ -42,7 +44,18 @@ with sync_playwright() as pw:
    elif u.startswith(('https://','http://')):outside.append(u);r.abort()
    else:r.abort()
   c.route('**/*',route);p.add_init_script("localStorage.setItem('uc-audio','off')")
-  p.goto(base,wait_until='domcontentloaded');p.wait_for_function("!!(window.UC&&window.questStore&&window.openProfile&&window.UCCompletionOverview)",timeout=10000)
+  p.goto(base,wait_until='domcontentloaded')
+  # A loaded HTML document is not the same as loaded application modules.
+  # Keep the readiness predicate exact, give slower hosted loopback startup a bounded budget.
+  try:
+   p.wait_for_function("!!(window.UC&&window.questStore&&window.openProfile&&window.UCCompletionOverview)",timeout=30000)
+  except PlaywrightTimeoutError:
+   print('OVERVIEW APP READY TIMEOUT',device,json.dumps({'localFailures':load_failures,'pageErrors':err,'externalRequestsBlocked':outside}),flush=True)
+   try:
+    print('OVERVIEW DOCUMENT',p.evaluate("()=>({readyState:document.readyState,globals:Object.fromEntries(['UC','questStore','openProfile','UCCompletionOverview'].map(k=>[k,typeof window[k]]))})"),flush=True)
+    p.screenshot(path=str(OUT/f'overview-{device}-startup-timeout.png'),timeout=3000)
+   except Exception as diagnostic_error:print('OVERVIEW STARTUP DIAGNOSTIC',type(diagnostic_error).__name__,str(diagnostic_error),flush=True)
+   raise
   def show(m):
    p.evaluate(inject,{'m':m,'viewer':uid});p.locator('#pTabs button').nth(1).click();p.locator('.ucOverview').wait_for();p.evaluate('document.fonts.ready')
   show(profile(4));ov=p.locator('.ucOverview');assert ov.locator('.ucOverviewBig').inner_text()=='1.52%';assert ov.locator('.ucOverviewRow').first.locator('.ucOvPercent').inner_text()=='5.63%';assert ov.locator('.ucOverviewRow').count()==7;assert '4 / 263' in ov.locator('.ucOvTotalCount').inner_text();assert 'Convergence' in ov.locator('.ucOverviewTotal').inner_text()

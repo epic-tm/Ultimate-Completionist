@@ -18,30 +18,40 @@ s=ThreadingHTTPServer(('127.0.0.1',0),partial(H,directory=str(ROOT)));Thread(tar
 face='<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" fill="#232323"/><circle cx="64" cy="48" r="25" fill="#bcbcbc"/><path d="M22 124q0-46 42-46t42 46" fill="#bcbcbc"/></svg>'
 deco='<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><circle cx="64" cy="64" r="59" stroke="#fff" stroke-width="4" fill="none"/></svg>'
 
-# Exact 82 pre-update legacy records and all 86 reviewed stable content IDs.
+# Exact 82 pre-update legacy records and all 135 reviewed stable content IDs.
 EXPECTED_LEGACY_SHA256='5d13b55e5ea9efa1e3e92afe6f4388c4881b6923cbcab55df3dbd6aa11ed8e3a'
 EXPECTED_VERIFIED_KEYS=[
  'uc-deco:016d90f946a3e92f869675f133fc44ee16c8c4df7c3c6f565ad6aed3896fb33a',
  'uc-deco:03beebcd64df169e204072d73978d37f2ca6ffa1a0ef8e78006a172c1a2804fc',
  'uc-deco:03dd6cb4ebee8ec6f7f97303a78529edef39b6f2ecf9f279ee68511734235967',
+ 'uc-deco:064b7adc4c10c9cb52d6201a1b732c171f395548eed8330aa6b5f574ff0e3723',
  'uc-deco:06ffc3b29b8fd42adbfd4c200d52d2488b645925f9cd1752f8ad24dc7f3c17e1',
+ 'uc-deco:08e4d18604ea7a691d89d0a9146b9d674d8fde05dfe0986fb4cabbf80244fcc4',
+ 'uc-deco:09cf2e08e73c0d692d73d7a538abc64bdab306c598d750ad19ab68e9079474ac',
+ 'uc-deco:0a34c85e5b15d77de9ad490e63865aa25ba9ec37d65b5dc47c2bca9ea588c251',
  'uc-deco:0a9e647aa89b2924788ca3da05d46c14611d9722e1f13d47a876952863e20b69',
  'uc-deco:0c17bfb16601a3d97affa95834100dfba100882b921c6bb68a45c0a13bf84060',
  'uc-deco:0efd99049ba4422c014dcab8794c21131b10266c2a6b0a779e6c24f8f67849c7',
  'uc-deco:0fe9f273e451f5c8926e098f8cf07708dc73ac8fb1828d9d7a7496c5812b891d',
+ 'uc-deco:0ff1a7b5eced7609e756a253a7d2390c7fe5fd52e53aa12375ad50255957fdcb',
  'uc-deco:11267829da87dfed68e1b770b95b75379e720edd84eecf417c2290653fdf6a65',
  'uc-deco:12c8c0f0c7ff9274b4a587e499209b6556bec7b7204ff8ef557d70d36ba99946',
  'uc-deco:17ba7f90f963524aeb282cf5f10220dcff17c4f457b8046874d3b2afed5d6c03',
  'uc-deco:1a6f8a4edb36e5ebb624bb2bd3af666834fce6d9f9afd2fbb7000c41679fb6ee',
+ 'uc-deco:1b2e6a4d830f86fb84f84b99325d7ea6f9f49cbe98f913d393048c639e4cf264',
  'uc-deco:1c897bbffd43986357de30fb8861af8ba369ac5bb7ff70e056e3b3bcb81c5241',
+ 'uc-deco:1c9b739c0d45355016841d42a8dc5a073cd4abf451a195736a8fd15561b421f6',
  'uc-deco:1cd5f4f813d979afec3c573c627f758182ff2eea695afee56eaee16d66e95e50',
  'uc-deco:203114e093987dba6c8e5a6b87bf4d21f747ce5d48a27e4757adc9e53241e69b',
  'uc-deco:22a17a1378cee2ea4b34978f0197c0c41f13adf8df069760355cb4135bf5f45a',
  'uc-deco:24fe7f08d19eee59020f2d9a842442c756bb1ca9140cb95218e6f5154e37d42e',
  'uc-deco:2b30b2cd70e0dd1544a2c72c0127daef12f61466dd189fd79714fab2eab2d4bb',
  'uc-deco:2c3047b0dbeb331ce57fa6763b52b495111f74b229c19af822641b62de358c14',
+ 'uc-deco:2d5c5c408036d5063c0ef6b62686bd7c027a14cf5c7075c80fb04770ee022524',
  'uc-deco:2f14d4e1f8bec38bde304fa4032c84d681f9dc90f3404b095b2cecbe7982e3d5',
+ 'uc-deco:2f7af7251b96374479b579f635e128d11bba2b942000aafc8c347d6d3d4685a7',
  'uc-deco:33418982fad005186b114a8b074c540c44d8beafde4803e96441943e73f3d677',
+ 'uc-deco:33bc0c4d581a0c3645ce2f7d926ffb576ec8f300da21b1657a09b08a27c1f4fe',
  'uc-deco:37503d7fe11ec1f1ad2dea8b26b6bfcead38d0ab9dbf5d2b3e3ceefb454b948e',
  'uc-deco:375a9e45456821e011da234fe6c8909f92e4fe3a0c2ed02303445e754dd10000',
  'uc-deco:38b35346107afa4f1fe90f5dbe3b62370cd539be364c51412d21b9734ef96c43',
@@ -51,41 +61,72 @@ EXPECTED_VERIFIED_KEYS=[
  'uc-deco:41971fdb34e8bb598b0c96e88a5b62a15312f8342b7fad161f4e896084286ec6',
  'uc-deco:42be6e24cf84b163e15ca0092796e69e2d1e7cb62d1e2ed98a6442d491d2577d',
  'uc-deco:44c4a36e9c57ff461a0261e481f3cdb1235130288838b8774f2657c6f33beb00',
+ 'uc-deco:4c3d33200f2ee3e1d60bdb23b340bcb2b41a90ab1a7642ec6afec9ce1ddd96e2',
+ 'uc-deco:530350b2f6faaa16455cd07f172b0f3c5a5c97fe038e5890110dccc4cbca2867',
  'uc-deco:53123a5bc0ef64508a6850608e7d37d74fc54181e0a951cd291371e9c69a7949',
  'uc-deco:55d6b2b5fa91693c8a5153870c0e91faa1d00179bf2f14e6252b5010d733a68c',
  'uc-deco:56f64a2e154b18720c713053eb95eb5b8b0a16e0b35339b48ae69cd0d7543ad5',
+ 'uc-deco:5a42f499422a58de982afe61b9ecac5275c4cb9ed98848b96dcdfbde865e8860',
+ 'uc-deco:5d2cf56dad5ad027e7becf0ab439e2b15a45b54821c4065c1cbd073aab2b77c0',
+ 'uc-deco:5dab2defc00118af613a889deda94958372116dac972f491f1d0df90b8a00858',
  'uc-deco:5dc1b31629b768e1cd7e6cb3f487a31552b3562536033b82804368c7c58151a2',
  'uc-deco:63875fc90d456c19e59a3a07368cb2c740bf3f2fc09c9c09ff25973c9f1f47b9',
+ 'uc-deco:65e307b4914333582db87e6def0ded2baa76dc589aa82c9d59c4e19b15846760',
+ 'uc-deco:69f63c1214770811dfca2a9dbed9b769f49c0562e0d0a344c78e5567ebd8b137',
  'uc-deco:6b46f9a147f9b5dea88e9f0123b88e538c1fda74abb4423786ef51871aff46a5',
  'uc-deco:6c38520d835ad01e512de2681c93614da3283d03742dec4bfba3e1d3bc77ffe0',
+ 'uc-deco:6ddbb203fcd8fff32873df3de186d609d91d5ea6aca6fc6208fa58a96be0d5bd',
  'uc-deco:71d7d2c6f0f751e6dbe0ea5be06116be2fd15f59e8847f96a94d93dea5ce95e3',
+ 'uc-deco:7246bf13e271d02bf24d330263f299fe20e6732be9f31f5b973dd17cab53afc9',
+ 'uc-deco:7303f1687d47cb664c8decb28a2f9f5d630bfc9969fbb1801c8976f3dde08015',
+ 'uc-deco:754e0246502c4ddd1dc4a6897232834e761025156e849b8edf38a6fb1f49b1fb',
  'uc-deco:764e1c4126ad002a47d531753b8d55509bbd9bb7445c39bd42b144346276d566',
  'uc-deco:7781ecb95114f165040bf7ca5ec8f8115569d35486a224c197b1215b9f5a3562',
  'uc-deco:77e1e8bb3d255f9fc84c0bab87f31f41ad599c23709a7dc64b3a03c2978f3578',
  'uc-deco:791766b3ef1c888f8e4e474a7a7f0e24fb30fa355c76d8cc1b86521d6261be3f',
  'uc-deco:7921f66648461e434fbfa77824401a1e06a0590a5f0e0631bec36e538fb8ab80',
+ 'uc-deco:7a491e150548328f1fa86dc113f0141786648debaa9e12573f24d826b2ab2214',
  'uc-deco:8005d7f7cce386a8a76bca1e303e707f624a787f6c78138f0fac5dc1d1e6f8cc',
  'uc-deco:8057f2105572d227695047eff2dba2f3f983294eb1788a41ac3d80db6854c29f',
+ 'uc-deco:80b58039d5b5e0733fb37e9b96588aeeec0b81cbebfb6f18b6cedeefe2c614fe',
+ 'uc-deco:81f735e84155f8da9a13ba669db6a79004ba666a91c04384eb05cb7082c65852',
  'uc-deco:843251f97ab7d4c1d9dfe640c45a99d920561a907bf0a58f67874fd66f3d69e7',
  'uc-deco:890572ee9ad00e61488e0eb93ce4cc34baa4885e5ff0c04518fcf75d2eaf5773',
+ 'uc-deco:894a10e34bef7b3e7d53faed2d6807128ef96ea92c94e25b2a8537f702fe7a36',
  'uc-deco:896ad29082aec785a08511eb61001757fdfafeadd6e7fc2b6fa78fda77c64d6b',
+ 'uc-deco:8b758619cc4b27c607439cd800b226ebc8f30aba7c145b5b754d8deea3f9e2d3',
  'uc-deco:8cb3a03de3da8780dd68b05504e0f57609c9c47595293cd7d47e135ee5423eef',
  'uc-deco:921790c83cee6241402c64bdfe9fff91f1b7b68640f60d0dc8eb2859dc5d5767',
  'uc-deco:930208af39315a28be115f949d7ab7bb54aa54302eae3118f5baa681313d6a71',
  'uc-deco:9b613118437b6ae5ca45120751ce04de12c329a6ca32a1e674eb1797a821d082',
+ 'uc-deco:9c65125bdbed6062204d32dfc5229d1f41960fe818bc5d036268358186e5fc29',
  'uc-deco:9ce8bca0e584f557cf69d6f61deb1a6580eb01eba84c68052de97f773f0ff668',
  'uc-deco:9e013d6940952f758a96bc1f787db2e070a4e2aea068ee0d890632a2af63f3cc',
  'uc-deco:9e1665d22b43bbdee0b50555782c6ec4012cd3eadcd61924689b79d0a728fd9b',
+ 'uc-deco:9fd78c215e58636fb64f1737a8da0f895e055185d792b7ecc05654d756df50a3',
  'uc-deco:a2ab1a26d367267cba0969f437130e3373a264d50231373fff69e5d783163eb5',
+ 'uc-deco:a391332fd2664ad94427e1cfb4ecc6134935e64a842767f428d97899ef1c8f1e',
  'uc-deco:a4bec3c3b65c2afd3f65a43521d26aaea3bb3c430f224463d7f577ea9330501c',
  'uc-deco:a4e97527c5ba63057d6411e5df01f82d2942fb72f50fa4a4e191643380f68637',
  'uc-deco:a667d2dd789978dc81b078527cca9536df94f5d5a3acd4cd56e43d4b37371720',
+ 'uc-deco:aa3cceec2c6462e49735ab967e58c44d59c153adc6bf14b3c06001be6fcc3527',
  'uc-deco:abe0012e32aba41e84d05a50f42c5ce97144db46a6b0613a46ad1a361a25a668',
+ 'uc-deco:aed994283ad18cf0454def60b19e55bc2975bfba9688baff99e3064deef4c86c',
+ 'uc-deco:b09a5a6db6594f4689b0306f91fe35951f0d9c66f777d990cc3b4879fc55a3f4',
  'uc-deco:b36f70aff1d37df142acbeee542cd7ea75a63635facd5404f6b71a75aad559c3',
  'uc-deco:b5d5a7deb9ecbbffac838cdfebcdbb9dda82ee43ab558c63ee77522790cb01bb',
+ 'uc-deco:b8de206779a5c5bb24faa7d55ce5e93bb65c60053f9d228fd5334ead60547c9e',
+ 'uc-deco:bf383945c4383cfa89befa94e952a598dad6b87cf23dda26aae87d2c29d4fe9d',
+ 'uc-deco:bfc026e4e174b1f4048e8e48238bb80e0339ff2f8c112d75d963c6319805b1e3',
+ 'uc-deco:bfe455e3ff06739d2c25c89ad2df72555476cf9c5d47cbb1c57e242732ff046d',
  'uc-deco:c1a961503f798d13afbbfac294a5d5505dc8e03a02cf7885d92dbf07a0b8132a',
+ 'uc-deco:c2e5c071703536cbbde692ce23bc06653f630107676f4046125740a2a0fff91d',
+ 'uc-deco:c3f8e1ef4a75af38038fe0f142f6fa4d43212d59908dd2ed3ceedbd8a8f9faaf',
+ 'uc-deco:c56aaefaeac238d23537f87e428cc0968a7d0b422b7c4da387db2593117d0835',
  'uc-deco:c58b240b47d58cd06a614b19790e6bb05d20a53dd59b8ad36bcf12ec33974c6f',
  'uc-deco:c646dfef051ee0ffa572a6658b6e1105f0748ddd963b396e5c449802483915a8',
+ 'uc-deco:cd4ae5c2a014fbac887e0fb86270eea560806adf3e262f29ca41ce25ce4e12ce',
+ 'uc-deco:ce3963e9ad5b1d3bf431a4ec86b28ee756d426ffd1e6661707f90440772792fb',
  'uc-deco:cf2899ebc15feedc13630f7b69743c704d3ebebdaa4cbc765cf9a2c452fae5a0',
  'uc-deco:cf439e64071e7c7055ec1b7fff0d5e2ba3ad7a4a84a443d29afc9a46d1107733',
  'uc-deco:d02e82acae15086d318a93e89412d6dd5f930811259fcf2e126b468f257e55ed',
@@ -93,20 +134,28 @@ EXPECTED_VERIFIED_KEYS=[
  'uc-deco:d2d884ba235965eb92cc61f4bda5ba1891bd269ef75e60e5aa97bef65cde30ef',
  'uc-deco:d4a966234903204d257cfbdc27e5197d7a49e56ae1b266512b81a1c3cb2c8380',
  'uc-deco:d537802812c0cdc7a314f9f464ca357360afc322328bb5034e0a037044de1f1f',
+ 'uc-deco:d53ed7c7f30478a92dbd2254d953c27bff0c496a8a300a56d0cf348cb9f802b0',
+ 'uc-deco:d63f803c20a31e703cdaf08ed8b354367bb19daa46776ef461ff2cf2db794562',
  'uc-deco:d6a68a9d07e97e7d97d0027d305cdf050892f751e289582949e8c4cc7c5f21fe',
  'uc-deco:d72bbe72598b1ff2b03771eaebecacf3b9eb035739791d8c80f705456a0d0a3a',
+ 'uc-deco:db847b805daec6f8ad3bb333c9e8d4e242310aabf0c5630d39613adf5a9d2e06',
  'uc-deco:e10a4004ea95fc6c04cebd5881f3a960d04083433eca2984c11a05c630519bd6',
  'uc-deco:e4bd59e746c450ca1ebe8e9cdd5b3d35c6ea42e4f5410e6a5095dc1d528f62cf',
  'uc-deco:e58c5eae8a54a86e51c3bb3282c694af8bda893c42efe510012c216d246492b9',
+ 'uc-deco:e66f500cd39f1d76eb530f2b687050b3c3ef3eb1ebe102b2deaf601219d3d89a',
  'uc-deco:e788acf1cf0acc6aadaf2c01442e96d4356eed0df097be9a1ff2ce61c8987b7f',
  'uc-deco:eef898eb9ed133621f63c5159b987215b1005caf45db81153e5f7dd8d68c6b97',
  'uc-deco:ef93899dddad349fd64e72f754dfaab5f1bea242b8a3fdd5e144e8ade9676247',
  'uc-deco:f15e34c8cab1621dd2d89c2813d449da4e34a714b752a2ed36c0eb81ecc0c00d',
+ 'uc-deco:f56a3d0ebeb15e7e2bad1a214bd4b3123301dc67ec82daaaf8e57c1e3387cf67',
  'uc-deco:f58ca5b6d1d8893f493f2c75d4578e2a98abbdf132252aafef86331125183188',
+ 'uc-deco:f6d575c89463fe69c35e16ecd04ba1ac837f5ae593e0388412f8b15340e7fecb',
  'uc-deco:f7f8284297d48867b055d8355bcdac21554a9236a87e2c50375ff71b941bfab3',
  'uc-deco:f8e4239a7f533848b7bba846148bd6447cc70bb98542eda1dfd91161da03c9b0',
+ 'uc-deco:fb64a27c9714b3134f603cf8e93948e2ceb83c3af421ed79e0cd7e39d9dffa3e',
  'uc-deco:fc4c4f4ed5ebb451946cf0ff51513157c951ea1dc548417036112f8fd2b78ec9',
  'uc-deco:fd1cf3b22108ea95b2fb2e4743a04db4291ceb6e5db2d96191842541e46759d8',
+ 'uc-deco:feb9377e2cc0ed79bd2f985b200d0c74513a4751592625064a6bd1417d3298b9',
 ]
 results=[]
 with sync_playwright() as pw:
@@ -151,13 +200,16 @@ with sync_playwright() as pw:
   def choose(name):p.get_by_role('button',name=name,exact=True).click()
   p.locator('#titleBadge').click();p.get_by_label('Search available titles').fill('Another');assert p.locator('.ucDefChoices .ucDefOption').count()==1;shot('awarded-title-picker');p.locator('.ucDefChoices .ucDefOption').click();apply();close();assert 'Another title' in p.locator('#titleBadge').inner_text();assert p.evaluate('profileFixtureCalls.at(-1).titleId')=='award-b'
   menu();assert p.locator('.ucDefRow').evaluate_all('(xs)=>xs.map(x=>x.dataset.setting)')==['name','title','status','country','avatar','decoration','banner','biography'];assert not p.locator('input[type=file]').count();shot('real-editor')
+  assert not p.locator('.ucDefDecorationCredit').count()
   choose('Avatar Decoration')
   # Separate diagnostic assertions: inventory expansion must not weaken legacy-only authorisation.
   decoration_count=p.locator('.uc-deco-count').inner_text()
   decoration_filter=p.locator('.uc-deco-filter').inner_text()
   decoration_save_visible=p.locator('.uc-deco-save').is_visible()
   print('DECORATION INVENTORY',device,repr(decoration_count),'saved filter present', 'Saved decorations' in decoration_filter,'save visible',decoration_save_visible,flush=True)
-  assert decoration_count=='168 decorations',decoration_count
+  assert decoration_count=='217 decorations',decoration_count
+  credit=p.get_by_role('link',name='Data from itemshop.gg');assert credit.is_visible() and credit.get_attribute('href')=='https://itemshop.gg/discord' and credit.get_attribute('rel')=='noopener noreferrer'
+  assert credit.evaluate('(e)=>e.getBoundingClientRect().right<=document.documentElement.clientWidth+1')
   assert p.evaluate('UCDefinitiveDecoration.legacy.length')==82
   legacy_json=p.evaluate('JSON.stringify(UCDefinitiveDecoration.legacy)')
   assert hashlib.sha256(legacy_json.encode('utf-8')).hexdigest()==EXPECTED_LEGACY_SHA256
@@ -191,6 +243,6 @@ with sync_playwright() as pw:
   choose('Biography');p.locator('.ucBiographySyntax summary').click();p.get_by_label('Bio formatting').select_option('afm');draft='~~~__Centered title__~~~\nimg47%(https://fixture.invalid/avatar.svg) img47%(https://fixture.invalid/avatar.svg)\nSecond line\n\n- Item\n  - Nested\n\n~!Hidden secret ![Hidden image](https://fixture.invalid/hidden.svg)!~';p.get_by_label('Public bio').fill(draft);assert p.locator('.ucDefContent .ucAFM strong').inner_text()=='Centered title';assert p.locator('.ucDefContent .ucAFM img.ucAFMImage').count()==2;shot('afm-editor');apply();close();assert p.evaluate('profileFixtureCalls.at(-1).bio')==p.evaluate('s=>ucAFM.encode(s,"afm")',draft);assert p.locator('.profileBio .ucAFM strong').inner_text()=='Centered title';assert p.locator('.profileBio .ucAFM ul ul li').inner_text()=='Nested';p.locator('#pScroll').evaluate('(e)=>e.scrollTop=0');shot('afm-profile-header');p.locator('.profileBio').scroll_into_view_if_needed();shot('afm-profile-bio')
   menu();choose('Biography');assert p.get_by_label('Bio formatting').input_value()=='afm';assert p.get_by_label('Public bio').input_value()==draft;p.wait_for_timeout(150);assert not any('fixture.invalid/hidden.svg' in u for u in external);p.get_by_role('button',name='Cancel',exact=True).click();close()
   assert p.locator('#profile').evaluate('e=>e.scrollWidth<=e.clientWidth+1');assert not err,err
-  results.append({'viewport':device,'primary_tabs':True,'completionist_panels_preserved':True,'legacy_bio':True,'verified_server_badge':True,'actual_owned_titles_fixture':True,'legacy_decoration_catalogue':82,'verified_decoration_catalogue':86,'total_decoration_catalogue':168,'appearance_only_changes':True,'pin_retained_in_activity_only':True,'legacy_only_editor':True,'page_errors':err,'production_requests_made':False});c.close()
+  results.append({'viewport':device,'primary_tabs':True,'completionist_panels_preserved':True,'legacy_bio':True,'verified_server_badge':True,'actual_owned_titles_fixture':True,'legacy_decoration_catalogue':82,'verified_decoration_catalogue':135,'total_decoration_catalogue':217,'appearance_only_changes':True,'pin_retained_in_activity_only':True,'legacy_only_editor':True,'page_errors':err,'production_requests_made':False});c.close()
  b.close()
 (OUT/'profile-main-results.json').write_text(json.dumps(results,indent=2));print(json.dumps(results));s.shutdown()

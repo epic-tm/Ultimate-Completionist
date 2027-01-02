@@ -35,7 +35,9 @@ window.UCDefinitiveEditors.decoration=function(ctx){
   const save=button('',()=>{const item=byKey.get(selected);if(!ctx.capabilities?.account||!item||item.reviewHold||[...saved].some(k=>!byKey.has(k)))return;const next=new Set(saved);if(next.has(selected))next.delete(selected);else next.add(selected);saved=next;change({decorationSaved:[...saved]});renderDetails();renderGrid();},'uc-deco-save',details);
   const search=el('input','uc-deco-search',null,root);search.type='search';search.placeholder='Search decorations or collections…';search.setAttribute('aria-label','Search decorations or collections');search.maxLength=100;
   const filter=el('select','uc-deco-filter',null,root);filter.setAttribute('aria-label','Decoration collection');filter.add(new Option('All collections','all'));if(verified.length){filter.add(new Option('Verified originals','verified'));filter.add(new Option('Existing UC inventory','legacy'));if(verified.some(r=>r.reviewHold))filter.add(new Option('Review-only collections','hold'));}if(ctx.capabilities?.account)filter.add(new Option('Saved decorations','saved'));const groups=[...new Set(all.filter(r=>!r.reviewHold).flatMap(r=>r.collections))].sort((a,b)=>a.localeCompare(b));for(const g of groups)filter.add(new Option(g,'collection:'+g));
-  const count=el('p','uc-deco-count','',root);count.setAttribute('aria-live','polite');
+  const meta=el('div','uc-deco-meta',null,root);
+  const count=el('p','uc-deco-count','',meta);count.setAttribute('aria-live','polite');
+  if(verified.some(r=>r.metadataSource==='itemshop.gg')){const credit=el('a','uc-deco-credit','Data from itemshop.gg',meta);credit.href='https://itemshop.gg/discord';credit.target='_blank';credit.rel='noopener noreferrer';}
   const grid=el('div','uc-deco-grid',null,root);grid.setAttribute('aria-label','Decoration inventory');
   const pager=el('nav','uc-deco-pager',null,root);pager.setAttribute('aria-label','Decoration pages');
   el('p','uc-deco-note','Open a decoration to check its preview. Unavailable art cannot be newly equipped.',root);
