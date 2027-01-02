@@ -23,3 +23,14 @@ Keep environment state separate from destination state. Configuration and active
 - Lines 473–511: cursor-pivot wheel zoom .25–6, explicitly single-touch pan only (not pinch).
 - Lines 586–615: planet → 1.6 / tier → 3.4 zoom/re-centre sidepanel.
 - The cyan #7FE6FF and transparent panel are superseded by graphite. Recover visual navigation concepts only. Do not copy five-domain IDs, 500-entry catalogue, old localStorage progression, strict gating or FPS-dependent timing. No historical external asset license evidenced. Current seven domains and real IDs/catalogue are authoritative.
+
+## Public primary reference locators (checked 2027-01-02)
+
+- [Warframe — Vor’s Prize guide](https://www.warframe.com/en/news/vors-prize-guide): official description of connected mission nodes and planetary Junctions; topology reference, not approval of strict progression gating for UC.
+- [Warframe — Update 39, Isleweaver](https://www.warframe.com/en/patch-notes/psn/39-0-0): official Junction interaction update describes separate selection/entry and completion feedback; useful for distinguishing selection from confirmation.
+- [Arknights: Endfield — official video index](https://endfield.gryphline.com/en-us/video): official trailer and operator footage index; locate exact spatial UI reference footage before replicating.
+- [Zenless Zone Zero — official site](https://zenless.hoyoverse.com/en-us/main): source locator for visual references, dynamic page not text-inspectable here.
+- [Kirby Air Riders — official Nintendo Direct, 19 August 2025](https://www.nintendo.com/us/nintendo-direct/8-19-2025/): official presentation locator for companion/selection reference.
+- [Kirby Air Riders — official Nintendo Direct #2, 23 October 2025](https://www.nintendo.com/us/nintendo-direct/10-23-2025/?CD=true): supplemental presentation locator.
+
+The official pages establish reference provenance and certain described game interactions, not the exact visual motion or source construction. Full video playback and frame-level timecode study for these links remain OPEN; do not claim inspected animations from a text description/index. No video or game audio was downloaded.
