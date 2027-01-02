@@ -9,7 +9,7 @@ Source: owner directive §09 and exact repository baseline 8961b78d80d2b829ced0d
 | Secondary surface | approximately #272727 | Owner reference |
 | Primary light typography, dynamic default accent | #C2C2C2 | Existing baseline |
 | Profile V4 cast polymer / diagonal graphics | #2A2A2A; #1D1D1D/#232323/#1E1E1E | Existing baseline |
-| Halftones | 2.5px pitch; 0.23–0.52px dots | Existing baseline |
+| Halftones | 2.5px pitch; 0.23–0.52px CSS radial-gradient radius/stops (not measured rendered dot diameter) | Existing baseline |
 | Casing | 1px #5B5B5B; 22px radius | Existing baseline |
 | Recess | 5px #111; 12px radius | Existing baseline |
 | V5 selected plate | Light plate, black type, #EEE/#555 bevel | Existing baseline |
