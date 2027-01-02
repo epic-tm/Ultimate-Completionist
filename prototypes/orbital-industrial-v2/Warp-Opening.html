@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" class="stage-only"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UC — Monochrome hyperspace</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#111;color:#e8e8e8;font:14px/1.5 system-ui,sans-serif;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}header,footer{padding:12px clamp(14px,3vw,32px);display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#191919}header{justify-content:space-between;border-bottom:1px solid #444}h1{font-size:15px;margin:0;font-weight:700;letter-spacing:.04em}footer{border-top:1px solid #444}button,select{background:#e5e4e0;color:#171717;padding:10px 15px;border:1px solid #fff9;border-bottom:3px solid #888;border-radius:2px;cursor:pointer;font:600 13px system-ui;min-height:44px}button:hover{background:#fff}button:active{border-bottom-width:1px;transform:translateY(2px)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #b9dfff;outline-offset:3px}input[type=range]{accent-color:#e5e5e5;flex:1;min-width:100px}label{display:flex;align-items:center;gap:8px}main{min-height:220px;position:relative;display:grid;place-items:center;overflow:hidden;background:#020305}canvas{width:100%;height:100%;display:block;position:absolute;inset:0}.scene-label{position:absolute;inset:0;display:grid;place-content:center;pointer-events:none;color:#eee;font-size:clamp(18px,4vw,36px);font-weight:800;font-style:italic;letter-spacing:.025em;opacity:0}.scene-label small{font-size:12px;font-style:normal;text-align:center;letter-spacing:.25em}.status{color:#aaa;font-size:12px}output{min-width:59px;font-variant-numeric:tabular-nums}#open{display:none}.stage-only body{display:block;background:#000}.stage-only header,.stage-only footer{display:none}.stage-only main{position:fixed;inset:0;background:#000}.stage-only #arrival{display:none}
+@media(max-width:550px){footer{gap:8px;padding-bottom:max(12px,env(safe-area-inset-bottom))}footer label{width:100%;justify-content:space-between}footer label:first-of-type{width:auto}button,select{flex:1}}
+</style></head>
+<body><header><h1>ULTIMATE COMPLETIONIST / Monochrome hyperspace</h1><span class="status" id="status">Initialising WebGL</span></header>
+<main id="stage"><canvas id="view" aria-label="Procedural moving hyperspace tunnel"></canvas><div class="scene-label" id="arrival"><small>ARRIVED</small>ACHIEVEMENTS</div></main>
+<footer><button id="play">Engage</button><button id="back">Return</button><button id="full">Fullscreen</button><label>Duration <select id="duration"><option value="1">1.0 s</option><option value="1.2" selected>1.2 s</option><option value="1.4">1.4 s</option></select></label><label>Speed <select id="speed"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select></label><label><input id="reduce" type="checkbox"> Reduced motion</label><label style="flex:1">Time <input type="range" id="time" min="0" max="1" value=".36" step=".001"><output id="clock">0.360 s</output></label></footer>
+<script>
+'use strict';
+const q=new URLSearchParams(location.search);if(q.has('capture'))document.documentElement.classList.add('stage-only');
+const canvas=document.querySelector('#view'), stage=document.querySelector('#stage'),status=document.querySelector('#status'),time=document.querySelector('#time'),clock=document.querySelector('#clock'),reduce=document.querySelector('#reduce');
+reduce.checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const gl=canvas.getContext('webgl',{alpha:false, antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+const vert='attribute vec2 pos;void main(){gl_Position=vec4(pos,0.,1.);}';
+const frag=`
+precision mediump float;
+uniform vec2 size;uniform float t;uniform float envelope;uniform float density;
+#define PI 3.14159265359
+float hash(vec2 p){return fract(sin(dot(mod(p,289.),vec2(23.17,71.91)))*4375.143);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+vec3 mist(float theta,float lr,float r,float tt,float scale,float seed){
+ float a=theta*scale;float z=lr*(1.2+seed*.25)-tt*(2.5+seed*.45);
+ float c=noise(vec2(a,z+seed*3.1));
+ float n=noise(vec2(a*2.7+.3,z*.65+seed*6.));
+ float v=pow(max(0.,c*.72+n*.28),2.85);
+ float glint=pow(noise(vec2(a*3.5+seed,z*.34)),7.);
+ float tint=noise(vec2(theta*2.3+seed*4.,z*.48));
+ vec3 cool=vec3(.24,.30,.40),warm=vec3(.49,.41,.30);
+ return mix(cool,warm,smoothstep(.35,.8,tint))*(v*.65+glint*.27)*smoothstep(.028,.43,r);
+}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-size*.5)/min(size.x,size.y);uv.x+=.014;uv.y-=.008;
+ float r=length(uv),a=atan(uv.y,uv.x),lr=log(r+.018);
+ float phase=t+.5*t*t;
+ // layered anisotropic noise in polar space; broad rays sharpen as velocity increases
+ float az=a+.012*sin(12.*lr+2.*t);
+ vec3 c=vec3(.002,.003,.006);
+ float seam=smoothstep(2.85,3.14159,abs(a))*.5;
+ float alt=az-sign(a)*6.2831853;
+ vec3 beams=mist(az,lr,r,phase,4.7,1.)+mist(az+.6,lr,r,phase,10.2,2.)*.62+mist(az-.8,lr,r,phase,22.,3.)*.25;
+ if(seam>0.){vec3 alternate=mist(alt,lr,r,phase,4.7,1.)+mist(alt+.6,lr,r,phase,10.2,2.)*.62+mist(alt-.8,lr,r,phase,22.,3.)*.25;beams=mix(beams,alternate,seam);}
+ c+=beams;
+ float g=mix(noise(vec2(a*6.5+.7,lr*.92-phase*2.7)),noise(vec2((a-sign(a)*6.2831853)*6.5+.7,lr*.92-phase*2.7)),seam);
+ c+=vec3(.22,.25,.31)*pow(g,6.)*smoothstep(.075,.52,r)*.28;
+ c*=1.-.24*smoothstep(.65,1.9,r);
+ c*=smoothstep(.045,.23,r); c=pow(c,vec3(1.09))*1.13;
+ float gray=dot(c,vec3(.2126,.7152,.0722));gl_FragColor=vec4(vec3(gray)*envelope,1.);
+}`;
+const pv=`
+attribute vec2 corner;attribute vec4 line;attribute vec4 paint;attribute float thick;
+varying vec2 v;varying vec4 col;
+uniform vec2 size;
+void main(){vec2 direction=line.zw-line.xy;float len=max(length(direction),.001);vec2 n=vec2(-direction.y,direction.x)/len;
+ vec2 p=mix(line.xy,line.zw,corner.x)+n*corner.y*thick;
+ gl_Position=vec4(p/size*2.-1.,0.,1.);v=corner;col=paint;}`;
+const pf=`
+precision mediump float;varying vec2 v;varying vec4 col;
+void main(){float transverse=exp(-3.8*v.y*v.y);float longitudinal=smoothstep(0.,.23,v.x)*(1.-smoothstep(.82,1.,v.x));float alpha=transverse*longitudinal*col.a;float gray=dot(col.rgb,vec3(.2126,.7152,.0722));gl_FragColor=vec4(vec3(gray)*alpha,alpha);}`;
+function program(v,f){let p=gl.createProgram();for(const [kind,src] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){let s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p}
+let bg,stars,bgBuffer,starBuffer,ok=false,ctx=null,renderMs=0,W=0,H=0,count=0;
+try{if(!gl)throw Error('WebGL unavailable');bg=program(vert,frag);stars=program(pv,pf);bgBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bgBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);starBuffer=gl.createBuffer();ok=true;status.textContent='WebGL · procedural 3D trails'}catch(e){status.textContent='Reduced-motion fallback';console.warn(e);if(!gl)ctx=canvas.getContext('2d')}
+function randseed(s){return ()=>{s=(Math.imul(s,1664525)+1013904223)|0;return(s>>>0)/4294967296}}
+let rand=randseed(47291);const seeds=Array.from({length:740},()=>({a:rand()*Math.PI*2,rad:.10+Math.pow(rand(),.75)*2.5,z:rand()*7.8+.2,rate:.65+rand()*.65,b:rand(),h:rand(),w:rand(),phase:rand()}));
+const data=new Float32Array(seeds.length*2*6*11); const corners=[[0,-1],[0,1],[1,-1],[1,-1],[0,1],[1,1]];
+const clamp=x=>Math.min(1,Math.max(0,x)), smooth=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+let pixelBudget=1000000; if(ok&&!q.has("capture")){const d=gl.getExtension("WEBGL_debug_renderer_info");if(d&&/SwiftShader|llvmpipe|Software/i.test(gl.getParameter(d.UNMASKED_RENDERER_WEBGL)))pixelBudget=430000;}
+function resize(){const r=stage.getBoundingClientRect();const mobile=r.width<600;let scale=Math.min(devicePixelRatio||1,mobile?1.35:1.4,Math.sqrt((q.has("capture")?1250000:Math.min(pixelBudget,mobile?600000:1000000))/(r.width*r.height)));W=Math.max(1,Math.floor(r.width*scale));H=Math.max(1,Math.floor(r.height*scale));canvas.width=W;canvas.height=H;if(gl)gl.viewport(0,0,W,H)}
+function env(t){return smooth(.065,.13,t)*(1-smooth(.53,.71,t))}
+function travel(t){let x=clamp((t-.05)/.71);return 2.0*(1.15*x+5.25*(x*x*(3-2*x)))}
+function draw(t,reduced=reduce.checked){const start=performance.now();t=clamp(t);const e=env(t),u=travel(t);
+ if(ok){
+ gl.disable(gl.BLEND);gl.useProgram(bg);gl.bindBuffer(gl.ARRAY_BUFFER,bgBuffer);let a=gl.getAttribLocation(bg,'pos');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.uniform2f(gl.getUniformLocation(bg,'size'),W,H);gl.uniform1f(gl.getUniformLocation(bg,'t'),reduced?.35:u*.28);gl.uniform1f(gl.getUniformLocation(bg,'envelope'),reduced?e*.18:e);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disableVertexAttribArray(a);
+ let n=0;const m=Math.min(W,H);const isMobile=W/H<.8;const cap=isMobile?425:740;
+ if(!reduced&&e>.001)for(let i=0;i<cap;i++){const s=seeds[i],z=((s.z-u*s.rate)%8+8)%8+.16;const d=travel(Math.max(0,t-.021));let len=.16+(u-d)*s.rate*(2.1+s.w*4.3);let before=z+len;
+  let p=m*.57*s.rad/Math.max(.15,z),past=m*.57*s.rad/before;const aa=s.a+.019*Math.sin(u*.75+s.phase*6.28),dx=Math.cos(aa),dy=Math.sin(aa);const x0=W*.5-.014*m+past*dx,y0=H*.5+.008*m+past*dy,x1=W*.5-.014*m+p*dx,y1=H*.5+.008*m+p*dy;
+  if((x0<0&&x1<0)||(x0>W&&x1>W)||(y0<0&&y1<0)||(y0>H&&y1>H)||p<1.6)continue;
+  const depth=clamp(1.03-z/8);const brightness=(.045+Math.pow(s.b,3)*1.7)*smooth(.03,.24,p/m)*(.25+.75*depth)*smooth(.015,.13,z)*e;
+  let width=(.7+Math.pow(s.w,7)*4.0)*(.65+.9*depth)*m/540;if(width<1.12)width=1.12;
+  let rgb=s.h<.19?[.84,.71,.49]:s.h<.76?[.80,.88,.98]:[.89,.9,.89];
+  for(let pass=0;pass<2;pass++){const thick=width*(pass?1:3.3),b=brightness*(pass?1:.10);for(const corner of corners){data.set([corner[0],corner[1],x0,y0,x1,y1,rgb[0],rgb[1],rgb[2],b,thick],n);n+=11}}
+ }
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.useProgram(stars);gl.uniform2f(gl.getUniformLocation(stars,'size'),W,H);gl.bindBuffer(gl.ARRAY_BUFFER,starBuffer);gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,n),gl.DYNAMIC_DRAW);
+ for(const [name,nc,offset] of [['corner',2,0],['line',4,2],['paint',4,6],['thick',1,10]]){let a=gl.getAttribLocation(stars,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,nc,gl.FLOAT,false,44,offset*4)}
+ gl.drawArrays(gl.TRIANGLES,0,n/11);gl.disable(gl.BLEND);count=n/12/11;
+ }else if(ctx){ctx.fillStyle='#020305';ctx.fillRect(0,0,W,H)}
+ time.value=t;clock.textContent=(t*Number(document.querySelector('#duration').value)).toFixed(3)+' s';renderMs=performance.now()-start;
+ document.querySelector('#arrival').style.opacity=q.has('capture')?0:smooth(.78,.93,t);
+ window.sample={time:t,width:W,height:H,particles:count,ms:renderMs,webgl:ok};return window.sample
+}
+let timer=0,active=false,origin=0,reverse=false;
+function stop(){if(timer)cancelAnimationFrame(timer);active=false;timer=0}
+function play(back=false){stop();reverse=back;active=true;document.querySelector('#arrival').innerHTML=back?'<small>RETURNED TO</small>MAIN MENU':'<small>ARRIVED</small>ACHIEVEMENTS';origin=performance.now();function loop(now){let x=clamp((now-origin)*Number(document.querySelector('#speed').value)/(1000*Number(document.querySelector('#duration').value)));draw(x,reduce.checked||back);if(x<1&&active)timer=requestAnimationFrame(loop);else stop()}timer=requestAnimationFrame(loop)}
+document.querySelector('#play').onclick=()=>play(false);document.querySelector('#back').onclick=()=>play(true);
+document.querySelector("#duration").onchange=()=>{stop();draw(+time.value)};time.oninput=()=>{stop();draw(+time.value)};reduce.onchange=()=>{stop();draw(+time.value)};
+document.querySelector('#full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>{});else status.textContent='Fullscreen unavailable in this browser'};
+new ResizeObserver(()=>{resize();draw(+time.value)}).observe(stage);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.renderAt=t=>{stop();return draw(t,false)};window.renderReduced=t=>{stop();return draw(t,true)};
+window.warpReady=true;resize();draw(0);if(!q.has('capture'))status.textContent=ok?'WebGL · ready':'Fallback · ready';
+</script><script>(()=>{
+'use strict';
+const CHANNEL='uc-orbital-warp-v1', DURATION=2900;
+let played=false,active=false,elapsed=0,previous=0,request=null,wallStart=0,draws=0;
+const send=(type,data={})=>parent.postMessage({channel:CHANNEL,type,...data},'*');
+function stop(){if(request!==null)cancelAnimationFrame(request);request=null;previous=0;}
+function schedule(){if(active&&!document.hidden&&request===null)request=requestAnimationFrame(tick);}
+function tick(now){request=null;if(!active||document.hidden)return;if(previous)elapsed+=Math.min(125,Math.max(0,now-previous));previous=now;const progress=Math.min(1,elapsed/DURATION), t=elapsed<250?.13*elapsed/250:elapsed<2450?.13+.40*(elapsed-250)/2200:elapsed<2700?.53+.18*(elapsed-2450)/250:Math.min(1,.71+.29*(elapsed-2700)/200);
+ if(t<=.72||elapsed>=DURATION){window.renderAt(t);draws++;}
+ send('progress',{t,progress,particles:window.sample?.particles||0});
+ if(progress>=1){active=false;stop();send('complete',{elapsed:performance.now()-wallStart,simulationMs:elapsed,draws});}else schedule();}
+function begin(){if(played)return;played=true;if(!window.sample?.webgl){send('unavailable');return;}elapsed=0;previous=0;wallStart=performance.now();window.renderAt(0);draws=1;active=true;send('progress',{t:0,progress:0,particles:0});schedule();}
+addEventListener('message',e=>{if(e.source!==parent||e.data?.channel!==CHANNEL)return;if(e.data.type==='begin')begin();else if(e.data.type==='cancel'){active=false;stop();}});
+document.addEventListener('visibilitychange',()=>{stop();schedule();});
+try{window.renderAt(0);send('ready',{webgl:!!window.sample?.webgl});}catch(e){send('unavailable',{reason:String(e)});}
+})();
+</script></body></html>
